@@ -1,16 +1,17 @@
 import {COURSE_EDITION,COURSE_KEY,evidence,lessons,reviewPrompts,restoreState,lessonPass,calculationPass} from './marathon-course.js';
 
-export function setupMarathonCourse(host:HTMLElement){
+export function setupMarathonCourse(host:HTMLElement,options:{ids?:string[];embedded?:boolean}={}){
  const doc=host.ownerDocument,win=doc.defaultView!;
  const el=<K extends keyof HTMLElementTagNameMap>(tag:K,text='',parent?:HTMLElement)=>{const n=doc.createElement(tag);n.textContent=text;parent?.append(n);return n;};
  const link=(text:string,href:string,parent:HTMLElement)=>{const a=el('a',text,parent);a.href=href;return a;};
  let saved:string|null=null,storage=true;
  try{saved=win.localStorage.getItem(COURSE_KEY);}catch{storage=false;}
  const restored=restoreState(saved);let state=restored.state;
- el('h1','Understand Marathon’s work',host);
- el('p','Study the systems, derive reduced equations, and test your predictions. Then assess a claim against its evidence.',host);
- el('p','Allow about two to four hours, plus simulator experiments. You can open any lesson. Saved answers stay in this browser.',host);
- el('p','This course teaches public architecture and conditional physics. It does not establish private design details or measured device performance.',host);
+ const embedded=options.embedded??false,visible=options.ids?lessons.filter(l=>options.ids!.includes(l.id)):lessons;
+ let selected=win.location.hash.replace(/^#practice-/, '');
+ const allowReview=!embedded||options.ids?.includes('review');
+ el('h2','Practice and evidence',host);
+ if(visible.some(l=>l.id==='systems')){
  const map=el('details','',host);el('summary','System map: inputs, outputs, and missing evidence',map);
  const table=el('table','',map);el('caption','Public architecture and model boundaries',table);
  const head=el('tr','',el('thead','',table));for(const name of ['System','Input → output','Evidence still needed'])el('th',name,head).scope='col';
@@ -22,29 +23,34 @@ export function setupMarathonCourse(host:HTMLElement){
   ['Blanket','Fusion neutrons and lithium → heat, tritium, and other products','Matched transport, extraction, material response, and full fuel balance'],
   ['Power plant','Heat and internal electric loads → net electric output','Actual power cycle, parasitic loads, availability, and integrated operation'],
  ]){const tr=el('tr','',body);for(const cell of row)el('td',cell,tr);}
+ }
  const status=el('p',restored.message,host);status.setAttribute('role','status');
  const progress=el('p','',host);progress.setAttribute('aria-live','polite');
- const nav=el('nav','',host);nav.setAttribute('aria-label','Course contents');
- el('h2','Course contents',nav);
+ const nav=el('nav','',host);nav.setAttribute('aria-label',embedded?'Practice topics':'Course contents');
+ el(embedded?'h3':'h2',embedded?'Practice topics':'Course contents',nav);
  const list=el('ol','',nav),links:HTMLAnchorElement[]=[];
- for(const l of lessons)links.push(link(l.title,`#${l.id}`,el('li','',list)));
- links.push(link('11. Design review and evidence notebook','#review',el('li','',list)));
+ const choose=(text:string,id:string,parent:HTMLElement)=>{
+  const a=link(text,embedded?`#practice-${id}`:`#${id}`,parent);
+  if(embedded)a.addEventListener('click',event=>{event.preventDefault();selected=id;render(true);});return a;
+ };
+ for(const l of visible)links.push(choose(embedded?l.title.replace(/^\d+\. /,''):l.title,l.id,el('li','',list)));
+ if(allowReview)links.push(choose(embedded?'Design review and evidence notebook':'11. Design review and evidence notebook','review',el('li','',list)));
  const article=el('article','',host);article.tabIndex=-1;
  const toolbar=el('div','',host);toolbar.className='course-toolbar';
  const exportButton=el('button','Export answers and review notes',toolbar);exportButton.type='button';
- const reset=el('button','Clear saved course answers',toolbar);reset.type='button';
- function update(){progress.textContent=`${lessons.filter(l=>lessonPass(l,state)).length} of ${lessons.length} lesson checks passed. These checks do not certify deep understanding. Complete the design review separately.`;}
+ const reset=el('button','Clear saved tutorial answers',toolbar);reset.type='button';
+ function update(){progress.textContent=`${lessons.filter(l=>lessonPass(l,state)).length} of ${lessons.length} tutorial checks passed. These checks do not certify deep understanding. Complete the design review in Tutorial 6.`;}
  function save(){
   try{win.localStorage.setItem(COURSE_KEY,JSON.stringify(state));}catch{storage=false;}
   if(!storage)status.textContent='Browser storage is unavailable. Export your answers before closing this page.';
   update();
  }
  function render(focus=false){
-  const id=win.location.hash.slice(1),index=lessons.findIndex(l=>l.id===id),review=id==='review';
-  const l=lessons[index<0?0:index];article.replaceChildren();
-  for(const a of links){const current=a.hash===(review?'#review':`#${l.id}`);if(current)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current');}
+  const id=embedded?selected:win.location.hash.slice(1),index=visible.findIndex(l=>l.id===id),review=id==='review'&&allowReview;
+  const l=visible[index<0?0:index];article.replaceChildren();
+  for(const a of links){const current=a.hash===(embedded?`#practice-${review?'review':l.id}`:review?'#review':`#${l.id}`);if(current)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current');}
   if(review){
-   el('h2','11. Conduct a design review',article);
+   el(embedded?'h3':'h2',embedded?'Conduct a design review':'11. Conduct a design review',article);
    el('p','Write your answers before opening each review guide. Use a source section and a stated model limit.',article);
    el('p','These answers need human review. A stored note is not a passed assessment.',article);
    for(const p of reviewPrompts){
@@ -57,7 +63,7 @@ export function setupMarathonCourse(host:HTMLElement){
    el('p','Explain one result without the app. Ask the reviewer to change an assumption. Predict the effect before calculating it.',article);
    el('p','Record disagreements and missing evidence. Repeat a lesson when you cannot explain the result or its limits.',article);
   }else{
-   el('h2',l.title,article);el('p',`Goal: ${l.goal}`,article);el('p',l.role,article);
+   el(embedded?'h3':'h2',embedded?l.title.replace(/^\d+\. /,''):l.title,article);el('p',`Goal: ${l.goal}`,article);el('p',l.role,article);
    el('h3','Derive the model',article);const steps=el('ol','',article);for(const step of l.steps)el('li',step,steps);
    el('p',l.symbols,article);el('h3','Work through an example',article);el('p',l.example,article);
    const form=el('form','',article),fieldset=el('fieldset','',form);el('legend','Predict before checking',fieldset);el('p',l.prediction.prompt,fieldset);
@@ -90,7 +96,10 @@ export function setupMarathonCourse(host:HTMLElement){
     const a=link(s.title,s.url,section);a.target='_blank';a.rel='noopener';
     el('p',`${s.kind} · ${s.location} · Checked 28 November 2026.`,section);el('p',s.supports,section);el('p',s.limit,section);
    }
-   const next=lessons[(index<0?0:index)+1];link(next?`Next: ${next.title}`:'Next: design review',next?`#${next.id}`:'#review',article);
+   const next=visible[(index<0?0:index)+1];
+   if(next)choose(`Next: ${next.title.replace(/^\d+\. /,'')}`,next.id,article);
+   else if(allowReview)choose('Next: design review','review',article);
+   else link('Return to Docs & tutorials','/learn.html',article);
   }
   update();if(focus)article.focus();
  }
@@ -100,9 +109,8 @@ export function setupMarathonCourse(host:HTMLElement){
   const url=win.URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));
   const a=link('Download course notes',url,toolbar);a.download='marathon-course-notes.json';a.click();a.remove();win.URL.revokeObjectURL(url);
  });
- reset.addEventListener('click',()=>{state=restoreState(null).state;save();status.textContent=storage?'Course answers cleared.':'';render();});
- win.addEventListener('hashchange',()=>render(true));render();
+ reset.addEventListener('click',()=>{state=restoreState(null).state;save();status.textContent=storage?'Tutorial answers cleared.':'';render();});
+ if(!embedded)win.addEventListener('hashchange',()=>render(true));render();
  if(!storage)status.textContent='Browser storage is unavailable. Export your answers before closing this page.';
  return {getState:()=>state,edition:COURSE_EDITION};
 }
-if(typeof document!=='undefined'){const host=document.getElementById('marathon-course');if(host)setupMarathonCourse(host);}

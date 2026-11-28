@@ -32,7 +32,7 @@ test('learner predicts, calculates, revisits, exports progress state and writes 
  (form.querySelector('input[value="0"]') as HTMLInputElement).checked=true;
  (d.querySelector('#course-number') as HTMLInputElement).value='300';
  form.dispatchEvent(new dom.window.Event('submit',{bubbles:true,cancelable:true}));
- assert.match(d.querySelector('main')!.textContent!,/1 of 10 lesson checks passed/);
+ assert.match(d.querySelector('main')!.textContent!,/1 of 10 tutorial checks passed/);
  assert.match(form.textContent!,/Calculation passed/);
  const saved=dom.window.localStorage.getItem(COURSE_KEY)!;assert.equal(lessonPass(lessons[0],restoreState(saved).state),true);
  dom.window.location.hash='review';dom.window.dispatchEvent(new dom.window.HashChangeEvent('hashchange'));
@@ -48,4 +48,20 @@ test('unavailable browser storage keeps the course usable and reports its sessio
  const host=dom.window.document.querySelector('main')!;setupMarathonCourse(host);
  assert.match(host.textContent!,/storage is unavailable/);assert.ok(host.querySelector('form'));
  dom.window.close();
+});
+
+test('embedded practice preserves saved course answers and keeps tutorial navigation separate',async()=>{
+ const {tutorialPractice,practiceDestination}=await import('../src/marathon-course.js');
+ const ids=tutorialPractice.flatMap(t=>t.ids);assert.equal(new Set(ids).size,11);
+ for(const l of lessons)assert.equal(ids.filter(id=>id===l.id).length,1);
+ assert.equal(practiceDestination('heat'),'/tutorial-03.html#practice-heat');
+ assert.equal(practiceDestination('review'),'/tutorial-06.html#practice-review');
+ const dom=new JSDOM('<main></main>',{url:'https://example.org/guide.html#rotation'});
+ const state=emptyState();state.answers.systems={choice:0,value:'300'};
+ dom.window.localStorage.setItem(COURSE_KEY,JSON.stringify(state));
+ const host=dom.window.document.querySelector('main')!;setupMarathonCourse(host,{ids:['rotation','drive'],embedded:true});
+ assert.equal(host.querySelector('h1'),null);assert.match(host.textContent!,/1 of 10 tutorial checks passed/);
+ const next=[...host.querySelectorAll('a')].find(a=>a.textContent==='Next: Explain the drive and its losses')!;
+ next.click();assert.equal(dom.window.location.hash,'#rotation');assert.match(host.querySelector('article')!.textContent!,/Collisions transfer angular momentum/);
+ assert.equal(host.querySelector('a[href="#practice-review"]'),null);dom.window.close();
 });
