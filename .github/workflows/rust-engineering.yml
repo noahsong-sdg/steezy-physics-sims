@@ -29,3 +29,4 @@ jobs:
           /tmp/engineering-venv/bin/python -m unittest discover -s scientific/reactor-engineering -p 'test_engineering.py'
           /tmp/engineering-venv/bin/python -m unittest discover -s scientific/reactor-engineering -p 'test_plastic*.py'
           /tmp/engineering-venv/bin/python -m unittest discover -s scientific/reactor-engineering -p 'test_rust_assembly.py'
+          /tmp/engineering-venv/bin/python -m unittest discover -s scientific/reactor-engineering -p 'test_rust_thermal.py'
