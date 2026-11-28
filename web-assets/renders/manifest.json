@@ -687,38 +687,38 @@
         {
           "id": "plasma",
           "label": "Plasma region",
-          "xPct": 63.82138729095459,
-          "yPct": 55.086749792099
+          "xPct": 68.18,
+          "yPct": 60.9
         },
         {
           "id": "armor",
           "label": "Tungsten armor",
-          "xPct": 64.64118361473083,
-          "yPct": 55.38846552371979
+          "xPct": 68.18,
+          "yPct": 52.97
         },
         {
           "id": "structure",
           "label": "Inner V alloy",
-          "xPct": 64.66150879859924,
-          "yPct": 55.3959459066391
+          "xPct": 63.36,
+          "yPct": 57.55
         },
         {
           "id": "multiplier",
           "label": "Hg\u2013Li channel",
-          "xPct": 64.95961546897888,
-          "yPct": 55.50566017627716
+          "xPct": 68.18,
+          "yPct": 73.32
         },
         {
           "id": "breeder",
           "label": "FLiBe",
-          "xPct": 66.26045107841492,
-          "yPct": 55.984413623809814
+          "xPct": 77.82,
+          "yPct": 67.59
         },
         {
           "id": "tank",
           "label": "Eurofer97 tank",
-          "xPct": 67.52063632011414,
-          "yPct": 56.448206305503845
+          "xPct": 68.18,
+          "yPct": 40.03
         }
       ],
       "model": "/models/blanket.glb",
