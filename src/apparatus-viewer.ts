@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {createApparatusStudio} from './apparatus-studio.js';
 import {createSurfaceLayer, type SurfaceSettings} from './surface-layer.js';
 import type {SurfaceState} from './surface-state.js';
 import {createReactorMotionLayer} from './reactor-motion-layer.js';
@@ -73,7 +73,7 @@ function displayFactory(canvas:HTMLCanvasElement):DisplayAdapter{
  renderer.setPixelRatio(Math.min(globalThis.devicePixelRatio||1,2));
  renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.88;
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;renderer.shadowMap.autoUpdate=false;
- const studio=new RoomEnvironment(),pmrem=new THREE.PMREMGenerator(renderer),environment=pmrem.fromScene(studio,.04);
+ const studio=createApparatusStudio(),pmrem=new THREE.PMREMGenerator(renderer),environment=pmrem.fromScene(studio.scene,.025);
  studio.dispose();pmrem.dispose();
  return {renderer,environment:environment.texture,dispose(){environment.dispose();renderer.dispose();}};
 }
@@ -98,11 +98,11 @@ export function createApparatusViewer(frame:HTMLElement,{onSelect=()=>{},onError
  const scaleNote=doc.createElement('output');scaleNote.className='apparatus-scale-note';scaleNote.hidden=true;frame.append(scaleNote);
  const display=makeDisplay(canvas),renderer=display.renderer,scene=new THREE.Scene();
  renderer.localClippingEnabled=true;
- scene.background=new THREE.Color('#121716');scene.environment=display.environment??null;scene.environmentIntensity=.8;
- scene.add(new THREE.HemisphereLight(0xdde6e5,0x17201e,.3));
- const key=new THREE.DirectionalLight(0xffebd5,2.2);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.bias=-.00015;scene.add(key,key.target);
- const fill=new THREE.DirectionalLight(0xb5cadb,.7);fill.position.set(-3,2,-4);scene.add(fill);
- const rim=new THREE.DirectionalLight(0xe1eef3,1.5);rim.position.set(-2,1,-3);scene.add(rim);
+ scene.background=new THREE.Color('#000000');scene.environment=display.environment??null;scene.environmentIntensity=.8;
+ scene.add(new THREE.HemisphereLight(0xdde6e5,0x17201e,.08));
+ const key=new THREE.DirectionalLight(0xffebd5,1.8);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.bias=-.00015;scene.add(key,key.target);
+ const fill=new THREE.DirectionalLight(0xb5cadb,.2);fill.position.set(-3,2,-4);scene.add(fill);
+ const rim=new THREE.DirectionalLight(0xe1eef3,2.5);rim.position.set(-2,1,-3);scene.add(rim);
  const camera=new THREE.PerspectiveCamera(35,1,.001,1000);let controls=controlsFactory(camera,canvas);
  controls.enableDamping=false;
  let root:THREE.Object3D|null=null,referenceRoot:THREE.Object3D|null=null,generation=0,disposed=false,asset:ViewerAsset|null=null,pointer:{id:number;x:number;y:number}|null=null,highlights:[THREE.Mesh,THREE.Material|THREE.Material[],THREE.Material[]][]=[],accepted:{packet:SurfaceState;settings:SurfaceSettings}|null=null;
