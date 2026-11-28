@@ -6,7 +6,11 @@ release-before-*/
 downloads/
 tools/
 public/
-scientific/
+scientific/*
+!scientific/reactor-engineering/
+scientific/reactor-engineering/*
+!scientific/reactor-engineering/*.py
+!scientific/reactor-engineering/*.json
 assets/*
 !assets/separator.blend
 !assets/separator.glb
@@ -25,3 +29,7 @@ __pycache__/
 playwright-report/
 test-results/
 .science-venv/
+
+# Keep local simulation runs and native solver logs outside source history.
+/output/
+/run.log
