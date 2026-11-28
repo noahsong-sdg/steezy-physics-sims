@@ -7,6 +7,21 @@ const beam={...DEFAULT_FUSION_BEAM,stoppingModel:'geant4-bragg' as const,materia
 const config=(overrides:Partial<CoupledTargetConfig>={}):CoupledTargetConfig=>({...DEFAULT_COUPLED_TARGET,depthCells:4,samples:10,cooldownS:0,maxStepS:.1,...overrides});
 const close=(actual:number,expected:number,scale=1,tol=1e-9)=>assert.ok(Math.abs(actual-expected)<=tol*Math.max(scale,Math.abs(expected)),`${actual} != ${expected}`);
 
+test('backing cell positions follow the graded thermal volumes and preserve the heat ledger',()=>{
+ for(const backingCells of [1,4,16]){
+  const c=config({backingCells});
+  const r=simulateCoupledTarget(beam,c);
+  const positions=r.final.thermalDepthM.slice(c.depthCells);
+  positions.forEach((x,i)=>close(x,c.filmThicknessM+c.backingThicknessM*(i*i+(i+1)**2)/(2*backingCells**2)));
+  const widths=[...Array(c.depthCells).fill(c.filmThicknessM/c.depthCells),
+   ...Array.from({length:backingCells},(_,i)=>c.backingThicknessM*(2*i+1)/backingCells**2)];
+  const stored=r.final.temperatureK.reduce((s,t,i)=>s+(t-c.initialK)*widths[i]*
+   (i<c.depthCells?c.filmHeatCapacityJm3K:c.backingHeatCapacityJm3K)*beam.beamAreaM2,0);
+  close(r.final.energy.storedChangeJ,stored);
+  close(r.final.energy.depositedJ,stored+r.final.energy.coolantJ,1,1e-8);
+ }
+});
+
 test('coupled material path rejects legacy stopping and invalid physical boundaries',()=>{
  assert.throws(()=>simulateCoupledTarget(DEFAULT_FUSION_BEAM,config()),/explicit material/);
  assert.throws(()=>simulateCoupledTarget({...beam,targetColumnM2:1e23},config()),RangeError);
@@ -22,6 +37,48 @@ test('closed zero-beam target preserves populations and temperatures',()=>{
   assert.equal(s.cumulativeNeutrons,0);assert.equal(s.incidentD,0);
   assert.equal(s.beamOn,false);assert.equal(s.beamOnS,0);
  }
+});
+
+test('thermal error control is independent of the temperature origin',()=>{
+ const run=(offset:number)=>simulateCoupledTarget({...beam,beamCurrentA:0},
+  config({initialK:300+offset,coolantK:290+offset,relativeTolerance:1e-7}));
+ const a=run(0),b=run(500);
+ assert.ok(Math.abs(a.solver.acceptedSteps-b.solver.acceptedSteps)<=1);
+ a.history.forEach((s,i)=>s.temperatureK.forEach((t,k)=>close(t,b.history[i].temperatureK[k]-500,1,1e-8)));
+});
+
+test('many small fusion steps preserve the raw site ledger without a population projection',()=>{
+ const r=simulateCoupledTarget({...beam,materialColumnM2:1e21,targetColumnM2:1e21},
+  config({depthCells:2,backingCells:1,maxStepS:1e-4,filmHeatCapacityJm3K:1e20,backingHeatCapacityJm3K:1e20}));
+ assert.ok(r.solver.acceptedSteps>=10000);
+ assert.ok(r.solver.maxPackingRoundoff<4*Number.EPSILON);
+ const inventory=1e21*beam.beamAreaM2;
+ const vacancies=r.final.vacancyFraction.reduce((a,b)=>a+b,0)/2;
+ close(vacancies,r.final.cumulativeNeutrons/inventory,1,1e-20);
+ assert.ok(Math.abs(r.final.atomResiduals.tritium/inventory)<4*Number.EPSILON);
+});
+
+test('thermal observation records accepted half steps without changing the solver state',()=>{
+ const source={...beam,exposureS:.001},c=config(),times:number[]=[];
+ const expected=simulateCoupledTarget(source,c);
+ const result=simulateCoupledTarget(source,c,(time,temperature)=>{
+  times.push(time);
+  (temperature as number[]).fill(1);
+ });
+ assert.deepEqual(result,expected);
+ assert.equal(times.length,1+2*result.solver.acceptedSteps);
+ assert.equal(times.at(-1),source.exposureS);
+ assert.ok(times.slice(1).every((t,i)=>t>times[i]));
+});
+
+test('attempt budgets preserve old configurations and reject invalid or exhausted limits',()=>{
+ const source={...beam,exposureS:.001},legacy=config();
+ assert.equal(legacy.maxAdaptiveAttempts,undefined);
+ const expected=simulateCoupledTarget(source,legacy);
+ assert.deepEqual(simulateCoupledTarget(source,{...legacy,maxAdaptiveAttempts:50000}).history,expected.history);
+ assert.throws(()=>simulateCoupledTarget(source,{...legacy,maxAdaptiveAttempts:1}),/1 adaptive-attempt budget/);
+ for(const value of [null,0,-1,1.5,Infinity,1000001])
+  assert.throws(()=>simulateCoupledTarget(source,{...legacy,maxAdaptiveAttempts:value} as CoupledTargetConfig),/attempt budget/);
 });
 
 test('beam-off release converges to independent exponential without artificial heat coupling',()=>{
