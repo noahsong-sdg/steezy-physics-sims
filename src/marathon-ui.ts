@@ -1,4 +1,5 @@
 import {setupTargetEngineeringReference} from './target-engineering-ui.js';
+import {setupModelScope} from './model-scope-ui.js';
 import targetEngineeringReference from '../web-assets/marathon-reference/target-engineering.json' with {type:'json'};
 import {setupFusionLaboratory,type FusionLaboratoryOptions} from './fusion-ui.js';
 import {setupTargetExposure} from './target-exposure-ui.js';
@@ -36,6 +37,7 @@ export function setupMarathonModels({active=true,coalesceInputs=false,onState=()
  const targetHost=document.createElement('div'),neutronHost=document.createElement('div');
  targetHost.id='coupled-target';neutronHost.id='neutron-transport';
  node('target-exposure').before(targetHost);initial.after(neutronHost);
+ setupModelScope(targetHost);
  const neutrons=setupNeutronTransport(neutronHost,{active,deferWhenClosed:true});
  const target=setupCoupledTarget(targetHost,{
   active,deferReferences:true,
