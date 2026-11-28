@@ -1,4 +1,5 @@
 import test from 'node:test';
+import * as T from 'three';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {JSDOM} from 'jsdom';
@@ -39,6 +40,9 @@ test('every pickable surface has an explicit component or layer identity',()=>{
  for(const [i,meshes] of model.layerMeshes.entries())for(const mesh of meshes)assert.equal(model.layerIds.get(mesh),TRISO_LAYERS[i].id);
  model.view('assembly',false,true);
  const shield=model.groups.get('shield')!;
- const shell=shield.children[0] as import('three').Mesh<import('three').CylinderGeometry>;
- assert.equal(shell.geometry.parameters.thetaStart,Math.PI);
+ model.root.updateMatrixWorld(true);
+ const ray=new T.Raycaster(new T.Vector3(4,3,0),new T.Vector3(-.8,-.6,0),0,5);
+ assert.equal(ray.intersectObjects(shield.children.filter(child=>child.visible)).length,0,'The inspection side must expose the interior.');
+ model.view('assembly',false,false);
+ assert.ok(ray.intersectObjects(shield.children.filter(child=>child.visible)).length>0,'The closed cover must block the same sightline.');
 });
