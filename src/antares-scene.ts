@@ -1,0 +1,150 @@
+import * as T from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {TRISO_LAYERS,flowFrame,type TrisoLayerId} from './antares-learning.js';
+import type {AntaresComponentId} from './antares-lessons.js';
+import {buildSicSnapshots,type SicSnapshots} from './antares-atoms.js';
+export type AntaresView='assembly'|'particle'|'atoms';
+export function fitAntaresCamera(bounds:T.Box3,aspect:number,mode:AntaresView){
+ if(bounds.isEmpty()||!Number.isFinite(aspect)||aspect<=0)throw new RangeError('Visible bounds and a positive aspect ratio are required.');
+ const target=bounds.getCenter(new T.Vector3()),direction=(mode==='assembly'?new T.Vector3(7,5,-8):new T.Vector3(3.4,2.1,4.2)).normalize();
+ const right=new T.Vector3().crossVectors(new T.Vector3(0,1,0),direction).normalize();
+ const up=new T.Vector3().crossVectors(direction,right).normalize();
+ const tanY=Math.tan(T.MathUtils.degToRad(19)),tanX=tanY*aspect;
+ let distance=0;
+ for(const x of [bounds.min.x,bounds.max.x])for(const y of [bounds.min.y,bounds.max.y])for(const z of [bounds.min.z,bounds.max.z]){
+  const offset=new T.Vector3(x,y,z).sub(target),depth=offset.dot(direction);
+  distance=Math.max(distance,depth+Math.abs(offset.dot(right))/tanX,depth+Math.abs(offset.dot(up))/tanY);
+ }
+ return {target,position:target.clone().addScaledVector(direction,distance*1.1)};
+}
+/** Drawing coordinates are illustrative. They do not specify reactor dimensions. */
+export function buildAntaresAssembly(){
+ const root=new T.Group(),groups=new Map<AntaresComponentId,T.Group>(),picks:T.Mesh<T.BufferGeometry,T.MeshStandardMaterial>[]=[];
+ const componentIds=new Map<T.Object3D,AntaresComponentId>(),layerIds=new Map<T.Object3D,TrisoLayerId>();
+ const finishes={metal:0x8b9693,graphite:0x44494b,copper:0xbd8655,gold:0xc6a969,dark:0x273639};
+ function part(id:AntaresComponentId,g:T.BufferGeometry,color:number,p:[number,number,number]){
+  let group=groups.get(id);if(!group){group=new T.Group();groups.set(id,group);root.add(group);}
+  const mesh=new T.Mesh(g,new T.MeshStandardMaterial({color,roughness:.5,metalness:.45}));
+  mesh.position.set(...p);componentIds.set(mesh,id);group.add(mesh);picks.push(mesh);return mesh;
+ }
+ const shell=part('shield',new T.CylinderGeometry(1.45,1.45,3.9,64,1,true,Math.PI,Math.PI*1.4),finishes.metal,[0,0,0]);
+ shell.rotation.x=Math.PI/2;
+ part('shield',new T.BoxGeometry(3.4,.22,4.5),finishes.dark,[0,-1.65,0]);
+ for(let x=-2;x<=2;x++)for(let y=-2;y<=2;y++)if(x*x+y*y<6){
+  const fuel=part('core',new T.CylinderGeometry(.22,.22,2.6,6),finishes.graphite,[x*.43,y*.43,0]);fuel.rotation.x=Math.PI/2;
+  const pipe=part('pipes',new T.CylinderGeometry(.035,.035,4.3,12),finishes.gold,[x*.43+.12,y*.43, .7]);pipe.rotation.x=Math.PI/2;
+ }
+ for(let i=0;i<6;i++){
+  const angle=i*Math.PI/3;
+  const drum=part('drums',new T.CylinderGeometry(.16,.16,2.8,24),finishes.copper,[1.15*Math.cos(angle),1.15*Math.sin(angle),0]);drum.rotation.x=Math.PI/2;
+ }
+ for(let i=0;i<10;i++)part('exchanger',new T.BoxGeometry(2.5,2.5,.035),finishes.metal,[0,0,2.35+i*.09]);
+ for(const [x,z] of [[3,1.7],[3,3.2]]){
+  const machine=part('cycle',new T.CylinderGeometry(.5,.5,.9,32),finishes.metal,[x,0,z]);machine.rotation.z=Math.PI/2;
+ }
+ for(const z of [1.7,3.2])part('cycle',new T.BoxGeometry(1.7,.12,.12),finishes.copper,[1.95,0,z]);
+ part('power',new T.BoxGeometry(1.2,1.7,1.1),finishes.dark,[3,-.1,-1]);
+ const particle=new T.Group();root.add(particle);particle.visible=false;
+ const layerMeshes:T.Mesh<T.BufferGeometry,T.MeshStandardMaterial>[][]=[];
+ const colors=[0xbd8655,0x57595a,0x303b3d,0xc5b781,0x354347];
+ // Non-overlapping spherical shells expose a common open sector.
+ for(let i=0;i<5;i++){
+  const outer=.6+i*.23,inner=i===0?0:.6+(i-1)*.23;
+  const shape=new T.SphereGeometry(outer,48,32,Math.PI,Math.PI*1.5);
+  const mesh=new T.Mesh(shape,new T.MeshStandardMaterial({color:colors[i],side:T.DoubleSide,roughness:.7}));
+  layerIds.set(mesh,TRISO_LAYERS[i].id);particle.add(mesh);layerMeshes.push([mesh]);
+  if(inner>0){
+   for(const phi of [Math.PI,Math.PI*2.5]){
+    const points:number[]=[];
+    const point=(r:number,theta:number)=>[-r*Math.cos(phi)*Math.sin(theta),r*Math.cos(theta),r*Math.sin(phi)*Math.sin(theta)];
+    for(let j=0;j<32;j++){
+     const a=j*Math.PI/32,b=(j+1)*Math.PI/32;
+     const vertices=[point(inner,a),point(outer,a),point(outer,b),point(inner,a),point(outer,b),point(inner,b)];
+     for(const vertex of vertices)points.push(...vertex);
+    }
+    const faceGeometry=new T.BufferGeometry();faceGeometry.setAttribute('position',new T.Float32BufferAttribute(points,3));faceGeometry.computeVertexNormals();
+    const face=new T.Mesh(faceGeometry,mesh.material);layerIds.set(face,TRISO_LAYERS[i].id);particle.add(face);layerMeshes[i].push(face);
+   }
+  }
+ }
+ function select(id:AntaresComponentId){
+  for(const mesh of picks){mesh.material.emissive.setHex(componentIds.get(mesh)===id?0x614321:0);mesh.material.emissiveIntensity=.3;}
+ }
+ function view(mode:AntaresView,exploded:boolean,cutaway:boolean){
+  for(const [id,group] of groups){group.visible=mode==='assembly';group.position.x=exploded?(['shield','drums','core','pipes','exchanger','cycle','power'].indexOf(id)-2)*.55:0;}
+  shell.visible=cutaway;particle.visible=mode==='particle';
+  // Closed inspection uses a second shell, rather than filling the cutaway with a false window.
+  cover.visible=mode==='assembly'&&!cutaway;
+  if(mode!=='assembly')flow.visible=false;
+ }
+ const cover=part('shield',new T.CylinderGeometry(1.45,1.45,3.9,64,1,true),finishes.metal,[0,0,0]);cover.rotation.x=Math.PI/2;cover.visible=false;
+ const flow=new T.Group();root.add(flow);flow.visible=false;
+ const dot=new T.Mesh(new T.SphereGeometry(.075,12,8),new T.MeshBasicMaterial({color:0xe4b679}));flow.add(dot);
+ const route=new T.Line(new T.BufferGeometry(),new T.LineDashedMaterial({color:0xe4b679,dashSize:.12,gapSize:.09}));flow.add(route);
+ const flowAnchors:[AntaresComponentId,T.Vector3][]=[['core',new T.Vector3(0,0,-1)],['pipes',new T.Vector3(.7,.4,.9)],['exchanger',new T.Vector3(0,0,2.7)],['cycle',new T.Vector3(3,0,2.5)],['power',new T.Vector3(3,0,-1)]];
+ function showFlow(progress:number,enabled:boolean){
+  flow.visible=enabled;if(!enabled)return;
+  const frame=flowFrame(progress),positions=flowAnchors.map(([id,p])=>p.clone().add(groups.get(id)!.position));
+  route.geometry.setFromPoints(positions);route.computeLineDistances();
+  const start=positions[Math.max(0,frame.index-1)],end=positions[frame.index];
+  dot.position.copy(start).lerp(end,frame.local);select(frame.id);
+ }
+ function selectLayer(id:TrisoLayerId){
+  for(let i=0;i<TRISO_LAYERS.length;i++)for(const mesh of layerMeshes[i]){
+   mesh.material.emissive.setHex(TRISO_LAYERS[i].id===id?0x7a5c2d:0);mesh.material.emissiveIntensity=.35;
+  }
+ }
+ return {root,groups,picks,particle,layerMeshes,componentIds,layerIds,select,selectLayer,showFlow,view};
+}
+export function createAntaresScene(canvas:HTMLCanvasElement,onSelect:(id:AntaresComponentId)=>void,onLayer:(id:TrisoLayerId)=>void){
+ const renderer=new T.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+ renderer.setClearColor(0x172124);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;
+ const scene=new T.Scene(),camera=new T.PerspectiveCamera(38,1,.1,100),model=buildAntaresAssembly();scene.add(model.root);
+ camera.position.set(7,5,-8);const controls=new OrbitControls(camera,canvas);controls.target.set(.6,0,.6);controls.enableDamping=true;
+ scene.add(new T.HemisphereLight(0xfff1d5,0x344e59,3));const light=new T.DirectionalLight(0xffedd0,4);light.position.set(-3,6,4);scene.add(light);
+ const ray=new T.Raycaster(),pointer=new T.Vector2();let down:[number,number]=[0,0];
+ canvas.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];});
+ canvas.addEventListener('pointerup',e=>{
+  if(currentView==='atoms')return;
+  if(Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)return;
+  const r=canvas.getBoundingClientRect();pointer.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);
+  ray.setFromCamera(pointer,camera);
+  if(model.particle.visible){const hit=ray.intersectObjects(model.layerMeshes.flat())[0];const layer=hit?model.layerIds.get(hit.object):undefined;if(layer)onLayer(layer);return;}
+  const hit=ray.intersectObjects(model.picks).find(h=>h.object.parent?.visible&&h.object.visible);
+  const id=hit?model.componentIds.get(hit.object):undefined;if(id)onSelect(id);
+ });
+ canvas.addEventListener('keydown',e=>{
+  if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','-'].includes(e.key)){
+   e.preventDefault();const d=camera.position.clone().sub(controls.target);
+   if(e.key==='+'||e.key==='-')d.multiplyScalar(e.key==='+'?.9:1.1);
+   else d.applyAxisAngle(new T.Vector3(e.key==='ArrowUp'||e.key==='ArrowDown'?1:0,e.key==='ArrowLeft'||e.key==='ArrowRight'?1:0,0),e.key==='ArrowLeft'||e.key==='ArrowUp'?.1:-.1);
+   camera.position.copy(controls.target).add(d);
+  }
+ });
+ const resize=new ResizeObserver(()=>{const r=canvas.getBoundingClientRect();renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix();home();});resize.observe(canvas);
+ let onFrame:((time:number)=>void)|undefined;
+ renderer.setAnimationLoop(time=>{onFrame?.(time);controls.update();renderer.render(scene,camera);});
+ let currentView:AntaresView='assembly';
+ let atoms:ReturnType<typeof buildSicSnapshots>|undefined;
+ function home(){
+  const bounds=new T.Box3();
+  if(currentView==='atoms'&&atoms)bounds.setFromObject(atoms.root);
+  else if(currentView==='particle')bounds.setFromObject(model.particle);
+  else for(const group of model.groups.values())bounds.union(new T.Box3().setFromObject(group));
+  const fit=fitAntaresCamera(bounds,camera.aspect,currentView);camera.position.copy(fit.position);controls.target.copy(fit.target);controls.update();
+ }
+
+ return {...model,home,setAtomicData(data:SicSnapshots){
+  const replacement=buildSicSnapshots(data);
+  if(atoms){scene.remove(atoms.root);atoms.dispose();}
+  atoms=replacement;atoms.root.visible=currentView==='atoms';scene.add(atoms.root);
+  if(currentView==='atoms')home();
+ },atomicFrame(index:number){atoms?.frame(index);},onFrame(callback:(time:number)=>void){onFrame=callback;},project(id:AntaresComponentId){
+  const group=model.groups.get(id)!;
+  const box=new T.Box3().setFromObject(group),point=box.getCenter(new T.Vector3()).project(camera);
+  return {x:(point.x+1)/2,y:(1-point.y)/2,visible:group.visible&&point.z>=-1&&point.z<=1};
+ },view(mode:AntaresView,exploded:boolean,cutaway:boolean){
+  model.view(mode,exploded,cutaway);currentView=mode;home();
+  if(atoms)atoms.root.visible=mode==='atoms';
+ }};
+}
