@@ -1,3 +1,4 @@
+import {mountThermalLesson} from './antares-thermal-ui.js';
 import {mountVacancyLesson} from './antares-vacancies-ui.js';
 import './antares.css';
 import {ANTARES_LABELS,TRISO_LAYERS,flowFrame,learningNeighbor,type TrisoLayerId} from './antares-learning.js';
@@ -149,6 +150,7 @@ async function loadPilot(record:AtomicRecord){
 }
 for(const button of document.querySelectorAll<HTMLButtonElement>('[data-atomic-record]'))button.addEventListener('click',()=>void loadPilot(button.dataset.atomicRecord as AtomicRecord));
 void loadPilot('original');
+mountThermalLesson(element('thermal-host'));
 mountAcceleratorLesson();
 void mountTransportLesson();
 mountVacancyLesson();
@@ -159,6 +161,7 @@ window.setInterval(()=>{
  lastAtomicTime+=steps*120;showAtomicFrame(Math.min(atomicIndex+steps,pilot.frames.length-1));
  if(atomicIndex===pilot.frames.length-1){atomicPlaying=false;updateAtomicPlayback();}
 },120);
+let previousLeaders='';
 scene?.onFrame(time=>{
  if(!scene)return;
  if(playing){
@@ -166,14 +169,15 @@ scene?.onFrame(time=>{
   if(progress===1)playing=false;updateFlow();
  }
  lastTime=time;
- const leaders:string[]=[];
+ const leaders:string[]=[],compactLabels=matchMedia('(max-width:800px)').matches;
  for(const button of document.querySelectorAll<HTMLButtonElement>('[data-label]')){
   const id=button.dataset.label as AntaresComponentId;
-  const point=scene.project(id),label=ANTARES_LABELS[id];
-  button.hidden=!point.visible||point.x<0||point.x>1||point.y<0||point.y>1;
+  const point=scene.project(id),label=compactLabels?{x:.5,y:.08}:ANTARES_LABELS[id];
+  button.hidden=(compactLabels&&id!==selected)||!point.visible||point.x<0||point.x>1||point.y<0||point.y>1;
   button.style.left=`${label.x*100}%`;button.style.top=`${label.y*100}%`;
   if(!button.hidden)leaders.push(`<path d="M${label.x*1000} ${label.y*1000}L${point.x*1000} ${point.y*1000}"/><circle cx="${point.x*1000}" cy="${point.y*1000}" r="3"/>`);
   button.classList.toggle('is-selected',button.dataset.label===selected);
  }
- document.getElementById('label-leaders')!.innerHTML=leaders.join('');
+ const markup=leaders.join('');
+ if(markup!==previousLeaders){document.getElementById('label-leaders')!.innerHTML=markup;previousLeaders=markup;}
 });
