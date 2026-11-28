@@ -135,22 +135,36 @@ export function createAntaresScene(canvas:HTMLCanvasElement,onSelect:(id:Antares
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(38,1,.1,100),model=buildAntaresAssembly();scene.add(model.root);
  camera.position.set(7,5,-8);const controls=new OrbitControls(camera,canvas);controls.target.set(.6,0,.6);controls.enableDamping=true;
  // Broad studio reflections reveal curvature without washing out the cavities.
- const pmrem=new T.PMREMGenerator(renderer),studio=new T.Scene();
- studio.background=new T.Color(0x08090b);
- const panels:T.Mesh<T.PlaneGeometry,T.MeshBasicMaterial>[]=[];
- function softbox(color:number,intensity:number,width:number,height:number,position:[number,number,number]){
-  const panel=new T.Mesh(new T.PlaneGeometry(width,height),new T.MeshBasicMaterial({color,side:T.DoubleSide}));
-  panel.material.color.multiplyScalar(intensity);panel.position.set(...position);panel.lookAt(0,0,0);studio.add(panel);panels.push(panel);
+ function studioEnvironment(){
+  const pmrem=new T.PMREMGenerator(renderer),studio=new T.Scene();
+  studio.background=new T.Color(0x08090b);
+  const panels:T.Mesh<T.PlaneGeometry,T.MeshBasicMaterial>[]=[];
+  function softbox(color:number,intensity:number,width:number,height:number,position:[number,number,number]){
+   const panel=new T.Mesh(new T.PlaneGeometry(width,height),new T.MeshBasicMaterial({color,side:T.DoubleSide}));
+   panel.material.color.multiplyScalar(intensity);panel.position.set(...position);panel.lookAt(0,0,0);studio.add(panel);panels.push(panel);
+  }
+  softbox(0xe9f2ff,5,1.5,8,[-4,4,-3]);
+  softbox(0xffffff,4,2,7,[4,5,2]);
+  softbox(0xffae62,2,2,5,[1,-3,-4]);
+  const target=pmrem.fromScene(studio,.035);
+  for(const panel of panels){panel.geometry.dispose();panel.material.dispose();}pmrem.dispose();
+  return target;
  }
- softbox(0xe9f2ff,5,1.5,8,[-4,4,-3]);
- softbox(0xffffff,4,2,7,[4,5,2]);
- softbox(0xffae62,2,2,5,[1,-3,-4]);
- const environment=pmrem.fromScene(studio,.035);scene.environment=environment.texture;scene.environmentIntensity=1;
- for(const panel of panels){panel.geometry.dispose();panel.material.dispose();}pmrem.dispose();
+ let environment=studioEnvironment();scene.environment=environment.texture;scene.environmentIntensity=1;
  scene.add(new T.HemisphereLight(0xe9f1ff,0x17120e,.4));
  const rim=new T.DirectionalLight(0xeaf2ff,2.5);rim.position.set(-3,5,-4);scene.add(rim);
  const warm=new T.DirectionalLight(0xffb66c,.7);warm.position.set(4,-1,3);scene.add(warm);
  const key=new T.DirectionalLight(0xffffff,1.2);key.position.set(2,6,4);scene.add(key);
+ let dirty=true;
+ // Release old GL handles before Three installs its restored resource caches.
+ canvas.addEventListener('webglcontextlost',()=>{environment.dispose();});
+ canvas.addEventListener('webglcontextrestored',()=>{
+  renderer.setClearColor(0x08090b);
+  const previous=environment;environment=studioEnvironment();scene.environment=environment.texture;
+  const size=renderer.getSize(new T.Vector2());renderer.setViewport(0,0,size.x,size.y);
+  previous.dispose();dirty=true;
+ });
+ controls.addEventListener('change',()=>{dirty=true;});
  const centers=new Map([...model.groups].map(([id,group])=>[id,new T.Box3().setFromObject(group).getCenter(new T.Vector3())]));
  const ray=new T.Raycaster(),pointer=new T.Vector2();let down:[number,number]=[0,0];
  canvas.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];});
@@ -173,10 +187,12 @@ export function createAntaresScene(canvas:HTMLCanvasElement,onSelect:(id:Antares
  });
  const resize=new ResizeObserver(()=>{const r=canvas.getBoundingClientRect();renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix();home();});resize.observe(canvas);
  let onFrame:((time:number)=>void)|undefined;
- renderer.setAnimationLoop(time=>{onFrame?.(time);controls.update();renderer.render(scene,camera);});
+ // Playback and damping still advance each frame. Only changed scenes need GPU work.
+ renderer.setAnimationLoop(time=>{onFrame?.(time);controls.update();if(dirty){dirty=false;renderer.render(scene,camera);}});
  let currentView:AntaresView='assembly',lastExploded=false;
  let atoms:ReturnType<typeof buildSicSnapshots>|undefined;
  function home(){
+  dirty=true;
   const bounds=new T.Box3();
   if(currentView==='atoms'&&atoms)bounds.setFromObject(atoms.root);
   else if(currentView==='particle')bounds.setFromObject(model.particle);
@@ -184,17 +200,21 @@ export function createAntaresScene(canvas:HTMLCanvasElement,onSelect:(id:Antares
   const fit=fitAntaresCamera(bounds,camera.aspect,currentView);camera.position.copy(fit.position);controls.target.copy(fit.target);controls.update();
  }
 
- return {...model,home,setAtomicData(data:SicSnapshots){
+ return {...model,home,select(id:AntaresComponentId){model.select(id);dirty=true;},
+ selectLayer(id:TrisoLayerId){model.selectLayer(id);dirty=true;},
+ showFlow(progress:number,enabled:boolean){model.showFlow(progress,enabled);dirty=true;},
+ setAtomicData(data:SicSnapshots){
+  dirty=true;
   const replacement=buildSicSnapshots(data);
   if(atoms){scene.remove(atoms.root);atoms.dispose();}
   atoms=replacement;atoms.root.visible=currentView==='atoms';scene.add(atoms.root);
   if(currentView==='atoms')home();
- },atomicFrame(index:number){atoms?.frame(index);},onFrame(callback:(time:number)=>void){onFrame=callback;},project(id:AntaresComponentId){
+ },atomicFrame(index:number){atoms?.frame(index);dirty=true;},onFrame(callback:(time:number)=>void){onFrame=callback;},project(id:AntaresComponentId){
   const group=model.groups.get(id)!;
   const point=group.localToWorld(centers.get(id)!.clone()).project(camera);
   return {x:(point.x+1)/2,y:(1-point.y)/2,visible:group.visible&&point.z>=-1&&point.z<=1};
  },view(mode:AntaresView,exploded:boolean,cutaway:boolean){
-  const reframe=mode!==currentView||exploded!==lastExploded;
+  dirty=true;const reframe=mode!==currentView||exploded!==lastExploded;
   model.view(mode,exploded,cutaway);currentView=mode;lastExploded=exploded;if(reframe)home();
   if(atoms)atoms.root.visible=mode==='atoms';
  }};
