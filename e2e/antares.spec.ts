@@ -754,3 +754,40 @@ test('vacancy comparison links raw evidence and both complete calculations',asyn
  await expect(page.locator('#atomic-status')).toContainText('863 atoms');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
+
+test('component inspection preserves the learner camera and reset remains explicit',async({page})=>{
+ await page.goto('/antares.html');
+ await expect(page.locator('#graphics-status')).toContainText('Drag to orbit');
+ const leaders=page.locator('#label-leaders');
+ await expect(leaders.locator('path').first()).toBeAttached();
+ const initial=await leaders.innerHTML();
+ await page.locator('#antares-scene').focus();
+ for(let i=0;i<5;i++)await page.keyboard.press('ArrowLeft');
+ await expect.poll(()=>leaders.innerHTML()).not.toBe(initial);
+ // Let control damping settle before comparing the projected component anchors.
+ await page.waitForTimeout(700);
+ const inspected=await leaders.innerHTML();
+ await page.locator('[data-component="core"]').click();
+ await page.waitForTimeout(100);
+ expect(await leaders.innerHTML()).toBe(inspected);
+ await page.getByRole('button',{name:'Reset view',exact:true}).click();
+ await expect.poll(()=>leaders.innerHTML()).not.toBe(inspected);
+});
+
+test('thermal decision links material margin to an ideal work bound',async({page})=>{
+ await page.goto('/antares.html');
+ await expect(page.locator('#thermal-result')).toContainText('Margin: 200.0 K');
+ await page.locator('#thermal-predict').selectOption('cooler');
+ await expect(page.locator('#thermal-feedback')).toContainText('margin falls');
+ await page.locator('#thermal-hot').fill('1100');await page.locator('#thermal-hot').dispatchEvent('input');
+ await expect(page.locator('#thermal-result')).toContainText('illustrative limit exceeded');
+ await expect(page.locator('#thermal-fuel-svg')).toHaveText('1200.0 K');
+ await page.locator('#thermal-hot').fill('900');await page.locator('#thermal-hot').dispatchEvent('input');
+ await page.locator('#thermal-k').fill('100');await page.locator('#thermal-k').dispatchEvent('input');
+ await expect(page.locator('#thermal-result')).toContainText('Margin: 150.0 K');
+ await expect(page.locator('#thermal-work-svg')).toHaveText('Work ≤ 33.33 kW');
+ await page.locator('#thermal-transfer').selectOption('drop');
+ await expect(page.locator('#thermal-transfer-feedback')).toContainText('Correct');
+ await page.locator('#thermal-tradeoff').screenshot({path:`output/antares/thermal-${test.info().project.name}.png`});
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});

@@ -1,0 +1,51 @@
+import {thermalCase} from './antares-thermal.js';
+
+export function mountThermalLesson(host:HTMLElement){
+ const section=document.createElement('section');section.className='thermal-lesson';section.id='thermal-tradeoff';
+ section.innerHTML=`<p class="eyebrow">Engineering / A competing decision</p><h2>More possible work. Less temperature margin.</h2>
+ <p>Raise an engine’s hot-side temperature. Predict what happens to its ideal work bound and the temperature of the material upstream.</p>
+ <p>This assumed system is not an Antares or TRISO design. A steady slab transfers 50 kW to a reversible engine. The sink stays at 300 K.</p>
+ <label for="thermal-predict">At fixed conductivity, increasing hot-side temperature will…</label>
+ <select id="thermal-predict"><option value="">Choose a prediction</option><option value="both">Increase the work bound and reduce temperature margin</option><option value="cooler">Increase the work bound and increase temperature margin</option><option value="same">Leave both unchanged</option></select>
+ <p id="thermal-feedback" role="status">Choose a prediction, then inspect the model.</p>
+ <label for="thermal-k">Assumed conductivity <output id="thermal-k-value"></output></label>
+ <input id="thermal-k" type="range" min="10" max="100" step="1" value="50">
+ <label for="thermal-hot">Engine hot-side temperature <output id="thermal-hot-value"></output></label>
+ <input id="thermal-hot" type="range" min="500" max="1100" step="10" value="800">
+ <div class="thermal-diagram"><svg viewBox="0 0 720 240" role="img" aria-labelledby="thermal-diagram-title thermal-diagram-desc" style="width:100%;height:auto">
+ <title id="thermal-diagram-title">Heat path and ideal energy balance</title><desc id="thermal-diagram-desc"></desc>
+ <defs><marker id="thermal-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#f1bc73"/></marker></defs>
+ <g fill="none" stroke="#f1bc73" stroke-width="3" marker-end="url(#thermal-arrow)"><path d="M135 85H240"/><path d="M365 85H460"/><path d="M570 75H690"/><path d="M515 110V175"/></g>
+ <g fill="#202226" stroke="#818893"><rect x="10" y="45" width="125" height="80" rx="8"/><rect x="240" y="45" width="125" height="80" rx="8"/><rect x="460" y="45" width="110" height="80" rx="8"/><rect x="455" y="180" width="120" height="45" rx="8"/></g>
+ <g fill="#f1eee6" font-size="15" text-anchor="middle"><text x="72" y="70">Hot material</text><text id="thermal-fuel-svg" x="72" y="100"></text><text x="302" y="70">Slab · 10 mm</text><text id="thermal-drop-svg" x="302" y="100"></text><text x="515" y="70">Ideal engine</text><text id="thermal-hot-svg" x="515" y="100"></text><text x="515" y="208">Sink · 300 K</text><text x="187" y="65">50 kW</text><text x="412" y="65">50 kW</text><text id="thermal-work-svg" x="635" y="45"></text><text id="thermal-reject-svg" x="620" y="155"></text></g></svg></div>
+ <ol class="thermal-mobile-path" aria-label="Calculated heat path"><li>Hot material <strong id="thermal-mobile-fuel"></strong></li><li>↓ 50 kW through the slab <strong id="thermal-mobile-drop"></strong></li><li>Engine hot side <strong id="thermal-mobile-hot"></strong></li><li>Useful work bound <strong id="thermal-mobile-work"></strong></li><li>Heat to the 300 K sink <strong id="thermal-mobile-reject"></strong></li></ol>
+ <p id="thermal-result" aria-live="polite"></p>
+ <p>Assumed slab area: 0.1 m². Illustrative material limit: 1100 K. Arrows show energy paths; arrow widths do not encode power.</p>
+ <details><summary>Inspect the equations and boundaries</summary><p>ΔT = QL/(κA). T(material) = T(hot side) + ΔT. Margin = 1100 K − T(material).</p><p>η ≤ 1 − T(sink)/T(hot side). Maximum work = Qη. Minimum rejected heat = Q − maximum work.</p><p>The work value is a reversible upper bound, not a cycle prediction. Real losses reduce work and increase rejected heat.</p><p>This model omits contact resistance, radiation, temperature-dependent properties, and heat-pipe limits. Finite MD records cannot supply qualified bulk conductivity here.</p></details>
+ <label for="thermal-transfer">Transfer question: only conductivity doubles. Which result changes?</label>
+ <select id="thermal-transfer"><option value="">Choose an answer</option><option value="drop">The slab temperature drop halves; the ideal work bound stays fixed</option><option value="work">The ideal work bound doubles</option><option value="heat">Heat input halves</option></select><p id="thermal-transfer-feedback" role="status"></p>`;
+ host.append(section);
+ const get=<E extends HTMLElement>(id:string)=>section.querySelector<E>(`#${id}`)!;
+ const k=get<HTMLInputElement>('thermal-k'),hot=get<HTMLInputElement>('thermal-hot');
+ const put=(id:string,text:string)=>{get(id).textContent=text;};
+ const draw=()=>{
+  const r=thermalCase(Number(k.value),Number(hot.value)),work=r.workBoundW/1000,rejected=r.rejectedMinimumW/1000;
+  put('thermal-k-value',`${k.value} W/(m K)`);put('thermal-hot-value',`${hot.value} K`);
+  put('thermal-fuel-svg',`${r.fuelK.toFixed(1)} K`);put('thermal-drop-svg',`Drop ${r.dropK.toFixed(1)} K`);put('thermal-hot-svg',`${hot.value} K`);
+  put('thermal-work-svg',`Work ≤ ${work.toFixed(2)} kW`);put('thermal-reject-svg',`Reject ≥ ${rejected.toFixed(2)} kW`);
+  put('thermal-mobile-fuel',`${r.fuelK.toFixed(1)} K`);put('thermal-mobile-drop',`${r.dropK.toFixed(1)} K drop`);put('thermal-mobile-hot',`${hot.value} K`);
+  put('thermal-mobile-work',`≤ ${work.toFixed(2)} kW`);put('thermal-mobile-reject',`≥ ${rejected.toFixed(2)} kW`);
+  put('thermal-result',`Material temperature: ${r.fuelK.toFixed(1)} K. Margin: ${r.marginK.toFixed(1)} K${r.marginK<0?' — illustrative limit exceeded':''}. Ideal work bound: ${work.toFixed(2)} kW. Energy balance: ${work.toFixed(2)} + ${rejected.toFixed(2)} = 50.00 kW.`);
+  put('thermal-diagram-desc',`50 kW crosses the slab with a ${r.dropK.toFixed(1)} K temperature drop. Material temperature is ${r.fuelK.toFixed(1)} K. The reversible engine produces at most ${work.toFixed(2)} kW of work and rejects at least ${rejected.toFixed(2)} kW.`);
+ };
+ k.addEventListener('input',draw);hot.addEventListener('input',draw);
+ get<HTMLSelectElement>('thermal-predict').addEventListener('change',event=>{
+  const choice=(event.target as HTMLSelectElement).value;
+  put('thermal-feedback',choice?`${choice==='both'?'Correct.':'Reconsider the two boundaries.'} At fixed conductivity and heat load, the slab drop stays fixed. Raising the hot side raises material temperature. The work bound rises while margin falls.`:'Choose a prediction, then inspect the model.');
+ });
+ get<HTMLSelectElement>('thermal-transfer').addEventListener('change',event=>{
+  const choice=(event.target as HTMLSelectElement).value;
+  put('thermal-transfer-feedback',choice?`${choice==='drop'?'Correct.':'Check which equation contains conductivity.'} Doubling κ halves QL/(κA). Fixed engine and sink temperatures leave the Carnot bound unchanged. Try 20 and 40 W/(m K).`:'');
+ });
+ draw();
+}

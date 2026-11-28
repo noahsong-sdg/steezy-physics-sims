@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {TRISO_LAYERS,flowFrame,type TrisoLayerId} from './antares-learning.js';
 import type {AntaresComponentId} from './antares-lessons.js';
@@ -21,15 +22,17 @@ export function fitAntaresCamera(bounds:T.Box3,aspect:number,mode:AntaresView){
 export function buildAntaresAssembly(){
  const root=new T.Group(),groups=new Map<AntaresComponentId,T.Group>(),picks:T.Mesh<T.BufferGeometry,T.MeshStandardMaterial>[]=[];
  const componentIds=new Map<T.Object3D,AntaresComponentId>(),layerIds=new Map<T.Object3D,TrisoLayerId>();
- const finishes={metal:0x8b9693,graphite:0x44494b,copper:0xbd8655,gold:0xc6a969,dark:0x273639};
+ const finishes={metal:0xb9bec3,graphite:0x343638,copper:0xa56b3e,gold:0xc6a969,dark:0x202326};
  function part(id:AntaresComponentId,g:T.BufferGeometry,color:number,p:[number,number,number]){
   let group=groups.get(id);if(!group){group=new T.Group();groups.set(id,group);root.add(group);}
-  const mesh=new T.Mesh(g,new T.MeshStandardMaterial({color,roughness:.5,metalness:.45}));
+  const mesh=new T.Mesh(g,new T.MeshStandardMaterial({color,roughness:color===finishes.graphite?.85:color===finishes.dark?.42:.28,metalness:color===finishes.graphite?.05:.92,side:T.DoubleSide}));
   mesh.position.set(...p);componentIds.set(mesh,id);group.add(mesh);picks.push(mesh);return mesh;
  }
- const shell=part('shield',new T.CylinderGeometry(1.45,1.45,3.9,64,1,true,Math.PI,Math.PI*1.4),finishes.metal,[0,0,0]);
- shell.rotation.x=Math.PI/2;
- part('shield',new T.BoxGeometry(3.4,.22,4.5),finishes.dark,[0,-1.65,0]);
+ const shellSection=new T.Shape();
+ shellSection.absarc(0,0,1.45,Math.PI/2,Math.PI*1.9,false);
+ shellSection.absarc(0,0,1.36,Math.PI*1.9,Math.PI/2,true);shellSection.closePath();
+ const shell=part('shield',new T.ExtrudeGeometry(shellSection,{depth:3.9,steps:1,curveSegments:48,bevelEnabled:true,bevelThickness:.012,bevelSize:.012,bevelSegments:2}),finishes.metal,[0,0,-1.95]);
+ part('shield',new RoundedBoxGeometry(3.4,.22,4.5,3,.06),finishes.dark,[0,-1.65,0]);
  for(let x=-2;x<=2;x++)for(let y=-2;y<=2;y++)if(x*x+y*y<6){
   const fuel=part('core',new T.CylinderGeometry(.22,.22,2.6,6),finishes.graphite,[x*.43,y*.43,0]);fuel.rotation.x=Math.PI/2;
   const pipe=part('pipes',new T.CylinderGeometry(.035,.035,4.3,12),finishes.gold,[x*.43+.12,y*.43, .7]);pipe.rotation.x=Math.PI/2;
@@ -38,12 +41,42 @@ export function buildAntaresAssembly(){
   const angle=i*Math.PI/3;
   const drum=part('drums',new T.CylinderGeometry(.16,.16,2.8,24),finishes.copper,[1.15*Math.cos(angle),1.15*Math.sin(angle),0]);drum.rotation.x=Math.PI/2;
  }
- for(let i=0;i<10;i++)part('exchanger',new T.BoxGeometry(2.5,2.5,.035),finishes.metal,[0,0,2.35+i*.09]);
+ for(let i=0;i<10;i++)part('exchanger',new RoundedBoxGeometry(2.5,2.5,.035,2,.012),finishes.metal,[0,0,2.35+i*.09]);
  for(const [x,z] of [[3,1.7],[3,3.2]]){
   const machine=part('cycle',new T.CylinderGeometry(.5,.5,.9,32),finishes.metal,[x,0,z]);machine.rotation.z=Math.PI/2;
  }
  for(const z of [1.7,3.2])part('cycle',new T.BoxGeometry(1.7,.12,.12),finishes.copper,[1.95,0,z]);
- part('power',new T.BoxGeometry(1.2,1.7,1.1),finishes.dark,[3,-.1,-1]);
+ part('power',new RoundedBoxGeometry(1.2,1.7,1.1,3,.06),finishes.dark,[3,-.1,-1]);
+ // Illustrative fabrication interfaces help distinguish the functional assemblies.
+ function ring(id:AntaresComponentId,radius:number,tube:number,z:number,color=finishes.metal){
+  return part(id,new T.TorusGeometry(radius,tube,8,64),color,[0,0,z]);
+ }
+ for(const z of [-1.95,1.95]){
+  ring('shield',1.45,.065,z);
+  for(let i=0;i<16;i++){
+   const angle=i*Math.PI/8;
+   const bolt=part('shield',new T.CylinderGeometry(.045,.045,.065,6),finishes.metal,[1.46*Math.cos(angle),1.46*Math.sin(angle),z]);bolt.rotation.x=Math.PI/2;
+  }
+ }
+ for(const z of [2.3,3.21]){
+  part('exchanger',new T.BoxGeometry(2.65,.1,.11),finishes.dark,[0,1.25,z]);
+  part('exchanger',new T.BoxGeometry(2.65,.1,.11),finishes.dark,[0,-1.25,z]);
+ }
+ for(const x of [-1.13,1.13])for(const y of [-1.13,1.13]){
+  const tie=part('exchanger',new T.CylinderGeometry(.045,.045,1.12,12),finishes.copper,[x,y,2.78]);tie.rotation.x=Math.PI/2;
+ }
+ for(const z of [1.7,3.2]){
+  for(const x of [2.55,3.45]){
+   const flange=part('cycle',new T.CylinderGeometry(.56,.56,.09,48),finishes.metal,[x,0,z]);flange.rotation.z=Math.PI/2;
+   for(let i=0;i<8;i++){
+    const angle=i*Math.PI/4;
+    const bolt=part('cycle',new T.CylinderGeometry(.035,.035,.12,6),finishes.dark,[x,.46*Math.cos(angle),z+.46*Math.sin(angle)]);bolt.rotation.z=Math.PI/2;
+   }
+  }
+ }
+ // A visible return connection relates the two schematic cycle machines.
+ const returnPipe=part('cycle',new T.CylinderGeometry(.09,.09,1.5,20),finishes.copper,[3,0,2.45]);returnPipe.rotation.x=Math.PI/2;
+ for(let i=0;i<7;i++)part('power',new T.BoxGeometry(1.22,.035,.035),finishes.metal,[3,-.6+i*.18,-1.57]);
  const particle=new T.Group();root.add(particle);particle.visible=false;
  const layerMeshes:T.Mesh<T.BufferGeometry,T.MeshStandardMaterial>[][]=[];
  const colors=[0xbd8655,0x57595a,0x303b3d,0xc5b781,0x354347];
@@ -68,7 +101,7 @@ export function buildAntaresAssembly(){
   }
  }
  function select(id:AntaresComponentId){
-  for(const mesh of picks){mesh.material.emissive.setHex(componentIds.get(mesh)===id?0x614321:0);mesh.material.emissiveIntensity=.3;}
+  for(const mesh of picks){mesh.material.emissive.setHex(componentIds.get(mesh)===id?0x614321:0);mesh.material.emissiveIntensity=.09;}
  }
  function view(mode:AntaresView,exploded:boolean,cutaway:boolean){
   for(const [id,group] of groups){group.visible=mode==='assembly';group.position.x=exploded?(['shield','drums','core','pipes','exchanger','cycle','power'].indexOf(id)-2)*.55:0;}
@@ -91,17 +124,34 @@ export function buildAntaresAssembly(){
  }
  function selectLayer(id:TrisoLayerId){
   for(let i=0;i<TRISO_LAYERS.length;i++)for(const mesh of layerMeshes[i]){
-   mesh.material.emissive.setHex(TRISO_LAYERS[i].id===id?0x7a5c2d:0);mesh.material.emissiveIntensity=.35;
+   mesh.material.emissive.setHex(TRISO_LAYERS[i].id===id?0x7a5c2d:0);mesh.material.emissiveIntensity=.12;
   }
  }
  return {root,groups,picks,particle,layerMeshes,componentIds,layerIds,select,selectLayer,showFlow,view};
 }
 export function createAntaresScene(canvas:HTMLCanvasElement,onSelect:(id:AntaresComponentId)=>void,onLayer:(id:TrisoLayerId)=>void){
  const renderer=new T.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));
- renderer.setClearColor(0x172124);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;
+ renderer.setClearColor(0x08090b);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(38,1,.1,100),model=buildAntaresAssembly();scene.add(model.root);
  camera.position.set(7,5,-8);const controls=new OrbitControls(camera,canvas);controls.target.set(.6,0,.6);controls.enableDamping=true;
- scene.add(new T.HemisphereLight(0xfff1d5,0x344e59,3));const light=new T.DirectionalLight(0xffedd0,4);light.position.set(-3,6,4);scene.add(light);
+ // Broad studio reflections reveal curvature without washing out the cavities.
+ const pmrem=new T.PMREMGenerator(renderer),studio=new T.Scene();
+ studio.background=new T.Color(0x08090b);
+ const panels:T.Mesh<T.PlaneGeometry,T.MeshBasicMaterial>[]=[];
+ function softbox(color:number,intensity:number,width:number,height:number,position:[number,number,number]){
+  const panel=new T.Mesh(new T.PlaneGeometry(width,height),new T.MeshBasicMaterial({color,side:T.DoubleSide}));
+  panel.material.color.multiplyScalar(intensity);panel.position.set(...position);panel.lookAt(0,0,0);studio.add(panel);panels.push(panel);
+ }
+ softbox(0xe9f2ff,5,1.5,8,[-4,4,-3]);
+ softbox(0xffffff,4,2,7,[4,5,2]);
+ softbox(0xffae62,2,2,5,[1,-3,-4]);
+ const environment=pmrem.fromScene(studio,.035);scene.environment=environment.texture;scene.environmentIntensity=1;
+ for(const panel of panels){panel.geometry.dispose();panel.material.dispose();}pmrem.dispose();
+ scene.add(new T.HemisphereLight(0xe9f1ff,0x17120e,.4));
+ const rim=new T.DirectionalLight(0xeaf2ff,2.5);rim.position.set(-3,5,-4);scene.add(rim);
+ const warm=new T.DirectionalLight(0xffb66c,.7);warm.position.set(4,-1,3);scene.add(warm);
+ const key=new T.DirectionalLight(0xffffff,1.2);key.position.set(2,6,4);scene.add(key);
+ const centers=new Map([...model.groups].map(([id,group])=>[id,new T.Box3().setFromObject(group).getCenter(new T.Vector3())]));
  const ray=new T.Raycaster(),pointer=new T.Vector2();let down:[number,number]=[0,0];
  canvas.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];});
  canvas.addEventListener('pointerup',e=>{
@@ -124,7 +174,7 @@ export function createAntaresScene(canvas:HTMLCanvasElement,onSelect:(id:Antares
  const resize=new ResizeObserver(()=>{const r=canvas.getBoundingClientRect();renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix();home();});resize.observe(canvas);
  let onFrame:((time:number)=>void)|undefined;
  renderer.setAnimationLoop(time=>{onFrame?.(time);controls.update();renderer.render(scene,camera);});
- let currentView:AntaresView='assembly';
+ let currentView:AntaresView='assembly',lastExploded=false;
  let atoms:ReturnType<typeof buildSicSnapshots>|undefined;
  function home(){
   const bounds=new T.Box3();
@@ -141,10 +191,11 @@ export function createAntaresScene(canvas:HTMLCanvasElement,onSelect:(id:Antares
   if(currentView==='atoms')home();
  },atomicFrame(index:number){atoms?.frame(index);},onFrame(callback:(time:number)=>void){onFrame=callback;},project(id:AntaresComponentId){
   const group=model.groups.get(id)!;
-  const box=new T.Box3().setFromObject(group),point=box.getCenter(new T.Vector3()).project(camera);
+  const point=group.localToWorld(centers.get(id)!.clone()).project(camera);
   return {x:(point.x+1)/2,y:(1-point.y)/2,visible:group.visible&&point.z>=-1&&point.z<=1};
  },view(mode:AntaresView,exploded:boolean,cutaway:boolean){
-  model.view(mode,exploded,cutaway);currentView=mode;home();
+  const reframe=mode!==currentView||exploded!==lastExploded;
+  model.view(mode,exploded,cutaway);currentView=mode;lastExploded=exploded;if(reframe)home();
   if(atoms)atoms.root.visible=mode==='atoms';
  }};
 }
