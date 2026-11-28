@@ -28,6 +28,12 @@ python3 scripts/check-project-evidence.py output/fresh-acceptance-report.json
 
 Use the native scientific Python environment with NumPy and SciPy for target campaigns. Docker is not required. Run scientific cases serially to limit memory.
 
+The plastic structural model uses the [Rust numerical kernel](scientific/rust-engineering/README.md). Build this library before structural tests or clamp campaigns:
+
+```sh
+~/.cargo/bin/cargo +1.100.1 build --release --locked --manifest-path scientific/rust-engineering/Cargo.toml
+```
+
 ```sh
 python scripts/run-target-foundation.py output/fresh-target-campaign --refine-delivered
 python scripts/archive-target-evidence.py output/fresh-target-campaign output/fresh-target-evidence.zip
