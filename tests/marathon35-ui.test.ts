@@ -36,6 +36,20 @@ test('coupled UI requires explicit material mode and preserves the reference mou
  assert.equal(f.ui.referenceHost.contains(reference),true);
 });
 
+test('radiation selection dispatches exact locked coefficients and restores ordinary settings',async t=>{
+ const records:any[]=[];
+ const f=fixture(t,record=>{records.push(record);return new Promise(()=>{});});
+ f.ui.update(source({exposureS:10,targetColumnM2:1e21}));await settle();
+ f.change('coupled-radiation','copper','change');await settle();
+ const c=records.at(-1).config;
+ assert.equal(c.radiationBacking,'copper');assert.equal(c.backingCells,64);
+ assert.equal(c.cooldownS,5);assert.equal(c.filmConductivityWMK,5);
+ assert.equal(c.relativeTolerance,1e-8);assert.equal(f.node('coupled-export').disabled,true);
+ f.change('coupled-radiation','off','change');await settle();
+ assert.equal(records.at(-1).config.radiationBacking,undefined);
+ assert.equal(records.at(-1).config.cooldownS,0);assert.equal(records.at(-1).config.depthCells,4);
+});
+
 test('actual tab handlers implement keyboard selection and retain one visible target view',t=>{
  const f=fixture(t),first=f.node('coupled-tab-dynamics');first.focus();
  first.dispatchEvent(new f.window.KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true,cancelable:true}));
