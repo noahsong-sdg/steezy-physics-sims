@@ -14,6 +14,6 @@ export default {
     {find:/^three$/,replacement:resolve(three,'build/three.module.js')},
   ]},
   build:{outDir:'release',emptyOutDir:true,target:'es2022',
-    rollupOptions:{input:{main:resolve('index.html'),laurelin:resolve('laurelin.html')}}},
+    rollupOptions:{input:{course:resolve('marathon-course.html'),main:resolve('index.html'),laurelin:resolve('laurelin.html')}}},
   worker:{format:'es',plugins:()=>[workerIdentityPlugin(process.cwd(),['src/fuel-reference-update.ts'])]},
 };

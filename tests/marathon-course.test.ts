@@ -1,0 +1,51 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {JSDOM} from 'jsdom';
+import {lessons,evidence,COURSE_EDITION,COURSE_KEY,restoreState,emptyState,calculationPass,lessonPass} from '../src/marathon-course.js';
+import {setupMarathonCourse} from '../src/marathon-course-ui.js';
+
+test('course covers the system and requires distinct evidence and model limits',()=>{
+ assert.equal(lessons.length,10);assert.equal(new Set(lessons.map(l=>l.id)).size,10);
+ for(const l of lessons){assert.ok(l.steps.length>=3);assert.ok(l.limit);assert.ok(l.lab.steps.length>=3);
+  for(const key of l.sources){assert.match(evidence[key].url,/^https:\/\//);assert.ok(evidence[key].supports);assert.ok(evidence[key].limit);}
+ }
+ assert.equal(lessons.find(l=>l.id==='beam')!.calculation.answer,.003*200000);
+ assert.equal(lessons.find(l=>l.id==='heat')!.calculation.answer,200000*.002/20);
+ assert.equal(lessons.find(l=>l.id==='activation')!.calculation.answer,80/2**3);
+});
+
+test('stale progress cannot award completion and invalid numeric answers cannot pass',()=>{
+ assert.equal(restoreState(JSON.stringify({edition:'old',answers:{systems:{choice:0,value:'300'}}})).state.answers.systems,undefined);
+ assert.match(restoreState('{').message,/unreadable/);
+ const l=lessons[0];for(const value of ['', ' ', 'NaN', 'Infinity', '2990'])assert.equal(calculationPass(l,value),false);
+ const state=emptyState();state.answers[l.id]={choice:1,value:'300'};assert.equal(lessonPass(l,state),false);
+ state.answers[l.id].choice=0;assert.equal(lessonPass(l,state),true);
+ const restored=restoreState(JSON.stringify({edition:COURSE_EDITION,answers:{systems:{choice:99,value:300},obsolete:{choice:0,value:'1'}},notes:{claim:'<script>text</script>'}})).state;
+ assert.deepEqual(restored.answers,{systems:{}});assert.equal(restored.notes.claim,'<script>text</script>');
+});
+
+test('learner predicts, calculates, revisits, exports progress state and writes an ungraded review',()=>{
+ const dom=new JSDOM('<main></main>',{url:'https://example.org/marathon-course.html'});const d=dom.window.document;
+ const course=setupMarathonCourse(d.querySelector('main')!);
+ const form=d.querySelector('form')!;
+ assert.equal(form.querySelector('[role=status]')!.textContent,'');
+ (form.querySelector('input[value="0"]') as HTMLInputElement).checked=true;
+ (d.querySelector('#course-number') as HTMLInputElement).value='300';
+ form.dispatchEvent(new dom.window.Event('submit',{bubbles:true,cancelable:true}));
+ assert.match(d.querySelector('main')!.textContent!,/1 of 10 lesson checks passed/);
+ assert.match(form.textContent!,/Calculation passed/);
+ const saved=dom.window.localStorage.getItem(COURSE_KEY)!;assert.equal(lessonPass(lessons[0],restoreState(saved).state),true);
+ dom.window.location.hash='review';dom.window.dispatchEvent(new dom.window.HashChangeEvent('hashchange'));
+ const notes=d.querySelector('textarea')!;notes.value='<b>My test</b>';notes.dispatchEvent(new dom.window.Event('input'));
+ assert.equal(course.getState().notes.architecture,'<b>My test</b>');assert.equal(d.querySelector('b'),null);
+ assert.match(d.querySelector('article')!.textContent!,/need human review/);
+ dom.window.close();
+});
+
+test('unavailable browser storage keeps the course usable and reports its session limit',()=>{
+ const dom=new JSDOM('<main></main>',{url:'https://example.org/marathon-course.html'});
+ Object.defineProperty(dom.window,'localStorage',{get(){throw new Error('blocked');}});
+ const host=dom.window.document.querySelector('main')!;setupMarathonCourse(host);
+ assert.match(host.textContent!,/storage is unavailable/);assert.ok(host.querySelector('form'));
+ dom.window.close();
+});
