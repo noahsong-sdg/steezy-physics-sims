@@ -111,7 +111,7 @@ export function setupCoupledTarget(host:HTMLElement,{active:enabled=true,deferRe
  for(const [value,title] of [['off','Off'],['copper','SALAMANDER · copper'],['stainless316','SALAMANDER · stainless steel 316']]){
   const option=make('option',title);option.value=value;radiation.append(option);
  }
- radiationScope.textContent='Verified fixed-source case: 100 keV, 10 mA, 0.01 m², fully loaded 1e21/m² film, 10 s beam and 5 s cooling. Thermal coefficients are locked to the recorded case. See References for assumptions.';
+ radiationScope.textContent='Fixed-source numerical check: 100 keV, 10 mA, 0.01 m², fully loaded 1e21/m² film, 10 s beam and 5 s cooling. Thermal coefficients match the recorded case. Device validation is unavailable. See References for assumptions.';
  radiationScope.hidden=true;durationHost.after(radiationLabel,radiation,radiationScope);
  radiation.addEventListener('change',()=>{
   const locked=radiation.value!=='off';radiationScope.hidden=!locked;

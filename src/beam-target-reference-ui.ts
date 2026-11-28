@@ -30,7 +30,8 @@ export function setupBeamTargetReference(host:HTMLElement,data:BeamTargetReferen
  const b=data.beam,t=data.thermal;
  panel.append(make('p',`Recorded cases only. These curves do not follow the current controls. Source: ${format(b.beamEnergyKeV)} keV D⁺, ${format(b.beamCurrentA*1000)} mA, ${format(b.beamAreaM2)} m² beam area.`),
   make('p',`${format(t.filmThicknessM*1e6)} µm Li-7/T film, ${format(t.backingThicknessM*1000)} mm backing, ${format(b.materialColumnM2)} LiT formula units/m². Beam on: ${format(b.exposureS)} s. Cooling: ${format(t.cooldownS)} s.`),
-  make('p','These curves are recorded. To include radiation heating in the verified live case, select Radiation heating in Settings.'),
+  make('p','Numerical temperature checks passed for this fixed source. Experimental device validation is unavailable.'),
+  make('p','These curves are recorded. To include radiation heating in the matching live scenario, select Radiation heating in Settings.'),
   make('p','Both backing cases use the same example thermal coefficients. The material choice changes neutron/photon transport. These are model checks, not measured LiT performance.'));
  const label=make('label','Recorded backing'),select=make('select'),readout=make('div'),plots=make('div');
  select.id='salamander-backing';label.htmlFor=select.id;plots.className='live-plots';

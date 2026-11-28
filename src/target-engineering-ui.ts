@@ -32,8 +32,10 @@ export function setupTargetEngineeringReference(host:HTMLElement,data:TargetEngi
  const fmt=(n:number)=>Number(n.toPrecision(5)).toString();
  function update(){
   const c=data.cases.find(c=>c.id===select.value)!;
-  metrics.textContent=`Peak target ${fmt(c.maximumK)} K · Elastic stress ${fmt(c.maximumVonMisesPa/1e6)} MPa · Coolant pressure drop ${fmt(c.flow.pressureDropPa)} Pa · Net electric estimate ${fmt(c.balances.netElectricEstimateJ)} J.`;
+  metrics.textContent=`Peak target ${fmt(c.maximumK)} K · Sampled elastic stress ${fmt(c.maximumVonMisesPa/1e6)} MPa · Coolant pressure drop ${fmt(c.flow.pressureDropPa)} Pa · Scenario electric balance ${fmt(c.balances.netElectricEstimateJ)} J.`;
   limits.textContent='Radial and time refinement passed for maximum temperature. Depth-source, stress and material validation remain separate. No boiling, plasticity, fatigue or damage feedback is calculated.';
+  limits.textContent+=' Elastic stress is sampled at selected times. It is not an allowable load or a service-life prediction.';
+  limits.textContent+=' Electric recovery uses assumed efficiency and an ideal temperature limit. It is not a power-cycle calculation.';
   if(panel.open)renderPlots(plots,[{label:'Maximum solid temperature',x:c.curve.timeS,y:c.curve.maximumK,xLabel:'Time (s)',yLabel:'Temperature (K)'},
    {label:'Coolant outlet temperature',x:c.curve.timeS,y:c.curve.outletK,xLabel:'Time (s)',yLabel:'Temperature (K)'}]);
  }
