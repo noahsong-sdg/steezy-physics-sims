@@ -1,8 +1,10 @@
 //! Small-strain J2 material response and Q4 element assembly in SI units.
+mod thermal;
 const INPUT: usize = 163;
 const OUTPUT: usize = 94;
 const SOURCES: &str = concat!(
     include_str!("lib.rs"),
+    include_str!("thermal.rs"),
     include_str!("../Cargo.toml"),
     include_str!("../rust-toolchain.toml")
 );

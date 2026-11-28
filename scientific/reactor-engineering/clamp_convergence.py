@@ -26,7 +26,7 @@ def run(output):
         records.append(record)
         result=dict(qualified=False,status='complete' if len(records)==2 else 'running',records=records,
             material=MATERIAL,radialStiffnessPaPerM=1e13,axialStiffnessPaPerM=1e13,edgeWidthM=.004,
-            inputSHA256={str(p.resolve()):hashlib.sha256(p.read_bytes()).hexdigest() for p in [Path(__file__),*[Path(__file__).with_name(name) for name in ['plastic_structure.py','plasticity.py','stress.py','rust_assembly.py']],*[NATIVE_ROOT/name for name in ['src/lib.rs','Cargo.toml','Cargo.lock','rust-toolchain.toml']]]},
+            inputSHA256={str(p.resolve()):hashlib.sha256(p.read_bytes()).hexdigest() for p in [Path(__file__),*[Path(__file__).with_name(name) for name in ['plastic_structure.py','plasticity.py','stress.py','rust_assembly.py']],*NATIVE_ROOT.glob('src/*.rs'),*[NATIVE_ROOT/name for name in ['Cargo.toml','Cargo.lock','rust-toolchain.toml']]]},
             interpretation='Synthetic coupon only. Independent depth and load-increment checks do not validate device support geometry or material failure.')
         (output/'results.json').write_text(json.dumps(result,indent=2)+'\n')
     return result

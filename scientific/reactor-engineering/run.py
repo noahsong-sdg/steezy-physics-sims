@@ -66,6 +66,7 @@ def run_case(input_path,case_path,output_path):
                                  temperatureGateK=tolerance,spatialLevels=case['radialRefinement'],timeLevelsS=case['timeRefinementS']),
                 inputs=case,source=source['source'],target=source['config'],
                 provenance=dict(inputSHA256=digest(input_path),caseSHA256=digest(case_path),
+                    numericalBackend=current['numericalBackend'],
                     sourceSHA256={p.name:digest(p) for p in sorted(Path(__file__).parent.glob('*.py'))}))
     (output/'summary.json').write_text(json.dumps(result,indent=2,allow_nan=False)+'\n')
     return result

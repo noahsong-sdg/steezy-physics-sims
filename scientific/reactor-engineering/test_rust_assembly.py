@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 import numpy as np
 from plastic_structure import PlasticStructure
-from rust_assembly import ROOT, check_sources
+from rust_assembly import ROOT, SOURCE_FILES, check_sources
 
 
 class RustAssemblyTests(unittest.TestCase):
@@ -35,13 +35,15 @@ class RustAssemblyTests(unittest.TestCase):
             for key,expected in zip(['displacement','temperature','stress','plastic'],before):np.testing.assert_array_equal(getattr(native,key),expected)
 
     def test_stale_compiled_source_is_rejected(self):
-        source=b''.join((ROOT/p).read_bytes() for p in ['src/lib.rs','Cargo.toml','rust-toolchain.toml'])
+        source=b''.join((ROOT/p).read_bytes() for p in SOURCE_FILES)
         self.assertEqual(len(check_sources(source)),64)
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);(root/'src').mkdir()
-            for p in ['src/lib.rs','Cargo.toml','rust-toolchain.toml']:(root/p).write_bytes((ROOT/p).read_bytes())
-            (root/'src/lib.rs').write_bytes(b'old implementation')
-            with self.assertRaisesRegex(RuntimeError,'stale'):check_sources(source,root)
+            for p in SOURCE_FILES:(root/p).write_bytes((ROOT/p).read_bytes())
+            for name in ['src/lib.rs','src/thermal.rs']:
+                (root/name).write_bytes(b'old implementation')
+                with self.assertRaisesRegex(RuntimeError,'stale'):check_sources(source,root)
+                (root/name).write_bytes((ROOT/name).read_bytes())
 
     def test_native_validation_rejects_nonfinite_state(self):
         native,_=self.pair('back-clamped');native.stress[0,0,0]=np.nan

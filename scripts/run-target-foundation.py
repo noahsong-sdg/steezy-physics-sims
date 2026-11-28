@@ -26,6 +26,8 @@ def run(output, sweeps=False, refine_delivered=False):
              *sorted((ROOT/'scientific/reactor-engineering').glob('*.json')),
              ROOT/'scripts/export-engineering-run.ts',Path(__file__).resolve(),ROOT/'scripts/audit-target-energy.py']
     sources += [ROOT/'src'/name for name in ['coupled-target.ts','target-conduction.ts','target-material.ts','target-isotopes.ts','target-radiation.ts','fusion-reactor.ts','deuteron-stopping.ts','physics.ts','producing-code.ts']]
+    sources += [*sorted((ROOT/'scientific/rust-engineering/src').glob('*.rs')),
+                *[ROOT/'scientific/rust-engineering'/name for name in ['Cargo.toml','Cargo.lock','rust-toolchain.toml']]]
     record=dict(schemaVersion=1,status='running',qualified=False,appIntegrationAllowed=False,
         createdUTC=datetime.now(timezone.utc).isoformat(),gitCommit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
         environment=dict(python=sys.version,executable=sys.executable,platform=platform.platform(),

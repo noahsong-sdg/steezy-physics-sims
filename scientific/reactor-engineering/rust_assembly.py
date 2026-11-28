@@ -6,31 +6,36 @@ import sys
 import numpy as np
 
 ROOT=Path(__file__).resolve().parents[1]/'rust-engineering'
+SOURCE_FILES=['src/lib.rs','src/thermal.rs','Cargo.toml','rust-toolchain.toml']
 
 
 def check_sources(compiled, root=ROOT):
-    expected=b''.join((root/p).read_bytes() for p in ['src/lib.rs','Cargo.toml','rust-toolchain.toml'])
+    expected=b''.join((root/p).read_bytes() for p in SOURCE_FILES)
     if compiled!=expected:
         raise RuntimeError('The Rust library is stale. Rebuild scientific/rust-engineering with cargo build --release.')
     return hashlib.sha256(compiled).hexdigest()
 
 
+def load_library(backend):
+    suffix='dylib' if sys.platform=='darwin' else 'so'
+    path=ROOT/'target/release'/('libmass_engineering.'+suffix)
+    if not path.is_file():
+        raise RuntimeError('Build the Rust library: cargo +1.100.1 build --release --manifest-path scientific/rust-engineering/Cargo.toml')
+    library=ctypes.CDLL(str(path))
+    library.mass_kernel_sources_len.restype=ctypes.c_size_t
+    library.mass_kernel_sources_data.restype=ctypes.c_void_p
+    compiled=ctypes.string_at(library.mass_kernel_sources_data(),library.mass_kernel_sources_len())
+    provenance=dict(backend=backend,sourcesSHA256=check_sources(compiled),binarySHA256=hashlib.sha256(path.read_bytes()).hexdigest())
+    return library,provenance
+
+
 class NativeAssembly:
     def __init__(self, mesh, materials, film_cells):
-        suffix='dylib' if sys.platform=='darwin' else 'so'
-        path=ROOT/'target/release'/('libmass_engineering.'+suffix)
-        if not path.is_file():
-            raise RuntimeError('Build the Rust library: cargo build --release --manifest-path scientific/rust-engineering/Cargo.toml')
-        self.library=ctypes.CDLL(str(path))
-        self.library.mass_kernel_sources_len.restype=ctypes.c_size_t
-        self.library.mass_kernel_sources_data.restype=ctypes.c_void_p
-        compiled=ctypes.string_at(self.library.mass_kernel_sources_data(),self.library.mass_kernel_sources_len())
-        source_hash=check_sources(compiled)
+        self.library,self.provenance=load_library('rust-Q4-J2-v1')
         pointer=ctypes.POINTER(ctypes.c_double)
         self.call=self.library.mass_assemble
         self.call.argtypes=[pointer,ctypes.c_size_t,pointer,ctypes.c_size_t,ctypes.c_size_t,ctypes.c_size_t,ctypes.c_size_t]
         self.call.restype=ctypes.c_int
-        self.provenance=dict(backend='rust-Q4-J2-v1',sourcesSHA256=source_hash,binarySHA256=hashlib.sha256(path.read_bytes()).hexdigest())
         self.dofs=np.array([e[2] for e in mesh.elements]);self.cells=np.array([(e[0],e[1]) for e in mesh.elements])
         pair=[materials[key] for key in ['film','backing']]
         tables=[np.asarray(m['yieldTableKPa'],dtype=float) for m in pair]

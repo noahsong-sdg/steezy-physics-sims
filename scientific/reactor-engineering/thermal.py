@@ -8,6 +8,7 @@ import numpy as np
 from scipy.sparse import coo_matrix, diags
 from scipy.sparse.linalg import splu
 from coolant import tube_flow
+from rust_thermal import NativeThermal
 
 
 def grids(run, c):
@@ -43,7 +44,9 @@ def grids(run, c):
     return r, z, rings, k, cv, weights
 
 
-def solve(run, c):
+def solve(run, c, backend='rust'):
+    if backend not in ('rust','python-reference'):
+        raise ValueError('Select rust or python-reference thermal operations.')
     r, z, rings, k, cv, weights = grids(run, c)
     nr, nz, nc = len(r)-1, len(z)-1, c['coolantCells']
     if not isinstance(nc, int) or not 1 <= nc <= 128:
@@ -59,6 +62,9 @@ def solve(run, c):
         raise ValueError('Depth power does not match its assembly integral.')
     if not math.isfinite(c['maxStepS']) or c['maxStepS'] <= 0:
         raise ValueError('Supply a positive time step.')
+    contact=run['config']['contactResistanceM2KPerW']
+    if not math.isfinite(contact) or contact<0:
+        raise ValueError('Supply a nonnegative finite contact resistance.')
     coolant = c['coolant']
     inlet = coolant['inletK']
     ns = nr*nz
@@ -104,15 +110,24 @@ def solve(run, c):
     operating=tube_flow(coolant,coolant['massFlowKgS'])
     stopped=tube_flow(coolant,0)
     current_mode=None
+    native=None
+    stored_j=0.
+    if backend=='rust':
+        current_mode=trip==0
+        native=NativeThermal(r,z,k,cv,c,run['config'],stopped if current_mode else operating,initial)
+        capacity=native.capacity
+        conductance,advection=native.conductance,native.advection
+        native.conductance=None
     factor=None
     previous_dt=None
     temperature_limit_exceeded=False
     def sample(time):
         solid=(theta[:ns]+inlet).reshape(nr,nz)
+        stored=stored_j if native else float(capacity@(theta-initial))
         return dict(timeS=float(time),temperatureK=solid.tolist(),coolantK=(theta[ns:]+inlet).tolist(),
-                    maximumK=float(solid.max()),storedChangeJ=float(capacity@(theta-initial)),
+                    maximumK=float(solid.max()),storedChangeJ=float(stored),
                     depositedJ=power_j,outletHeatJ=outlet_j,pumpElectricJ=pump_j,
-                    energyResidualJ=float(power_j-outlet_j-capacity@(theta-initial)))
+                    energyResidualJ=float(power_j-outlet_j-stored))
     rows.append(sample(0))
     for i in range(len(times)-1):
         time, end = times[i:i+2]
@@ -123,24 +138,34 @@ def solve(run, c):
             if dt <= 0 or time+dt == time: raise ValueError('Time step is below floating-point resolution.')
             if current_mode != mode:
                 flow=stopped if mode else operating
-                conductance,advection=matrix(flow)
+                conductance,advection=native.matrix(flow) if native else matrix(flow)
                 current_mode=mode
                 previous_dt=None
             if previous_dt != dt:
                 factor=splu(diags(capacity/dt)+conductance)
                 previous_dt=dt
-            forcing=np.r_[(weights[:,None]*powers[i]).ravel(), np.zeros(nc)]
-            rhs=capacity/dt*theta+forcing
+            flow=stopped if mode else operating
+            if native:
+                rhs=native.right_hand_side(theta,dt,weights,powers[i])
+            else:
+                forcing=np.r_[(weights[:,None]*powers[i]).ravel(), np.zeros(nc)]
+                rhs=capacity/dt*theta+forcing
             theta=factor.solve(rhs)
-            if not np.all(np.isfinite(theta)) or np.any(theta+inlet <= 0):
+            if native is None and (not np.all(np.isfinite(theta)) or np.any(theta+inlet <= 0)):
                 raise ValueError('The thermal solution is nonfinite or nonphysical.')
-            power_j += dt*float(forcing.sum())
-            outlet_j += dt*advection*theta[-1]
-            pump_j += dt*flow['pumpPowerW']
-            temperature_limit_exceeded |= bool(np.any(theta[ns:]+inlet >= coolant['maximumK']))
+            if native:
+                deposited,outlet,pump,stored_j,exceeded=native.audit(theta,advection,flow['pumpPowerW'])
+                power_j+=float(deposited);outlet_j+=float(outlet);pump_j+=float(pump)
+                temperature_limit_exceeded |= bool(exceeded)
+            else:
+                power_j += dt*float(forcing.sum())
+                outlet_j += dt*advection*theta[-1]
+                pump_j += dt*flow['pumpPowerW']
+                temperature_limit_exceeded |= bool(np.any(theta[ns:]+inlet >= coolant['maximumK']))
             time=end if dt==end-time else time+dt
         rows.append(sample(end))
     return dict(schemaVersion=1,model='axisymmetric-target-channel-scenario',qualified=False,
+                numericalBackend=native.provenance if native else dict(backend='python-reference'),
                 radialEdgesM=r.tolist(),depthEdgesM=z.tolist(),history=rows,flow=operating,
                 interceptedFraction=float(weights.sum()),outsideTargetFraction=float(1-weights.sum()),
                 singlePhaseLimitExceeded=temperature_limit_exceeded,
