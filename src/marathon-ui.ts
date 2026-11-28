@@ -1,3 +1,5 @@
+import {setupTargetEngineeringReference} from './target-engineering-ui.js';
+import targetEngineeringReference from '../web-assets/marathon-reference/target-engineering.json' with {type:'json'};
 import {setupFusionLaboratory,type FusionLaboratoryOptions} from './fusion-ui.js';
 import {setupTargetExposure} from './target-exposure-ui.js';
 import {setupTargetLoading} from './target-loading-ui.js';
@@ -7,6 +9,8 @@ import {setupNeutronTransport} from './neutron-transport-ui.js';
 import implantationReference from '../web-assets/marathon-reference/implantation-v35.json' with {type:'json'};
 import finiteFilmReference from '../web-assets/marathon-reference/finite-film-v38.json' with {type:'json'};
 import {setupFiniteFilmReference} from './finite-film-ui.js';
+import {setupBeamTargetReference} from './beam-target-reference-ui.js';
+import beamTargetReference from '../web-assets/marathon-reference/salamander-beam-target.json' with {type:'json'};
 import type {CoupledTargetOptions} from './coupled-target-ui.js';
 
 export interface MarathonModelsOptions {
@@ -55,6 +59,8 @@ export function setupMarathonModels({active=true,coalesceInputs=false,onState=()
   exposure.setActive(active&&target.references.open);loading.setActive(active&&target.references.open);
  });
  setupFiniteFilmReference(target.referenceHost,finiteFilmReference);
+ setupBeamTargetReference(target.referenceHost,beamTargetReference);
+ setupTargetEngineeringReference(target.referenceHost,targetEngineeringReference);
  const source=setupFusionLaboratory({active,coalesceInputs,exposureHost:target.durationHost,onUpdate(value){
   currentSource=value;
   onSource(value);

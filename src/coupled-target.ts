@@ -2,6 +2,8 @@ import {E_CHARGE} from './physics.js';
 import {dtCrossSectionM2,type FusionBeamConfig} from './fusion-reactor.js';
 import {stoppingForComposition,normalizeImplantationWeights} from './target-material.js';
 import {advanceTargetConduction,type TargetConductionConfig} from './target-conduction.js';
+import {advanceTargetIsotope} from './target-isotopes.js';
+import {frozenTargetRadiation,type RadiationBacking} from './target-radiation.js';
 import {resolveMaterialGeometry,DT_ONLY_OUTPUT} from './material-realism.js';
 
 /** Scenario coefficients, not calibrated LiT properties or Marathon dimensions. */
@@ -17,6 +19,9 @@ export interface CoupledTargetConfig {
  renewalRateS:number;renewalTritiumFraction:number;
  pulsePeriodS:number;pulseDuty:number;cooldownS:number;
  relativeTolerance:number;absoluteTolerance:number;maxStepS:number;samples:number;
+ /** Runtime budget. Omitted values retain the 50,000-attempt limit. */
+ maxAdaptiveAttempts?:number;
+ radiationBacking?:RadiationBacking;
 }
 export const DEFAULT_COUPLED_TARGET:CoupledTargetConfig={
  depthCells:8,backingCells:4,filmThicknessM:1e-6,filmConductivityWMK:5,filmHeatCapacityJm3K:2e6,
@@ -31,9 +36,10 @@ export const DEFAULT_COUPLED_TARGET:CoupledTargetConfig={
 const KEV_J=1000*E_CHARGE,KB_EV=8.617333262145e-5,Q_KEV=17600;
 interface State {
  t:number[];d:number[];v:number[];temperature:number[];
+ tRoundoff:number[];dRoundoff:number[];vRoundoff:number[];
  fused:number;incident:number;retained:number;unretained:number;releasedT:number;releasedD:number;
  addedT:number;addedD:number;beamOnS:number;
- incidentEnergy:number;nuclearEnergy:number;depositedEnergy:number;neutronEnergy:number;escapingAlphaEnergy:number;coolantEnergy:number;
+ incidentEnergy:number;nuclearEnergy:number;depositedEnergy:number;transportEnergy:number;neutronEnergy:number;escapingAlphaEnergy:number;coolantEnergy:number;
 }
 interface BeamPlan {reaction:number[];heat:number[];neutron:number;alphaEscape:number;probability:number}
 /** Eliminate a massless internal face carrying heat Q. With resistances RL/RR,
@@ -48,23 +54,6 @@ export function splitInterfaceHeat(leftResistance:number,rightResistance:number)
 }
 const sum=(v:readonly number[])=>v.reduce((a,b)=>a+b,0);
 const meanPosition=(tau:number)=>tau<1e-3?.5-tau/12+tau**3/720:1/tau-1/Math.expm1(tau);
-
-/** Conservative positive tridiagonal solve for a no-flux diffusion/linear-loss step. */
-function diffuse(rhs:number[],loss:number[],faces:number[],dt:number){
- const n=rhs.length,pivot=loss.map(k=>1+dt*k),out=[...rhs],coupling=faces.map(g=>dt*g);
- if(![...pivot,...out,...coupling].every(Number.isFinite))throw new RangeError('Isotope transport step exceeds the finite numeric domain.');
- // Positive Schur form retains the small loss/time term when diffusion is
- // large, instead of subtracting nearly equal diagonal contributions.
- for(let i=1;i<n;i++){
-  const denominator=pivot[i-1]+coupling[i-1];
-  if(!Number.isFinite(denominator))throw new RangeError('Isotope transport solve exceeds the finite numeric domain.');
-  out[i]+=coupling[i-1]/denominator*out[i-1];
-  pivot[i]+=coupling[i-1]*(pivot[i-1]/denominator);
- }
- out[n-1]/=pivot[n-1];
- for(let i=n-2;i>=0;i--)out[i]=(out[i]+coupling[i]*out[i+1])/(pivot[i]+coupling[i]);
- return out;
-}
 
 /** Fixed-cell composition, RK4 energy path and midpoint reaction quadrature. */
 function depthBeam(beam:FusionBeamConfig,c:CoupledTargetConfig,state:State,recordPacking:(residual:number)=>void):BeamPlan{
@@ -94,47 +83,63 @@ function depthBeam(beam:FusionBeamConfig,c:CoupledTargetConfig,state:State,recor
   }
  }
  const split=splitInterfaceHeat(c.filmThicknessM/n/(2*c.filmConductivityWMK)+c.contactResistanceM2KPerW,
-  c.backingThicknessM/c.backingCells/(2*c.backingConductivityWMK));
+  backingCellWidth(c,0)/(2*c.backingConductivityWMK));
  heat[n-1]+=survival*energy*split.leftFraction;
  heat[n]=survival*energy*split.rightFraction; // Explicit zero-range absorption at the backing-side interface.
  return {reaction,heat,neutron,alphaEscape,probability:sum(reaction)};
 }
 
-function conductionConfig(c:CoupledTargetConfig):TargetConductionConfig{
+function backingCellWidth(c:CoupledTargetConfig,i:number){
+ return c.backingThicknessM*(2*i+1)/c.backingCells**2;
+}
+
+export function backingCellEdge(c:CoupledTargetConfig,i:number){
+ return c.filmThicknessM+c.backingThicknessM*(i/c.backingCells)**2;
+}
+
+export function targetConductionConfig(c:CoupledTargetConfig):TargetConductionConfig{
  const cells=Array.from({length:c.depthCells},()=>({widthM:c.filmThicknessM/c.depthCells,
   conductivityWMK:c.filmConductivityWMK,volumetricHeatCapacityJm3K:c.filmHeatCapacityJm3K}));
- for(let i=0;i<c.backingCells;i++)cells.push({widthM:c.backingThicknessM/c.backingCells,conductivityWMK:c.backingConductivityWMK,volumetricHeatCapacityJm3K:c.backingHeatCapacityJm3K});
+ for(let i=0;i<c.backingCells;i++)cells.push({widthM:backingCellWidth(c,i),conductivityWMK:c.backingConductivityWMK,volumetricHeatCapacityJm3K:c.backingHeatCapacityJm3K});
  const contact=Array<number>(c.depthCells+c.backingCells-1).fill(0);contact[c.depthCells-1]=c.contactResistanceM2KPerW;
  return {cells,contactResistanceM2KPerW:contact,coolantK:c.coolantK,backHeatTransferWM2K:c.backHeatTransferWM2K};
 }
 
 /** Coupled depth scenario. All coefficients and the atomic stopping closure remain conditional. */
-export function simulateCoupledTarget(beam:FusionBeamConfig,config:CoupledTargetConfig={...DEFAULT_COUPLED_TARGET}){
+export function simulateCoupledTarget(beam:FusionBeamConfig,config:CoupledTargetConfig={...DEFAULT_COUPLED_TARGET},
+ observeTemperature?:(timeS:number,temperatureK:readonly number[])=>void){
  const c={...config},n=c.depthCells,column=beam.materialColumnM2!,area=beam.beamAreaM2;
+ const maxAttempts=c.maxAdaptiveAttempts===undefined?50000:c.maxAdaptiveAttempts;
+ if(!Number.isInteger(maxAttempts)||maxAttempts<1||maxAttempts>1000000)
+  throw new RangeError('Adaptive attempt budget must be an integer from 1 to 1000000.');
  if(beam.stoppingModel!=='geant4-bragg')throw new RangeError('Coupled target requires explicit material stopping mode.');
  const numbers=Object.keys(DEFAULT_COUPLED_TARGET).map(k=>c[k as keyof CoupledTargetConfig]);
- if(!numbers.every(v=>typeof v==='number'&&Number.isFinite(v))||!Number.isInteger(n)||n<2||n>32||!Number.isInteger(c.backingCells)||c.backingCells<1||c.backingCells>32||!Number.isInteger(c.samples)||c.samples<10||c.samples>1000
+ if(!numbers.every(v=>typeof v==='number'&&Number.isFinite(v))||!Number.isInteger(n)||n<2||n>32||!Number.isInteger(c.backingCells)||c.backingCells<1||c.backingCells>64||!Number.isInteger(c.samples)||c.samples<10||c.samples>1000
   ||![column,area,beam.beamCurrentA,beam.beamEnergyKeV,beam.targetColumnM2,beam.exposureS,beam.alphaDepositedFraction].every(Number.isFinite)
   ||column<=0||area<=0||beam.beamCurrentA<0||beam.beamEnergyKeV<20||beam.beamEnergyKeV>500
   ||beam.targetColumnM2<0||beam.targetColumnM2>column||beam.exposureS<0||beam.alphaDepositedFraction<0||beam.alphaDepositedFraction>1
   ||[c.filmThicknessM,c.backingThicknessM,c.filmConductivityWMK,c.backingConductivityWMK,c.filmHeatCapacityJm3K,c.backingHeatCapacityJm3K,c.coolantK,c.initialK,c.pulsePeriodS,c.maxStepS].some(v=>v<=0)
   ||[c.filmConductivityWMK,c.backingConductivityWMK,c.contactResistanceM2KPerW,c.backHeatTransferWM2K,c.diffusivityM2S,c.diffusionActivationEV,c.releaseAttemptRateS,c.releaseActivationEV,c.surfaceReleaseVelocityMS,c.surfaceReleaseActivationEV,c.backPermeationVelocityMS,c.backPermeationActivationEV,c.renewalRateS,c.cooldownS].some(v=>v<0)
   ||[c.replacementProbability,c.renewalTritiumFraction,c.pulseDuty].some(v=>v<0||v>1)
-  ||c.relativeTolerance<1e-7||c.relativeTolerance>1e-2||c.absoluteTolerance<1e-12||c.absoluteTolerance>1e-4
+  ||c.relativeTolerance<1e-8||c.relativeTolerance>1e-2||c.absoluteTolerance<1e-12||c.absoluteTolerance>1e-4
   ||Math.ceil(beam.exposureS/c.pulsePeriodS)>4096)
   throw new RangeError('Coupled target requires finite physical coefficients, valid material capacity, 2–32 depth cells, 10–1000 samples, bounded tolerances and at most 4096 pulse periods.');
  if(c.implantationWeights!==undefined&&!Array.isArray(c.implantationWeights))throw new RangeError('Implantation weights must be an array when supplied.');
  const weights=normalizeImplantationWeights(c.implantationWeights===undefined?Array<number>(n).fill(1):c.implantationWeights);
  if(weights.length!==n)throw new RangeError('Implantation weights must match the target depth cells.');
  const flux=beam.beamCurrentA/E_CHARGE/area,dz=c.filmThicknessM/n,totalS=beam.exposureS+c.cooldownS;
- const f0=beam.targetColumnM2/column,thermal=conductionConfig(c),initialTemperature=Array<number>(n+c.backingCells).fill(c.initialK);
+ const f0=beam.targetColumnM2/column,thermal=targetConductionConfig(c),initialTemperature=Array<number>(n+c.backingCells).fill(c.initialK);
+ const edges=[0];for(const cell of thermal.cells)edges.push(edges.at(-1)!+cell.widthM);
+ const radiation=frozenTargetRadiation(beam,c,edges);
  const zeros=()=>Array<number>(n).fill(0);
  let state:State={t:Array<number>(n).fill(f0),d:Array<number>(n).fill(1-f0),v:zeros(),temperature:initialTemperature,
+  tRoundoff:zeros(),dRoundoff:zeros(),vRoundoff:zeros(),
   fused:0,incident:0,retained:0,unretained:0,releasedT:0,releasedD:0,addedT:0,addedD:0,beamOnS:0,
-  incidentEnergy:0,nuclearEnergy:0,depositedEnergy:0,neutronEnergy:0,escapingAlphaEnergy:0,coolantEnergy:0};
+  incidentEnergy:0,nuclearEnergy:0,depositedEnergy:0,transportEnergy:0,neutronEnergy:0,escapingAlphaEnergy:0,coolantEnergy:0};
  let maxPackingRoundoff=0;
  const beamAt=(s:State)=>depthBeam(beam,c,s,r=>{maxPackingRoundoff=Math.max(maxPackingRoundoff,r);});
  const initialPlan=beamAt(state);
+ let maxRadiationSourceDrift=0;
  // A full-loading entrance-energy reference also scales reactions that begin
  // only after renewal adds T. An exactly zero-beam channel needs no fake floor.
  const referenceProbability=-Math.expm1(-column*dtCrossSectionM2(.6*beam.beamEnergyKeV));
@@ -146,6 +151,11 @@ export function simulateCoupledTarget(beam:FusionBeamConfig,config:CoupledTarget
  function advance(s:State,dt:number,on:boolean):State|null{
   const plan=on?beamAt(s):{reaction:zeros(),heat:Array<number>(n+c.backingCells).fill(0),neutron:0,alphaEscape:0,probability:0};
   const j=on?flux:0,fusion=plan.reaction.map(p=>dt*j*p*n/column);
+  if(radiation&&on){
+   const drift=Math.max(Math.abs(plan.neutron/initialPlan.neutron-1),...plan.reaction.map((p,i)=>Math.abs(p/initialPlan.reaction[i]-1)));
+   maxRadiationSourceDrift=Math.max(maxRadiationSourceDrift,drift);
+   if(drift>1e-6)throw new RangeError('The evolving neutron source left the frozen radiation response domain. Rerun transport for this source.');
+  }
   if(fusion.some((f,i)=>f>s.t[i]))return null;
   const b=weights.map(w=>j*(1-plan.probability)*c.replacementProbability*w*n/column);
   const release=s.temperature.slice(0,n).map((t,i)=>c.releaseAttemptRateS*Math.exp(-c.releaseActivationEV/(KB_EV*t))
@@ -154,19 +164,25 @@ export function simulateCoupledTarget(beam:FusionBeamConfig,config:CoupledTarget
   const diffusion=s.temperature.slice(0,n).map(t=>c.diffusivityM2S*Math.exp(-c.diffusionActivationEV/(KB_EV*t)));
   const faces=diffusion.slice(1).map((d,i)=>d===0||diffusion[i]===0?0:2/(1/d+1/diffusion[i])/dz**2);
   const renewal=c.renewalRateS;
-  const t=diffuse(s.t.map((t,i)=>t-fusion[i]+dt*renewal*c.renewalTritiumFraction),b.map((b,i)=>b+release[i]+renewal),faces,dt);
-  const d=diffuse(s.d.map(d=>d+dt*(renewal*(1-c.renewalTritiumFraction))) .map((d,i)=>d+dt*b[i]),b.map((b,i)=>b+release[i]+renewal),faces,dt);
-  const v=diffuse(s.v.map((v,i)=>v+fusion[i]+dt*release[i]*(t[i]+d[i])),b.map(b=>b+renewal),faces,dt);
+  const loss=b.map((b,i)=>b+release[i]+renewal);
+  const tritium=advanceTargetIsotope(s.t,s.tRoundoff,fusion.map(f=>-f+dt*renewal*c.renewalTritiumFraction),loss,faces,dt);
+  const deuterium=advanceTargetIsotope(s.d,s.dRoundoff,b.map(b=>dt*(renewal*(1-c.renewalTritiumFraction)+b)),loss,faces,dt);
+  const t=tritium.values,d=deuterium.values;
+  const vacancy=advanceTargetIsotope(s.v,s.vRoundoff,fusion.map((f,i)=>f+dt*release[i]*(t[i]+d[i])),b.map(b=>b+renewal),faces,dt);
+  const v=vacancy.values;
   if([...t,...d,...v].some(v=>v<0||!Number.isFinite(v)))return null;
-  const heat=advanceTargetConduction(thermal,s.temperature,dt,plan.heat.map(e=>j*e*KEV_J));
-  return {t,d,v,temperature:heat.temperatureK,
+  const primary=plan.heat.map(e=>j*e*KEV_J);
+  const forcing=radiation&&on?primary.map((q,i)=>q+radiation.cellPowerW[i]/area):primary;
+  const heat=advanceTargetConduction(thermal,s.temperature,dt,forcing);
+  return {t,d,v,tRoundoff:tritium.roundoff,dRoundoff:deuterium.roundoff,vRoundoff:vacancy.roundoff,temperature:heat.temperatureK,
    fused:s.fused+sum(fusion)/n,incident:s.incident+dt*j/column,
    retained:s.retained+dt*sum(b)/n,unretained:s.unretained+dt*j*(1-plan.probability)*(1-c.replacementProbability)/column,
    releasedT:s.releasedT+dt*sum(t.map((t,i)=>(b[i]+release[i]+renewal)*t))/n,
    releasedD:s.releasedD+dt*sum(d.map((d,i)=>(b[i]+release[i]+renewal)*d))/n,
    addedT:s.addedT+dt*renewal*c.renewalTritiumFraction,addedD:s.addedD+dt*renewal*(1-c.renewalTritiumFraction),
    beamOnS:s.beamOnS+(on?dt:0),incidentEnergy:s.incidentEnergy+dt*j*beam.beamEnergyKeV*KEV_J,
-   nuclearEnergy:s.nuclearEnergy+dt*j*plan.probability*Q_KEV*KEV_J,depositedEnergy:s.depositedEnergy+heat.depositedJm2,
+   nuclearEnergy:s.nuclearEnergy+dt*j*plan.probability*Q_KEV*KEV_J,depositedEnergy:s.depositedEnergy+dt*sum(primary),
+   transportEnergy:s.transportEnergy+(radiation&&on?dt*radiation.totalW/area:0),
    neutronEnergy:s.neutronEnergy+dt*j*plan.neutron*KEV_J,escapingAlphaEnergy:s.escapingAlphaEnergy+dt*j*plan.alphaEscape*KEV_J,
    coolantEnergy:s.coolantEnergy+heat.coolantJm2};
  }
@@ -174,10 +190,10 @@ export function simulateCoupledTarget(beam:FusionBeamConfig,config:CoupledTarget
  function error(a:State,b:State){
   let result=0;
   for(const key of ['t','d','v','temperature'] as const)for(let i=0;i<a[key].length;i++){
-   const scale=key==='temperature'?c.initialK:1;
-   result=Math.max(result,Math.abs(a[key][i]-b[key][i])/(c.absoluteTolerance*scale+c.relativeTolerance*Math.max(Math.abs(a[key][i]),Math.abs(b[key][i]))));
+   const offset=key==='temperature'?c.initialK:0;
+   result=Math.max(result,Math.abs(a[key][i]-b[key][i])/(c.absoluteTolerance+c.relativeTolerance*Math.max(Math.abs(a[key][i]-offset),Math.abs(b[key][i]-offset))));
   }
-  for(const key of ['fused','retained','unretained','releasedT','releasedD','addedT','addedD','incidentEnergy','nuclearEnergy','depositedEnergy','neutronEnergy','escapingAlphaEnergy','coolantEnergy'] as const){
+  for(const key of ['fused','retained','unretained','releasedT','releasedD','addedT','addedD','incidentEnergy','nuclearEnergy','depositedEnergy','transportEnergy','neutronEnergy','escapingAlphaEnergy','coolantEnergy'] as const){
    if(a[key]===b[key])continue;
    const scale=key==='fused'?fusionScale:key.includes('Energy')?energyScale:atomScale;
    result=Math.max(result,Math.abs(a[key]-b[key])/(c.absoluteTolerance*scale+c.relativeTolerance*Math.max(Math.abs(a[key]),Math.abs(b[key]))));
@@ -193,18 +209,21 @@ export function simulateCoupledTarget(beam:FusionBeamConfig,config:CoupledTarget
  }
  switches.set(beam.exposureS,false);
  const isOn=(t:number)=>beam.beamCurrentA>0&&t<beam.exposureS&&c.pulseDuty>0&&(switches.get(t)??(t%c.pulsePeriodS<c.pulseDuty*c.pulsePeriodS));
- const depthM=Array.from({length:n},(_,i)=>(i+.5)*dz),thermalDepthM=[...depthM,...Array.from({length:c.backingCells},(_,i)=>c.filmThicknessM+(i+.5)*c.backingThicknessM/c.backingCells)];
+ const depthM=Array.from({length:n},(_,i)=>(i+.5)*dz),thermalDepthM=[...depthM,...Array.from({length:c.backingCells},(_,i)=>(backingCellEdge(c,i)+backingCellEdge(c,i+1))/2)];
  function sample(timeS:number,s:State){
   const beamOn=isOn(timeS),plan=beamOn?beamAt(s):null,rate=beamOn?beam.beamCurrentA/E_CHARGE:0;
   const stored=sum(thermal.cells.map((cell,i)=>cell.widthM*cell.volumetricHeatCapacityJm3K*(s.temperature[i]-c.initialK)));
   const counts=column*area,neutronRateS=rate*(plan?.probability??0);
-  const energy={incidentBeamJ:s.incidentEnergy*area,nuclearJ:s.nuclearEnergy*area,depositedJ:s.depositedEnergy*area,
+  const energy={incidentBeamJ:s.incidentEnergy*area,nuclearJ:s.nuclearEnergy*area,depositedJ:(s.depositedEnergy+s.transportEnergy)*area,
+   primaryDepositedJ:s.depositedEnergy*area,transportDepositedJ:s.transportEnergy*area,
    neutronJ:s.neutronEnergy*area,escapingAlphaJ:s.escapingAlphaEnergy*area,storedChangeJ:stored*area,coolantJ:s.coolantEnergy*area,
    beamResidualJ:(s.incidentEnergy+s.nuclearEnergy-s.depositedEnergy-s.neutronEnergy-s.escapingAlphaEnergy)*area,
-   thermalResidualJ:(s.depositedEnergy-stored-s.coolantEnergy)*area};
+   thermalResidualJ:(s.depositedEnergy+s.transportEnergy-stored-s.coolantEnergy)*area};
   const result={timeS,beamOn,depthM,thermalDepthM,temperatureK:[...s.temperature],tritiumFraction:[...s.t],deuteriumFraction:[...s.d],vacancyFraction:[...s.v],
    neutronRateS,neutronMeanEnergyMeV:neutronRateS>0?plan!.neutron/plan!.probability/1000:null,
-   cellNeutronRateS:(plan?.reaction??zeros()).map(p=>rate*p),assemblyHeatW:rate*sum(plan?.heat??[])*KEV_J,
+   cellNeutronRateS:(plan?.reaction??zeros()).map(p=>rate*p),assemblyHeatW:rate*sum(plan?.heat??[])*KEV_J+(beamOn&&radiation?radiation.totalW:0),
+   cellDepositedPowerW:thermal.cells.map((_,i)=>rate*(plan?.heat[i]??0)*KEV_J+(beamOn&&radiation?radiation.cellPowerW[i]:0)),
+   radiationHeatW:beamOn&&radiation?radiation.totalW:0,
    cumulativeNeutrons:s.fused*counts,beamOnS:s.beamOnS,incidentD:s.incident*counts,
    releasedT:s.releasedT*counts,releasedD:s.releasedD*counts,addedT:s.addedT*counts,addedD:s.addedD*counts,
    retainedD:s.retained*counts,unretainedD:s.unretained*counts,energy,
@@ -217,20 +236,26 @@ export function simulateCoupledTarget(beam:FusionBeamConfig,config:CoupledTarget
   return result;
  }
  const history=[sample(0,state)];let time=0,step=Math.min(c.maxStepS,totalS);
+ observeTemperature?.(0,[...state.temperature]);
  for(const target of [...times].sort((a,b)=>a-b).slice(1)){
   const on=isOn((time+target)/2);
   while(time<target){
-   if(acceptedSteps+rejectedSteps>=50000)throw new RangeError('Coupled target exceeded its 50000 adaptive-attempt budget; refine the declared scenario.');
+   if(acceptedSteps+rejectedSteps>=maxAttempts)throw new RangeError(`Coupled target exceeded its ${maxAttempts} adaptive-attempt budget; refine the declared scenario.`);
    const dt=Math.min(step,target-time);if(time+dt===time)throw new RangeError('Coupled target needs a timestep below floating-point resolution.');
    const coarse=advance(state,dt,on),half=advance(state,dt/2,on),fine=half&&advance(half,dt/2,on);
    const estimate=coarse&&fine?error(coarse,fine):Infinity;
-   if(fine&&estimate<=1){state=fine;time=dt===target-time?target:time+dt;acceptedSteps++;maxErrorRatio=Math.max(maxErrorRatio,estimate);step=Math.min(c.maxStepS,dt*(estimate===0?2:Math.min(2,.9/Math.sqrt(estimate))));}
+   if(fine&&estimate<=1){
+    observeTemperature?.(time+dt/2,[...half!.temperature]);
+    state=fine;time=dt===target-time?target:time+dt;
+    observeTemperature?.(time,[...state.temperature]);
+    acceptedSteps++;maxErrorRatio=Math.max(maxErrorRatio,estimate);step=Math.min(c.maxStepS,dt*(estimate===0?2:Math.min(2,.9/Math.sqrt(estimate))));
+   }
    else{rejectedSteps++;step=dt*(Number.isFinite(estimate)?Math.max(.1,.9/Math.sqrt(estimate)):.2);}
   }
   history.push(sample(target,state));
  }
  const final=history.at(-1)!;
- return {model:'coupled-depth-target-scenario' as const,config:c,initial:history[0],final,history,
+ return {model:'coupled-depth-target-scenario' as const,config:c,radiation:radiation?{...radiation,maxRelativeSourceDrift:maxRadiationSourceDrift}:null,initial:history[0],final,history,
   materialGeometry:resolveMaterialGeometry({mode:'independent',materialColumnM2:column,filmThicknessM:c.filmThicknessM}),
   reactionOutput:DT_ONLY_OUTPUT,
   solver:{method:'IMEX-Euler-step-doubling' as const,order:1,acceptedSteps,rejectedSteps,maxErrorRatio,maxPackingRoundoff,packingRoundoffBound:64*Number.EPSILON*n},
@@ -243,8 +268,9 @@ export function simulateCoupledTarget(beam:FusionBeamConfig,config:CoupledTarget
    'D/T/vacancies use Fick diffusion with equal coefficients and no flux at the boundaries. Arrhenius prefactors, activation energies and replacement/renewal rates have no experimental calibration. Default diffusion, release and renewal are zero.',
    'Bulk release uses a specified volumetric loss. Optional front release and back permeation use boundary velocities divided by cell width. Both create vacancies and remove isotopes. These inputs do not give a measured LiT surface or permeation law.',
    'Renewal replaces site contents from an external D/T supply and removes the old contents. It does not create tritium through breeding. The fixed-host thermal calculation does not include released-isotope enthalpy or binding/reaction heat.',
-   'Surviving beam energy stops at a zero-range interface on the backing side. Film/contact and backing half-cell resistances divide this massless face source. This approximation does not give a resolved or calibrated stopping range in the backing. The isotope balance counts non-retained projectiles; it does not assign their energy to assembly escape. Neutrons and alpha energy without specified deposition escape. The model does not include return radiation.',
+   'Surviving beam energy stops at a zero-range interface on the backing side. Film/contact and backing half-cell resistances divide this massless face source. This approximation does not give a resolved or calibrated stopping range in the backing. The isotope balance counts non-retained projectiles; it does not assign their energy to assembly escape. Neutron energy without a return-heating profile and alpha energy without specified deposition leave the thermal model.',
    'The conservative first-order IMEX method compares one full step with two half steps and accepts the positive half-step state. Steps end exactly at pulse edges and beam shutoff. Global error can exceed the local-error estimate.',
+   radiation?'Radiation heating uses the verified cold, frozen-source SALAMANDER profile during the beam pulse. Neutron film heating is resolved; secondary film heating has a temperature sensitivity bound. Source drift must remain below 1e-6. This is not temperature-coupled transport. The primary balance uses primaryDepositedJ and neutronJ (neutron production energy). The thermal balance uses depositedJ = primaryDepositedJ + transportDepositedJ. Radiation escape and secondary reaction Q are not separately scored; the complete radiation energy balance remains open.':'Returning radiation heating is disabled.',
    'Atomic stopping uses normalized composition only for small raw T/D/vacancy packing errors. The maximum difference from one is 64 machine epsilons times the film-cell count. Raw populations and isotope balances stay unchanged. Larger packing errors cause rejection.',
   ]};
 }

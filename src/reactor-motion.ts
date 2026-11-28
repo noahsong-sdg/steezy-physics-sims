@@ -1,6 +1,7 @@
 import {E_CHARGE} from './physics.js';
 import type {simulateFusionBeam} from './fusion-reactor.js';
 import type {CoupledTargetSnapshot} from './coupled-target-ui.js';
+import {backingCellEdge,targetConductionConfig} from './coupled-target.js';
 import {advanceTargetConduction} from './target-conduction.js';
 
 export interface BeamMotionState {
@@ -31,16 +32,13 @@ export function sourceMotionState(result:ReturnType<typeof simulateFusionBeam>|n
  * dt=0 evaluates the selected temperatures without advancing or changing the solution. */
 export function targetMotionState({result,state,source}:CoupledTargetSnapshot):BeamMotionState{
  const c=result.config,n=c.depthCells;
- const cells=state.temperatureK.map((_,i)=>({widthM:i<n?c.filmThicknessM/n:c.backingThicknessM/c.backingCells,
-  conductivityWMK:i<n?c.filmConductivityWMK:c.backingConductivityWMK,
-  volumetricHeatCapacityJm3K:i<n?c.filmHeatCapacityJm3K:c.backingHeatCapacityJm3K}));
- const heat=advanceTargetConduction({cells,coolantK:c.coolantK,backHeatTransferWM2K:c.backHeatTransferWM2K,
-  contactResistanceM2KPerW:cells.slice(1).map((_,i)=>i===n-1?c.contactResistanceM2KPerW:0)},state.temperatureK,0,cells.map(()=>0));
+ const thermal=targetConductionConfig(c);
+ const heat=advanceTargetConduction(thermal,state.temperatureK,0,thermal.cells.map(()=>0));
  return {kind:'beam',basis:'selected target state',timeS:state.timeS,energyKeV:source.beamEnergyKeV,areaM2:source.beamAreaM2,
   particleRateS:state.beamOn?source.beamCurrentA/E_CHARGE:0,neutronRateS:state.neutronRateS,
   neutronEnergyMeV:state.neutronMeanEnergyMeV,depositedPowerW:state.assemblyHeatW,
   heatFacesWM2:heat.faceFluxWM2,temperatureK:[...state.temperatureK],
-  heatGeometry:{faceDepthM:[0,...cells.map((_,i)=>i<n?c.filmThicknessM*((i+1)/n):c.filmThicknessM+c.backingThicknessM*((i-n+1)/c.backingCells))],filmThicknessM:c.filmThicknessM,backingThicknessM:c.backingThicknessM},reactionDepthCDF:null};
+  heatGeometry:{faceDepthM:[0,...thermal.cells.map((_,i)=>i<n?c.filmThicknessM*((i+1)/n):backingCellEdge(c,i-n+1))],filmThicknessM:c.filmThicknessM,backingThicknessM:c.backingThicknessM},reactionDepthCDF:state.neutronRateS>0?[{depthFraction:0,cumulativeFraction:0},...state.cellNeutronRateS.map((_,i)=>({depthFraction:(i+1)/n,cumulativeFraction:state.cellNeutronRateS.slice(0,i+1).reduce((sum,rate)=>sum+rate,0)/state.neutronRateS}))]:null};
 }
 
 export function reactionDepthQuantile(cdf:BeamMotionState['reactionDepthCDF'],quantile:number){

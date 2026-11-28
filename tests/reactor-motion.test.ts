@@ -48,11 +48,11 @@ function selectedTarget(){
 test('selected thermal arrows reproduce Fourier/contact/Robin fluxes, including cooling after beam shutoff',()=>{
  const snapshot=selectedTarget(),s=targetMotionState(snapshot),c=snapshot.result.config;
  assert.equal(s.particleRateS,0);assert.equal(s.neutronRateS,0);assert.ok(s.heatFacesWM2.at(-1)!>0);
- const filmHalf=c.filmThicknessM/2/(2*c.filmConductivityWMK),backHalf=c.backingThicknessM/2/(2*c.backingConductivityWMK);
+ const filmHalf=c.filmThicknessM/2/(2*c.filmConductivityWMK),firstBackHalf=c.backingThicknessM/4/(2*c.backingConductivityWMK),lastBackHalf=3*c.backingThicknessM/4/(2*c.backingConductivityWMK);
  assert.equal(s.heatFacesWM2[0],0,'front thermal boundary is insulated');
  assert.ok(Math.abs(s.heatFacesWM2[1]-(700-600)/(2*filmHalf))<1e-5);
- assert.ok(Math.abs(s.heatFacesWM2[2]-(600-450)/(filmHalf+c.contactResistanceM2KPerW+backHalf))<1e-8);
- assert.ok(Math.abs(s.heatFacesWM2.at(-1)!-(400-c.coolantK)/(backHalf+1/c.backHeatTransferWM2K))<1e-8);
+ assert.ok(Math.abs(s.heatFacesWM2[2]-(600-450)/(filmHalf+c.contactResistanceM2KPerW+firstBackHalf))<1e-8);
+ assert.ok(Math.abs(s.heatFacesWM2.at(-1)!-(400-c.coolantK)/(lastBackHalf+1/c.backHeatTransferWM2K))<1e-8);
  snapshot.state.temperatureK=[200,210,220,230];assert.ok(targetMotionState(snapshot).heatFacesWM2.at(-1)!<0,'hot coolant heats the target');
  snapshot.result.config.backHeatTransferWM2K=0;assert.ok(targetMotionState(snapshot).heatFacesWM2.at(-1)===0,'adiabatic back has no coolant heat');
 });
