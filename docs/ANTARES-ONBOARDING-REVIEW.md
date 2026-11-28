@@ -21,7 +21,7 @@ The public neutral-beam award does not establish integration with the R1 reactor
 | Rendering obscured component shape and material differences. | Scene materials and lighting controlled surface appearance; weak reflections reduced visible curvature. | Studio lighting, distinct finishes, and mechanical joints improve shape inspection. These remain illustrative geometry. |
 | View changes interrupted inspection. | Reframing the camera during inspection changed the learner's chosen viewpoint. | Preserve the camera for changes that do not change the view or exploded state. |
 | Labels competed on small screens. | Multiple projected annotations used limited screen space. | Show the selected annotation on mobile. Verify the complete selection path on a phone. |
-| Repeated drawing creates unnecessary work. | Frame updates repeated SVG and DOM work. Continuous WebGL rendering also remains in the scene path. | Skip unchanged SVG updates and cache annotation anchors. Measure remaining idle rendering before changing the render loop. |
+| Repeated drawing creates unnecessary work. | Frame updates repeated SVG, DOM, and GPU work even while paused. A software-rendered phone test measured 47 canvas clears in two seconds before the change and zero after it (390 × 844 CSS pixels, DPR 3, SwiftShader). | Cache annotation anchors and skip unchanged SVG updates. Draw only after scene changes, while playback and camera damping still advance. Desktop and phone regressions verify idle drawing stops. |
 | Transport history is difficult to navigate. | `src/antares-transport-ui.ts` exposes 23 records through a largely flat comparison structure. | Group records by the scientific question: length, sampling, reservoir response, and defects. Preserve failed cases and provenance. |
 | The material path is deeper than the engineering path. | Recorded transport diagnostics exceed the depth of the system equations. | Connect material uncertainty to a generic engineering consequence before adding more simulation records. |
 
@@ -88,10 +88,12 @@ The final implementation passed these checks:
 - `npm run build`.
 - `npm run typecheck`, `npm run typecheck:tests`, and `npm run typecheck:infrastructure`.
 - `npm run lint` and `git diff --check`.
-- `node --import tsx --test tests/antares-scene.test.ts tests/antares-thermal.test.ts`: 7 passed.
-- `PLAYWRIGHT_BASE_URL=http://127.0.0.1:4185 npm run test:browser -- e2e/antares.spec.ts`: 68 passed across desktop and phone.
+- `node --import tsx --test tests/antares*.test.ts`: 52 passed.
+- `PLAYWRIGHT_BASE_URL=http://127.0.0.1:4185 npm run test:browser -- e2e/antares.spec.ts e2e/antares-rendering.spec.ts`: 70 passed across desktop and phone.
 
 Screenshot inspection covered the default assembly, TRISO cutaway, selected phone annotation, and both thermal layouts.
 An earlier browser run found an insertion-order regression caused by reusing the materials section class.
 The thermal section now has its own class. The existing section-order regression test passes on both layouts.
 These checks establish local implementation behavior. They do not measure onboarding effectiveness or actual phone GPU performance.
+
+The rendering regression exercises actual WebGL context loss and restoration. Generated studio reflections must be rebuilt after loss. The handler restores the clear color and rounded viewport after environment generation. Desktop and phone checks require exact before-and-after PNG equality within the same browser, and verify that drawing stops again when idle. These are implementation checks, not a physical-device performance benchmark.
