@@ -209,7 +209,11 @@ export function createApparatusViewer(frame:HTMLElement,{onSelect=()=>{},onError
    render();
   }
  }
- function describeScale(){scaleNote.textContent=asset?.scaleLabel??'';scaleNote.hidden=!root||!asset?.scaleLabel;}
+ function describeScale(){
+  const note=asset?.reactor==='beam'?'Hardware shape and particle flight are illustrative. Calculated fields use the selected target state.':
+   asset?.reactor?'Reference hardware and illustrative particle flight.':'';
+  scaleNote.textContent=[asset?.scaleLabel??'',note].filter(Boolean).join(' ');scaleNote.hidden=!root||!scaleNote.textContent;
+ }
  function modelUp(){const up=asset?.modelCamera?.up??[0,1,0];return root===stateLayer.group?new THREE.Vector3(1,0,0).transformDirection(root.matrixWorld):new THREE.Vector3(up[0],up[1],up[2]);}
  function fit(expanded?:THREE.Box3){
   root!.updateWorldMatrix(true,true);const bounds=expanded?modelBounds.copy(expanded):modelBounds.makeEmpty();
