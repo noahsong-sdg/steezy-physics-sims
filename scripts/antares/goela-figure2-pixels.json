@@ -1,0 +1,19 @@
+{
+  "source_url": "https://wp.optics.arizona.edu/optomech/wp-content/uploads/sites/53/2016/10/Goela-1991.pdf",
+  "source_sha256": "039dd8b4e539bef8035ede8be88cfa46057ef49da54c4075c75458fb60624f1b",
+  "pdf_page_one_based": 4,
+  "printed_page": 5,
+  "figure": 2,
+  "render_command": "pdftoppm -f 4 -singlefile -scale-to 1900 -png SOURCE.pdf PAGE4",
+  "render_width_px": 1344,
+  "render_height_px": 1900,
+  "temperature_axis": {"pixels": [866, 1136], "values_C": [-200, 1600]},
+  "conductivity_axis": {"pixels": [698, 369], "values_W_per_mK": [0, 500]},
+  "axis_reading_tolerance_px": 1,
+  "marker_center_bounds_px": [
+    {"x": [1074, 1078], "y": [652, 658]},
+    {"x": [1104, 1108], "y": [660, 666]}
+  ],
+  "target_temperature_K": 1500,
+  "scope": "Manual marker-center bounds for the overlapping Area 1 and Area 2 series. Pixel tolerances are local reading assumptions, not source error bars. Do not treat the selected centers as two independent experiments."
+}
