@@ -134,3 +134,15 @@ export function calculationPass(lesson:Lesson,value:string|undefined){
  const n=Number(value);return Number.isFinite(n)&&Math.abs(n-lesson.calculation.answer)<=Math.max(1e-9,Math.abs(lesson.calculation.answer)*.005);
 }
 export function lessonPass(lesson:Lesson,state:CourseState){const a=state.answers[lesson.id];return a?.choice===lesson.prediction.answer&&calculationPass(lesson,a.value);}
+
+/** Keep each practice topic in its existing tutorial. */
+export const tutorialPractice=[
+ {path:'/start.html',ids:['systems']},
+ {path:'/guide.html',ids:['rotation','drive']},
+ {path:'/tutorial-03.html',ids:['heat']},
+ {path:'/tutorial-04.html',ids:['collection']},
+ {path:'/tutorial-05.html',ids:['blanket']},
+ {path:'/tutorial-06.html',ids:['evidence','review']},
+ {path:'/tutorial-07.html',ids:['beam','neutrons','activation']},
+];
+export function practiceDestination(id:string){const topic=tutorialPractice.find(t=>t.ids.includes(id));return (topic??tutorialPractice[0]).path+'#practice-'+(topic?id:'systems');}

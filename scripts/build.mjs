@@ -27,6 +27,17 @@ if(build.status===0){
  writeFileSync('release/learn.html',documentationPage());
  writeFileSync('release/guide.html',understandingPage(readFileSync('docs/UNDERSTANDING-MASS-SPINNER-02.md','utf8'),revision));
  for(const tutorial of numberedTutorials)writeFileSync(`release/tutorial-${tutorial.number}.html`,understandingPage(readFileSync(`docs/UNDERSTANDING-MASS-SPINNER-${tutorial.number}.md`,'utf8'),revision,tutorial));
+ const {tutorialPractice}=await tsImport('../src/marathon-course.ts',import.meta.url);
+ const practiceEntry=readFileSync('release/marathon-course.html','utf8');
+ const practiceAssets=[...practiceEntry.matchAll(/<script[^>]*type="module"[^>]*src="[^"]+"[^>]*><\/script>|<link[^>]*rel="stylesheet"[^>]*>/g)].map(m=>m[0]).join('');
+ if(!practiceAssets.includes('<script'))throw new Error('Missing tutorial practice bundle.');
+ for(const topic of tutorialPractice){
+  const path='release'+topic.path;let page=readFileSync(path,'utf8');
+  page=page.replace('</head>',practiceAssets+'</head>');
+  page=page.replace('</ol></nav>','<li><a href="#practice"><span aria-hidden="true">✓</span>Practice and evidence</a></li></ol></nav>');
+  page=page.replace('</main>',`<section id="practice" class="tutorial-practice" data-tutorial-practice="${topic.path}"></section></main>`);
+  writeFileSync(path,page);
+ }
  writeFileSync('release/how-it-works.html',pinReleaseLinks(withEquationDerivations(readFileSync('web-assets/how-it-works.html','utf8')),revision));
  for(const name of ['guide-reader','guide-views','guide-sample','guide-force','guide-density','guide-plant','equation-dialog','equation-plots','fuel-equilibrium','fuel-centrifuge','array-shape'])writeFileSync(`release/${name}.js`,transpileModule(readFileSync(`src/${name}.ts`,'utf8'),{fileName:`${name}.ts`,compilerOptions:{target:ScriptTarget.ES2022,module:ModuleKind.ESNext}}).outputText);
  const katexDist=resolve(dirname(require.resolve('katex/package.json')),'dist');
