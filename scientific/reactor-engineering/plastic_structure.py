@@ -8,10 +8,11 @@ from scipy.sparse import coo_matrix
 from scipy.sparse.linalg import spsolve
 from stress import ThermalStress
 from plasticity import update
+from rust_assembly import NativeAssembly
 
 
 class PlasticStructure:
-    def __init__(self,r,z,film_cells,materials,support,reference_k,radial_support_pa_per_m=None,axial_support_pa_per_m=None,support_edge_width_m=None):
+    def __init__(self,r,z,film_cells,materials,support,reference_k,radial_support_pa_per_m=None,axial_support_pa_per_m=None,support_edge_width_m=None,backend='rust'):
         spring=support in ('back-radial-spring','back-spring')
         full=support=='back-spring'
         if full and (axial_support_pa_per_m is None or not np.isfinite(axial_support_pa_per_m) or axial_support_pa_per_m<=0):
@@ -54,8 +55,12 @@ class PlasticStructure:
         self.temperature=np.full((len(r)-1,len(z)-1),reference_k,dtype=float)
         self.stress=np.zeros((len(self.mesh.elements),4,4))
         self.plastic=np.zeros((len(self.mesh.elements),4))
+        if backend not in ('rust','python-reference'):raise ValueError('Select rust or python-reference assembly.')
+        self.native=NativeAssembly(self.mesh,materials,film_cells) if backend=='rust' else None
 
-    def solve(self,temperature,max_iterations=30):
+    def solve(self,temperature,max_iterations=30,force_tolerance=1e-8):
+        if not np.isfinite(force_tolerance) or not 0<force_tolerance<=1e-8:
+            raise ValueError('Force tolerance must be positive and at most 1e-8.')
         temperature=np.asarray(temperature,dtype=float)
         if temperature.shape!=self.temperature.shape or not np.all(np.isfinite(temperature)) or np.any(temperature<=0):
             raise ValueError('Supply one positive temperature per thermal cell.')
@@ -64,23 +69,30 @@ class PlasticStructure:
             force=self.support@displacement;rr=[];cc=[];values=[]
             stress=np.zeros_like(self.stress);plastic=np.zeros_like(self.plastic)
             dissipation=stored=0.
-            for e,(a,b,dofs,_,_,quadrature) in enumerate(self.mesh.elements):
-                material=self.materials['film' if b<self.film_cells else 'backing']
-                matrix=np.zeros((8,8));internal=np.zeros(8)
-                for g,(strain,weight) in enumerate(quadrature):
-                    result=update(material,self.stress[e,g],self.plastic[e,g],
-                        strain@(displacement[dofs]-self.displacement[dofs]),
-                        temperature[a,b]-self.temperature[a,b],temperature[a,b])
-                    stress[e,g]=result['stressPa'];plastic[e,g]=result['equivalentPlasticStrain']
-                    matrix+=weight*strain.T@result['tangentPa']@strain
-                    internal+=weight*strain.T@result['stressPa']
-                    dissipation+=weight*result['plasticDissipationJPerM3']
-                    stored+=weight*result['hardeningEnergyIncrementJPerM3']
-                force[dofs]+=internal
-                rr.extend(np.repeat(dofs,8));cc.extend(np.tile(dofs,8));values.extend(matrix.ravel())
+            if self.native is not None:
+                batch=self.native.assemble(self.stress,self.plastic,displacement-self.displacement,temperature,temperature-self.temperature)
+                np.add.at(force,self.native.dofs.ravel(),batch['force'].ravel())
+                rr,cc,values=self.native.rows,self.native.cols,batch['matrix']
+                stress,plastic=batch['stress'],batch['plastic']
+                dissipation,stored=batch['dissipation'],batch['stored']
+            else:
+                for e,(a,b,dofs,_,_,quadrature) in enumerate(self.mesh.elements):
+                    material=self.materials['film' if b<self.film_cells else 'backing']
+                    matrix=np.zeros((8,8));internal=np.zeros(8)
+                    for g,(strain,weight) in enumerate(quadrature):
+                        result=update(material,self.stress[e,g],self.plastic[e,g],
+                            strain@(displacement[dofs]-self.displacement[dofs]),
+                            temperature[a,b]-self.temperature[a,b],temperature[a,b])
+                        stress[e,g]=result['stressPa'];plastic[e,g]=result['equivalentPlasticStrain']
+                        matrix+=weight*strain.T@result['tangentPa']@strain
+                        internal+=weight*strain.T@result['stressPa']
+                        dissipation+=weight*result['plasticDissipationJPerM3']
+                        stored+=weight*result['hardeningEnergyIncrementJPerM3']
+                    force[dofs]+=internal
+                    rr.extend(np.repeat(dofs,8));cc.extend(np.tile(dofs,8));values.extend(matrix.ravel())
             norm=float(np.linalg.norm(force[free]))
             if scale is None:scale=max(1.,norm)
-            if norm<=1e-8*scale:break
+            if norm<=force_tolerance*scale:break
             matrix=coo_matrix((values,(rr,cc)),shape=(self.mesh.count,self.mesh.count)).tocsc()+self.support
             correction=spsolve(matrix[free,:][:,free],-force[free])
             if not np.all(np.isfinite(correction)):raise ValueError('Nonfinite plastic equilibrium correction.')
@@ -89,7 +101,7 @@ class PlasticStructure:
         self.displacement=displacement;self.temperature=temperature.copy();self.stress=stress;self.plastic=plastic
         equivalent=np.sqrt(((stress[:,:,0]-stress[:,:,1])**2+(stress[:,:,1]-stress[:,:,2])**2+
                             (stress[:,:,2]-stress[:,:,0])**2)/2+3*stress[:,:,3]**2)
-        return dict(qualified=False,iterations=iteration+1,relativeFreeForceResidual=norm/scale,
+        return dict(qualified=False,assemblyBackend=self.native.provenance if self.native else dict(backend='python-reference'),iterations=iteration+1,relativeFreeForceResidual=norm/scale,
             maximumVonMisesPa=float(equivalent.max()),maximumEquivalentPlasticStrain=float(plastic.max()),
             plasticDissipationIncrementJ=float(dissipation),hardeningStoredIncrementJ=float(stored),
             cellVonMisesPa=equivalent.max(axis=1).reshape(temperature.shape).tolist(),

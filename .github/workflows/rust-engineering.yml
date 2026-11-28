@@ -1,0 +1,31 @@
+name: Rust engineering
+on:
+  push:
+    paths: ['scientific/rust-engineering/**', 'scientific/reactor-engineering/**', '.github/workflows/rust-engineering.yml']
+  pull_request:
+    paths: ['scientific/rust-engineering/**', 'scientific/reactor-engineering/**', '.github/workflows/rust-engineering.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Build and test the native kernel
+        run: |
+          rustup toolchain install 1.100.1 --profile minimal
+          cargo +1.100.1 test --locked --manifest-path scientific/rust-engineering/Cargo.toml
+          cargo +1.100.1 build --release --locked --manifest-path scientific/rust-engineering/Cargo.toml
+      - name: Check the independent reference
+        run: |
+          python3 -m venv /tmp/engineering-venv
+          /tmp/engineering-venv/bin/pip install numpy==2.5.5 scipy==1.18.1
+          /tmp/engineering-venv/bin/python -m unittest discover -s scientific/reactor-engineering -p 'test_engineering.py'
+          /tmp/engineering-venv/bin/python -m unittest discover -s scientific/reactor-engineering -p 'test_plastic*.py'
+          /tmp/engineering-venv/bin/python -m unittest discover -s scientific/reactor-engineering -p 'test_rust_assembly.py'

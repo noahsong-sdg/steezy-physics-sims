@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import numpy as np
 from plastic_structure import PlasticStructure
+from rust_assembly import ROOT as NATIVE_ROOT
 
 MATERIAL=dict(youngPa=200e9,poisson=.3,expansionPerK=1e-5,hardeningPa=1e9,yieldTableKPa=[[200,10e6],[600,10e6]])
 
@@ -25,7 +26,7 @@ def run(output):
         records.append(record)
         result=dict(qualified=False,status='complete' if len(records)==2 else 'running',records=records,
             material=MATERIAL,radialStiffnessPaPerM=1e13,axialStiffnessPaPerM=1e13,edgeWidthM=.004,
-            inputSHA256={str(p.resolve()):hashlib.sha256(p.read_bytes()).hexdigest() for p in [Path(__file__),Path(__file__).with_name('plastic_structure.py'),Path(__file__).with_name('plasticity.py'),Path(__file__).with_name('stress.py')]},
+            inputSHA256={str(p.resolve()):hashlib.sha256(p.read_bytes()).hexdigest() for p in [Path(__file__),*[Path(__file__).with_name(name) for name in ['plastic_structure.py','plasticity.py','stress.py','rust_assembly.py']],*[NATIVE_ROOT/name for name in ['src/lib.rs','Cargo.toml','Cargo.lock','rust-toolchain.toml']]]},
             interpretation='Synthetic coupon only. Independent depth and load-increment checks do not validate device support geometry or material failure.')
         (output/'results.json').write_text(json.dumps(result,indent=2)+'\n')
     return result
