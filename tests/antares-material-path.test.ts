@@ -6,7 +6,7 @@ import {MATERIAL_QUESTIONS,materialEvidencePassed,mountMaterialPath} from '../sr
 
 function fixture(){
  const values=[...new Set(MATERIAL_QUESTIONS.flatMap(q=>q.records.map(([id])=>id)))];
- const dom=new JSDOM(`<section><label for="transport-select">Compare completed records</label><select id="transport-select">${values.map(value=>`<option value="${value}">${value}</option>`).join('')}</select><button id="transport-reference-atoms">Recorded atoms</button></section>`);
+ const dom=new JSDOM(`<section><label for="transport-select">Compare completed records</label><select id="transport-select">${values.map(value=>`<option value="${value}">${value}</option>`).join('')}</select><button id="transport-reference-atoms">Recorded atoms</button><button id="transport-vacancy-atoms">Vacancy atoms</button></section>`);
  const document=dom.window.document,section=document.querySelector('section')!,select=document.querySelector('select')!;
  return {dom,document,section,select,path:mountMaterialPath(section,select)};
 }
@@ -61,4 +61,27 @@ test('process steps distinguish snapshots, calculated estimates, and qualificati
  document.querySelector<HTMLButtonElement>('[data-material-step="4"]')!.click();
  assert.match(document.querySelector('#material-process-reading')!.textContent!,/does not qualify bulk conductivity/);
  assert.equal(document.querySelectorAll('.material-process [aria-pressed="true"]').length,1);
+});
+
+test('the atom action names reference-only snapshots and opens the selected vacancy record',()=>{
+ const {document,select,path}=fixture();let reference=0,vacancy=0;
+ document.querySelector('#transport-reference-atoms')!.addEventListener('click',()=>reference++);
+ document.querySelector('#transport-vacancy-atoms')!.addEventListener('click',()=>vacancy++);
+ const action=document.querySelector<HTMLButtonElement>('#material-process-inspect')!;
+ assert.match(document.querySelector('#material-process-reading')!.textContent!,/not the selected record/);
+ assert.equal(action.textContent,'View 480 ps reference atoms');action.click();
+ assert.equal(reference,1);assert.equal(vacancy,0);
+ document.querySelector<HTMLButtonElement>('[data-material-question="defects"]')!.click();
+ document.querySelector<HTMLButtonElement>('[data-material-record="l12vacancy1920"]')!.click();
+ assert.match(document.querySelector('#material-process-reading')!.textContent!,/selected 1920 ps carbon-vacancy record/);
+ assert.equal(action.textContent,'View selected record atoms');action.click();
+ assert.equal(reference,1);assert.equal(vacancy,1);
+ select.value='l12extended';path.setLoading(false);
+ assert.match(document.querySelector('#material-process-reading')!.textContent!,/selected 480 ps reference record/);action.click();
+ assert.equal(reference,2);assert.equal(vacancy,1);
+ document.querySelector<HTMLButtonElement>('[data-material-step="3"]')!.click();
+ assert.match(document.querySelector('#material-process-reading')!.textContent!,/half the reservoir power for each path/);
+ assert.match(document.querySelector('#material-process-reading')!.textContent!,/A is the cross-sectional area/);
+ assert.match(document.querySelector('#material-process-reading')!.textContent!,/∇T is the interior temperature gradient/);
+ assert.equal(action.textContent,'Examine this evidence');
 });

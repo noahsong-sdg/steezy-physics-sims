@@ -151,3 +151,35 @@ No local simulation record qualifies a bulk material property or company operati
 
 The screenshot change controls artifact resolution. It preserves all behavior assertions and the full lesson capture.
 The complete isolated CI and deployed checks remain release gates.
+
+## Fresh new-hire walkthrough
+
+A fresh team reviewed the live release as technically literate new hires.
+These are agent walkthroughs, not observed human learning outcomes.
+The team checked physics terms, materials evidence, engineering decisions, visual inspection, and shared-view navigation in parallel.
+
+| Observed gap | Cause | Focused change |
+| --- | --- | --- |
+| Component selection can leave its numerical lesson offscreen. | The selected component updates without moving the shared viewer. | Add an explicit lesson link and a return link. Preserve the camera during inspection. |
+| Layer controls can change a particle thousands of pixels above the material text. | One viewer serves all scales, but the layer controls are farther down the page. | Add a selected-layer view action and a return to the layer function. |
+| Opening vacancy atoms can show the perfect reference. | The guide always called the reference snapshot action. | Route vacancy selection to its actual snapshots. Name reference-only views for other records. |
+| Foundation questions use terms without local definitions. | The checkpoint assumes knowledge from the model descriptions. | Define heat, work, power, uncollided fraction, absorbed dose, neutron generation, and k. Link each question to its model. |
+| Engineering candidates cannot be tried directly. | Their input values appear only in prose, far from the controls on a phone. | Set each candidate through the existing calculation path. Show its computed result beside the decision. |
+| Signed case differences need interpretation. | The comparison prints numbers without their direction. | State whether work bound and minimum margin increase or decrease. |
+| Metal faces have broad, flat reflections and weak depth. | Broad studio panels and shared finishes hide edges. Parts do not cast self-shadows. | Use narrow silver highlights, restrained warm fill, separate charcoal finishes, and bounded self-shadows. |
+
+The materials explanation also connects the periodic box to two heat paths.
+It defines the area and temperature gradient in the conductivity estimate.
+All 23 records, raw downloads, failures, and scientific acceptance screens remain available.
+No raw simulation record or physical model changed in this iteration.
+Navigation, model review, and candidate selection do not earn assessment credit.
+
+The navigation fixes use explicit actions because automatic scrolling would interrupt camera inspection.
+The engineering buttons reuse the existing calculation, which keeps the candidate results and displayed controls consistent.
+The render changes preserve illustrative geometry, surface anchors, picking, and drawing only when needed.
+A 1024-by-1024 shadow map limits the added render resource. Physical-phone frame timing remains unmeasured.
+
+The independent reviewer found no blocking model, state, or provenance error in the changed paths.
+Local checks passed: all four typechecks, lint, 71 Antares unit tests, and six desktop/phone onboarding journey checks.
+The source language review used the complete STE rules and dictionary. No certified compliance is claimed.
+Final build, full browser checks, isolated CI, and live verification remain release gates.

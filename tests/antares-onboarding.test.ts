@@ -45,3 +45,21 @@ test('foundation checkpoint can follow the broad content without breaking feedba
  forward.click();assert.equal(host.querySelector('[aria-current="step"]')!.getAttribute('data-route-stage'),'materials');
  route.destroy();assert.equal(checkpoint.children.length,0);dom.window.close();
 });
+
+test('foundation questions define terms and return to their model without earning checks',()=>{
+ const dom=new JSDOM('<main></main><aside></aside>'),doc=dom.window.document,opened:string[]=[];
+ const route=mountOnboarding(doc.querySelector('main')!,{openComponent:id=>opened.push(id),openFields:()=>{},openMaterial:()=>{},openEngineering:()=>{}},doc.querySelector('aside')!);
+ const checkpoint=doc.querySelector('aside')!;
+ assert.match(checkpoint.textContent!,/Power measures energy transfer per second/);
+ assert.match(checkpoint.textContent!,/without a collision/);
+ assert.match(checkpoint.textContent!,/per unit mass/);
+ assert.match(checkpoint.textContent!,/next neutron population divided by the current population/);
+ for(const id of ['energy','shield','reactivity'])(checkpoint.querySelector(`[data-foundation-review="${id}"]`) as HTMLButtonElement).click();
+ assert.deepEqual(opened,['cycle','shield','drums']);
+ assert.equal(doc.querySelector('[aria-current="step"]')!.getAttribute('data-route-stage'),'foundations');
+ assert.match(doc.querySelector('#onboarding-earned')!.textContent!,/Foundations 0\/3/);
+ route.markCheck('materials-evidence',true);
+ (checkpoint.querySelector('[data-foundation-review="energy"]') as HTMLButtonElement).click();
+ assert.match(doc.querySelector('#onboarding-earned')!.textContent!,/Materials passed/);
+ route.destroy();dom.window.close();
+});

@@ -12,6 +12,10 @@ test('the onboarding route connects physics, material evidence and an engineerin
  await page.locator('#onboarding-fields').click();
  await expect(page.locator('#accelerator-heading')).toBeInViewport();
  await page.locator('#foundation-checkpoint-host summary').click();
+ await page.locator('[data-foundation-review="shield"]').click();
+ await expect(page.locator('#lesson-title')).toHaveText('Shielding and cradle');
+ await page.getByRole('link',{name:'Return to the foundation reasoning checks',exact:true}).click();
+ await expect(page.locator('#onboarding-foundation-checks')).toBeInViewport();
  for(const [id,value] of [['energy','0'],['shield','1'],['reactivity','2']]){
   await page.locator(`input[name="route-${id}"][value="${value}"]`).check();
   await page.locator(`[data-foundation-check="${id}"]`).click();
@@ -54,4 +58,54 @@ test('the onboarding route connects physics, material evidence and an engineerin
  expect(order).toEqual(['reactor-foundations','accelerator-foundations','foundation-checkpoint-host','material-foundations','vacancy-lesson','transport-lesson','thermal-host']);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  expect(errors).toEqual([]);
+});
+
+test('scale and component links connect the shared viewer to its lesson',async({page})=>{
+ await page.goto('/antares.html');
+ await page.locator('[data-component="pipes"]').click();
+ await page.locator('#view-component-lesson').click();
+ await expect(page.locator('#lesson-title')).toBeInViewport();
+ await expect(page.locator('#lesson-title')).toHaveText('Sodium heat pipes');
+ await page.getByRole('link',{name:'Return to the 3D assembly',exact:true}).click();
+ await expect(page.locator('#assembly')).toBeInViewport();
+ await page.locator('[data-layer="buffer"]').click();
+ await page.locator('#view-selected-layer').click();
+ await expect(page.locator('#antares-scene')).toBeInViewport();
+ await expect(page.locator('#particle')).toHaveAttribute('aria-pressed','true');
+ await expect(page.locator('[data-layer="buffer"]')).toHaveAttribute('aria-pressed','true');
+ await page.locator('#view-layer-reading').click();
+ await expect(page.locator('#layer-title')).toBeInViewport();
+ await expect(page.locator('#layer-title')).toHaveText('Porous carbon buffer');
+ await expect(page.locator('#open-atoms')).toBeEnabled();
+ await page.locator('#open-atoms').click();
+ await page.locator('#view-material-return').click();
+ await expect(page.locator('#transport-lesson')).toBeInViewport();
+ await expect(page.locator('#view-component-lesson')).toBeHidden();
+});
+
+test('material snapshots retain record identity and engineering candidates update the real controls',async({page})=>{
+ await page.goto('/antares.html');
+ await expect(page.locator('#transport-select')).toBeEnabled();
+ await page.locator('[data-material-question="defects"]').click();
+ await page.locator('[data-material-record="l12vacancy1920"]').click();
+ await expect(page.locator('#transport-select')).toBeEnabled();
+ await expect(page.locator('#material-process-reading')).toContainText('selected 1920 ps carbon-vacancy record');
+ await page.locator('#material-process-inspect').click();
+ await expect(page.locator('[data-atomic-record="vacancy"]')).toHaveAttribute('aria-pressed','true');
+ await expect(page.locator('#atomic-context')).toContainText('431 carbon atoms');
+ await page.locator('#view-material-return').click();
+ await page.locator('[data-material-record="l12final"]').click();
+ await expect(page.locator('#transport-select')).toBeEnabled();
+ await expect(page.locator('#material-process-reading')).toContainText('not the selected record');
+ await expect(page.locator('#material-process-inspect')).toHaveText('View 480 ps reference atoms');
+ await page.locator('[data-thermal-candidate="a"]').click();
+ await expect(page.locator('#thermal-hot')).toHaveValue('850');
+ await expect(page.locator('#thermal-k')).toHaveValue('40');
+ await expect(page.locator('#thermal-spread')).toHaveValue('25');
+ await expect(page.locator('#thermal-candidate-status')).toContainText('Minimum margin 83.3 K');
+ await page.locator('#thermal-keep').click();
+ await page.locator('[data-thermal-candidate="b"]').click();
+ await expect(page.locator('#thermal-candidate-status')).toContainText('Minimum margin 133.3 K');
+ await expect(page.locator('#thermal-case-comparison')).toContainText('The minimum margin increases');
+ await expect(page.locator('#onboarding-earned')).toContainText('Engineering pending');
 });
