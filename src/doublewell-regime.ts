@@ -2,8 +2,9 @@ import {AMU,E_CHARGE,type Vec} from './physics.js';
 import {EPSILON_0,type CoulombIon} from './coulomb.js';
 import type {DoublewellConfig} from './doublewell-dynamics.js';
 
-interface ThermalSpecies {massU:number;chargeState:number;fraction:number;temperatureEV:number;meanVelocity:Vec}
+export interface ThermalSpecies {massU:number;chargeState:number;fraction:number;temperatureEV:number;meanVelocity:Vec}
 export interface RegimeCell {ions:CoulombIon[];densityM3:number}
+export interface SampledRegimeCell {count:number;densityM3:number;chargeSum:number;species:ThermalSpecies[]|null}
 type Status='within-supported-domain'|'outside-supported-domain'|'unresolved';
 const HBAR=1.054571817e-34;
 
@@ -42,6 +43,31 @@ function atState(densityM3:number,te:number,b:number,species:ThermalSpecies[]){
   maxEncounterMagnetization:undefinedEncounter?null:maxEncounterMagnetization,reasons};
 }
 
+/** Keep the object-based sampler as the TypeScript reference. */
+function* sampleRegimeCells(cells:RegimeCell[]):Generator<SampledRegimeCell>{
+ for(const cell of cells){
+  if(!cell.ions.length)continue;
+  if(!Number.isFinite(cell.densityM3)||cell.densityM3<=0)throw new Error('Occupied regime cells require positive finite density.');
+  const chargeSum=cell.ions.reduce((sum,p)=>sum+p.chargeState,0);
+  const groups=new Map<string,CoulombIon[]>();
+  for(const ion of cell.ions){
+   const key=`${ion.massU}/${ion.chargeState}`;
+   if(!groups.has(key))groups.set(key,[]);groups.get(key)!.push(ion);
+  }
+  if([...groups.values()].some(group=>group.length<4)){
+   yield {count:cell.ions.length,densityM3:cell.densityM3,chargeSum,species:null};continue;
+  }
+  const species:ThermalSpecies[]=[...groups.values()].map(group=>{
+   const n=group.length,s=group[0];
+   const meanVelocity=[0,1,2].map(k=>group.reduce((sum,p)=>sum+p.velocity[k],0)/n) as Vec;
+   const variance=group.reduce((sum,p)=>sum+p.velocity.reduce((v,x,k)=>v+(x-meanVelocity[k])**2,0),0);
+   const temperatureEV=s.massU*AMU*variance/(3*(n-1)*E_CHARGE);
+   return {...s,fraction:n/cell.ions.length,temperatureEV,meanVelocity};
+  });
+  yield {count:cell.ions.length,densityM3:cell.densityM3,chargeSum,species};
+ }
+}
+
 /** Inspect actual occupied collision cells. A present species needs four
  * representatives before its temperature is estimated; otherwise the entire
  * cell is unresolved. Within-cell mean flow is removed separately by species.
@@ -50,6 +76,11 @@ function atState(densityM3:number,te:number,b:number,species:ThermalSpecies[]){
  * estimate. Passing it never makes unresolved sampled cells "valid".
  */
 export function inspectDoublewellRegime(c:DoublewellConfig,cells:RegimeCell[],initialPeakDensityM3?:number){
+ return inspectSampledDoublewellRegime(c,sampleRegimeCells(cells),initialPeakDensityM3);
+}
+
+/** Apply the same diagnostic rules to either particle sampler. */
+export function inspectSampledDoublewellRegime(c:DoublewellConfig,cells:Iterable<SampledRegimeCell>,initialPeakDensityM3?:number){
  const density=initialPeakDensityM3??c.densityM3;
  if(!Number.isFinite(density)||density<=0||!Number.isFinite(c.electronTemperatureEV)||c.electronTemperatureEV<=0)
   throw new Error('Regime estimates require positive finite density and electron temperature.');
@@ -60,32 +91,19 @@ export function inspectDoublewellRegime(c:DoublewellConfig,cells:RegimeCell[],in
  let minTemperatureEV=Infinity,maxCoupling=0,minDebyePopulation=Infinity;
  let minEstimatedCoulombLog=Infinity,maxEncounterMagnetization=0,undefinedCoupling=false,undefinedEncounter=false;
  for(const cell of cells){
-  if(!cell.ions.length)continue;
+  if(!cell.count)continue;
   if(!Number.isFinite(cell.densityM3)||cell.densityM3<=0)throw new Error('Occupied regime cells require positive finite density.');
-  occupiedCells++;totalRepresentatives+=cell.ions.length;
+  occupiedCells++;totalRepresentatives+=cell.count;
   // Screening depends on known charge density and imposed Te, even when ion
   // velocity sampling is too sparse to estimate a thermal regime.
-  const ne=cell.densityM3*cell.ions.reduce((sum,p)=>sum+p.chargeState,0)/cell.ions.length;
+  const ne=cell.densityM3*cell.chargeSum/cell.count;
   const debyeM=Math.sqrt(EPSILON_0*c.electronTemperatureEV/(ne*E_CHARGE));
   const debyePopulation=4*Math.PI/3*ne*debyeM**3;
   minDebyePopulation=Math.min(minDebyePopulation,debyePopulation);
   if(debyePopulation<=10)reasons.add('Sampled local state: Electron Debye population reaches the configured screening limit (10).');
-  const groups=new Map<string,CoulombIon[]>();
-  for(const ion of cell.ions){
-   const key=`${ion.massU}/${ion.chargeState}`;
-   if(!groups.has(key))groups.set(key,[]);groups.get(key)!.push(ion);
-  }
-  if([...groups.values()].some(group=>group.length<4)){
-   unresolvedRepresentatives+=cell.ions.length;continue;
-  }
-  const species:ThermalSpecies[]=[...groups.values()].map(group=>{
-   const n=group.length,s=group[0];
-   const meanVelocity=[0,1,2].map(k=>group.reduce((sum,p)=>sum+p.velocity[k],0)/n) as Vec;
-   const variance=group.reduce((sum,p)=>sum+p.velocity.reduce((v,x,k)=>v+(x-meanVelocity[k])**2,0),0);
-   const temperatureEV=s.massU*AMU*variance/(3*(n-1)*E_CHARGE);
-   minTemperatureEV=Math.min(minTemperatureEV,temperatureEV);
-   return {...s,fraction:n/cell.ions.length,temperatureEV,meanVelocity};
-  });
+  if(cell.species===null){unresolvedRepresentatives+=cell.count;continue;}
+  const species=cell.species;
+  for(const s of species)minTemperatureEV=Math.min(minTemperatureEV,s.temperatureEV);
   const local=atState(cell.densityM3,c.electronTemperatureEV,c.magneticT,species);resolvedCells++;
   for(const reason of local.reasons)reasons.add(`Sampled local state: ${reason}`);
   if(local.maxCoupling===null)undefinedCoupling=true;else maxCoupling=Math.max(maxCoupling,local.maxCoupling);

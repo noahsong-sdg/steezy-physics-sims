@@ -125,3 +125,22 @@ The adapter refreshes random-buffer views after particle allocation.
 After binding, random refills do not allocate or grow WASM memory.
 The last counter block remains available. A further draw reports exhaustion.
 Dispose the kernel to release particle and stream buffers. Draws after disposal fail.
+
+## Local-regime samples
+
+The resident backend calculates species counts, charge sums, mean velocities, and unbiased residual temperatures in Rust.
+It reads the current Cartesian partition directly. It does not construct arrays of particle objects for each snapshot.
+Species identity uses mass and charge, as in the TypeScript reference. Identical physical species merge.
+A present species needs four representatives. Otherwise the complete cell remains unresolved.
+
+The TypeScript reference retains its object-based sampler.
+Both samplers use the same TypeScript screening, coupling, encounter, status, and reason calculations.
+This split moves the particle scans without a second implementation of the diagnostic rules.
+Axisymmetric velocity conversion retains its existing path.
+
+The output buffer has 17 values: total count, charge sum, resolved group count, then two seven-value species rows.
+Each species row contains mass, charge, count, temperature, and three mean-velocity components.
+One reusable 136-byte output buffer serves all cells. It exists before shared particle views.
+Sampling uses stack storage in Rust and does not allocate or grow WASM memory.
+Returned sample objects contain copies. Later cells cannot overwrite them.
+A regime sample call replaces the current partition and expires its previous index views.
