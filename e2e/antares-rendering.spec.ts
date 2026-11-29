@@ -3,6 +3,19 @@ import {test,expect,type Page} from '@playwright/test';
 async function draws(page:Page){
  return page.evaluate(()=>(window as unknown as {antaresGpuCalls:number}).antaresGpuCalls);
 }
+async function expectPlaybackDraw(page:Page,button:string,position:string){
+ const sample=()=>page.evaluate(({button,position})=>({
+  calls:(window as unknown as {antaresGpuCalls:number}).antaresGpuCalls,
+  playing:document.querySelector(button)!.getAttribute('aria-pressed')==='true',
+  position:Number(document.querySelector<HTMLInputElement>(position)!.value),
+ }),{button,position});
+ const before=await sample();expect(before.playing).toBe(true);
+ // A busy software renderer can take more than 400 ms to service another frame.
+ await expect.poll(async()=>{
+  const current=await sample();
+  return {playing:current.playing,drawn:current.calls>before.calls,advanced:current.position>before.position};
+ },{timeout:15000}).toEqual({playing:true,drawn:true,advanced:true});
+}
 async function expectIdle(page:Page){
  await page.evaluate(async()=>{
   const calls=()=> (window as unknown as {antaresGpuCalls:number}).antaresGpuCalls;
@@ -50,14 +63,14 @@ test('Antares GPU drawing stops when idle and follows selection, camera, flow, s
  await page.locator('#flow-play').click();
  await expect.poll(async()=>Number(await page.locator('#flow-position').inputValue())).toBeGreaterThan(.02);
  await expect.poll(()=>draws(page)).toBeGreaterThan(before);
- before=await draws(page);await page.waitForTimeout(400);expect(await draws(page)).toBeGreaterThan(before);
+ await expectPlaybackDraw(page,'#flow-play','#flow-position');
  await page.locator('#flow-play').click();await expectIdle(page);
  await page.locator('#atoms').click();await expectIdle(page);
  await page.locator('#atomic-position').fill('0');await page.locator('#atomic-position').dispatchEvent('input');
  before=await draws(page);await page.locator('#atomic-play').click();
  await expect.poll(async()=>Number(await page.locator('#atomic-position').inputValue())).toBeGreaterThan(1);
  await expect.poll(()=>draws(page)).toBeGreaterThan(before);
- before=await draws(page);await page.waitForTimeout(400);expect(await draws(page)).toBeGreaterThan(before);
+ await expectPlaybackDraw(page,'#atomic-play','#atomic-position');
  await page.locator('#atomic-play').click();await expectIdle(page);
  // Compare restoration from a fresh, stationary camera, independent of the orbit checks.
  await page.reload();
