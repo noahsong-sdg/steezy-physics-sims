@@ -187,7 +187,7 @@ test('Marathon reference geometry discloses paper dimensions and unknown hardwar
  await expect(page.locator('#blanket-render canvas')).toBeVisible();
  const blanket=page.locator('#blanket-render');
  await expect(blanket.locator('.apparatus-scale')).toHaveCount(0);
- await expect(blanket.locator('.apparatus-scale-note')).toHaveText('Power reference · R 4.2 m · a 1.2 m · assumed outer hardware');
+ await expect(blanket.locator('.apparatus-scale-note')).toHaveText('Power reference · R 4.2 m · a 1.2 m · assumed outer hardware Reference hardware and illustrative particle flight.');
  await blanket.getByLabel('Geometry and material fidelity',{exact:true}).click();
  await expect(blanket.locator('.apparatus-provenance')).toContainText('not built Marathon hardware');
  await dimensionLabelsDoNotOverlap(page,'#blanket-render');
@@ -205,7 +205,7 @@ test('Marathon reference geometry discloses paper dimensions and unknown hardwar
  const beam=page.locator('#fusion-apparatus');
  await expect(beam.locator('canvas')).toBeVisible();
  await expect(beam.locator('.apparatus-scale')).toHaveCount(0);
- await expect(beam.locator('.apparatus-scale-note')).toHaveText('Assumed dimensions · not published');
+ await expect(beam.locator('.apparatus-scale-note')).toHaveText('Assumed dimensions · not published Hardware shape and particle flight are illustrative. Calculated fields use the selected target state.');
  await beam.getByLabel('Geometry and material fidelity',{exact:true}).click();
  await expect(beam.locator('.apparatus-provenance')).toContainText('does not publish beamline or target hardware dimensions');
  await dimensionLabelsDoNotOverlap(page,'#fusion-apparatus');
