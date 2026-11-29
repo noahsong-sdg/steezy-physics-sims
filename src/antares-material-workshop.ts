@@ -30,6 +30,10 @@ export function mountMaterialWorkshop(host:HTMLElement){
  root.innerHTML=`<summary>Build the explanation: forces, evidence, and a design input</summary>
  <h4>1 / Follow one microscopic step</h4><p>An interatomic potential gives energy U from atom positions. Its gradient gives force: F = −∇U.</p>
  <p>The integrator updates velocity and position from force and mass. Sampled kinetic energy gives temperature after the appropriate degrees of freedom are counted.</p>
+ <p>Kinetic temperature uses T = 2E(kin)/(f kB). E(kin) is the sum of ½mv². The count f gives independent velocity components.</p>
+ <p>For three atoms in three dimensions, removal of center-of-mass motion gives f = 3 × 3 − 3 = 6.</p>
+ <p>With kB = 8.617333262 × 10⁻⁵ eV/K and E(kin) = 0.38778 eV, this example gives approximately 1500 K.</p>
+ <p>This calculation is an example, not a SiC record. Constraints and removal of other motion change f. One small sample does not show that the atoms are at equilibrium.</p>
  <p>The reservoirs exchange energy with atoms. Interactions move energy through the crystal. Reservoir energy slopes and temperature gradients give the transport estimate.</p>
  <label for="material-displacement">Illustrative pair displacement from equilibrium / normalized units</label><input id="material-displacement" type="range" min="-1" max="1" value="0.5" step="0.1"><p id="material-force-reading" role="status"></p>
  <p>This spring example uses U = x²/2 and F = −x. It is not the SiC Tersoff potential or a temperature calculation.</p>
@@ -43,6 +47,7 @@ export function mountMaterialWorkshop(host:HTMLElement){
  <label for="material-qualified-reason">Main reason</label><select id="material-qualified-reason"><option value="">Choose a reason</option><option value="conditions">Specimen and temperature match; use the stated conservative range</option><option value="outside">No record covers the task temperature and specimen together</option><option value="largest">Choose the largest conductivity to maximize margin</option><option value="screens">Passed local MD screens establish a bulk input</option></select>
  <button id="material-qualify">Check this evidence choice</button><p id="material-qualification-feedback" role="status"></p>
  <p>A real input needs traceable specimen preparation, temperature dependence, uncertainty, orientation, and independent evidence. A passed teaching task is not material approval.</p>
+ <p>The engineering activity below is a different sensitivity example. Its initial conductivity of 50 W/(m K) and ±20% variation give 40–60 W/(m K).</p><p>That range does not come from this assumed 25–45 W/(m K) coupon evidence. This evidence choice does not give approval for that engineering input.</p>
  <h4>3 / Perform a numerical check</h4><p>These recorded runs start from the same prepared state and sample 30 ps. Time steps are 0.075 fs and 0.0375 fs.</p><p>Their mean temperatures are 1510.588 K and 1511.181 K. The teaching comparison tolerance is 1 K.</p>
  <p>Calculate the absolute change. Decide whether this pair meets the tolerance. <a href="/data/antares-sic-prepared-0075.json" download>Download 0.075 fs</a>. <a href="/data/antares-sic-prepared-00375.json" download>Download 0.0375 fs</a>.</p>
  <label for="material-refinement-change">Absolute change / K</label><input id="material-refinement-change" type="number" min="0" step="0.1">

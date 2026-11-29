@@ -27,3 +27,25 @@ test('the mechanism route opens its directory inside the model-info window',asyn
  await expect(page.locator('#method-guide')).toBeVisible();
  await expect(page.locator('.method-guide-panel')).toHaveAttribute('open','');
 });
+
+
+test('first-task links expose the fuel account and start materials before engineering',async({page})=>{
+ await page.goto('/learn.html');
+ const recommended=page.getByRole('navigation',{name:'Recommended first route'});
+ await expect(recommended.getByRole('link')).toHaveCount(3);
+ await expect(recommended.getByRole('link').first()).toHaveAttribute('href','/antares.html#onboarding-host');
+ await page.locator('#project-route tr').filter({hasText:'Fusion plant and fuel'}).getByRole('link',{name:'Open the model'}).click();
+ await expect(page.locator('[data-plant-cycle]')).toBeVisible();
+ const fuel=page.locator('[data-practice-topic="fuel"]');
+ await fuel.locator(':scope > summary').click();
+ await expect(fuel.locator('[data-fuel="delayDays"]')).toBeVisible();
+ await page.goto('/learn.html');
+ await page.locator('#project-route tr').filter({hasText:'Materials to engineering'}).getByRole('link',{name:'Open the model'}).click();
+ await expect(page).toHaveURL(/#material-investigation$/);
+ await expect(page.locator('#material-investigation')).toBeVisible();
+ await expect(page.getByRole('button',{name:'Examine 30 ps',exact:true})).toBeVisible();
+ await expect(page.locator('#material-engineering-boundary')).toContainText('does not use the selected MD estimate');
+ await page.getByRole('link',{name:'Continue to the engineering choice',exact:true}).click();
+ await expect(page).toHaveURL(/#thermal-tradeoff$/);
+ await expect(page.locator('#thermal-k')).toBeVisible();
+});
