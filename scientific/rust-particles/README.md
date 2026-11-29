@@ -49,8 +49,8 @@ Allocate all buffers before these views. Do not retain views after kernel dispos
 
 The bulk step uses the existing drift–Boris–drift integration method.
 A conservative travel bound excludes wall contact. Axial checks exclude end contact.
-The TypeScript event solver advances particles that can reach a boundary.
-It retains contact-time search, absorption, reflection, and repeated-event checks.
+Rust advances particles that can reach a boundary and finds the first contact time.
+TypeScript retains absorption, reflection, and repeated-event checks.
 An event can replace a particle array at zero elapsed time. The adapter restores shared views after each event.
 
 Resident collisions transmit pair indices and uniform draws. They do not transmit particle velocities or material data.
@@ -61,7 +61,7 @@ The resident simulation path calculates this torque in Rust and does not invoke 
 
 Resident collisions currently require Cartesian fixed or adaptive cells.
 Axisymmetric collisions and Nanbu scattering require the existing implementations.
-Source sampling, contact events, and local-regime classification remain in TypeScript.
+Source sampling, event handling, and local-regime classification remain in TypeScript.
 This change does not establish experimental validation or full Rust simulation support.
 
 ## Resident cell batches
@@ -144,3 +144,17 @@ One reusable 136-byte output buffer serves all cells. It exists before shared pa
 Sampling uses stack storage in Rust and does not allocate or grow WASM memory.
 Returned sample objects contain copies. Later cells cannot overwrite them.
 A regime sample call replaces the current partition and expires its previous index views.
+
+## Resident contact solver (v6)
+
+The resident kernel uses the same partial Boris path and wall polynomial as the TypeScript reference.
+It isolates derivative roots before wall roots. It checks the full impact state again.
+Axial events win exact ties. Unresolved grazing contacts remain explicit errors.
+The TypeScript reference remains available for comparison.
+
+Fixed polynomial storage and reusable root buffers remove recursive array allocation.
+The kernel reserves 160 KiB for root candidates and scratch space before it binds particle views.
+This bound includes near-zero candidates from roundoff, as well as true roots.
+No contact call grows WASM memory or allocates Rust heap storage.
+
+See [the contact review](../../docs/reviews/rust-contact-20261128/README.md) for correctness, speed, memory, and limits.
