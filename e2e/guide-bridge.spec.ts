@@ -211,5 +211,5 @@ test('Tutorial 1 starts with fusion and reveals centrifuge exercises only when r
  await page.locator('section[aria-labelledby="marathon"] a[href="#machine"]').click();
  await expect(page.locator('#exercises')).toHaveAttribute('open','');
  await expect(page.locator('#machine')).toBeInViewport();
- await info.attach('fusion-before-centrifuge-controls',{body:await page.screenshot({fullPage:true}),contentType:'image/png'});
+ await info.attach('fusion-before-centrifuge-controls',{body:await page.screenshot(),contentType:'image/png'});
 });
