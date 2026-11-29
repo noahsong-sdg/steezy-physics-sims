@@ -1,11 +1,16 @@
 import type {CoulombIon} from './coulomb.js';
 import type {Particle,Vec} from './physics.js';
+import type {DoublewellConfig} from './doublewell-dynamics.js';
 import type {DoublewellModel} from './doublewell-orbits.js';
 import {instantiateParticles,type CoulombBatchKernel} from './rust-coulomb.js';
 type Ion=CoulombIon&Particle&{active:boolean};
 export interface ResidentSteps {
- readonly statistics:{bulkParticleSteps:number;boundaryParticleSteps:number;stateBytes:number};
+ readonly statistics:{bulkParticleSteps:number;boundaryParticleSteps:number;stateBytes:number;wasmMemoryBytes:number};
  attach(ions:Ion[]):void;
+ moments(config:DoublewellConfig):{energyJ:number;canonicalMomentum:number;species:{active:number;meanRadius:number|null;temperatureEV:number|null;rotationRadS:number|null;meanCanonicalMomentum:number|null}[]};
+ /** Partition views are read-only and expire at the next partition call. */
+ partition(config:DoublewellConfig,weight:number):{indices:Float64Array;volumeM3:number;densityM3:number}[];
+ collideIndices(indices:Float64Array,density:number,log:number,dt:number,magnetic:number,random:()=>number):Float64Array;
  advance(dt:number,model:DoublewellModel,periodic:boolean):Float64Array;
  write(ion:Ion,particle:Particle):void;
  deactivate(ion:Ion):void;
@@ -16,8 +21,8 @@ export interface ResidentSteps {
 /** Bind one ensemble for this kernel's lifetime. Views expire on disposal. */
 export async function createResidentParticles(bytes:Uint8Array,source:string,binarySHA256:string):Promise<CoulombBatchKernel>{
  const e=await instantiateParticles(bytes,source);
- let disposed=false,bound=false,pending=false,n=0,state=0,work=0,output=0,control=0,flags=0,count=0,members=0,stats=0;
- let indices=new WeakMap<CoulombIon,number>();
+ let disposed=false,bound=false,pending=false,n=0,state=0,work=0,output=0,control=0,flags=0,count=0,members=0,stats=0,partition=0;
+ let indices=new WeakMap<CoulombIon,number>();let partitionViews=new WeakSet<Float64Array>();
  const alive=()=>{if(disposed)throw new Error('The resident particle kernel is disposed.');};
  const check=(code:number)=>{if(code)throw new Error('Rust rejected a resident particle step or collision.');};
  const view=(pointer:number,length:number)=>new Float64Array(e.memory.buffer,pointer,length);
@@ -36,14 +41,27 @@ export async function createResidentParticles(bytes:Uint8Array,source:string,bin
    drawAngles(input,result,random);
    return {input,result};
  };
- const kernel:CoulombBatchKernel={provenance:{backend:'rust-wasm-resident-v2',binarySHA256},
+ const finishCell=(size:number,density:number,log:number,dt:number,magnetic:number,random:()=>number)=>{
+    if(![density,log,dt,magnetic].every(Number.isFinite)||density<0||log<=0||dt<0)throw new Error('Invalid resident collision parameters.');
+    const summary=view(stats,13);
+    if(size<2||density===0||dt===0)return summary;
+    const uniforms=view(members+8*2*size,size);
+    for(let i=size-1;i>0;i--)uniforms[i-1]=uniform(random);
+    count=Math.floor(size/2);
+    const input=view(work,3+5*count),result=view(output,7*count);
+    input.set([density*(size%2?1:(size-1)/size),log,dt]);
+    check(e.mass_resident_prepare(state,9*n,work,input.length,output,result.length,members,3*size));
+    drawAngles(input,result,random);
+    check(e.mass_resident_cell(state,9*n,work,input.length,output,result.length,members,size,magnetic,stats));return summary;
+ };
+ const kernel:CoulombBatchKernel={provenance:{backend:'rust-wasm-resident-v3',binarySHA256},
   resident:{
-   get statistics(){alive();if(!bound)throw new Error('Bind particles before reading resident statistics.');const s=view(flags,n+2);return {bulkParticleSteps:s[n],boundaryParticleSteps:s[n+1],stateBytes:9*n*8};},
+   get statistics(){alive();if(!bound)throw new Error('Bind particles before reading resident statistics.');const s=view(flags,n+2);return {bulkParticleSteps:s[n],boundaryParticleSteps:s[n+1],stateBytes:9*n*8,wasmMemoryBytes:e.memory.buffer.byteLength};},
    attach(ions){
     alive();if(bound)throw new Error('A resident kernel binds one ensemble.');
     if(new Set(ions).size!==ions.length)throw new Error('Resident particles must be distinct.');
     n=ions.length;state=e.mass_particles_alloc(9*n);work=e.mass_particles_alloc(3+5*Math.floor(n/2));
-    output=e.mass_particles_alloc(7*Math.floor(n/2));control=e.mass_particles_alloc(7);flags=e.mass_particles_alloc(n+2);members=e.mass_particles_alloc(3*n);stats=e.mass_particles_alloc(13);bound=true;
+    output=e.mass_particles_alloc(7*Math.floor(n/2));control=e.mass_particles_alloc(7);flags=e.mass_particles_alloc(n+2);members=e.mass_particles_alloc(5*n+4);stats=e.mass_particles_alloc(13);partition=e.mass_particles_alloc(1+5*n);bound=true;
     const data=view(state,9*n);
     ions.forEach((p,i)=>{
      indices.set(p,i);data.set([p.massU,p.chargeState,...p.position,...p.velocity,Number(p.active)],9*i);
@@ -64,15 +82,30 @@ export async function createResidentParticles(bytes:Uint8Array,source:string,bin
      const p=ions[i];memberView[i]=index(p);
      if(!Number.isFinite(p.massU)||p.massU<=0||!Number.isSafeInteger(p.chargeState)||p.chargeState<1||p.velocity.length!==3||!Number.isFinite(p.velocity[0])||!Number.isFinite(p.velocity[1])||!Number.isFinite(p.velocity[2]))throw new Error('Invalid resident collision ion.');
     }
-    if(ions.length<2||density===0||dt===0)return summary;
-    const uniforms=view(members+8*2*ions.length,ions.length);
-    for(let i=ions.length-1;i>0;i--)uniforms[i-1]=uniform(random);
-    count=Math.floor(ions.length/2);
-    const input=view(work,3+5*count),result=view(output,7*count);
-    input.set([density*(ions.length%2?1:(ions.length-1)/ions.length),log,dt]);
-    check(e.mass_resident_prepare(state,9*n,work,input.length,output,result.length,members,3*ions.length));
-    drawAngles(input,result,random);
-    check(e.mass_resident_cell(state,9*n,work,input.length,output,result.length,members,ions.length,magnetic,stats));return summary;
+    return finishCell(ions.length,density,log,dt,magnetic,random);
+   },
+   collideIndices(indices,density,log,dt,magnetic,random){
+    alive();if(!bound||pending||!partitionViews.has(indices))throw new Error('Use a current resident partition view.');
+    view(members,indices.length).set(indices);view(stats,13).fill(0);view(stats,13)[4]=indices.length%2;
+    return finishCell(indices.length,density,log,dt,magnetic,random);
+   },
+   moments(c){
+    alive();if(!bound||pending)throw new Error('Bind particles and commit collisions before calculating moments.');
+    view(control,7).set([c.radius,c.voltage,c.quadraticShape,c.magneticT,c.particlesPerSpecies,0,0]);
+    check(e.mass_resident_moments(state,9*n,control,7,stats,13));const d=view(stats,13);
+    return {energyJ:d[0],canonicalMomentum:d[1],species:[0,1].map(i=>{const o=2+5*i;return {active:d[o],meanRadius:d[o]?d[o+1]:null,temperatureEV:d[o]?d[o+2]:null,rotationRadS:d[o]?d[o+3]:null,meanCanonicalMomentum:d[o]?d[o+4]:null};})};
+   },
+   partition(c,weight){
+    alive();if(!bound||pending)throw new Error('Bind particles and commit collisions before partitioning.');
+    partitionViews=new WeakSet();
+    view(control,7).set([c.radius,c.length,weight,c.collisionMethod==='adaptive'?1:0,c.cellsAcross,c.collisionTarget??32,c.collisionMaxDepth??15]);
+    check(e.mass_resident_partition(state,9*n,control,7,partition,1+5*n,members,5*n+4));
+    const data=view(partition,1+5*n);
+    return Array.from({length:data[0]},(_,i)=>{
+     const offset=data[1+4*i],size=data[2+4*i],volumeM3=data[3+4*i];
+     const indices=data.subarray(1+4*n+offset,1+4*n+offset+size);partitionViews.add(indices);
+     return {indices,volumeM3,densityM3:size*weight/volumeM3};
+    });
    },
    write(ion,p){alive();const i=index(ion),position=view(state+8*(9*i+2),3),velocity=view(state+8*(9*i+5),3);position.set(p.position);velocity.set(p.velocity);ion.position=position as unknown as Vec;ion.velocity=velocity as unknown as Vec;},
    deactivate(ion){alive();view(state,9*n)[9*index(ion)+8]=0;},
@@ -83,7 +116,7 @@ export async function createResidentParticles(bytes:Uint8Array,source:string,bin
    check(e.mass_resident_collide(state,9*n,work,input.length,output,result.length,1));pending=true;return result;
   },
   commit(){alive();if(!pending)throw new Error('There is no resident collision to commit.');check(e.mass_resident_collide(state,9*n,work,3+5*count,output,7*count,2));pending=false;},
-  dispose(){if(disposed)return;if(bound)for(const [p,length]of [[state,9*n],[work,3+5*Math.floor(n/2)],[output,7*Math.floor(n/2)],[control,7],[flags,n+2],[members,3*n],[stats,13]])e.mass_particles_free(p,length);indices=new WeakMap();disposed=true;},
+  dispose(){if(disposed)return;if(bound)for(const [p,length]of [[state,9*n],[work,3+5*Math.floor(n/2)],[output,7*Math.floor(n/2)],[control,7],[flags,n+2],[members,5*n+4],[stats,13],[partition,1+5*n]])e.mass_particles_free(p,length);indices=new WeakMap();partitionViews=new WeakSet();disposed=true;},
  };
  return kernel;
 }
