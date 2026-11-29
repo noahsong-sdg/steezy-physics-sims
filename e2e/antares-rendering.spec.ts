@@ -4,11 +4,24 @@ async function draws(page:Page){
  return page.evaluate(()=>(window as unknown as {antaresGpuCalls:number}).antaresGpuCalls);
 }
 async function expectIdle(page:Page){
- await expect.poll(async()=>{
-  const before=await draws(page);await page.waitForTimeout(300);
-  return before>0&&await draws(page)===before;
- },{timeout:15000,message:'The main Antares canvas must stop GPU drawing after changes settle'}).toBe(true);
- const before=await draws(page);await page.waitForTimeout(600);expect(await draws(page)).toBe(before);
+ await page.evaluate(async()=>{
+  const calls=()=> (window as unknown as {antaresGpuCalls:number}).antaresGpuCalls;
+  const observe=(settling:boolean)=>new Promise<void>((resolve,reject)=>{
+   let previous=calls(),quietSince=performance.now(),quietFrames=0;
+   const timeout=setTimeout(()=>{cancelAnimationFrame(frame);reject(new Error('The main Antares canvas did not become idle across animation frames'));},15000);
+   let frame=requestAnimationFrame(function sample(now){
+    const current=calls();
+    if(current!==previous){
+     if(!settling){clearTimeout(timeout);reject(new Error('The idle Antares canvas resumed GPU drawing'));return;}
+     previous=current;quietSince=now;quietFrames=0;
+    }else quietFrames++;
+    if(current>0&&quietFrames>=6&&now-quietSince>=600){clearTimeout(timeout);resolve();return;}
+    frame=requestAnimationFrame(sample);
+   });
+  });
+  // Wall time alone can pass while a busy browser has not serviced the pending draw.
+  await observe(true);await observe(false);
+ });
 }
 
 test('Antares GPU drawing stops when idle and follows selection, camera, flow, snapshots and context restoration',async({page})=>{
