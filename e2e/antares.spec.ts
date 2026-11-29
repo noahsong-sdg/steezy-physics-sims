@@ -8,7 +8,7 @@ test('Antares components, comparison and scale views remain connected',async({pa
  await expect(page.locator('#lesson-result')).toHaveText('0.1');
  await expect(page.locator('#comparison')).toContainText('Kept: 50');
  for(const component of await page.locator('[data-component]').all())await component.click();
- await expect(page.locator('#selection-count')).toHaveText('7 of 7 components explored');
+ await expect(page.locator('#selection-count')).toHaveText('7 of 7 components shown');
  await page.getByRole('button',{name:'TRISO particle',exact:true}).click();
  await expect(page.locator('#cutaway')).toBeDisabled();
  await expect(page.locator('#scale-note')).toContainText('Generic TRISO cutaway');
