@@ -33,6 +33,7 @@ export function mountMaterialPath(section:HTMLElement,select:HTMLSelectElement){
  const showSelection=()=>{
   get('material-active-record').textContent=loading?'Loading the selected record.':`Selected record: ${select.selectedOptions[0].textContent}.`;
   for(const button of guide.querySelectorAll<HTMLButtonElement>('[data-material-record]'))button.setAttribute('aria-pressed',String(button.dataset.materialRecord===select.value));
+  showStep(step);
  };
  const choose=(id:string)=>{
   if(loading)return;
@@ -54,17 +55,21 @@ export function mountMaterialPath(section:HTMLElement,select:HTMLSelectElement){
   {text:'Recorded positions show the simulated atoms and periodic cell. They do not directly measure conductivity.',target:'transport-reference-atoms'},
   {text:'The slopes of reservoir energy against time give power. Compare energy added and removed before you use either slope.',target:'transport-energy'},
   {text:'A spatial temperature profile gives two interior gradients. Compare time windows, both heat paths, and the full average.',target:'transport-profile'},
-  {text:'For each heat path, divide average reservoir power by twice the cross-sectional area and the gradient magnitude: κ = power / (2A|∇T|).',target:'transport-diagnostic'},
+  {text:'Periodic boundaries connect the box ends. Heat has two paths between reservoirs. The estimate uses half the reservoir power for each path: κ = power / (2A|∇T|). A is the cross-sectional area. ∇T is the interior temperature gradient.',target:'transport-diagnostic'},
   {text:'Examine failed screens and sampling limits. A passed local screen does not qualify bulk conductivity or a defect effect.',target:'transport-verdict'},
  ];
  const showStep=(index:number)=>{
-  step=index;get('material-process-reading').textContent=steps[index].text;
+  step=index;
+  const vacancy=select.value==='l12vacancy1920',exact=vacancy||select.value==='l12extended';
+  get('material-process-reading').textContent=index!==0?steps[index].text:vacancy?'The atomic view shows the selected 1920 ps carbon-vacancy record. Positions do not directly measure conductivity.':exact?'The atomic view shows the selected 480 ps reference record. Positions do not directly measure conductivity.':'Snapshots are not available for every transport record. This action opens the 480 ps reference, not the selected record.';
+  get('material-process-inspect').textContent=index!==0?'Examine this evidence':exact?'View selected record atoms':'View 480 ps reference atoms';
   for(const button of guide.querySelectorAll<HTMLButtonElement>('[data-material-step]'))button.setAttribute('aria-pressed',String(Number(button.dataset.materialStep)===index));
  };
  for(const button of guide.querySelectorAll<HTMLButtonElement>('[data-material-step]'))button.addEventListener('click',()=>showStep(Number(button.dataset.materialStep)));
  get('material-process-inspect').addEventListener('click',()=>{
   if(loading)return;
-  const target=section.querySelector<HTMLElement>(`#${steps[step].target}`)!;
+  const targetId=step===0&&select.value==='l12vacancy1920'?'transport-vacancy-atoms':steps[step].target;
+  const target=section.querySelector<HTMLElement>(`#${targetId}`)!;
   if(step===0)target.click();else target.scrollIntoView({block:'center',behavior:'auto'});
  });
  const assess=()=>{

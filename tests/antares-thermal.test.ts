@@ -90,3 +90,23 @@ test('all assumed range corners conserve energy and order margins',()=>{
   }
  }
 });
+
+test('candidate controls reproduce the stated cases without earning a decision check or keeping a stale match',()=>{
+ const dom=new JSDOM('<main></main>'),previous=globalThis.document;globalThis.document=dom.window.document;
+ try{
+  const host=document.querySelector('main')!;mountThermalLesson(host);
+  const checks:unknown[]=[];document.addEventListener('antares-learning-check',event=>checks.push((event as CustomEvent).detail));
+  const a=host.querySelector<HTMLButtonElement>('[data-thermal-candidate="a"]')!,b=host.querySelector<HTMLButtonElement>('[data-thermal-candidate="b"]')!;
+  const status=host.querySelector('#thermal-candidate-status')!;
+  a.click();assert.equal(host.querySelector<HTMLInputElement>('#thermal-k')!.value,'40');assert.equal(host.querySelector<HTMLInputElement>('#thermal-hot')!.value,'850');assert.equal(host.querySelector<HTMLInputElement>('#thermal-spread')!.value,'25');
+  assert.equal(a.getAttribute('aria-pressed'),'true');assert.equal(b.getAttribute('aria-pressed'),'false');
+  assert.match(status.textContent!,/candidate A.*32.35 kW.*83.3 K.*margin target fails/);
+  host.querySelector<HTMLButtonElement>('#thermal-keep')!.click();b.click();
+  assert.equal(a.getAttribute('aria-pressed'),'false');assert.equal(b.getAttribute('aria-pressed'),'true');
+  assert.match(status.textContent!,/candidate B.*31.25 kW.*133.3 K.*Both model targets pass/);
+  assert.match(host.querySelector('#thermal-case-comparison')!.textContent!,/work bound decreases.*minimum margin increases/);
+  const spread=host.querySelector<HTMLInputElement>('#thermal-spread')!;spread.value='20';spread.dispatchEvent(new dom.window.Event('input'));
+  assert.equal(b.getAttribute('aria-pressed'),'false');assert.match(status.textContent!,/control values are different from both candidates/);
+  assert.equal(checks.length,0);
+ }finally{globalThis.document=previous;dom.window.close();}
+});

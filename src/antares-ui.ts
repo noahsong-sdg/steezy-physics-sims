@@ -49,6 +49,9 @@ element('save-case').addEventListener('click',()=>{kept.set(selected,{input:Numb
 element('reset-case').addEventListener('click',()=>{input.value=String(antaresLesson(selected).value);draw();});
 function updateView(){
  element('atomic-panel').hidden=view!=='atoms';
+ element('view-component-lesson').hidden=view!=='assembly';
+ element('view-layer-reading').hidden=view!=='particle';
+ element('view-material-return').hidden=view!=='atoms';
  if(view!=='assembly'){playing=false;flowEnabled=false;updateFlow();}
  if(view!=='atoms'){atomicPlaying=false;updateAtomicPlayback();}
  for(const id of ['flow-play','flow-reset','flow-position'])element<HTMLInputElement>(id).disabled=view!=='assembly';
@@ -58,6 +61,10 @@ function updateView(){
  element('scale-note').textContent=view==='atoms'?'Recorded SiC positions in angstrom. Sphere radii identify species; they are not measured atom sizes.':view==='particle'?'Generic TRISO cutaway. Layer thicknesses are enlarged for inspection; no measured size is assigned.':'Illustrative arrangement. Dimensions, spacing, and metal finishes are not Antares specifications.';
 }
 for(const id of ['assembly','particle','atoms'] as const)element(id).addEventListener('click',()=>{view=id;if(id==='particle')select('core');updateView();});
+element('view-selected-layer').addEventListener('click',()=>{
+ const layer=document.querySelector<HTMLButtonElement>('[data-layer][aria-pressed="true"]')!.dataset.layer as TrisoLayerId;
+ selectLayer(layer);element('antares-scene').focus({preventScroll:true});element('antares-scene').scrollIntoView({block:'center'});
+});
 element('open-atoms').addEventListener('click',()=>{view='atoms';updateView();element('antares-scene').scrollIntoView({block:'start'});});
 for(const id of ['cutaway','exploded'])element(id).addEventListener('change',updateView);
 element('home').addEventListener('click',()=>scene?.home());

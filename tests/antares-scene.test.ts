@@ -85,3 +85,18 @@ test('label anchors identify component surfaces and follow separated components'
   assert.equal(world.y,anchor.y);assert.equal(world.z,anchor.z);
  }
 });
+
+test('assembly surfaces cast and receive self shadows in each inspection state',()=>{
+ const model=buildAntaresAssembly();
+ for(const cutaway of [false,true]){
+  model.view('assembly',false,cutaway);
+  for(const mesh of model.picks.filter(mesh=>mesh.visible)){
+   assert.equal(mesh.castShadow,true);assert.equal(mesh.receiveShadow,true);
+   assert.ok(model.componentIds.has(mesh));
+  }
+ }
+ model.select('power');
+ for(const mesh of model.picks){
+  assert.equal(mesh.material.emissive.getHex(),model.componentIds.get(mesh)==='power'?0x614321:0);
+ }
+});

@@ -22,11 +22,11 @@ export function fitAntaresCamera(bounds:T.Box3,aspect:number,mode:AntaresView){
 export function buildAntaresAssembly(){
  const root=new T.Group(),groups=new Map<AntaresComponentId,T.Group>(),picks:T.Mesh<T.BufferGeometry,T.MeshStandardMaterial>[]=[];
  const componentIds=new Map<T.Object3D,AntaresComponentId>(),layerIds=new Map<T.Object3D,TrisoLayerId>();
- const finishes={metal:0xb9bec3,graphite:0x343638,copper:0xa56b3e,gold:0xc6a969,dark:0x202326};
+ const finishes={metal:0xb9bec3,graphite:0x343638,copper:0xa56b3e,gold:0xc6a969,dark:0x363b42};
  function part(id:AntaresComponentId,g:T.BufferGeometry,color:number,p:[number,number,number]){
   let group=groups.get(id);if(!group){group=new T.Group();groups.set(id,group);root.add(group);}
-  const mesh=new T.Mesh(g,new T.MeshStandardMaterial({color,roughness:color===finishes.graphite?.85:color===finishes.dark?.42:.28,metalness:color===finishes.graphite?.05:.92,side:T.DoubleSide}));
-  mesh.position.set(...p);componentIds.set(mesh,id);group.add(mesh);picks.push(mesh);return mesh;
+  const mesh=new T.Mesh(g,new T.MeshStandardMaterial({color,roughness:color===finishes.graphite?.78:color===finishes.dark?.34:color===finishes.metal?.19:.25,metalness:color===finishes.graphite?.05:color===finishes.dark?.55:1,side:T.DoubleSide}));
+  mesh.castShadow=true;mesh.receiveShadow=true;mesh.position.set(...p);componentIds.set(mesh,id);group.add(mesh);picks.push(mesh);return mesh;
  }
  function wall(outer:number,inner:number,depth:number,cutaway=false){
   const section=new T.Shape();
@@ -143,10 +143,11 @@ export function buildAntaresAssembly(){
 }
 export function createAntaresScene(canvas:HTMLCanvasElement,onSelect:(id:AntaresComponentId)=>void,onLayer:(id:TrisoLayerId)=>void){
  const renderer=new T.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
  renderer.setClearColor(0x08090b);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(38,1,.1,100),model=buildAntaresAssembly();scene.add(model.root);
  camera.position.set(7,5,-8);const controls=new OrbitControls(camera,canvas);controls.target.set(.6,0,.6);controls.enableDamping=true;
- // Broad studio reflections reveal curvature without washing out the cavities.
+ // Narrow studio strips give bright rims while the open cavities stay dark.
  function studioEnvironment(){
   const pmrem=new T.PMREMGenerator(renderer),studio=new T.Scene();
   studio.background=new T.Color(0x08090b);
@@ -155,16 +156,20 @@ export function createAntaresScene(canvas:HTMLCanvasElement,onSelect:(id:Antares
    const panel=new T.Mesh(new T.PlaneGeometry(width,height),new T.MeshBasicMaterial({color,side:T.DoubleSide}));
    panel.material.color.multiplyScalar(intensity);panel.position.set(...position);panel.lookAt(0,0,0);studio.add(panel);panels.push(panel);
   }
-  softbox(0xe9f2ff,5,1.5,8,[-4,4,-3]);
-  softbox(0xffffff,4,2,7,[4,5,2]);
-  softbox(0xffae62,2,2,5,[1,-3,-4]);
+  softbox(0xf4f6ff,8,.65,8,[-4,4,-3]);
+  softbox(0xffffff,5,1,7,[4,5,2]);
+  softbox(0xffc18b,1.5,2,5,[1,-3,-4]);
+  softbox(0xdce3ed,.65,5,4,[7,5,-8]);
   const target=pmrem.fromScene(studio,.035);
   for(const panel of panels){panel.geometry.dispose();panel.material.dispose();}pmrem.dispose();
   return target;
  }
  let environment=studioEnvironment();scene.environment=environment.texture;scene.environmentIntensity=1;
- scene.add(new T.HemisphereLight(0xe9f1ff,0x17120e,.4));
- const rim=new T.DirectionalLight(0xeaf2ff,2.5);rim.position.set(-3,5,-4);scene.add(rim);
+ scene.add(new T.HemisphereLight(0xe9f1ff,0x17120e,.25));
+ const rim=new T.DirectionalLight(0xf4f6ff,2.5);rim.position.set(-3,5,-4);
+ rim.castShadow=true;rim.shadow.mapSize.set(1024,1024);rim.shadow.camera.left=-9;rim.shadow.camera.right=9;
+ rim.shadow.camera.top=9;rim.shadow.camera.bottom=-9;rim.shadow.camera.near=.5;rim.shadow.camera.far=25;
+ rim.shadow.normalBias=.025;rim.shadow.bias=-.0001;scene.add(rim);
  const warm=new T.DirectionalLight(0xffb66c,.7);warm.position.set(4,-1,3);scene.add(warm);
  const key=new T.DirectionalLight(0xffffff,1.2);key.position.set(2,6,4);scene.add(key);
  let dirty=true;
