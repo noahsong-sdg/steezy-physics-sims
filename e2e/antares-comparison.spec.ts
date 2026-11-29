@@ -31,3 +31,22 @@ test('kept material profiles use common physical axes and hide failed current re
  await page.locator('#transport-clear-profile').click();
  await expect(page.locator('#transport-comparison-status')).not.toContainText('Kept:');
 });
+
+test('selected transport calculation exposes both paths and updates with the record',async({page})=>{
+ await page.goto('/antares.html');
+ const select=page.locator('#transport-select');
+ await expect(select).toBeEnabled({timeout:30000});
+ await page.locator('#transport-worked-calculation > summary').click();
+ const terms=page.locator('#transport-worked-terms');
+ await expect(terms).toContainText('1 eV/ps = 1.602176634 × 10⁻⁷ W');
+ await expect(terms).toContainText('Path 1:');
+ await expect(terms).toContainText('Path 2:');
+ await expect(terms).toContainText('P/(2A)');
+ await expect(terms).toContainText('4.562');
+ await select.selectOption('l12vacancy1920');
+ await expect(select).toBeEnabled({timeout:30000});
+ await expect(page.locator('#transport-download')).toHaveAttribute('href','/data/antares-sic-transport-l12-carbon-vacancy-1920ps.json');
+ await expect(terms).toContainText('4.386');
+ await expect(terms).toContainText('mean of the two estimates, not their gradients');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});

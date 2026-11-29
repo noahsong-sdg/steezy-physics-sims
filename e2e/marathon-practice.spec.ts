@@ -5,6 +5,12 @@ test('Marathon practice connects delay, constrained beam choices, and numerical 
  const fuel=page.locator('[data-practice-topic="fuel"]');await fuel.locator(':scope > summary').click();
  await fuel.locator('[data-fuel-answer]').fill('7.2');await fuel.locator('[data-fuel-check]').click();
  await expect(fuel.locator('[data-fuel-feedback]')).toContainText('calculation agrees');
+ await fuel.locator('[data-fuel-answer]').fill('999');
+ await expect(fuel.locator('[data-fuel-feedback]')).not.toContainText('calculation agrees');
+ await fuel.locator('[data-fuel-check]').click();
+ await expect(fuel.locator('[data-fuel-feedback]')).toContainText('Calculate the largest supply deficit');
+ await fuel.locator('[data-fuel-answer]').fill('7.2');await fuel.locator('[data-fuel-check]').click();
+ await expect(fuel.locator('[data-fuel-feedback]')).toContainText('calculation agrees');
  await fuel.locator('[data-fuel="delayDays"]').fill('10');
  await expect(fuel.locator('[data-fuel-feedback]')).not.toContainText('calculation agrees');
  await fuel.locator('[data-fuel-answer]').fill('12.9');await fuel.locator('[data-fuel-check]').click();

@@ -101,6 +101,7 @@ export function mountMarathonPractice(host:HTMLElement,topic:'all'|'fuel'|'beam'
   }catch{get('[data-fuel-result]').replaceChildren();get('[data-fuel-feedback]').textContent='Use finite nonnegative inputs and fractions between zero and one. Burn fraction must exceed zero.';}
  };
  for(const input of root.querySelectorAll<HTMLInputElement>('[data-fuel]'))input.addEventListener('input',drawFuel);
+ get('[data-fuel-answer]').addEventListener('input',()=>{get('[data-fuel-feedback]').textContent='Prediction changed. Check the minimum supply again.';});
  get('[data-fuel-check]').addEventListener('click',()=>{
   try{const expected=fuelAccount(value()).minimumInitial,answer=get<HTMLInputElement>('[data-fuel-answer]').valueAsNumber;
    get('[data-fuel-feedback]').textContent=Number.isFinite(answer)&&Math.abs(answer-expected)<=.02?`The calculation agrees: ${format(expected)} g. Explain which time sets the largest deficit.`:`Calculate the largest supply deficit. The account gives ${format(expected)} g. Explain the delay and loss terms.`;

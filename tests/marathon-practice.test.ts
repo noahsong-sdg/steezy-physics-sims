@@ -50,6 +50,9 @@ test('practice uses current inputs, removes stale feedback, and keeps uncertaint
  const change=(selector:string,value:string)=>{const control=root.querySelector<HTMLInputElement>(selector)!;control.value=value;control.dispatchEvent(new dom.window.Event('input'));control.dispatchEvent(new dom.window.Event('change'));};
  const click=(selector:string)=>root.querySelector<HTMLButtonElement>(selector)!.click();
  change('[data-fuel-answer]','7.2');click('[data-fuel-check]');assert.match(root.querySelector('[data-fuel-feedback]')!.textContent!,/calculation agrees/);
+ change('[data-fuel-answer]','999');assert.doesNotMatch(root.querySelector('[data-fuel-feedback]')!.textContent!,/calculation agrees/);
+ click('[data-fuel-check]');assert.match(root.querySelector('[data-fuel-feedback]')!.textContent!,/Calculate the largest supply deficit/);
+ change('[data-fuel-answer]','7.2');click('[data-fuel-check]');assert.match(root.querySelector('[data-fuel-feedback]')!.textContent!,/calculation agrees/);
  change('[data-fuel="delayDays"]','10');assert.doesNotMatch(root.querySelector('[data-fuel-feedback]')!.textContent!,/calculation agrees/);
  click('[data-fuel-check]');assert.match(root.querySelector('[data-fuel-feedback]')!.textContent!,/12.9 g/);
  change('[data-fuel="burnFraction"]','0');assert.equal(root.querySelector('[data-fuel-result]')!.children.length,0);

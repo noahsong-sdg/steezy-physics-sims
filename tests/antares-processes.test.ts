@@ -76,3 +76,40 @@ test('both prescribed cases reveal retained results without replacing the curren
   assert.deepEqual(checks,[]);
  }finally{dom.window.close();}
 });
+
+test('neutron prompt distinguishes growth, stability, and decay at fixed generation count',()=>{
+ const drums=ANTARES_COMPONENTS.find(component=>component.id==='drums')!;
+ assert.match(drums.question,/growth, stability, or decay/);
+ assert.doesNotMatch(drums.question,/same multiplication factor/);
+ const [decay,growth]=ANTARES_PROCESSES.drums.cases;
+ assert.ok(lessonValue('drums',decay)<1);
+ assert.equal(lessonValue('drums',1),1);
+ assert.ok(lessonValue('drums',growth)>1);
+});
+
+test('heat-pipe lesson exposes distinct vapor drive and liquid return without changing the heat account',()=>{
+ const dom=new JSDOM('<main></main>');
+ try{
+  const host=dom.window.document.querySelector('main')!;
+  const tutorial=mountProcessLesson(host,()=>{});tutorial.select('pipes');
+  assert.match(host.querySelector('[data-process-reading]')!.textContent!,/liquid-vapor equilibrium.*vapor pressure increases with temperature.*pressure difference moves vapor to the condenser/);
+  host.querySelector<HTMLButtonElement>('[data-process-step="1"]')!.click();
+  assert.match(host.querySelector('[data-process-reading]')!.textContent!,/capillary pressure.*moves condensed liquid through the wick to the evaporator/);
+  assert.equal(lessonValue('pipes',500),125);
+  host.querySelector<HTMLButtonElement>('[data-process-step="2"]')!.click();
+  assert.match(host.querySelector('[data-process-reading]')!.textContent!,/no capillary, sonic, or boiling limit/);
+ }finally{dom.window.close();}
+});
+
+test('cycle mechanism conditions positive net work on ideal compression and expansion',()=>{
+ const dom=new JSDOM('<main></main>');
+ try{
+  const host=dom.window.document.querySelector('main')!;
+  const tutorial=mountProcessLesson(host,()=>{});tutorial.select('cycle');
+  assert.match(host.querySelector('[data-process-reading]')!.textContent!,/Heat then increases.*ideal-gas example uses reversible compression and expansion.*same pressure ratio.*If the turbine-inlet temperature is more than the compressor-outlet temperature.*net shaft work.*cooler rejects/);
+  assert.equal(lessonValue('cycle',600),50);
+  assert.equal(lessonValue('cycle',1000),70);
+  host.querySelector<HTMLButtonElement>('[data-process-step="2"]')!.click();
+  assert.match(host.querySelector('[data-process-reading]')!.textContent!,/upper bound.*Pressure ratio, component efficiencies.*pressure losses/);
+ }finally{dom.window.close();}
+});
