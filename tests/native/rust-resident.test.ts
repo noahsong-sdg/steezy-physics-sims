@@ -175,3 +175,30 @@ test('resident steps return only ordered active boundary candidates and reset ea
  }finally{kernel.dispose();}
  const empty=await loadRustParticles(true);try{empty.resident!.attach([]);assert.deepEqual([...empty.resident!.advance(.01,model,false)],[]);}finally{empty.dispose();}
 });
+test('fixed partitions reject nonfinite active positions and recover without stale cells',async()=>{
+ const kernel=await loadRustParticles(true),r=kernel.resident!;
+ const ions=[0,1,2].map(i=>({massU:40,chargeState:1,position:[i*.05,0,.2] as [number,number,number],velocity:[0,0,0] as [number,number,number],active:true}));
+ try{r.attach(ions);const expected=r.partition(DEFAULT_DOUBLEWELL,1).map(c=>({indices:[...c.indices],volumeM3:c.volumeM3}));
+  for(const value of [NaN,Infinity,-Infinity])for(const axis of [0,1,2]){
+   const previous=r.partition(DEFAULT_DOUBLEWELL,1)[0].indices;
+   const before=ions[2].position[axis];ions[2].position[axis]=value;
+   assert.throws(()=>r.partition(DEFAULT_DOUBLEWELL,1));assert.ok(Object.is(ions[2].position[axis],value));
+   assert.throws(()=>r.collideIndices(previous,1e18,10,1e-7,.06,()=>.5),/current resident partition/);
+   ions[2].position[axis]=before;
+   near(r.partition(DEFAULT_DOUBLEWELL,1).map(c=>({indices:[...c.indices],volumeM3:c.volumeM3})),expected);
+  }
+ }finally{kernel.dispose();}
+});
+test('resident pair preparation rejects nonfinite shared velocities before committing',async()=>{
+ const kernel=await loadRustParticles(true),r=kernel.resident!;
+ const ions=[0,1,2,3].map(i=>({massU:40,chargeState:1,position:[.001*i,0,.2] as [number,number,number],velocity:[1000*i,100,-200] as [number,number,number],active:true}));
+ try{r.attach(ions);const members=r.partition(DEFAULT_DOUBLEWELL,1)[0].indices;
+  for(const value of [NaN,Infinity,-Infinity])for(const axis of [0,1,2]){
+   const saved=ions.map(p=>[...p.velocity]);ions[3].velocity[axis]=value;
+   assert.throws(()=>r.collideIndices(members,1e18,10,1e-7,.06,()=>.5));
+   for(let i=0;i<3;i++)assert.deepEqual([...ions[i].velocity],saved[i]);
+   assert.ok(Object.is(ions[3].velocity[axis],value));ions[3].velocity[axis]=saved[3][axis];
+  }
+  r.collideIndices(members,1e18,10,1e-7,.06,()=>.5);assert.ok(ions.every(p=>p.velocity.every(Number.isFinite)));
+ }finally{kernel.dispose();}
+});

@@ -48,93 +48,98 @@ fn pairs(input: &[f64], output: &mut [f64], phase: u32) -> Result<(), ()> {
         return Err(());
     }
     for (x, y) in input[3..].chunks_exact(13).zip(output.chunks_exact_mut(7)) {
-        if x[0] <= 0.
-            || x[2] <= 0.
-            || [x[1], x[3]]
-                .iter()
-                .any(|v| *v < 1. || v.fract() != 0. || *v > 9007199254740991.)
-        {
-            return Err(());
-        }
-        let gvec = [x[4] - x[7], x[5] - x[8], x[6] - x[9]];
-        if phase == 0 {
-            let g = norm3(gvec[0], gvec[1], gvec[2]);
-            let mu = AMU * x[0] * x[2] / (x[0] + x[2]);
-            let factor = x[1] * x[3] * CHARGE.powi(2) / EPSILON / mu;
-            let variance = if g == 0. || input[0] == 0. || input[2] == 0. {
-                0.
-            } else {
-                factor.powi(2) * input[0] * input[1] * input[2]
-                    / (8. * std::f64::consts::PI * g.powi(3))
-            };
-            if !variance.is_finite() {
-                return Err(());
-            }
-            y[0] = g;
-            y[6] = variance;
-            continue;
-        }
-        // Phase one consumes the same pair state and phase-zero metadata.
-        let g = y[0];
-        let variance = y[6];
-        if !variance.is_finite() || variance < 0. || (variance > 0. && (!g.is_finite() || g <= 0.))
-        {
-            return Err(());
-        }
-        if variance == 0. {
-            y[..6].copy_from_slice(&x[4..10]);
-            continue;
-        }
-        if x[10..].iter().any(|v| *v < 0. || *v >= 1.) {
-            return Err(());
-        }
-        let d = gvec.map(|v| v / g);
-        let least = if d[1].abs() < d[0].abs() { 1 } else { 0 };
-        let axis = if d[2].abs() < d[least].abs() {
-            2
-        } else {
-            least
-        };
-        let mut b = [0.; 3];
-        b[axis] = 1.;
-        let cross = |a: [f64; 3], b: [f64; 3]| {
-            [
-                a[1] * b[2] - a[2] * b[1],
-                a[2] * b[0] - a[0] * b[2],
-                a[0] * b[1] - a[1] * b[0],
-            ]
-        };
-        let c = cross(d, b);
-        let norm = norm3(c[0], c[1], c[2]);
-        let e1 = c.map(|v| v / norm);
-        let e2 = cross(d, e1);
-        let delta = variance.sqrt()
-            * (-2. * (-x[10]).ln_1p()).sqrt()
-            * (2. * std::f64::consts::PI * x[11]).cos();
-        let square = delta * delta;
-        let cosine = if delta.abs() > 1. {
-            (1. / square - 1.) / (1. / square + 1.)
-        } else {
-            (1. - square) / (1. + square)
-        };
-        let sine = if delta.abs() > 1. {
-            2. / (delta + 1. / delta)
-        } else {
-            2. * delta / (1. + square)
-        };
-        let angle = 2. * std::f64::consts::PI * x[12];
-        let fa = x[0] / (x[0] + x[2]);
-        let fb = x[2] / (x[0] + x[2]);
-        for j in 0..3 {
-            let rotated = g * (d[j] * cosine + (e1[j] * angle.cos() + e2[j] * angle.sin()) * sine);
-            let center = fa * x[4 + j] + fb * x[7 + j];
-            y[j] = center + fb * rotated;
-            y[j + 3] = center - fa * rotated;
-        }
-        if !y.iter().all(|v| v.is_finite()) {
-            return Err(());
-        }
+        pair(x, y, input, phase)?;
     }
+    Ok(())
+}
+// Callers validate lengths, finite inputs, control values, and phase before each batch.
+fn pair(x: &[f64], y: &mut [f64], control: &[f64], phase: u32) -> Result<(), ()> {
+    if x[0] <= 0.
+        || x[2] <= 0.
+        || [x[1], x[3]]
+            .iter()
+            .any(|v| *v < 1. || v.fract() != 0. || *v > 9007199254740991.)
+    {
+        return Err(());
+    }
+    let gvec = [x[4] - x[7], x[5] - x[8], x[6] - x[9]];
+    if phase == 0 {
+        let g = norm3(gvec[0], gvec[1], gvec[2]);
+        let mu = AMU * x[0] * x[2] / (x[0] + x[2]);
+        let factor = x[1] * x[3] * CHARGE.powi(2) / EPSILON / mu;
+        let variance = if g == 0. || control[0] == 0. || control[2] == 0. {
+            0.
+        } else {
+            factor.powi(2) * control[0] * control[1] * control[2]
+                / (8. * std::f64::consts::PI * g.powi(3))
+        };
+        if !variance.is_finite() {
+            return Err(());
+        }
+        y[0] = g;
+        y[6] = variance;
+        return Ok(());
+    }
+    // Phase one consumes the same pair state and phase-zero metadata.
+    let g = y[0];
+    let variance = y[6];
+    if !variance.is_finite() || variance < 0. || (variance > 0. && (!g.is_finite() || g <= 0.)) {
+        return Err(());
+    }
+    if variance == 0. {
+        y[..6].copy_from_slice(&x[4..10]);
+        return Ok(());
+    }
+    if x[10..].iter().any(|v| *v < 0. || *v >= 1.) {
+        return Err(());
+    }
+    let d = gvec.map(|v| v / g);
+    let least = if d[1].abs() < d[0].abs() { 1 } else { 0 };
+    let axis = if d[2].abs() < d[least].abs() {
+        2
+    } else {
+        least
+    };
+    let mut b = [0.; 3];
+    b[axis] = 1.;
+    let cross = |a: [f64; 3], b: [f64; 3]| {
+        [
+            a[1] * b[2] - a[2] * b[1],
+            a[2] * b[0] - a[0] * b[2],
+            a[0] * b[1] - a[1] * b[0],
+        ]
+    };
+    let c = cross(d, b);
+    let norm = norm3(c[0], c[1], c[2]);
+    let e1 = c.map(|v| v / norm);
+    let e2 = cross(d, e1);
+    let delta = variance.sqrt()
+        * (-2. * (-x[10]).ln_1p()).sqrt()
+        * (2. * std::f64::consts::PI * x[11]).cos();
+    let square = delta * delta;
+    let cosine = if delta.abs() > 1. {
+        (1. / square - 1.) / (1. / square + 1.)
+    } else {
+        (1. - square) / (1. + square)
+    };
+    let sine = if delta.abs() > 1. {
+        2. / (delta + 1. / delta)
+    } else {
+        2. * delta / (1. + square)
+    };
+    let angle = 2. * std::f64::consts::PI * x[12];
+    let fa = x[0] / (x[0] + x[2]);
+    let fb = x[2] / (x[0] + x[2]);
+    for j in 0..3 {
+        let rotated = g * (d[j] * cosine + (e1[j] * angle.cos() + e2[j] * angle.sin()) * sine);
+        let center = fa * x[4 + j] + fb * x[7 + j];
+        y[j] = center + fb * rotated;
+        y[j + 3] = center - fa * rotated;
+    }
+    if !y.iter().all(|v| v.is_finite()) {
+        return Err(());
+    }
+
     Ok(())
 }
 
