@@ -175,11 +175,10 @@ fn partition(state: &[f64], c: &[f64], out: &mut [f64], scratch: &mut [f64]) -> 
         let (keys, rest) = rest.split_at_mut(table);
         let slots = &mut rest[..table];
         slots.fill(0.);
-        for (i, p) in state
-            .chunks_exact(9)
-            .enumerate()
-            .filter(|(_, p)| p[8] != 0.)
-        {
+        for (i, p) in state.chunks_exact(9).enumerate() {
+            if p[8] == 0. {
+                continue;
+            }
             if !p[2..5].iter().all(|v| v.is_finite()) {
                 return Err(());
             }
@@ -220,11 +219,10 @@ fn partition(state: &[f64], c: &[f64], out: &mut [f64], scratch: &mut [f64]) -> 
             out[1 + 4 * cell] = cursor;
             cursor += out[2 + 4 * cell];
         }
-        for (i, _) in state
-            .chunks_exact(9)
-            .enumerate()
-            .filter(|(_, p)| p[8] != 0.)
-        {
+        for (i, p) in state.chunks_exact(9).enumerate() {
+            if p[8] == 0. {
+                continue;
+            }
             let cell = assignment[i] as usize;
             let index = (out[1 + 4 * cell] + out[4 + 4 * cell]) as usize;
             out[1 + 4 * n + index] = i as f64;
@@ -273,6 +271,30 @@ pub unsafe extern "C" fn mass_resident_partition(
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn fixed_scan_retains_sparse_order_and_resets_scratch() {
+        let mut state = [0.; 9 * 9];
+        let mut output = [0.; 1 + 5 * 9];
+        let mut scratch = [0.; 5 * 9 + 4];
+        let control = [1., 1., 1., 0., 3., 32., 15.];
+        for active in [&[][..], &[8], &[0, 3, 8], &[1, 7], &[]] {
+            for (i, p) in state.chunks_exact_mut(9).enumerate() {
+                p[2] = if active.contains(&i) { 0. } else { f64::NAN };
+                p[4] = 0.5;
+                p[8] = if active.contains(&i) { 1. } else { 0. };
+            }
+            partition(&state, &control, &mut output, &mut scratch).unwrap();
+            assert_eq!(output[0], if active.is_empty() { 0. } else { 1. });
+            if !active.is_empty() {
+                assert_eq!(output[1], 0.);
+                assert_eq!(output[2], active.len() as f64);
+                assert!(output[3] > 0.);
+                assert_eq!(output[4], 0.);
+                let indices: Vec<_> = active.iter().map(|i| *i as f64).collect();
+                assert_eq!(&output[1 + 4 * 9..][..active.len()], indices);
+            }
+        }
+    }
     #[test]
     fn cut_area_and_invalid_geometry() {
         assert!((area(-1., 1., -1., 1., 1.) - std::f64::consts::PI).abs() < 1e-14);
