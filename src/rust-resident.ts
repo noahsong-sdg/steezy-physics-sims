@@ -2,13 +2,14 @@ import type {CoulombIon} from './coulomb.js';
 import type {Particle,Vec} from './physics.js';
 import type {DoublewellConfig} from './doublewell-dynamics.js';
 import type {SampledRegimeCell} from './doublewell-regime.js';
-import type {DoublewellModel} from './doublewell-orbits.js';
+import type {DoublewellAdvance,DoublewellModel} from './doublewell-orbits.js';
 import {instantiateParticles,type CoulombBatchKernel} from './rust-coulomb.js';
 type Ion=CoulombIon&Particle&{active:boolean};
 export interface ResidentSteps {
  readonly statistics:{bulkParticleSteps:number;boundaryParticleSteps:number;stateBytes:number;wasmMemoryBytes:number};
  randomStreams(seed:number):{source:()=>number;collision:()=>number};
  regimeSamples(config:DoublewellConfig,weight:number):SampledRegimeCell[];
+ contact(particle:Particle,species:{massU:number;chargeState:number},dt:number,model:DoublewellModel,periodic:boolean):DoublewellAdvance;
  attach(ions:Ion[]):void;
  moments(config:DoublewellConfig):{energyJ:number;canonicalMomentum:number;species:{active:number;meanRadius:number|null;temperatureEV:number|null;rotationRadS:number|null;meanCanonicalMomentum:number|null}[]};
  /** Partition views are read-only and expire at the next partition call. */
@@ -25,6 +26,7 @@ export interface ResidentSteps {
 export async function createResidentParticles(bytes:Uint8Array,source:string,binarySHA256:string):Promise<CoulombBatchKernel>{
  const e=await instantiateParticles(bytes,source);
  let disposed=false,bound=false,pending=false,n=0,state=0,work=0,output=0,control=0,flags=0,count=0,members=0,stats=0,partition=0,regimeStats=0;
+ const contactInput=e.mass_particles_alloc(8),contactOutput=e.mass_particles_alloc(8),contactControl=e.mass_particles_alloc(7),contactScratch=e.mass_particles_alloc(20480);
  const randomState=e.mass_particles_alloc(14),randomOutput=e.mass_particles_alloc(512);
  let streamsCreated=false;
  let indices=new WeakMap<CoulombIon,number>();let partitionViews=new WeakSet<Float64Array>();
@@ -60,9 +62,20 @@ export async function createResidentParticles(bytes:Uint8Array,source:string,bin
     drawAngles(input,result,random);
     check(e.mass_resident_cell(state,9*n,work,input.length,output,result.length,members,size,magnetic,stats));return summary;
  };
- const kernel:CoulombBatchKernel={provenance:{backend:'rust-wasm-resident-v5',binarySHA256},
+ const kernel:CoulombBatchKernel={provenance:{backend:'rust-wasm-resident-v6',binarySHA256},
   resident:{
    get statistics(){alive();if(!bound)throw new Error('Bind particles before reading resident statistics.');const s=view(flags,n+2);return {bulkParticleSteps:s[n],boundaryParticleSteps:s[n+1],stateBytes:9*n*8,wasmMemoryBytes:e.memory.buffer.byteLength};},
+   contact(p,species,dt,m,periodic){
+    alive();if(pending)throw new Error('Commit collisions before a contact step.');
+    view(contactInput,8).set([species.massU,species.chargeState,...p.position,...p.velocity]);
+    view(contactControl,7).set([dt,m.radius,m.length,m.magneticT,m.voltage,m.quadraticShape,Number(periodic)]);
+    const code=e.mass_contact_advance(contactInput,8,contactControl,7,contactOutput,8,contactScratch,20480);
+    if(code===2)throw new Error('Unresolved wall polynomial: reduce timestep.');
+    if(code===3)throw new Error('Unresolved grazing wall contact: reduce timestep or change grazing initial data.');
+    check(code);const d=view(contactOutput,8),position=[d[0],d[1],d[2]] as Vec,particle={position,velocity:[d[3],d[4],d[5]] as Vec};
+    const destination=d[7]===1?'wall':d[7]===2?'end':'source';
+    return {particle,elapsedS:d[6],hit:d[7]?{destination,timeS:d[6],position:[...position]}:null};
+   },
    randomStreams(seed){
     alive();if(bound||streamsCreated)throw new Error('Create resident random streams once, before binding particles.');
     if(!Number.isSafeInteger(seed)||seed<0||seed>0xffffffff)throw new Error('Philox seed must be uint32.');
@@ -151,7 +164,7 @@ export async function createResidentParticles(bytes:Uint8Array,source:string,bin
    check(e.mass_resident_collide(state,9*n,work,input.length,output,result.length,1));pending=true;return result;
   },
   commit(){alive();if(!pending)throw new Error('There is no resident collision to commit.');check(e.mass_resident_collide(state,9*n,work,3+5*count,output,7*count,2));pending=false;},
-  dispose(){if(disposed)return;if(bound)for(const [p,length]of [[state,9*n],[work,3+5*Math.floor(n/2)],[output,7*Math.floor(n/2)],[control,7],[flags,n+2],[members,5*n+4],[stats,13],[partition,1+5*n],[regimeStats,17]])e.mass_particles_free(p,length);e.mass_particles_free(randomState,14);e.mass_particles_free(randomOutput,512);indices=new WeakMap();partitionViews=new WeakSet();disposed=true;},
+  dispose(){if(disposed)return;if(bound)for(const [p,length]of [[state,9*n],[work,3+5*Math.floor(n/2)],[output,7*Math.floor(n/2)],[control,7],[flags,n+2],[members,5*n+4],[stats,13],[partition,1+5*n],[regimeStats,17]])e.mass_particles_free(p,length);for(const [p,length]of [[contactInput,8],[contactOutput,8],[contactControl,7],[contactScratch,20480]])e.mass_particles_free(p,length);e.mass_particles_free(randomState,14);e.mass_particles_free(randomOutput,512);indices=new WeakMap();partitionViews=new WeakSet();disposed=true;},
  };
  return kernel;
 }

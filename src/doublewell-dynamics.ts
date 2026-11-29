@@ -259,7 +259,7 @@ export function simulateDoublewell(c:DoublewellConfig,executionMode:DoublewellEx
    const p=ions[particleIndex];if(!p.active||advanced?.[particleIndex]===1)continue;
    let remaining=dt,elapsed=0,events=0;
    while(remaining>0){
-    const next=advanceDoublewell(p,p,remaining,c,c.boundary==='closed'?'periodic':'absorbing');
+    const next=kernel?.resident?kernel.resident.contact(p,p,remaining,c,c.boundary==='closed'):advanceDoublewell(p,p,remaining,c,c.boundary==='closed'?'periodic':'absorbing');
     if(kernel?.resident)kernel.resident.write(p,next.particle);
     else {p.position=next.particle.position;p.velocity=next.particle.velocity;}
     elapsed+=next.elapsedS;remaining-=next.elapsedS;

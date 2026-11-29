@@ -1,5 +1,7 @@
 //! Batched Takizuka–Abe pair rotations. SI inputs, masses in atomic mass units.
 mod cell;
+mod contact;
+mod contact_poly;
 mod moments;
 mod partition;
 mod random;
@@ -16,6 +18,8 @@ const SOURCES: &str = concat!(
     include_str!("moments.rs"),
     include_str!("random.rs"),
     include_str!("regime.rs"),
+    include_str!("contact.rs"),
+    include_str!("contact_poly.rs"),
     include_str!("../Cargo.toml"),
     include_str!("../rust-toolchain.toml")
 );
