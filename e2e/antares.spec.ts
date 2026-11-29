@@ -1,3 +1,4 @@
+import {selectTransportRecord} from './antares-record-ready.js';
 import {test,expect} from '@playwright/test';
 test('Antares components, comparison and scale views remain connected',async({page})=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
@@ -132,7 +133,7 @@ test('transport profiles expose failed screens and preserve the atom-view contex
  await expect(page.locator('#transport-profile .transport-fit')).toHaveCount(2);
  await expect(page.locator('#transport-diagnostic')).toContainText('4.562');
  await expect(page.locator('#transport-conductance')).toContainText('1.173 GW/(m² K)');
- await page.locator('#transport-select').selectOption('l12long');
+ await selectTransportRecord(page,'l12long','antares-sic-transport-l12-long.json');
  await expect(page.locator('#transport-verdict')).toContainText('1 declared screen failed');
  await expect(page.locator('#transport-failures li')).toHaveText(['Agreement between measurement halves']);
  await expect(page.locator('#transport-parameters')).toContainText('120 ps measurement');
@@ -155,7 +156,7 @@ test('transport profiles expose failed screens and preserve the atom-view contex
  await page.locator('#transport-average').uncheck();
  await page.locator('#transport-window').fill('159');await page.locator('#transport-window').dispatchEvent('input');
  await expect(page.locator('#transport-time')).toHaveText('119.25–120 ps measurement window');
- await page.locator('#transport-select').selectOption('l24');
+ await selectTransportRecord(page,'l24','antares-sic-transport-l24.json');
  await expect(page.locator('#transport-parameters')).toContainText('1728 atoms');
  await expect(page.locator('#transport-verdict')).toContainText('2 declared screens failed');
  await expect(page.locator('#transport-failures li')).toHaveCount(2);
@@ -164,7 +165,7 @@ test('transport profiles expose failed screens and preserve the atom-view contex
  await expect(page.locator('#transport-time')).toContainText('Full average');
  await expect(page.locator('#transport-window')).toHaveValue('0');
  await expect(page.locator('#transport-window')).toHaveAttribute('max','39');
- await page.locator('#transport-select').selectOption('l12');
+ await selectTransportRecord(page,'l12','antares-sic-transport.json');
  await expect(page.locator('#transport-verdict')).toContainText('4 declared screens failed');
  await expect(page.locator('#transport-failures li')).toHaveCount(4);
  await expect(page.locator('#transport-checks li')).toHaveCount(15);
@@ -184,7 +185,7 @@ test('a missing selected transport record cannot leave another cell result visib
  await expect(page.locator('#transport-status')).toContainText('selected transport record could not be loaded');
  await expect(page.locator('#transport-record')).toBeHidden();
  await expect(page.locator('#transport-select')).toBeEnabled();
- await page.locator('#transport-select').selectOption('l12');
+ await selectTransportRecord(page,'l12','antares-sic-transport.json');
  await expect(page.locator('#transport-record')).toBeVisible();
  await expect(page.locator('#transport-checks li')).toHaveCount(15);
 });
@@ -201,7 +202,7 @@ test('a vacancy record cannot inherit perfect-crystal labels or leave the prior 
  await expect(page.locator('#transport-status')).toContainText('No transport result is shown.');
  await expect(page.locator('#transport-record')).toBeHidden();
  await expect(page.locator('#transport-select')).toBeEnabled();
- await page.locator('#transport-select').selectOption('l12extended');
+ await selectTransportRecord(page,'l12extended','antares-sic-transport-l12-480ps.json');
  await expect(page.locator('#transport-record')).toBeVisible();
  await expect(page.locator('#transport-diagnostic')).toContainText('4.151 W/(m K)');
 });
@@ -289,7 +290,7 @@ test('missing static vacancy data leaves the result unavailable',async({page})=>
 test('transport length and bath-width controls retain failed physical screens',async({page})=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  await page.goto('/antares.html');
- await page.locator('#transport-select').selectOption('l24fixed');
+ await selectTransportRecord(page,'l24fixed','antares-sic-transport-l24-fixed-width.json');
  await expect(page.locator('#transport-parameters')).toContainText('1728 atoms');
  await expect(page.locator('#transport-parameters')).toContainText('4.424 Å initial reservoir width');
  await expect(page.locator('#transport-parameters')).toContainText('0.1 ps reservoir damping');
@@ -300,7 +301,7 @@ test('transport length and bath-width controls retain failed physical screens',a
  await page.locator('#transport-average').uncheck();
  await page.locator('#transport-window').fill('39');await page.locator('#transport-window').dispatchEvent('input');
  await expect(page.locator('#transport-time')).toHaveText('29.25–30 ps measurement window');
- await page.locator('#transport-select').selectOption('l48');
+ await selectTransportRecord(page,'l48','antares-sic-transport-l48.json');
  await expect(page.locator('#transport-parameters')).toContainText('3456 atoms');
  await expect(page.locator('#transport-verdict')).toContainText('2 declared screens failed');
  await expect(page.locator('#transport-failures li')).toHaveText(['Reservoir power balance','Block sampling']);
@@ -316,11 +317,11 @@ test('transport length and bath-width controls retain failed physical screens',a
 test('transport second-seed repeat retains failures and reveals shared bath initialization',async({page})=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  await page.goto('/antares.html');
- await page.locator('#transport-select').selectOption('l12long');
+ await selectTransportRecord(page,'l12long','antares-sic-transport-l12-long.json');
  await expect(page.locator('#transport-seeds')).toHaveText('Executed random seeds: initial velocity 829173; hot bath 829174; cold bath 829175.');
  await page.locator('#transport-average').uncheck();
  await page.locator('#transport-window').fill('159');await page.locator('#transport-window').dispatchEvent('input');
- await page.locator('#transport-select').selectOption('l12repeat');
+ await selectTransportRecord(page,'l12repeat','antares-sic-transport-l12-seed829174.json');
  await expect(page.locator('#transport-seeds')).toHaveText('Executed random seeds: initial velocity 829174; hot bath 829175; cold bath 829176.');
  await expect(page.locator('#transport-verdict')).toContainText('4 declared screens failed');
  await expect(page.locator('#transport-failures li')).toHaveText(['Agreement between the two heat paths','Linear temperature profiles','Block sampling','Agreement between measurement halves']);
@@ -331,7 +332,7 @@ test('transport second-seed repeat retains failures and reveals shared bath init
  await expect(page.locator('#transport-download')).toHaveAttribute('href','/data/antares-sic-transport-l12-seed829174.json');
  await expect(page.locator('.transport-lesson')).toContainText('Statistical independence of bath driving is unverified.');
  await page.locator('.transport-lesson').screenshot({path:`output/antares/transport-seed-repeat-${test.info().project.name}.png`,scale:'css'});
- await page.locator('#transport-select').selectOption('l12long');
+ await selectTransportRecord(page,'l12long','antares-sic-transport-l12-long.json');
  await expect(page.locator('#transport-verdict')).toContainText('1 declared screen failed');
  await expect(page.locator('#transport-halves')).toContainText('31.4%');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
@@ -341,7 +342,7 @@ test('transport second-seed repeat retains failures and reveals shared bath init
 test('transport damping control preserves failed sampling and paired comparison limits',async({page})=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  await page.goto('/antares.html');
- await page.locator('#transport-select').selectOption('l12damping');
+ await selectTransportRecord(page,'l12damping','antares-sic-transport-l12-damping02.json');
  await expect(page.locator('#transport-parameters')).toContainText('0.2 ps reservoir damping');
  await expect(page.locator('#transport-verdict')).toContainText('2 declared screens failed');
  await expect(page.locator('#transport-failures li')).toHaveText(['Block sampling','Agreement between measurement halves']);
@@ -352,7 +353,7 @@ test('transport damping control preserves failed sampling and paired comparison 
  await expect(page.locator('#transport-download')).toHaveAttribute('href','/data/antares-sic-transport-l12-damping02.json');
  await expect(page.locator('.transport-lesson')).toContainText('this comparison does not select a preferred damping time.');
  await page.locator('.transport-lesson').screenshot({path:`output/antares/transport-damping-${test.info().project.name}.png`,scale:'css'});
- await page.locator('#transport-select').selectOption('l12long');
+ await selectTransportRecord(page,'l12long','antares-sic-transport-l12-long.json');
  await expect(page.locator('#transport-parameters')).toContainText('0.1 ps reservoir damping');
  await expect(page.locator('#transport-verdict')).toContainText('1 declared screen failed');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
@@ -362,7 +363,7 @@ test('transport damping control preserves failed sampling and paired comparison 
 test('transport disjoint-seed repeat retains failures despite stable halves',async({page})=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  await page.goto('/antares.html');
- await page.locator('#transport-select').selectOption('l12disjoint');
+ await selectTransportRecord(page,'l12disjoint','antares-sic-transport-l12-seed929173.json');
  await expect(page.locator('#transport-seeds')).toHaveText('Executed random seeds: initial velocity 929173; hot bath 929174; cold bath 929175.');
  await expect(page.locator('#transport-verdict')).toContainText('3 declared screens failed');
  await expect(page.locator('#transport-failures li')).toHaveText(['Agreement between the two heat paths','Linear temperature profiles','Block sampling']);
@@ -379,7 +380,7 @@ test('transport disjoint-seed repeat retains failures despite stable halves',asy
 test('transport fixed-width L48 retains sampling failures and the physical reservoir bands',async({page})=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  await page.goto('/antares.html');
- await page.locator('#transport-select').selectOption('l48fixed');
+ await selectTransportRecord(page,'l48fixed','antares-sic-transport-l48-fixed-width.json');
  await expect(page.locator('#transport-parameters')).toContainText('3456 atoms');
  await expect(page.locator('#transport-parameters')).toContainText('4.424 Å initial reservoir width');
  await expect(page.locator('#transport-failures li')).toHaveText(['Block sampling','Agreement between measurement halves']);
@@ -388,7 +389,7 @@ test('transport fixed-width L48 retains sampling failures and the physical reser
  await expect(page.locator('#transport-download')).toHaveAttribute('href','/data/antares-sic-transport-l48-fixed-width.json');
  const width=Number(await page.locator('#transport-profile .hot-slab').getAttribute('width'));
  expect(width).toBeGreaterThan(8);expect(width).toBeLessThan(10);
- await page.locator('#transport-select').selectOption('l48');
+ await selectTransportRecord(page,'l48','antares-sic-transport-l48.json');
  await expect(page.locator('#transport-failures li')).toHaveText(['Reservoir power balance','Block sampling']);
  expect(Number(await page.locator('#transport-profile .hot-slab').getAttribute('width'))).toBeGreaterThan(width*3);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
@@ -398,14 +399,14 @@ test('transport fixed-width L48 retains sampling failures and the physical reser
 test('transport temperature-difference control separates targets from measured response',async({page})=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  await page.goto('/antares.html');
- await page.locator('#transport-select').selectOption('l12gradient');
+ await selectTransportRecord(page,'l12gradient','antares-sic-transport-l12-delta100.json');
  await expect(page.locator('#transport-parameters')).toContainText('reservoirs at 1550 and 1450 K');
  await expect(page.locator('#transport-failures li')).toHaveText(['Agreement between the two heat paths','Linear temperature profiles','Block sampling','Agreement between measurement halves']);
  await expect(page.locator('#transport-halves')).toContainText('73.79%');
  await expect(page.locator('#transport-conductance')).toContainText('Difference: 67.1 K');
  await expect(page.locator('#transport-download')).toHaveAttribute('href','/data/antares-sic-transport-l12-delta100.json');
  await expect(page.locator('.transport-lesson')).toContainText('these comparisons do not establish linear response.');
- await page.locator('#transport-select').selectOption('l12long');
+ await selectTransportRecord(page,'l12long','antares-sic-transport-l12-long.json');
  await expect(page.locator('#transport-parameters')).toContainText('reservoirs at 1600 and 1400 K');
  await expect(page.locator('#transport-verdict')).toContainText('1 declared screen failed');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
@@ -415,7 +416,7 @@ test('transport temperature-difference control separates targets from measured r
 test('transport wider transverse cell passes local screens while retaining material limits',async({page})=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  await page.goto('/antares.html');
- await page.locator('#transport-select').selectOption('t4l12');
+ await selectTransportRecord(page,'t4l12','antares-sic-transport-t4-l12.json');
  await expect(page.locator('#transport-parameters')).toContainText('1536 atoms');
  await expect(page.locator('#transport-status')).toHaveText('Completed pilot · local screens passed; bulk conductivity remains unverified');
  await expect(page.locator('#transport-failures li')).toHaveCount(0);
@@ -423,7 +424,7 @@ test('transport wider transverse cell passes local screens while retaining mater
  await expect(page.locator('#transport-diagnostic')).toContainText('3.937 W/(m K)');
  await expect(page.locator('#transport-download')).toHaveAttribute('href','/data/antares-sic-transport-t4-l12.json');
  await expect(page.locator('.transport-lesson')).toContainText('Two records at one width do not establish transverse convergence or bulk conductivity.');
- await page.locator('#transport-select').selectOption('t4repeat');
+ await selectTransportRecord(page,'t4repeat','antares-sic-transport-t4-l12-seed929173.json');
  await expect(page.locator('#transport-status')).toHaveText('Completed pilot · local screens passed; bulk conductivity remains unverified');
  await expect(page.locator('#transport-failures li')).toHaveCount(0);
  await expect(page.locator('#transport-diagnostic')).toContainText('4.267 W/(m K)');
@@ -431,14 +432,14 @@ test('transport wider transverse cell passes local screens while retaining mater
  await expect(page.locator('#transport-seeds')).toContainText('929174');
  await expect(page.locator('#transport-seeds')).toContainText('929175');
  await expect(page.locator('#transport-download')).toHaveAttribute('href','/data/antares-sic-transport-t4-l12-seed929173.json');
- await page.locator('#transport-select').selectOption('t5l12');
+ await selectTransportRecord(page,'t5l12','antares-sic-transport-t5-l12.json');
  await expect(page.locator('#transport-parameters')).toContainText('2400 atoms');
  await expect(page.locator('#transport-failures li')).toHaveCount(0);
  await expect(page.locator('#transport-diagnostic')).toContainText('3.856 W/(m K)');
  await expect(page.locator('#transport-download')).toHaveAttribute('href','/data/antares-sic-transport-t5-l12.json');
  await expect(page.locator('.transport-lesson')).toContainText('means differ by 2.09% of their symmetric mean');
  await expect(page.locator('.transport-lesson')).toContainText('This finite-cell width check does not establish statistical equivalence or bulk conductivity.');
- await page.locator('#transport-select').selectOption('l12');
+ await selectTransportRecord(page,'l12','antares-sic-transport.json');
  await expect(page.locator('#transport-failures li')).toHaveCount(4);
  await expect(page.locator('#transport-status')).toContainText('transport screens failed');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
@@ -448,7 +449,7 @@ test('transport wider transverse cell passes local screens while retaining mater
 test('transport extension exposes all 480 ps and preserves the failed shorter record',async({page})=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  await page.goto('/antares.html');
- await page.locator('#transport-select').selectOption('l12extended');
+ await selectTransportRecord(page,'l12extended','antares-sic-transport-l12-480ps.json');
  await expect(page.locator('#transport-status')).toHaveText('Completed pilot · local screens passed; bulk conductivity remains unverified');
  await expect(page.locator('#transport-diagnostic')).toContainText('4.151 W/(m K)');
  await expect(page.locator('#transport-time')).toHaveText('Full average · 0–480 ps');
@@ -459,7 +460,7 @@ test('transport extension exposes all 480 ps and preserves the failed shorter re
  await page.locator('#transport-average').uncheck();
  await page.locator('#transport-window').fill('639');await page.locator('#transport-window').dispatchEvent('input');
  await expect(page.locator('#transport-time')).toHaveText('479.25–480 ps measurement window');
- await page.locator('#transport-select').selectOption('l12long');
+ await selectTransportRecord(page,'l12long','antares-sic-transport-l12-long.json');
  await expect(page.locator('#transport-failures li')).toHaveText(['Agreement between measurement halves']);
  await expect(page.locator('#transport-time')).toHaveText('Full average · 0–120 ps');
  await page.locator('#material-evidence summary').click();
@@ -486,7 +487,7 @@ test('complete bath controls show failed checks and retain full measurement plot
   ['l12damping480',['Agreement between measurement halves'],'4.312','damping02'],
   ['l12gradient480',['Block sampling','Agreement between measurement halves'],'3.874','delta100'],
  ] as const){
-  await page.locator('#transport-select').selectOption(key);
+  await selectTransportRecord(page,key,`antares-sic-transport-l12-${file}-480ps.json`);
   await expect(page.locator('#transport-time')).toHaveText('Full average · 0–480 ps');
   await expect(page.locator('#transport-failures li')).toHaveText([...failures]);
   await expect(page.locator('#transport-diagnostic')).toContainText(`${value} W/(m K)`);
@@ -502,7 +503,7 @@ test('complete bath controls show failed checks and retain full measurement plot
 
 test('complete L24 record exposes all windows and preserves the failed shorter record',async({page})=>{
  await page.goto('/antares.html');
- await page.locator('#transport-select').selectOption('l24extended');
+ await selectTransportRecord(page,'l24extended','antares-sic-transport-l24-fixed-width-480ps.json');
  await expect(page.locator('#transport-parameters')).toContainText('1728 atoms');
  await expect(page.locator('#transport-time')).toHaveText('Full average · 0–480 ps');
  await expect(page.locator('#transport-verdict')).toContainText('The local screens passed.');
@@ -512,7 +513,7 @@ test('complete L24 record exposes all windows and preserves the failed shorter r
  await page.locator('#transport-window').fill('639');
  await expect(page.locator('#transport-time')).toContainText('480 ps');
  await expect(page.locator('.transport-lesson')).toContainText('This finite-cell model check passes.');
- await page.locator('#transport-select').selectOption('l24fixed');
+ await selectTransportRecord(page,'l24fixed','antares-sic-transport-l24-fixed-width.json');
  await expect(page.locator('#transport-time')).toHaveText('Full average · 0–30 ps');
  await expect(page.locator('#transport-failures li')).toHaveText(['Agreement between the two heat paths']);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
@@ -521,7 +522,7 @@ test('complete L24 record exposes all windows and preserves the failed shorter r
 
 test('complete L48 record exposes all windows and preserves failed shorter screens',async({page})=>{
  await page.goto('/antares.html');
- await page.locator('#transport-select').selectOption('l48extended');
+ await selectTransportRecord(page,'l48extended','antares-sic-transport-l48-fixed-width-480ps.json');
  await expect(page.locator('#transport-parameters')).toContainText('3456 atoms');
  await expect(page.locator('#transport-time')).toHaveText('Full average · 0–480 ps');
  await expect(page.locator('#transport-verdict')).toContainText('The local screens passed.');
@@ -532,7 +533,7 @@ test('complete L48 record exposes all windows and preserves failed shorter scree
  await expect(page.locator('#transport-time')).toContainText('480 ps');
  await expect(page.locator('.transport-lesson')).toContainText('The prediction error is 7.70%');
  await expect(page.locator('.transport-lesson')).toContainText('The 480 ps bath sensitivity screen below fails; the completed 1920 ps screen passes.');
- await page.locator('#transport-select').selectOption('l48fixed');
+ await selectTransportRecord(page,'l48fixed','antares-sic-transport-l48-fixed-width.json');
  await expect(page.locator('#transport-time')).toHaveText('Full average · 0–30 ps');
  await expect(page.locator('#transport-failures')).toContainText('sampling');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
@@ -543,7 +544,7 @@ test('recorded transport atoms retain reference identity through playback and st
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  await page.goto('/antares.html');
  await expect(page.locator('[data-atomic-record=transport]')).toBeEnabled();
- await page.locator('#transport-select').selectOption('l48extended');
+ await selectTransportRecord(page,'l48extended','antares-sic-transport-l48-fixed-width-480ps.json');
  await page.locator('#transport-reference-atoms').click();
  await expect(page.locator('#atomic-status')).toContainText('864 atoms');
  await expect(page.locator('#atomic-status')).toContainText('480 ps reservoir-driven reference');
@@ -609,7 +610,7 @@ test('transport context opens on request while measurement controls remain avail
  await context.locator('summary').focus();
  await page.keyboard.press('Enter');
  await expect(context).not.toHaveAttribute('open');
- await page.locator('#transport-select').selectOption('l48extended');
+ await selectTransportRecord(page,'l48extended','antares-sic-transport-l48-fixed-width-480ps.json');
  await expect(page.locator('#transport-time')).toContainText('480 ps');
  await expect(page.locator('#transport-diagnostic')).toContainText('6.505 W/(m K)');
  const labelBounds=await page.locator('#transport-profile text, #transport-energy text').evaluateAll(nodes=>nodes.map(node=>{
@@ -627,7 +628,7 @@ test('transport context opens on request while measurement controls remain avail
 
 test('fit-region exploration changes the plotted bins without changing declared checks',async({page})=>{
  await page.goto('/antares.html');
- await page.locator('#transport-select').selectOption('l24extended');
+ await selectTransportRecord(page,'l24extended','antares-sic-transport-l24-fixed-width-480ps.json');
  await page.getByText('Does the fitted region change the estimate?',{exact:true}).click();
  await expect(page.locator('#transport-fit-result')).toContainText('5.226 W/(m K)');
  await expect(page.locator('#transport-fit-profile circle')).toHaveCount(16);
@@ -638,13 +639,13 @@ test('fit-region exploration changes the plotted bins without changing declared 
  await expect(page.locator('#transport-fit-profile circle')).toHaveCount(8);
  await expect(page.locator('#transport-checks')).toHaveText(checks!);
  await expect(page.locator('#transport-diagnostic')).toContainText('5.226 W/(m K)');
- await page.locator('#transport-select').selectOption('l48extended');
+ await selectTransportRecord(page,'l48extended','antares-sic-transport-l48-fixed-width-480ps.json');
  await expect(page.locator('#transport-fit-region')).toHaveValue('0');
  await expect(page.locator('#transport-fit-result')).toContainText('6.505 W/(m K)');
  await page.locator('#transport-fit-region').selectOption('1');
  await expect(page.locator('#transport-fit-result')).toContainText('6.719 W/(m K)');
  await expect(page.locator('#transport-fit-profile circle')).toHaveCount(12);
- await page.locator('#transport-select').selectOption('l12');
+ await selectTransportRecord(page,'l12','antares-sic-transport.json');
  await expect(page.locator('#transport-failures')).toContainText('Block sampling');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
@@ -653,7 +654,7 @@ test('fit-region exploration changes the plotted bins without changing declared 
 test('completed disjoint-seed repeat exposes 480 ps and preserves its failed prefix',async({page})=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  await page.goto('/antares.html');
- await page.locator('#transport-select').selectOption('l12disjoint480');
+ await selectTransportRecord(page,'l12disjoint480','antares-sic-transport-l12-480ps-seed929173.json');
  await expect(page.locator('#transport-status')).toHaveText('Completed pilot · local screens passed; bulk conductivity remains unverified');
  await expect(page.locator('#transport-seeds')).toHaveText('Executed random seeds: initial velocity 929173; hot bath 929174; cold bath 929175.');
  await expect(page.locator('#transport-diagnostic')).toContainText('4.181 W/(m K)');
@@ -668,7 +669,7 @@ test('completed disjoint-seed repeat exposes 480 ps and preserves its failed pre
  await expect(page.locator('#transport-context')).toContainText('Their symmetric relative difference is 0.709%.');
  await expect(page.locator('#transport-context')).toContainText('No seed-agreement threshold was declared.');
  await expect(page.locator('#transport-context')).toContainText('The 480 ps bath sensitivity screen fails; the completed 1920 ps screen below passes.');
- await page.locator('#transport-select').selectOption('l12disjoint');
+ await selectTransportRecord(page,'l12disjoint','antares-sic-transport-l12-seed929173.json');
  await expect(page.locator('#transport-failures li')).toHaveText(['Agreement between the two heat paths','Linear temperature profiles','Block sampling']);
  await expect(page.locator('#transport-time')).toHaveText('Full average · 0–120 ps');
  await expect(page.locator('#transport-download')).toHaveAttribute('href','/data/antares-sic-transport-l12-seed929173.json');
@@ -684,7 +685,7 @@ test('completed 1920 ps bath study exposes endpoints and preserves failed shorte
   ['l12damping1920','4.192','-damping02'],
   ['l12gradient1920','4.398','-delta100'],
  ] as const){
-  await page.locator('#transport-select').selectOption(key);
+  await selectTransportRecord(page,key,`antares-sic-transport-l12${file}-1920ps.json`);
   await expect(page.locator('#transport-time')).toHaveText('Full average · 0–1,920 ps');
   await expect(page.locator('#transport-verdict')).toContainText('The local screens passed.');
   await expect(page.locator('#transport-failures li')).toHaveCount(0);
@@ -695,7 +696,7 @@ test('completed 1920 ps bath study exposes endpoints and preserves failed shorte
   await expect(page.locator('#transport-time')).toContainText('1,920 ps');
  }
  await expect(page.locator('#transport-bath-final')).toContainText('The declared 1920 ps bath sensitivity screen passes.');
- await page.locator('#transport-select').selectOption('l12gradient480');
+ await selectTransportRecord(page,'l12gradient480','antares-sic-transport-l12-delta100-480ps.json');
  await expect(page.locator('#transport-failures li')).toHaveText(['Block sampling','Agreement between measurement halves']);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
@@ -704,7 +705,7 @@ test('completed carbon vacancy transport and atoms retain their own identity',as
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  await page.goto('/antares.html');
  await expect(page.locator('#transport-select')).toBeEnabled();
- await page.locator('#transport-select').selectOption('l12vacancy1920');
+ await selectTransportRecord(page,'l12vacancy1920','antares-sic-transport-l12-carbon-vacancy-1920ps.json');
  await expect(page.locator('#transport-parameters')).toContainText('863 atoms');
  await expect(page.locator('#transport-time')).toContainText('1,920 ps');
  await expect(page.locator('#transport-diagnostic')).toContainText('4.386 W/(m K)');
@@ -725,7 +726,7 @@ test('completed carbon vacancy transport and atoms retain their own identity',as
  await page.locator('[data-atomic-record=transport]').click();
  await expect(page.locator('#atomic-status')).toContainText('864 atoms');
  await expect(page.locator('#atomic-context')).toContainText('Complete 480 ps reference');
- await page.locator('#transport-select').selectOption('l12final');
+ await selectTransportRecord(page,'l12final','antares-sic-transport-l12-1920ps.json');
  await expect(page.locator('#transport-material-scope')).toContainText('no vacancies');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  expect(errors).toEqual([]);

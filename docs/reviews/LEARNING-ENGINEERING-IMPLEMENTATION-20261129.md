@@ -58,6 +58,28 @@ The tests now identify the tutorial catalog explicitly and require both new sect
 They still check embedded-reader navigation, accepted-input preservation, typography, overflow, and accessibility.
 All six affected desktop and phone checks passed after the correction.
 
+## Narrow-screen navigation correction
+
+The added reading links made the simulator navigation wider than the available phone header row.
+The navigation could not shrink. Reset and Copy link painted over Reactor and intercepted its clicks.
+The reading links now share the existing second header row below 1000 pixels.
+All links remain visible. The fix adds no header row and does not force clicks through an obstruction.
+The regression checks the real pointer targets before exercising Reactor and the tutorial return action.
+The desktop and phone checks passed. Reopened captures show both header rows without overlap.
+Trace review found the same obstruction in all four affected phone Reactor tests.
+
+## Recorded-data readiness correction
+
+The transport tests treated a selection event as completion of asynchronous file loading and validation.
+Two CI response bodies took more than 5.6 seconds, beyond the five-second numerical assertion limit.
+Other failures also showed the requested selection and an explicit loading state. Their scheduling cause was not established.
+No application selection or scientific-value defect was demonstrated.
+The tests now wait for the enabled selector and visible validated record, with a 30-second bound.
+They check the exact requested download path before the existing numerical assertions.
+Intentional missing-file and malformed-record tests retain their error paths.
+A controlled 5.5-second real-response delay made the old assertion fail and the readiness helper pass.
+This checks the actual completion boundary without a global timeout change or an arbitrary test sleep.
+
 ## Source paths
 
 - [Project routes and model-choice practice](../../src/project-learning.ts)
@@ -108,6 +130,11 @@ the expected byte count, and more than 20 distinct colors. It retains both PNG a
 No application rendering change was necessary. The corrected test passed on desktop and phone.
 A negative control disabled capture after context loss. It failed the new fresh-capture assertion as expected.
 Test typecheck, project lint, and diff checks passed. Release still requires the isolated Linux CI gate.
+
+After the corrections, the full Antares browser file passed all 68 desktop and phone checks.
+The three adjacent phone Reactor flows passed. The header regression passed on both layouts.
+The six updated documentation checks passed on both layouts.
+The final test typecheck passed. The complete Linux CI gate remains required before release.
 
 Local logs and captures are in `output/antares/telos-*`.
 They are verification evidence, not part of the application or a claim of learner competence.
