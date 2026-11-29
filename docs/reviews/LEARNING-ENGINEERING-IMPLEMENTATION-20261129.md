@@ -52,6 +52,12 @@ The assertion now accepts the three requested first-step filenames.
 It still requires a missing-file error, no new files, and no protocol rejection.
 These test corrections preserve the checks without changing production behavior.
 
+The first full browser gate found three old documentation-test assumptions.
+The index now intentionally has four sections, and the new route repeats some catalog destinations.
+The tests now identify the tutorial catalog explicitly and require both new sections.
+They still check embedded-reader navigation, accepted-input preservation, typography, overflow, and accessibility.
+All six affected desktop and phone checks passed after the correction.
+
 ## Source paths
 
 - [Project routes and model-choice practice](../../src/project-learning.ts)
@@ -91,10 +97,17 @@ The focused browser command covered `project-learning`, `antares-onboarding`, `a
 `antares-rendering`, `antares-comparison`, `laurelin-learning`, and `marathon-practice`.
 All new learning and interaction checks passed.
 
-The strict desktop WebGL-recovery image check also failed with the original scene source on this Mac.
-The recorded difference affected 34 pixels; 33 had a one-channel rounding difference.
-Camera matrices remained identical. No tracked rendering change or tolerance adjustment was made for this result.
-Release still requires the isolated Linux CI gate, including the unchanged exact-image assertion.
+The original desktop WebGL-recovery PNG check failed on Mac and Linux.
+A controlled probe found identical GPU color bytes before and after context restoration.
+All 1,911,600 bytes matched. The buffer contained rendered geometry.
+A capture after the render call also matched a capture in the queued microtask.
+The PNG difference came from the compositor capture path, not the restored scene.
+The regression now compares each GPU color byte with exact equality and no tolerance.
+It requires a new default-framebuffer capture after restoration, equal positive dimensions,
+the expected byte count, and more than 20 distinct colors. It retains both PNG attachments.
+No application rendering change was necessary. The corrected test passed on desktop and phone.
+A negative control disabled capture after context loss. It failed the new fresh-capture assertion as expected.
+Test typecheck, project lint, and diff checks passed. Release still requires the isolated Linux CI gate.
 
 Local logs and captures are in `output/antares/telos-*`.
 They are verification evidence, not part of the application or a claim of learner competence.
