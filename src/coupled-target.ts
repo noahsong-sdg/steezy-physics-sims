@@ -245,7 +245,7 @@ export function simulateCoupledTarget(beam:FusionBeamConfig,config:CoupledTarget
    const coarse=advance(state,dt,on),half=advance(state,dt/2,on),fine=half&&advance(half,dt/2,on);
    const estimate=coarse&&fine?error(coarse,fine):Infinity;
    if(fine&&estimate<=1){
-    observeTemperature?.(time+dt/2,[...half!.temperature]);
+    observeTemperature?.(time+dt/2,[...half.temperature]);
     state=fine;time=dt===target-time?target:time+dt;
     observeTemperature?.(time,[...state.temperature]);
     acceptedSteps++;maxErrorRatio=Math.max(maxErrorRatio,estimate);step=Math.min(c.maxStepS,dt*(estimate===0?2:Math.min(2,.9/Math.sqrt(estimate))));

@@ -65,3 +65,15 @@ test('embedded practice preserves saved course answers and keeps tutorial naviga
  next.click();assert.equal(dom.window.location.hash,'#rotation');assert.match(host.querySelector('article')!.textContent!,/Collisions transfer angular momentum/);
  assert.equal(host.querySelector('a[href="#practice-review"]'),null);dom.window.close();
 });
+
+ test('saved course records validate unknown fields without accepting stale completion',()=>{
+ for(const raw of ['null','42','[]',JSON.stringify({edition:'old',answers:{systems:{choice:0,value:'300'}}})]){
+  const restored=restoreState(raw);assert.deepEqual(restored.state,emptyState());assert.match(restored.message,/unreadable/);
+ }
+ for(const answers of [null,42,[],{systems:true},{systems:'bad'},{systems:{choice:'0',value:300}}]){
+  const restored=restoreState(JSON.stringify({edition:COURSE_EDITION,answers,notes:{claim:42}})).state;
+  assert.equal(lessonPass(lessons[0],restored),false);assert.deepEqual(restored.notes,{});
+ }
+ const restored=restoreState(JSON.stringify({edition:COURSE_EDITION,answers:{systems:{choice:0,value:'300'}},notes:{claim:'x'.repeat(11000)}})).state;
+ assert.equal(lessonPass(lessons[0],restored),true);assert.equal(restored.notes.claim.length,10000);
+});
