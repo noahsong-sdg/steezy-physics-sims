@@ -156,3 +156,22 @@ test('indexed collisions reject fabricated and expired partitions and invalid pa
   assert.deepEqual(ions.map(p=>[...p.velocity]),before);
  }finally{kernel.dispose();}
 });
+test('resident steps return only ordered active boundary candidates and reset each batch',async()=>{
+ const kernel=await loadRustParticles(true),r=kernel.resident!,model={...DEFAULT_DOUBLEWELL,radius:1,length:2,voltage:0,magneticT:0};
+ const make=(x:number,z:number,vx:number,vz:number,active=true)=>({massU:40,chargeState:1,position:[x,0,z] as [number,number,number],velocity:[vx,0,vz] as [number,number,number],active});
+ const ions=[make(0,1,1,0),make(.99,1,100,0,false),make(.99,1,100,0),make(0,1,0,200),make(0,0,0,-1),make(-.99,1,-100,0)];
+ try{r.attach(ions);const position=ions[0].position,buffer=(position as unknown as Float64Array).buffer,bytes=r.statistics.wasmMemoryBytes;
+  assert.deepEqual([...r.advance(.01,model,false)],[2,3,4,5]);
+  assert.equal(r.statistics.bulkParticleSteps,1);assert.equal(r.statistics.boundaryParticleSteps,4);
+  for(const p of ions)r.write(p,{position:[0,0,1],velocity:[0,0,0]});
+  assert.deepEqual([...r.advance(.01,model,false)],[]);
+  assert.equal(r.statistics.bulkParticleSteps,6);assert.equal(r.statistics.boundaryParticleSteps,4);
+  for(const p of ions)r.write(p,{position:[1,0,1],velocity:[0,0,0]});
+  assert.deepEqual([...r.advance(.01,model,true)],[0,2,3,4,5]);
+  r.write(ions[3],{position:[0,0,2],velocity:[0,0,1]});
+  assert.deepEqual([...r.advance(.01,model,true)],[0,2,4,5]);
+  assert.ok(ions[3].position[2]<2);assert.equal(r.statistics.wasmMemoryBytes,bytes);
+  assert.equal((ions[0].position as unknown as Float64Array).buffer,buffer);assert.equal(ions[0].position[0],position[0]);assert.ok(buffer.byteLength>0);
+ }finally{kernel.dispose();}
+ const empty=await loadRustParticles(true);try{empty.resident!.attach([]);assert.deepEqual([...empty.resident!.advance(.01,model,false)],[]);}finally{empty.dispose();}
+});

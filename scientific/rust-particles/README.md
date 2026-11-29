@@ -158,3 +158,14 @@ This bound includes near-zero candidates from roundoff, as well as true roots.
 No contact call grows WASM memory or allocates Rust heap storage.
 
 See [the contact review](../../docs/reviews/rust-contact-20261128/README.md) for correctness, speed, memory, and limits.
+
+## Resident boundary candidate lists (v7)
+
+The bulk step returns only active particle indices that need boundary checks.
+Indices retain particle order. Consume the returned view before the next advance call.
+The count resets at each step. Cumulative bulk and boundary counters remain separate.
+The candidate list reuses the former per-particle flag buffer and adds one 8-byte count field.
+TypeScript processes these candidates instead of scanning every particle after each Rust bulk step.
+The integration method, travel bounds, contact solver, and event order remain unchanged.
+
+See [the hotspot review](../../docs/reviews/rust-hotspots-20261128/README.md) for profile evidence and comparisons.
