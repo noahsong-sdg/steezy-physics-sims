@@ -61,7 +61,7 @@ The resident simulation path calculates this torque in Rust and does not invoke 
 
 Resident collisions currently require Cartesian fixed or adaptive cells.
 Axisymmetric collisions and Nanbu scattering require the existing implementations.
-Source sampling, cell construction, random streams, and result calculations remain in TypeScript.
+Source sampling, random streams, contact events, and local-regime classification remain in TypeScript.
 This change does not establish experimental validation or full Rust simulation support.
 
 ## Resident cell batches
@@ -81,3 +81,16 @@ Do not change mass or charge after binding the ensemble. Do not replace its shar
 The norm calculation scales each vector by its largest absolute component before squaring.
 This avoids intermediate overflow and underflow without the WebAssembly software fused-arithmetic path in `hypot`.
 The physical collision and orbit laws remain unchanged.
+
+## Native partitions and snapshot moments
+
+The resident backend builds fixed and adaptive Cartesian cells in Rust.
+It preserves first-encounter cell order, stable adaptive membership, and exact cylinder-cut geometry.
+JavaScript receives index views for cell collisions instead of new arrays of particle objects.
+These views are read-only and expire at the next partition call.
+Indexed collisions reject fabricated or expired views.
+
+Rust also calculates sampled energy, canonical momentum, radius, temperature, and fitted rotation for each source species.
+The existing local-regime classification remains in TypeScript.
+The partition uses caller-owned scratch space. It does not allocate heap memory after particle views exist.
+Allocation-boundary tests verify that partition calls do not grow WASM memory or detach particle arrays.
