@@ -11,10 +11,13 @@ const jobs=Object.fromEntries([...workflow.matchAll(/^  ([\w-]+):\n([\s\S]*?)(?=
 test('browser checkout includes its runtime imports without copying research results',()=>{
  const checkout=jobs.browser.split('      - uses: actions/download-artifact@')[0];
  const sparse=/          sparse-checkout: \|\n((?:            [^\n]+\n)+)/.exec(checkout)?.[1].trim().split(/\n\s*/);
- assert.deepEqual(sparse,['ci','e2e','scripts','src']);
+ assert.deepEqual(sparse,['ci','e2e','scripts','scientific/rust-particles','src']);
  assert.doesNotMatch(checkout,/sparse-checkout-cone-mode: false/,'cone mode retains root package and configuration files');
  const included=(path:string)=>!path.includes('/')||sparse!.some(directory=>path===directory||path.startsWith(`${directory}/`));
- assert.equal(included('scientific/results.json'),false);assert.equal(included('web-assets/models/centrifuge-assembly.glb'),false);
+ assert.equal(included('scientific/results.json'),false);
+ assert.ok(included('scientific/rust-particles/browser/mass_particles.wasm'));
+ assert.ok(included('scientific/rust-particles/src/random.rs'));
+ assert.equal(included('scientific/reactor-engineering/results.json'),false);assert.equal(included('web-assets/models/centrifuge-assembly.glb'),false);
  const visited=new Set<string>();
  function inspect(path:string){
   if(visited.has(path))return;visited.add(path);
