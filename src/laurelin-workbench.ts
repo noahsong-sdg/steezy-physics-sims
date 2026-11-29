@@ -1,4 +1,5 @@
 import {LAURELIN_DEFAULTS,PULSE_PHASES,simulateLaurelin, type LaurelinConfig} from './laurelin-physics.js';
+import {mountLaurelinLearning,LAURELIN_DECISIONS} from './laurelin-learning.js';
 import {LAURELIN_COMPONENTS, type LaurelinComponentId, type LaurelinSceneController} from './laurelin-scene.js';
 export type LaurelinWorkbenchOptions = {
  document: Document;
@@ -13,7 +14,7 @@ type LaurelinElements = {
  'graphics-error': HTMLElement; home: HTMLButtonElement; play: HTMLButtonElement; restart: HTMLButtonElement;
  timeline: HTMLInputElement; reset: HTMLButtonElement; charts: HTMLElement; ledger: HTMLElement;
  validity: HTMLElement; clock: HTMLOutputElement; phase: HTMLElement; temperature: HTMLElement;
- density: HTMLElement; field: HTMLElement;
+ density: HTMLElement; field: HTMLElement; 'control-response': HTMLElement;
 };
 type ControlDefinition = [keyof LaurelinConfig,string,number,number,number,(value: number)=>string,boolean?];
 export function mountLaurelin({document,createScene,modelSource,requestFrame}: LaurelinWorkbenchOptions){
@@ -45,12 +46,16 @@ for(const [key,name,min,max,step,format,log]of definitions){
 }
 let result=simulateLaurelin(config),fraction=0,playing=false,lastTime: number | null=null,frameQueued=false,scene: LaurelinSceneController | undefined;
 function openPanel(id: 'controls' | 'plots' | 'model' | 'inspector' | null){
- for(const key of ['controls','plots','model','inspector'] as const)$(key).hidden=key!==id;
- for(const button of document.querySelectorAll<HTMLButtonElement>('[data-panel]'))button.setAttribute('aria-expanded',String(button.dataset.panel===id));
+ const experiment=id==='controls'||id==='plots';
+ for(const key of ['controls','plots','model','inspector'] as const)$(key).hidden=experiment?key!=='controls'&&key!=='plots':key!==id;
+ for(const button of document.querySelectorAll<HTMLButtonElement>('[data-panel]')){const panel=button.dataset.panel;if(isPanelId(panel))button.setAttribute('aria-expanded',String(!$(panel).hidden));}
 }
 function inspectComponent(id: LaurelinComponentId){
  const [name,purpose,material]=LAURELIN_COMPONENTS[id];
  $('component-name').textContent=name;$('component-purpose').textContent=purpose;$('component-material').textContent=material;openPanel('inspector');
+ const record=LAURELIN_DECISIONS[id],detail=document.getElementById('component-decision')??document.createElement('div');detail.id='component-decision';
+ detail.innerHTML=`<h3>Judge a design choice</h3><p><strong>Boundary:</strong> ${record.boundary}</p><p><strong>Options:</strong> ${record.options}</p><p><strong>Constraint:</strong> ${record.constraint}</p><p><strong>Failure:</strong> ${record.failure}</p><p><strong>Evidence:</strong> ${record.evidence}</p>`;
+ const effect=document.createElement('button');effect.textContent='Examine the related model input';effect.addEventListener('click',()=>openControl(record.control));detail.append(effect);$('inspector').append(detail);
  $('inspector').querySelector('button')!.focus();
 }
 for(const [id,[name]]of Object.entries(LAURELIN_COMPONENTS)){
@@ -77,15 +82,24 @@ function plot(title: string,key: 'temperatureKeV' | 'densityM3' | 'neutronRateS'
  }
  return `<figure><figcaption>${title}<span>Peak ${number(max,unit)}</span></figcaption><svg viewBox="0 0 290 129" role="img" aria-label="${title} over pulse time. Linear scale, zero to ${max} ${unit}"><path d="M30 14V106H280" fill="none" stroke="#35483c"/><text x="26" y="116" fill="#adbcaf" font-size="9">0</text><text x="238" y="123" fill="#adbcaf" font-size="9">${config.durationUs} µs</text><path d="${path}" fill="none" stroke="${color}" stroke-width="1.8"/><line class="plot-cursor" x1="30" x2="30" y1="14" y2="106"/></svg></figure>`;
 }
+function openControl(key:keyof LaurelinConfig){openPanel('controls');document.getElementById(`parameter-${key}`)?.focus();}
+function applyCase(values:Partial<LaurelinConfig>){
+ Object.assign(config,LAURELIN_DEFAULTS,values);
+ for(const c of controls){const value=c.log?Math.log10(config[c.key]):config[c.key];c.input.value=String(value);c.output.value=c.format(value);}
+ recalculate();openPanel('controls');
+}
 function recalculate(){result=simulateLaurelin(config);updateResults();draw();}
 function updateResults(){
  $('charts').innerHTML=plot('Temperature','temperatureKeV','#d7b777',' keV')+plot('D density','densityM3','#b0c6ad',' m⁻³')+plot('D–D neutron rate','neutronRateS','#d4a891',' s⁻¹');
- const rows: [string,number | null][]=[['Plasma driver input',result.driverJ],['Expansion return',result.recoveredJ],['Auxiliary load',result.parasiticJ],['Nonfusion net',result.netNonfusionJ],['Charged fusion energy',result.chargedJ],['Neutron energy',result.neutronJ]];
+ const thermalInput=result.initialJ+result.mergeJ+result.compressionJ;
+ const peak=Math.max(...result.samples.map(s=>s.temperatureKeV));
+ $('control-response').textContent=`Current response · Peak ${number(peak,' keV')} · Nonfusion net ${number(result.netNonfusionJ/1000,' kJ per pulse')}. See the traces below or beside these inputs.`;
+ const rows: [string,number | null][]=[['Initial thermal energy',result.initialJ],['Merge heating',result.mergeJ],['Compression work in',result.compressionJ],['Expansion work out',result.expansionJ],['Confinement loss',result.lossJ],['Remaining thermal energy',result.remainingJ],['Thermal balance residual',result.energyResidualJ],['Plasma driver input',result.driverJ],['Driver conversion loss',result.driverJ-thermalInput],['Expansion return',result.recoveredJ],['Unrecovered expansion work',result.expansionJ-result.recoveredJ],['Auxiliary load',result.parasiticJ],['Nonfusion net',result.netNonfusionJ],['Charged fusion energy (not coupled)',result.chargedJ],['Neutron energy (not recovered)',result.neutronJ]];
  $('ledger').innerHTML=rows.map(([label,v])=>`<dt>${label}</dt><dd>${number(v===null?null:v/1000,' kJ')}</dd>`).join('');
  const note=result.unsupportedSteps?'D–D yield is unavailable because part of this pulse does not stay within the 0.2–100 keV fit limits.':
   !result.diagnosticValid?'The D–D yield exceeds the low-burn approximation, which uses negligible fusion heating. A coupled burn calculation is necessary.':
   'D–D yield uses a low-burn estimate. The model does not calculate fusion electricity.';
- $('validity').textContent=note;
+ $('validity').textContent=`${note} Burn fraction: ${result.burnFraction===null?'unsupported':number(result.burnFraction*100,'%')}. The thermal balance excludes fusion heating. Electrical fusion recovery remains unsolved.`;
 }
 function draw(){
  const state=result.samples[Math.min(result.samples.length-1,Math.round(fraction*(result.samples.length-1)))];
@@ -100,6 +114,7 @@ function frame(time: number){
  lastTime=time;draw();scheduleFrame();
 }
 function scheduleFrame(){if(playing&&!frameQueued){frameQueued=true;requestFrame(frame);}}
+mountLaurelinLearning(document,applyCase,openControl);
 updateResults();draw();
 return {get result(){return result;},get fraction(){return fraction;}};
 }
