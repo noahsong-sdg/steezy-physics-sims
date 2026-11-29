@@ -29,7 +29,7 @@ if(backend){
  }finally{kernel?.dispose();}
 }else{
  if(!output)throw new Error('Supply a fresh benchmark directory.');mkdirSync(output);
- const paths=[...readdirSync('src').filter(p=>p.endsWith('.ts')).map(p=>'src/'+p),'scripts/benchmark-rust-resident.ts','scripts/load-rust-particles.ts',...['src/lib.rs','src/resident.rs','src/cell.rs','src/partition.rs','src/moments.rs','src/random.rs','Cargo.toml','Cargo.lock','rust-toolchain.toml'].map(p=>'scientific/rust-particles/'+p)];
+ const paths=[...readdirSync('src').filter(p=>p.endsWith('.ts')).map(p=>'src/'+p),'scripts/benchmark-rust-resident.ts','scripts/load-rust-particles.ts',...['src/lib.rs','src/resident.rs','src/cell.rs','src/partition.rs','src/moments.rs','src/random.rs','src/regime.rs','Cargo.toml','Cargo.lock','rust-toolchain.toml'].map(p=>'scientific/rust-particles/'+p)];
  const report={status:'running',qualified:false,node:process.version,platform:process.platform,arch:process.arch,tolerances:{relative:1e-10,absolute:1e-12,particleVelocityAbsoluteMS:1e-8},undefinedMetrics:'JSON null retains reference NaN collision metrics in collisionless cases.',sourceSHA256:Object.fromEntries(paths.map(p=>[p,createHash('sha256').update(readFileSync(p)).digest('hex')])),cases:[] as unknown[]};
  const save=()=>writeFileSync(resolve(output,'benchmark.json'),JSON.stringify(report,null,2)+'\n');save();
  try{

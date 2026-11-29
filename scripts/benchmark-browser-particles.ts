@@ -4,11 +4,13 @@ import {readFileSync,writeFileSync,mkdirSync,readdirSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {DEFAULT_DOUBLEWELL} from '../src/doublewell-dynamics.js';
-const [directory,baseURL='http://127.0.0.1:4173',baselineWorker]=process.argv.slice(2);
-if(!directory)throw new Error('Supply a fresh output directory, an optional preview URL, and an optional baseline worker URL.');mkdirSync(directory);
+const [directory,baseURL='http://127.0.0.1:4173',baselineWorker,trialCount='3']=process.argv.slice(2);
+const trials=Number(trialCount);
+if(!Number.isInteger(trials)||trials<3||trials>15||trials%2!==1)throw new Error('Use an odd trial count from 3 to 15.');
+if(!directory)throw new Error('Supply a fresh output directory, an optional preview URL, an optional baseline worker URL, and an optional odd trial count.');mkdirSync(directory);
 const worker='/assets/'+readdirSync('release/assets').find(p=>/^worker-.*\.js$/.test(p));
 const backends=baselineWorker?['typescript-reference','rust-resident','rust-before']:['typescript-reference','rust-resident'];
-const cases={fixed128:{particlesPerSpecies:128},fixed512:{particlesPerSpecies:512},fixed2048:{particlesPerSpecies:2048},adaptive512:{particlesPerSpecies:512,collisionMethod:'adaptive' as const},closed512:{particlesPerSpecies:512,boundary:'closed' as const},collisionless512:{particlesPerSpecies:512,collisions:false}};
+const cases={default128:{particlesPerSpecies:128,duration:DEFAULT_DOUBLEWELL.duration},fixed128:{particlesPerSpecies:128},fixed512:{particlesPerSpecies:512},fixed2048:{particlesPerSpecies:2048},adaptive512:{particlesPerSpecies:512,collisionMethod:'adaptive' as const},closed512:{particlesPerSpecies:512,boundary:'closed' as const},collisionless512:{particlesPerSpecies:512,collisions:false}};
 function compare(a:unknown,b:unknown,path='root'){
  if(typeof a==='number'&&typeof b==='number'){
   if(!Number.isFinite(a)||!Number.isFinite(b)){assert.ok(Object.is(a,b),path);return;}
@@ -30,7 +32,7 @@ const save=()=>writeFileSync(directory+'/benchmark.json',JSON.stringify(report,n
 try{
  for(const [name,settings] of Object.entries(cases)){
   const samples:Record<string,Sample[]>=Object.fromEntries(backends.map(b=>[b,[]]));
-  for(let trial=0;trial<3;trial++)for(const backend of [...backends.slice(trial%backends.length),...backends.slice(0,trial%backends.length)]){
+  for(let trial=0;trial<trials;trial++)for(const backend of [...backends.slice(trial%backends.length),...backends.slice(0,trial%backends.length)]){
    const server=await chromium.launchServer({headless:true}),browser=await chromium.connect(server.wsEndpoint());
    try{
     report.browser=browser.version();const context=await browser.newContext(),page=await context.newPage();
@@ -56,10 +58,10 @@ try{
     compare(samples['rust-resident'][trial].producingCode,samples['typescript-reference'][trial].producingCode);
    }
   }
-  if(baselineWorker)for(let trial=0;trial<3;trial++){const {collisionBackend:_,...before}=samples['rust-before'][trial].result,{collisionBackend:__,...after}=samples['rust-resident'][trial].result;compare(before,after,name+'.before-after');}
-  const median=(x:number[])=>x.sort((a,b)=>a-b)[1];
+  if(baselineWorker)for(let trial=0;trial<trials;trial++){const {collisionBackend:_,...before}=samples['rust-before'][trial].result,{collisionBackend:__,...after}=samples['rust-resident'][trial].result;compare(before,after,name+'.before-after');}
+  const median=(x:number[])=>x.sort((a,b)=>a-b)[Math.floor(trials/2)];
   const medians=Object.fromEntries(Object.entries(samples).map(([backend,values])=>[backend,{roundTripMS:median(values.map(v=>v.roundTripMS)),initializationMS:median(values.map(v=>v.execution.initializationMS)),simulationMS:median(values.map(v=>v.execution.simulationMS)),peakBrowserFamilyRSSBytes:median(values.map(v=>v.peakBrowserFamilyRSSBytes)),wasmMemoryBytes:median(values.map(v=>v.execution.wasmMemoryBytes))}]));
-  report.cases.push({name,trials:3,allResultsMatch:true,medians,speedup:medians['typescript-reference'].roundTripMS/medians['rust-resident'].roundTripMS,...(baselineWorker?{incrementalSpeedup:medians['rust-before'].roundTripMS/medians['rust-resident'].roundTripMS}:{})});save();
+  report.cases.push({name,trials,allResultsMatch:true,medians,speedup:medians['typescript-reference'].roundTripMS/medians['rust-resident'].roundTripMS,...(baselineWorker?{incrementalSpeedup:medians['rust-before'].roundTripMS/medians['rust-resident'].roundTripMS}:{})});save();
  }
  report.status='complete';
 }catch(error){report.status='failed';Object.assign(report,{error:String(error)});throw error;}finally{save();}

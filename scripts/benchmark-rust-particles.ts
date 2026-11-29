@@ -49,7 +49,7 @@ if(backend){
  if(!output)throw new Error('Supply a fresh benchmark directory.');
  mkdirSync(output);const paths=['scripts/benchmark-rust-particles.ts','scripts/load-rust-particles.ts','src/coulomb.ts','src/rust-coulomb.ts',
   ...readdirSync('src').filter(p=>p.endsWith('.ts')).map(p=>'src/'+p),
-  ...['src/lib.rs','src/resident.rs','src/cell.rs','src/partition.rs','src/moments.rs','src/random.rs','Cargo.toml','Cargo.lock','rust-toolchain.toml'].map(p=>'scientific/rust-particles/'+p)];
+  ...['src/lib.rs','src/resident.rs','src/cell.rs','src/partition.rs','src/moments.rs','src/random.rs','src/regime.rs','Cargo.toml','Cargo.lock','rust-toolchain.toml'].map(p=>'scientific/rust-particles/'+p)];
  const files=[...new Set(paths)],result={status:'running',qualified:false,node:process.version,platform:process.platform,arch:process.arch,
   tolerances:{relative:1e-10,absolute:1e-12},sourceSHA256:Object.fromEntries(files.map(p=>[p,hash(readFileSync(p))])),cases:[] as unknown[]};
  const save=()=>writeFileSync(resolve(output,'benchmark.json'),JSON.stringify(result,null,2)+'\n');save();
