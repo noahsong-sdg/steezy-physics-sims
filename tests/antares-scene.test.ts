@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {DataTexture} from 'three';
 import {buildAntaresAssembly} from '../src/antares-scene.js';
 test('assembly and particle modes expose the selected scale without hidden reactor picks',()=>{
  const model=buildAntaresAssembly();assert.equal(model.groups.size,7);
@@ -117,4 +118,38 @@ test('mechanical joints retain component ownership and a bounded inspection mesh
  assert.ok(triangles<50_000,'Mechanical detail must stay within the triangle limit');
  model.select('cycle');
  for(const mesh of model.picks.filter(item=>item.name.startsWith('cycle-')))assert.equal(mesh.material.emissive.getHex(),0x614321);
+});
+
+
+test('machined surfaces share a bounded repeatable map without changing other material classes',()=>{
+ const first=buildAntaresAssembly(),second=buildAntaresAssembly();
+ const metals=first.picks.filter(mesh=>mesh.material.metalness===1);
+ const surface=metals[0].material.roughnessMap!;
+ assert.ok(surface instanceof DataTexture);assert.ok(metals.every(mesh=>mesh.material.roughnessMap===surface&&mesh.material.bumpMap===surface));
+ assert.ok(first.picks.filter(mesh=>mesh.material.metalness!==1).every(mesh=>mesh.material.roughnessMap===null&&mesh.material.bumpMap===null));
+ assert.equal(surface.image.width,128);assert.equal(surface.image.height,128);
+ assert.equal(surface.generateMipmaps,true);
+ const bytes=surface.image.data! as Uint8Array;
+ const green=Array.from({length:128*128},(_,i)=>bytes[i*4+1]);
+ assert.ok(Math.min(...green)>180&&Math.max(...green)<245);
+ assert.ok(Math.max(...green)-Math.min(...green)>20);
+ const other=second.picks.find(mesh=>mesh.material.metalness===1)!.material.roughnessMap!;
+ assert.ok(other instanceof DataTexture);assert.deepEqual(surface.image.data,other.image.data);
+});
+
+test('curved shield surfaces have continuous normals while end faces stay flat',()=>{
+ const model=buildAntaresAssembly();
+ for(const name of ['shield-closed-wall','shield-cutaway-wall']){
+  const mesh=model.picks.find(mesh=>mesh.name===name)!,positions=mesh.geometry.getAttribute('position'),normals=mesh.geometry.getAttribute('normal');
+  const shared=new Map<string,number[]>();let comparisons=0,flatEnds=0;
+  for(let i=0;i<positions.count;i++){
+   const x=positions.getX(i),y=positions.getY(i),normal=[normals.getX(i),normals.getY(i),normals.getZ(i)];
+   if(Math.abs(normal[2])>.99)flatEnds++;
+   if(Math.abs(normal[2])>.2||Math.abs((normal[0]*x+normal[1]*y)/Math.hypot(x,y))<.98)continue;
+   const key=[x,y,positions.getZ(i)].join(','),previous=shared.get(key);
+   if(previous){comparisons++;assert.ok(Math.hypot(...normal.map((value,j)=>value-previous[j]))<1e-6,`${name}: curved wall normals must agree at shared vertices`);}
+   else shared.set(key,normal);
+  }
+  assert.ok(comparisons>100);assert.ok(flatEnds>100);
+ }
 });

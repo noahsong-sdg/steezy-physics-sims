@@ -1,7 +1,7 @@
 import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+import {mergeGeometries,toCreasedNormals} from 'three/addons/utils/BufferGeometryUtils.js';
 import {TRISO_LAYERS,flowFrame,type TrisoLayerId} from './antares-learning.js';
 import type {AntaresComponentId} from './antares-lessons.js';
 import {buildSicSnapshots,type SicSnapshots} from './antares-atoms.js';
@@ -23,10 +23,21 @@ export function fitAntaresCamera(bounds:T.Box3,aspect:number,mode:AntaresView){
 export function buildAntaresAssembly(){
  const root=new T.Group(),groups=new Map<AntaresComponentId,T.Group>(),picks:T.Mesh<T.BufferGeometry,T.MeshStandardMaterial>[]=[];
  const componentIds=new Map<T.Object3D,AntaresComponentId>(),layerIds=new Map<T.Object3D,TrisoLayerId>();
- const finishes={metal:0xb9bec3,graphite:0x343638,copper:0xa56b3e,gold:0xc6a969,dark:0x363b42};
+ const finishes={metal:0xaab0b5,graphite:0x343638,copper:0x9d8060,gold:0xb3a078,dark:0x363b42};
+ // One repeatable surface map gives machined metal small roughness and normal changes.
+ const surfaceData=new Uint8Array(128*128*4);
+ for(let y=0;y<128;y++)for(let x=0;x<128;x++){
+  const grain=((x*37+y*17+x*y*13)%29)/28;
+  const value=Math.round(217+14*Math.sin(y*Math.PI/4)+5*(grain-.5));
+  const i=(y*128+x)*4;surfaceData[i]=surfaceData[i+1]=surfaceData[i+2]=value;surfaceData[i+3]=255;
+ }
+ const machined=new T.DataTexture(surfaceData,128,128,T.RGBAFormat);
+ machined.wrapS=machined.wrapT=T.RepeatWrapping;machined.repeat.set(1,4);
+ machined.magFilter=T.LinearFilter;machined.minFilter=T.LinearMipmapLinearFilter;machined.generateMipmaps=true;machined.needsUpdate=true;
  function part(id:AntaresComponentId,g:T.BufferGeometry,color:number,p:[number,number,number]){
   let group=groups.get(id);if(!group){group=new T.Group();groups.set(id,group);root.add(group);}
-  const mesh=new T.Mesh(g,new T.MeshStandardMaterial({color,roughness:color===finishes.graphite?.78:color===finishes.dark?.34:color===finishes.metal?.19:.25,metalness:color===finishes.graphite?.05:color===finishes.dark?.55:1,side:T.DoubleSide}));
+  const isMetal=color!==finishes.graphite&&color!==finishes.dark;
+  const mesh=new T.Mesh(g,new T.MeshStandardMaterial({color,roughness:color===finishes.graphite?.78:color===finishes.dark?.4:.36,metalness:color===finishes.graphite?.05:color===finishes.dark?.55:1,roughnessMap:isMetal?machined:null,bumpMap:isMetal?machined:null,bumpScale:.00025,side:T.DoubleSide}));
   mesh.castShadow=true;mesh.receiveShadow=true;mesh.position.set(...p);componentIds.set(mesh,id);group.add(mesh);picks.push(mesh);return mesh;
  }
  function wall(outer:number,inner:number,depth:number,cutaway=false){
@@ -38,7 +49,7 @@ export function buildAntaresAssembly(){
    section.absarc(0,0,outer,0,Math.PI*2,false);
    const hole=new T.Path();hole.absarc(0,0,inner,0,Math.PI*2,true);section.holes.push(hole);
   }
-  return new T.ExtrudeGeometry(section,{depth,steps:1,curveSegments:48,bevelEnabled:true,bevelThickness:.012,bevelSize:.012,bevelSegments:2});
+  return toCreasedNormals(new T.ExtrudeGeometry(section,{depth,steps:1,curveSegments:48,bevelEnabled:true,bevelThickness:.012,bevelSize:.012,bevelSegments:2}),Math.PI/6);
  }
  function detail(id:AntaresComponentId,geometries:T.BufferGeometry[],color:number,name:string){
   const mesh=part(id,mergeGeometries(geometries),color,[0,0,0]);mesh.name=name;
@@ -183,22 +194,22 @@ export function createAntaresScene(canvas:HTMLCanvasElement,onSelect:(id:Antares
    const panel=new T.Mesh(new T.PlaneGeometry(width,height),new T.MeshBasicMaterial({color,side:T.DoubleSide}));
    panel.material.color.multiplyScalar(intensity);panel.position.set(...position);panel.lookAt(0,0,0);studio.add(panel);panels.push(panel);
   }
-  softbox(0xf4f6ff,8,.65,8,[-4,4,-3]);
-  softbox(0xffffff,5,1,7,[4,5,2]);
-  softbox(0xffc18b,1.5,2,5,[1,-3,-4]);
+  softbox(0xf4f6ff,4.8,1.4,8,[-4,4,-3]);
+  softbox(0xffffff,3.4,1.6,7,[4,5,2]);
+  softbox(0xe4c9a0,.8,2.5,5,[1,-3,-4]);
   softbox(0xdce3ed,.65,5,4,[7,5,-8]);
-  const target=pmrem.fromScene(studio,.035);
+  const target=pmrem.fromScene(studio,.06);
   for(const panel of panels){panel.geometry.dispose();panel.material.dispose();}pmrem.dispose();
   return target;
  }
- let environment=studioEnvironment();scene.environment=environment.texture;scene.environmentIntensity=1;
+ let environment=studioEnvironment();scene.environment=environment.texture;scene.environmentIntensity=.85;
  scene.add(new T.HemisphereLight(0xe9f1ff,0x17120e,.25));
- const rim=new T.DirectionalLight(0xf4f6ff,2.5);rim.position.set(-3,5,-4);
+ const rim=new T.DirectionalLight(0xf4f6ff,1.7);rim.position.set(-3,5,-4);
  rim.castShadow=true;rim.shadow.mapSize.set(1024,1024);rim.shadow.camera.left=-9;rim.shadow.camera.right=9;
  rim.shadow.camera.top=9;rim.shadow.camera.bottom=-9;rim.shadow.camera.near=.5;rim.shadow.camera.far=25;
  rim.shadow.normalBias=.025;rim.shadow.bias=-.0001;scene.add(rim);
- const warm=new T.DirectionalLight(0xffb66c,.7);warm.position.set(4,-1,3);scene.add(warm);
- const key=new T.DirectionalLight(0xffffff,1.2);key.position.set(2,6,4);scene.add(key);
+ const warm=new T.DirectionalLight(0xe4c9a0,.35);warm.position.set(4,-1,3);scene.add(warm);
+ const key=new T.DirectionalLight(0xffffff,1.0);key.position.set(2,6,4);scene.add(key);
  let dirty=true;
  // Release old GL handles before Three installs its restored resource caches.
  canvas.addEventListener('webglcontextlost',()=>{environment.dispose();});
