@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import {DEFAULT_DOUBLEWELL,simulateDoublewell} from '../src/doublewell-dynamics.js';
 import {loadRustParticles} from './load-rust-particles.js';
 const [output,backend,name]=process.argv.slice(2),script=fileURLToPath(import.meta.url);
-const cases={fixed128:{particlesPerSpecies:128},fixed512:{particlesPerSpecies:512},fixed2048:{particlesPerSpecies:2048},adaptive512:{particlesPerSpecies:512,collisionMethod:'adaptive' as const},closed512:{particlesPerSpecies:512,boundary:'closed' as const},collisionless512:{particlesPerSpecies:512,collisions:false}};
+const cases={contactClosed128:{particlesPerSpecies:128,boundary:'closed' as const,sourceRadius:.19,ionTemperatureEV:500,collisions:false},contactOpen128:{particlesPerSpecies:128,sourceRadius:.19,ionTemperatureEV:500,collisions:false},fixed128:{particlesPerSpecies:128},fixed512:{particlesPerSpecies:512},fixed2048:{particlesPerSpecies:2048},adaptive512:{particlesPerSpecies:512,collisionMethod:'adaptive' as const},closed512:{particlesPerSpecies:512,boundary:'closed' as const},collisionless512:{particlesPerSpecies:512,collisions:false}};
 function compare(a:unknown,b:unknown,path='root'){
  if(typeof a==='number'&&typeof b==='number'){const absolute=/^root\.particles\.\d+\.[345]$/.test(path)?1e-8:1e-12;assert.ok(Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=1e-10*Math.max(Math.abs(a),Math.abs(b))+absolute,`${path}: ${a} vs ${b}`);return;}
  if(Array.isArray(a)&&Array.isArray(b)){assert.equal(a.length,b.length,path);a.forEach((v,i)=>compare(v,b[i],path+'.'+i));return;}
@@ -29,7 +29,7 @@ if(backend){
  }finally{kernel?.dispose();}
 }else{
  if(!output)throw new Error('Supply a fresh benchmark directory.');mkdirSync(output);
- const paths=[...readdirSync('src').filter(p=>p.endsWith('.ts')).map(p=>'src/'+p),'scripts/benchmark-rust-resident.ts','scripts/load-rust-particles.ts',...['src/lib.rs','src/resident.rs','src/cell.rs','src/partition.rs','src/moments.rs','src/random.rs','src/regime.rs','Cargo.toml','Cargo.lock','rust-toolchain.toml'].map(p=>'scientific/rust-particles/'+p)];
+ const paths=[...readdirSync('src').filter(p=>p.endsWith('.ts')).map(p=>'src/'+p),'scripts/benchmark-rust-resident.ts','scripts/load-rust-particles.ts',...['src/lib.rs','src/resident.rs','src/cell.rs','src/partition.rs','src/moments.rs','src/random.rs','src/regime.rs','src/contact.rs','src/contact_poly.rs','Cargo.toml','Cargo.lock','rust-toolchain.toml'].map(p=>'scientific/rust-particles/'+p)];
  const report={status:'running',qualified:false,node:process.version,platform:process.platform,arch:process.arch,tolerances:{relative:1e-10,absolute:1e-12,particleVelocityAbsoluteMS:1e-8},undefinedMetrics:'JSON null retains reference NaN collision metrics in collisionless cases.',sourceSHA256:Object.fromEntries(paths.map(p=>[p,createHash('sha256').update(readFileSync(p)).digest('hex')])),cases:[] as unknown[]};
  const save=()=>writeFileSync(resolve(output,'benchmark.json'),JSON.stringify(report,null,2)+'\n');save();
  try{
