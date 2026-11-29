@@ -7,3 +7,8 @@ Project status:
 - [Experimental accuracy](docs/LIVE-MODEL-QUALIFICATION.md)
 - [Thermal refinement](docs/LOCAL-THERMAL-REFINEMENT-V69.md)
 - [Optical diagnostic research](docs/DIAGNOSTIC-V71.md).
+
+Project guides:
+
+- [3D Rendering Style Guidelines](docs/design/3D-RENDERING-STYLE-GUIDELINES.md)
+- [Learning and Engineering Audit](docs/reviews/LEARNING-ENGINEERING-AUDIT-20261129.md)
