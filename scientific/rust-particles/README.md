@@ -61,7 +61,7 @@ The resident simulation path calculates this torque in Rust and does not invoke 
 
 Resident collisions currently require Cartesian fixed or adaptive cells.
 Axisymmetric collisions and Nanbu scattering require the existing implementations.
-Source sampling, random streams, contact events, and local-regime classification remain in TypeScript.
+Source sampling, contact events, and local-regime classification remain in TypeScript.
 This change does not establish experimental validation or full Rust simulation support.
 
 ## Resident cell batches
@@ -111,3 +111,17 @@ The Rust workflow rebuilds the artifact and compares its bytes with the retained
 Vite emits a content-hashed WASM URL. The loader checks its SHA-256 digest before execution.
 Worker producing-code identity includes the binary, Rust sources, lockfile, toolchain, and build plugin.
 The release retention tests cover hashed WASM through release changes and rollback.
+
+## Buffered Philox streams
+
+The resident backend calculates Philox4x32-10 blocks in Rust. Each stream has a 256-value buffer.
+Initialization and collisions use the same separate seed/tag keys as the TypeScript reference.
+Each value is exactly the unsigned word divided by 2³². Buffering does not change the returned sequence.
+The TypeScript adapter retains source sampling and the existing conditional draw order.
+Omitted legacy selectors retain the historical TypeScript generator.
+
+Create the two native streams once, before binding particles.
+The adapter refreshes random-buffer views after particle allocation.
+After binding, random refills do not allocate or grow WASM memory.
+The last counter block remains available. A further draw reports exhaustion.
+Dispose the kernel to release particle and stream buffers. Draws after disposal fail.

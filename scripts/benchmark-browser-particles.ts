@@ -4,9 +4,10 @@ import {readFileSync,writeFileSync,mkdirSync,readdirSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {DEFAULT_DOUBLEWELL} from '../src/doublewell-dynamics.js';
-const [directory,baseURL='http://127.0.0.1:4173']=process.argv.slice(2);
-if(!directory)throw new Error('Supply a fresh output directory and an optional preview URL.');mkdirSync(directory);
+const [directory,baseURL='http://127.0.0.1:4173',baselineWorker]=process.argv.slice(2);
+if(!directory)throw new Error('Supply a fresh output directory, an optional preview URL, and an optional baseline worker URL.');mkdirSync(directory);
 const worker='/assets/'+readdirSync('release/assets').find(p=>/^worker-.*\.js$/.test(p));
+const backends=baselineWorker?['typescript-reference','rust-resident','rust-before']:['typescript-reference','rust-resident'];
 const cases={fixed128:{particlesPerSpecies:128},fixed512:{particlesPerSpecies:512},fixed2048:{particlesPerSpecies:2048},adaptive512:{particlesPerSpecies:512,collisionMethod:'adaptive' as const},closed512:{particlesPerSpecies:512,boundary:'closed' as const},collisionless512:{particlesPerSpecies:512,collisions:false}};
 function compare(a:unknown,b:unknown,path='root'){
  if(typeof a==='number'&&typeof b==='number'){
@@ -24,12 +25,12 @@ function familyRSS(pid:number){
  return rows.reduce((s,[id,_parent,rss])=>s+(family.has(id)?rss*1024:0),0);
 }
 type Sample={roundTripMS:number;peakBrowserFamilyRSSBytes:number;execution:{backend:string;initializationMS:number;simulationMS:number;wasmMemoryBytes:number};result:Record<string,unknown>;producingCode:unknown};
-const report={status:'running',node:process.version,platform:process.platform,browser:'',worker,workerSHA256:createHash('sha256').update(readFileSync('release'+worker)).digest('hex'),memoryMethod:'Sum of browser-family process RSS, sampled every 50 ms during a fresh worker request. Shared pages can be counted more than once. WASM linear bytes are reported separately.',cases:[] as unknown[]};
+const report={status:'running',baselineWorker:baselineWorker??null,baselineWorkerSHA256:baselineWorker?createHash('sha256').update(readFileSync('release'+baselineWorker)).digest('hex'):null,node:process.version,platform:process.platform,browser:'',worker,workerSHA256:createHash('sha256').update(readFileSync('release'+worker)).digest('hex'),memoryMethod:'Sum of browser-family process RSS, sampled every 50 ms during a fresh worker request. Shared pages can be counted more than once. WASM linear bytes are reported separately.',cases:[] as unknown[]};
 const save=()=>writeFileSync(directory+'/benchmark.json',JSON.stringify(report,null,2)+'\n');save();
 try{
  for(const [name,settings] of Object.entries(cases)){
-  const samples:Record<string,Sample[]>={'typescript-reference':[],'rust-resident':[]};
-  for(let trial=0;trial<3;trial++)for(const backend of trial%2?['rust-resident','typescript-reference']:['typescript-reference','rust-resident']){
+  const samples:Record<string,Sample[]>=Object.fromEntries(backends.map(b=>[b,[]]));
+  for(let trial=0;trial<3;trial++)for(const backend of [...backends.slice(trial%backends.length),...backends.slice(0,trial%backends.length)]){
    const server=await chromium.launchServer({headless:true}),browser=await chromium.connect(server.wsEndpoint());
    try{
     report.browser=browser.version();const context=await browser.newContext(),page=await context.newPage();
@@ -45,7 +46,7 @@ try{
       instance.onmessage=event=>{clearTimeout(timeout);resolve({...event.data,roundTripMS:performance.now()-start});};
       instance.postMessage({id:1,kind:'doublewell-dynamics',config,backend});
      });}finally{instance.terminate();}
-    },{worker,config:{...DEFAULT_DOUBLEWELL,duration:2e-5,...settings},backend});
+    },{worker:backend==='rust-before'?baselineWorker!:worker,config:{...DEFAULT_DOUBLEWELL,duration:2e-5,...settings},backend:backend==='rust-before'?'rust-resident':backend});
     }finally{clearInterval(timer);peak=Math.max(peak,familyRSS(pid));}
     assert.equal(reply.error,undefined,String(reply.error));const sample={...reply,peakBrowserFamilyRSSBytes:peak} as Sample;
     samples[backend].push(sample);writeFileSync(`${directory}/${name}-${trial}-${backend}.json`,JSON.stringify(sample)+'\n',{flag:'wx'});
@@ -55,9 +56,10 @@ try{
     compare(samples['rust-resident'][trial].producingCode,samples['typescript-reference'][trial].producingCode);
    }
   }
+  if(baselineWorker)for(let trial=0;trial<3;trial++){const {collisionBackend:_,...before}=samples['rust-before'][trial].result,{collisionBackend:__,...after}=samples['rust-resident'][trial].result;compare(before,after,name+'.before-after');}
   const median=(x:number[])=>x.sort((a,b)=>a-b)[1];
   const medians=Object.fromEntries(Object.entries(samples).map(([backend,values])=>[backend,{roundTripMS:median(values.map(v=>v.roundTripMS)),initializationMS:median(values.map(v=>v.execution.initializationMS)),simulationMS:median(values.map(v=>v.execution.simulationMS)),peakBrowserFamilyRSSBytes:median(values.map(v=>v.peakBrowserFamilyRSSBytes)),wasmMemoryBytes:median(values.map(v=>v.execution.wasmMemoryBytes))}]));
-  report.cases.push({name,trials:3,allResultsMatch:true,medians,speedup:medians['typescript-reference'].roundTripMS/medians['rust-resident'].roundTripMS});save();
+  report.cases.push({name,trials:3,allResultsMatch:true,medians,speedup:medians['typescript-reference'].roundTripMS/medians['rust-resident'].roundTripMS,...(baselineWorker?{incrementalSpeedup:medians['rust-before'].roundTripMS/medians['rust-resident'].roundTripMS}:{})});save();
  }
  report.status='complete';
 }catch(error){report.status='failed';Object.assign(report,{error:String(error)});throw error;}finally{save();}

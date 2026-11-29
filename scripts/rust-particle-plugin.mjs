@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {createHash} from 'node:crypto';
-export const particleSourceFiles=['src/lib.rs','src/resident.rs','src/cell.rs','src/partition.rs','src/moments.rs','Cargo.toml','rust-toolchain.toml'].map(p=>'scientific/rust-particles/'+p);
+export const particleSourceFiles=['src/lib.rs','src/resident.rs','src/cell.rs','src/partition.rs','src/moments.rs','src/random.rs','Cargo.toml','rust-toolchain.toml'].map(p=>'scientific/rust-particles/'+p);
 export const particleBinaryFile='scientific/rust-particles/browser/mass_particles.wasm';
 /** Check the retained artifact before an offline browser build. @param {string} root */
 export async function checkParticleBinary(root){
