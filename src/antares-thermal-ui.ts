@@ -1,4 +1,4 @@
-import {thermalCase,thermalRange} from './antares-thermal.js';
+import {thermalCase,thermalRange,THERMAL_ASSUMPTIONS} from './antares-thermal.js';
 
 export function mountThermalLesson(host:HTMLElement){
  const section=document.createElement('section');section.className='thermal-lesson';section.id='thermal-tradeoff';
@@ -7,6 +7,10 @@ export function mountThermalLesson(host:HTMLElement){
  <p>This assumed system is not an Antares or TRISO design. A steady slab transfers 50 kW to a reversible engine. The sink stays at 300 K.</p>
  <p>For the same geometry and heat flow, higher conductivity gives a smaller temperature difference. The engine hot side is where heat enters the engine.</p>
  <p>Temperature margin is the assumed material limit minus the calculated material temperature. A negative margin means the material temperature is more than that limit.</p>
+ <div id="thermal-process" class="thermal-process"><p class="eyebrow">Follow the heat. Then make the choice.</p>
+ <nav class="thermal-process-nav" aria-label="Heat-path reasoning"><button data-thermal-process="0" aria-pressed="true">1 / Heat flow</button><button data-thermal-process="1" aria-pressed="false">2 / Work and cooling</button><button data-thermal-process="2" aria-pressed="false">3 / Material margin</button></nav>
+ <h3 id="thermal-process-title"></h3><p id="thermal-process-reading" aria-live="polite"></p><p id="thermal-process-choice"></p>
+ <button id="thermal-process-experiment"></button><p><a href="#thermal-path">View the selected heat path</a>.</p><p class="note">Each experiment changes the controls below. It does not earn a reasoning check.</p></div>
  <label for="thermal-predict">At fixed conductivity, increasing hot-side temperature will…</label>
  <select id="thermal-predict"><option value="">Choose a prediction</option><option value="both">Increase the work bound and reduce temperature margin</option><option value="cooler">Increase the work bound and increase temperature margin</option><option value="same">Leave both unchanged</option></select>
  <p id="thermal-feedback" role="status">Choose a prediction, then examine the model.</p>
@@ -14,13 +18,13 @@ export function mountThermalLesson(host:HTMLElement){
  <input id="thermal-k" type="range" min="10" max="100" step="1" value="50">
  <label for="thermal-hot">Engine hot-side temperature <output id="thermal-hot-value"></output></label>
  <input id="thermal-hot" type="range" min="500" max="1100" step="10" value="800">
- <div class="thermal-diagram"><svg viewBox="0 0 720 240" role="img" aria-labelledby="thermal-diagram-title thermal-diagram-desc" style="width:100%;height:auto">
+ <div id="thermal-path"><div class="thermal-diagram"><svg viewBox="0 0 720 240" role="img" aria-labelledby="thermal-diagram-title thermal-diagram-desc" style="width:100%;height:auto">
  <title id="thermal-diagram-title">Heat path and ideal energy balance</title><desc id="thermal-diagram-desc"></desc>
  <defs><marker id="thermal-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#f1bc73"/></marker></defs>
  <g fill="none" stroke="#f1bc73" stroke-width="3" marker-end="url(#thermal-arrow)"><path d="M135 85H240"/><path d="M365 85H460"/><path d="M570 75H690"/><path d="M515 110V175"/></g>
- <g fill="#202226" stroke="#818893"><rect x="10" y="45" width="125" height="80" rx="8"/><rect x="240" y="45" width="125" height="80" rx="8"/><rect x="460" y="45" width="110" height="80" rx="8"/><rect x="455" y="180" width="120" height="45" rx="8"/></g>
- <g fill="#f1eee6" font-size="15" text-anchor="middle"><text x="72" y="70">Hot material</text><text id="thermal-fuel-svg" x="72" y="100"></text><text x="302" y="70">Slab · 10 mm</text><text id="thermal-drop-svg" x="302" y="100"></text><text x="515" y="70">Ideal engine</text><text id="thermal-hot-svg" x="515" y="100"></text><text x="515" y="208">Sink · 300 K</text><text x="187" y="65">50 kW</text><text x="412" y="65">50 kW</text><text id="thermal-work-svg" x="635" y="45"></text><text id="thermal-reject-svg" x="620" y="155"></text></g></svg></div>
- <ol class="thermal-mobile-path" aria-label="Calculated heat path"><li>Hot material <strong id="thermal-mobile-fuel"></strong></li><li>↓ 50 kW through the slab <strong id="thermal-mobile-drop"></strong></li><li>Engine hot side <strong id="thermal-mobile-hot"></strong></li><li>Useful work bound <strong id="thermal-mobile-work"></strong></li><li>Heat to the 300 K sink <strong id="thermal-mobile-reject"></strong></li></ol>
+ <g fill="#202226" stroke="#818893"><rect data-thermal-region="material" x="10" y="45" width="125" height="80" rx="8"/><rect data-thermal-region="slab" x="240" y="45" width="125" height="80" rx="8"/><rect data-thermal-region="engine" x="460" y="45" width="110" height="80" rx="8"/><rect data-thermal-region="sink" x="455" y="180" width="120" height="45" rx="8"/></g>
+ <g fill="#f1eee6" font-size="15" text-anchor="middle"><text x="72" y="70">Hot material</text><text id="thermal-fuel-svg" x="72" y="100"></text><text x="302" y="70">Slab · 10 mm</text><text id="thermal-drop-svg" x="302" y="100"></text><text x="515" y="70">Ideal engine</text><text id="thermal-hot-svg" x="515" y="100"></text><text x="515" y="208">Sink · 300 K</text><text x="187" y="65">50 kW</text><text x="412" y="65">50 kW</text><text data-thermal-region="work" id="thermal-work-svg" x="635" y="45"></text><text data-thermal-region="reject" id="thermal-reject-svg" x="620" y="155"></text></g></svg></div>
+ <ol class="thermal-mobile-path" aria-label="Calculated heat path"><li data-thermal-region="material">Hot material <strong id="thermal-mobile-fuel"></strong></li><li data-thermal-region="slab">↓ 50 kW through the slab <strong id="thermal-mobile-drop"></strong></li><li data-thermal-region="engine">Engine hot side <strong id="thermal-mobile-hot"></strong></li><li data-thermal-region="work">Useful work bound <strong id="thermal-mobile-work"></strong></li><li data-thermal-region="sink reject">Heat to the 300 K sink <strong id="thermal-mobile-reject"></strong></li></ol></div><p><a href="#thermal-process">Return to the process steps</a>.</p>
  <p id="thermal-result" aria-live="polite"></p>
  <p>Assumed slab area: 0.1 m². Illustrative material limit: 1100 K. Arrows show energy paths. Arrow widths do not encode power.</p>
  <details><summary>Examine the equations and boundaries</summary><p>ΔT = QL/(κA). T(material) = T(hot side) + ΔT. Margin = 1100 K − T(material).</p><p>η ≤ 1 − T(sink)/T(hot side). Maximum work = Qη. Minimum rejected heat = Q − maximum work.</p><p>The work value is a reversible upper bound, not a cycle prediction. Real losses reduce work and increase rejected heat.</p><p>This model omits contact resistance, radiation, temperature-dependent properties, and heat-pipe limits. Finite MD records cannot supply qualified bulk conductivity here.</p></details>
@@ -55,6 +59,7 @@ export function mountThermalLesson(host:HTMLElement){
  host.append(section);
  const get=<E extends HTMLElement>(id:string)=>section.querySelector<E>(`#${id}`)!;
  const k=get<HTMLInputElement>('thermal-k'),hot=get<HTMLInputElement>('thermal-hot'),spread=get<HTMLInputElement>('thermal-spread');
+ let process=0;
  let kept:{k:number;hot:number;spread:number;work:number;margin:number}|undefined;
  const put=(id:string,text:string)=>{get(id).textContent=text;};
  const draw=()=>{
@@ -68,8 +73,20 @@ export function mountThermalLesson(host:HTMLElement){
   drawRange();
   put('thermal-diagram-desc',`50 kW crosses the slab with a ${r.dropK.toFixed(1)} K temperature drop. Material temperature is ${r.fuelK.toFixed(1)} K. The reversible engine produces at most ${work.toFixed(2)} kW of work and rejects at least ${rejected.toFixed(2)} kW.`);
  };
+ function drawProcess(){
+  const r=thermalRange(Number(k.value),Number(hot.value),Number(spread.value)),a=THERMAL_ASSUMPTIONS;
+  const stages=[
+   {title:'A temperature difference moves heat through the slab.',regions:['material','slab'],reading:`Thermal resistance is the temperature difference for each unit of heat flow: R = L/(κA). Here R = ${(r.nominal.dropK/a.heatW).toFixed(5)} K/W. A ${r.nominal.dropK.toFixed(1)} K slab drop is necessary for 50 kW. The material reaches ${r.nominal.fuelK.toFixed(1)} K.`,choice:'Higher conductivity decreases resistance. A thinner slab or larger area also decreases resistance, but geometry stays fixed here. Separate evidence is necessary for strength and containment.',action:'Set conductivity to 25 W/(m K)'},
+   {title:'The engine supplies work and must reject heat.',regions:['engine','work','sink','reject'],reading:`The ${hot.value} K hot side and 300 K sink give an efficiency bound of ${(r.nominal.efficiencyBound*100).toFixed(1)}%. Work is at most ${(r.nominal.workBoundW/1000).toFixed(2)} kW. At least ${(r.nominal.rejectedMinimumW/1000).toFixed(2)} kW goes to the sink. Their sum is 50 kW.`,choice:'A higher hot-side temperature increases the work bound and the material temperature. A colder sink also increases the bound, but stays fixed here. Real cycle losses decrease work.',action:'Set the engine hot side to 900 K'},
+   {title:'A useful work bound can still fail the material target.',regions:['material','slab'],reading:`The assumed material limit is 1100 K. Center-value margin is ${r.nominal.marginK.toFixed(1)} K. Across the assumed conductivity range, minimum margin is ${r.worst.marginK.toFixed(1)} K. The teaching target is at least 100 K.`,choice:'Before you accept a choice, use the lower conductivity endpoint. The center value can hide a failed margin. Evidence for the operating conditions is necessary to establish the material limit.',action:'Set candidate A and test its minimum margin'},
+  ];
+  const stage=stages[process];put('thermal-process-title',stage.title);put('thermal-process-reading',stage.reading);put('thermal-process-choice',stage.choice);put('thermal-process-experiment',stage.action);
+  for(const button of section.querySelectorAll<HTMLButtonElement>('[data-thermal-process]'))button.setAttribute('aria-pressed',String(Number(button.dataset.thermalProcess)===process));
+  for(const part of section.querySelectorAll<HTMLElement|SVGElement>('[data-thermal-region]'))part.classList.toggle('is-process-active',part.dataset.thermalRegion!.split(' ').some(region=>stage.regions.includes(region)));
+ }
  function drawRange(){
   const r=thermalRange(Number(k.value),Number(hot.value),Number(spread.value));
+  drawProcess();
   put('thermal-spread-value',`±${spread.value}%`);
   put('thermal-range-result',`Assumed conductivity: ${r.lowK.toFixed(1)}–${r.highK.toFixed(1)} W/(m K). Material margin: ${r.worst.marginK.toFixed(1)}–${r.best.marginK.toFixed(1)} K. Lowest conductivity gives the smallest margin.`);
   put('thermal-screen',`${r.marginPass?'Margin target passes':'Margin target fails'}. ${r.boundPass?'Ideal-bound target passes':'Ideal-bound target fails'}. This screen does not establish delivered work or hardware suitability.`);
@@ -85,6 +102,11 @@ export function mountThermalLesson(host:HTMLElement){
    put('thermal-case-comparison',`Current minus kept case: ideal work bound ${(workChange/1000).toFixed(2)} kW. Minimum material margin ${marginChange.toFixed(1)} K. The work bound ${direction(workChange)}. The minimum margin ${direction(marginChange)}. Compare both targets before choosing.`);
   }
  }
+ for(const button of section.querySelectorAll<HTMLButtonElement>('[data-thermal-process]'))button.addEventListener('click',()=>{process=Number(button.dataset.thermalProcess);drawProcess();});
+ get('thermal-process-experiment').addEventListener('click',()=>{
+  if(process===0)k.value='25';else if(process===1)hot.value='900';else{k.value='40';hot.value='850';spread.value='25';}
+  draw();
+ });
  k.addEventListener('input',draw);hot.addEventListener('input',draw);spread.addEventListener('input',drawRange);
  for(const button of section.querySelectorAll<HTMLButtonElement>('[data-thermal-candidate]'))button.addEventListener('click',()=>{
   k.value='40';spread.value='25';hot.value=button.dataset.thermalCandidate==='a'?'850':'800';draw();

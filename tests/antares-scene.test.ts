@@ -100,3 +100,21 @@ test('assembly surfaces cast and receive self shadows in each inspection state',
   assert.equal(mesh.material.emissive.getHex(),model.componentIds.get(mesh)==='power'?0x614321:0);
  }
 });
+
+test('mechanical joints retain component ownership and a bounded inspection mesh',()=>{
+ const model=buildAntaresAssembly();
+ for(const [name,id] of [['shield-fastener-washers','shield'],['cycle-fastener-washers','cycle'],['cycle-housing-ribs','cycle'],['cycle-end-bells','cycle'],['cycle-housing-joints','cycle']]){
+  const mesh=model.picks.find(item=>item.name===name)!;
+  assert.ok(mesh);assert.equal(model.componentIds.get(mesh),id);
+  assert.equal(mesh.parent,model.groups.get(id as 'shield'|'cycle'));
+  const position=mesh.geometry.getAttribute('position'),normal=mesh.geometry.getAttribute('normal');
+  for(let i=0;i<position.count;i++)for(const axis of ['getX','getY','getZ'] as const){
+   assert.ok(Number.isFinite(position[axis](i)));assert.ok(Number.isFinite(normal[axis](i)));
+  }
+ }
+ assert.ok(model.picks.length<=160,'Repeated joint surfaces must share draw objects');
+ const triangles=model.picks.reduce((count,mesh)=>count+(mesh.geometry.index?.count??mesh.geometry.getAttribute('position').count)/3,0);
+ assert.ok(triangles<50_000,'Mechanical detail must stay within the triangle limit');
+ model.select('cycle');
+ for(const mesh of model.picks.filter(item=>item.name.startsWith('cycle-')))assert.equal(mesh.material.emissive.getHex(),0x614321);
+});

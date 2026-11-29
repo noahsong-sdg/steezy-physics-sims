@@ -1,3 +1,7 @@
+import {mountSystemMap} from './antares-system-map.js';
+import './antares-system-map.css';
+import {mountProcessLesson} from './antares-processes-ui.js';
+import './antares-processes.css';
 import {mountOnboarding} from './antares-onboarding-ui.js';
 import './antares-onboarding.css';
 import './antares-material-path.css';
@@ -21,9 +25,16 @@ let pilot:SicPilot|SicTransportAtoms|undefined,atomicPlaying=false,atomicIndex=0
 const atomicRecords={vacancy:'/data/antares-sic-transport-l12-carbon-vacancy-1920ps-atoms.json',original:'/data/antares-sic-pilot.json',prepared075:'/data/antares-sic-prepared-0075.json',prepared0375:'/data/antares-sic-prepared-00375.json',transport:'/data/antares-sic-transport-l12-480ps-atoms.json'} as const;
 type AtomicRecord=keyof typeof atomicRecords;
 const input=element<HTMLInputElement>('lesson-input');
+const processLesson=mountProcessLesson(element('process-lesson-host'),value=>{
+ input.value=String(value);input.dispatchEvent(new Event('input',{bubbles:true}));
+});
+const systemMap=mountSystemMap(element('system-map-host'),inspect,id=>{
+ inspect(id);element('component-lesson').focus({preventScroll:true});element('component-lesson').scrollIntoView({block:'start'});
+});
 function format(x:number){return x.toLocaleString('en-US',{maximumSignificantDigits:4});}
 function draw(){
  const lesson=antaresLesson(selected),x=Number(input.value),y=lessonValue(selected,x),saved=kept.get(selected);
+ processLesson.update(x);
  element('input-value').textContent=`${format(x)} ${lesson.unit}`;
  element('lesson-result').textContent=format(y);element('result-label').textContent=LESSON_OUTPUT[selected];
  element('comparison').textContent=saved?`Kept: ${format(saved.input)} ${lesson.unit} → ${format(saved.value)}. Current: ${format(y)}.`:'Keep a case, then change the input.';
@@ -34,13 +45,13 @@ function draw(){
  svg.innerHTML=`<title>${LESSON_OUTPUT[selected]} against ${lesson.control}</title><path class="axis" d="M55 20V180H495"/><path class="curve" d="${path}"/>${saved?`<circle class="saved" cx="${px(saved.input)}" cy="${py(saved.value)}" r="6"/>`:''}<circle class="current" cx="${px(x)}" cy="${py(y)}" r="5"/><text x="55" y="202">${format(lesson.min)}</text><text x="495" y="202" text-anchor="end">${format(lesson.max)}</text><text x="45" y="28" text-anchor="end">${format(ymax)}</text><text x="45" y="183" text-anchor="end">${format(ymin)}</text><text x="275" y="225" text-anchor="middle">${lesson.control} / ${lesson.unit||'dimensionless'}</text>`;
 }
 function select(id:AntaresComponentId){
- selected=id;visited.add(id);const lesson=antaresLesson(id);scene?.select(id);
+ systemMap.update(id);selected=id;visited.add(id);const lesson=antaresLesson(id);scene?.select(id);
  for(const button of document.querySelectorAll<HTMLButtonElement>('[data-component]'))button.setAttribute('aria-pressed',String(button.dataset.component===id));
  element<HTMLButtonElement>('previous-component').disabled=learningNeighbor(id,-1)===null;
  element<HTMLButtonElement>('next-component').disabled=learningNeighbor(id,1)===null;
  element('selection-count').textContent=`${visited.size} of 7 components explored`;
  for(const [key,text] of Object.entries({'lesson-title':lesson.name,purpose:lesson.purpose,material:lesson.material,question:lesson.question,'control-label':lesson.control,explanation:lesson.explanation,limit:lesson.limit}))element(key).textContent=text;
- input.min=String(lesson.min);input.max=String(lesson.max);input.step=String(lesson.step);input.value=String(lesson.value);draw();
+ input.min=String(lesson.min);input.max=String(lesson.max);input.step=String(lesson.step);input.value=String(lesson.value);processLesson.select(id,Number(input.value));draw();
 }
 element('components').innerHTML=ANTARES_COMPONENTS.map((item,i)=>`<button data-component="${item.id}" aria-pressed="false"><span>0${i+1}</span>${item.name}</button>`).join('');
 for(const button of document.querySelectorAll<HTMLButtonElement>('[data-component]'))button.addEventListener('click',()=>inspect(button.dataset.component as AntaresComponentId));
