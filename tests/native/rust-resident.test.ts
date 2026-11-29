@@ -62,3 +62,49 @@ test('resident arrays remain shared and failed steps preserve their state',async
 test('resident unsupported collision coordinates fail before a run',async()=>{
  const kernel=await loadRustParticles(true);try{assert.throws(()=>simulateDoublewell({...DEFAULT_DOUBLEWELL,collisionMethod:'axisymmetric'},'interactive',kernel),/Cartesian/);}finally{kernel.dispose();}
 });
+
+test('resident cell diagnostics, conservation and random draws match TypeScript',async()=>{
+ const {collideCoulombCell}=await import('../../src/coulomb.js');
+ const {canonicalMomentum}=await import('../../src/doublewell-orbits.js');
+ const {AMU}=await import('../../src/physics.js');
+ for(const n of [0,1,2,3,16,127])for(const density of [0,Number.MIN_VALUE,1e-200,1e18,1e22]){
+  const initial=Array.from({length:n},(_,i)=>({massU:i%2?84:40,chargeState:i%3?1:2,position:[.001*i,.0002*i,.1] as [number,number,number],velocity:i<2?[0,0,0] as [number,number,number]:[100*i,-150*i,70*i] as [number,number,number],active:true}));
+  const a=structuredClone(initial),b=structuredClone(initial),kernel=await loadRustParticles(true);
+  const stream=()=>{let state=42,draws=0;return {random(){draws++;state=(Math.imul(1664525,state)+1013904223)>>>0;return state/4294967296;},get draws(){return draws;}};};
+  const ra=stream(),rb=stream(),expected=Array(13).fill(0),momentum=(ions:typeof a)=>ions.reduce((s,p)=>s+canonicalMomentum(p,p,DEFAULT_DOUBLEWELL),0);
+  const before=momentum(a),scale=a.reduce((s,p)=>s+Math.abs(canonicalMomentum(p,p,DEFAULT_DOUBLEWELL)),0)||1;
+  try{
+   kernel.resident!.attach(b);
+   const d=collideCoulombCell(a,density,10,1e-7,()=>ra.random(),(aa,bb,impulse)=>{
+    const pa=aa as typeof a[number],pb=bb as typeof a[number];
+    const radial=Math.hypot(pa.position[0],pa.position[1])-Math.hypot(pb.position[0],pb.position[1]);
+    const separation=Math.hypot(...pa.position.map((v,j)=>v-pb.position[j]));
+    const torque=(pa.position[0]-pb.position[0])*impulse[1]-(pa.position[1]-pb.position[1])*impulse[0];
+    expected[7]+=Math.abs(torque);expected[8]+=torque*torque;expected[9]+=separation**2;
+    expected[10]=Math.max(expected[10],separation);expected[11]+=radial**2;expected[12]=Math.max(expected[12],Math.abs(radial));
+   });
+   expected.splice(0,7,d.pairs,d.maxVariance,d.meanVariance,d.largeAnglePairs,d.unpaired,d.zeroRelativePairs,momentum(a)-before);
+   const actual=[...kernel.resident!.collideCell(b,density,10,1e-7,DEFAULT_DOUBLEWELL.magneticT,()=>rb.random())];
+   near(actual,expected);near(a,b);assert.equal(ra.draws,rb.draws);
+   near(actual.slice(6,9).map((v,j)=>v/(j===2?scale*scale:scale)),expected.slice(6,9).map((v,j)=>v/(j===2?scale*scale:scale)));
+   const energy=(ions:typeof a)=>ions.reduce((s,p)=>s+p.massU*p.velocity.reduce((s,v)=>s+v*v,0),0);
+   const initialEnergy=energy(initial);if(initialEnergy)assert.ok(Math.abs(energy(b)-initialEnergy)/initialEnergy<1e-12);
+   for(let j=0;j<3;j++){
+    const sum=(ions:typeof a)=>ions.reduce((s,p)=>s+p.massU*AMU*p.velocity[j],0),momentumScale=initial.reduce((s,p)=>s+p.massU*AMU*Math.hypot(...p.velocity),0);
+    if(momentumScale)assert.ok(Math.abs(sum(b)-sum(initial))/momentumScale<1e-12);
+   }
+  }finally{kernel.dispose();}
+ }
+});
+test('resident cells reject invalid draws and membership before committing',async()=>{
+ const kernel=await loadRustParticles(true),ions=[0,1].map(i=>({massU:40,chargeState:1,position:[0,0,.2] as [number,number,number],velocity:[1000*i,0,0] as [number,number,number],active:true}));
+ try{
+  kernel.resident!.attach(ions);const before=ions.map(p=>[...p.velocity]);let draws=0;
+  assert.throws(()=>kernel.resident!.collideCell(ions,1e18,10,1e-7,1,()=>++draws===1?.5:NaN),/uniform/);
+  assert.deepEqual(ions.map(p=>[...p.velocity]),before);
+  assert.throws(()=>kernel.resident!.collideCell([ions[0],ions[0]],1e18,10,1e-7,1,()=>.5),/distinct/);
+  assert.throws(()=>kernel.resident!.collideCell([{...ions[0]}],1e18,10,1e-7,1,()=>.5),/belong/);
+  assert.throws(()=>kernel.resident!.collideCell(ions,-1,10,1e-7,1,()=>.5),/parameters/);
+ }finally{kernel.dispose();}
+ assert.throws(()=>kernel.resident!.collideCell(ions,1e18,10,1e-7,1,()=>.5),/disposed/);
+});
