@@ -15,6 +15,11 @@ See [acceptance criteria](docs/PROJECT-ACCEPTANCE.md), [experimental accuracy](d
 
 A **live scenario** follows controls. A **recorded reference** is a saved case. An **animation** contains illustrative geometry and particle flight. A **numerical check** is not experimental validation. Legacy `qualified` flags apply only to each recorded check.
 
+The [Antares learning laboratory](antares.html) connects an illustrative reactor overview to recorded SiC material calculations.
+Its numerical checks do not establish reactor performance or a physical vacancy effect.
+
+See the [restart memo](docs/memos/RESTART-20261129.md) before resuming development or scientific runs.
+
 ## Development and evidence
 
 ```sh
@@ -34,7 +39,9 @@ The plastic structural and thermal models use [Rust numerical kernels](scientifi
 ~/.cargo/bin/cargo +1.100.1 build --release --locked --manifest-path scientific/rust-engineering/Cargo.toml
 ```
 
-An [experimental Rust particle kernel](scientific/rust-particles/README.md) supports offline Takizuka–Abe collision runs. The measured WebAssembly path did not improve speed or memory. TypeScript remains the particle default.
+The [Rust particle kernel](scientific/rust-particles/README.md) is the default for supported Cartesian-cell browser runs with Takizuka–Abe scattering.
+TypeScript remains the reference and handles unsupported modes. Loading errors do not silently change solvers.
+The [latest comparison](docs/reviews/rust-fixed-scan-20261128/README.md) records correctness, speed, and memory results.
 
 ```sh
 python scripts/run-target-foundation.py output/fresh-target-campaign --refine-delivered
