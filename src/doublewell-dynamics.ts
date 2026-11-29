@@ -2,7 +2,7 @@ import {AMU,E_CHARGE,gaussian,type IonSpecies,type Particle,type Vec} from './ph
 import {collideCoulombCell,type CoulombIon,type CoulombScatteringMethod} from './coulomb.js';
 import {advanceDoublewell,canonicalMomentum,doublewellEnergy,quarticPotential,validateDoublewellOrbitSettings,type DoublewellModel} from './doublewell-orbits.js';
 import type {Curve} from './ensemble.js';
-import {inspectDoublewellRegime} from './doublewell-regime.js';
+import {inspectDoublewellRegime,inspectSampledDoublewellRegime} from './doublewell-regime.js';
 import {adaptiveCollisionCells,circleRectangleArea,collisionDensityDiagnostics} from './collision-locality.js';
 import {axisymmetricGrid,axisymmetricCollisionCells,collideAxisymmetricCell,cylindricalVelocity} from './axisymmetric-collisions.js';
 import {createRandomStream,RANDOM_STREAM_VERSION} from './random-stream.js';
@@ -220,12 +220,13 @@ export function simulateDoublewell(c:DoublewellConfig,executionMode:DoublewellEx
  const history:Snapshot[]=[];
  const regimeHistory:{time:number;assessment:ReturnType<typeof inspectDoublewellRegime>}[]=[];
  function record(time:number){
-  const cells=collisionCells();
+  const nativeRegime=c.collisionMethod!=='axisymmetric'?kernel?.resident:undefined;
+  const cells=nativeRegime?[]:collisionCells();
   // Ring cells combine azimuths: temperature/drift must use each ion's local
   // cylindrical frame or rigid rotation would be mistaken for thermal spread.
   const regimeCells=c.collisionMethod==='axisymmetric'?cells.map(cell=>({...cell,ions:cell.ions.map(p=>({...p,
    velocity:cylindricalVelocity(p.position,p.velocity)}))})):cells;
-  regimeHistory.push({time,assessment:inspectDoublewellRegime(c,regimeCells,initialPeakDensityM3)});
+  regimeHistory.push({time,assessment:nativeRegime?inspectSampledDoublewellRegime(c,nativeRegime.regimeSamples(c,weight),initialPeakDensityM3):inspectDoublewellRegime(c,regimeCells,initialPeakDensityM3)});
   const moments=kernel?.resident?.moments(c);
   const h=(moments?.energyJ??ions.filter(p=>p.active).reduce((sum,p)=>sum+doublewellEnergy(p,p,c),0))+energyOut-initialH;
   const p=(moments?.canonicalMomentum??ions.filter(p=>p.active).reduce((sum,p)=>sum+canonicalMomentum(p,p,c),0))+momentumOut-initialP;
