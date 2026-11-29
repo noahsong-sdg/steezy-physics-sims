@@ -169,3 +169,20 @@ TypeScript processes these candidates instead of scanning every particle after e
 The integration method, travel bounds, contact solver, and event order remain unchanged.
 
 See [the hotspot review](../../docs/reviews/rust-hotspots-20261128/README.md) for profile evidence and comparisons.
+
+## Rust kernel work (v8)
+
+Bulk travel bounds use direct squared norms when the squared value is normal and finite.
+Zero, subnormal, and overflowing squared values use the existing scaled norm.
+The conservative 64-epsilon wall margin remains. Contact geometry retains the scaled norm.
+
+Resident collisions share the pair routine with the copying adapter.
+Each resident batch validates control values once. Each pair retains finite-state, mass, charge, and draw checks.
+The pair payload has 13 values; it no longer repeats the three batch controls.
+The scattering equations and random draw order remain unchanged.
+
+Fixed partitioning checks finite positions during cell assignment.
+It no longer fills an active-index list that it immediately overwrites.
+Adaptive partitioning retains its active-index collection and cylinder checks.
+
+See [the kernel review](../../docs/reviews/rust-kernels-20261128/README.md) for retained and rejected changes, measurements, and checks.

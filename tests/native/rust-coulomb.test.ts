@@ -46,3 +46,14 @@ test('stale WASM, unsupported angular law and disposed buffers fail explicitly',
  assert.throws(()=>simulateDoublewell({...DEFAULT_DOUBLEWELL,collisionScattering:'nanbu'},'interactive',kernel),/Takizuka/);
  kernel.dispose();kernel.dispose();assert.throws(()=>kernel.scatter([],[],1,1,1,()=>.5),/disposed/);
 });
+test('Rust scattering retains the reference near basis-axis ties and angular limits',async()=>{
+ const kernel=await loadRustParticles();
+ try{for(const velocity of [[1000,0,0],[0,1000,0],[0,0,1000],[1000,1000,1000],[1000,1000+1e-10,1000-1e-10],[1e-100,0,0]])for(const uniform of [0,Number.EPSILON,.25,.5,1-Number.EPSILON]){
+  const initial:CoulombIon[]=[{massU:40,chargeState:1,velocity:[...velocity] as [number,number,number]},{massU:84,chargeState:2,velocity:[0,0,0]}];
+  const a=structuredClone(initial),b=structuredClone(initial);let na=0,nb=0;
+  const density=velocity[0]===1e-100?1e-300:1e18;
+  const da=collideCoulombCell(a,density,10,1e-7,()=>{na++;return uniform;});
+  const db=collideCoulombCell(b,density,10,1e-7,()=>{nb++;return uniform;},undefined,'takizuka-abe',kernel);
+  near(a,b);near(da,db);assert.equal(na,nb);
+ }}finally{kernel.dispose();}
+});

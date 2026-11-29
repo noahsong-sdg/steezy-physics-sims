@@ -134,24 +134,23 @@ fn partition(state: &[f64], c: &[f64], out: &mut [f64], scratch: &mut [f64]) -> 
     {
         return Err(());
     }
-    let mut active = 0;
-    for (i, p) in state.chunks_exact(9).enumerate() {
-        if p[8] == 0. {
-            continue;
-        }
-        if !p[2..5].iter().all(|v| v.is_finite())
-            || (c[3] == 1.
-                && (norm3(p[2], p[3], 0.) > c[0] * (1. + 64. * f64::EPSILON)
-                    || p[4] < 0.
-                    || p[4] > c[1]))
-        {
-            return Err(());
-        }
-        scratch[active] = i as f64;
-        active += 1;
-    }
     let mut cells = 0;
     if c[3] == 1. {
+        let mut active = 0;
+        for (i, p) in state.chunks_exact(9).enumerate() {
+            if p[8] == 0. {
+                continue;
+            }
+            if !p[2..5].iter().all(|v| v.is_finite())
+                || norm3(p[2], p[3], 0.) > c[0] * (1. + 64. * f64::EPSILON)
+                || p[4] < 0.
+                || p[4] > c[1]
+            {
+                return Err(());
+            }
+            scratch[active] = i as f64;
+            active += 1;
+        }
         let (group, temp) = scratch.split_at_mut(n);
         let mut cursor = 0;
         visit(
@@ -181,6 +180,9 @@ fn partition(state: &[f64], c: &[f64], out: &mut [f64], scratch: &mut [f64]) -> 
             .enumerate()
             .filter(|(_, p)| p[8] != 0.)
         {
+            if !p[2..5].iter().all(|v| v.is_finite()) {
+                return Err(());
+            }
             let ix = ((p[2] + c[0]) / width).floor().max(0.).min(c[4] - 1.);
             let iy = ((p[3] + c[0]) / width).floor().max(0.).min(c[4] - 1.);
             let iz = (p[4] / dz).floor().max(0.).min(nz - 1.);

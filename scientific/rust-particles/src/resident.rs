@@ -1,11 +1,20 @@
 //! Persistent particle rows: mass, charge, x/y/z, vx/vy/vz, active flag.
-use super::{AMU, CHARGE, norm3, pairs};
+use super::{AMU, CHARGE, norm3, pair};
 fn valid(state: &[f64]) -> bool {
     state.len() % 9 == 0
         && state.iter().all(|v| v.is_finite())
         && state
             .chunks_exact(9)
             .all(|p| p[0] > 0. && p[1] >= 1. && p[1].fract() == 0. && (p[8] == 0. || p[8] == 1.))
+}
+// Only conservative travel bounds use this fast path. Contact checks retain norm3.
+fn bound_norm(x: f64, y: f64, z: f64) -> f64 {
+    let square = x * x + y * y + z * z;
+    if square.is_normal() {
+        square.sqrt()
+    } else {
+        norm3(x, y, z)
+    }
 }
 fn advance(state: &mut [f64], c: &[f64], flags: &mut [f64]) -> Result<(), ()> {
     if !valid(state)
@@ -54,8 +63,8 @@ fn advance(state: &mut [f64], c: &[f64], flags: &mut [f64]) -> Result<(), ()> {
             mid[1] + velocity[1] * (dt / 2.),
             mid[2] + velocity[2] * (dt / 2.),
         ];
-        let travel = dt * (norm3(p[5], p[6], p[7]) + qm * 2. * v * (k + 2.) / a * dt);
-        let wall_excluded = a - norm3(p[2], p[3], 0.) > travel + 64. * f64::EPSILON * a;
+        let travel = dt * (bound_norm(p[5], p[6], p[7]) + qm * 2. * v * (k + 2.) / a * dt);
+        let wall_excluded = a - bound_norm(p[2], p[3], 0.) > travel + 64. * f64::EPSILON * a;
         let axial_excluded = c[6] == 1.
             || (end[2] > 64. * f64::EPSILON * length
                 && end[2] < length - 64. * f64::EPSILON * length
@@ -91,6 +100,7 @@ pub(super) fn collide(
         || output.len() != 7 * ((work.len() - 3) / 5)
         || !work.iter().all(|v| v.is_finite())
         || phase > 2
+        || (phase < 2 && (work[0] < 0. || work[1] <= 0. || work[2] < 0.))
         || (phase == 2 && !output.iter().all(|v| v.is_finite()))
     {
         return Err(());
@@ -110,13 +120,15 @@ pub(super) fn collide(
             state[b + 5..b + 8].copy_from_slice(&y[3..6]);
             continue;
         }
-        let mut x = [0.; 16];
-        x[..3].copy_from_slice(&work[..3]);
-        x[3..7].copy_from_slice(&[state[a], state[a + 1], state[b], state[b + 1]]);
-        x[7..10].copy_from_slice(&state[a + 5..a + 8]);
-        x[10..13].copy_from_slice(&state[b + 5..b + 8]);
-        x[13..16].copy_from_slice(&w[2..5]);
-        pairs(&x, y, phase)?;
+        let mut x = [0.; 13];
+        x[..4].copy_from_slice(&[state[a], state[a + 1], state[b], state[b + 1]]);
+        x[4..7].copy_from_slice(&state[a + 5..a + 8]);
+        x[7..10].copy_from_slice(&state[b + 5..b + 8]);
+        x[10..13].copy_from_slice(&w[2..5]);
+        if !x[..10].iter().all(|v| v.is_finite()) {
+            return Err(());
+        }
+        pair(&x, y, work, phase)?;
     }
     Ok(())
 }
@@ -184,6 +196,24 @@ pub unsafe extern "C" fn mass_resident_collide(
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn bound_norm_retains_extreme_values_and_roundoff_margin() {
+        for exponent in -320..=308 {
+            let x = 10_f64.powf(exponent as f64);
+            let expected = norm3(x, -x / 2., x / 3.);
+            let actual = bound_norm(x, -x / 2., x / 3.);
+            assert!(actual.is_finite());
+            if expected > 0. {
+                assert!((actual / expected - 1.).abs() <= 4. * f64::EPSILON);
+            } else {
+                assert_eq!(actual, expected);
+            }
+        }
+        for x in [f64::from_bits(1), f64::MAX] {
+            assert_eq!(bound_norm(x, 0., 0.), x);
+        }
+        assert_eq!(bound_norm(f64::MAX, f64::MAX, 0.), f64::INFINITY);
+    }
     #[test]
     fn zero_field_drift_and_boundary_deferral() {
         let mut p = [40., 1., 0., 0., 0.5, 1., 2., 3., 1.];
