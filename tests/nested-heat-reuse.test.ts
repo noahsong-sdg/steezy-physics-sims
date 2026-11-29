@@ -16,7 +16,8 @@ function attempt(change:(packet:ReturnType<typeof JSON.parse>)=>void){
 }
 test('retained old index is admitted without new metadata, then requires its existing native streams',()=>{
  const error=attempt(()=>{});
- assert.match(error,/ENOENT/);assert.match(error,/coupled-g1024-e16-z32-t64.jsonl.gz/);
+ // The first three retained streams open concurrently; any can report ENOENT first.
+ assert.match(error,/ENOENT/);assert.match(error,/coupled-g(?:1024|2048|4096)-e16-z32-t64\.jsonl\.gz/);
  assert.doesNotMatch(error,/unchanged protocol/);
 });
 test('reuse refuses consistently stale configurations and missing producer identity before reading trajectories',()=>{
