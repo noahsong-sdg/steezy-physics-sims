@@ -35,3 +35,6 @@
 .view-links{display:flex;flex-wrap:wrap;gap:10px 24px;padding:12px 0}.view-links a{font-size:14px;min-height:44px;display:inline-flex;align-items:center}.canvas-wrap{border:1px solid #303238;border-radius:12px;overflow:hidden;background:#08090b}.canvas-wrap canvas{border-radius:11px}
 
 #process-lesson-host,#system-map-host{grid-column:1/-1;min-width:0}
+
+#label-leaders path.is-internal{stroke-dasharray:4 4}.component-labels button.is-internal{border-style:dashed}
+@media(pointer:coarse),(max-width:800px){.component-labels button{min-height:44px;min-width:44px}}

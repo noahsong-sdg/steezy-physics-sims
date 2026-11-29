@@ -5,6 +5,7 @@ import './antares-processes.css';
 import {mountOnboarding} from './antares-onboarding-ui.js';
 import './antares-onboarding.css';
 import './antares-material-path.css';
+import './antares-transport-comparison.css';
 import './antares-engineering.css';
 import {mountThermalLesson} from './antares-thermal-ui.js';
 import {mountVacancyLesson} from './antares-vacancies-ui.js';
@@ -24,6 +25,7 @@ let playing=false,flowEnabled=false,progress=0,lastTime:number|undefined;
 let pilot:SicPilot|SicTransportAtoms|undefined,atomicPlaying=false,atomicIndex=0,lastAtomicTime=0;
 const atomicRecords={vacancy:'/data/antares-sic-transport-l12-carbon-vacancy-1920ps-atoms.json',original:'/data/antares-sic-pilot.json',prepared075:'/data/antares-sic-prepared-0075.json',prepared0375:'/data/antares-sic-prepared-00375.json',transport:'/data/antares-sic-transport-l12-480ps-atoms.json'} as const;
 type AtomicRecord=keyof typeof atomicRecords;
+let previousCell:{record:AtomicRecord;volume:number}|undefined;
 const input=element<HTMLInputElement>('lesson-input');
 const processLesson=mountProcessLesson(element('process-lesson-host'),value=>{
  input.value=String(value);input.dispatchEvent(new Event('input',{bubbles:true}));
@@ -49,7 +51,7 @@ function select(id:AntaresComponentId){
  for(const button of document.querySelectorAll<HTMLButtonElement>('[data-component]'))button.setAttribute('aria-pressed',String(button.dataset.component===id));
  element<HTMLButtonElement>('previous-component').disabled=learningNeighbor(id,-1)===null;
  element<HTMLButtonElement>('next-component').disabled=learningNeighbor(id,1)===null;
- element('selection-count').textContent=`${visited.size} of 7 components explored`;
+ element('selection-count').textContent=`${visited.size} of 7 components shown`;
  for(const [key,text] of Object.entries({'lesson-title':lesson.name,purpose:lesson.purpose,material:lesson.material,question:lesson.question,'control-label':lesson.control,explanation:lesson.explanation,limit:lesson.limit}))element(key).textContent=text;
  input.min=String(lesson.min);input.max=String(lesson.max);input.step=String(lesson.step);input.value=String(lesson.value);processLesson.select(id,Number(input.value));draw();
 }
@@ -59,6 +61,9 @@ input.addEventListener('input',()=>{playing=false;flowEnabled=false;scene?.selec
 element('save-case').addEventListener('click',()=>{kept.set(selected,{input:Number(input.value),value:lessonValue(selected,Number(input.value))});draw();});
 element('reset-case').addEventListener('click',()=>{input.value=String(antaresLesson(selected).value);draw();});
 function updateView(){
+ const canvas=element('antares-scene');
+ canvas.setAttribute('aria-label',`${view==='atoms'?'Recorded SiC atoms':view==='particle'?'Generic TRISO fuel particle':'Illustrative 3D reactor'}. Drag to orbit. Use arrow keys to turn and plus or minus to zoom.`);
+ canvas.setAttribute('aria-describedby',view==='atoms'?'scale-note atomic-context atomic-dimensions':'scale-note');
  element('atomic-panel').hidden=view!=='atoms';
  element('view-component-lesson').hidden=view!=='assembly';
  element('view-layer-reading').hidden=view!=='particle';
@@ -146,6 +151,13 @@ async function loadPilot(record:AtomicRecord){
    loaded=record==='vacancy'?readSicVacancyTransportAtoms(raw,readSicVacancyTransport(transport)):readSicTransportAtoms(raw,readSicTransport(transport));
   }else loaded=readSicPilot(raw);
   scene?.setAtomicData(loaded);pilot=loaded;
+  const lengths=pilot.boundsA.map(([low,high])=>high-low),volume=lengths.reduce((a,b)=>a*b,1);
+  const dimensions=document.getElementById('atomic-dimensions')??document.createElement('p');
+  dimensions.id='atomic-dimensions';dimensions.className='note';
+  const ratio=record.startsWith('prepared')&&previousCell?.record.startsWith('prepared')?` Volume / previous prepared record: ${format(volume/previousCell.volume)}.`:'';
+  dimensions.textContent=`Recorded cell lengths (x, y, z): ${lengths.map(format).join(' × ')} Å. Volume: ${format(volume)} Å³.${ratio} Each record is fitted to the view. Screen size does not show physical size.`;
+  previousCell={record,volume};
+  element('atomic-context').after(dimensions);
   if(pilot.kind==='sic-transport-snapshots-v1'){
    const failed=Object.values(pilot.checks).filter(passed=>!passed).length;
    element('atomic-status').textContent=`${pilot.parameters.atoms} atoms · ${pilot.parameters.timestep_fs} fs time step · ${format(pilot.frames.at(-1)!.timePs)} ps reservoir-driven ${record==='vacancy'?'carbon-vacancy record':'reference'}. ${failed} local screens failed. Bulk conductivity and defect effects remain unverified.`;
@@ -203,9 +215,12 @@ scene?.onFrame(time=>{
  for(const button of document.querySelectorAll<HTMLButtonElement>('[data-label]')){
   const id=button.dataset.label as AntaresComponentId;
   const point=scene.project(id),label=compactLabels?{x:.5,y:.08}:ANTARES_LABELS[id];
+  const name=antaresLesson(id).name;
+  button.textContent=point.internal?`${name} · internal`:name;
+  button.classList.toggle('is-internal',point.internal);
   button.hidden=(compactLabels&&id!==selected)||!point.visible||point.x<0||point.x>1||point.y<0||point.y>1;
   button.style.left=`${label.x*100}%`;button.style.top=`${label.y*100}%`;
-  if(!button.hidden)leaders.push(`<path d="M${label.x*1000} ${label.y*1000}L${point.x*1000} ${point.y*1000}"/><circle cx="${point.x*1000}" cy="${point.y*1000}" r="3"/>`);
+  if(!button.hidden)leaders.push(`<path class="${point.internal?'is-internal':''}" d="M${label.x*1000} ${label.y*1000}L${point.x*1000} ${point.y*1000}"/><circle cx="${point.x*1000}" cy="${point.y*1000}" r="3"/>`);
   button.classList.toggle('is-selected',button.dataset.label===selected);
  }
  const markup=leaders.join('');

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {DataTexture,Raycaster,Vector3} from 'three';
-import {buildAntaresAssembly} from '../src/antares-scene.js';
+import {DataTexture,Raycaster,Vector3,PerspectiveCamera} from 'three';
+import {buildAntaresAssembly,projectAntaresAnchor} from '../src/antares-scene.js';
 test('assembly and particle modes expose the selected scale without hidden reactor picks',()=>{
  const model=buildAntaresAssembly();assert.equal(model.groups.size,7);
  model.view('particle',false,true);assert.ok([...model.groups.values()].every(g=>!g.visible));
@@ -173,4 +173,17 @@ test('socket heads have recessed centers and face out of their component joints'
   assert.ok(center.distance-rim.distance>depth*.4,'The socket center must be below the surrounding face');
   assert.ok(Math.abs(bolt.worldToLocal(center.point.clone()).y)<1e-7);
  }
+});
+
+
+test('leaders distinguish shielded anchors from visible cutaway surfaces',()=>{
+ const model=buildAntaresAssembly(),camera=new PerspectiveCamera(38,1,.1,100);
+ camera.position.set(7,5,-8);camera.lookAt(.6,0,.6);camera.updateMatrixWorld(true);
+ model.view('assembly',false,false);
+ assert.equal(projectAntaresAnchor(model,camera,'pipes').internal,true);
+ assert.equal(projectAntaresAnchor(model,camera,'cycle').internal,false);
+ model.view('assembly',false,true);
+ assert.equal(projectAntaresAnchor(model,camera,'pipes').internal,false);
+ model.view('atoms',false,true);
+ assert.equal(projectAntaresAnchor(model,camera,'pipes').visible,false);
 });

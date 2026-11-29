@@ -192,6 +192,16 @@ export function buildAntaresAssembly(){
  };
  return {root,groups,picks,particle,layerMeshes,componentIds,layerIds,labelAnchors,select,selectLayer,showFlow,view};
 }
+/** A blocked anchor is internal to the visible surface along this viewing ray. */
+export function projectAntaresAnchor(model:ReturnType<typeof buildAntaresAssembly>,camera:T.PerspectiveCamera,id:AntaresComponentId){
+ model.root.updateMatrixWorld(true);
+ const anchor=model.groups.get(id)!.localToWorld(model.labelAnchors[id].clone());
+ const point=anchor.clone().project(camera),origin=new T.Vector3().setFromMatrixPosition(camera.matrixWorld);
+ const direction=anchor.clone().sub(origin),distance=direction.length();
+ const ray=new T.Raycaster(origin,direction.normalize(),0,Math.max(0,distance-.04));
+ const blocked=ray.intersectObjects(model.picks,false).some(hit=>hit.object.visible&&hit.object.parent?.visible);
+ return {x:(point.x+1)/2,y:(1-point.y)/2,visible:model.groups.get(id)!.visible&&point.z>=-1&&point.z<=1,internal:blocked};
+}
 export function createAntaresScene(canvas:HTMLCanvasElement,onSelect:(id:AntaresComponentId)=>void,onLayer:(id:TrisoLayerId)=>void){
  const renderer=new T.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;
@@ -252,11 +262,16 @@ export function createAntaresScene(canvas:HTMLCanvasElement,onSelect:(id:Antares
    camera.position.copy(controls.target).add(d);
   }
  });
- const resize=new ResizeObserver(()=>{const r=canvas.getBoundingClientRect();renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix();home();});resize.observe(canvas);
+ let fitted=false;
+ const resize=new ResizeObserver(()=>{
+  const r=canvas.getBoundingClientRect();renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix();dirty=true;
+  if(!fitted){home();fitted=true;}
+ });resize.observe(canvas);
  let onFrame:((time:number)=>void)|undefined;
  // Playback and damping still advance each frame. Only changed scenes need GPU work.
  renderer.setAnimationLoop(time=>{onFrame?.(time);controls.update();if(dirty){dirty=false;renderer.render(scene,camera);}});
- let currentView:AntaresView='assembly',lastExploded=false;
+ let currentView:AntaresView='assembly',lastExploded=false,lastCutaway=true;
+ const projected=new Map<AntaresComponentId,ReturnType<typeof projectAntaresAnchor>>();let projectionState='';
  let atoms:ReturnType<typeof buildSicSnapshots>|undefined;
  function home(){
   dirty=true;
@@ -277,12 +292,12 @@ export function createAntaresScene(canvas:HTMLCanvasElement,onSelect:(id:Antares
   atoms=replacement;atoms.root.visible=currentView==='atoms';scene.add(atoms.root);
   if(currentView==='atoms')home();
  },atomicFrame(index:number){atoms?.frame(index);dirty=true;},onFrame(callback:(time:number)=>void){onFrame=callback;},project(id:AntaresComponentId){
-  const group=model.groups.get(id)!;
-  const point=group.localToWorld(model.labelAnchors[id].clone()).project(camera);
-  return {x:(point.x+1)/2,y:(1-point.y)/2,visible:group.visible&&point.z>=-1&&point.z<=1};
+  const state=[...camera.matrixWorld.elements,...camera.projectionMatrix.elements,currentView,lastExploded,lastCutaway].join(',');
+  if(state!==projectionState){projected.clear();projectionState=state;}
+  let point=projected.get(id);if(!point){point=projectAntaresAnchor(model,camera,id);projected.set(id,point);}return point;
  },view(mode:AntaresView,exploded:boolean,cutaway:boolean){
   dirty=true;const reframe=mode!==currentView||exploded!==lastExploded;
-  model.view(mode,exploded,cutaway);currentView=mode;lastExploded=exploded;if(reframe)home();
+  model.view(mode,exploded,cutaway);currentView=mode;lastExploded=exploded;lastCutaway=cutaway;if(reframe)home();
   if(atoms)atoms.root.visible=mode==='atoms';
  }};
 }

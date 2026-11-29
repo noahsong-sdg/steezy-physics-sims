@@ -1,5 +1,19 @@
 import {test,expect,type Page} from '@playwright/test';
 
+async function trackDraws(page:Page){
+ await page.addInitScript(()=>{
+  const state=window as unknown as {antaresGpuCalls:number};state.antaresGpuCalls=0;
+  const prototype=WebGL2RenderingContext.prototype as unknown as Record<string,(...args:number[])=>unknown>;
+  for(const method of ['clear','drawArrays','drawElements','drawArraysInstanced','drawElementsInstanced']){
+   const original=prototype[method]!;
+   prototype[method]=function(this:WebGL2RenderingContext,...args:number[]){
+    if(this.canvas instanceof HTMLCanvasElement&&this.canvas.id==='antares-scene')state.antaresGpuCalls++;
+    return original.apply(this,args);
+   };
+  }
+ });
+}
+
 async function draws(page:Page){
  return page.evaluate(()=>(window as unknown as {antaresGpuCalls:number}).antaresGpuCalls);
 }
@@ -38,17 +52,7 @@ async function expectIdle(page:Page){
 }
 
 test('Antares GPU drawing stops when idle and follows selection, camera, flow, snapshots and context restoration',async({page})=>{
- await page.addInitScript(()=>{
-  const state=window as unknown as {antaresGpuCalls:number};state.antaresGpuCalls=0;
-  const prototype=WebGL2RenderingContext.prototype as unknown as Record<string,(...args:number[])=>unknown>;
-  for(const method of ['clear','drawArrays','drawElements','drawArraysInstanced','drawElementsInstanced']){
-   const original=prototype[method]!;
-   prototype[method]=function(this:WebGL2RenderingContext,...args:number[]){
-    if(this.canvas instanceof HTMLCanvasElement&&this.canvas.id==='antares-scene')state.antaresGpuCalls++;
-    return original.apply(this,args);
-   };
-  }
- });
+ await trackDraws(page);
  await page.goto('/antares.html');
  await expect(page.locator('#graphics-status')).toHaveText('Drag to orbit · select a component');
  await expect(page.locator('#atoms')).toBeEnabled();
@@ -93,4 +97,47 @@ test('Antares GPU drawing stops when idle and follows selection, camera, flow, s
  await test.info().attach('before-context-loss',{body:imageBefore,contentType:'image/png'});
  await test.info().attach('after-context-restoration',{body:imageAfter,contentType:'image/png'});
  expect(imageAfter.equals(imageBefore),'Restored studio render must match its pre-loss image').toBe(true);
+});
+
+
+test('inspection survives resize and scale context follows the displayed record',async({page})=>{
+ await trackDraws(page);
+ await page.goto('/antares.html');await expect(page.locator('#atoms')).toBeEnabled();
+ const canvas=page.locator('#antares-scene'),viewport=page.viewportSize()!;
+ await expect(canvas).toHaveAttribute('aria-describedby','scale-note');
+ await canvas.focus();await page.keyboard.press('ArrowLeft');await expectIdle(page);
+ const orbited=await canvas.screenshot(),leaders=await page.locator('#label-leaders').innerHTML();
+ await page.setViewportSize({...viewport,width:viewport.width+40});await expectIdle(page);
+ await page.setViewportSize(viewport);await expectIdle(page);
+ expect(await page.locator('#label-leaders').innerHTML(),'Resize must keep all projected component anchors').toBe(leaders);
+ await test.info().attach('orbited-before-resize',{body:orbited,contentType:'image/png'});
+ await test.info().attach('orbited-after-resize',{body:await canvas.screenshot(),contentType:'image/png'});
+ await page.locator('#home').click();await expectIdle(page);
+ expect(await page.locator('#label-leaders').innerHTML(),'Reset must still restore a different fitted camera').not.toBe(leaders);
+ await page.locator('#cutaway').uncheck();
+ await expect(page.locator('[data-label="pipes"]')).toHaveClass(/is-internal/);
+ await page.locator('#cutaway').check();
+ await expect(page.locator('[data-label="pipes"]')).not.toHaveClass(/is-internal/);
+ await page.locator('#flow-position').fill('1');await page.locator('#flow-position').dispatchEvent('input');
+ await expect(page.locator('#selection-count')).toContainText('components shown');
+ await expect(page.locator('#selection-count')).not.toContainText('explored');
+ await page.locator('#particle').click();await expect(canvas).toHaveAttribute('aria-label',/^Generic TRISO fuel particle/);
+ await page.locator('#atoms').click();await expect(canvas).toHaveAttribute('aria-label',/^Recorded SiC atoms/);
+ await expect(canvas).toHaveAttribute('aria-describedby','scale-note atomic-context atomic-dimensions');
+ const record=await(await page.request.get('/data/antares-sic-pilot.json')).json() as {boundsA:number[][]};
+ for(const [low,high]of record.boundsA)await expect(page.locator('#atomic-dimensions')).toContainText((high-low).toLocaleString('en-US',{maximumSignificantDigits:4}));
+ await page.locator('[data-atomic-record="prepared075"]').click();await expect(page.locator('[data-atomic-record="prepared0375"]')).toBeEnabled();
+ await page.locator('[data-atomic-record="prepared0375"]').click();
+ await expect(page.locator('#atomic-dimensions')).toContainText('Volume / previous prepared record: 1.');
+ const previousDimensions=await page.locator('#atomic-dimensions').textContent();
+ await page.route('**/data/antares-sic-prepared-0075.json',route=>route.fulfill({status:500,body:'Unavailable'}));
+ await page.locator('[data-atomic-record="prepared075"]').click();
+ await expect(page.locator('#atomic-status')).toContainText('The previous record remains displayed.');
+ await expect(page.locator('[data-atomic-record="prepared0375"]')).toHaveAttribute('aria-pressed','true');
+ await expect(page.locator('#atomic-dimensions')).toHaveText(previousDimensions!);
+ await page.locator('#assembly').click();
+ if(viewport.width<=800){
+  const label=page.locator('[data-label]:visible');
+  expect((await label.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+ }
 });
