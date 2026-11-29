@@ -7,6 +7,7 @@
     "test": "tsx --test tests/*.test.ts",
     "typecheck": "tsc --noEmit --checkers 1 && tsc --noEmit --checkers 1 -p tsconfig.contracts.json",
     "build": "tsx scripts/qualify-gltf.ts && node scripts/build.mjs",
+    "build:particles": "tsx scripts/build-rust-particles.ts",
     "check:assets": "python3 blender/check_assets.py",
     "check:site": "node scripts/check-site.mjs",
     "lint": "eslint src --max-warnings 0",

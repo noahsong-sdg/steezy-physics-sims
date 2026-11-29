@@ -5,20 +5,22 @@ import {DEFAULT_DOUBLEWELL} from '../src/doublewell-dynamics.js';
 const messages: {id:number;kind?:string;result?:unknown;error?:string}[]=[];
 beforeEach(()=>{messages.length=0;});
 const surface={onmessage:null as null|((event:{data:unknown})=>void),postMessage:(value:typeof messages[number])=>messages.push(value)};
+// A real worker self contains the standard constructors used by module loaders.
+Object.setPrototypeOf(surface,globalThis);
 (globalThis as unknown as {self:typeof surface}).self=surface;
 await import('../src/worker.js');
-test('coupled double-well dynamics uses its own typed worker kind and preserves physical inventory',()=>{
- surface.onmessage!({data:{id:400,kind:'doublewell-dynamics',config:{...DEFAULT_DOUBLEWELL,particlesPerSpecies:16,duration:1e-6}}});
+test('coupled double-well dynamics uses its own typed worker kind and preserves physical inventory',async()=>{
+ await surface.onmessage!({data:{id:400,kind:'doublewell-dynamics',backend:'typescript-reference',config:{...DEFAULT_DOUBLEWELL,particlesPerSpecies:16,duration:1e-6}}});
  const reply=messages.at(-1)!;assert.equal(reply.error,undefined);assert.equal(reply.kind,'doublewell-dynamics');
  const r=reply.result as ReturnType<typeof import('../src/doublewell-dynamics.js').simulateDoublewell>;
  assert.equal(r.config.collisions,true);assert.ok(r.collisions.pairs>0);
  assert.ok(r.species.every(s=>s.active+s.wall+s.end+s.source===s.injected));
  assert.ok(r.conservation.maxEnergyResidual<1e-4);
 });
-test('live cumulative scattering and independent axial resolution survive actual worker dispatch',()=>{
+test('live cumulative scattering and independent axial resolution survive actual worker dispatch',async()=>{
  const config={...DEFAULT_DOUBLEWELL,particlesPerSpecies:16,duration:1e-6,collisionScattering:'nanbu',
   collisionMethod:'axisymmetric',collisionSourceAligned:true,collisionAxialCells:6};
- surface.onmessage!({data:{id:401,kind:'doublewell-dynamics',config}});
+ await surface.onmessage!({data:{id:401,kind:'doublewell-dynamics',config}});
  const reply=messages.at(-1)!;assert.equal(reply.id,401);assert.equal(reply.error,undefined);
  const result=reply.result as ReturnType<typeof import('../src/doublewell-dynamics.js').simulateDoublewell>;
  assert.equal(result.config.collisionScattering,'nanbu');assert.equal(result.scatteringMethod,'nanbu');
