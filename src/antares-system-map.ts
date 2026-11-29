@@ -27,7 +27,7 @@ export function mountSystemMap(host:HTMLElement,onSelect:(id:AntaresComponentId)
  ${equipment('compressor',20,280,'Compressor')}${equipment('cold',220,280,'Cold passage')}${equipment('heater',420,280,'Primary heater')}${equipment('turbine',620,280,'Turbine')}
  ${equipment('cooler',20,460,'Cooler')}${equipment('hot',220,460,'Hot passage')}
  ${equipment('generator',20,130,'Generator')}${equipment('conditioning',220,130,'Electrical node')}${equipment('load',420,130,'Connected load')}${equipment('auxiliary',420,205,'Plant use')}
- ${route('source','M140 60H220M340 60H580V250H480V280','heat')}${text(475,43,'Heat through a wall')}
+ ${route('source','M140 60H220M340 60H580V290H540','heat')}${text(475,43,'Heat through a wall')}
  ${route('gas-in','M140 310H220M340 310H420','gas')}${route('gas-hot','M540 310H620','gas')}
  ${route('gas-return','M680 340V490H340','gas')}${text(615,470,'Nitrogen return')}${route('gas-cold','M220 490H140','gas')}${route('return','M20 490H5V310H20','gas')}
  ${route('recovery','M280 460V340','heat')}${text(280,410,'Heat recovery')}

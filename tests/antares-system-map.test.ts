@@ -28,3 +28,25 @@ test('the map retains a closed gas return, separate recuperator passages, and wo
  assert.equal(doc.querySelectorAll('input,output,[data-system-result]').length,0);assert.equal(doc.querySelector<HTMLButtonElement>('#system-open-experiment')!.hidden,true);
  assert.ok(doc.querySelector('.system-map-graphic[tabindex="0"]'));
 });
+
+
+test('the reactor heat route does not pass through unrelated equipment',t=>{
+ const dom=new JSDOM('<main></main>');t.after(()=>dom.window.close());const doc=dom.window.document;
+ mountSystemMap(doc.querySelector('main')!,()=>{});
+ const unrelated=[...doc.querySelectorAll<SVGRectElement>('[data-system-region] rect')].filter(rect=>!['core','pipes','heater'].includes(rect.parentElement!.getAttribute('data-system-region')!));
+ for(const route of doc.querySelectorAll('[data-system-route="source"]')){
+  let x=0,y=0;
+  for(const command of route.getAttribute('d')!.matchAll(/([MHV])([\d .,]+)/g)){
+   const values=command[2].trim().split(/[ ,]+/).map(Number);
+   if(command[1]==='M'){[x,y]=values;continue;}
+   const nextX=command[1]==='H'?values[0]:x,nextY=command[1]==='V'?values[0]:y;
+   for(const rect of unrelated){
+    const left=Number(rect.getAttribute('x')),top=Number(rect.getAttribute('y'));
+    const right=left+Number(rect.getAttribute('width')),bottom=top+Number(rect.getAttribute('height'));
+    const crosses=command[1]==='H'?y>top&&y<bottom&&Math.max(x,nextX)>left&&Math.min(x,nextX)<right:x>left&&x<right&&Math.max(y,nextY)>top&&Math.min(y,nextY)<bottom;
+    assert.equal(crosses,false,`Heat route crosses ${rect.parentElement!.getAttribute('data-system-region')}`);
+   }
+   x=nextX;y=nextY;
+  }
+ }
+});
