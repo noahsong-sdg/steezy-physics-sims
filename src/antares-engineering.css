@@ -1,0 +1,14 @@
+.thermal-lesson .engineering-decision{margin-top:3rem;padding-top:2rem;border-top:1px solid #59616b}
+.thermal-lesson .engineering-decision h3{font-size:clamp(1.35rem,2.4vw,1.8rem);max-width:30ch}
+.thermal-lesson .engineering-decision p{max-width:76ch}
+.thermal-lesson #thermal-range-plot{display:block;width:100%;max-width:700px;height:auto;margin:1.5rem 0;color:#f1bc73}
+.thermal-lesson #thermal-range-plot text{fill:#ede9df;font:20px Georgia,serif}
+.thermal-lesson #thermal-range-plot circle{fill:currentColor}
+.thermal-lesson .range-axis{stroke:#818893;stroke-width:2;fill:none}
+.thermal-lesson .range-band{stroke:currentColor;stroke-width:8;fill:none}
+.thermal-lesson .range-target{stroke:#e7e5dc;stroke-width:2;stroke-dasharray:5 4;fill:none}
+.thermal-lesson .engineering-case-controls{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.25rem 0}
+.thermal-lesson #thermal-screen{font-weight:650}
+.thermal-lesson #thermal-kept{padding:.8rem 0;border-block:1px solid #41464d}
+.thermal-lesson .engineering-decision select{width:100%;max-width:70ch}
+@media(max-width:600px){.thermal-lesson .engineering-decision{margin-top:2rem}.thermal-lesson .engineering-case-controls button{width:100%}}

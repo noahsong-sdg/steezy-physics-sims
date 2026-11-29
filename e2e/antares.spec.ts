@@ -788,6 +788,6 @@ test('thermal decision links material margin to an ideal work bound',async({page
  await expect(page.locator('#thermal-work-svg')).toHaveText('Work ≤ 33.33 kW');
  await page.locator('#thermal-transfer').selectOption('drop');
  await expect(page.locator('#thermal-transfer-feedback')).toContainText('Correct');
- await page.locator('#thermal-tradeoff').screenshot({path:`output/antares/thermal-${test.info().project.name}.png`});
+ await page.locator('#thermal-tradeoff').screenshot({path:`output/antares/thermal-${test.info().project.name}.png`,scale:'css'});
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
