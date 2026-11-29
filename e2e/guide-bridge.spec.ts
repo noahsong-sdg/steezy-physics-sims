@@ -157,13 +157,19 @@ test('tutorial controls keep their plot, clock and current reading section',asyn
 });
 
 
-test('tutorial actions return from the reactor to the centrifuge without replacing its inputs',async({page})=>{
+test('tutorial actions return from the reactor to the centrifuge without replacing its inputs',async({page},info)=>{
  await page.goto('/?level=2');await expect(page.locator('#fuel-export')).toBeEnabled({timeout:30_000});
  const current=await page.locator('#fuel-currentA').inputValue(),frame=await reader(page);await frame.goto('/start.html#machine');
  await frame.locator('[data-guide-action="look"]').click();
  await expect(page.getByRole('complementary',{name:'What to look for'})).toBeVisible();
  await frame.goto('/tutorial-05.html');
- await page.getByRole('button',{name:'Reactor',exact:true}).click();await expect(page.locator('#marathon-apparatus')).toHaveValue('source');
+ const reactor=page.getByRole('button',{name:'Reactor',exact:true});
+ for(const target of [reactor,page.locator('.playground-reading-links a').nth(0),page.locator('.playground-reading-links a').nth(1),page.getByRole('button',{name:'Docs & tutorials',exact:true})]){
+  await expect(target).toBeVisible();
+  expect(await target.evaluate(element=>{const r=element.getBoundingClientRect();return element.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));})).toBe(true);
+ }
+ await info.attach('usable-simulator-header',{body:await page.locator('.world-top').screenshot(),contentType:'image/png'});
+ await reactor.click();await expect(page.locator('#marathon-apparatus')).toHaveValue('source');
  await expect(page.getByRole('complementary',{name:'What to look for'})).toBeHidden();
  await expect(page.locator('#window-guide')).toBeVisible();
  await frame.locator('[data-guide-action="inventoryExperiment"]').click();await expect(page.locator('#marathon-apparatus')).toHaveValue('centrifuge',{timeout:30_000});
