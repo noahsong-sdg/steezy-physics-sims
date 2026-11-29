@@ -1,6 +1,7 @@
 import {createRequire} from 'node:module';
 import {dirname,resolve} from 'node:path';
 import {workerIdentityPlugin} from './scripts/worker-identity-plugin.mjs';
+import {rustParticlePlugin,particleSourceFiles,particleBinaryFile} from './scripts/rust-particle-plugin.mjs';
 import {equilibriumIdentityPlugin} from './scripts/equilibrium-identity-plugin.mjs';
 const require=createRequire(import.meta.url);
 const three=resolve(dirname(require.resolve('three')),'..');
@@ -15,5 +16,5 @@ export default {
   ]},
   build:{outDir:'release',emptyOutDir:true,target:'es2022',
     rollupOptions:{input:{course:resolve('marathon-course.html'),main:resolve('index.html'),laurelin:resolve('laurelin.html')}}},
-  worker:{format:'es',plugins:()=>[workerIdentityPlugin(process.cwd(),['src/fuel-reference-update.ts'])]},
+  worker:{format:'es',plugins:()=>[rustParticlePlugin(process.cwd()),workerIdentityPlugin(process.cwd(),['src/fuel-reference-update.ts',...particleSourceFiles,particleBinaryFile,'scientific/rust-particles/Cargo.lock','scripts/rust-particle-plugin.mjs'])]},
 };
