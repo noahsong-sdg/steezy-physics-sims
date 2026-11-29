@@ -94,3 +94,20 @@ Rust also calculates sampled energy, canonical momentum, radius, temperature, an
 The existing local-regime classification remains in TypeScript.
 The partition uses caller-owned scratch space. It does not allocate heap memory after particle views exist.
 Allocation-boundary tests verify that partition calls do not grow WASM memory or detach particle arrays.
+
+## Browser artifact
+
+The browser uses the resident backend for TA scattering with Cartesian cells.
+Nanbu and axisymmetric cases select the existing TypeScript solver by their support boundary.
+An explicit `typescript-reference` worker request retains the reference path.
+Failed loading does not select another solver.
+
+The repository retains a small compiled browser artifact so Node-only builds can run offline without Rust or Docker.
+After a Rust change, run `npm run build:particles` with Cargo on PATH.
+This command uses Rust 1.100.1 and the `wasm32-unknown-unknown` target.
+The build plugin checks the artifact against all embedded Rust source bytes.
+The Rust workflow rebuilds the artifact and compares its bytes with the retained file.
+
+Vite emits a content-hashed WASM URL. The loader checks its SHA-256 digest before execution.
+Worker producing-code identity includes the binary, Rust sources, lockfile, toolchain, and build plugin.
+The release retention tests cover hashed WASM through release changes and rollback.

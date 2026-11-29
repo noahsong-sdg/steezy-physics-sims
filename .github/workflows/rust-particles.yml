@@ -1,9 +1,9 @@
 name: Rust particles
 on:
   push:
-    paths: ['scientific/rust-particles/**', 'src/**', 'scripts/*rust-*.ts', 'tests/native/**', '.github/workflows/rust-particles.yml']
+    paths: ['scientific/rust-particles/**', 'src/**', 'scripts/*rust-*.ts', 'scripts/*rust-*.mjs', 'tests/native/**', 'tests/rust-particle-build.test.ts', '.github/workflows/rust-particles.yml']
   pull_request:
-    paths: ['scientific/rust-particles/**', 'src/**', 'scripts/*rust-*.ts', 'tests/native/**', '.github/workflows/rust-particles.yml']
+    paths: ['scientific/rust-particles/**', 'src/**', 'scripts/*rust-*.ts', 'scripts/*rust-*.mjs', 'tests/native/**', 'tests/rust-particle-build.test.ts', '.github/workflows/rust-particles.yml']
 permissions:
   contents: read
 jobs:
@@ -25,4 +25,5 @@ jobs:
       - name: Compare with TypeScript
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
-          node --import tsx --test tests/native/*.test.ts
+          node --import tsx --test tests/native/*.test.ts tests/rust-particle-build.test.ts
+          cmp scientific/rust-particles/target/wasm32-unknown-unknown/release/mass_particles.wasm scientific/rust-particles/browser/mass_particles.wasm
