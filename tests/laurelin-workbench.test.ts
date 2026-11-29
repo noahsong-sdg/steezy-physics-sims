@@ -56,12 +56,13 @@ test('full-pulse plot maxima are explicitly labeled and stay distinct from the s
  f.slide('timeline',.4);assert.equal(f.node('temperature').textContent,'1.56');
  assert.deepEqual([...f.document.querySelectorAll('figcaption')].map(c=>c.textContent),captions);
 });
-test('panels and all component inspectors remain usable without overlay pileup',t=>{
+test('parameters and plots remain paired while detail panels stay separate',t=>{
  const f=fixture(t),buttons=[...f.document.querySelectorAll<HTMLButtonElement>('[data-panel]')];
  assert.equal(f.node('controls').hidden,true);assert.equal(buttons[0].getAttribute('aria-expanded'),'false');
  assert.equal([...f.document.querySelectorAll<HTMLElement>('.panel')].filter(p=>!p.hidden).length,0);
  for(const button of buttons){button.click();assert.equal(f.node(button.dataset.panel!).hidden,false);
-  assert.equal([...f.document.querySelectorAll<HTMLElement>('.panel')].filter(p=>!p.hidden).length,1);
+  assert.equal([...f.document.querySelectorAll<HTMLElement>('.panel')].filter(p=>!p.hidden).length,button.dataset.panel==='model'?1:2);
+  if(button.dataset.panel!=='model'){assert.equal(f.node('controls').hidden,false);assert.equal(f.node('plots').hidden,false);}
   assert.equal(button.getAttribute('aria-expanded'),'true');
   button.click();assert.equal(f.node(button.dataset.panel!).hidden,true);
   assert.equal(button.getAttribute('aria-expanded'),'false');}
@@ -93,4 +94,34 @@ test('compression geometry, phase visibility, picking targets and finite field c
  assert.ok(Math.abs(2*model.merged.body.scale.z*model.merged.group.scale.z-model.unitsPerM*2.8)<1e-12);
  model.assembly.traverse((o:any)=>{if(o.geometry){const a=o.geometry.getAttribute('position');assert.ok(Array.from(a.array).every(Number.isFinite));o.geometry.dispose();}
   if(o.material)o.material.dispose();});
+});
+
+
+test('thermal and electrical accounts expose existing balance terms without fusion credit',t=>{
+ const f=fixture(t),r=f.app.result;
+ for(const text of ['Initial thermal energy','Merge heating','Compression work in','Expansion work out','Confinement loss','Remaining thermal energy','Thermal balance residual','Driver conversion loss','Unrecovered expansion work'])assert.ok(f.node('ledger').textContent.includes(text));
+ assert.ok(Math.abs(r.initialJ+r.mergeJ+r.compressionJ-r.expansionJ-r.lossJ-r.remainingJ)<1e-7);
+ assert.match(f.node('validity').textContent,/Burn fraction:/);
+ assert.match(f.node('validity').textContent,/Electrical fusion recovery remains unsolved/);
+ assert.match(f.node('control-response').textContent,/Peak 3.68 keV/);
+ f.slide('parameter-compression',12);assert.doesNotMatch(f.node('control-response').textContent,/Peak 3.68 keV/);
+});
+test('pulse exercises require predictions and apply the declared cases to actual controls',t=>{
+ const f=fixture(t);f.click('pulse-compare');assert.match(f.node('pulse-feedback').textContent,/Choose a prediction first/);
+ f.node('pulse-prediction').value='fall';f.click('pulse-compare');assert.match(f.node('pulse-feedback').textContent,/Prediction differs/);
+ f.node('pulse-prediction').value='rise';f.node('pulse-prediction').dispatchEvent(new f.document.defaultView!.Event('change'));assert.equal(f.node('pulse-case-actions').hidden,true);assert.match(f.node('pulse-feedback').textContent,/Prediction changed/);f.click('pulse-compare');
+ f.click('pulse-case-b');assert.equal(f.app.result.config.compression,10);
+ assert.equal(f.node('controls').hidden,false);assert.equal(f.node('plots').hidden,false);
+ f.click('pulse-new-case');assert.equal(f.node('pulse-case-actions').hidden,true);assert.equal(f.node('pulse-prediction').value,'');
+ f.node('pulse-prediction').value='rise';f.click('pulse-compare');f.click('pulse-case-a');assert.equal(f.app.result.config.compression,6);
+ const button=f.document.querySelector<HTMLButtonElement>('[data-pulse-component="power"]')!;button.click();
+ assert.equal(f.document.activeElement,f.node('parameter-driverEfficiency'));assert.match(f.node('pulse-component-reading').textContent,/current and voltage/);
+});
+test('altered signed energy cases revoke previous feedback and reverse the net sign',t=>{
+ const f=fixture(t);f.click('pulse-account-check');assert.match(f.node('pulse-account-feedback').textContent,/Enter a signed energy/);
+ f.node('pulse-account-answer').value='-30';f.click('pulse-account-check');assert.match(f.node('pulse-account-feedback').textContent,/Balance agrees/);
+ f.click('pulse-account-new');assert.equal(f.node('pulse-account-answer').value,'');
+ f.node('pulse-account-answer').value='-30';f.click('pulse-account-check');assert.match(f.node('pulse-account-feedback').textContent,/does not agree/);
+ f.node('pulse-account-answer').value='10';f.click('pulse-account-check');assert.match(f.node('pulse-account-feedback').textContent,/Balance agrees/);assert.match(f.node('pulse-account-feedback').textContent,/not a feasible result/);
+ f.slide('pulse-account-answer',11);assert.match(f.node('pulse-account-feedback').textContent,/Answer changed/);
 });

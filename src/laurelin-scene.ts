@@ -112,6 +112,7 @@ export function createLaurelinScene(canvas: HTMLCanvasElement,onInspect: (id: La
   camera.setViewOffset(width,height,0,view.offsetY,width,height);camera.updateProjectionMatrix();controls.update();
  }
  const grid=new THREE.GridHelper(20,40,0x314338,0x1c2b23);grid.position.y=-1.75;scene.add(grid);
+ controls.addEventListener('change',()=>renderer.render(scene,camera));
  const ray=new THREE.Raycaster(),pointer=new THREE.Vector2();let down: [number,number] | undefined;
  canvas.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];});
  canvas.addEventListener('pointerup',e=>{
@@ -124,13 +125,13 @@ export function createLaurelinScene(canvas: HTMLCanvasElement,onInspect: (id: La
  const resize=new ResizeObserver(()=>{
   const {width,height}=canvas.getBoundingClientRect();if(!width||!height)return;
   renderer.setSize(width,height,false);camera.aspect=width/height;camera.updateProjectionMatrix();
-  fit(!manuallyMoved);
+  fit(!manuallyMoved);renderer.render(scene,camera);
  });resize.observe(canvas);fit();
  return {
   update(state: LaurelinSceneState,config: LaurelinSceneConfig){
    hardware.update(state,config);
    controls.update();renderer.render(scene,camera);
   },
-  home(){manuallyMoved=false;fit();},
+  home(){manuallyMoved=false;fit();renderer.render(scene,camera);},
  };
 }
