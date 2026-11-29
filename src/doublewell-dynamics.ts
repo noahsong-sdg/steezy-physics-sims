@@ -106,9 +106,11 @@ function equilibriumRadii(c:DoublewellConfig,s:IonSpecies){
  return {sample,peakRatio:bins/lowerIntegral};
 }
 
-export function simulateDoublewell(c:DoublewellConfig,executionMode:DoublewellExecutionMode='interactive',kernel?:import('./rust-coulomb.js').CoulombBatchKernel){
+export function simulateDoublewell(c:DoublewellConfig,executionMode:DoublewellExecutionMode='interactive',kernel?:import('./rust-coulomb.js').CoulombBatchKernel,
+ particleObserver?:(time:number,particles:readonly Readonly<Particle&IonSpecies&{active:boolean}>[])=>void){
  validateDoublewell(c,executionMode);
  if(kernel&&(c.collisionScattering??'takizuka-abe')!=='takizuka-abe')throw new Error('Select Takizuka–Abe scattering for the Rust batch kernel.');
+ if(kernel?.resident&&c.collisions&&c.collisionMethod==='axisymmetric')throw new Error('Resident particles currently require Cartesian collision cells.');
  const tables=c.initialState==='equilibrium'?c.species.map(s=>equilibriumRadii(c,s)):null;
  const peakRatios=tables?.map(t=>t.peakRatio)??[1,1];
  const meanZ=c.species.reduce((sum,s)=>sum+s.chargeState,0)/2;
@@ -139,6 +141,7 @@ export function simulateDoublewell(c:DoublewellConfig,executionMode:DoublewellEx
      sigma*gaussian(random)+Math.sqrt(2*E_CHARGE*c.beamEV/(s.massU*AMU))] as Vec};
   });
  });
+ kernel?.resident?.attach(ions);
  const species=c.species.map(s=>({...s,injected:c.particlesPerSpecies,active:c.particlesPerSpecies,wall:0,end:0,source:0,
   impacts:[] as {destination:'wall'|'end'|'source';time:number;radius:number;energyJ:number;canonicalMomentum:number}[]}));
  const initialH=ions.reduce((sum,p)=>sum+doublewellEnergy(p,p,c),0);
@@ -225,26 +228,31 @@ export function simulateDoublewell(c:DoublewellConfig,executionMode:DoublewellEx
      temperatureEV:s.massU*AMU*thermal/(3*n*E_CHARGE),rotationRadS:omega,
      meanCanonicalMomentum:active.reduce((sum,p)=>sum+canonicalMomentum(p,p,c),0)/n};
    })});
+  particleObserver?.(time,ions);
  }
  const initialSpatialDensity=collisionDensityDiagnostics(collisionCells(),weight);
  record(0);let time=0,index=0;
  const stride=Math.max(1,Math.ceil(c.duration/c.dt/160));
  while(time<c.duration){
   const dt=Math.min(c.dt,c.duration-time);collide(dt/2);
-  for(const p of ions)if(p.active){
+  const advanced=kernel?.resident?.advance(dt,c,c.boundary==='closed');
+  for(let particleIndex=0;particleIndex<ions.length;particleIndex++){
+   const p=ions[particleIndex];if(!p.active||advanced?.[particleIndex]===1)continue;
    let remaining=dt,elapsed=0,events=0;
    while(remaining>0){
     const next=advanceDoublewell(p,p,remaining,c,c.boundary==='closed'?'periodic':'absorbing');
-    p.position=next.particle.position;p.velocity=next.particle.velocity;
+    if(kernel?.resident)kernel.resident.write(p,next.particle);
+    else {p.position=next.particle.position;p.velocity=next.particle.velocity;}
     elapsed+=next.elapsedS;remaining-=next.elapsedS;
     if(!next.hit)break;
     if(c.boundary==='open'){
      const s=species[p.speciesIndex],energyJ=doublewellEnergy(p,p,c),canonical=canonicalMomentum(p,p,c);
-     s[next.hit.destination]++;s.active--;energyOut+=energyJ;momentumOut+=canonical;p.active=false;
+     s[next.hit.destination]++;s.active--;energyOut+=energyJ;momentumOut+=canonical;p.active=false;kernel?.resident?.deactivate(p);
      s.impacts.push({destination:next.hit.destination,time:time+elapsed,radius:Math.hypot(p.position[0],p.position[1]),energyJ,canonicalMomentum:canonical});break;
     }
     const nx=p.position[0]/c.radius,ny=p.position[1]/c.radius,dot=p.velocity[0]*nx+p.velocity[1]*ny;
-    p.velocity=[p.velocity[0]-2*dot*nx,p.velocity[1]-2*dot*ny,p.velocity[2]];
+    const reflected=[p.velocity[0]-2*dot*nx,p.velocity[1]-2*dot*ny,p.velocity[2]] as Vec;
+    if(kernel?.resident)kernel.resident.write(p,{position:p.position,velocity:reflected});else p.velocity=reflected;
     if(++events>4)throw new Error('The timestep cannot resolve repeated wall reflection. Decrease the timestep.');
    }
    if(c.boundary==='closed')p.position[2]=((p.position[2]%c.length)+c.length)%c.length;

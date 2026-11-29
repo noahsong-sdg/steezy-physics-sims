@@ -159,8 +159,9 @@ export function collideCoulombCell(ions:CoulombIon[],densityM3:number,coulombLog
   diagnostics.meanVariance+=result.variance;if(result.variance>.1)diagnostics.largeAnglePairs++;
   if(a.velocity.every((v,j)=>v===b.velocity[j]))diagnostics.zeroRelativePairs++;
   onPair?.(a,b,result.velocityA.map((v,j)=>(v-a.velocity[j])*a.massU*AMU) as Vec);
-  a.velocity=result.velocityA;b.velocity=result.velocityB;
+  if(!kernel?.commit){a.velocity=result.velocityA;b.velocity=result.velocityB;}
  }
+ kernel?.commit?.();
  diagnostics.meanVariance/=diagnostics.pairs;
  return diagnostics;
 }
