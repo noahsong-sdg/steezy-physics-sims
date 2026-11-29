@@ -23,7 +23,7 @@ export function fitAntaresCamera(bounds:T.Box3,aspect:number,mode:AntaresView){
 export function buildAntaresAssembly(){
  const root=new T.Group(),groups=new Map<AntaresComponentId,T.Group>(),picks:T.Mesh<T.BufferGeometry,T.MeshStandardMaterial>[]=[];
  const componentIds=new Map<T.Object3D,AntaresComponentId>(),layerIds=new Map<T.Object3D,TrisoLayerId>();
- const finishes={metal:0xaab0b5,graphite:0x343638,copper:0x9d8060,gold:0xb3a078,dark:0x363b42};
+ const finishes={metal:0xaab0b5,housing:0x555d64,graphite:0x343638,copper:0x7c644c,gold:0x9a8868,dark:0x363b42};
  // One repeatable surface map gives machined metal small roughness and normal changes.
  const surfaceData=new Uint8Array(128*128*4);
  for(let y=0;y<128;y++)for(let x=0;x<128;x++){
@@ -37,7 +37,7 @@ export function buildAntaresAssembly(){
  function part(id:AntaresComponentId,g:T.BufferGeometry,color:number,p:[number,number,number]){
   let group=groups.get(id);if(!group){group=new T.Group();groups.set(id,group);root.add(group);}
   const isMetal=color!==finishes.graphite&&color!==finishes.dark;
-  const mesh=new T.Mesh(g,new T.MeshStandardMaterial({color,roughness:color===finishes.graphite?.78:color===finishes.dark?.4:.36,metalness:color===finishes.graphite?.05:color===finishes.dark?.55:1,roughnessMap:isMetal?machined:null,bumpMap:isMetal?machined:null,bumpScale:.00025,side:T.DoubleSide}));
+  const mesh=new T.Mesh(g,new T.MeshStandardMaterial({color,roughness:color===finishes.graphite?.78:color===finishes.dark?.48:color===finishes.housing?.38:.28,metalness:color===finishes.graphite?.05:color===finishes.dark?.55:1,roughnessMap:isMetal?machined:null,bumpMap:isMetal?machined:null,bumpScale:.00025,side:T.DoubleSide}));
   mesh.castShadow=true;mesh.receiveShadow=true;mesh.position.set(...p);componentIds.set(mesh,id);group.add(mesh);picks.push(mesh);return mesh;
  }
  function wall(outer:number,inner:number,depth:number,cutaway=false){
@@ -59,7 +59,20 @@ export function buildAntaresAssembly(){
  function washer(outer:number,inner:number){
   return new T.LatheGeometry([[inner,-.006],[outer,-.006],[outer,.006],[inner,.006],[inner,-.006]].map(([r,y])=>new T.Vector2(r,y)),24);
  }
- const shell=part('shield',wall(1.45,1.36,3.9,true),finishes.metal,[0,0,-1.95]);shell.name='shield-cutaway-wall';
+ function socketHead(radius:number,depth:number){
+  const shape=new T.Shape(),hole=new T.Path();
+  for(let i=0;i<6;i++){
+   const angle=i*Math.PI/3,x=Math.cos(angle),y=Math.sin(angle);
+   if(i===0){shape.moveTo(radius*x,radius*y);hole.moveTo(radius*.42*x,-radius*.42*y);}
+   else{shape.lineTo(radius*x,radius*y);hole.lineTo(radius*.42*x,-radius*.42*y);}
+  }
+  shape.closePath();hole.closePath();shape.holes.push(hole);
+  const cylinder=new T.CylinderGeometry(radius,radius,depth/2,6).rotateY(Math.PI/2).translate(0,-depth/4,0);
+  const base=cylinder.toNonIndexed();cylinder.dispose();
+  const socket=new T.ExtrudeGeometry(shape,{depth:depth/2,bevelEnabled:false}).rotateX(-Math.PI/2);
+  const geometry=mergeGeometries([base,socket]);base.dispose();socket.dispose();return geometry;
+ }
+ const shell=part('shield',wall(1.45,1.36,3.9,true),finishes.housing,[0,0,-1.95]);shell.name='shield-cutaway-wall';
  part('shield',new RoundedBoxGeometry(3.4,.22,4.5,3,.06),finishes.dark,[0,-1.65,0]);
  for(let x=-2;x<=2;x++)for(let y=-2;y<=2;y++)if(x*x+y*y<6){
   const fuel=part('core',new T.CylinderGeometry(.22,.22,2.6,6),finishes.graphite,[x*.43,y*.43,0]);fuel.rotation.x=Math.PI/2;
@@ -71,7 +84,7 @@ export function buildAntaresAssembly(){
  }
  for(let i=0;i<10;i++)part('exchanger',new RoundedBoxGeometry(2.5,2.5,.035,2,.012),finishes.metal,[0,0,2.35+i*.09]);
  for(const [x,z] of [[3,1.7],[3,3.2]]){
-  const machine=part('cycle',new T.CylinderGeometry(.5,.5,.9,64),finishes.metal,[x,0,z]);machine.rotation.z=Math.PI/2;
+  const machine=part('cycle',new T.CylinderGeometry(.5,.5,.9,64),finishes.housing,[x,0,z]);machine.rotation.z=Math.PI/2;
  }
  for(const z of [1.7,3.2])part('cycle',new T.BoxGeometry(1.7,.12,.12),finishes.copper,[1.95,0,z]);
  part('power',new RoundedBoxGeometry(1.2,1.7,1.1,3,.06),finishes.dark,[3,-.1,-1]);
@@ -82,7 +95,7 @@ export function buildAntaresAssembly(){
   for(let i=0;i<16;i++){
    const angle=i*Math.PI/8;
    shieldWashers.push(washer(.064,.045).rotateX(Math.PI/2).translate(1.46*Math.cos(angle),1.46*Math.sin(angle),z+Math.sign(z)*.046));
-   const bolt=part('shield',new T.CylinderGeometry(.045,.045,.065,6),finishes.metal,[1.46*Math.cos(angle),1.46*Math.sin(angle),z+Math.sign(z)*.06]);bolt.rotation.x=Math.PI/2;
+   const bolt=part('shield',socketHead(.045,.065),finishes.metal,[1.46*Math.cos(angle),1.46*Math.sin(angle),z+Math.sign(z)*.06]);bolt.rotation.x=Math.sign(z)*Math.PI/2;bolt.name='shield-socket-head';
   }
  }
  for(const z of [2.3,3.21]){
@@ -98,7 +111,7 @@ export function buildAntaresAssembly(){
    for(let i=0;i<8;i++){
     const angle=i*Math.PI/4;
     cycleWashers.push(washer(.054,.035).rotateZ(Math.PI/2).translate(x+Math.sign(x-3)*.051,.46*Math.cos(angle),z+.46*Math.sin(angle)));
-    const bolt=part('cycle',new T.CylinderGeometry(.035,.035,.12,6),finishes.dark,[x,.46*Math.cos(angle),z+.46*Math.sin(angle)]);bolt.rotation.z=Math.PI/2;
+    const bolt=part('cycle',socketHead(.035,.12),finishes.dark,[x,.46*Math.cos(angle),z+.46*Math.sin(angle)]);bolt.rotation.z=-Math.sign(x-3)*Math.PI/2;bolt.name='cycle-socket-head';
    }
   }
  }
@@ -113,7 +126,7 @@ export function buildAntaresAssembly(){
   }
  }
  detail('cycle',ribs,finishes.metal,'cycle-housing-ribs');
- detail('cycle',endBells,finishes.metal,'cycle-end-bells');
+ detail('cycle',endBells,finishes.housing,'cycle-end-bells');
  detail('cycle',joints,finishes.dark,'cycle-housing-joints');
  // A visible return connection relates the two schematic cycle machines.
  const returnPipe=part('cycle',new T.CylinderGeometry(.09,.09,1.5,20),finishes.copper,[3,0,2.45]);returnPipe.rotation.x=Math.PI/2;
@@ -153,7 +166,7 @@ export function buildAntaresAssembly(){
   cover.visible=mode==='assembly'&&!cutaway;
   if(mode!=='assembly')flow.visible=false;
  }
- const cover=part('shield',wall(1.45,1.36,3.9),finishes.metal,[0,0,-1.95]);cover.name='shield-closed-wall';cover.visible=false;
+ const cover=part('shield',wall(1.45,1.36,3.9),finishes.housing,[0,0,-1.95]);cover.name='shield-closed-wall';cover.visible=false;
  const flow=new T.Group();root.add(flow);flow.visible=false;
  const dot=new T.Mesh(new T.SphereGeometry(.075,12,8),new T.MeshBasicMaterial({color:0xe4b679}));flow.add(dot);
  const route=new T.Line(new T.BufferGeometry(),new T.LineDashedMaterial({color:0xe4b679,dashSize:.12,gapSize:.09}));flow.add(route);
@@ -194,22 +207,22 @@ export function createAntaresScene(canvas:HTMLCanvasElement,onSelect:(id:Antares
    const panel=new T.Mesh(new T.PlaneGeometry(width,height),new T.MeshBasicMaterial({color,side:T.DoubleSide}));
    panel.material.color.multiplyScalar(intensity);panel.position.set(...position);panel.lookAt(0,0,0);studio.add(panel);panels.push(panel);
   }
-  softbox(0xf4f6ff,4.8,1.4,8,[-4,4,-3]);
-  softbox(0xffffff,3.4,1.6,7,[4,5,2]);
-  softbox(0xe4c9a0,.8,2.5,5,[1,-3,-4]);
-  softbox(0xdce3ed,.65,5,4,[7,5,-8]);
+  softbox(0xf4f6ff,8,.55,8,[-4,4,-3]);
+  softbox(0xffffff,3.4,.8,7,[4,5,2]);
+  softbox(0xe4c9a0,.9,1.4,5,[1,-3,-4]);
+  softbox(0xdce3ed,.18,3,4,[7,5,-8]);
   const target=pmrem.fromScene(studio,.06);
   for(const panel of panels){panel.geometry.dispose();panel.material.dispose();}pmrem.dispose();
   return target;
  }
  let environment=studioEnvironment();scene.environment=environment.texture;scene.environmentIntensity=.85;
- scene.add(new T.HemisphereLight(0xe9f1ff,0x17120e,.25));
- const rim=new T.DirectionalLight(0xf4f6ff,1.7);rim.position.set(-3,5,-4);
+ scene.add(new T.HemisphereLight(0xe9f1ff,0x17120e,.12));
+ const rim=new T.DirectionalLight(0xf4f6ff,2.5);rim.position.set(-3,5,-4);
  rim.castShadow=true;rim.shadow.mapSize.set(1024,1024);rim.shadow.camera.left=-9;rim.shadow.camera.right=9;
  rim.shadow.camera.top=9;rim.shadow.camera.bottom=-9;rim.shadow.camera.near=.5;rim.shadow.camera.far=25;
  rim.shadow.normalBias=.025;rim.shadow.bias=-.0001;scene.add(rim);
- const warm=new T.DirectionalLight(0xe4c9a0,.35);warm.position.set(4,-1,3);scene.add(warm);
- const key=new T.DirectionalLight(0xffffff,1.0);key.position.set(2,6,4);scene.add(key);
+ const warm=new T.DirectionalLight(0xe4c9a0,.3);warm.position.set(4,-1,3);scene.add(warm);
+ const key=new T.DirectionalLight(0xffffff,.65);key.position.set(2,6,4);scene.add(key);
  let dirty=true;
  // Release old GL handles before Three installs its restored resource caches.
  canvas.addEventListener('webglcontextlost',()=>{environment.dispose();});
