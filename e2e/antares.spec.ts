@@ -764,11 +764,21 @@ test('component inspection preserves the learner camera and reset remains explic
  await page.locator('#antares-scene').focus();
  for(let i=0;i<5;i++)await page.keyboard.press('ArrowLeft');
  await expect.poll(()=>leaders.innerHTML()).not.toBe(initial);
- // Let control damping settle before comparing the projected component anchors.
- await page.waitForTimeout(700);
+ // Wait for unchanged anchors across real frames before the equality assertion.
+ const settle=()=>leaders.evaluate(element=>new Promise<void>((resolve,reject)=>{
+  let previous=element.innerHTML,quietFrames=0,quietSince=performance.now();
+  const timeout=setTimeout(()=>{cancelAnimationFrame(frame);reject(new Error('Component anchors did not stop changing across animation frames'));},15000);
+  let frame=requestAnimationFrame(function sample(now){
+   const current=element.innerHTML;
+   if(current!==previous){previous=current;quietFrames=0;quietSince=now;}else quietFrames++;
+   if(quietFrames>=6&&now-quietSince>=600){clearTimeout(timeout);resolve();return;}
+   frame=requestAnimationFrame(sample);
+  });
+ }));
+ await settle();
  const inspected=await leaders.innerHTML();
  await page.locator('[data-component="core"]').click();
- await page.waitForTimeout(100);
+ await settle();
  expect(await leaders.innerHTML()).toBe(inspected);
  await page.getByRole('button',{name:'Reset view',exact:true}).click();
  await expect.poll(()=>leaders.innerHTML()).not.toBe(inspected);
