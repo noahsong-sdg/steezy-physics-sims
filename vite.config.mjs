@@ -15,6 +15,6 @@ export default {
     {find:/^three$/,replacement:resolve(three,'build/three.module.js')},
   ]},
   build:{outDir:'release',emptyOutDir:true,target:'es2022',
-    rollupOptions:{input:{course:resolve('marathon-course.html'),main:resolve('index.html'),laurelin:resolve('laurelin.html')}}},
+    rollupOptions:{input:{course:resolve('marathon-course.html'),main:resolve('index.html'),antares:resolve('antares.html'),laurelin:resolve('laurelin.html')}}},
   worker:{format:'es',plugins:()=>[rustParticlePlugin(process.cwd()),workerIdentityPlugin(process.cwd(),['src/fuel-reference-update.ts',...particleSourceFiles,particleBinaryFile,'scientific/rust-particles/Cargo.lock','scripts/rust-particle-plugin.mjs'])]},
 };
