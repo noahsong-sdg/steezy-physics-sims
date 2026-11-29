@@ -2,15 +2,41 @@ import {test,expect,type Page} from '@playwright/test';
 
 async function trackDraws(page:Page){
  await page.addInitScript(()=>{
-  const state=window as unknown as {antaresGpuCalls:number};state.antaresGpuCalls=0;
+  const state=window as unknown as {antaresGpuCalls:number;antaresCaptureFrame?:boolean;antaresFrame?:{width:number;height:number;pixels:Uint8Array;calls:number}};state.antaresGpuCalls=0;
+  let captureQueued=false;
   const prototype=WebGL2RenderingContext.prototype as unknown as Record<string,(...args:number[])=>unknown>;
   for(const method of ['clear','drawArrays','drawElements','drawArraysInstanced','drawElementsInstanced']){
    const original=prototype[method]!;
    prototype[method]=function(this:WebGL2RenderingContext,...args:number[]){
-    if(this.canvas instanceof HTMLCanvasElement&&this.canvas.id==='antares-scene')state.antaresGpuCalls++;
+    if(this.canvas instanceof HTMLCanvasElement&&this.canvas.id==='antares-scene'){
+     state.antaresGpuCalls++;
+     if(state.antaresCaptureFrame&&!captureQueued&&method!=='clear'&&this.getParameter(this.DRAW_FRAMEBUFFER_BINDING)===null){
+      captureQueued=true;
+      // Read the completed frame before the compositor discards the drawing buffer.
+      queueMicrotask(()=>{
+       captureQueued=false;
+       if(this.isContextLost()||this.getParameter(this.READ_FRAMEBUFFER_BINDING)!==null)return;
+       const width=this.drawingBufferWidth,height=this.drawingBufferHeight,pixels=new Uint8Array(width*height*4);
+       this.readPixels(0,0,width,height,this.RGBA,this.UNSIGNED_BYTE,pixels);
+       state.antaresFrame={width,height,pixels,calls:state.antaresGpuCalls};
+      });
+     }
+    }
     return original.apply(this,args);
    };
   }
+ });
+}
+
+async function framebuffer(page:Page){
+ return page.evaluate(()=>{
+  const frame=(window as unknown as {antaresFrame?:{width:number;height:number;pixels:Uint8Array;calls:number}}).antaresFrame;
+  if(!frame)throw new Error('No completed Antares framebuffer was captured');
+  let binary='';
+  for(let offset=0;offset<frame.pixels.length;offset+=8192)binary+=String.fromCharCode(...frame.pixels.subarray(offset,offset+8192));
+  const colors=new Set<number>(),view=new DataView(frame.pixels.buffer);
+  for(let offset=0;offset<frame.pixels.length&&colors.size<=20;offset+=4)colors.add(view.getUint32(offset));
+  return {width:frame.width,height:frame.height,bytes:btoa(binary),colors:colors.size,calls:frame.calls};
  });
 }
 
@@ -77,10 +103,11 @@ test('Antares GPU drawing stops when idle and follows selection, camera, flow, s
  await expectPlaybackDraw(page,'#atomic-play','#atomic-position');
  await page.locator('#atomic-play').click();await expectIdle(page);
  // Compare restoration from a fresh, stationary camera, independent of the orbit checks.
+ await page.addInitScript(()=>{(window as unknown as {antaresCaptureFrame:boolean}).antaresCaptureFrame=true;});
  await page.reload();
  await expect(page.locator('#graphics-status')).toHaveText('Drag to orbit · select a component');
  await expect(page.locator('#atoms')).toBeEnabled();await expectIdle(page);
- const canvas=page.locator('#antares-scene'),imageBefore=await canvas.screenshot();before=await draws(page);
+ const canvas=page.locator('#antares-scene'),imageBefore=await canvas.screenshot(),frameBefore=await framebuffer(page);before=await draws(page);
  await canvas.evaluate(async element=>{
   const gl=(element as HTMLCanvasElement).getContext('webgl2')!;
   const extension=gl.getExtension('WEBGL_lose_context');
@@ -96,7 +123,17 @@ test('Antares GPU drawing stops when idle and follows selection, camera, flow, s
  const imageAfter=await canvas.screenshot();
  await test.info().attach('before-context-loss',{body:imageBefore,contentType:'image/png'});
  await test.info().attach('after-context-restoration',{body:imageAfter,contentType:'image/png'});
- expect(imageAfter.equals(imageBefore),'Restored studio render must match its pre-loss image').toBe(true);
+ const frameAfter=await framebuffer(page);
+ expect(frameAfter.calls,'Restoration must capture a new default-framebuffer draw').toBeGreaterThan(before);
+ expect(frameBefore.colors,'The initial framebuffer must contain rendered geometry').toBeGreaterThan(20);
+ expect(frameAfter.colors,'The restored framebuffer must contain rendered geometry').toBeGreaterThan(20);
+ expect(frameBefore.width).toBeGreaterThan(0);expect(frameBefore.height).toBeGreaterThan(0);
+ expect(Buffer.from(frameBefore.bytes,'base64')).toHaveLength(frameBefore.width*frameBefore.height*4);
+ expect(Buffer.from(frameAfter.bytes,'base64')).toHaveLength(frameAfter.width*frameAfter.height*4);
+ expect([frameAfter.width,frameAfter.height]).toEqual([frameBefore.width,frameBefore.height]);
+ // Fractional CSS canvas scaling can change compositor PNG rounding after restoration.
+ // Compare every actual GPU color byte instead, with no pixel tolerance.
+ expect(Buffer.from(frameAfter.bytes,'base64').equals(Buffer.from(frameBefore.bytes,'base64')),'Restored studio framebuffer must match every pre-loss color byte').toBe(true);
 });
 
 
