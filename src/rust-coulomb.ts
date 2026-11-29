@@ -8,6 +8,7 @@ export interface CoulombBatchKernel {
 }
 export interface ParticleExports extends WebAssembly.Exports {
  memory:WebAssembly.Memory;
+ mass_random_fill:(state:number,len:number,out:number,outLen:number)=>number;
  mass_particles_alloc:(length:number)=>number;
  mass_particles_free:(pointer:number,length:number)=>void;
  mass_particles_pairs:(input:number,length:number,output:number,outLength:number,phase:number)=>number;

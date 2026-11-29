@@ -124,8 +124,9 @@ export function simulateDoublewell(c:DoublewellConfig,executionMode:DoublewellEx
   throw new Error('Initial state is outside the supported weakly coupled, screened, unmagnetized-encounter Coulomb regime.');
  const legacy=resolveDoublewellRandomSource(c.randomSource)==='mulberry32-v1';
  // Philox key word 1 names separate initialization (0) and collision (1) streams.
- const random=legacy?rng(c.seed):createRandomStream(c.seed,0);
- const collisionRandom=legacy?rng(c.seed^0x9e3779b9):createRandomStream(c.seed,1);
+ const nativeRandom=!legacy?kernel?.resident?.randomStreams(c.seed):undefined;
+ const random=legacy?rng(c.seed):nativeRandom?.source??createRandomStream(c.seed,0);
+ const collisionRandom=legacy?rng(c.seed^0x9e3779b9):nativeRandom?.collision??createRandomStream(c.seed,1);
  const pulseVolume=Math.PI*c.sourceRadius**2*c.length*c.pulseLengthFraction;
  const columnVolume=Math.PI*c.radius**2*c.length;
  const weight=c.densityM3*(c.initialState==='equilibrium'?columnVolume:pulseVolume)/(2*c.particlesPerSpecies);
