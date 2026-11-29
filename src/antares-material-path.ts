@@ -1,3 +1,4 @@
+import {mountMaterialWorkshop} from './antares-material-workshop.js';
 /** Questions select existing records. They do not change declared analyses. */
 export const MATERIAL_QUESTIONS=[
  {id:'steady',name:'1 / Steady flow',title:'Does a longer measurement resolve the failed screen?',predict:'Predict which features should become stable before you use a conductivity estimate.',control:'Compare 30 and 480 ps from the same trajectory. Keep the cell, potential, and bath settings fixed.',limit:'The longer record contains the shorter record. These measurements are not independent repeats.',records:[['l12','Examine 30 ps'],['l12extended','Examine 480 ps']]},
@@ -29,6 +30,7 @@ export function mountMaterialPath(section:HTMLElement,select:HTMLSelectElement){
  <p id="material-engineering-boundary">The next lesson uses a conductivity range specified for this example. It does not use the selected MD estimate. First examine sampling, finite-cell size, the potential, and material conditions. Local screens do not establish a material value for an engineering design.</p>
  <p class="material-next"><a href="#thermal-tradeoff">Continue to the engineering choice</a></p>`;
  select.previousElementSibling!.insertAdjacentElement('beforebegin',guide);
+ const workshop=mountMaterialWorkshop(guide);guide.querySelector('.material-question-nav')!.before(workshop);
  const get=<T extends HTMLElement>(id:string)=>guide.querySelector<T>(`#${id}`)!;
  let loading=select.disabled,step=0;
  const showSelection=()=>{
