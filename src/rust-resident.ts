@@ -63,7 +63,7 @@ export async function createResidentParticles(bytes:Uint8Array,source:string,bin
     drawAngles(input,result,random);
     check(e.mass_resident_cell(state,9*n,work,input.length,output,result.length,members,size,magnetic,stats));return summary;
  };
- const kernel:CoulombBatchKernel={provenance:{backend:'rust-wasm-resident-v7',binarySHA256},
+ const kernel:CoulombBatchKernel={provenance:{backend:'rust-wasm-resident-v8',binarySHA256},
   resident:{
    get statistics(){alive();if(!bound)throw new Error('Bind particles before reading resident statistics.');const s=view(flags,n+3);return {bulkParticleSteps:s[n+1],boundaryParticleSteps:s[n+2],stateBytes:9*n*8,wasmMemoryBytes:e.memory.buffer.byteLength};},
    contact(p,species,dt,m,periodic){
