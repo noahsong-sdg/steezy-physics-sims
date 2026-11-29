@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-29",
+  "scope": "Retained Antares source files. URLs come from ANTARES-MATERIAL-SOURCES.md. Hashes identify local bytes. Upstream availability was not checked in this inventory.",
+  "sourceDocuments": "docs/ANTARES-MATERIAL-SOURCES.md",
+  "derivedFileScope": "Text and image files derive from the named retained PDF. Extraction commands and image page numbers are not fully recorded here.",
+  "files": [
+    {
+      "path": "scientific/antares/sources/SiC_Erhart-Albe.tersoff",
+      "kind": "potential",
+      "url": "https://raw.githubusercontent.com/lammps/lammps/stable/potentials/SiC_Erhart-Albe.tersoff",
+      "bytes": 1736,
+      "sha256": "f883a88f364bcdfce8733d91d6068b2920e9de05ddc99afb78fb914e0278df53",
+      "derivedFrom": null
+    },
+    {
+      "path": "scientific/antares/sources/erhart-albe-2005.pdf",
+      "kind": "source-document",
+      "url": "https://materialsmodeling.org/assets/publications/ErhAlb05a.pdf",
+      "bytes": 357424,
+      "sha256": "97b2c5ff2fa05bbe122d6d2cb9a39c7c11409bfb118b77be47e40aed1fe60975",
+      "derivedFrom": null
+    },
+    {
+      "path": "scientific/antares/sources/erhart-albe-2005.txt",
+      "kind": "extracted-text",
+      "url": null,
+      "bytes": 94355,
+      "sha256": "aedafd98888ec18a120077bc1e825ffbe566e9c9be9e292a67a99f18953b71b5",
+      "derivedFrom": "scientific/antares/sources/erhart-albe-2005.pdf"
+    },
+    {
+      "path": "scientific/antares/sources/goela-high-heat-flux.pdf",
+      "kind": "source-document",
+      "url": "https://wp.optics.arizona.edu/optomech/wp-content/uploads/sites/53/2016/10/Goela-1991.pdf",
+      "bytes": 646156,
+      "sha256": "039dd8b4e539bef8035ede8be88cfa46057ef49da54c4075c75458fb60624f1b",
+      "derivedFrom": null
+    },
+    {
+      "path": "scientific/antares/sources/goela-high-heat-flux.txt",
+      "kind": "extracted-text",
+      "url": null,
+      "bytes": 145,
+      "sha256": "b5fdadd3b2e072ff2e45e55bbe6bed6ee955325853e496cbb20dcbe5ebbdb903",
+      "derivedFrom": "scientific/antares/sources/goela-high-heat-flux.pdf"
+    },
+    {
+      "path": "scientific/antares/sources/li-2019-boundaries.pdf",
+      "kind": "source-document",
+      "url": "https://arxiv.org/abs/1905.11024",
+      "bytes": 2767984,
+      "sha256": "ff81358d08caadf12e797dac32f8904255b2944b304f44400f833c932f60022e",
+      "derivedFrom": null
+    },
+    {
+      "path": "scientific/antares/sources/li-2019-boundaries.txt",
+      "kind": "extracted-text",
+      "url": null,
+      "bytes": 98916,
+      "sha256": "2688ab55c2559235dfb9c3a8af89755aa4dcaf5c4a184e726ede110cc4b81020",
+      "derivedFrom": "scientific/antares/sources/li-2019-boundaries.pdf"
+    },
+    {
+      "path": "scientific/antares/sources/wang-2022.pdf",
+      "kind": "source-document",
+      "url": "https://wulixb.iphy.ac.cn/en/article/doi/10.7498/aps.71.20211434",
+      "bytes": 1659238,
+      "sha256": "2ffb5b03abaac57e40b141c1b0c20c37c364a750b804099c2f01cbf85c180be7",
+      "derivedFrom": null
+    },
+    {
+      "path": "scientific/antares/sources/wang-2022.txt",
+      "kind": "extracted-text",
+      "url": null,
+      "bytes": 44392,
+      "sha256": "e89cdc17d4ce2adefcdee5c8ba398ffc3b4c7483bc68148a55c61777f61f3a66",
+      "derivedFrom": "scientific/antares/sources/wang-2022.pdf"
+    },
+    {
+      "path": "scientific/antares/sources/wang-methods.png",
+      "kind": "rendered-image",
+      "url": null,
+      "bytes": 735955,
+      "sha256": "1edbc41368c634caf0d69079726d4c35d77f86e39b1ccaa3142b04bf93389a56",
+      "derivedFrom": "scientific/antares/sources/wang-2022.pdf"
+    }
+  ]
+}
