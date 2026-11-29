@@ -108,3 +108,51 @@ test('resident cells reject invalid draws and membership before committing',asyn
  }finally{kernel.dispose();}
  assert.throws(()=>kernel.resident!.collideCell(ions,1e18,10,1e-7,1,()=>.5),/disposed/);
 });
+
+test('native partitions preserve cell order, cut volumes, and active membership',async()=>{
+ const {adaptiveCollisionCells,circleRectangleArea}=await import('../../src/collision-locality.js');
+ const ions=Array.from({length:160},(_,i)=>{const r=.19*Math.sqrt((i+.5)/160),phi=i*2.399963;return {massU:40,chargeState:1,position:[r*Math.cos(phi),r*Math.sin(phi),.6*(i%17)/16] as [number,number,number],velocity:[0,0,0] as [number,number,number],active:i%7!==0};});
+ const kernel=await loadRustParticles(true);
+ try{
+  kernel.resident!.attach(ions);
+  for(const collisionMethod of ['fixed','adaptive'] as const)for(const cellsAcross of [2,3,12]){
+   const c={...DEFAULT_DOUBLEWELL,collisionMethod,cellsAcross,collisionTarget:16},active=ions.filter(p=>p.active),weight=1e10;
+   const native=kernel.resident!.partition(c,weight).map(cell=>({indices:[...cell.indices],volumeM3:cell.volumeM3,densityM3:cell.densityM3}));
+   let reference;
+   if(collisionMethod==='adaptive')reference=adaptiveCollisionCells(active,{radius:c.radius,length:c.length,weight,target:16,maxDepth:15});
+   else{
+    const width=2*c.radius/cellsAcross,nz=Math.max(1,Math.ceil(c.length/width)),dz=c.length/nz,cells=new Map<number,typeof ions>();
+    for(const p of active){const ix=Math.min(cellsAcross-1,Math.max(0,Math.floor((p.position[0]+c.radius)/width))),iy=Math.min(cellsAcross-1,Math.max(0,Math.floor((p.position[1]+c.radius)/width))),iz=Math.min(nz-1,Math.max(0,Math.floor(p.position[2]/dz))),key=ix+cellsAcross*(iy+cellsAcross*iz);if(!cells.has(key))cells.set(key,[]);cells.get(key)!.push(p);}
+    reference=[...cells].map(([key,group])=>{const ix=key%cellsAcross,iy=Math.floor(key/cellsAcross)%cellsAcross,volumeM3=circleRectangleArea(-c.radius+ix*width,-c.radius+(ix+1)*width,-c.radius+iy*width,-c.radius+(iy+1)*width,c.radius)*dz;return {ions:group,volumeM3,densityM3:group.length*weight/volumeM3};});
+   }
+   near(native,reference.map(cell=>({indices:cell.ions.map(p=>ions.indexOf(p)),volumeM3:cell.volumeM3,densityM3:cell.densityM3})));
+  }
+  ions.forEach(p=>{p.active=false;kernel.resident!.deactivate(p);});assert.deepEqual(kernel.resident!.partition(DEFAULT_DOUBLEWELL,1e10),[]);
+  assert.deepEqual(kernel.resident!.moments({...DEFAULT_DOUBLEWELL,particlesPerSpecies:80}),{energyJ:0,canonicalMomentum:0,species:[0,1].map(()=>({active:0,meanRadius:null,temperatureEV:null,rotationRadS:null,meanCanonicalMomentum:null}))});
+ }finally{kernel.dispose();}
+});
+
+test('partitions retain shared views across allocation size boundaries',async()=>{
+ for(const n of [16,255,256,257,2048,4096,4097]){
+  const ions=Array.from({length:n},(_,i)=>({massU:40,chargeState:1,position:[.1*Math.cos(i),.1*Math.sin(i),.6*(i%17)/17] as [number,number,number],velocity:[0,0,0] as [number,number,number],active:true})),kernel=await loadRustParticles(true);
+  try{
+   kernel.resident!.attach(ions);const view=ions[0].position as unknown as Float64Array,buffer=view.buffer,bytes=buffer.byteLength;
+   for(const collisionMethod of ['fixed','adaptive'] as const){
+    const cells=kernel.resident!.partition({...DEFAULT_DOUBLEWELL,collisionMethod},1e10);
+    assert.equal(cells.reduce((s,c)=>s+c.indices.length,0),n);assert.equal(buffer.byteLength,bytes);assert.equal(view[0],.1);
+    assert.equal(kernel.resident!.statistics.wasmMemoryBytes,bytes);
+   }
+  }finally{kernel.dispose();}
+ }
+});
+
+test('indexed collisions reject fabricated and expired partitions and invalid parameters',async()=>{
+ const kernel=await loadRustParticles(true),ions=[0,1].map(i=>({massU:40,chargeState:1,position:[0,0,.2] as [number,number,number],velocity:[1000*i,0,0] as [number,number,number],active:true}));
+ try{
+  kernel.resident!.attach(ions);const stale=kernel.resident!.partition(DEFAULT_DOUBLEWELL,1e10)[0].indices;
+  const current=kernel.resident!.partition(DEFAULT_DOUBLEWELL,1e10)[0].indices;
+  for(const indices of [stale,new Float64Array([0,0])])assert.throws(()=>kernel.resident!.collideIndices(indices,1e18,10,1e-7,1,()=>.5),/current resident partition/);
+  const before=ions.map(p=>[...p.velocity]);assert.throws(()=>kernel.resident!.collideIndices(current,-1,10,1e-7,1,()=>.5),/parameters/);
+  assert.deepEqual(ions.map(p=>[...p.velocity]),before);
+ }finally{kernel.dispose();}
+});

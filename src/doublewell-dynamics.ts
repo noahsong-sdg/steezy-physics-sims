@@ -162,6 +162,7 @@ export function simulateDoublewell(c:DoublewellConfig,executionMode:DoublewellEx
   return circleRectangleArea(-c.radius+x*width,-c.radius+(x+1)*width,-c.radius+y*width,-c.radius+(y+1)*width,c.radius)*dz;
  });
  function collisionCells(){
+  if(kernel?.resident)return kernel.resident.partition(c,weight).map(cell=>({...cell,ions:Array.from(cell.indices,i=>ions[i])}));
   if(c.collisionMethod==='axisymmetric')return axisymmetricCollisionCells(ions.filter(p=>p.active),{...ringSettings,weight});
   if(c.collisionMethod==='adaptive')return adaptiveCollisionCells(ions.filter(p=>p.active),{
    radius:c.radius,length:c.length,weight,target:c.collisionTarget??32,maxDepth:c.collisionMaxDepth??15});
@@ -176,18 +177,22 @@ export function simulateDoublewell(c:DoublewellConfig,executionMode:DoublewellEx
  }
  function collide(dt:number){
   if(!c.collisions)return;
-  for(const {ions:cell,densityM3:density}of collisionCells()){
+  const cells=kernel?.resident?kernel.resident.partition(c,weight):collisionCells();
+  for(const cellData of cells){
+   const density=cellData.densityM3;
    if(!Number.isFinite(density))throw new Error('A collision cell has zero physical volume.');
-   if(kernel?.resident){
-    const d=kernel.resident.collideCell(cell,density,c.coulombLog,dt,c.magneticT,collisionRandom);
+   if(kernel?.resident&&'indices' in cellData){
+    const d=kernel.resident.collideIndices(cellData.indices,density,c.coulombLog,dt,c.magneticT,collisionRandom);
     collisions.pairs+=d[0];collisions.maxVariance=Math.max(collisions.maxVariance,d[1]);
     collisions.largeAnglePairs+=d[3];collisions.unpairedIonSteps+=d[4];
     collisionTorque+=d[6];absoluteCellTorque+=Math.abs(d[6]);absolutePairTorque+=d[7];pairTorqueSquares+=d[8];
     collisions.pairSeparationSquaredSumM2+=d[9];collisions.maxPairSeparationM=Math.max(collisions.maxPairSeparationM,d[10]);
     collisions.pairRadialSeparationSquaredSumM2+=d[11];collisions.maxPairRadialSeparationM=Math.max(collisions.maxPairRadialSeparationM,d[12]);
-    collisions.activeIonSteps+=cell.length;collisions.maxCellDensityM3=Math.max(collisions.maxCellDensityM3,density);
-    collisions.maxCellOccupancy=Math.max(collisions.maxCellOccupancy,cell.length);continue;
+    collisions.activeIonSteps+=cellData.indices.length;collisions.maxCellDensityM3=Math.max(collisions.maxCellDensityM3,density);
+    collisions.maxCellOccupancy=Math.max(collisions.maxCellOccupancy,cellData.indices.length);continue;
    }
+   if(!('ions' in cellData))throw new Error('Missing collision cell particles.');
+   const cell=cellData.ions;
    const before=cell.reduce((sum,p)=>sum+canonicalMomentum(p,p,c),0);
    const collision=c.collisionMethod==='axisymmetric'?collideAxisymmetricCell<Ion>:collideCoulombCell;
    const d=collision(cell,density,c.coulombLog,dt,collisionRandom,(a,b,impulse)=>{
@@ -220,13 +225,15 @@ export function simulateDoublewell(c:DoublewellConfig,executionMode:DoublewellEx
   const regimeCells=c.collisionMethod==='axisymmetric'?cells.map(cell=>({...cell,ions:cell.ions.map(p=>({...p,
    velocity:cylindricalVelocity(p.position,p.velocity)}))})):cells;
   regimeHistory.push({time,assessment:inspectDoublewellRegime(c,regimeCells,initialPeakDensityM3)});
-  const h=ions.filter(p=>p.active).reduce((sum,p)=>sum+doublewellEnergy(p,p,c),0)+energyOut-initialH;
-  const p=ions.filter(p=>p.active).reduce((sum,p)=>sum+canonicalMomentum(p,p,c),0)+momentumOut-initialP;
+  const moments=kernel?.resident?.moments(c);
+  const h=(moments?.energyJ??ions.filter(p=>p.active).reduce((sum,p)=>sum+doublewellEnergy(p,p,c),0))+energyOut-initialH;
+  const p=(moments?.canonicalMomentum??ions.filter(p=>p.active).reduce((sum,p)=>sum+canonicalMomentum(p,p,c),0))+momentumOut-initialP;
   maxEnergyResidual=Math.max(maxEnergyResidual,Math.abs(h)/energyScale);
   maxMomentumResidual=Math.max(maxMomentumResidual,Math.abs(p)/momentumScale);
   maxCorrectedMomentumResidual=Math.max(maxCorrectedMomentumResidual,Math.abs(p-collisionTorque)/momentumScale);
   history.push({time,energyResidual:h/energyScale,momentumResidual:p/momentumScale,collisionTorque:collisionTorque/momentumScale,
    species:species.map((s,i)=>{
+    if(moments){const m=moments.species[i];return {active:m.active,wall:s.wall,end:s.end,source:s.source,meanRadius:m.meanRadius,temperatureEV:m.temperatureEV,rotationRadS:m.rotationRadS,meanCanonicalMomentum:m.meanCanonicalMomentum};}
     const active=ions.filter(p=>p.active&&p.speciesIndex===i),n=active.length;
     if(!n)return {active:0,wall:s.wall,end:s.end,source:s.source,meanRadius:null,temperatureEV:null,rotationRadS:null,meanCanonicalMomentum:null};
     const sumR2=active.reduce((sum,p)=>sum+p.position[0]**2+p.position[1]**2,0);

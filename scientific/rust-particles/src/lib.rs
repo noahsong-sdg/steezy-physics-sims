@@ -1,5 +1,7 @@
 //! Batched Takizuka–Abe pair rotations. SI inputs, masses in atomic mass units.
 mod cell;
+mod moments;
+mod partition;
 mod resident;
 const AMU: f64 = 1.66053906660e-27;
 const CHARGE: f64 = 1.602176634e-19;
@@ -8,6 +10,8 @@ const SOURCES: &str = concat!(
     include_str!("lib.rs"),
     include_str!("resident.rs"),
     include_str!("cell.rs"),
+    include_str!("partition.rs"),
+    include_str!("moments.rs"),
     include_str!("../Cargo.toml"),
     include_str!("../rust-toolchain.toml")
 );
