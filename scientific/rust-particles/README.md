@@ -34,3 +34,29 @@ Batch observers must not draw random numbers or change unprocessed pairs. The do
 ## Physical limits
 
 The collision law remains a finite-step approximation. It requires time-step and particle-count convergence. Numerical agreement does not validate finite-time Landau dynamics or company hardware.
+
+## Resident particle steps
+
+Append `rust-resident` to the research command to select persistent particle state.
+Run `node --import tsx scripts/benchmark-rust-resident.ts output/fresh-resident-benchmark` to compare three implementations.
+The benchmark uses three fresh processes per implementation and case. Run it without other compute jobs.
+
+Rust stores mass, charge, position, velocity, and active state in one buffer.
+The caller binds one ensemble per kernel. Particle position and velocity fields become shared typed-array views.
+Allocate all buffers before these views. Do not retain views after kernel disposal.
+
+The bulk step uses the existing drift–Boris–drift integration method.
+A conservative travel bound excludes wall contact. Axial checks exclude end contact.
+The TypeScript event solver advances particles that can reach a boundary.
+It retains contact-time search, absorption, reflection, and repeated-event checks.
+An event can replace a particle array at zero elapsed time. The adapter restores shared views after each event.
+
+Resident collisions transmit pair indices and uniform draws. They do not transmit particle velocities or material data.
+Phase two commits the complete collision batch to the resident buffer.
+Observers must not depend on intermediate velocity updates within a batch.
+The simulation observer uses positions to calculate collision torque and meets this rule.
+
+Resident collisions currently require Cartesian fixed or adaptive cells.
+Axisymmetric collisions and Nanbu scattering require the existing implementations.
+Source sampling, cell construction, random streams, and result calculations remain in TypeScript.
+This change does not establish experimental validation or full Rust simulation support.

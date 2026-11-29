@@ -3,20 +3,28 @@ export interface CoulombBatchKernel {
  readonly provenance:{backend:string;binarySHA256:string};
  scatter(ions:CoulombIon[],order:number[],density:number,log:number,dt:number,random:()=>number):Float64Array;
  dispose():void;
+ commit?():void;
+ resident?:import('./rust-resident.js').ResidentSteps;
 }
-interface Exports extends WebAssembly.Exports {
+export interface ParticleExports extends WebAssembly.Exports {
  memory:WebAssembly.Memory;
  mass_particles_alloc:(length:number)=>number;
  mass_particles_free:(pointer:number,length:number)=>void;
  mass_particles_pairs:(input:number,length:number,output:number,outLength:number,phase:number)=>number;
  mass_particles_sources_ptr:()=>number;
  mass_particles_sources_len:()=>number;
+ mass_resident_advance:(state:number,len:number,control:number,controlLen:number,flags:number,flagsLen:number)=>number;
+ mass_resident_collide:(state:number,len:number,work:number,workLen:number,output:number,outputLen:number,phase:number)=>number;
+}
+export async function instantiateParticles(bytes:Uint8Array,expectedSource:string){
+ const {instance}=await WebAssembly.instantiate(bytes as Uint8Array<ArrayBuffer>,{}),e=instance.exports as ParticleExports;
+ const embedded=new TextDecoder().decode(new Uint8Array(e.memory.buffer,e.mass_particles_sources_ptr(),e.mass_particles_sources_len()));
+ if(embedded!==expectedSource)throw new Error('The Rust particle module is stale. Rebuild scientific/rust-particles.');
+ return e;
 }
 /** Observers must not draw random numbers or change unprocessed pairs in batch mode. */
 export async function createRustCoulombKernel(bytes:Uint8Array,expectedSource:string,binarySHA256:string):Promise<CoulombBatchKernel>{
- const {instance}=await WebAssembly.instantiate(bytes as Uint8Array<ArrayBuffer>,{}),e=instance.exports as Exports;
- const embedded=new TextDecoder().decode(new Uint8Array(e.memory.buffer,e.mass_particles_sources_ptr(),e.mass_particles_sources_len()));
- if(embedded!==expectedSource)throw new Error('The Rust particle module is stale. Rebuild scientific/rust-particles.');
+ const e=await instantiateParticles(bytes,expectedSource);
  let capacity=0,inputPointer=0,outputPointer=0,disposed=false;
  const release=()=>{if(capacity){e.mass_particles_free(inputPointer,3+13*capacity);e.mass_particles_free(outputPointer,7*capacity);capacity=0;}};
  return {provenance:{backend:'rust-wasm-TA-v1',binarySHA256},dispose(){release();disposed=true;},
