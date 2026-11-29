@@ -1,5 +1,43 @@
 import {test,expect} from '@playwright/test';
 
+test('component choices and the common plant account require predictions and change with their constraints',async({page})=>{
+ await page.goto('/antares.html');
+ await page.locator('[data-component="exchanger"]').click();
+ await page.locator('.component-decision summary').click();
+ await page.locator('[data-decision-apply="0"]').click();
+ await expect(page.locator('#lesson-input')).toHaveValue('0.01');
+ await expect(page.locator('[data-process-boundary-value]')).toContainText('10');
+ await page.locator('.component-decision input[value="0"]').check();
+ await page.locator('[data-decision-check]').click();
+ await expect(page.locator('[data-decision-feedback]')).toContainText('meets both');
+ await page.locator('[data-decision-set]').selectOption('1');
+ await expect(page.locator('[data-decision-feedback]')).toBeEmpty();
+ await page.locator('.component-decision input[value="0"]').check();
+ await page.locator('[data-decision-check]').click();
+ await expect(page.locator('[data-decision-feedback]')).toContainText('fails at least one');
+ await page.locator('.component-decision input[value="1"]').check();
+ await expect(page.locator('[data-decision-feedback]')).toContainText('Choice changed');
+ await page.locator('[data-decision-check]').click();
+ await expect(page.locator('[data-decision-feedback]')).toContainText('meets both');
+ await page.locator('.plant-account summary').click();
+ await expect(page.locator('[data-account-result]')).toBeHidden();
+ await page.locator('[data-account-check]').click();
+ await expect(page.locator('[data-account-feedback]')).toContainText('finite prediction');
+ await page.locator('[data-account-answer]').fill('17.5');
+ await page.locator('[data-account-check]').click();
+ await expect(page.locator('[data-account-feedback]')).toContainText('agrees');
+ await expect(page.locator('[data-account-result]')).toContainText('100 = 17.5 + 75 + 2.5 + 5 kW');
+ await page.locator('[data-account-answer]').fill('99');
+ await expect(page.locator('[data-account-result]')).toBeHidden();
+ await page.locator('[data-account-case]').selectOption('1');
+ await expect(page.locator('[data-account-answer]')).toBeEmpty();
+ await page.locator('[data-account-answer]').fill('21.44');
+ await page.locator('[data-account-check]').click();
+ await expect(page.locator('[data-account-feedback]')).toContainText('agrees');
+ await expect(page.locator('#onboarding-earned')).toContainText('Engineering pending');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});
+
 test('plant stages connect the diagram, component experiment, and worked cases',async({page})=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  await page.goto('/antares.html');
