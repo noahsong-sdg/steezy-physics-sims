@@ -1,8 +1,10 @@
-# Rust particle collision kernel
+# Rust particle kernels
 
 This kernel computes Takizuka–Abe Coulomb pair scattering in WebAssembly. It retains the existing collision law. It does not add a new physical model.
 
-The TypeScript caller retains cell selection, pair order, random streams, observations, and orbit events. Nanbu scattering remains in TypeScript. Select the TypeScript implementation for Nanbu cases.
+The copying adapter retains cell selection, pair order, random streams, observations, and orbit events in TypeScript.
+The resident adapter also moves the pair shuffle and cell collision calculations into Rust.
+Nanbu scattering remains in TypeScript. Select the TypeScript implementation for Nanbu cases.
 
 ## Build
 
@@ -12,7 +14,7 @@ Run these commands from the repository root:
 ~/.cargo/bin/rustup target add wasm32-unknown-unknown --toolchain 1.100.1
 ~/.cargo/bin/cargo +1.100.1 test --locked --manifest-path scientific/rust-particles/Cargo.toml
 ~/.cargo/bin/cargo +1.100.1 build --release --locked --target wasm32-unknown-unknown --manifest-path scientific/rust-particles/Cargo.toml
-node --import tsx --test tests/native/rust-coulomb.test.ts
+node --import tsx --test tests/native/*.test.ts
 node --import tsx scripts/benchmark-rust-particles.ts output/fresh-particle-benchmark
 node --import tsx scripts/run-rust-particles.ts input-config.json output/fresh-particle-result.json rust
 ```
@@ -54,9 +56,28 @@ An event can replace a particle array at zero elapsed time. The adapter restores
 Resident collisions transmit pair indices and uniform draws. They do not transmit particle velocities or material data.
 Phase two commits the complete collision batch to the resident buffer.
 Observers must not depend on intermediate velocity updates within a batch.
-The simulation observer uses positions to calculate collision torque and meets this rule.
+The generic batch observer uses positions to calculate collision torque and meets this rule.
+The resident simulation path calculates this torque in Rust and does not invoke a JavaScript pair observer.
 
 Resident collisions currently require Cartesian fixed or adaptive cells.
 Axisymmetric collisions and Nanbu scattering require the existing implementations.
 Source sampling, cell construction, random streams, and result calculations remain in TypeScript.
 This change does not establish experimental validation or full Rust simulation support.
+
+## Resident cell batches
+
+The resident simulation calls Rust twice per cell collision.
+The first call shuffles the cell members and computes angular variances.
+The second call rotates the pairs, calculates diagnostics, and commits velocities.
+JavaScript supplies the existing random stream between these calls.
+It draws shuffle uniforms in descending index order, then draws three angular uniforms for each nonzero variance.
+Rust preserves the original member order for the canonical-momentum sums.
+
+The adapter allocates member scratch space and a 13-value diagnostic buffer before it creates particle views.
+The diagnostic view expires at the next cell call or disposal. Consume it immediately.
+Cell members must be distinct particles from the bound ensemble.
+Do not change mass or charge after binding the ensemble. Do not replace its shared arrays outside the event adapter.
+
+The norm calculation scales each vector by its largest absolute component before squaring.
+This avoids intermediate overflow and underflow without the WebAssembly software fused-arithmetic path in `hypot`.
+The physical collision and orbit laws remain unchanged.

@@ -9,7 +9,7 @@ import {loadRustParticles} from './load-rust-particles.js';
 const [output,backend,name]=process.argv.slice(2),script=fileURLToPath(import.meta.url);
 const cases={fixed128:{particlesPerSpecies:128},fixed512:{particlesPerSpecies:512},fixed2048:{particlesPerSpecies:2048},adaptive512:{particlesPerSpecies:512,collisionMethod:'adaptive' as const},closed512:{particlesPerSpecies:512,boundary:'closed' as const},collisionless512:{particlesPerSpecies:512,collisions:false}};
 function compare(a:unknown,b:unknown,path='root'){
- if(typeof a==='number'&&typeof b==='number'){assert.ok(Math.abs(a-b)<=1e-10*Math.max(Math.abs(a),Math.abs(b))+1e-12,`${path}: ${a} vs ${b}`);return;}
+ if(typeof a==='number'&&typeof b==='number'){const absolute=/^root\.particles\.\d+\.[345]$/.test(path)?1e-8:1e-12;assert.ok(Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=1e-10*Math.max(Math.abs(a),Math.abs(b))+absolute,`${path}: ${a} vs ${b}`);return;}
  if(Array.isArray(a)&&Array.isArray(b)){assert.equal(a.length,b.length,path);a.forEach((v,i)=>compare(v,b[i],path+'.'+i));return;}
  if(a&&b&&typeof a==='object'&&typeof b==='object'){assert.deepEqual(Object.keys(a),Object.keys(b),path);for(const k of Object.keys(a))compare((a as Record<string,unknown>)[k],(b as Record<string,unknown>)[k],path+'.'+k);return;}
  assert.deepEqual(a,b,path);
@@ -18,21 +18,27 @@ if(backend){
  const start=performance.now(),kernel=backend==='typescript'?undefined:await loadRustParticles(backend==='resident'),initialized=performance.now();
  try{
   const config={...DEFAULT_DOUBLEWELL,duration:2e-5,...cases[name as keyof typeof cases]};
-  const {collisionBackend:_,...data}=simulateDoublewell(config,'interactive',kernel);
+  let particles:number[][]=[];
+  const {collisionBackend:_,...result}=simulateDoublewell(config,'interactive',kernel,(time,ions)=>{
+   if(time===config.duration)particles=ions.map(p=>[...p.position,...p.velocity,Number(p.active)]);
+  });
+  assert.equal(particles.length,2*config.particlesPerSpecies);assert.ok(particles.every(row=>row.every(Number.isFinite)));
+  const data={result,particles};
   const finished=performance.now();
   writeFileSync(output,JSON.stringify({elapsedMS:finished-initialized,initializationMS:initialized-start,totalMS:finished-start,peakRSSBytes:process.resourceUsage().maxRSS*1024,statistics:kernel?.resident?.statistics,provenance:kernel?.provenance,data})+'\n',{flag:'wx'});
  }finally{kernel?.dispose();}
 }else{
  if(!output)throw new Error('Supply a fresh benchmark directory.');mkdirSync(output);
- const paths=[...readdirSync('src').filter(p=>p.endsWith('.ts')).map(p=>'src/'+p),'scripts/benchmark-rust-resident.ts','scripts/load-rust-particles.ts',...['src/lib.rs','src/resident.rs','Cargo.toml','Cargo.lock','rust-toolchain.toml'].map(p=>'scientific/rust-particles/'+p)];
- const report={status:'running',qualified:false,node:process.version,platform:process.platform,arch:process.arch,tolerances:{relative:1e-10,absolute:1e-12},undefinedMetrics:'JSON null retains reference NaN collision metrics in collisionless cases.',sourceSHA256:Object.fromEntries(paths.map(p=>[p,createHash('sha256').update(readFileSync(p)).digest('hex')])),cases:[] as unknown[]};
+ const paths=[...readdirSync('src').filter(p=>p.endsWith('.ts')).map(p=>'src/'+p),'scripts/benchmark-rust-resident.ts','scripts/load-rust-particles.ts',...['src/lib.rs','src/resident.rs','src/cell.rs','Cargo.toml','Cargo.lock','rust-toolchain.toml'].map(p=>'scientific/rust-particles/'+p)];
+ const report={status:'running',qualified:false,node:process.version,platform:process.platform,arch:process.arch,tolerances:{relative:1e-10,absolute:1e-12,particleVelocityAbsoluteMS:1e-8},undefinedMetrics:'JSON null retains reference NaN collision metrics in collisionless cases.',sourceSHA256:Object.fromEntries(paths.map(p=>[p,createHash('sha256').update(readFileSync(p)).digest('hex')])),cases:[] as unknown[]};
  const save=()=>writeFileSync(resolve(output,'benchmark.json'),JSON.stringify(report,null,2)+'\n');save();
  try{
   for(const p of paths){const dest=resolve(output,'source',p);mkdirSync(resolve(dest,'..'),{recursive:true});writeFileSync(dest,readFileSync(p));}
   for(const c of Object.keys(cases)){
    const samples:Record<string,{elapsedMS:number;totalMS:number;peakRSSBytes:number;data:unknown}[]>={typescript:[],copying:[],resident:[]};
    for(let trial=0;trial<3;trial++){
-    for(const b of ['typescript','copying','resident']){
+    const order=['typescript','copying','resident'];
+    for(const b of [...order.slice(trial),...order.slice(0,trial)]){
      const path=resolve(output,`${c}-${trial}-${b}.json`),run=spawnSync(process.execPath,['--import','tsx',script,path,b,c],{encoding:'utf8',timeout:120000});
      writeFileSync(path+'.log',run.stdout+run.stderr);assert.equal(run.status,0,run.stderr);samples[b].push(JSON.parse(readFileSync(path,'utf8')));
     }

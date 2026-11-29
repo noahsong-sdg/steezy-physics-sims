@@ -1,5 +1,5 @@
 //! Persistent particle rows: mass, charge, x/y/z, vx/vy/vz, active flag.
-use super::{AMU, CHARGE, pairs};
+use super::{AMU, CHARGE, norm3, pairs};
 fn valid(state: &[f64]) -> bool {
     state.len() % 9 == 0
         && state.iter().all(|v| v.is_finite())
@@ -53,8 +53,8 @@ fn advance(state: &mut [f64], c: &[f64], flags: &mut [f64]) -> Result<(), ()> {
             mid[1] + velocity[1] * (dt / 2.),
             mid[2] + velocity[2] * (dt / 2.),
         ];
-        let travel = dt * (p[5].hypot(p[6]).hypot(p[7]) + qm * 2. * v * (k + 2.) / a * dt);
-        let wall_excluded = a - p[2].hypot(p[3]) > travel + 64. * f64::EPSILON * a;
+        let travel = dt * (norm3(p[5], p[6], p[7]) + qm * 2. * v * (k + 2.) / a * dt);
+        let wall_excluded = a - norm3(p[2], p[3], 0.) > travel + 64. * f64::EPSILON * a;
         let axial_excluded = c[6] == 1.
             || (end[2] > 64. * f64::EPSILON * length
                 && end[2] < length - 64. * f64::EPSILON * length
@@ -77,7 +77,12 @@ fn advance(state: &mut [f64], c: &[f64], flags: &mut [f64]) -> Result<(), ()> {
     }
     Ok(())
 }
-fn collide(state: &mut [f64], work: &[f64], output: &mut [f64], phase: u32) -> Result<(), ()> {
+pub(super) fn collide(
+    state: &mut [f64],
+    work: &[f64],
+    output: &mut [f64],
+    phase: u32,
+) -> Result<(), ()> {
     if state.len() % 9 != 0
         || work.len() < 3
         || (work.len() - 3) % 5 != 0
@@ -189,6 +194,17 @@ mod tests {
         advance(&mut p, &[1., 1., 1., 0., 0., 1., 0.], &mut flags).unwrap();
         assert_eq!(flags, [0., 1., 1.]);
         assert_eq!(p, before);
+    }
+    #[test]
+    fn near_wall_steps_remain_deferred() {
+        for distance in [0., f64::EPSILON, 32. * f64::EPSILON, 64. * f64::EPSILON] {
+            let mut p = [40., 1., 1. - distance, 0., 0.5, 0., 0., 0., 1.];
+            let before = p;
+            let mut flags = [0.; 3];
+            advance(&mut p, &[1e-7, 1., 1., 0., 0., 1., 0.], &mut flags).unwrap();
+            assert_eq!(flags[0], 0.);
+            assert_eq!(p, before);
+        }
     }
     #[test]
     fn invalid_step_preserves_state() {

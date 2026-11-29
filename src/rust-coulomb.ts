@@ -13,6 +13,8 @@ export interface ParticleExports extends WebAssembly.Exports {
  mass_particles_pairs:(input:number,length:number,output:number,outLength:number,phase:number)=>number;
  mass_particles_sources_ptr:()=>number;
  mass_particles_sources_len:()=>number;
+ mass_resident_prepare:(state:number,len:number,work:number,workLen:number,output:number,outLen:number,members:number,membersLen:number)=>number;
+ mass_resident_cell:(state:number,len:number,work:number,workLen:number,output:number,outLen:number,members:number,membersLen:number,magnetic:number,stats:number)=>number;
  mass_resident_advance:(state:number,len:number,control:number,controlLen:number,flags:number,flagsLen:number)=>number;
  mass_resident_collide:(state:number,len:number,work:number,workLen:number,output:number,outputLen:number,phase:number)=>number;
 }

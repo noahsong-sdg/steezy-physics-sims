@@ -9,7 +9,7 @@ const kernel=backend!=='typescript-reference'?await loadRustParticles(backend===
 try{
  const result=simulateDoublewell(config,'research',kernel);
  const paths=[...readdirSync('src').filter(p=>p.endsWith('.ts')).map(p=>'src/'+p),'scripts/run-rust-particles.ts','scripts/load-rust-particles.ts',
-  'scientific/rust-particles/src/lib.rs','scientific/rust-particles/src/resident.rs','scientific/rust-particles/Cargo.toml','scientific/rust-particles/Cargo.lock','scientific/rust-particles/rust-toolchain.toml'];
+  'scientific/rust-particles/src/lib.rs','scientific/rust-particles/src/resident.rs','scientific/rust-particles/src/cell.rs','scientific/rust-particles/Cargo.toml','scientific/rust-particles/Cargo.lock','scientific/rust-particles/rust-toolchain.toml'];
  writeFileSync(output,JSON.stringify({qualified:false,collisionBackend:kernel?.provenance??{backend:'typescript-reference'},inputSHA256:createHash('sha256').update(bytes).digest('hex'),
   sourceSHA256:Object.fromEntries(paths.map(p=>[p,createHash('sha256').update(readFileSync(p)).digest('hex')])),result})+'\n',{flag:'wx'});
 }finally{kernel?.dispose();}
