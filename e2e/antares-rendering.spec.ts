@@ -10,7 +10,7 @@ async function expectPlaybackDraw(page:Page,button:string,position:string){
   position:Number(document.querySelector<HTMLInputElement>(position)!.value),
  }),{button,position});
  const before=await sample();expect(before.playing).toBe(true);
- // A busy software renderer can take more than 400 ms to service another frame.
+ // Software rendering can take more than 400 ms between animation frames.
  await expect.poll(async()=>{
   const current=await sample();
   return {playing:current.playing,drawn:current.calls>before.calls,advanced:current.position>before.position};
