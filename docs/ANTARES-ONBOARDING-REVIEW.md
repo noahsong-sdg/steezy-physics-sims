@@ -183,3 +183,44 @@ The independent reviewer found no blocking model, state, or provenance error in 
 Local checks passed: all four typechecks, lint, 71 Antares unit tests, and six desktop/phone onboarding journey checks.
 The source language review used the complete STE rules and dictionary. No certified compliance is claimed.
 Final build, full browser checks, isolated CI, and live verification remain release gates.
+
+## Process teaching and mechanical detail
+
+The next review used the actual Marathon plant lesson, `docs/UNDERSTANDING-MASS-SPINNER-05.md` (Tutorial 5).
+Its process figures are in `src/guide-plant.ts`. Its control-linked worked examples are in `src/guide-topics.ts`.
+The useful pattern is process, location, material or energy path, controlled experiment, and model boundary.
+The lesson also separates initial dependencies from processes that operate together.
+This iteration transfers that teaching structure. It does not transfer fusion reactions into the fission model.
+
+The Antares component lessons previously placed a scalar equation after a short purpose statement.
+A learner could change a number without understanding the mechanism or the engineering choice.
+The deeper component path connects mechanism, competing design requirements, and the existing calculation.
+Worked pairs set the real controls, change one stated input, and keep the model limits visible.
+No additional simulation fidelity follows from a longer explanation.
+
+The former five-stage energy sequence did not show the complete process topology.
+The system map separates the sodium path from the nitrogen loop. It shows work, rejected heat, and internal electrical use.
+Heat transfer through an exchanger does not mix the two working materials.
+The sequence remains explanatory. It is not an Antares startup procedure or a calculated flow field.
+
+The thermal diagram previously showed outputs without a guided causal path through its controls.
+The revised explanation connects conduction resistance, the reversible work bound, rejected heat, and material margin.
+The equations and assumed inputs remain unchanged.
+
+The earlier studio-lighting pass improved highlights, but basic cylinders and flat joints still looked schematic.
+The next render pass adds illustrative machined interfaces, end bells, collars, and fasteners.
+These details keep component ownership, picking, open bores, camera behavior, and context recovery intact.
+They do not represent measured Antares construction details.
+
+Primary sources reopened for this iteration:
+- [Antares public R1 architecture](https://antaresindustries.com/): the named subsystems and recuperated closed nitrogen cycle.
+- [MIT Brayton-cycle teaching notes](https://web.mit.edu/16.unified/www/SPRING/propulsion/notes/node27.html): compression, heat addition, expansion, cooling, and compressor work.
+
+The Marathon source comparison passed `tests/guide-plant.test.ts` and `tests/tutorial-fuel-processes.test.ts` (5 tests).
+Final implementation checks and publication evidence belong in the release record.
+
+Independent review found no blocking model, topology, or state error in the new paths.
+The review corrected an electrical-input label and checked the complete STE dictionary.
+Repeated mechanical details share five new draw objects. The assembly has 157 meshes and 44,136 triangles.
+The existing analytic models, recorded material data, and assessment requirements stay unchanged.
+The new comparison controls use the existing calculation to prevent different results in the tutorial and the main controls.

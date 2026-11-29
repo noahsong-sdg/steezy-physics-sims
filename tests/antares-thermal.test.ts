@@ -110,3 +110,31 @@ test('candidate controls reproduce the stated cases without earning a decision c
   assert.equal(checks.length,0);
  }finally{globalThis.document=previous;dom.window.close();}
 });
+
+test('heat-path stages connect live equations, visible regions and explicit control experiments without credit',()=>{
+ const dom=new JSDOM('<main></main>'),previous=globalThis.document;globalThis.document=dom.window.document;
+ try{
+  const host=document.querySelector('main')!;mountThermalLesson(host);
+  const checks:unknown[]=[];document.addEventListener('antares-learning-check',event=>checks.push((event as CustomEvent).detail));
+  const get=(id:string)=>host.querySelector<HTMLElement>(`#${id}`)!;
+  assert.match(get('thermal-process-reading').textContent!,/R = 0.00200 K\/W.*100.0 K.*900.0 K/);
+  assert.equal(host.querySelectorAll('[data-thermal-region="slab"].is-process-active').length,2);
+  host.querySelector<HTMLButtonElement>('[data-thermal-process="1"]')!.click();
+  assert.equal(host.querySelector<HTMLInputElement>('#thermal-hot')!.value,'800');
+  assert.match(get('thermal-process-reading').textContent!,/62.5%.*31.25 kW.*18.75 kW/);
+  assert.equal(host.querySelector('[data-thermal-region="slab"]')!.classList.contains('is-process-active'),false);
+  assert.equal(host.querySelector('[data-thermal-region="engine"]')!.classList.contains('is-process-active'),true);
+  get('thermal-process-experiment').click();
+  assert.equal(host.querySelector<HTMLInputElement>('#thermal-hot')!.value,'900');
+  assert.match(get('thermal-process-reading').textContent!,/900 K.*66.7%.*33.33 kW.*16.67 kW/);
+  host.querySelector<HTMLButtonElement>('[data-thermal-process="2"]')!.click();
+  assert.match(get('thermal-process-reading').textContent!,/Center-value margin is 100.0 K.*minimum margin is 75.0 K/);
+  get('thermal-process-experiment').click();
+  assert.match(get('thermal-process-reading').textContent!,/minimum margin is 83.3 K/);
+  assert.equal(host.querySelector('[data-thermal-candidate="a"]')!.getAttribute('aria-pressed'),'true');
+  host.querySelector<HTMLButtonElement>('[data-thermal-process="0"]')!.click();get('thermal-process-experiment').click();
+  assert.equal(host.querySelector<HTMLInputElement>('#thermal-k')!.value,'25');
+  assert.match(get('thermal-process-reading').textContent!,/R = 0.00400 K\/W.*200.0 K.*1050.0 K/);
+  assert.equal(checks.length,0);
+ }finally{globalThis.document=previous;dom.window.close();}
+});
