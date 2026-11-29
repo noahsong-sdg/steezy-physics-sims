@@ -117,15 +117,17 @@ export function emptyState():CourseState{return {edition:COURSE_EDITION,answers:
 export function restoreState(raw:string|null):{state:CourseState;message:string}{
  if(!raw)return {state:emptyState(),message:''};
  try{
-  const v=JSON.parse(raw);
-  if(v?.edition!==COURSE_EDITION)throw Error();
+  const v:unknown=JSON.parse(raw);
+  const record=(value:unknown):value is Record<string,unknown>=>typeof value==='object'&&value!==null;
+  if(!record(v)||v.edition!==COURSE_EDITION)throw Error();
+  const answers=record(v.answers)?v.answers:{},notes=record(v.notes)?v.notes:{};
   const state=emptyState();
-  for(const lesson of lessons){const a=v.answers?.[lesson.id];if(!a)continue;
+  for(const lesson of lessons){const a=answers[lesson.id];if(!a)continue;
    state.answers[lesson.id]={};
-   if(Number.isInteger(a.choice)&&a.choice>=0&&a.choice<lesson.prediction.options.length)state.answers[lesson.id].choice=a.choice;
-   if(typeof a.value==='string'&&a.value.length<=80)state.answers[lesson.id].value=a.value;
+   if(record(a)&&typeof a.choice==='number'&&Number.isInteger(a.choice)&&a.choice>=0&&a.choice<lesson.prediction.options.length)state.answers[lesson.id].choice=a.choice;
+   if(record(a)&&typeof a.value==='string'&&a.value.length<=80)state.answers[lesson.id].value=a.value;
   }
-  for(const p of reviewPrompts)if(typeof v.notes?.[p.id]==='string')state.notes[p.id]=v.notes[p.id].slice(0,10000);
+  for(const p of reviewPrompts){const note=notes[p.id];if(typeof note==='string')state.notes[p.id]=note.slice(0,10000);}
   return {state,message:'Saved answers restored. Checks use this course edition.'};
  }catch{return {state:emptyState(),message:'The saved course record is unreadable or from another edition. This edition starts with blank answers.'};}
 }
