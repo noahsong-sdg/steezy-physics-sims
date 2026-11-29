@@ -30,3 +30,12 @@ test('changing a case or answer clears practice feedback and notes never grant c
  assert.equal(host.querySelector('[data-model-feedback]')!.textContent,'');
  assert.match(host.textContent!,/These notes are not graded/);
 });
+
+
+test('first-task links keep fuel accounting and material evidence before engineering',()=>{
+ assert.equal(PROJECT_ROUTES.find(route=>route.id==='plant')!.simulator,'/tutorial-05.html#chronology');
+ const materials=PROJECT_ROUTES.find(route=>route.id==='materials')!;
+ assert.equal(materials.simulator,materials.lesson);
+ assert.equal(materials.simulator,'/antares.html#material-investigation');
+ assert.match(materials.first,/assumed teaching case/);
+});
