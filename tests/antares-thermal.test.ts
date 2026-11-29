@@ -61,7 +61,7 @@ test('range endpoints can exceed the center control domain without clamping',()=
  for(const spread of [NaN,Infinity,-1,31])assert.throws(()=>thermalRange(50,800,spread),RangeError);
  assert.throws(()=>thermalRange(9,800,20),RangeError);assert.throws(()=>thermalRange(50,1101,20),RangeError);
 });
-test('engineering case comparison preserves controls and earns a check only from the transfer decision',()=>{
+test('engineering case comparison preserves controls and fixed-answer practice does not earn a check',()=>{
  const dom=new JSDOM('<main></main>'),previous=globalThis.document;globalThis.document=dom.window.document;
  try{
   const host=document.querySelector('main')!;mountThermalLesson(host);
@@ -74,7 +74,8 @@ test('engineering case comparison preserves controls and earns a check only from
   assert.equal(checks.length,0);
   const decision=host.querySelector<HTMLSelectElement>('#thermal-decision')!;
   for(const value of ['guarantee','b','']){decision.value=value;decision.dispatchEvent(new dom.window.Event('change'));}
-  assert.deepEqual(checks,[{id:'engineering-decision',passed:false},{id:'engineering-decision',passed:true},{id:'engineering-decision',passed:false}]);
+  assert.deepEqual(checks,[]);
+  assert.match(host.querySelector('#thermal-decision-feedback')!.textContent!,/Complete the calculated decision/);
   host.querySelector<HTMLButtonElement>('#thermal-clear')!.click();
   assert.equal(host.querySelector('#thermal-kept')!.textContent,'No engineering case kept.');
  }finally{globalThis.document=previous;dom.window.close();}

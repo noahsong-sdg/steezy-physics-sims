@@ -14,3 +14,5 @@
 .material-evidence-check select{width:100%;max-width:58rem;margin:.5rem 0 1rem;white-space:normal}
 #material-process-reading{min-height:3em;max-width:65rem}
 @media(max-width:600px){.material-process{grid-template-columns:1fr}.material-process button{flex-direction:row;align-items:baseline;min-height:44px;gap:.8rem}.material-question-nav button{flex-basis:calc(50% - .5rem)}.material-record-pair{flex-direction:column}.material-evidence-check select{font-size:1rem}}
+
+.material-workshop{margin:1.5rem 0;padding:1rem 0;border-block:1px solid var(--line)}.material-workshop summary{cursor:pointer}.material-workshop h4{margin-top:1.5rem}.material-workshop label{display:block;margin:.9rem 0 .35rem}.material-workshop input,.material-workshop select{max-width:100%;min-height:44px}.material-workshop input[type=number]{width:12rem}.material-workshop button{margin-top:.8rem}.material-table{overflow-x:auto}.material-table table{border-collapse:collapse;width:100%}.material-table th,.material-table td{padding:.65rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}

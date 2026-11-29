@@ -1,3 +1,4 @@
+import {mountThermalPractice} from './antares-material-workshop.js';
 import {thermalCase,thermalRange,THERMAL_ASSUMPTIONS} from './antares-thermal.js';
 
 export function mountThermalLesson(host:HTMLElement){
@@ -57,6 +58,7 @@ export function mountThermalLesson(host:HTMLElement){
  <select id="thermal-decision"><option value="">Choose a conclusion</option><option value="a">Choose A: its larger work bound removes the margin requirement</option><option value="b">B passes both model targets. Delivered work still needs a cycle model</option><option value="guarantee">B guarantees at least 30 kW delivered work</option></select>
  <p id="thermal-decision-feedback" role="status"></p><p><a href="#transport-lesson">Review the material evidence</a>.</p></div>`;
  host.append(section);
+ mountThermalPractice(section);
  const get=<E extends HTMLElement>(id:string)=>section.querySelector<E>(`#${id}`)!;
  const k=get<HTMLInputElement>('thermal-k'),hot=get<HTMLInputElement>('thermal-hot'),spread=get<HTMLInputElement>('thermal-spread');
  let process=0;
@@ -120,7 +122,7 @@ export function mountThermalLesson(host:HTMLElement){
  get<HTMLSelectElement>('thermal-decision').addEventListener('change',event=>{
   const choice=(event.target as HTMLSelectElement).value,passed=choice==='b';
   put('thermal-decision-feedback',choice?`${passed?'Correct.':'Examine both targets and the meaning of an upper bound.'} A fails the 100 K minimum margin. B passes this model screen. Neither bound establishes actual delivered work.`:'');
-  const doc=section.ownerDocument;doc.dispatchEvent(new doc.defaultView!.CustomEvent('antares-learning-check',{detail:{id:'engineering-decision',passed}}));
+  put('thermal-decision-feedback',get('thermal-decision-feedback').textContent+' This is practice. Complete the calculated decision below for the session check.');
  });
  get<HTMLSelectElement>('thermal-predict').addEventListener('change',event=>{
   const choice=(event.target as HTMLSelectElement).value;

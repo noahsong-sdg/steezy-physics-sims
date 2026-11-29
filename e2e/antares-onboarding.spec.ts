@@ -59,6 +59,13 @@ test('the onboarding route connects physics, material evidence and an engineerin
  await page.locator('#thermal-decision').selectOption('guarantee');
  await expect(earned).toContainText('Engineering pending');
  await page.locator('#thermal-decision').selectOption('b');
+ await expect(earned).toContainText('Engineering pending');
+ await page.locator('#thermal-transfer-task > summary').click();
+ await page.locator('#thermal-practice-margin').fill('83.3');
+ await page.locator('#thermal-practice-work').fill('32.35');
+ await page.locator('#thermal-practice-choice').selectOption('b');
+ await page.locator('#thermal-practice-reason').selectOption('margin');
+ await page.locator('#thermal-practice-check').click();
  await expect(earned).toContainText('Foundations 3/3 · Materials passed · Engineering passed');
  const order=await page.locator('#reactor-foundations,#accelerator-foundations,#foundation-checkpoint-host,#material-foundations,#vacancy-lesson,#transport-lesson,#thermal-host').evaluateAll(nodes=>nodes.map(n=>n.id));
  expect(order).toEqual(['reactor-foundations','accelerator-foundations','foundation-checkpoint-host','material-foundations','vacancy-lesson','transport-lesson','thermal-host']);
@@ -120,5 +127,43 @@ test('material snapshots retain record identity and engineering candidates updat
  await page.locator('[data-thermal-candidate="b"]').click();
  await expect(page.locator('#thermal-candidate-status')).toContainText('Minimum margin 133.3 K');
  await expect(page.locator('#thermal-case-comparison')).toContainText('The minimum margin increases');
+ await expect(page.locator('#onboarding-earned')).toContainText('Engineering pending');
+});
+
+
+test('material qualification and altered engineering cases require the stated evidence and mandatory constraints',async({page})=>{
+ await page.goto('/antares.html');
+ await expect(page.locator('#transport-select')).toBeEnabled();
+ await page.locator('#material-workshop > summary').click();
+ await page.locator('#material-qualified-record').selectOption('coupon');
+ await page.locator('#material-qualified-reason').selectOption('conditions');
+ await page.locator('#material-qualify').click();
+ await expect(page.locator('#material-qualification-feedback')).toContainText('choice is consistent');
+ await page.locator('#material-use-temperature').selectOption('1200');
+ await page.locator('#material-qualify').click();
+ await expect(page.locator('#material-qualification-feedback')).toContainText('No supplied record qualifies a 1200 K bulk input');
+ await page.locator('#material-qualified-record').selectOption('none');
+ await page.locator('#material-qualified-reason').selectOption('outside');
+ await page.locator('#material-qualify').click();
+ await expect(page.locator('#material-qualification-feedback')).toContainText('choice is consistent');
+ await page.locator('#material-refinement-change').fill('0.593');
+ await page.locator('#material-refinement-verdict').selectOption('pass');
+ await page.locator('#material-sampling-unit').selectOption('one');
+ await page.locator('#material-check-numerics').click();
+ await expect(page.locator('#material-numerical-feedback')).toContainText('Numerical reasoning is consistent');
+ const recipe=await page.request.get('/data/antares-sic-run-recipe.txt');expect(recipe.ok()).toBe(true);expect(await recipe.text()).toContain('400000-step measurement lasts 30 ps');
+ await page.locator('#thermal-transfer-task > summary').click();
+ await page.locator('#thermal-practice-case').selectOption('1');
+ await page.locator('#thermal-practice-margin').fill('133.3');
+ await page.locator('#thermal-practice-work').fill('31.25');
+ await page.locator('#thermal-practice-choice').selectOption('b');
+ await page.locator('#thermal-practice-reason').selectOption('margin');
+ await page.locator('#thermal-practice-check').click();
+ await expect(page.locator('#onboarding-earned')).toContainText('Engineering pending');
+ await page.locator('#thermal-practice-choice').selectOption('a');
+ await page.locator('#thermal-practice-reason').selectOption('containment');
+ await page.locator('#thermal-practice-check').click();
+ await expect(page.locator('#onboarding-earned')).toContainText('Engineering passed');
+ await page.locator('#thermal-practice-margin').fill('0');
  await expect(page.locator('#onboarding-earned')).toContainText('Engineering pending');
 });
