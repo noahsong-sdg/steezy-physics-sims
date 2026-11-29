@@ -10,7 +10,7 @@ fn valid(state: &[f64]) -> bool {
 fn advance(state: &mut [f64], c: &[f64], flags: &mut [f64]) -> Result<(), ()> {
     if !valid(state)
         || c.len() != 7
-        || flags.len() != state.len() / 9 + 2
+        || flags.len() != state.len() / 9 + 3
         || !c.iter().all(|v| v.is_finite())
         || c[0] <= 0.
         || c[1] <= 0.
@@ -22,9 +22,10 @@ fn advance(state: &mut [f64], c: &[f64], flags: &mut [f64]) -> Result<(), ()> {
         return Err(());
     }
     let (dt, a, length, b, v, k) = (c[0], c[1], c[2], c[3], c[4], c[5]);
-    let (particle_flags, statistics) = flags.split_at_mut(state.len() / 9);
-    for (p, flag) in state.chunks_exact_mut(9).zip(particle_flags) {
-        *flag = 1.;
+    // The first n values hold ordered boundary indices. The tail holds count and totals.
+    let (candidates, statistics) = flags.split_at_mut(state.len() / 9);
+    statistics[0] = 0.;
+    for (index, p) in state.chunks_exact_mut(9).enumerate() {
         if p[8] == 0. {
             continue;
         }
@@ -61,8 +62,9 @@ fn advance(state: &mut [f64], c: &[f64], flags: &mut [f64]) -> Result<(), ()> {
                 && !(p[4] == 0. && p[7] < 0.)
                 && !(p[4] == length && p[7] > 0.));
         if !wall_excluded || !axial_excluded {
-            *flag = 0.;
-            statistics[1] += 1.;
+            candidates[statistics[0] as usize] = index as f64;
+            statistics[0] += 1.;
+            statistics[2] += 1.;
             continue;
         }
         if !end.iter().chain(velocity.iter()).all(|v| v.is_finite()) {
@@ -71,7 +73,7 @@ fn advance(state: &mut [f64], c: &[f64], flags: &mut [f64]) -> Result<(), ()> {
         if c[6] == 1. {
             end[2] = ((end[2] % length) + length) % length;
         }
-        statistics[0] += 1.;
+        statistics[1] += 1.;
         p[2..5].copy_from_slice(&end);
         p[5..8].copy_from_slice(&velocity);
     }
@@ -185,14 +187,14 @@ mod tests {
     #[test]
     fn zero_field_drift_and_boundary_deferral() {
         let mut p = [40., 1., 0., 0., 0.5, 1., 2., 3., 1.];
-        let mut flags = [0.; 3];
+        let mut flags = [0.; 4];
         advance(&mut p, &[0.01, 1., 1., 0., 0., 1., 0.], &mut flags).unwrap();
-        assert_eq!(flags, [1., 1., 0.]);
+        assert_eq!(flags, [0., 0., 1., 0.]);
         assert!((p[2] - 0.01).abs() < 1e-15);
         assert_eq!(&p[5..8], &[1., 2., 3.]);
         let before = p;
         advance(&mut p, &[1., 1., 1., 0., 0., 1., 0.], &mut flags).unwrap();
-        assert_eq!(flags, [0., 1., 1.]);
+        assert_eq!(flags, [0., 1., 1., 1.]);
         assert_eq!(p, before);
     }
     #[test]
@@ -200,9 +202,9 @@ mod tests {
         for distance in [0., f64::EPSILON, 32. * f64::EPSILON, 64. * f64::EPSILON] {
             let mut p = [40., 1., 1. - distance, 0., 0.5, 0., 0., 0., 1.];
             let before = p;
-            let mut flags = [0.; 3];
+            let mut flags = [0.; 4];
             advance(&mut p, &[1e-7, 1., 1., 0., 0., 1., 0.], &mut flags).unwrap();
-            assert_eq!(flags[0], 0.);
+            assert_eq!(&flags[..2], &[0., 1.]);
             assert_eq!(p, before);
         }
     }
@@ -210,7 +212,7 @@ mod tests {
     fn invalid_step_preserves_state() {
         let mut p = [40., 1., 0., 0., 0.5, 1., 2., 3., 1.];
         let before = p;
-        assert!(advance(&mut p, &[f64::NAN, 1., 1., 0., 0., 1., 0.], &mut [0.; 3]).is_err());
+        assert!(advance(&mut p, &[f64::NAN, 1., 1., 0., 0., 1., 0.], &mut [0.; 4]).is_err());
         assert_eq!(p, before);
     }
 }

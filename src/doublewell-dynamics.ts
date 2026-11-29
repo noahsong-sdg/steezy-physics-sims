@@ -254,9 +254,10 @@ export function simulateDoublewell(c:DoublewellConfig,executionMode:DoublewellEx
  const stride=Math.max(1,Math.ceil(c.duration/c.dt/160));
  while(time<c.duration){
   const dt=Math.min(c.dt,c.duration-time);collide(dt/2);
-  const advanced=kernel?.resident?.advance(dt,c,c.boundary==='closed');
-  for(let particleIndex=0;particleIndex<ions.length;particleIndex++){
-   const p=ions[particleIndex];if(!p.active||advanced?.[particleIndex]===1)continue;
+  const candidates=kernel?.resident?.advance(dt,c,c.boundary==='closed');
+  for(let slot=0;slot<(candidates?.length??ions.length);slot++){
+   const particleIndex=candidates?candidates[slot]:slot;
+   const p=ions[particleIndex];if(!p.active)continue;
    let remaining=dt,elapsed=0,events=0;
    while(remaining>0){
     const next=kernel?.resident?kernel.resident.contact(p,p,remaining,c,c.boundary==='closed'):advanceDoublewell(p,p,remaining,c,c.boundary==='closed'?'periodic':'absorbing');
