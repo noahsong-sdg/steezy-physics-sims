@@ -1,0 +1,10 @@
+import{chromium}from'@playwright/test';
+const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+const p=await b.newPage({viewport:{width:1440,height:1000},reducedMotion:'reduce'});
+await p.goto('https://fieldwork-plasma-lab.fieldwork-plasma-lab.workers.dev/antares.html');
+await p.waitForFunction(()=>!document.querySelector('#atoms').disabled);const c=p.locator('#antares-scene');
+await p.waitForTimeout(700);const initial=await c.screenshot();
+await c.focus();await p.keyboard.press('ArrowLeft');await p.waitForTimeout(700);const orbit=await c.screenshot();
+await p.setViewportSize({width:1400,height:1000});await p.waitForTimeout(500);await p.setViewportSize({width:1440,height:1000});await p.waitForTimeout(700);const resized=await c.screenshot();
+console.log({orbitChangesImage:!initial.equals(orbit),resizeReturnsHome:initial.equals(resized)});
+await b.close();

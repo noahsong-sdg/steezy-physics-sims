@@ -1,0 +1,21 @@
+desktop labels [
+  { text: 'Shielding and cradle', w: 105.71875, h: 22 },
+  { text: 'Reactivity control drums', w: 127.015625, h: 22 },
+  { text: 'Graphite core and TRISO fuel', w: 147.6875, h: 22 },
+  { text: 'Sodium heat pipes', w: 98.890625, h: 22 },
+  { text: 'Primary heat exchanger', w: 122.71875, h: 22 },
+  { text: 'Nitrogen power conversion', w: 138.375, h: 22 },
+  { text: 'Power management', w: 106.25, h: 22 }
+]
+particle name Illustrative 3D reactor. Drag to orbit. Use arrow keys to turn and plus or minus to zoom.
+atoms name Illustrative 3D reactor. Drag to orbit. Use arrow keys to turn and plus or minus to zoom.
+phone label [
+  { text: 'Shielding and cradle', w: 129.65625, h: 28 },
+  { text: 'Reactivity control drums', w: 155.21875, h: 28 },
+  { text: 'Graphite core and TRISO fuel', w: 180.015625, h: 28 },
+  { text: 'Sodium heat pipes', w: 121.46875, h: 28 },
+  { text: 'Primary heat exchanger', w: 150.0625, h: 28 },
+  { text: 'Nitrogen power conversion', w: 168.84375, h: 28 },
+  { text: 'Power management', w: 130.296875, h: 28 }
+]
+phone overflow false
