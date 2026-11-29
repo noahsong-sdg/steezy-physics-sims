@@ -1,0 +1,47 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {JSDOM} from 'jsdom';
+import {createOnboardingState,foundationAnswer,FOUNDATION_CHECKS} from '../src/antares-onboarding.js';
+import {mountOnboarding} from '../src/antares-onboarding-ui.js';
+test('navigation never earns checks; wrong reassessment revokes a check',()=>{
+ const state=createOnboardingState();state.select('engineering');state.select('materials');
+ assert.deepEqual(state.snapshot(),{stage:'materials',foundationCount:0,materials:false,engineering:false});
+ state.mark('energy',true);assert.equal(state.snapshot().foundationCount,1);state.mark('energy',false);assert.equal(state.snapshot().foundationCount,0);
+ for(const item of FOUNDATION_CHECKS){assert.equal(foundationAnswer(item.id,item.correct).passed,true);assert.equal(foundationAnswer(item.id,(item.correct+1)%3).passed,false);}
+ assert.throws(()=>foundationAnswer('energy',NaN),RangeError);
+});
+test('route preserves free exploration and requires checked reasoning',()=>{
+ const dom=new JSDOM('<main></main>'),host=dom.window.document.querySelector('main')!,opened:string[]=[];
+ const route=mountOnboarding(host,{openComponent:id=>opened.push(id),openFields:()=>opened.push('fields'),openMaterial:()=>opened.push('materials'),openEngineering:()=>opened.push('engineering')});
+ const click=(selector:string)=>(host.querySelector(selector) as HTMLButtonElement).click();
+ click('[data-route-component="core"]');assert.deepEqual(opened,['core']);
+ assert.match(host.querySelector('#onboarding-earned')!.textContent!,/Foundations 0\/3/);
+ click('[data-foundation-check="energy"]');assert.match(host.querySelector('#route-feedback-energy')!.textContent!,/Choose an answer/);
+ click('input[name="route-energy"][value="0"]');click('[data-foundation-check="energy"]');
+ assert.match(host.querySelector('#onboarding-earned')!.textContent!,/Foundations 1\/3/);
+ click('input[name="route-energy"][value="1"]');assert.match(host.querySelector('#onboarding-earned')!.textContent!,/Foundations 0\/3/);
+ click('[data-route-stage="materials"]');click('#onboarding-open-stage');
+ click('[data-route-stage="engineering"]');click('#onboarding-open-stage');assert.deepEqual(opened,['core','materials','engineering']);
+ assert.equal(host.querySelector('[aria-current="step"]')!.getAttribute('data-route-stage'),'engineering');
+ dom.window.document.dispatchEvent(new dom.window.CustomEvent('antares-learning-check',{detail:{id:'materials-evidence',passed:true}}));
+ assert.match(host.querySelector('#onboarding-earned')!.textContent!,/Materials passed/);
+ dom.window.document.dispatchEvent(new dom.window.CustomEvent('antares-learning-check',{detail:{id:'engineering-decision',passed:'yes'}}));
+ assert.match(host.querySelector('#onboarding-earned')!.textContent!,/Engineering pending/);
+ route.markCheck('engineering-decision',true);assert.match(host.querySelector('#onboarding-earned')!.textContent!,/Engineering passed/);
+ route.markCheck('materials-evidence',false);assert.match(host.querySelector('#onboarding-earned')!.textContent!,/Materials pending/);
+ route.destroy();assert.equal(host.children.length,0);dom.window.close();
+});
+test('foundation checkpoint can follow the broad content without breaking feedback',()=>{
+ const dom=new JSDOM('<main></main><aside></aside>'),doc=dom.window.document,host=doc.querySelector('main')!,checkpoint=doc.querySelector('aside')!;
+ let fields=false;
+ const route=mountOnboarding(host,{openComponent:()=>{},openFields:()=>{fields=true;},openMaterial:()=>{},openEngineering:()=>{}},checkpoint);
+ assert.equal(host.querySelector('#onboarding-foundation-checks'),null);assert.ok(checkpoint.querySelector('#onboarding-foundation-checks'));
+ assert.equal(host.querySelector<HTMLDetailsElement>('#onboarding-panel')!.open,false);
+ (host.querySelector('#onboarding-fields') as HTMLButtonElement).click();assert.equal(fields,true);
+ (checkpoint.querySelector('input[name="route-shield"][value="1"]') as HTMLInputElement).click();
+ (checkpoint.querySelector('[data-foundation-check="shield"]') as HTMLButtonElement).click();
+ assert.match(host.querySelector('#onboarding-earned')!.textContent!,/Foundations 1\/3/);
+ const forward=[...checkpoint.querySelectorAll('button')].find(button=>button.textContent==='Continue to material evidence')!;
+ forward.click();assert.equal(host.querySelector('[aria-current="step"]')!.getAttribute('data-route-stage'),'materials');
+ route.destroy();assert.equal(checkpoint.children.length,0);dom.window.close();
+});

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {thermalCase} from '../src/antares-thermal.js';
+import {thermalCase,thermalRange,THERMAL_TARGETS} from '../src/antares-thermal.js';
 import {JSDOM} from 'jsdom';
 import {mountThermalLesson} from '../src/antares-thermal-ui.js';
 const close=(a:number,b:number)=>assert.ok(Math.abs(a-b)<1e-8,`${a} differs from ${b}`);
@@ -39,4 +39,54 @@ test('lesson controls update the energy path and explain both learning questions
    assert.match(host.querySelector(`#${feedback}`)!.textContent!,/Correct/);
   }
  }finally{globalThis.document=previous;dom.window.close();}
+});
+
+test('assumed range evaluates independent endpoints without changing the engine bound',()=>{
+ const r=thermalRange(50,800,20);
+ close(r.lowK,40);close(r.highK,60);close(r.worst.marginK,175);close(r.best.marginK,216+2/3);
+ close(r.worst.workBoundW,31_250);close(r.best.workBoundW,31_250);
+ assert.ok(r.marginPass&&r.boundPass);
+ const point=thermalRange(50,800,0);assert.deepEqual(point.worst,point.nominal);assert.deepEqual(point.best,point.nominal);
+});
+test('range screen rejects a nominally passing margin and separates the work-bound target',()=>{
+ const a=thermalRange(40,850,25),b=thermalRange(40,800,25);
+ close(a.nominal.marginK,125);close(a.worst.marginK,250/3);close(b.worst.marginK,400/3);
+ assert.ok(a.nominal.marginK>=THERMAL_TARGETS.marginK);assert.equal(a.marginPass,false);
+ assert.ok(b.marginPass&&b.boundPass);assert.equal(thermalRange(50,500,20).boundPass,false);
+ close(a.nominal.workBoundW,50_000*(1-300/850));close(b.nominal.workBoundW,31_250);
+});
+test('range endpoints can exceed the center control domain without clamping',()=>{
+ const low=thermalRange(10,1100,30),high=thermalRange(100,500,30);
+ close(low.lowK,7);close(low.worst.dropK,5000/7);close(high.highK,130);close(high.best.dropK,500/13);
+ for(const spread of [NaN,Infinity,-1,31])assert.throws(()=>thermalRange(50,800,spread),RangeError);
+ assert.throws(()=>thermalRange(9,800,20),RangeError);assert.throws(()=>thermalRange(50,1101,20),RangeError);
+});
+test('engineering case comparison preserves controls and earns a check only from the transfer decision',()=>{
+ const dom=new JSDOM('<main></main>'),previous=globalThis.document;globalThis.document=dom.window.document;
+ try{
+  const host=document.querySelector('main')!;mountThermalLesson(host);
+  const checks:unknown[]=[];document.addEventListener('antares-learning-check',event=>checks.push((event as CustomEvent).detail));
+  assert.match(host.querySelector('#thermal-range-result')!.textContent!,/40.0–60.0/);
+  assert.equal(host.querySelector<HTMLAnchorElement>('.engineering-decision a[href="#transport-lesson"]')!.textContent,'Review the material evidence');
+  host.querySelector<HTMLButtonElement>('#thermal-keep')!.click();
+  const hot=host.querySelector<HTMLInputElement>('#thermal-hot')!;hot.value='900';hot.dispatchEvent(new dom.window.Event('input'));
+  assert.match(host.querySelector('#thermal-case-comparison')!.textContent!,/2.08 kW. Minimum material margin -100.0 K/);
+  assert.equal(checks.length,0);
+  const decision=host.querySelector<HTMLSelectElement>('#thermal-decision')!;
+  for(const value of ['guarantee','b','']){decision.value=value;decision.dispatchEvent(new dom.window.Event('change'));}
+  assert.deepEqual(checks,[{id:'engineering-decision',passed:false},{id:'engineering-decision',passed:true},{id:'engineering-decision',passed:false}]);
+  host.querySelector<HTMLButtonElement>('#thermal-clear')!.click();
+  assert.equal(host.querySelector('#thermal-kept')!.textContent,'No engineering case kept.');
+ }finally{globalThis.document=previous;dom.window.close();}
+});
+
+test('all assumed range corners conserve energy and order margins',()=>{
+ for(const k of [10,100])for(const hot of [500,1100])for(const spread of [0,30]){
+  const r=thermalRange(k,hot,spread);
+  assert.ok(r.worst.marginK<=r.nominal.marginK&&r.nominal.marginK<=r.best.marginK);
+  for(const endpoint of [r.worst,r.best]){
+   close(endpoint.workBoundW+endpoint.rejectedMinimumW,50_000);
+   assert.ok(endpoint.marginK>=-750&&endpoint.marginK<=600);
+  }
+ }
 });

@@ -1,0 +1,57 @@
+import {test,expect} from '@playwright/test';
+
+test('the onboarding route connects physics, material evidence and an engineering decision',async({page})=>{
+ const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
+ await page.goto('/antares.html');
+ const earned=page.locator('#onboarding-earned');
+ await expect(earned).toContainText('Foundations 0/3');
+ await page.locator('#onboarding-activities-title').click();
+ await page.locator('[data-route-component="pipes"]').click();
+ await expect(page.locator('#lesson-title')).toHaveText('Sodium heat pipes');
+ await expect(earned).toContainText('Foundations 0/3');
+ await page.locator('#onboarding-fields').click();
+ await expect(page.locator('#accelerator-heading')).toBeInViewport();
+ await page.locator('#foundation-checkpoint-host summary').click();
+ for(const [id,value] of [['energy','0'],['shield','1'],['reactivity','2']]){
+  await page.locator(`input[name="route-${id}"][value="${value}"]`).check();
+  await page.locator(`[data-foundation-check="${id}"]`).click();
+ }
+ await expect(earned).toContainText('Foundations 3/3');
+ await page.locator('input[name="route-energy"][value="1"]').check();
+ await expect(earned).toContainText('Foundations 2/3');
+ await page.locator('input[name="route-energy"][value="0"]').check();
+ await page.locator('[data-foundation-check="energy"]').click();
+ await page.getByRole('button',{name:'Continue to material evidence',exact:true}).click();
+ await expect(page.locator('#particle')).toHaveAttribute('aria-pressed','true');
+ await expect(page.locator('#layer-title')).toHaveText('Silicon carbide');
+ await expect(page.locator('#transport-select')).toBeEnabled();
+ await page.locator('[data-material-question="defects"]').click();
+ await page.locator('[data-material-record="l12final"]').click();
+ await expect(page.locator('#transport-parameters')).toContainText('864 atoms');
+ await expect(page.locator('#transport-select')).toHaveValue('l12final');
+ await page.locator('[data-material-step="2"]').click();
+ await expect(page.locator('#material-process-reading')).toContainText('gradient');
+ await page.locator('.material-evidence-check summary').click();
+ await page.locator('#material-claim').selectOption('finite');
+ await page.locator('#material-followup').selectOption('controlled');
+ await expect(earned).toContainText('Materials passed');
+ await page.locator('#material-claim').selectOption('bulk');
+ await expect(earned).toContainText('Materials pending');
+ await page.locator('#material-claim').selectOption('finite');
+ await page.getByRole('link',{name:'Continue to the engineering choice',exact:true}).click();
+ await expect(page.locator('#thermal-tradeoff')).toBeInViewport();
+ await expect(page.locator('[data-route-stage="engineering"]')).toHaveAttribute('aria-current','step');
+ await expect(page.locator('#thermal-range-result')).toContainText('40.0–60.0 W/(m K)');
+ await page.locator('#thermal-keep').click();
+ await page.locator('#thermal-hot').fill('1000');await page.locator('#thermal-hot').dispatchEvent('input');
+ await expect(page.locator('#thermal-screen')).toContainText('Margin target fails');
+ await expect(page.locator('#thermal-case-comparison')).toContainText('Minimum material margin -200.0 K');
+ await page.locator('#thermal-decision').selectOption('guarantee');
+ await expect(earned).toContainText('Engineering pending');
+ await page.locator('#thermal-decision').selectOption('b');
+ await expect(earned).toContainText('Foundations 3/3 · Materials passed · Engineering passed');
+ const order=await page.locator('#reactor-foundations,#accelerator-foundations,#foundation-checkpoint-host,#material-foundations,#vacancy-lesson,#transport-lesson,#thermal-host').evaluateAll(nodes=>nodes.map(n=>n.id));
+ expect(order).toEqual(['reactor-foundations','accelerator-foundations','foundation-checkpoint-host','material-foundations','vacancy-lesson','transport-lesson','thermal-host']);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ expect(errors).toEqual([]);
+});

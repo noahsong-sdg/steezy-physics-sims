@@ -1,3 +1,7 @@
+import {mountOnboarding} from './antares-onboarding-ui.js';
+import './antares-onboarding.css';
+import './antares-material-path.css';
+import './antares-engineering.css';
 import {mountThermalLesson} from './antares-thermal-ui.js';
 import {mountVacancyLesson} from './antares-vacancies-ui.js';
 import './antares.css';
@@ -154,6 +158,14 @@ mountThermalLesson(element('thermal-host'));
 mountAcceleratorLesson();
 void mountTransportLesson();
 mountVacancyLesson();
+const onboarding=mountOnboarding(element('onboarding-host'),{
+ openComponent(id){inspect(id);element('component-lesson').scrollIntoView({block:'start'});},
+ openFields(){element('accelerator-foundations').scrollIntoView({block:'start'});},
+ openMaterial(){selectLayer('sic');element('material-foundations').focus({preventScroll:true});element('material-foundations').scrollIntoView({block:'start'});},
+ openEngineering(){element('thermal-host').focus({preventScroll:true});element('thermal-host').scrollIntoView({block:'start'});},
+},element('foundation-checkpoint-host'));
+document.querySelector('.material-next a')!.addEventListener('click',()=>onboarding.selectStage('engineering'));
+document.querySelector('.engineering-decision a[href="#transport-lesson"]')!.addEventListener('click',()=>onboarding.selectStage('materials'));
 window.setInterval(()=>{
  if(!atomicPlaying||!pilot)return;
  const time=performance.now(),steps=Math.floor((time-lastAtomicTime)/120);
