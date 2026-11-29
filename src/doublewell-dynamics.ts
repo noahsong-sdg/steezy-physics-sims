@@ -106,8 +106,9 @@ function equilibriumRadii(c:DoublewellConfig,s:IonSpecies){
  return {sample,peakRatio:bins/lowerIntegral};
 }
 
-export function simulateDoublewell(c:DoublewellConfig,executionMode:DoublewellExecutionMode='interactive'){
+export function simulateDoublewell(c:DoublewellConfig,executionMode:DoublewellExecutionMode='interactive',kernel?:import('./rust-coulomb.js').CoulombBatchKernel){
  validateDoublewell(c,executionMode);
+ if(kernel&&(c.collisionScattering??'takizuka-abe')!=='takizuka-abe')throw new Error('Select Takizuka–Abe scattering for the Rust batch kernel.');
  const tables=c.initialState==='equilibrium'?c.species.map(s=>equilibriumRadii(c,s)):null;
  const peakRatios=tables?.map(t=>t.peakRatio)??[1,1];
  const meanZ=c.species.reduce((sum,s)=>sum+s.chargeState,0)/2;
@@ -187,7 +188,7 @@ export function simulateDoublewell(c:DoublewellConfig,executionMode:DoublewellEx
     const torque=c.collisionMethod==='axisymmetric'?radialGap*impulse[1]
      :(pa.position[0]-pb.position[0])*impulse[1]-(pa.position[1]-pb.position[1])*impulse[0];
     absolutePairTorque+=Math.abs(torque);pairTorqueSquares+=torque*torque;
-   },c.collisionScattering??'takizuka-abe');
+   },c.collisionScattering??'takizuka-abe',kernel);
    const torque=cell.reduce((sum,p)=>sum+canonicalMomentum(p,p,c),0)-before;
    collisionTorque+=torque;absoluteCellTorque+=Math.abs(torque);
    collisions.pairs+=d.pairs;collisions.maxVariance=Math.max(collisions.maxVariance,d.maxVariance);
@@ -314,6 +315,7 @@ export function simulateDoublewell(c:DoublewellConfig,executionMode:DoublewellEx
   })),
  ];
  return {config:structuredClone(c),curves,metrics,history,species,conservation:{...conservation,localityQuadraticVariationScale},collisions,regime,regimeHistory,regimeSummary,
+  ...(kernel?{collisionBackend:kernel.provenance}:{}),
   scatteringMethod:c.collisionScattering??'takizuka-abe',
   spatialCollision:{method:c.collisionMethod??'fixed',target:c.collisionTarget??32,maxDepth:c.collisionMaxDepth??15,
    separationCoordinates:c.collisionMethod==='axisymmetric'?'r-z':'x-y-z',

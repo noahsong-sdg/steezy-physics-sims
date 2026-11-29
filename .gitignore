@@ -8,6 +8,7 @@ tools/
 public/
 scientific/*
 !scientific/rust-engineering/
+!scientific/rust-particles/
 !scientific/reactor-engineering/
 scientific/reactor-engineering/*
 !scientific/reactor-engineering/*.py
@@ -37,3 +38,4 @@ test-results/
 
 # Rebuild the native numerical library from its retained sources.
 /scientific/rust-engineering/target/
+/scientific/rust-particles/target/
