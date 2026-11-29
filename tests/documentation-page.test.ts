@@ -6,17 +6,20 @@ import {documentationPage} from '../scripts/documentation-page.mjs';
 import {numberedTutorials} from '../src/guide-topics.js';
 import {readScenario} from '../src/scenario-state.js';
 
-test('the documentation index contains seven tutorials and technical references without optional investigations',t=>{
+test('the documentation index connects all project objects to seven tutorials and model-choice practice',t=>{
  const dom=new JSDOM(documentationPage());t.after(()=>dom.window.close());const doc=dom.window.document;
  assert.equal(doc.querySelector('h1')!.textContent,'Docs & tutorials');
- assert.deepEqual([...doc.querySelectorAll('.guide-contents a')].map(a=>a.getAttribute('href')),['#tutorials','#documentation']);
- assert.equal(doc.querySelectorAll('main section').length,2);
+ assert.deepEqual([...doc.querySelectorAll('.guide-contents a')].map(a=>a.getAttribute('href')),['#project-route','#project-practice','#tutorials','#documentation']);
+ assert.equal(doc.querySelectorAll('main section').length,4);
+ assert.equal(doc.querySelectorAll('#project-route tbody tr').length,8);
+ for(const href of ['/antares.html','/laurelin.html','/?level=4','/?level=3#method-guide'])assert.ok(doc.querySelector(`#project-route a[href="${href}"]`),href);
+ assert.match(doc.querySelector('#project-route')!.textContent!,/independent reviewer/);
  assert.doesNotMatch(doc.body.textContent!,/undefined/);
- assert.match(doc.querySelector('a[href="/tutorial-07.html"]')!.parentElement!.textContent!,/Beam stopping, neutron output and target heat/);
+ assert.match(doc.querySelector('#tutorials')!.parentElement!.querySelector('a[href="/tutorial-07.html"]')!.parentElement!.textContent!,/Beam stopping, neutron output and target heat/);
  for(const href of ['/start.html','/guide.html',...numberedTutorials.map(tutorial=>`/tutorial-${tutorial.number}.html`),'/systems.html','/guide.html#views','/how-it-works.html','/equilibrium.html','/qualification.html'])assert.ok(doc.querySelector(`main a[href="${href}"]`),href);
  for(const link of doc.querySelectorAll<HTMLAnchorElement>('.guide-contents a'))assert.ok(doc.getElementById(link.hash.slice(1)));
  assert.equal(doc.querySelector('iframe,[data-guide-action],a[href^="/learn-"]'),null);
- assert.doesNotMatch(doc.body.textContent!,/investigations|experiments/i);
+ assert.doesNotMatch(doc.body.textContent!,/optional investigations/i);
 });
 
 test('the system overview separates model scope and provides valid simulator destinations',t=>{

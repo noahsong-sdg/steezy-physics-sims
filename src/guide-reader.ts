@@ -4,11 +4,13 @@ import {setupForceDiagram} from './guide-force.js';
 import {setupDensityScan} from './guide-density.js';
 import {setupEquationPlots} from './equation-dialog.js';
 import {setupPlantGuide} from './guide-plant.js';
+import {mountProjectPractice} from './project-learning.js';
 /** Links in the separate reader work without this script. Embedded readers use application actions. */
 export function setupGuideReader(win:Pick<Window,'document'|'parent'|'opener'|'location'|'matchMedia'|'addEventListener'|'open'>=window){
  const doc=win.document,embedded=win.parent!==win;doc.body.classList.toggle('embedded',embedded);
  setupEquationPlots(doc);
  setupPlantGuide(doc);
+ const projectPractice=doc.getElementById('project-practice');if(projectPractice)mountProjectPractice(projectPractice);
  for(const figure of doc.querySelectorAll<HTMLElement>('[data-view-example]'))setupViewsDiagram(figure);
  const origin=win.location.origin,status=doc.getElementById('reader-status'),browser=doc.defaultView!;
  if(embedded)for(const link of doc.querySelectorAll<HTMLAnchorElement>('a[href]'))if(['http:','https:'].includes(link.protocol)&&link.origin!==origin){link.target='_blank';link.relList.add('noopener');}
