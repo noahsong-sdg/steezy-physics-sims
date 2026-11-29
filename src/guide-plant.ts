@@ -1,3 +1,4 @@
+import {mountMarathonPractice} from './marathon-practice.js';
 const stages=[
  {title:'Prepare the blanket and initial fuel',where:'Before startup',reading:'The centrifuge supplies enriched lithium for the blanket. An initial tritium supply from outside the plant mixes with deuterium. Lithium stays outside the fusion chamber.',regions:['lithium'],routes:['feed','return']},
  {title:'Supply energy and start D–T fusion',where:'Fusion chamber',reading:'External equipment supplies energy to the fuel. D + T → ⁴He + n releases 17.6 MeV. Fusion supplies neutrons for the blanket.',regions:['core'],routes:['feed','return']},
@@ -92,6 +93,7 @@ export function setupPlantGuide(doc:Document){
   };
   previous.addEventListener('click',()=>{if(selected>0){selected--;paint();}});next.addEventListener('click',()=>{if(selected<stages.length-1){selected++;paint();}});
   paint();
+  if(!figure.querySelector('[data-marathon-practice]'))mountMarathonPractice(figure,'fuel');
  }
  for(const figure of doc.querySelectorAll<HTMLElement>('[data-tritium-extraction]')){
   for(const button of figure.querySelectorAll<HTMLButtonElement>('[data-extraction-method]')){
@@ -102,5 +104,11 @@ export function setupPlantGuide(doc:Document){
     for(const part of figure.querySelectorAll('[data-extraction-interface],[data-extraction-membrane]'))part.toggleAttribute('hidden',method===0);
    });
   }
+ }
+ const main=doc.querySelector<HTMLElement>('main'),title=doc.querySelector('h1')?.textContent??'';
+ if(main&&!doc.querySelector('[data-marathon-practice]')){
+  if(doc.querySelector('[data-guide-action="beamTarget"]'))mountMarathonPractice(main,'beam');
+  else if(title.includes('Model accuracy'))mountMarathonPractice(main,'checks');
+  else if(doc.querySelector('[data-drive-diagram]'))mountMarathonPractice(main,'drive');
  }
 }

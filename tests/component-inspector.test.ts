@@ -12,12 +12,13 @@ class Node{
  append(...children:Node[]){this.children.push(...children);}replaceChildren(...children:Node[]){this.children=children;}
  setAttribute(k:string,v:string){this.attributes[k]=v;}addEventListener(k:string,handler:(event?:any)=>void){this.events[k]=handler;}
  getBoundingClientRect(){return {left:0,top:0,width:200,height:200};}
+ querySelector(selector:string):Node|null{return this.children.find(n=>selector==='[data-engineering-decision]'&&n.dataset.engineeringDecision!==undefined)??this.children.map(n=>n.querySelector(selector)).find(Boolean)??null;}
 }
 const text=(node:Node):string=>node.textContent+node.children.map(text).join(' ');
 globalThis.IntersectionObserver=class {observe(){}disconnect(){}} as any;
 function setup(){
  const separator=new Node(),fusion=new Node(),svg=new Node('svg'),canvas=new Node('canvas');
- const doc={getElementById:(id:string)=>id==='separator-inspector'?separator:fusion,querySelector:()=>svg,createElement:(tag:string)=>new Node(tag),createElementNS:(_ns:string,tag:string)=>new Node(tag)};
+ const doc={getElementById:(id:string)=>id==='separator-inspector'?separator:fusion,querySelector:()=>svg,createElement:(tag:string)=>Object.assign(new Node(tag),{ownerDocument:doc}),createElementNS:(_ns:string,tag:string)=>new Node(tag)};
  const material=new THREE.MeshStandardMaterial({color:0x889999}),mesh=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),material);mesh.name='Exposed_copper_winding_section_001';
  const hardware=new THREE.Group();hardware.add(mesh);const camera=new THREE.PerspectiveCamera(50,1,.1,100);camera.position.z=4;camera.lookAt(0,0,0);let allowed=true;
  const renderHost=Object.assign(new Node(),{ownerDocument:doc});let apparatus:any;
