@@ -16,7 +16,7 @@ export function mountOnboarding(host:HTMLElement,callbacks:OnboardingCallbacks,c
  <nav class="onboarding-stages" aria-label="Learning stages">${ONBOARDING_STAGES.map((s,i)=>`<button type="button" data-route-stage="${s.id}" aria-controls="onboarding-panel"><span>0${i+1}</span>${s.title}<small data-route-status="${s.id}"></small></button>`).join('')}</nav>
  <details id="onboarding-panel" class="onboarding-panel"><summary id="onboarding-activities-title">Choose a physics activity</summary><p class="eyebrow" id="onboarding-scale"></p><h3 id="onboarding-stage-title"></h3><p id="onboarding-evidence"></p><p id="onboarding-task"></p>
  <div id="onboarding-foundations"><div class="onboarding-components" role="group" aria-label="Open an interactive component">${ANTARES_LEARNING_PATH.map(id=>`<button type="button" data-route-component="${id}">${antaresLesson(id).name}</button>`).join('')}<button type="button" id="onboarding-fields">Explore fields and particles</button></div>
- <details id="onboarding-foundation-checks"><summary>Foundation reasoning checks</summary><p>Answer each question, then do a reasoning check. Component visits do not earn these checks.</p>${FOUNDATION_CHECKS.map(check=>`<fieldset><legend>${check.question}</legend>${check.answers.map((answer,i)=>`<label><input type="radio" name="route-${check.id}" value="${i}"> ${answer}</label>`).join('')}<button type="button" data-foundation-check="${check.id}">Do a reasoning check</button><p id="route-feedback-${check.id}" role="status"></p></fieldset>`).join('')}</details></div>
+ <details id="onboarding-foundation-checks"><summary>Foundation reasoning checks</summary><p>Answer each question, then do a reasoning check. Component visits do not earn these checks.</p>${FOUNDATION_CHECKS.map(check=>`<fieldset><legend>${check.question}</legend><p class="foundation-context">${check.context}</p><button type="button" data-foundation-review="${check.id}">Open model: ${antaresLesson(check.component).name}</button>${check.answers.map((answer,i)=>`<label><input type="radio" name="route-${check.id}" value="${i}"> ${answer}</label>`).join('')}<button type="button" data-foundation-check="${check.id}">Do a reasoning check</button><p id="route-feedback-${check.id}" role="status"></p></fieldset>`).join('')}</details></div>
  <button type="button" id="onboarding-open-stage" hidden></button></details><p class="onboarding-earned" id="onboarding-earned" role="status"></p>`;
  host.append(root);
  const checks=root.querySelector<HTMLDetailsElement>('#onboarding-foundation-checks')!;
@@ -42,6 +42,9 @@ export function mountOnboarding(host:HTMLElement,callbacks:OnboardingCallbacks,c
  for(const button of root.querySelectorAll<HTMLButtonElement>('[data-route-component]'))button.addEventListener('click',()=>callbacks.openComponent(button.dataset.routeComponent as AntaresComponentId));
  get('onboarding-fields').addEventListener('click',callbacks.openFields);
  get('onboarding-open-stage').addEventListener('click',()=>{if(state.snapshot().stage==='materials')callbacks.openMaterial();else callbacks.openEngineering();});
+ for(const button of checks.querySelectorAll<HTMLButtonElement>('[data-foundation-review]'))button.addEventListener('click',()=>{
+  const check=FOUNDATION_CHECKS.find(item=>item.id===button.dataset.foundationReview)!;callbacks.openComponent(check.component);
+ });
  for(const button of checks.querySelectorAll<HTMLButtonElement>('[data-foundation-check]'))button.addEventListener('click',()=>{
   const id=button.dataset.foundationCheck as FoundationCheck,answer=checks.querySelector<HTMLInputElement>(`input[name="route-${id}"]:checked`);
   if(!answer){get(`route-feedback-${id}`).textContent='Choose an answer first.';return;}

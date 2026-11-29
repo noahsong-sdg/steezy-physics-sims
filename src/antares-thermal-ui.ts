@@ -5,6 +5,8 @@ export function mountThermalLesson(host:HTMLElement){
  section.innerHTML=`<p class="eyebrow">Engineering / A competing decision</p><h2>More possible work. Less temperature margin.</h2>
  <p>Raise an engine’s hot-side temperature. Predict what happens to its ideal work bound and the temperature of the material upstream.</p>
  <p>This assumed system is not an Antares or TRISO design. A steady slab transfers 50 kW to a reversible engine. The sink stays at 300 K.</p>
+ <p>For the same geometry and heat flow, higher conductivity gives a smaller temperature difference. The engine hot side is where heat enters the engine.</p>
+ <p>Temperature margin is the assumed material limit minus the calculated material temperature. A negative margin means the material temperature is more than that limit.</p>
  <label for="thermal-predict">At fixed conductivity, increasing hot-side temperature will…</label>
  <select id="thermal-predict"><option value="">Choose a prediction</option><option value="both">Increase the work bound and reduce temperature margin</option><option value="cooler">Increase the work bound and increase temperature margin</option><option value="same">Leave both unchanged</option></select>
  <p id="thermal-feedback" role="status">Choose a prediction, then examine the model.</p>
@@ -45,6 +47,8 @@ export function mountThermalLesson(host:HTMLElement){
  <h3>Apply the reasoning to a new case</h3>
  <p>Both candidates assume κ = 40 W/(m K), with a ±25% range. Candidate A uses an 850 K hot side. Candidate B uses 800 K.</p>
  <p>A has a 32.35 kW ideal work bound and an 83.3 K minimum margin. B has a 31.25 kW bound and a 133.3 K minimum margin.</p>
+ <div class="engineering-case-controls" role="group" aria-label="Set the model inputs to a candidate case"><button data-thermal-candidate="a" aria-pressed="false">Set A: 850 K</button><button data-thermal-candidate="b" aria-pressed="false">Set B: 800 K</button></div>
+ <p>Set each candidate in the model. Then choose a conclusion. These buttons do not earn a reasoning check.</p><p id="thermal-candidate-status" role="status"></p>
  <label for="thermal-decision">Which conclusion follows from the two teaching targets?</label>
  <select id="thermal-decision"><option value="">Choose a conclusion</option><option value="a">Choose A: its larger work bound removes the margin requirement</option><option value="b">B passes both model targets. Delivered work still needs a cycle model</option><option value="guarantee">B guarantees at least 30 kW delivered work</option></select>
  <p id="thermal-decision-feedback" role="status"></p><p><a href="#transport-lesson">Review the material evidence</a>.</p></div>`;
@@ -72,9 +76,19 @@ export function mountThermalLesson(host:HTMLElement){
   // Keep one margin scale for all cases in the stated input domain.
   const x=(margin:number)=>60+(margin+750)/1350*480;
   get('thermal-range-plot').innerHTML=`<title>Minimum and maximum material margin. Target at 100 K</title><path class="range-axis" d="M60 75H540"/><path class="range-band" d="M${x(r.worst.marginK)} 75H${x(r.best.marginK)}"/><path class="range-target" d="M${x(100)} 30V110"/><circle cx="${x(r.worst.marginK)}" cy="75" r="5"/><circle cx="${x(r.best.marginK)}" cy="75" r="5"/><text x="60" y="135">−750 K</text><text x="540" y="135" text-anchor="end">600 K</text><text x="${x(100)}" y="23" text-anchor="middle">100 K target</text><text x="60" y="55">Material margin</text>`;
-  if(kept)put('thermal-case-comparison',`Current minus kept case: ideal work bound ${((r.nominal.workBoundW-kept.work)/1000).toFixed(2)} kW. Minimum material margin ${(r.worst.marginK-kept.margin).toFixed(1)} K. Compare both targets before choosing.`);
+  const candidate=Number(k.value)===40&&Number(spread.value)===25?(Number(hot.value)===850?'a':Number(hot.value)===800?'b':undefined):undefined;
+  for(const button of section.querySelectorAll<HTMLButtonElement>('[data-thermal-candidate]'))button.setAttribute('aria-pressed',String(button.dataset.thermalCandidate===candidate));
+  put('thermal-candidate-status',candidate?`Current controls use candidate ${candidate.toUpperCase()}. Ideal work bound ${(r.nominal.workBoundW/1000).toFixed(2)} kW. Minimum margin ${r.worst.marginK.toFixed(1)} K. ${r.marginPass&&r.boundPass?'Both model targets pass.':'The margin target fails.'} Delivered work remains unverified.`:'Current control values are different from both candidates. Set each candidate to compare its results. The candidate cases stay fixed for the decision below.');
+  if(kept){
+   const workChange=r.nominal.workBoundW-kept.work,marginChange=r.worst.marginK-kept.margin;
+   const direction=(value:number)=>value>0?'increases':value<0?'decreases':'stays unchanged';
+   put('thermal-case-comparison',`Current minus kept case: ideal work bound ${(workChange/1000).toFixed(2)} kW. Minimum material margin ${marginChange.toFixed(1)} K. The work bound ${direction(workChange)}. The minimum margin ${direction(marginChange)}. Compare both targets before choosing.`);
+  }
  }
  k.addEventListener('input',draw);hot.addEventListener('input',draw);spread.addEventListener('input',drawRange);
+ for(const button of section.querySelectorAll<HTMLButtonElement>('[data-thermal-candidate]'))button.addEventListener('click',()=>{
+  k.value='40';spread.value='25';hot.value=button.dataset.thermalCandidate==='a'?'850':'800';draw();
+ });
  get('thermal-keep').addEventListener('click',()=>{
   const r=thermalRange(Number(k.value),Number(hot.value),Number(spread.value));
   kept={k:Number(k.value),hot:Number(hot.value),spread:Number(spread.value),work:r.nominal.workBoundW,margin:r.worst.marginK};

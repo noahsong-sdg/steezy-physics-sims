@@ -6,13 +6,13 @@ export const ONBOARDING_STAGES=[
 export type OnboardingStage=typeof ONBOARDING_STAGES[number]['id'];
 export type ExternalLearningCheck='materials-evidence'|'engineering-decision';
 export const FOUNDATION_CHECKS=[
- {id:'energy',correct:0,question:'An ideal engine receives 50 kW and supplies 20 kW of work. What must its cooler remove?',
+ {id:'energy',component:'cycle',context:'Heat is energy transfer because of a temperature difference. Work is energy transfer through a force and motion. Power measures energy transfer per second.',correct:0,question:'An ideal engine receives 50 kW and supplies 20 kW of work. What must its cooler remove?',
   answers:['30 kW: heat input equals work plus rejected heat.','50 kW: work does not change the heat balance.','0 kW: an ideal engine converts all heat into work.'],
   explanation:'The cooler removes 30 kW. Ideal does not mean complete heat conversion. The energy balance is 50 = 20 + 30 kW.'},
- {id:'shield',correct:1,question:'A thicker shield reduces the calculated uncollided fraction. What conclusion follows?',
+ {id:'shield',component:'shield',context:'The uncollided fraction is a ratio: particles that go across without a collision divided by particles directed at the shield. Absorbed dose is radiation energy absorbed per unit mass. Scattered particles can still deposit energy.',correct:1,question:'A thicker shield reduces the calculated uncollided fraction. What conclusion follows?',
   answers:['The calculated fraction proves the outside dose is safe.','That fraction falls. Dose still needs scattering, streaming, and energy information.','Shield attenuation specifies the drum angle needed for criticality.'],
   explanation:'The attenuation model tracks uncollided particles. It does not calculate dose or control-drum reactivity.'},
- {id:'reactivity',correct:2,question:'The generation model uses k of more than one. What can it establish?',
+ {id:'reactivity',component:'drums',context:'A fission can release neutrons that cause later fissions. In this model, one generation produces the next. k is the next neutron population divided by the current population.',correct:2,question:'The generation model uses k of more than one. What can it establish?',
   answers:['It establishes the reactor startup time in seconds.','It determines a physical control-drum angle.','Population grows per generation. Elapsed response time remains unspecified.'],
   explanation:'k sets multiplication per generation. This model omits generation timing, delayed neutrons, feedback, and the drum-angle relation.'},
 ] as const;
