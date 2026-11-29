@@ -1,4 +1,5 @@
 //! Batched Takizuka–Abe pair rotations. SI inputs, masses in atomic mass units.
+mod cell;
 mod resident;
 const AMU: f64 = 1.66053906660e-27;
 const CHARGE: f64 = 1.602176634e-19;
@@ -6,9 +7,21 @@ const EPSILON: f64 = 8.8541878128e-12;
 const SOURCES: &str = concat!(
     include_str!("lib.rs"),
     include_str!("resident.rs"),
+    include_str!("cell.rs"),
     include_str!("../Cargo.toml"),
     include_str!("../rust-toolchain.toml")
 );
+
+/// Scale before squaring to preserve finite large and subnormal vectors.
+/// WebAssembly has hardware sqrt but no hardware fused multiply-add.
+fn norm3(x: f64, y: f64, z: f64) -> f64 {
+    let scale = x.abs().max(y.abs()).max(z.abs());
+    if scale == 0. || !scale.is_finite() {
+        return scale;
+    }
+    let (x, y, z) = (x / scale, y / scale, z / scale);
+    scale * (x * x + y * y + z * z).sqrt()
+}
 
 fn pairs(input: &[f64], output: &mut [f64], phase: u32) -> Result<(), ()> {
     if input.len() < 3
@@ -33,7 +46,7 @@ fn pairs(input: &[f64], output: &mut [f64], phase: u32) -> Result<(), ()> {
         }
         let gvec = [x[4] - x[7], x[5] - x[8], x[6] - x[9]];
         if phase == 0 {
-            let g = gvec[0].hypot(gvec[1]).hypot(gvec[2]);
+            let g = norm3(gvec[0], gvec[1], gvec[2]);
             let mu = AMU * x[0] * x[2] / (x[0] + x[2]);
             let factor = x[1] * x[3] * CHARGE.powi(2) / EPSILON / mu;
             let variance = if g == 0. || input[0] == 0. || input[2] == 0. {
@@ -80,7 +93,7 @@ fn pairs(input: &[f64], output: &mut [f64], phase: u32) -> Result<(), ()> {
             ]
         };
         let c = cross(d, b);
-        let norm = c[0].hypot(c[1]).hypot(c[2]);
+        let norm = norm3(c[0], c[1], c[2]);
         let e1 = c.map(|v| v / norm);
         let e2 = cross(d, e1);
         let delta = variance.sqrt()
@@ -165,6 +178,23 @@ pub unsafe extern "C" fn mass_particles_pairs(
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn scaled_norm_extremes() {
+        for (x, y, z) in [
+            (0., 0., 0.),
+            (3., -4., 12.),
+            (1e300, -2e300, 3e300),
+            (1e-300, 2e-300, -3e-300),
+            (f64::from_bits(1), 0., 0.),
+            (f64::MAX, 0., 0.),
+        ] {
+            let expected = x.hypot(y).hypot(z);
+            let actual = norm3(x, y, z);
+            assert!(actual.is_finite());
+            assert!((actual - expected).abs() <= 4. * f64::EPSILON * expected);
+        }
+        assert_eq!(norm3(f64::MAX, f64::MAX, 0.), f64::INFINITY);
+    }
     #[test]
     fn energy_and_momentum() {
         let x = [

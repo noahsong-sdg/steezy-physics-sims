@@ -178,6 +178,16 @@ export function simulateDoublewell(c:DoublewellConfig,executionMode:DoublewellEx
   if(!c.collisions)return;
   for(const {ions:cell,densityM3:density}of collisionCells()){
    if(!Number.isFinite(density))throw new Error('A collision cell has zero physical volume.');
+   if(kernel?.resident){
+    const d=kernel.resident.collideCell(cell,density,c.coulombLog,dt,c.magneticT,collisionRandom);
+    collisions.pairs+=d[0];collisions.maxVariance=Math.max(collisions.maxVariance,d[1]);
+    collisions.largeAnglePairs+=d[3];collisions.unpairedIonSteps+=d[4];
+    collisionTorque+=d[6];absoluteCellTorque+=Math.abs(d[6]);absolutePairTorque+=d[7];pairTorqueSquares+=d[8];
+    collisions.pairSeparationSquaredSumM2+=d[9];collisions.maxPairSeparationM=Math.max(collisions.maxPairSeparationM,d[10]);
+    collisions.pairRadialSeparationSquaredSumM2+=d[11];collisions.maxPairRadialSeparationM=Math.max(collisions.maxPairRadialSeparationM,d[12]);
+    collisions.activeIonSteps+=cell.length;collisions.maxCellDensityM3=Math.max(collisions.maxCellDensityM3,density);
+    collisions.maxCellOccupancy=Math.max(collisions.maxCellOccupancy,cell.length);continue;
+   }
    const before=cell.reduce((sum,p)=>sum+canonicalMomentum(p,p,c),0);
    const collision=c.collisionMethod==='axisymmetric'?collideAxisymmetricCell<Ion>:collideCoulombCell;
    const d=collision(cell,density,c.coulombLog,dt,collisionRandom,(a,b,impulse)=>{
