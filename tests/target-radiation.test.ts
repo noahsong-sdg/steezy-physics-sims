@@ -2,9 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {rebinRadiationPower,frozenTargetRadiation} from '../src/target-radiation.js';
 import {simulateCoupledTarget,DEFAULT_COUPLED_TARGET} from '../src/coupled-target.js';
+import type {FusionBeamConfig} from '../src/fusion-reactor.js';
 import reference from '../web-assets/marathon-reference/salamander-beam-target.json' with {type:'json'};
 
-const beam=reference.beam,config={...DEFAULT_COUPLED_TARGET,depthCells:4,backingCells:8,samples:10};
+const stoppingModel=reference.beam.stoppingModel;
+assert.ok(stoppingModel==='linear'||stoppingModel==='geant4-bragg','The recorded source requires a supported stopping model.');
+const beam:FusionBeamConfig={...reference.beam,stoppingModel};
+const config={...DEFAULT_COUPLED_TARGET,depthCells:4,backingCells:8,samples:10};
 const sum=(a:number[])=>a.reduce((s,v)=>s+v,0);
 
 test('native integrated radiation power is conserved on uniform and graded meshes',()=>{
