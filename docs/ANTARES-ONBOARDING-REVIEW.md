@@ -224,3 +224,8 @@ The review corrected an electrical-input label and checked the complete STE dict
 Repeated mechanical details share five new draw objects. The assembly has 157 meshes and 44,136 triangles.
 The existing analytic models, recorded material data, and assessment requirements stay unchanged.
 The new comparison controls use the existing calculation to prevent different results in the tutorial and the main controls.
+
+The final visual check found a heat line through the plant-use equipment box.
+Its coordinates crossed the box interior, which could imply an incorrect heat connection.
+The corrected line enters the heater from the right. A geometry test rejects intersections with unrelated equipment.
+The test fails with the former path and passes with the correction.
