@@ -197,3 +197,11 @@ Each request creates a separate resident instance. No mutable kernel state is ca
 The numerical Rust binary is unchanged by this startup change.
 
 See [the short-run review](../../docs/reviews/rust-short-20261128/README.md) for repeat trials, timing limits, and failure checks.
+
+## Fixed-cell scans
+
+The v9 resident backend uses direct loops for both fixed-cell particle scans.
+Inactive rows are skipped before cell assignment and member output.
+Cell order, member order, volumes, validation, and scratch buffers remain unchanged.
+
+See [the fixed-scan review](../../docs/reviews/rust-fixed-scan-20261128/README.md) for profiles, rejected experiments, comparisons, and checks.
