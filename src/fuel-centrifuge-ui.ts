@@ -21,6 +21,7 @@ import {fuelCompositionCurves,fuelDensityCurves,zoomCompositionCurves} from './f
 import {createFuelLearningTools} from './fuel-learning-ui.js';
 import {DEFAULT_FUEL_FAILURE,firstFuelFailure,type FuelFailure} from './fuel-failure.js';
 import {createFuelFailureUI} from './fuel-failure-ui.js';
+import {appendEngineeringDecision} from './component-decisions.js';
 
 import type {FuelConfig} from './fuel-centrifuge.js';
 import type {FuelTransportCheckpoint,FuelTransportSnapshot} from './fuel-transport.js';
@@ -502,7 +503,7 @@ export function setupFuelCentrifuge({document:doc=document,request=requestSimula
    selector.value=componentResponse(id);motionMode.value='transport';elapsed=latest.result.config.durationS;playing=false;
    draw();playback();onResults();
   });description.append(resultButton);
-  const details=el('details');details.append(el('summary','Materials & model'),el('p',typeof part?.purpose==='string'?part.purpose:record.purpose),el('p',typeof part?.materialBasis==='string'?part.materialBasis:record.material),el('p',record.basis));description.append(details);refreshInstrument();
+  const details=el('details');details.append(el('summary','Materials & model'),el('p',typeof part?.purpose==='string'?part.purpose:record.purpose),el('p',typeof part?.materialBasis==='string'?part.materialBasis:record.material),el('p',record.basis));description.append(details);appendEngineeringDecision(description,id,'fuel');refreshInstrument();
  }
  function refreshInstrument(state:DiagnosticState|null=latest?diagnosticState(latest.result):null){
   refreshControlEffect();

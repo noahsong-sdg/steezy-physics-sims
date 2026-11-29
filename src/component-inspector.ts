@@ -1,4 +1,5 @@
 import {separatorComponents,fusionComponents,separatorComponentId} from './component-catalog.js';
+import {appendEngineeringDecision} from './component-decisions.js';
 
 import type {Component} from './component-catalog.js';
 import type {Camera, Color, Material, Mesh, Object3D, Raycaster, Vector2} from 'three';
@@ -32,6 +33,7 @@ function inspector(doc: Document,host: HTMLElement,components: Component[],onSel
   for(const [key,button]of choices)button.setAttribute('aria-pressed',String(key===id));
   const basis=make(doc,'details');basis.append(make(doc,'summary','Materials & model'),make(doc,'p',c.material),make(doc,'p',c.basis));basis.className='component-basis';
   readout.replaceChildren(make(doc,'h3',c.name),make(doc,'p',c.purpose),basis);
+  appendEngineeringDecision(readout,id,components===fusionComponents?'fusion':'separator');
   if(components===fusionComponents){const link=make(doc,'a','Published source ↗');link.href=c.source??'https://www.marathonfusion.com/beam-driven-fusion/';readout.append(link);}
   onSelect?.(id,notify);
  }
