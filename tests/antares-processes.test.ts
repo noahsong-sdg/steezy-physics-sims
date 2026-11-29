@@ -45,3 +45,34 @@ test('component changes reset progressive teaching and cannot leave the previous
  assert.deepEqual(calls,[.995]);
  assert.throws(()=>tutorial.update(5),RangeError);
 });
+
+test('both prescribed cases reveal retained results without replacing the current control or earning credit',()=>{
+ const dom=new JSDOM('<main></main>');
+ try{
+  const host=dom.window.document.querySelector('main')!,calls:number[]=[],checks:unknown[]=[];
+  dom.window.document.addEventListener('antares-learning-check',event=>checks.push(event));
+  const tutorial=mountProcessLesson(host,value=>calls.push(value));tutorial.select('pipes');
+  const pair=()=>host.querySelector<HTMLElement>('[data-process-pair]')!;
+  assert.equal(pair().hidden,true);
+  assert.match(host.textContent!,/Each component experiment operates independently.*does not set the inputs of another component/);
+  host.querySelector<HTMLButtonElement>('[data-process-case="0"]')!.click();
+  assert.equal(pair().hidden,true);
+  assert.equal(host.querySelector('[data-process-case="0"]')!.getAttribute('aria-pressed'),'true');
+  host.querySelector<HTMLButtonElement>('[data-process-case="1"]')!.click();
+  assert.equal(pair().hidden,false);assert.deepEqual(calls,[250,1000]);
+  assert.deepEqual([...pair().querySelectorAll('tbody tr')].map(row=>[...row.querySelectorAll('td')].map(cell=>cell.textContent)),[['250','62.5'],['1000','250']]);
+  assert.match(pair().textContent!,/four times the necessary vapor flow.*does not calculate the heat-pipe capacity/);
+  tutorial.update(500);
+  assert.match(host.querySelector('output')!.textContent!,/Vapor flow \/ mg\/s: 125/);
+  assert.equal(host.querySelector('[data-process-case][aria-pressed="true"]'),null);
+  assert.equal(pair().hidden,false);assert.equal(calls.length,2);
+  host.querySelector<HTMLButtonElement>('[data-process-step="2"]')!.click();
+  assert.equal(pair().hidden,false);
+  tutorial.select('cycle');assert.equal(pair().hidden,true);
+  tutorial.update(600);assert.equal(pair().hidden,true);
+  tutorial.update(1000);assert.equal(pair().hidden,false);
+  assert.deepEqual([...pair().querySelectorAll('tbody tr')].map(row=>row.lastElementChild!.textContent),['50','70']);
+  assert.match(pair().textContent!,/20 percentage points.*not Brayton efficiencies/);
+  assert.deepEqual(checks,[]);
+ }finally{dom.window.close();}
+});
