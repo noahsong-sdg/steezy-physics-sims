@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {DataTexture} from 'three';
+import {DataTexture,Raycaster,Vector3} from 'three';
 import {buildAntaresAssembly} from '../src/antares-scene.js';
 test('assembly and particle modes expose the selected scale without hidden reactor picks',()=>{
  const model=buildAntaresAssembly();assert.equal(model.groups.size,7);
@@ -151,5 +151,26 @@ test('curved shield surfaces have continuous normals while end faces stay flat',
    else shared.set(key,normal);
   }
   assert.ok(comparisons>100);assert.ok(flatEnds>100);
+ }
+});
+
+
+test('socket heads have recessed centers and face out of their component joints',()=>{
+ const model=buildAntaresAssembly();model.root.updateMatrixWorld(true);
+ const bolts=model.picks.filter(mesh=>mesh.name.endsWith('-socket-head'));
+ assert.equal(bolts.length,64);
+ for(const bolt of bolts){
+  const shield=bolt.name==='shield-socket-head',radius=shield?.045:.035,depth=shield?.065:.12;
+  assert.equal(model.componentIds.get(bolt),shield?'shield':'cycle');
+  const direction=new Vector3(0,1,0).transformDirection(bolt.matrixWorld);
+  const outward=shield?new Vector3(0,0,Math.sign(bolt.position.z)):new Vector3(Math.sign(bolt.position.x-3),0,0);
+  assert.ok(direction.dot(outward)>.999);
+  const hit=(x:number)=>{
+   const origin=bolt.localToWorld(new Vector3(x,depth*2,0));
+   return new Raycaster(origin,direction.clone().negate()).intersectObject(bolt,false)[0];
+  };
+  const center=hit(0),rim=hit(radius*.7);assert.ok(center&&rim);
+  assert.ok(center.distance-rim.distance>depth*.4,'The socket center must be below the surrounding face');
+  assert.ok(Math.abs(bolt.worldToLocal(center.point.clone()).y)<1e-7);
  }
 });
