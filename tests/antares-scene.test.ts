@@ -34,3 +34,54 @@ test('camera framing contains every bounding corner in portrait and landscape',a
   }
  }
 });
+
+test('closed and cutaway shields retain the same wall thickness and open axial bore',async()=>{
+ const T=await import('three'),model=buildAntaresAssembly();model.root.updateMatrixWorld(true);
+ const wall=(name:string)=>model.picks.find(mesh=>mesh.name===name)!;
+ const closed=wall('shield-closed-wall'),cutaway=wall('shield-cutaway-wall');
+ const ray=(mesh:typeof closed,origin:number[],direction:number[],far=10)=>{
+  const hits=new T.Raycaster(new T.Vector3(...origin),new T.Vector3(...direction),0,far).intersectObject(mesh);
+  return hits.filter((hit,i)=>i===0||Math.abs(hit.distance-hits[i-1].distance)>1e-5);
+ };
+ for(const mesh of [closed,cutaway]){
+  const surfaces=ray(mesh,[-2,0,0],[1,0,0],.9);
+  assert.equal(surfaces.length,2);
+  assert.ok(Math.abs(surfaces[0].point.x+1.462)<.002);
+  assert.ok(Math.abs(surfaces[1].point.x+1.348)<.002);
+  const end=ray(mesh,[-1.4,0,-3],[0,0,1]);
+  assert.equal(end.length,2);assert.ok(Math.abs(end[0].point.z+1.962)<.002);
+  assert.equal(ray(mesh,[0,0,-3],[0,0,1]).length,0);
+  assert.equal(model.componentIds.get(mesh),'shield');assert.ok(model.picks.includes(mesh));
+ }
+ assert.equal(ray(closed,[2,0,0],[-1,0,0],.9).length,2);
+ assert.equal(ray(cutaway,[2,0,0],[-1,0,0],.9).length,0);
+});
+
+test('cutaway picks expose the interior while closed inspection picks the shield',async()=>{
+ const T=await import('three'),model=buildAntaresAssembly();
+ for(const cutaway of [false,true]){
+  model.view('assembly',false,cutaway);model.root.updateMatrixWorld(true);
+  const hits=new T.Raycaster(new T.Vector3(2,0,0),new T.Vector3(-1,0,0)).intersectObjects(model.picks);
+  const hit=hits.find(hit=>hit.object.visible&&hit.object.parent?.visible)!;
+  assert.equal(model.componentIds.get(hit.object),cutaway?'drums':'shield');
+  const walls=model.picks.filter(mesh=>mesh.name==='shield-cutaway-wall'||mesh.name==='shield-closed-wall');
+  assert.equal(walls.filter(mesh=>mesh.visible).length,1);
+ }
+});
+
+test('label anchors identify component surfaces and follow separated components',async()=>{
+ const T=await import('three'),model=buildAntaresAssembly();model.view('assembly',false,true);model.root.updateMatrixWorld(true);
+ for(const [id,anchor] of Object.entries(model.labelAnchors)){
+  const normal=['exchanger','cycle','power'].includes(id)?new T.Vector3(1,0,0):new T.Vector3(0,0,-1);
+  const surfaces=model.picks.filter(mesh=>mesh.visible&&model.componentIds.get(mesh)===id);
+  const hit=new T.Raycaster(anchor.clone().addScaledVector(normal,.2),normal.clone().negate(),0,.3).intersectObjects(surfaces)[0];
+  assert.ok(hit,`${id} anchor must identify a visible surface`);
+  assert.ok(Math.abs(hit.distance-.2)<.015,`${id} anchor must lie on its component`);
+ }
+ model.view('assembly',true,true);model.root.updateMatrixWorld(true);
+ for(const [id,group] of model.groups){
+  const anchor=model.labelAnchors[id],world=group.localToWorld(anchor.clone());
+  assert.ok(Math.abs(world.x-anchor.x-group.position.x)<1e-8);
+  assert.equal(world.y,anchor.y);assert.equal(world.z,anchor.z);
+ }
+});

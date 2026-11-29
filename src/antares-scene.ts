@@ -28,10 +28,18 @@ export function buildAntaresAssembly(){
   const mesh=new T.Mesh(g,new T.MeshStandardMaterial({color,roughness:color===finishes.graphite?.85:color===finishes.dark?.42:.28,metalness:color===finishes.graphite?.05:.92,side:T.DoubleSide}));
   mesh.position.set(...p);componentIds.set(mesh,id);group.add(mesh);picks.push(mesh);return mesh;
  }
- const shellSection=new T.Shape();
- shellSection.absarc(0,0,1.45,Math.PI/2,Math.PI*1.9,false);
- shellSection.absarc(0,0,1.36,Math.PI*1.9,Math.PI/2,true);shellSection.closePath();
- const shell=part('shield',new T.ExtrudeGeometry(shellSection,{depth:3.9,steps:1,curveSegments:48,bevelEnabled:true,bevelThickness:.012,bevelSize:.012,bevelSegments:2}),finishes.metal,[0,0,-1.95]);
+ function wall(outer:number,inner:number,depth:number,cutaway=false){
+  const section=new T.Shape();
+  if(cutaway){
+   section.absarc(0,0,outer,Math.PI/2,Math.PI*1.9,false);
+   section.absarc(0,0,inner,Math.PI*1.9,Math.PI/2,true);section.closePath();
+  }else{
+   section.absarc(0,0,outer,0,Math.PI*2,false);
+   const hole=new T.Path();hole.absarc(0,0,inner,0,Math.PI*2,true);section.holes.push(hole);
+  }
+  return new T.ExtrudeGeometry(section,{depth,steps:1,curveSegments:48,bevelEnabled:true,bevelThickness:.012,bevelSize:.012,bevelSegments:2});
+ }
+ const shell=part('shield',wall(1.45,1.36,3.9,true),finishes.metal,[0,0,-1.95]);shell.name='shield-cutaway-wall';
  part('shield',new RoundedBoxGeometry(3.4,.22,4.5,3,.06),finishes.dark,[0,-1.65,0]);
  for(let x=-2;x<=2;x++)for(let y=-2;y<=2;y++)if(x*x+y*y<6){
   const fuel=part('core',new T.CylinderGeometry(.22,.22,2.6,6),finishes.graphite,[x*.43,y*.43,0]);fuel.rotation.x=Math.PI/2;
@@ -48,14 +56,11 @@ export function buildAntaresAssembly(){
  for(const z of [1.7,3.2])part('cycle',new T.BoxGeometry(1.7,.12,.12),finishes.copper,[1.95,0,z]);
  part('power',new RoundedBoxGeometry(1.2,1.7,1.1,3,.06),finishes.dark,[3,-.1,-1]);
  // Illustrative fabrication interfaces help distinguish the functional assemblies.
- function ring(id:AntaresComponentId,radius:number,tube:number,z:number,color=finishes.metal){
-  return part(id,new T.TorusGeometry(radius,tube,8,64),color,[0,0,z]);
- }
  for(const z of [-1.95,1.95]){
-  ring('shield',1.45,.065,z);
+  part('shield',wall(1.52,1.34,.08),finishes.metal,[0,0,z-.04]);
   for(let i=0;i<16;i++){
    const angle=i*Math.PI/8;
-   const bolt=part('shield',new T.CylinderGeometry(.045,.045,.065,6),finishes.metal,[1.46*Math.cos(angle),1.46*Math.sin(angle),z]);bolt.rotation.x=Math.PI/2;
+   const bolt=part('shield',new T.CylinderGeometry(.045,.045,.065,6),finishes.metal,[1.46*Math.cos(angle),1.46*Math.sin(angle),z+Math.sign(z)*.06]);bolt.rotation.x=Math.PI/2;
   }
  }
  for(const z of [2.3,3.21]){
@@ -110,7 +115,7 @@ export function buildAntaresAssembly(){
   cover.visible=mode==='assembly'&&!cutaway;
   if(mode!=='assembly')flow.visible=false;
  }
- const cover=part('shield',new T.CylinderGeometry(1.45,1.45,3.9,64,1,true),finishes.metal,[0,0,0]);cover.rotation.x=Math.PI/2;cover.visible=false;
+ const cover=part('shield',wall(1.45,1.36,3.9),finishes.metal,[0,0,-1.95]);cover.name='shield-closed-wall';cover.visible=false;
  const flow=new T.Group();root.add(flow);flow.visible=false;
  const dot=new T.Mesh(new T.SphereGeometry(.075,12,8),new T.MeshBasicMaterial({color:0xe4b679}));flow.add(dot);
  const route=new T.Line(new T.BufferGeometry(),new T.LineDashedMaterial({color:0xe4b679,dashSize:.12,gapSize:.09}));flow.add(route);
@@ -127,7 +132,14 @@ export function buildAntaresAssembly(){
    mesh.material.emissive.setHex(TRISO_LAYERS[i].id===id?0x7a5c2d:0);mesh.material.emissiveIntensity=.12;
   }
  }
- return {root,groups,picks,particle,layerMeshes,componentIds,layerIds,select,selectLayer,showFlow,view};
+ // Attach each leader to a component surface, instead of an empty group center.
+ const labelAnchors:Record<AntaresComponentId,T.Vector3>={
+  shield:new T.Vector3(-.29,1.46,-2.002),drums:new T.Vector3(1.15,.12,-1.4),
+  core:new T.Vector3(.43,.43,-1.3),pipes:new T.Vector3(.98,.43,-1.45),
+  exchanger:new T.Vector3(1.25,1.15,2.35),cycle:new T.Vector3(3.495,.2,1.7),
+  power:new T.Vector3(3.6,.3,-1.2)
+ };
+ return {root,groups,picks,particle,layerMeshes,componentIds,layerIds,labelAnchors,select,selectLayer,showFlow,view};
 }
 export function createAntaresScene(canvas:HTMLCanvasElement,onSelect:(id:AntaresComponentId)=>void,onLayer:(id:TrisoLayerId)=>void){
  const renderer=new T.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));
@@ -165,7 +177,6 @@ export function createAntaresScene(canvas:HTMLCanvasElement,onSelect:(id:Antares
   previous.dispose();dirty=true;
  });
  controls.addEventListener('change',()=>{dirty=true;});
- const centers=new Map([...model.groups].map(([id,group])=>[id,new T.Box3().setFromObject(group).getCenter(new T.Vector3())]));
  const ray=new T.Raycaster(),pointer=new T.Vector2();let down:[number,number]=[0,0];
  canvas.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];});
  canvas.addEventListener('pointerup',e=>{
@@ -211,7 +222,7 @@ export function createAntaresScene(canvas:HTMLCanvasElement,onSelect:(id:Antares
   if(currentView==='atoms')home();
  },atomicFrame(index:number){atoms?.frame(index);dirty=true;},onFrame(callback:(time:number)=>void){onFrame=callback;},project(id:AntaresComponentId){
   const group=model.groups.get(id)!;
-  const point=group.localToWorld(centers.get(id)!.clone()).project(camera);
+  const point=group.localToWorld(model.labelAnchors[id].clone()).project(camera);
   return {x:(point.x+1)/2,y:(1-point.y)/2,visible:group.visible&&point.z>=-1&&point.z<=1};
  },view(mode:AntaresView,exploded:boolean,cutaway:boolean){
   dirty=true;const reframe=mode!==currentView||exploded!==lastExploded;

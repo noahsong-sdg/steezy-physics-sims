@@ -1,3 +1,4 @@
+import {mountMaterialPath} from './antares-material-path.js';
 import {readSicTransport,readSicVacancyTransport,transportMean,transportFitRegion,type SicTransport} from './antares-transport.js';
 
 const labels:Record<string,string>={branch_agreement:'Agreement between the two heat paths',linear_profiles:'Linear temperature profiles',block_sampling:'Block sampling',half_stability:'Agreement between measurement halves',reservoir_power_balance:'Reservoir power balance'};
@@ -13,6 +14,7 @@ export async function mountTransportLesson(){
  const el=<T extends HTMLElement>(id:string)=>section.querySelector<T>(`#${id}`)!;
  const select=el<HTMLSelectElement>('transport-select'),average=el<HTMLInputElement>('transport-average'),slider=el<HTMLInputElement>('transport-window');
  const fitSelect=el<HTMLSelectElement>('transport-fit-region');
+ const materialPath=mountMaterialPath(section,select);
  let current:SicTransport|null=null;
  const drawFit=()=>{if(current)drawFitRegion(current,Number(fitSelect.value) as 0|1|2,el('transport-fit-profile'),el('transport-fit-result'));};
  fitSelect.addEventListener('change',drawFit);
@@ -21,7 +23,7 @@ export async function mountTransportLesson(){
  el('transport-atoms').addEventListener('click',()=>document.getElementById('open-atoms')!.click());
  el('transport-reference-atoms').addEventListener('click',()=>{document.querySelector<HTMLButtonElement>('[data-atomic-record=transport]')!.click();document.getElementById('open-atoms')!.click();});
  const load=async()=>{
- select.disabled=true;el('transport-record').hidden=true;el('transport-status').textContent='Loading the completed transport record…';
+ select.disabled=true;materialPath.setLoading(true);el('transport-record').hidden=true;el('transport-status').textContent='Loading the completed transport record…';
  const url:Record<string,string>={l12vacancy1920:'/data/antares-sic-transport-l12-carbon-vacancy-1920ps.json',l12final:'/data/antares-sic-transport-l12-1920ps.json',l12damping1920:'/data/antares-sic-transport-l12-damping02-1920ps.json',l12gradient1920:'/data/antares-sic-transport-l12-delta100-1920ps.json',l12:'/data/antares-sic-transport.json',l12long:'/data/antares-sic-transport-l12-long.json',l12extended:'/data/antares-sic-transport-l12-480ps.json',l12gradient480:'/data/antares-sic-transport-l12-delta100-480ps.json',l12damping480:'/data/antares-sic-transport-l12-damping02-480ps.json',l12damping:'/data/antares-sic-transport-l12-damping02.json',l12disjoint:'/data/antares-sic-transport-l12-seed929173.json',l12disjoint480:'/data/antares-sic-transport-l12-480ps-seed929173.json',l12gradient:'/data/antares-sic-transport-l12-delta100.json',t4l12:'/data/antares-sic-transport-t4-l12.json',t4repeat:'/data/antares-sic-transport-t4-l12-seed929173.json',t5l12:'/data/antares-sic-transport-t5-l12.json',l12repeat:'/data/antares-sic-transport-l12-seed829174.json',l24:'/data/antares-sic-transport-l24.json',l24fixed:'/data/antares-sic-transport-l24-fixed-width.json',l24extended:'/data/antares-sic-transport-l24-fixed-width-480ps.json',l48extended:'/data/antares-sic-transport-l48-fixed-width-480ps.json',l48fixed:'/data/antares-sic-transport-l48-fixed-width.json',l48:'/data/antares-sic-transport-l48.json'};
  const selectedUrl=url[select.value];
  try{
@@ -58,7 +60,7 @@ export async function mountTransportLesson(){
   slider.max=String(data.profiles.length-1);
   draw();drawEnergy(data,el('transport-energy'));drawHalves(data,el('transport-half-profiles'));
  }catch{current=null;el('transport-record').hidden=true;el('transport-status').textContent='The selected transport record could not be loaded. No transport result is shown.';}
- finally{select.disabled=false;}
+ finally{select.disabled=false;materialPath.setLoading(false);}
  };
  for(const [id,value] of [['transport-compare-perfect','l12final'],['transport-compare-vacancy','l12vacancy1920']]){
   el<HTMLButtonElement>(id).addEventListener('click',()=>{if(select.disabled)return;select.value=value;void load();});

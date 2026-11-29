@@ -12,7 +12,7 @@ This review checked the local source descriptions. It did not independently conf
 Public Antares statements, generic engineering principles, assumed inputs, and local simulation results must remain separate.
 The public neutral-beam award does not establish integration with the R1 reactor.
 
-## Findings and this iteration
+## First iteration findings
 
 | Finding | Evidence and technical cause | Change or remaining action |
 | --- | --- | --- |
@@ -78,10 +78,10 @@ At an 800 K engine hot side and a 300 K sink, the efficiency bound is 0.625.
 The work bound is 31.25 kW; minimum rejected heat is 18.75 kW.
 These checks establish agreement with the stated elementary model. They do not validate the assumed hardware or engineering limits.
 
-Remaining render issue: the closed outer cover is a thin surface, while the cutaway shell has visible wall thickness.
+The first iteration left a render issue: the closed outer cover was a thin surface, while the cutaway shell had visible wall thickness.
 This is illustrative geometry, but matching their construction would improve the next inspection pass.
 
-## Local verification
+## First iteration local verification
 
 The final implementation passed these checks:
 
@@ -97,3 +97,57 @@ The thermal section now has its own class. The existing section-order regression
 These checks establish local implementation behavior. They do not measure onboarding effectiveness or actual phone GPU performance.
 
 The rendering regression exercises actual WebGL context loss and restoration. Generated studio reflections must be rebuilt after loss. The handler restores the clear color and rounded viewport after environment generation. Desktop and phone checks require exact before-and-after PNG equality within the same browser, and verify that drawing stops again when idle. These are implementation checks, not a physical-device performance benchmark.
+
+
+## Connected onboarding iteration
+
+The next iteration connects three stages: broad interactive physics, recorded materials simulations, and an engineering choice.
+The assembly appears before the route menu. Detailed route activities expand on request to preserve the phone view.
+Learners can open every stage. Navigation does not earn a reasoning check.
+Three foundation questions test energy balance, shield-model limits, and multiplication per generation.
+Changed answers revoke their earned checks until the learner submits a correct answer.
+Checks last for the current session. They do not establish mastery or company qualification.
+
+The flat transport selector made record selection difficult before a learner had a scientific question.
+Five guided comparisons now cover steady flow, sampling and repeats, cell size, reservoir response, and defects.
+The guide uses the existing record selection path. All 23 records, failed screens, plots, and raw downloads remain available.
+The selected record is explicit. The method path connects atom positions, reservoir energy, temperature gradient, an estimate, and its limits.
+The evidence question requires a finite-cell conclusion and independent repeats with finite-size controls.
+This approach adds a question before each comparison without changing the scientific records or their acceptance screens.
+
+The nominal conductivity gave one temperature margin and hid sensitivity to a lower material property.
+An assumed conductivity range now gives a margin range and a coupled decision against two teaching targets.
+The spread is not measured uncertainty, a confidence interval, or an Antares material specification.
+A saved case supports comparison. A separate decision question requires a justified choice and the ideal-work limitation.
+The existing slab and reversible-engine equations remain visible. A complete cycle model would need further assumptions and evidence.
+At conductivity 40 W/(m K), a 25 percent spread gives a lower endpoint of 30 W/(m K).
+For hot-side temperatures of 850 K and 800 K, the worst margins are 83.3 K and 133.3 K.
+Their ideal work bounds are 32.35 kW and 31.25 kW. Only the second case meets both stated model targets.
+Independent arithmetic reproduced these values and the energy balance. The teaching references above support the equations, not the assumed hardware.
+
+The closed cover lacked the finite wall used by the cutaway. Some labels used component centers instead of visible surfaces.
+Both cover states now use the same annular-wall construction. Flat shield flanges and visible bolts improve shape inspection.
+Component-local surface anchors move with the exploded assembly.
+Ray tests verify inner, outer, and end faces, the open bore, selection, and anchor ownership.
+This keeps the assembly interactive and preserves drawing only when needed. It does not establish actual Antares geometry.
+
+The team reviewed physics, assessment state, integration, materials evidence, and visual selection in parallel.
+A separate review found no blocking error in these changed paths.
+The language review consulted the complete ASD-STE100 Issue 9 rules and dictionary. This is not certified compliance.
+Remaining external acceptance requires an independent nuclear engineer, observed novice transfer, and measurements on a physical phone.
+No local simulation record qualifies a bulk material property or company operating limit.
+
+### Connected iteration local checks
+
+- `npm run build`: passed.
+- `npm run typecheck`, `npm run typecheck:tests`, `npm run typecheck:infrastructure`, and `npm run typecheck:boundaries`: passed.
+- `npm run lint` and `git diff --check`: passed.
+- `node --import tsx --test tests/antares*.test.ts`: 67 passed.
+- The combined Antares, onboarding, and rendering browser run passed 71 of 72 checks across desktop and phone.
+  The remaining check failed during capture of the expanded phone lesson, after its behavior assertions passed.
+  The capture now uses CSS-pixel scale. The focused thermal check then passed on both layouts (2 passed).
+- Axe checks on the new route, foundation checkpoint, materials guide, and thermal section found no violations on either layout.
+- Screenshot review covered the phone first view, assembly, closed cover, materials guide, and engineering range.
+
+The screenshot change controls artifact resolution. It preserves all behavior assertions and the full lesson capture.
+The complete isolated CI and deployed checks remain release gates.

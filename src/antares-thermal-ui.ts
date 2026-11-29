@@ -1,4 +1,4 @@
-import {thermalCase} from './antares-thermal.js';
+import {thermalCase,thermalRange} from './antares-thermal.js';
 
 export function mountThermalLesson(host:HTMLElement){
  const section=document.createElement('section');section.className='thermal-lesson';section.id='thermal-tradeoff';
@@ -7,7 +7,7 @@ export function mountThermalLesson(host:HTMLElement){
  <p>This assumed system is not an Antares or TRISO design. A steady slab transfers 50 kW to a reversible engine. The sink stays at 300 K.</p>
  <label for="thermal-predict">At fixed conductivity, increasing hot-side temperature will…</label>
  <select id="thermal-predict"><option value="">Choose a prediction</option><option value="both">Increase the work bound and reduce temperature margin</option><option value="cooler">Increase the work bound and increase temperature margin</option><option value="same">Leave both unchanged</option></select>
- <p id="thermal-feedback" role="status">Choose a prediction, then inspect the model.</p>
+ <p id="thermal-feedback" role="status">Choose a prediction, then examine the model.</p>
  <label for="thermal-k">Assumed conductivity <output id="thermal-k-value"></output></label>
  <input id="thermal-k" type="range" min="10" max="100" step="1" value="50">
  <label for="thermal-hot">Engine hot-side temperature <output id="thermal-hot-value"></output></label>
@@ -20,13 +20,38 @@ export function mountThermalLesson(host:HTMLElement){
  <g fill="#f1eee6" font-size="15" text-anchor="middle"><text x="72" y="70">Hot material</text><text id="thermal-fuel-svg" x="72" y="100"></text><text x="302" y="70">Slab · 10 mm</text><text id="thermal-drop-svg" x="302" y="100"></text><text x="515" y="70">Ideal engine</text><text id="thermal-hot-svg" x="515" y="100"></text><text x="515" y="208">Sink · 300 K</text><text x="187" y="65">50 kW</text><text x="412" y="65">50 kW</text><text id="thermal-work-svg" x="635" y="45"></text><text id="thermal-reject-svg" x="620" y="155"></text></g></svg></div>
  <ol class="thermal-mobile-path" aria-label="Calculated heat path"><li>Hot material <strong id="thermal-mobile-fuel"></strong></li><li>↓ 50 kW through the slab <strong id="thermal-mobile-drop"></strong></li><li>Engine hot side <strong id="thermal-mobile-hot"></strong></li><li>Useful work bound <strong id="thermal-mobile-work"></strong></li><li>Heat to the 300 K sink <strong id="thermal-mobile-reject"></strong></li></ol>
  <p id="thermal-result" aria-live="polite"></p>
- <p>Assumed slab area: 0.1 m². Illustrative material limit: 1100 K. Arrows show energy paths; arrow widths do not encode power.</p>
- <details><summary>Inspect the equations and boundaries</summary><p>ΔT = QL/(κA). T(material) = T(hot side) + ΔT. Margin = 1100 K − T(material).</p><p>η ≤ 1 − T(sink)/T(hot side). Maximum work = Qη. Minimum rejected heat = Q − maximum work.</p><p>The work value is a reversible upper bound, not a cycle prediction. Real losses reduce work and increase rejected heat.</p><p>This model omits contact resistance, radiation, temperature-dependent properties, and heat-pipe limits. Finite MD records cannot supply qualified bulk conductivity here.</p></details>
+ <p>Assumed slab area: 0.1 m². Illustrative material limit: 1100 K. Arrows show energy paths. Arrow widths do not encode power.</p>
+ <details><summary>Examine the equations and boundaries</summary><p>ΔT = QL/(κA). T(material) = T(hot side) + ΔT. Margin = 1100 K − T(material).</p><p>η ≤ 1 − T(sink)/T(hot side). Maximum work = Qη. Minimum rejected heat = Q − maximum work.</p><p>The work value is a reversible upper bound, not a cycle prediction. Real losses reduce work and increase rejected heat.</p><p>This model omits contact resistance, radiation, temperature-dependent properties, and heat-pipe limits. Finite MD records cannot supply qualified bulk conductivity here.</p></details>
  <label for="thermal-transfer">Transfer question: only conductivity doubles. Which result changes?</label>
- <select id="thermal-transfer"><option value="">Choose an answer</option><option value="drop">The slab temperature drop halves; the ideal work bound stays fixed</option><option value="work">The ideal work bound doubles</option><option value="heat">Heat input halves</option></select><p id="thermal-transfer-feedback" role="status"></p>`;
+ <select id="thermal-transfer"><option value="">Choose an answer</option><option value="drop">The slab temperature drop halves. The ideal work bound stays fixed</option><option value="work">The ideal work bound doubles</option><option value="heat">Heat input halves</option></select><p id="thermal-transfer-feedback" role="status"></p>
+ <div class="engineering-decision"><p class="eyebrow">From a material range to a decision</p><h3>Can the choice survive a lower conductivity?</h3>
+ <p>A finite molecular-dynamics record does not qualify bulk conductivity. Use an assumed range to examine the design sensitivity.</p>
+ <p>This range is not measured uncertainty, a confidence interval, or an Antares material specification.</p>
+ <label for="thermal-spread">Assumed conductivity spread <output id="thermal-spread-value"></output></label>
+ <input id="thermal-spread" type="range" min="0" max="30" step="1" value="20">
+ <p>Teaching targets: keep at least 100 K material margin throughout the range. Keep the ideal work bound at least 30 kW.</p>
+ <p>An upper bound of 30 kW or more does not establish 30 kW delivered work. A real cycle can produce less.</p>
+ <svg id="thermal-range-plot" viewBox="0 0 600 150" role="img" aria-label="Material temperature margin across the assumed conductivity range"></svg>
+ <p id="thermal-range-result" role="status"></p><p id="thermal-screen" role="status"></p>
+ <div class="engineering-case-controls"><button id="thermal-keep">Keep this engineering case</button><button id="thermal-clear">Clear kept case</button></div>
+ <p id="thermal-kept">No engineering case kept.</p><p id="thermal-case-comparison" role="status">Keep a case. Then change temperature, conductivity, or spread.</p>
+ <details><summary>Examine the range calculation and missing evidence</summary>
+ <p>κ(low) = κ(center)(1 − spread/100). κ(high) = κ(center)(1 + spread/100). Evaluate the slab equation at both endpoints.</p>
+ <p>Lower conductivity gives the largest temperature drop and the smallest margin. Conductivity does not change the ideal engine bound in this model.</p>
+ <p>The center control spans 10–100 W/(m K). The assumed endpoints can extend outside that center range.</p>
+ <p>Before you use a material value, examine the specimen, temperature, potential, cell size, sampling, and independent repeats. Then examine applicable experimental evidence.</p>
+ <p>A passed teaching screen does not establish design approval. Real decisions also need cycle losses, contact resistance, heat-pipe limits, and qualified material limits.</p>
+ <p>Equations: <a href="https://web.mit.edu/course/16/16.unified/www/FALL/thermodynamics/notes/node117.html">MIT plane-slab conduction</a> and <a href="https://openstax.org/books/college-physics/pages/15-4-carnots-perfect-heat-engine-the-second-law-of-thermodynamics-restated">OpenStax Carnot bound</a>.</p></details>
+ <h3>Apply the reasoning to a new case</h3>
+ <p>Both candidates assume κ = 40 W/(m K), with a ±25% range. Candidate A uses an 850 K hot side. Candidate B uses 800 K.</p>
+ <p>A has a 32.35 kW ideal work bound and an 83.3 K minimum margin. B has a 31.25 kW bound and a 133.3 K minimum margin.</p>
+ <label for="thermal-decision">Which conclusion follows from the two teaching targets?</label>
+ <select id="thermal-decision"><option value="">Choose a conclusion</option><option value="a">Choose A: its larger work bound removes the margin requirement</option><option value="b">B passes both model targets. Delivered work still needs a cycle model</option><option value="guarantee">B guarantees at least 30 kW delivered work</option></select>
+ <p id="thermal-decision-feedback" role="status"></p><p><a href="#transport-lesson">Review the material evidence</a>.</p></div>`;
  host.append(section);
  const get=<E extends HTMLElement>(id:string)=>section.querySelector<E>(`#${id}`)!;
- const k=get<HTMLInputElement>('thermal-k'),hot=get<HTMLInputElement>('thermal-hot');
+ const k=get<HTMLInputElement>('thermal-k'),hot=get<HTMLInputElement>('thermal-hot'),spread=get<HTMLInputElement>('thermal-spread');
+ let kept:{k:number;hot:number;spread:number;work:number;margin:number}|undefined;
  const put=(id:string,text:string)=>{get(id).textContent=text;};
  const draw=()=>{
   const r=thermalCase(Number(k.value),Number(hot.value)),work=r.workBoundW/1000,rejected=r.rejectedMinimumW/1000;
@@ -36,16 +61,38 @@ export function mountThermalLesson(host:HTMLElement){
   put('thermal-mobile-fuel',`${r.fuelK.toFixed(1)} K`);put('thermal-mobile-drop',`${r.dropK.toFixed(1)} K drop`);put('thermal-mobile-hot',`${hot.value} K`);
   put('thermal-mobile-work',`≤ ${work.toFixed(2)} kW`);put('thermal-mobile-reject',`≥ ${rejected.toFixed(2)} kW`);
   put('thermal-result',`Material temperature: ${r.fuelK.toFixed(1)} K. Margin: ${r.marginK.toFixed(1)} K${r.marginK<0?' — illustrative limit exceeded':''}. Ideal work bound: ${work.toFixed(2)} kW. Energy balance: ${work.toFixed(2)} + ${rejected.toFixed(2)} = 50.00 kW.`);
+  drawRange();
   put('thermal-diagram-desc',`50 kW crosses the slab with a ${r.dropK.toFixed(1)} K temperature drop. Material temperature is ${r.fuelK.toFixed(1)} K. The reversible engine produces at most ${work.toFixed(2)} kW of work and rejects at least ${rejected.toFixed(2)} kW.`);
  };
- k.addEventListener('input',draw);hot.addEventListener('input',draw);
+ function drawRange(){
+  const r=thermalRange(Number(k.value),Number(hot.value),Number(spread.value));
+  put('thermal-spread-value',`±${spread.value}%`);
+  put('thermal-range-result',`Assumed conductivity: ${r.lowK.toFixed(1)}–${r.highK.toFixed(1)} W/(m K). Material margin: ${r.worst.marginK.toFixed(1)}–${r.best.marginK.toFixed(1)} K. Lowest conductivity gives the smallest margin.`);
+  put('thermal-screen',`${r.marginPass?'Margin target passes':'Margin target fails'}. ${r.boundPass?'Ideal-bound target passes':'Ideal-bound target fails'}. This screen does not establish delivered work or hardware suitability.`);
+  // Keep one margin scale for all cases in the stated input domain.
+  const x=(margin:number)=>60+(margin+750)/1350*480;
+  get('thermal-range-plot').innerHTML=`<title>Minimum and maximum material margin. Target at 100 K</title><path class="range-axis" d="M60 75H540"/><path class="range-band" d="M${x(r.worst.marginK)} 75H${x(r.best.marginK)}"/><path class="range-target" d="M${x(100)} 30V110"/><circle cx="${x(r.worst.marginK)}" cy="75" r="5"/><circle cx="${x(r.best.marginK)}" cy="75" r="5"/><text x="60" y="135">−750 K</text><text x="540" y="135" text-anchor="end">600 K</text><text x="${x(100)}" y="23" text-anchor="middle">100 K target</text><text x="60" y="55">Material margin</text>`;
+  if(kept)put('thermal-case-comparison',`Current minus kept case: ideal work bound ${((r.nominal.workBoundW-kept.work)/1000).toFixed(2)} kW. Minimum material margin ${(r.worst.marginK-kept.margin).toFixed(1)} K. Compare both targets before choosing.`);
+ }
+ k.addEventListener('input',draw);hot.addEventListener('input',draw);spread.addEventListener('input',drawRange);
+ get('thermal-keep').addEventListener('click',()=>{
+  const r=thermalRange(Number(k.value),Number(hot.value),Number(spread.value));
+  kept={k:Number(k.value),hot:Number(hot.value),spread:Number(spread.value),work:r.nominal.workBoundW,margin:r.worst.marginK};
+  put('thermal-kept',`Kept: ${kept.hot} K hot side. ${kept.k} W/(m K), ±${kept.spread}%. Work bound ${(kept.work/1000).toFixed(2)} kW. Minimum margin ${kept.margin.toFixed(1)} K.`);drawRange();
+ });
+ get('thermal-clear').addEventListener('click',()=>{kept=undefined;put('thermal-kept','No engineering case kept.');put('thermal-case-comparison','Keep a case. Then change temperature, conductivity, or spread.');});
+ get<HTMLSelectElement>('thermal-decision').addEventListener('change',event=>{
+  const choice=(event.target as HTMLSelectElement).value,passed=choice==='b';
+  put('thermal-decision-feedback',choice?`${passed?'Correct.':'Examine both targets and the meaning of an upper bound.'} A fails the 100 K minimum margin. B passes this model screen. Neither bound establishes actual delivered work.`:'');
+  const doc=section.ownerDocument;doc.dispatchEvent(new doc.defaultView!.CustomEvent('antares-learning-check',{detail:{id:'engineering-decision',passed}}));
+ });
  get<HTMLSelectElement>('thermal-predict').addEventListener('change',event=>{
   const choice=(event.target as HTMLSelectElement).value;
-  put('thermal-feedback',choice?`${choice==='both'?'Correct.':'Reconsider the two boundaries.'} At fixed conductivity and heat load, the slab drop stays fixed. Raising the hot side raises material temperature. The work bound rises while margin falls.`:'Choose a prediction, then inspect the model.');
+  put('thermal-feedback',choice?`${choice==='both'?'Correct.':'Reconsider the two boundaries.'} At fixed conductivity and heat load, the slab drop stays fixed. Raising the hot side raises material temperature. The work bound rises while margin falls.`:'Choose a prediction, then examine the model.');
  });
  get<HTMLSelectElement>('thermal-transfer').addEventListener('change',event=>{
   const choice=(event.target as HTMLSelectElement).value;
-  put('thermal-transfer-feedback',choice?`${choice==='drop'?'Correct.':'Check which equation contains conductivity.'} Doubling κ halves QL/(κA). Fixed engine and sink temperatures leave the Carnot bound unchanged. Try 20 and 40 W/(m K).`:'');
+  put('thermal-transfer-feedback',choice?`${choice==='drop'?'Correct.':'Examine which equation contains conductivity.'} Doubling κ halves QL/(κA). Fixed engine and sink temperatures leave the Carnot bound unchanged. Try 20 and 40 W/(m K).`:'');
  });
  draw();
 }

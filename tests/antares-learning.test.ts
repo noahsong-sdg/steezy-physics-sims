@@ -11,6 +11,8 @@ test('broad reactor and accelerator foundations precede the focused materials le
  const reactor=document.querySelector('.workbench')!,accelerator=document.querySelector('.accelerator-intro')!,material=document.querySelector('.material-path')!;
  assert.ok(sections.indexOf(reactor)<sections.indexOf(accelerator));
  assert.ok(sections.indexOf(accelerator)<sections.indexOf(material));
+ const ordered=[...document.querySelectorAll('#accelerator-foundations,#foundation-checkpoint-host,#material-foundations,#thermal-host')].map(node=>node.id);
+ assert.deepEqual(ordered,['accelerator-foundations','foundation-checkpoint-host','material-foundations','thermal-host']);
  assert.equal(accelerator.querySelector('.eyebrow')!.textContent,'02 / Accelerator foundations');
  assert.equal(material.querySelector('.eyebrow')!.textContent,'03 / Follow the material');
 });
