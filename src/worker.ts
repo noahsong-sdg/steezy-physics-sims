@@ -26,7 +26,8 @@ self.onmessage=async(event:MessageEvent<Request>)=>{
     const supported=(request.config.collisionScattering??'takizuka-abe')==='takizuka-abe'&&request.config.collisionMethod!=='axisymmetric';
     if(request.backend==='rust-resident'&&!supported)throw new Error('The resident backend requires TA scattering and Cartesian cells.');
     const native=request.backend!=='typescript-reference'&&supported,start=performance.now();
-    const kernel=native?await (await import('./browser-particles.js')).loadBrowserParticles():undefined;
+    const kernel=native?await Promise.all([import('./browser-particles.js'),fetch(new URL('../scientific/rust-particles/browser/mass_particles.wasm',import.meta.url))])
+     .then(([module,response])=>module.loadBrowserParticles(response)):undefined;
     try{
      const initialized=performance.now();result=simulateDoublewell(request.config,'interactive',kernel);
      execution={backend:kernel?.provenance.backend??'typescript-reference',initializationMS:initialized-start,simulationMS:performance.now()-initialized,wasmMemoryBytes:kernel?.resident?.statistics.wasmMemoryBytes??0};

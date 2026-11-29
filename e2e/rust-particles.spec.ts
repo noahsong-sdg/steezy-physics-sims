@@ -106,3 +106,40 @@ test('termination during WASM loading closes the worker and permits a new run',a
  }finally{await page.unroute(wasmPattern);}
  const reply=await run(page,small);expect(reply.error).toBeUndefined();expect(reply.execution?.backend).toMatch(/^rust/);
 });
+
+test('WASM fetch starts while the resident loader module is still pending',async({page})=>{
+ await page.goto('/learn.html');
+ let release!:()=>void,seenModule!:()=>void,seenBinary!:()=>void;
+ const held=new Promise<void>(resolve=>{release=resolve;}),moduleRequested=new Promise<void>(resolve=>{seenModule=resolve;}),binaryRequested=new Promise<void>(resolve=>{seenBinary=resolve;});
+ const loaderPattern='**/assets/browser-particles-*.js';
+ await page.route(loaderPattern,async route=>{seenModule();await held;await route.continue();});
+ await page.route(wasmPattern,async route=>{seenBinary();await route.continue();});
+ const pending=run(page,small);
+ try{
+  await moduleRequested;
+  await Promise.race([binaryRequested,new Promise<never>((_,reject)=>{setTimeout(()=>reject(new Error('WASM fetch waited for the loader module.')),3000);})]);
+  release();const reply=await pending;expect(reply.error).toBeUndefined();expect(reply.execution?.backend).toMatch(/^rust/);
+ }finally{release();await pending;await page.unroute(loaderPattern);await page.unroute(wasmPattern);}
+});
+
+test('parallel fetch is limited to valid supported Rust requests',async({page})=>{
+ await page.goto('/learn.html');let requests=0;
+ await page.route(wasmPattern,async route=>{requests++;await route.abort();});
+ try{
+  for(const settings of [{collisionMethod:'axisymmetric'},{collisionScattering:'nanbu'}] as Partial<DoublewellConfig>[]){
+   const reply=await run(page,{...small,...settings});expect(reply.error).toBeUndefined();expect(reply.execution?.backend).toBe('typescript-reference');
+  }
+  const reference=await run(page,small,'typescript-reference');expect(reference.error).toBeUndefined();expect(reference.execution?.backend).toBe('typescript-reference');
+  const invalid=await run(page,{...small,dt:NaN});expect(invalid.error).toBeTruthy();
+  const unsupported=await run(page,{...small,collisionMethod:'axisymmetric'},'rust-resident');expect(unsupported.error).toBeTruthy();
+  expect(requests).toBe(0);
+ }finally{await page.unroute(wasmPattern);}
+});
+
+test('loader-module failure returns an error and permits a new request',async({page})=>{
+ await page.goto('/learn.html');const loaderPattern='**/assets/browser-particles-*.js';
+ await page.route(loaderPattern,route=>route.fulfill({status:404,contentType:'text/javascript',body:''}));
+ try{const reply=await run(page,small);expect(reply.result).toBeUndefined();expect(reply.error).toBeTruthy();}
+ finally{await page.unroute(loaderPattern);}
+ const recovered=await run(page,small);expect(recovered.error).toBeUndefined();expect(recovered.execution?.backend).toMatch(/^rust/);
+});

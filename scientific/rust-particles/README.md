@@ -186,3 +186,14 @@ It no longer fills an active-index list that it immediately overwrites.
 Adaptive partitioning retains its active-index collection and cylinder checks.
 
 See [the kernel review](../../docs/reviews/rust-kernels-20261128/README.md) for retained and rejected changes, measurements, and checks.
+
+## Browser startup
+
+The worker requests the resident loader module and WASM binary in parallel.
+Model validation and backend selection occur before either request.
+TypeScript and unsupported modes do not fetch the binary.
+The loader retains HTTP, binary-integrity, and embedded-source checks.
+Each request creates a separate resident instance. No mutable kernel state is cached.
+The numerical Rust binary is unchanged by this startup change.
+
+See [the short-run review](../../docs/reviews/rust-short-20261128/README.md) for repeat trials, timing limits, and failure checks.
