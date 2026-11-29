@@ -34,6 +34,8 @@ The plastic structural and thermal models use [Rust numerical kernels](scientifi
 ~/.cargo/bin/cargo +1.100.1 build --release --locked --manifest-path scientific/rust-engineering/Cargo.toml
 ```
 
+An [experimental Rust particle kernel](scientific/rust-particles/README.md) supports offline Takizuka–Abe collision runs. The measured WebAssembly path did not improve speed or memory. TypeScript remains the particle default.
+
 ```sh
 python scripts/run-target-foundation.py output/fresh-target-campaign --refine-delivered
 python scripts/archive-target-evidence.py output/fresh-target-campaign output/fresh-target-evidence.zip
