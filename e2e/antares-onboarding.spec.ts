@@ -8,9 +8,15 @@ test('the onboarding route connects physics, material evidence and an engineerin
  await page.locator('#onboarding-activities-title').click();
  await page.locator('[data-route-component="pipes"]').click();
  await expect(page.locator('#lesson-title')).toHaveText('Sodium heat pipes');
+ await expect(page.locator('#component-lesson')).toBeFocused();
+ await page.keyboard.press('Tab');
+ await expect(page.locator('#component-lesson a').first()).toBeFocused();
  await expect(earned).toContainText('Foundations 0/3');
  await page.locator('#onboarding-fields').click();
  await expect(page.locator('#accelerator-heading')).toBeInViewport();
+ await expect(page.locator('#accelerator-foundations')).toBeFocused();
+ await page.keyboard.press('Tab');
+ await expect(page.locator('#accelerator-foundations a').first()).toBeFocused();
  await page.locator('#foundation-checkpoint-host summary').click();
  await page.locator('[data-foundation-review="shield"]').click();
  await expect(page.locator('#lesson-title')).toHaveText('Shielding and cradle');
@@ -98,6 +104,13 @@ test('material snapshots retain record identity and engineering candidates updat
  await expect(page.locator('#transport-select')).toBeEnabled();
  await expect(page.locator('#material-process-reading')).toContainText('not the selected record');
  await expect(page.locator('#material-process-inspect')).toHaveText('View 480 ps reference atoms');
+ for(const [index,target] of [[1,'transport-energy'],[2,'transport-profile'],[3,'transport-diagnostic'],[4,'transport-verdict']] as const){
+  await page.locator(`[data-material-step="${index}"]`).click();
+  await page.locator('#material-process-inspect').click();
+  await expect(page.locator(`#${target}`)).toBeFocused();
+  await expect(page.locator(`#${target}`)).toBeInViewport();
+ }
+ await expect(page.locator('#material-engineering-boundary')).toContainText('does not use the selected MD estimate');
  await page.locator('[data-thermal-candidate="a"]').click();
  await expect(page.locator('#thermal-hot')).toHaveValue('850');
  await expect(page.locator('#thermal-k')).toHaveValue('40');

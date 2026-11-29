@@ -26,10 +26,17 @@ test('plant stages connect the diagram, component experiment, and worked cases',
   await expect(page.locator('[data-process-output]')).toContainText(`Transferred heat: ${input} W. Vapor flow / mg/s: ${output}.`);
   await expect(page.locator('#lesson-plot circle.current')).toHaveCount(1);
  }
+ await expect(page.locator('[data-process-pair]')).toBeVisible();
+ await expect(page.locator('[data-process-pair] tbody tr')).toHaveText(['25062.5','1000250']);
+ await expect(page.locator('[data-process-pair]')).toContainText('does not calculate the heat-pipe capacity');
+ await page.locator('#lesson-input').fill('500');
+ await expect(page.locator('[data-process-case][aria-pressed="true"]')).toHaveCount(0);
+ await expect(page.locator('[data-process-pair]')).toBeVisible();
  // A component selection and a flow selection must update the same map state.
  await page.locator('[data-component="exchanger"]').click();
  await expect(page.locator('[data-system-stage="exchanger"]')).toHaveAttribute('aria-pressed','true');
  await expect(page.locator('[data-process-step="0"]')).toHaveAttribute('aria-pressed','true');
+ await expect(page.locator('[data-process-pair]')).toBeHidden();
  await page.locator('#flow-position').fill('0.7');
  await expect(page.locator('[data-system-stage="cycle"]')).toHaveAttribute('aria-pressed','true');
  await expect(page.locator('[data-component="cycle"]')).toHaveAttribute('aria-pressed','true');

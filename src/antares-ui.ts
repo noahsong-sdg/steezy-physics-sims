@@ -177,8 +177,8 @@ mountAcceleratorLesson();
 void mountTransportLesson();
 mountVacancyLesson();
 const onboarding=mountOnboarding(element('onboarding-host'),{
- openComponent(id){inspect(id);element('component-lesson').scrollIntoView({block:'start'});},
- openFields(){element('accelerator-foundations').scrollIntoView({block:'start'});},
+ openComponent(id){inspect(id);element('component-lesson').focus({preventScroll:true});element('component-lesson').scrollIntoView({block:'start'});},
+ openFields(){element('accelerator-foundations').focus({preventScroll:true});element('accelerator-foundations').scrollIntoView({block:'start'});},
  openMaterial(){selectLayer('sic');element('material-foundations').focus({preventScroll:true});element('material-foundations').scrollIntoView({block:'start'});},
  openEngineering(){element('thermal-host').focus({preventScroll:true});element('thermal-host').scrollIntoView({block:'start'});},
 },element('foundation-checkpoint-host'));

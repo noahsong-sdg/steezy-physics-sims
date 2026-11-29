@@ -229,3 +229,30 @@ The final visual check found a heat line through the plant-use equipment box.
 Its coordinates crossed the box interior, which could imply an incorrect heat connection.
 The corrected line enters the heater from the right. A geometry test rejects intersections with unrelated equipment.
 The test fails with the former path and passes with the correction.
+
+## Metal finish and a new learner review
+
+Different reviewers examined the physics, materials, and navigation paths as new employees.
+The comparison controls replaced each result, which made learners remember the first value.
+The lesson now keeps both specified results and explains their physical relation after both cases are used.
+It uses the existing equations. Each component experiment operates independently.
+
+The materials path now distinguishes crystal unit cells from independent simulation boxes.
+It identifies reservoir temperature targets as inputs and reservoir power as a measured response.
+The engineering handoff states that its specified conductivity range does not come from the selected MD estimate.
+The recorded results and their failed screens do not change.
+
+Some navigation actions scrolled the page but left keyboard focus at the previous control.
+Explicit inspection actions now move focus to the displayed lesson or evidence.
+Navigation still gives no assessment credit.
+
+Flat normals on curved extruded walls caused reflection bands.
+Creased normals make the curved reflections continuous and keep the end faces flat.
+A shared, repeatable surface map adds small roughness changes to exposed metal.
+Broader studio panels and less warm light decrease white glare and orange reflections.
+The standard material preserves the existing interactive render path without more geometry.
+The scene keeps 157 meshes and 44,136 triangles. The geometry is illustrative.
+
+Regression checks include the results kept for comparison, focus transfer, material boundaries, and curved surface normals.
+The former normals fail the new seam check. The corrected normals pass it.
+Final checks and publication evidence belong in the release record.

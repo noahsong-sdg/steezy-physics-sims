@@ -56,6 +56,9 @@ test('process steps distinguish snapshots, calculated estimates, and qualificati
  const {document}=fixture();let atomViews=0;
  document.querySelector('#transport-reference-atoms')!.addEventListener('click',()=>atomViews++);
  document.querySelector<HTMLButtonElement>('#material-process-inspect')!.click();assert.equal(atomViews,1);
+ document.querySelector<HTMLButtonElement>('[data-material-step="1"]')!.click();
+ assert.match(document.querySelector('#material-process-reading')!.textContent!,/temperature targets are inputs/);
+ assert.match(document.querySelector('#material-process-reading')!.textContent!,/power is a measured response, not a fixed input/);
  document.querySelector<HTMLButtonElement>('[data-material-step="3"]')!.click();
  assert.match(document.querySelector('#material-process-reading')!.textContent!,/2A/);
  document.querySelector<HTMLButtonElement>('[data-material-step="4"]')!.click();
@@ -84,4 +87,28 @@ test('the atom action names reference-only snapshots and opens the selected vaca
  assert.match(document.querySelector('#material-process-reading')!.textContent!,/A is the cross-sectional area/);
  assert.match(document.querySelector('#material-process-reading')!.textContent!,/∇T is the interior temperature gradient/);
  assert.equal(action.textContent,'Examine this evidence');
+});
+
+test('evidence inspection transfers keyboard focus to the displayed evidence without earning credit',()=>{
+ const {document,section}=fixture(),checks:unknown[]=[];
+ document.addEventListener('antares-learning-check',event=>checks.push(event));
+ for(const [step,id] of [[1,'transport-energy'],[2,'transport-profile'],[3,'transport-diagnostic'],[4,'transport-verdict']] as const){
+  const target=step<3?document.createElementNS('http://www.w3.org/2000/svg','svg'):document.createElement('div');
+  target.id=id;section.append(target);let scrolled=0;
+  target.scrollIntoView=()=>{scrolled++;};
+  document.querySelector<HTMLButtonElement>(`[data-material-step="${step}"]`)!.click();
+  const action=document.querySelector<HTMLButtonElement>('#material-process-inspect')!;action.focus();action.click();
+  assert.equal(document.activeElement,target);
+  assert.equal(target.getAttribute('tabindex'),'-1');assert.equal(scrolled,1);
+ }
+ assert.equal(checks.length,0);
+});
+
+test('the cell-size question defines one simulation box and the engineering link does not transfer an MD estimate',()=>{
+ const {document}=fixture();document.querySelector<HTMLButtonElement>('[data-material-question="size"]')!.click();
+ assert.match(document.querySelector('#material-question-control')!.textContent!,/unit cells along one simulation box/);
+ assert.match(document.querySelector('#material-question-control')!.textContent!,/not independent simulation boxes/);
+ assert.match(document.querySelector('#material-engineering-boundary')!.textContent!,/conductivity range specified for this example/);
+ assert.match(document.querySelector('#material-engineering-boundary')!.textContent!,/does not use the selected MD estimate/);
+ assert.equal(document.querySelector('.material-next a')!.getAttribute('href'),'#thermal-tradeoff');
 });

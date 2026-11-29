@@ -2,7 +2,7 @@
 export const MATERIAL_QUESTIONS=[
  {id:'steady',name:'1 / Steady flow',title:'Does a longer measurement resolve the failed screen?',predict:'Predict which features should become stable before you use a conductivity estimate.',control:'Compare 30 and 480 ps from the same trajectory. Keep the cell, potential, and bath settings fixed.',limit:'The longer record contains the shorter record. These measurements are not independent repeats.',records:[['l12','Examine 30 ps'],['l12extended','Examine 480 ps']]},
  {id:'sampling',name:'2 / Sampling and repeats',title:'Does another seed block give a similar result?',predict:'Predict whether similar means alone would establish statistical independence or sufficient sampling.',control:'Compare two complete 480 ps records. The second uses a disjoint seed block for velocities and both baths.',limit:'Two trajectories do not establish independence or bulk conductivity. Examine each record before you compare their means.',records:[['l12extended','Examine seed 829173'],['l12disjoint480','Examine seed 929173']]},
- {id:'size',name:'3 / Cell size',title:'Does the finite cell affect the estimate?',predict:'Predict whether a result from one short periodic box can specify a bulk material property.',control:'Compare complete 12- and 24-cell records with fixed reservoir width. Examine the reserved 48-cell check in the record context.',limit:'The cell length changes. These are separately prepared finite cells. A passed length-model check does not establish the bulk limit.',records:[['l12extended','Examine 12 cells'],['l24extended','Examine 24 cells']]},
+ {id:'size',name:'3 / Cell size',title:'Does the finite cell affect the estimate?',predict:'Predict whether a result from one short periodic box can specify a bulk material property.',control:'The numbers count crystal unit cells along one simulation box, not independent simulation boxes. Compare complete 12- and 24-cell records with fixed reservoir width. Examine the reserved 48-cell check in the record context.',limit:'The cell length changes. These are separately prepared finite cells. A passed length-model check does not establish the bulk limit.',records:[['l12extended','Examine 12 cells'],['l24extended','Examine 24 cells']]},
  {id:'baths',name:'4 / Reservoir response',title:'Does changing bath coupling change the result?',predict:'Predict why balanced reservoir power alone cannot establish a stable interior temperature gradient.',control:'Compare the 1920 ps reference with the 0.2 ps damping control. Only the bath damping changes within this pair.',limit:'These are single trajectories, with retained shorter prefixes. A passed sensitivity screen does not establish statistical equivalence.',records:[['l12final','Examine 0.1 ps damping'],['l12damping1920','Examine 0.2 ps damping']]},
  {id:'defects',name:'5 / Defect claim',title:'Does the vacancy comparison establish a material effect?',predict:'Predict whether the larger vacancy mean proves that carbon vacancies increase bulk conductivity.',control:'Compare the two complete 1920 ps cells. Examine both heat paths, both measurement halves, and the declared checks.',limit:'Atom removal also changes equilibrium volume and velocity assignment. These single trajectories lack an independent effect uncertainty estimate.',records:[['l12final','Examine perfect reference'],['l12vacancy1920','Examine carbon vacancy']]},
 ] as const;
@@ -26,6 +26,7 @@ export function mountMaterialPath(section:HTMLElement,select:HTMLSelectElement){
  <label for="material-claim">Which conclusion follows?</label><select id="material-claim"><option value="">Choose a conclusion</option><option value="bulk">Vacancies increase bulk conductivity</option><option value="finite">Finite-cell difference. Bulk effect unverified</option><option value="none">Passed screens establish the defect effect</option></select>
  <label for="material-followup">Which follow-up would strengthen the comparison?</label><select id="material-followup"><option value="">Choose a follow-up</option><option value="blocks">Call trajectory blocks independent repeats</option><option value="controlled">Independent repeats and finite-size controls</option><option value="tune">Tune the potential to match the bulk value</option></select>
  <p id="material-evidence-feedback" role="status">Choose a conclusion and a follow-up.</p></details>
+ <p id="material-engineering-boundary">The next lesson uses a conductivity range specified for this example. It does not use the selected MD estimate. First examine sampling, finite-cell size, the potential, and material conditions. Local screens do not establish a material value for an engineering design.</p>
  <p class="material-next"><a href="#thermal-tradeoff">Continue to the engineering choice</a></p>`;
  select.previousElementSibling!.insertAdjacentElement('beforebegin',guide);
  const get=<T extends HTMLElement>(id:string)=>guide.querySelector<T>(`#${id}`)!;
@@ -53,7 +54,7 @@ export function mountMaterialPath(section:HTMLElement,select:HTMLSelectElement){
  for(const button of guide.querySelectorAll<HTMLButtonElement>('[data-material-question]'))button.addEventListener('click',()=>question(button.dataset.materialQuestion!));
  const steps=[
   {text:'Recorded positions show the simulated atoms and periodic cell. They do not directly measure conductivity.',target:'transport-reference-atoms'},
-  {text:'The slopes of reservoir energy against time give power. Compare energy added and removed before you use either slope.',target:'transport-energy'},
+  {text:'The reservoir temperature targets are inputs. Reservoir power is a measured response, not a fixed input. The slopes of reservoir energy against time give power. Compare energy added and removed before you use either slope.',target:'transport-energy'},
   {text:'A spatial temperature profile gives two interior gradients. Compare time windows, both heat paths, and the full average.',target:'transport-profile'},
   {text:'Periodic boundaries connect the box ends. Heat has two paths between reservoirs. The estimate uses half the reservoir power for each path: κ = power / (2A|∇T|). A is the cross-sectional area. ∇T is the interior temperature gradient.',target:'transport-diagnostic'},
   {text:'Examine failed screens and sampling limits. A passed local screen does not qualify bulk conductivity or a defect effect.',target:'transport-verdict'},
@@ -70,7 +71,9 @@ export function mountMaterialPath(section:HTMLElement,select:HTMLSelectElement){
   if(loading)return;
   const targetId=step===0&&select.value==='l12vacancy1920'?'transport-vacancy-atoms':steps[step].target;
   const target=section.querySelector<HTMLElement>(`#${targetId}`)!;
-  if(step===0)target.click();else target.scrollIntoView({block:'center',behavior:'auto'});
+  if(step===0)target.click();else{
+   target.setAttribute('tabindex','-1');target.focus({preventScroll:true});target.scrollIntoView({block:'center',behavior:'auto'});
+  }
  });
  const assess=()=>{
   const claim=get<HTMLSelectElement>('material-claim').value,followup=get<HTMLSelectElement>('material-followup').value;
