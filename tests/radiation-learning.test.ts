@@ -21,3 +21,21 @@ test('radiation lesson keeps escape, accounting and convergence distinct',t=>{
  const link=[...doc.querySelectorAll('a')].find(a=>a.textContent==='surface-grid assessment');
  assert.ok(link?.getAttribute('href')?.includes('graduate-two-level-mesh-20261130'));
 });
+
+test('occupation lesson derives population balance without claiming transport',t=>{
+ const source=readFileSync('docs/UNDERSTANDING-MASS-SPINNER-03.md','utf8');
+ const dom=new JSDOM(understandingPage(source,'99941f06bfbb642b6b9bc4352ce54b9a415de32e',numberedTutorials.find(p=>p.number==='03')!));
+ t.after(()=>dom.window.close());
+ const doc=dom.window.document;
+ const answer=[...doc.querySelectorAll('details')].find(d=>d.querySelector('summary')?.textContent==='Check the occupation answers');
+ assert.ok(answer);
+ assert.equal(answer.open,false);
+ assert.match(answer.textContent!,/3\/\(1\+4\) = 0.6/);
+ assert.match(answer.textContent!,/3\/4 = 0.75/);
+ assert.match(doc.body.textContent!,/does not solve transport or calculate escaping power/);
+ assert.ok(source.indexOf('Predict before reading the occupation answers')<source.indexOf('Check the occupation answers'));
+ const evidence=[...doc.querySelectorAll('a')].find(a=>a.textContent==='prescribed-radiation study');
+ assert.ok(evidence?.getAttribute('href')?.includes('graduate-prescribed-radiation-20261130'));
+ const primary=[...doc.querySelectorAll('a')].find(a=>a.textContent==='Einstein-rate derivation');
+ assert.equal(primary?.getAttribute('href'),'https://lweb.cfa.harvard.edu/~avrett/nonltenotes.pdf');
+});

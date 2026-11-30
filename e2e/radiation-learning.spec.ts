@@ -11,3 +11,18 @@ test('radiation prediction exercise fits and opens on each viewport',async({page
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  expect(errors).toEqual([]);
 });
+
+test('occupation prediction reveals reasoning and evidence on each viewport',async({page})=>{
+ const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
+ await page.goto('/tutorial-03.html');
+ const heading=page.getByRole('heading',{name:'Can prescribed light change the populations?',exact:true});
+ await heading.scrollIntoViewIfNeeded();await expect(heading).toBeVisible();
+ const summary=page.getByText('Check the occupation answers',{exact:true});
+ await expect(summary.locator('..')).toHaveJSProperty('open',false);
+ await summary.click();
+ await expect(page.getByText('The upper fraction is 3/(1+4) = 0.6.',{exact:false})).toBeVisible();
+ await expect(page.getByRole('link',{name:'prescribed-radiation study',exact:true})).toHaveAttribute('href',/graduate-prescribed-radiation-20261130/);
+ await expect(page.getByRole('link',{name:'Einstein-rate derivation',exact:true})).toHaveAttribute('href','https://lweb.cfa.harvard.edu/~avrett/nonltenotes.pdf');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ expect(errors).toEqual([]);
+});
