@@ -304,7 +304,7 @@ It cannot establish a steady discharge, device performance, or app admission.
 
 ## Declared electron-timescale applicability screen
 
-Assess the six initial states and the 54 finest coupled-pilot endpoints before adding wall closure.
+Assess the six initial states under all three heating choices and the 54 finest coupled-pilot endpoints before adding wall closure.
 At each state, calculate the instantaneous temperature and mean-charge rates from the same differential equations.
 Use `tau_T = Te/abs(dTe/dt)` and `tau_m = mean_charge/abs(dmean_charge/dt)` when their denominators are nonzero.
 A zero derivative has no finite local change time. Do not insert a denominator floor.

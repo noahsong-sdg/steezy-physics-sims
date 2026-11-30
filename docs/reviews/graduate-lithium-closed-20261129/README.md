@@ -97,3 +97,8 @@ No measurement validates these device assumptions. No new result enters the app.
 `npm run typecheck`, `npm run typecheck:infrastructure`, `npm run build`, and `npm run check:site` passed.
 `git diff --check` passed. The existing bundle-size warning remains.
 This offline pilot does not change browser behavior. No browser runtime check was run.
+
+## Subsequent physical applicability screen
+
+The [electron-timescale review](../graduate-electron-regime-20261129/README.md) identifies an unresolved Maxwellian-rate assumption.
+Passing numerical checks in this report does not resolve that physical issue.
