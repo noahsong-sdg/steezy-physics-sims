@@ -191,3 +191,8 @@ The [logarithmic slab mesh study](../reviews/graduate-two-level-log-mesh-2026113
 All independent population, source residual, and energy criteria pass; twelve cases pass resolution and four retain spatial failures.
 All angular and frequency checks pass. All 112 raw identities and the manifest are verified.
 The mesh change does not close spatial qualification, multilevel physics, physical validation, or app admission.
+
+The [prescribed-radiation population study](../reviews/graduate-prescribed-radiation-20261130/README.md) adds absorption and stimulated emission to the existing multilevel generator.
+All 39 synthetic cases pass analytic, independent assembly, and declared energy checks; the nine equal-bath cases match Boltzmann equilibrium.
+All 25 earlier radiation and five collision-only outputs remain byte-identical.
+This verifies prescribed-field rate terms, not self-consistent radiation, escaping power, physical discharge applicability, or app admission.

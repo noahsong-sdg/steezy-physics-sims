@@ -109,6 +109,7 @@ fn radiation_generator(
     density: f64,
     levels: &[(f64, f64)],
     radiation: &[(usize, usize, f64)],
+    occupation: &BTreeMap<(usize, usize), f64>,
 ) -> Result<(Vec<Vec<f64>>, f64), String> {
     if !density.is_finite() || density <= 0. {
         return Err("Require positive finite electron density.".into());
@@ -134,8 +135,24 @@ fn radiation_generator(
         {
             return Err("Invalid or duplicated radiation record.".into());
         }
-        q[lower][upper] += rate;
-        q[upper][upper] -= rate;
+        let j = occupation.get(&(upper, lower)).copied().unwrap_or(0.);
+        if !j.is_finite() || j < 0. {
+            return Err("Require nonnegative finite photon occupation.".into());
+        }
+        if j == 0. {
+            q[lower][upper] += rate;
+            q[upper][upper] -= rate;
+        } else {
+            let downward = rate * (1. + j);
+            let upward = rate * (levels[upper].0 / levels[lower].0) * j;
+            q[lower][upper] += downward;
+            q[upper][upper] -= downward;
+            q[upper][lower] += upward;
+            q[lower][lower] -= upward;
+        }
+    }
+    if occupation.keys().any(|pair| !seen.contains(pair)) {
+        return Err("Photon occupation requires a matching radiation record.".into());
     }
     let scale = (0..q.len()).map(|i| -q[i][i]).fold(0., f64::max);
     if !scale.is_finite() || scale <= 0. || q.iter().flatten().any(|x| !x.is_finite()) {
@@ -157,6 +174,7 @@ fn main() -> Result<(), String> {
     let mut temperature = None;
     let mut density = None;
     let mut radiation = Vec::new();
+    let mut occupation = BTreeMap::new();
     let mut levels = BTreeMap::new();
     let mut pairs = Vec::new();
     for line in text.lines() {
@@ -171,6 +189,18 @@ fn main() -> Result<(), String> {
                         .parse::<f64>()
                         .map_err(|_| "Invalid electron density.")?,
                 );
+            }
+            ["J", upper, lower, value] => {
+                let pair = (
+                    upper.parse::<usize>().map_err(|_| "Invalid upper index.")?,
+                    lower.parse::<usize>().map_err(|_| "Invalid lower index.")?,
+                );
+                let j = value
+                    .parse::<f64>()
+                    .map_err(|_| "Invalid photon occupation.")?;
+                if occupation.insert(pair, j).is_some() {
+                    return Err("Duplicate photon occupation.".into());
+                }
             }
             ["A", upper, lower, value] => radiation.push((
                 upper.parse::<usize>().map_err(|_| "Invalid upper index.")?,
@@ -216,9 +246,9 @@ fn main() -> Result<(), String> {
     let levels: Vec<_> = levels.into_values().collect();
     let (q, scale) = generator(temperature.ok_or("Missing temperature.")?, &levels, &pairs)?;
     let (q, scale) = if let Some(density) = density {
-        radiation_generator(q, scale, density, &levels, &radiation)?
+        radiation_generator(q, scale, density, &levels, &radiation, &occupation)?
     } else {
-        if !radiation.is_empty() {
+        if !radiation.is_empty() || !occupation.is_empty() {
             return Err("Radiation requires electron density.".into());
         }
         (q, scale)
