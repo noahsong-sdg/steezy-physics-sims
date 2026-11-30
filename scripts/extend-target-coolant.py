@@ -34,7 +34,8 @@ def run(previous,output):
             for name in ['baseline','coolant-16']:
                 row=next(r for r in old['cases'] if r['backing']==backing and r['id']==name)
                 path=previous/(backing+'-'+name)/'thermal.json';assert sha(path)==row['thermalSHA256']
-                histories.append(json.loads(path.read_text())['history']);retained.append(dict(path=str(path),sha256=sha(path)))
+                histories.append([dict(timeS=h['timeS'],maximumK=h['maximumK']) for h in json.loads(path.read_text())['history']])
+                retained.append(dict(path=str(path),sha256=sha(path)))
             path=output/backing;path.mkdir();case=json.loads((previous/(backing+'-coolant-16')/'case.json').read_text());case['coolantCells']=32
             case_path=path/'case.json';case_path.write_text(json.dumps(case,indent=2)+'\n')
             resolution=path/'resolution.json';resolution.write_text('{"depthCells":8,"backingCells":32,"samples":160}\n')
