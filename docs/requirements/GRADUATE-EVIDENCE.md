@@ -138,3 +138,7 @@ Synthetic temperature-independent rates, local wall moments, physical applicabil
 The [bulk evaporation calculation comparison](../reviews/graduate-evaporation-reference-20261130/README.md) verifies the NIST-based Rust formula independently.
 It retains areal-rate differences and an annual arithmetic inconsistency in a published calculation.
 This is not a matched experimental validation. Physical surface coefficients and device admission remain open.
+
+The [local wall moment reference](../reviews/graduate-wall-moments-20261130/README.md) adds crossing-weighted particle, angular-momentum, and laboratory-energy fluxes.
+All 1296 cases pass independent Gaussian quadrature, with seven Rust tests for limiting cases and moving-frame identities.
+It remains separate from the uniform surface solver. Local distribution, physical capture/emission laws, conservative coupling, measurements, and review remain open.
