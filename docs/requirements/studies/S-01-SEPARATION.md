@@ -321,3 +321,18 @@ A short collision-time proxy cannot establish a Maxwellian distribution.
 A long collision-time proxy identifies an unresolved thermalization requirement; it does not prove a measured non-Maxwellian distribution.
 Check the formulas independently and test their units and magnetic-frequency identity.
 Keep detailed state-dependent results outside the repository with the restricted-data evidence.
+
+## Declared equal-mean electron-distribution sensitivity
+
+Compare the retained Younger 2s rate for one Maxwellian with a mixture of two Maxwellians.
+For mean-temperature parameter T, use component temperatures T/2 and 5T with weights 8/9 and 1/9.
+Both distributions have mean energy 3T/2. The mixture is an assumed distribution, not a solved electron population.
+Use T values 0.5, 1, 2, 5, 10, and 20 eV.
+Evaluate each component with threshold-scaled quadrature at 512, 1,024, and 2,048 intervals per segment.
+Compare upper energies 2,000 and 4,000 eV.
+Require finest refinement and cutoff differences below 0.1% for each positive baseline and mixture rate.
+Check the weighted mean analytically and verify the mixture integral with independent adaptive quadrature.
+Require independent relative rate agreement below 0.1%.
+Report rate ratios without interpreting the difference as measured uncertainty or a bound on possible electron distributions.
+Use the converged result only as a clearly labeled theoretical tutorial example.
+The Younger physical-data limitations remain unchanged. This does not admit the device discharge closure.
