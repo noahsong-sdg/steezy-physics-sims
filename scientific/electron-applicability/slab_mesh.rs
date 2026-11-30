@@ -1,6 +1,6 @@
 //! Fixed logarithmic reference-depth grid for the bounded slab study.
 pub(crate) fn logarithmic_fractions(tau: f64, n: usize) -> Result<Vec<f64>, String> {
-    if !tau.is_finite() || tau <= 0. || tau > 1e5 || !(2..=1024).contains(&n) || n % 2 != 0 {
+    if !tau.is_finite() || tau <= 0. || tau > 1e5 || !(2..=2048).contains(&n) || n % 2 != 0 {
         return Err("Logarithmic slab mesh exceeds its declared domain.".into());
     }
     let half = n / 2;
@@ -28,7 +28,7 @@ mod tests {
     #[test]
     fn positive_symmetric_unit_volume_across_study_domain() {
         for tau in [0.01, 1., 1e3, 1e5] {
-            for n in [2, 8, 128, 512, 1024] {
+            for n in [2, 8, 128, 512, 1024, 2048] {
                 let widths = logarithmic_fractions(tau, n).unwrap();
                 assert_eq!(widths.len(), n);
                 assert!(widths.iter().all(|w| *w > 0.));
@@ -58,7 +58,7 @@ mod tests {
         for tau in [0., -1., f64::NAN, f64::INFINITY, 100001.] {
             assert!(logarithmic_fractions(tau, 8).is_err());
         }
-        for n in [0, 1, 3, 1025, 1026] {
+        for n in [0, 1, 3, 2049, 2050] {
             assert!(logarithmic_fractions(1., n).is_err());
         }
     }

@@ -123,6 +123,11 @@ fn main() -> Result<(), String> {
         "surface4" | "surface-log" => true,
         _ => return Err("Require uniform, surface4, or surface-log mesh.".into()),
     };
+    let max_cells = match mesh {
+        "surface-log" => 2048,
+        "surface4" => 1024,
+        _ => 256,
+    };
     if !tau.is_finite()
         || tau <= 0.
         || tau > 1e5
@@ -131,7 +136,7 @@ fn main() -> Result<(), String> {
         || !epsilon.is_finite()
         || epsilon <= 0.
         || epsilon >= 1.
-        || !(2..=if focused { 1024 } else { 256 }).contains(&n)
+        || !(2..=max_cells).contains(&n)
         || !(4..=128).contains(&angles)
         || !(8..=256).contains(&frequencies)
     {

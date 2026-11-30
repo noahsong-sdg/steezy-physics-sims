@@ -34,8 +34,14 @@ class LogarithmicMesh(unittest.TestCase):
         self.assertLess(d['energy_error'],1e-7)
         np.testing.assert_allclose(p[:,3],p[::-1,3],atol=1e-12,rtol=0)
 
+    def test_logarithmic_grid_above_previous_limit(self):
+        d,p=native(self.executable,self.raw,.01,1,.1,1026,4,8,'surface-log')
+        self.assertEqual(p.shape,(1026,6))
+        self.assertAlmostEqual(float(p[:,5].sum()),1,places=12)
+        self.assertLess(d['residual'],1e-9)
+
     def test_logarithmic_domain(self):
-        for payload in ('1 1 .1 7 32 64 surface-log','1 1 .1 1026 32 64 surface-log'):
+        for payload in ('1 1 .1 7 32 64 surface-log','1 1 .1 2050 32 64 surface-log'):
             result=subprocess.run([str(self.executable)],input=payload,text=True,capture_output=True)
             self.assertNotEqual(result.returncode,0)
 
