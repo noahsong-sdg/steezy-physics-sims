@@ -118,3 +118,12 @@ The integrated uncertainty lesson passes sixteen focused equation and tutorial t
 These tests check rendered equations, plot/derivation links, and the rare-score plot against explicit sample-variance calculations.
 Both typechecks, the build, and the site asset check pass.
 This update has no new desktop or phone browser verification.
+
+### Subsequent browser verification
+
+`npx playwright test e2e/rare-score-lesson.spec.ts` passed on desktop and phone Chromium profiles: two tests.
+The checks exercise plot controls, the undefined zero-score state, derivation math, answer reveal, focus return, and evidence links.
+Page and derivation-panel width checks passed. No page errors occurred.
+The captured desktop and phone derivation images were inspected.
+The [browser log](../../../output/graduate-rare-score-browser-20261129/browser.log) records this later check.
+This verification supersedes the earlier browser-verification limitation for the new lesson only.
