@@ -16,7 +16,7 @@ class SpatialTransfer(unittest.TestCase):
         return state
 
     def test_split_preserves_each_level_inventory_and_noninversion(self):
-        for cells in (8,16,32,64,128,256):
+        for cells in (8,16,32,64,128,256,512,1024):
             state=self.state(cells)
             initial,error=split_initial(1000.,state)
             self.assertLess(error,1e-12)
@@ -24,7 +24,7 @@ class SpatialTransfer(unittest.TestCase):
             np.testing.assert_allclose(fractions(1000.,2*cells)@p,state[:,1]@state[:,2:5],atol=1e-14,rtol=0)
             self.assertTrue(np.all(np.diff(p/[1.,3.,5.],axis=1)<0))
         with self.assertRaisesRegex(ValueError,'declared coarse mesh'):
-            split_initial(1000.,self.state(512))
+            split_initial(1000.,self.state(2048))
         invalid=self.state();invalid[0,1]+=.001
         with self.assertRaisesRegex(ValueError,'not nested'):
             split_initial(1000.,invalid)

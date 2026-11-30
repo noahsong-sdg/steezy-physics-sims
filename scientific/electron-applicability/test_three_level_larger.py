@@ -33,7 +33,7 @@ class LargerThreeLevel(unittest.TestCase):
             np.testing.assert_allclose(again[:, 2:5], state[:, 2:5], atol=1e-13, rtol=0)
 
     def test_undeclared_and_mismatched_mesh_vectors_are_rejected(self):
-        for payload in ('.01 5 .001 64 128 1024', '.01 5 .001 64 128 256 1',
+        for payload in ('.01 5 .001 64 128 4096', '.01 5 .001 64 128 256 1',
                         '.01 5 .001 64 128 512 '+' '.join(['1']*512)):
             with self.subTest(header=payload[:30]):
                 result = subprocess.run([str(self.executable)], input=payload,

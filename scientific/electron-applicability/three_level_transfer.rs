@@ -85,7 +85,7 @@ fn thin_initial(theta: f64, q: f64, cells: usize) -> Result<Vec<f64>, String> {
 }
 
 fn populations(y: &[f64]) -> Result<Vec<[f64; 3]>, String> {
-    if ![16, 32, 64, 128, 256, 512, 1024].contains(&y.len())
+    if ![16, 32, 64, 128, 256, 512, 1024, 2048, 4096].contains(&y.len())
         || y.iter().any(|x| !x.is_finite() || *x < -10. || *x > 5.)
     {
         return Err("Log gaps outside declared domain".into());
@@ -247,11 +247,11 @@ fn main() -> Result<(), String> {
         let n = values[5]
             .parse::<usize>()
             .map_err(|_| "Invalid cell count")?;
-        if ![8, 16, 32, 64, 128, 256, 512].contains(&n)
+        if ![8, 16, 32, 64, 128, 256, 512, 1024, 2048].contains(&n)
             || (values.len() != 6 && values.len() != 6 + 2 * n)
         {
             return Err(
-                "Require 8/16/32/64/128/256/512 cells and a matching initial vector".into(),
+                "Require 8/16/32/64/128/256/512/1024/2048 cells and a matching initial vector".into(),
             );
         }
         (n, 6)
@@ -344,7 +344,7 @@ mod tests {
     use super::*;
     #[test]
     fn declared_population_sizes() {
-        for n in [8, 16, 32, 64, 128, 256, 512] {
+        for n in [8, 16, 32, 64, 128, 256, 512, 1024, 2048] {
             let y = thin_initial(1., 0.001, n).unwrap();
             assert_eq!(y.len(), 2 * n);
             assert_eq!(populations(&y).unwrap().len(), n);

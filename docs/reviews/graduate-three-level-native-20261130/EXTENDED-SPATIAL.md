@@ -87,6 +87,24 @@ Physical validation and quantitative app radiation-loss admission remain closed.
 
 ## Current state
 
-This file declares the next study only.
-The native solver remains limited to 512 cells.
-No 1024/2048-cell qualification or acceptance result exists.
+The native command and population-vector domains now include 1024 and 2048 cells.
+The conservative split helper accepts coarse states through 1024 cells.
+The equations, physical mesh, nonlinear limits, and default method remain unchanged.
+
+Both extended integration tests pass in 23.885 seconds.
+They check actual low-depth solves at both new sizes, physical balance, reflection, normalization, warm-state reuse, and invalid commands.
+Both conservative split tests pass, including inventories, nesting, noninversion, and rejection beyond the declared domain.
+All 112 preconditioned Rust unit tests and all 23 default Rust unit tests pass.
+The first unit-test compile command omitted the analytic comparison module and failed.
+The corrected command includes `--cfg analytic_jacobian` with the two preconditioned flags; all tests then pass.
+This changes the test build command, not the solver.
+
+Both repository typechecks, build, site check, and working diff check pass.
+The existing bundle-size warning remains.
+The candidate build retains the existing unused dense-function and diagnostic-field warnings.
+
+The separate 244-input replay has started.
+The [start record](extended-start.json) identifies its executable and thirteen archived source files.
+Keep these scientific sources and the executable fixed until the replay is terminal.
+Partial replay output does not establish compatibility.
+No 1024/2048-cell spatial acceptance result exists.
