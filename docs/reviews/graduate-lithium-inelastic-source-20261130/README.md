@@ -74,3 +74,28 @@ to redistribute code or incorporate its data in the app. The code predates
 the 1999 paper; their numerical relationship remains unverified. This is a
 source lead for an independent rate calculation, not a completed data set or
 physical validation. Raw metadata is retained privately beside its identity.
+
+## Independent excitation source lead
+
+The [author data index](https://github.com/barklem/public-data) links lithium
+electron data to `https://www.astro.uu.se/~yeisson/`.
+That page returns HTTP 404. The index does not contain the linked lithium files.
+Its repository licence does not establish terms for files on another site.
+The [source inventory](osorio-source-inventory.json) records retained page identities and the failed link.
+
+The [Osorio et al. paper](https://arxiv.org/html/1102.1556v3) remains accessible.
+Section 2.1 describes a separate excitation calculation with the R-matrix method and pseudostates.
+This is a useful independent-method comparison candidate for the earlier close-coupling excitation data.
+Section 2.2 instead adopts the earlier ionization data.
+Thus, this paper cannot supply an independent ionization validation by itself.
+
+The paper contains temperature-rate tables.
+These tables do not determine energy-resolved cross sections for an arbitrary electron distribution.
+Its small abundance changes concern stellar line formation, not electrical power or isotope separation.
+Do not transfer that conclusion to the device model.
+No numerical table has been transcribed or admitted in this source check.
+
+The next useful acquisition is the original energy-resolved excitation data, with state definitions, energy range, units, and use terms.
+A temperature-rate comparison can provide a narrower check if those files remain unavailable.
+Keep both checks separate from complete collision coverage and physical discharge closure.
+No solver, collision table, app result, or acceptance threshold changes in this source record.
