@@ -146,3 +146,7 @@ It remains separate from the uniform surface solver. Local distribution, physica
 [Tutorial 3 wall energy](../reviews/graduate-wall-energy-lesson-20261130/README.md) connects local boundary moments to a derivation and prediction exercise.
 Eight focused unit tests and both desktop/phone checks pass.
 It distinguishes laboratory energy transfer, mechanical work, and wall heat. Actual learner assessment and physical model admission remain open.
+
+The [local wall/film reference](../reviews/graduate-wall-film-20261130/README.md) connects local particle crossing flux to finite film availability.
+All 648 cases pass analytic growth/depletion and time-refinement checks, with 16 Rust tests.
+The gas/bath kinetic-energy account closes. Complete film/wall energy, temperature feedback, actual exchange probabilities, spatial validity, and measurements remain open.

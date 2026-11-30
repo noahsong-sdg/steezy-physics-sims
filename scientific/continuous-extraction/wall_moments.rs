@@ -3,11 +3,11 @@ use std::f64::consts::PI;
 const KB:f64=1.380649e-23;
 const ATOMIC_MASS:f64=1.66053906892e-27;
 #[derive(Clone,Copy)]
-struct Gas {density:f64,temperature:f64,mass:f64,tangent:f64}
+pub(crate) struct Gas {pub(crate) density:f64,pub(crate) temperature:f64,pub(crate) mass:f64,pub(crate) tangent:f64}
 #[derive(Clone,Copy)]
-struct Wall {temperature:f64,tangent:f64,radius:f64,outward:f64}
-struct Moments {incident:f64,particle:f64,angular:f64,energy:f64}
-fn moments(g:Gas,w:Wall)->Result<Moments,String> {
+pub(crate) struct Wall {pub(crate) temperature:f64,pub(crate) tangent:f64,pub(crate) radius:f64,pub(crate) outward:f64}
+pub(crate) struct Moments {pub(crate) incident:f64,pub(crate) particle:f64,pub(crate) angular:f64,pub(crate) energy:f64}
+pub(crate) fn moments(g:Gas,w:Wall)->Result<Moments,String> {
     if [g.density,g.temperature,g.mass,g.tangent,w.temperature,w.tangent,w.radius,w.outward].iter().any(|x|!x.is_finite())
         ||g.density<0.0||g.temperature<=0.0||g.mass<=0.0||w.temperature<=0.0||w.radius<0.0||w.outward<0.0 {
         return Err("Invalid local wall state.".into());
