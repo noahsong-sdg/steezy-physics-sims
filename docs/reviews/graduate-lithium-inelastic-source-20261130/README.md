@@ -103,3 +103,6 @@ No solver, collision table, app result, or acceptance threshold changes in this 
 The [bounded resonance-rate comparison](RESONANCE-RATE-RESULTS.md) now records a primary consistency failure.
 Interpolation choice changes that narrow decision; all three methods pass the broader independent-method screen.
 Retain the failure and obtain direct data at the comparison temperature before assigning its cause.
+
+The [direct-node follow-up](DIRECT-RATE-RESULTS.md) passes the broad method screen at 20000 K and 50000 K without interpolation.
+This adds bounded excitation evidence but does not resolve the earlier 8000 K failure.

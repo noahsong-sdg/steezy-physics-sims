@@ -1,0 +1,25 @@
+{
+  "sourceSHA256": "ab476d2df05c674c1369d25b09901963f16c6fe026b8baa44c1318a12203ec0a",
+  "paperSHA256": "f126b716ac7f50a11bb30e029036ffa3e3b6e421326e016ffa4d65e3c293bf28",
+  "protocolSHA256": "9596241417a580a59a4afa324c77e2f1a25e5f031fadaf4954a9e7bb10febe28",
+  "runnerSHA256": "4a35f625639103789d8f923eab37350798fcf485f6fce489fa8d18a143052463",
+  "helperSHA256": "58d84fbe49b5371696dc05301ddb837b64741397a9b4a403c52ada5699b3900b",
+  "privateResultSHA256": "8d21d64b90db5c0860be82756590693dfac4469c4e9c5491317a86b68769b7f3",
+  "cases": [
+    {
+      "temperatureK": 20000.0,
+      "node": 7,
+      "conversionPassed": true,
+      "methodScreenPassed": true
+    },
+    {
+      "temperatureK": 50000.0,
+      "node": 8,
+      "conversionPassed": true,
+      "methodScreenPassed": true
+    }
+  ],
+  "experimentalValidation": false,
+  "numericalDataAdmitted": false,
+  "appIntegrationAllowed": false
+}
