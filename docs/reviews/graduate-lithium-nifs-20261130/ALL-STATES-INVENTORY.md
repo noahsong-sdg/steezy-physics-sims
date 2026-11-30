@@ -50,3 +50,7 @@ This keeps its physical sign invariant while exposing valid and invalid record e
 Both repository typechecks, the build, site check, and diff checks pass.
 The existing large-chunk warning remains.
 The checks overlap the separate paired benchmark; its uncontrolled-load limitation remains explicit.
+
+The [threshold-domain follow-up](THRESHOLD-RESULTS.md) locates both negative entries below the stated excitation threshold.
+All 36 Schweinzer records pass the separate at-or-above-threshold sign check.
+The original full-record failure remains retained; no source value changes.
