@@ -4,9 +4,9 @@ const MASS:f64=9.1093837139e-31;
 const E:f64=1.602176634e-19;
 const KB:f64=1.380649e-23;
 
-struct Table(Vec<(f64,f64)>);
+pub(crate) struct Table(pub(crate) Vec<(f64,f64)>);
 impl Table {
-    fn parse(text:&str)->Result<Self,String> {
+    pub(crate) fn parse(text:&str)->Result<Self,String> {
         let mut lines=text.lines();
         if lines.next()!=Some("energy_ev,cross_section_m2") {return Err("Momentum-transfer schema mismatch.".into());}
         let mut rows=Vec::new();
@@ -23,7 +23,7 @@ impl Table {
         if rows.len()<2 {return Err("Require at least two table nodes.".into());}
         Ok(Self(rows))
     }
-    fn at(&self,x:f64,logarithmic:bool)->Result<f64,String> {
+    pub(crate) fn at(&self,x:f64,logarithmic:bool)->Result<f64,String> {
         if !x.is_finite() || x<self.0[0].0 || x>self.0.last().unwrap().0 {return Err("Energy is outside the supplied window.".into());}
         let i=self.0.partition_point(|&(e,_)|e<x).saturating_sub(1).min(self.0.len()-2);
         let ((a,sa),(b,sb))=(self.0[i],self.0[i+1]);

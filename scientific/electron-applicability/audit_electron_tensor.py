@@ -66,7 +66,7 @@ def compare(rows,table):
             failures.append({'temperature_ev':t,'magnetic_t':b,'log_interpolation':log,'errors':errors,'refinement':refinement})
     return {'max_independent_relative_error':maximum_error,'max_refinement_relative_difference':maximum_refinement,'failures':failures}
 
-def audit(directory,binary):
+def verified_table(directory):
     inventory=json.loads((directory/'inventory.json').read_text())
     record=next(r for r in inventory['records'] if r['channel']=='momentum_transfer')
     raw=directory/'momentum_transfer.html'
@@ -78,6 +78,11 @@ def audit(directory,binary):
     table=np.loadtxt(directory/'momentum_transfer.csv',delimiter=',',skiprows=1)
     if not np.array_equal(extracted,table) or len(table)!=record['points'] or [table[0,0],table[-1,0]]!=[.05,15.]:
         raise ValueError('Parsed momentum-transfer table differs from the retained raw response.')
+    return table
+
+def audit(directory,binary):
+    table=verified_table(directory)
+    raw=directory/'momentum_transfer.html'
     output=directory/'electron-tensor.csv';rows=load(output);comparison=compare(rows,table)
     with tempfile.TemporaryDirectory() as temporary:
         temp=Path(temporary);frequency=1e9
