@@ -1,0 +1,41 @@
+--- a/src/random_ray/random_ray.cpp
++++ b/src/random_ray/random_ray.cpp
+@@ -1,6 +1,8 @@
+ #include "openmc/random_ray/random_ray.h"
+ 
+ #include "openmc/constants.h"
++#include "openmc/tallies/tally.h"
++#include "openmc/output.h"
+ #include "openmc/geometry.h"
+ #include "openmc/message_passing.h"
+ #include "openmc/mgxs_interface.h"
+@@ -444,6 +446,14 @@
+     float tau = sigma_t * distance;
+     float exponential = cjosey_exponential(tau); // exponential = 1 - exp(-tau)
+     float new_delta_psi = (angular_flux_[g] - srh.source(g)) * exponential;
++    if (simulation::current_batch == 385 && g == 0 &&
++        (id() == 1366 || id() == 3255 || id() == 3871 || id() == 4442)) {
++      write_message(5, "UP_FLAT,{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{}",
++        simulation::current_batch, id(), is_active, lowest_coord().cell(),
++        material, distance, angular_flux_[g], srh.source(g), sigma_t,
++        tau, exponential, new_delta_psi, r.x, r.y, r.z, u().x, u().y, u().z,
++        srh.external_source(g), srh.external_source_present());
++    }
+     delta_psi_[g] = new_delta_psi;
+     angular_flux_[g] -= new_delta_psi;
+   }
+@@ -520,6 +530,14 @@
+     srh.unlock();
+   }
+ 
++  if (simulation::current_batch == 385 &&
++      (id() == 1366 || id() == 3255 || id() == 3871 || id() == 4442)) {
++    write_message(5, "UP_VOID,{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{}",
++      simulation::current_batch, id(), is_active, lowest_coord().cell(),
++      material, distance, angular_flux_[0], srh.external_source(0),
++      r.x, r.y, r.z, u().x, u().y, u().z, srh.source(0),
++      srh.external_source_present());
++  }
+   // Add source to incoming angular flux, assuming void region
+   if (settings::run_mode == RunMode::FIXED_SOURCE) {
+     for (int g = 0; g < negroups_; g++) {
