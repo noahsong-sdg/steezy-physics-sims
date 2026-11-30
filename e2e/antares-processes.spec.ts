@@ -4,6 +4,7 @@ import {test,expect} from '@playwright/test';
 test('component choices and the common plant account require predictions and change with their constraints',async({page})=>{
  await page.goto('/antares-reactor.html');
  await openAntaresComponent(page,'exchanger');
+ await page.locator('#component-practice>summary').click();
  await page.locator('.component-decision summary').click();
  await page.locator('[data-decision-apply="0"]').click();
  await expect(page.locator('#lesson-input')).toHaveValue('0.01');
@@ -42,6 +43,8 @@ test('component choices and the common plant account require predictions and cha
 test('plant stages connect the diagram, component experiment, and worked cases',async({page})=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  await page.goto('/antares-reactor.html');
+ await page.locator('#reactor-sequence>summary').click();
+ await page.locator('#component-practice>summary').click();
  await page.locator('[data-system-stage="pipes"]').click();
  await expect(page.locator('#lesson-title')).toHaveText('Calculate the vapor flow needed to carry heat');
  await expect(page.locator('#lesson-title')).toHaveText('Calculate the vapor flow needed to carry heat');
@@ -73,6 +76,7 @@ test('plant stages connect the diagram, component experiment, and worked cases',
  await expect(page.locator('[data-process-pair]')).toBeVisible();
  // A component selection and a flow selection must update the same map state.
  await openAntaresComponent(page,'exchanger');
+ await page.locator('#component-practice>summary').click();
  await expect(page.locator('[data-system-stage="exchanger"]')).toHaveAttribute('aria-pressed','true');
  await expect(page.locator('[data-process-step="0"]')).toHaveAttribute('aria-pressed','true');
  await expect(page.locator('[data-process-pair]')).toBeHidden();

@@ -1,5 +1,6 @@
 import {equationButton} from './antares-derivations.js';
-import {REACTOR_READING,readingParagraphs} from './antares-reading.js';
+import {REACTOR_READING} from './antares-reading.js';
+import {reactorChapter,reactorChoice,REACTOR_CHAPTERS} from './antares-chapters.js';
 import './machine-navigation.css';
 import {mountMachineNavigation} from './machine-navigation.js';
 import {mountSystemMap} from './antares-system-map.js';
@@ -42,7 +43,7 @@ function format(x:number){return x.toLocaleString('en-US',{maximumSignificantDig
 function draw(){
  const lesson=antaresLesson(selected),x=Number(input.value),y=lessonValue(selected,x),saved=kept.get(selected);
  processLesson.update(x);
- element('lesson-equation').innerHTML=`<h3>Calculate the plotted response</h3>${equationButton(selected,LESSON_MATH[selected].equation)}<p>${LESSON_MATH[selected].terms}</p><p class="substitution">${lessonCalculation(selected,x)}</p>`;
+ element('lesson-equation').innerHTML=`<h3>Current calculation</h3>${equationButton(selected,LESSON_MATH[selected].equation)}<p class="substitution">${lessonCalculation(selected,x)}</p>`;
  element('input-value').textContent=`${format(x)} ${lesson.unit}`;
  element('lesson-result').textContent=format(y);element('result-label').textContent=LESSON_OUTPUT[selected];
  element('comparison').textContent=saved?`Kept: ${format(saved.input)} ${lesson.unit} → ${format(saved.value)}. Current: ${format(y)}.`:'Keep a case, then change the input.';
@@ -55,9 +56,13 @@ function draw(){
 function select(id:AntaresComponentId){
  systemMap.update(id);selected=id;const lesson=antaresLesson(id);scene?.select(id);
  for(const [key,text] of Object.entries({'lesson-title':LESSON_GOALS[id],purpose:lesson.purpose,material:lesson.material,question:lesson.question,'control-label':lesson.control,explanation:lesson.explanation,limit:lesson.limit}))element(key).textContent=text;
- element('component-reading').innerHTML=readingParagraphs(REACTOR_READING[id]);
+ const purpose=element('purpose');
+ element('component-reading').innerHTML=reactorChapter(id);
+ element('component-reading').querySelector('[data-chapter-parts]')!.append(purpose);purpose.hidden=id!=='cycle';
+ element('component-choice').innerHTML=reactorChoice(id);
+ const caption=document.getElementById('response-caption');if(caption)caption.textContent='Figure 2. '+REACTOR_CHAPTERS[id].caption;
  element<HTMLSelectElement>('reactor-component').value=id;
- if(id==='cycle'){element('purpose').innerHTML=CYCLE_PARTS.map(part=>`<button type="button" class="part-word" data-cycle-part="${part.id}" style="--part-color:${part.color}">${part.name}</button>`).map((text,i,items)=>i===items.length-1?'and '+text:text).join(', ')+' circulate nitrogen. Part of the transferred heat becomes mechanical work.';
+ if(id==='cycle'){element('purpose').innerHTML=REACTOR_READING.cycle[1].replace(/\b(compressor|heater|turbine|cooler)\b/g,name=>{const part=CYCLE_PARTS.find(part=>part.id===name)!;return `<button type="button" class="part-word" data-cycle-part="${part.id}" style="--part-color:${part.color}">${name}</button>`;});
  for(const button of element('purpose').querySelectorAll<HTMLButtonElement>('[data-cycle-part]')){
  const show=()=>scene?.highlightCycle(button.dataset.cyclePart as typeof CYCLE_PARTS[number]['id']);
  button.addEventListener('pointerenter',show);button.addEventListener('focus',show);button.addEventListener('click',show);

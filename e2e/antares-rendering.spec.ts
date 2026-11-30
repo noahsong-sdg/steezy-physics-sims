@@ -90,6 +90,7 @@ test('Antares GPU drawing stops when idle and follows selection, camera, flow, s
  await page.locator('#antares-scene').focus();await page.keyboard.press('ArrowLeft');
  await expect.poll(()=>draws(page)).toBeGreaterThan(before);await expectIdle(page);
  before=await draws(page);
+ await page.locator('#reactor-sequence>summary').click();
  await page.locator('#flow-play').click();
  await expect.poll(async()=>Number(await page.locator('#flow-position').inputValue())).toBeGreaterThan(.02);
  await expect.poll(()=>draws(page)).toBeGreaterThan(before);
@@ -155,6 +156,7 @@ test('inspection survives resize and scale context follows the displayed record'
  await expect(page.locator('[data-label="pipes"]')).toHaveClass(/is-internal/);
  await page.locator('#cutaway').check();
  await expect(page.locator('[data-label="pipes"]')).not.toHaveClass(/is-internal/);
+ await page.locator('#reactor-sequence>summary').click();
  await page.locator('#flow-position').fill('1');await page.locator('#flow-position').dispatchEvent('input');
  await expect(page.locator('#onboarding-earned')).toHaveCount(0);
 
