@@ -1,0 +1,28 @@
+{
+  "caseCount": 32,
+  "passingCases": 32,
+  "testCount": 109,
+  "maximumMatrixDifference": 1.3322676295501878e-15,
+  "maximumPerturbationDifference": 5.872280439689348e-11,
+  "sourceArchive": "/Users/noahs/Developer/plasma-private-data/three-level-local-blocks-candidate-20261130",
+  "sourceSHA256": {
+    "gmres.rs": "07a87ba6df3f29b2e0d17c1e2f4a7c7febd64189ea354846e10fdf84af0d7eaa",
+    "slab_direct.rs": "40ff76256693093b5e5eb5a070f2e98817e3ea17e25f82eef8f9b17d45d65a7f",
+    "slab_directional.rs": "2a347c77949d2f8953414d478ce658a4da3d4db0659653e6e6fc875404fde6a3",
+    "slab_escape.rs": "e672a50f60fccf803a761ab86f361af678a17b9949bc11acb770915e4148e4b3",
+    "slab_local.rs": "d1b8592bac3fdc5d66a090f547f5306798a18b9ded6d96b56ea54d16075966f1",
+    "slab_mesh.rs": "2b96a8e7209cf5f651248ef7baf90643b2e0de6f86f0e76e9aab4efee0a8df88",
+    "slab_tangent.rs": "358540eb74bf2f24cbe7b65d0cbb874f846c25c40deef7a2a6f82c7d0c091e7b",
+    "three_level_blocks.rs": "b593aef6deed3e4f8e46aa2c77abe9074d2e31c434cc061ee7e4bdebfc48a69d",
+    "three_level_directional.rs": "aee3351fe74f066e9a25d44ad5e9cbc3c2ee865199eb95f144f6da32aa571c46",
+    "three_level_jacobian.rs": "6b5b5aba84c0d8d14b465d01ce22cadc808ff72280c2cc59bd10d83b684dec65",
+    "three_level_transfer.rs": "df19b487da70dc09378a1dd5deaea736a3f4ac758b8e07aec6b7ea9c549b12c2",
+    "two_level_transfer.rs": "6d64e497dee44a7814ece734af15f71c5ddecf0f8d96cf83499e77fb5eccc0c2"
+  },
+  "testExecutableSHA256": "a8d2dc19206fb6d96cc9bc2aca7495bb5f1eef24520864f32f69266fe7f4dcbe",
+  "rawManifestSHA256": "c3dccd2ce412e1e2f039696b3926a223ee7444c28ef54d1bf94c83e44a08ab5d",
+  "workspaceRegistrationApplied": false,
+  "nonlinearReplayQualified": false,
+  "physicalValidation": false,
+  "appIntegrationAllowed": false
+}
