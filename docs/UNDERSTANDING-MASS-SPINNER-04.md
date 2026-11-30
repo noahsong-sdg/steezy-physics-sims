@@ -532,5 +532,42 @@ Use delivered light mass and power with purity; do not rank the cases by purity 
 
 </details>
 
+### Include electron loss and drag heat
+
+Predict first: does a birth-only energy test remain sufficient when electrons escape through a sheath?
+The sheath is a thin electric-potential region near a surface.
+Distinguish energy removed from the plasma from energy deposited by electrons at the wall.
+Then explain why gas cooling can change isotope recovery at the same current.
+
+<details>
+<summary>Check the wall-energy and temperature answer</summary>
+
+The escaping electrons carry energy as well as charge.
+For the assumed Maxwellian, repelling sheath, each lost electron removes 2 Te + phi eV from the plasma.
+It deposits 2 Te eV at the wall. The potential drop transfers energy to the ion stream.
+Do not add the same potential energy twice.
+The [published moment derivation](https://descanso.jpl.nasa.gov/SciTechBook/series1/Goebel_AppC_EnergyLoss.pdf) explains the difference.
+
+At 1% ion fraction and Te = 1 eV, the conditional high-current case needs about 1.90 s ion lifetime.
+Its earlier birth-only bound was about 0.919 s.
+The new bound is about 5.8 s at 5 eV and about 20.5 s at 20 eV.
+These values assume a specific end sheath. They are not measured lifetimes.
+Lower ion fraction or a justified extra electron-energy source can change the result.
+
+Gas temperature also changes the competition between centrifugal transport and thermal motion.
+Returned drag work must enter gas heat and leave the external drag-export account exactly once.
+The [wall-energy and thermal study](reviews/graduate-end-loss-20261130/README.md) tests that balance.
+Its assumed cooling conductance is not measured.
+At 1 W/K, the refined high-current cases reach 661–986 K as the returned drag fraction changes from zero to one.
+Their light recovery changes from 0.828% to 0.880%; both spatial and time checks pass.
+These values remain conditional on fixed transport coefficients and prescribed charge.
+Its uncooled high-current results exceed the transport-fit range and cannot support device predictions.
+
+For an assessment, derive the edge-density ratio required by the energy bound.
+Use loss frequency = 2 h cs/L and lifetime = 1/loss frequency.
+Explain why a small required h does not prove that axial confinement can produce it.
+
+</details>
+
 Complete the [independent study assessment](requirements/studies/MARATHON-ASSESSMENT.md) before reading its answer criteria.
 Record your prediction and derivation first. Automated checks do not supply independent learner evidence.
