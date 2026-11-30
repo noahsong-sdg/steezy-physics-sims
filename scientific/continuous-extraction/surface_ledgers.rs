@@ -2,14 +2,14 @@
 #[allow(dead_code)]
 #[path="condensed_film.rs"]
 mod film;
-use film::{Rates,State};
+pub(crate) use film::{Rates,State};
 const EV:f64=1.602176634e-19;
 const U:f64=1.5*1.380649e-23*500.0;
-const I0:f64=(0.0759*6.0+0.9241*7.0)*1.66053906892e-27*0.0144/2.0;
-const ES:f64=2.0*EV;
-const EF:f64=EV;
-const TORQUE:f64=2.0*I0*8500.0;
-fn omega(gas:f64,l:f64)->Result<f64,String> {
+pub(crate) const I0:f64=(0.0759*6.0+0.9241*7.0)*1.66053906892e-27*0.0144/2.0;
+pub(crate) const ES:f64=2.0*EV;
+pub(crate) const EF:f64=EV;
+pub(crate) const TORQUE:f64=2.0*I0*8500.0;
+pub(crate) fn omega(gas:f64,l:f64)->Result<f64,String> {
     if !l.is_finite()||!gas.is_finite()||gas<0.0 {return Err("Invalid gas momentum state.".into());}
     if gas==0.0 {
         if l==0.0 {return Ok(0.0);}
@@ -22,7 +22,7 @@ fn energy(s:State,l:f64)->Result<f64,String> {
     Ok(U*s.gas+0.5*l*omega(s.gas,l)?-ES*s.bound-EF*s.film)
 }
 // Account order: drive, drag, outlet, capture rotation, mixing, surface reference, numerical.
-fn step(old:State,old_l:f64,r:Rates,torque:f64,drag:f64,dt:f64)->Result<(State,f64,[f64;7]),String> {
+pub(crate) fn step(old:State,old_l:f64,r:Rates,torque:f64,drag:f64,dt:f64)->Result<(State,f64,[f64;7]),String> {
     if !torque.is_finite()||!drag.is_finite()||drag<0.0 {return Err("Invalid drive or drag.".into());}
     let old_speed=omega(old.gas,old_l)?;
     let next=film::step(old,r,dt)?;
