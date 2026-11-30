@@ -26,3 +26,17 @@ test('occupation prediction reveals reasoning and evidence on each viewport',asy
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  expect(errors).toEqual([]);
 });
+
+test('solver balance exercise reveals answers without overflow',async({page})=>{
+ const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
+ await page.goto('/tutorial-03.html');
+ const heading=page.getByRole('heading',{name:'Does solver success prove population balance?',exact:true});
+ await heading.scrollIntoViewIfNeeded();await expect(heading).toBeVisible();
+ const summary=page.getByText('Check the solver answers',{exact:true});
+ await expect(summary.locator('..')).toHaveJSProperty('open',false);
+ await summary.click();
+ await expect(page.getByText('At R=0.943, I/O is about 34.1.',{exact:false})).toBeVisible();
+ await expect(page.getByRole('link',{name:'bounded three-level reference',exact:true})).toHaveAttribute('href',/graduate-three-level-reference-20261130/);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ expect(errors).toEqual([]);
+});
