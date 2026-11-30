@@ -108,3 +108,25 @@ The [start record](extended-start.json) identifies its executable and thirteen a
 Keep these scientific sources and the executable fixed until the replay is terminal.
 Partial replay output does not establish compatibility.
 No 1024/2048-cell spatial acceptance result exists.
+
+## Acceptance runner preparation
+
+`check_three_level_extended_spatial.py` implements the five declared refinement paths and twenty planned calls.
+It requires all 244 replay comparisons and runs the separate replay verifier before creating a raw directory.
+It also runs the paired-benchmark verifier and checks the retained finer-study manifest.
+It requires the exact five failed case identities and the currently qualified solver source identities.
+It records conservative initialization, both mesh comparisons, final-grid quadrature, time, peak RSS, and a raw manifest.
+It retains failed balance results and returns a nonzero final status for unresolved cases.
+
+Python compilation and both admission tests pass.
+The runner test supplies three incomplete or stale persisted replay counters.
+Each case rejects the campaign before creating results or accessing an executable.
+This preparation does not establish a successful acceptance run.
+
+`verify_three_level_extended_spatial.py` recomputes all five paths from retained inputs and outputs.
+It checks exact conservative input bytes, process RSS records, source identities, baseline identities, and the complete raw artifact set.
+It recomputes spatial and quadrature differences and compares every recorded decision.
+Its negative test rejects two false physical or app admission claims before artifact access.
+Full positive verification remains required after the acceptance campaign finishes.
+Both repository typechecks, build, site check, and diff checks pass for this preparation.
+The existing bundle-size warning remains.
