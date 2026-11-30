@@ -1,0 +1,113 @@
+{
+  "scope": "Single-source component; concurrent native campaign; no coupled admission",
+  "results": [
+    {
+      "cells": 32,
+      "maxAbsoluteError": 2.6645352591003757e-15,
+      "methods": {
+        "matrix": {
+          "seconds": [
+            0.001131875,
+            0.001127708,
+            0.001124375,
+            0.001127458,
+            0.001126083,
+            0.001127167,
+            0.001124958
+          ],
+          "medianSeconds": 0.001127167,
+          "peakRSSBytes": 1654784
+        },
+        "direct": {
+          "seconds": [
+            0.000638709,
+            0.000638416,
+            0.000638041,
+            0.000637416,
+            0.00063725,
+            0.000637,
+            0.000637375
+          ],
+          "medianSeconds": 0.000637416,
+          "peakRSSBytes": 1622016
+        }
+      },
+      "medianSpeedRatio": 1.768338102589204
+    },
+    {
+      "cells": 128,
+      "maxAbsoluteError": 3.3306690738754696e-15,
+      "methods": {
+        "matrix": {
+          "seconds": [
+            0.008885334,
+            0.008886958,
+            0.008880208,
+            0.008904208,
+            0.0088705,
+            0.008924666,
+            0.011690917
+          ],
+          "medianSeconds": 0.008886958,
+          "peakRSSBytes": 1753088
+        },
+        "direct": {
+          "seconds": [
+            0.001219167,
+            0.001217625,
+            0.001221083,
+            0.00121725,
+            0.001221458,
+            0.001216167,
+            0.001477375
+          ],
+          "medianSeconds": 0.001219167,
+          "peakRSSBytes": 1605632
+        }
+      },
+      "medianSpeedRatio": 7.289368888757652
+    },
+    {
+      "cells": 512,
+      "maxAbsoluteError": 3.774758283725532e-15,
+      "methods": {
+        "matrix": {
+          "seconds": [
+            0.12349925,
+            0.125323166,
+            0.12404,
+            0.133236791,
+            0.135680291,
+            0.12272525,
+            0.123725542
+          ],
+          "medianSeconds": 0.12404,
+          "peakRSSBytes": 3801088
+        },
+        "direct": {
+          "seconds": [
+            0.003611709,
+            0.003620625,
+            0.00385425,
+            0.003854417,
+            0.003724208,
+            0.003711875,
+            0.003712292
+          ],
+          "medianSeconds": 0.003712292,
+          "peakRSSBytes": 1622016
+        }
+      },
+      "medianSpeedRatio": 33.41331985738191
+    }
+  ],
+  "rawManifestSHA256": "89ed121c96e8a1c933195a4281e0f00336e26f712589289414c02418ecedaac7",
+  "executableSHA256": "18b2e1e3498c71fdf82898c4ce5f54ac7c9b1849ae347f2a40568abf5dea5fd3",
+  "sourceSHA256": {
+    "bench_slab_direct.rs": "7a12336c27013e3cce6c333e156108f2cd761d37c9d9a63a9d5a39a2db195300",
+    "slab_direct.rs": "f60ce6d29cdc0a60142cd6cd6ee783809bc7dbba3b4dfcfaa8d314268c6465cf",
+    "two_level_transfer.rs": "6d64e497dee44a7814ece734af15f71c5ddecf0f8d96cf83499e77fb5eccc0c2",
+    "slab_escape.rs": "e672a50f60fccf803a761ab86f361af678a17b9949bc11acb770915e4148e4b3",
+    "slab_mesh.rs": "2b96a8e7209cf5f651248ef7baf90643b2e0de6f86f0e76e9aab4efee0a8df88"
+  }
+}
