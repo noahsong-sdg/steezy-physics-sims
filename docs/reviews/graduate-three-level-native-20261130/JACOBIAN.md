@@ -91,3 +91,15 @@ Retain raw central differences and their original failures in the diagnostic out
 Keep residual and population checks unchanged.
 The original gate remains failed; report this follow-up as separate evidence.
 Do not begin coupled acceptance unless the follow-up passes.
+
+## Benchmark input correction before measurements
+
+The declared tau=1, theta=1, q=0.001 case has a retained 32-cell input but no retained 128-cell input.
+The finer campaign only calculated the nine original spatial failures.
+Do not invent a retained input or compare different initializations.
+For 128 cells, replace tau=1 with tau=1000 at the same theta and q.
+Keep tau=1 and tau=100000 at 32 cells, and tau=100000 at 128 cells.
+This correction precedes benchmark execution and does not change any accuracy criterion.
+Use the qualified direct central-difference executable `/tmp/three-level-fine` as the comparator.
+The historical dense-matrix executable would mix the Jacobian change with an earlier field optimization.
+Require seven alternating pairs for each of these four cases: 56 calls in total.
