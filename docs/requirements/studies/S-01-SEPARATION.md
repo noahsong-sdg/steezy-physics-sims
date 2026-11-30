@@ -129,3 +129,21 @@ Report the average neutral-product batch rate from neutral inventory only.
 Keep the prescribed ion inventory in a separate retained compartment with the feed isotope fraction.
 Do not apply the neutral radial distribution to ion extraction.
 Check total species balance across neutral product, neutral tails, and retained ions.
+
+## Declared separate refinement of collision-rate contrasts
+
+Declare `output/graduate-drive-resolution-20261129` before execution.
+Use the retained baseline and collision-frequency factors 0.5 and 2 from the preceding screen.
+For each case, use 64, 128, and 256 radial cells at 32,768 time steps.
+Then use 8,192, 16,384, and 32,768 steps at 256 cells.
+Reuse the common 256-cell/32,768-step result within the analysis, giving fifteen distinct runs.
+Keep every physical input fixed within each refinement sequence.
+
+The contrast for output Q is `(Q_changed - Q_baseline) / Q_baseline` at matching resolution.
+Assess neutral speed, purity, recovery, and neutral batch product rate separately.
+Require the finest adjacent space and time contrast changes each below 25% of the finest absolute contrast.
+Also retain the 1% absolute-output refinement and 1e-10 normalized species-balance screens.
+A zero finest contrast has no relative effect-resolution decision; retain its absolute differences instead.
+These screens test a numerical contrast, not experimental sensitivity or a closed discharge.
+Retain failures and report whether the changes decrease along each refinement sequence.
+Do not add the space and time differences as a proven bound on continuum error.
