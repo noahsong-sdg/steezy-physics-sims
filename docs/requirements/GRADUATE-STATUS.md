@@ -10,6 +10,12 @@ The table therefore keeps each common requirement open, including requirements w
 
 ## Current study priority
 
+The [separator research protocol](studies/S-01-RESEARCH.md) now defines competing explanations and decision gates.
+The [power-port replay](../reviews/graduate-separator-port-20261130/README.md) preserves all 4,860 charge-demand rows.
+At the finest grid, zero cases pass the original resistive supply test; 45 remain unresolved under a generous slip-heat return assumption.
+Terminal input cannot be counted again after its mechanical work is accounted for.
+This is a bounded account check, not discharge closure, novelty, or whole-study acceptance.
+
 The original objective is graduate-level understanding of Marathon's processes.
 Prioritize the end-to-end separator account, then the target transport, heating, and operating-limit comparison for both backings.
 The [process study](../reviews/graduate-process-studies-20261130/README.md) reports delivered composition, recovery, throughput, drive balances, and a partial electrical account.
