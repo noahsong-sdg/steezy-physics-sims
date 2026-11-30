@@ -1,6 +1,6 @@
 # Coupled three-level radiation reference
 
-Date: 30 November 2026. Status: bounded reference complete, 14/16 pass; no numerical admission.
+Date: 30 November 2026. Status: fixed continuation complete, 16/16 requested cases pass; no spatial or physical admission.
 
 ## Gap and implementation
 
@@ -87,11 +87,32 @@ Nine tests pass with:
 The added tests check all-level thin balance, the fixed path, accepted-state
 handoff, failure stopping, and the formerly failed unit-depth case.
 Both typechecks, build, and site checks pass; the existing chunk warning remains.
-The full continuation campaign is running in a fresh private directory:
+The full continuation campaign completed in a fresh private directory:
 
 ```sh
 /Users/noahs/Developer/salamander-env/envs/moose/bin/python scientific/electron-applicability/check_three_level_continuation.py docs/reviews/graduate-three-level-reference-20261130/continuation-summary.json /Users/noahs/Developer/plasma-private-data/three-level-reference-continuation-20261130
 ```
 
-The campaign outcome remains pending. This reference does not change app behavior,
+The completed result is recorded below. This reference does not change app behavior,
 saved data, external data access, or physical admission.
+
+## Completed continuation result
+
+All sixteen requested cases and all 108 attempted bridge solves pass the unchanged
+criteria. See the [continuation summary](continuation-summary.json).
+Every bridge raw-output hash, the manifest, and all three recorded source hashes
+were verified after completion. Exact source copies remain in the private raw
+directory. The earlier unrestricted and bounded failure campaigns remain intact.
+
+Across all 108 solves, maximum absolute population residual is 1.88048e-12,
+maximum relative energy discrepancy is 3.10026e-9, and minimum distance from
+a numerical parameter bound is 2.27513. The respective limits are 1e-10,
+1e-7, and greater than 1e-4. Normalization and positive-opacity checks pass.
+The two previously failed bounded cases now satisfy the original equations
+without changes to rates, bounds, quadrature, or acceptance limits.
+This supports starting-state sensitivity as the cause of those solve failures.
+It does not establish solution uniqueness or physical time stability.
+
+The reference is now available for an independent native comparison on the same
+eight-cell grid. Spatial convergence, real atomic rates, charge and electron-energy
+feedback, cylindrical geometry, physical validation, and app admission remain open.

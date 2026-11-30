@@ -206,3 +206,15 @@ Its first unrestricted solve passes ten cases and fails six; the original source
 The bounded follow-up is complete: fourteen cases pass and two fail residual/energy criteria despite optimizer termination. All sixteen raw hashes and the bounded source identity are verified. A fixed optical-depth continuation protocol is declared before its calculation. Six analytic/domain/regression controls pass, but complete reference acceptance is not established.
 The separate 2048-cell two-level study is complete: all four previously unresolved cases pass the unchanged spatial, angular, frequency, residual, and energy criteria. All twenty calls, 41 raw identities, repeated outputs, and recorded source identities are verified. This closes those bounded refinement failures, not physical radiation-loss validation.
 Native multilevel agreement, spatial qualification, physical validation, and app admission remain open.
+
+
+The [fixed three-level continuation](../reviews/graduate-three-level-reference-20261130/README.md)
+is complete: all sixteen requested cases and all 108 intermediate solves pass
+unchanged residual, population, parameter-bound, and energy criteria.
+All raw-output hashes, the manifest, and all recorded source identities are verified.
+The unrestricted and bounded failures remain retained. This resolves the reference
+starting-state failures, not uniqueness, time stability, native agreement, spatial
+qualification, real discharge applicability, or app admission.
+The [solver-balance lesson](../reviews/graduate-solver-lesson-20261130/README.md)
+adds the corresponding derivation and prediction exercise to Tutorial 3; three
+renderer tests and six desktop/phone checks pass. Learner assessment remains open.
