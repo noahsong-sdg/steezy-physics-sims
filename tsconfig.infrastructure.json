@@ -44,6 +44,9 @@
     "scripts/qualify-gltf.ts",
     "scripts/study-playback-performance.ts",
     "scripts/export-engineering-run.ts",
-    "tests/engineering-export.test.ts"
+    "tests/engineering-export.test.ts",
+    "scripts/reference-target-deposition.ts",
+    "scripts/references/deposition.ts",
+    "tests/deposition-reference.test.ts"
   ]
 }
