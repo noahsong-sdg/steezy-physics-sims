@@ -2,26 +2,43 @@
 #[allow(dead_code)]
 #[path="reference.rs"] mod reference;
 fn run(tau:f64,width:f64,n:usize,omega:f64)->Result<[f64;6],String>{
+ let v=run_wall(tau,width,n,omega,0.)?;
+ Ok([v[0],v[1],v[2],v[3],v[4],v[5]])
+}
+pub(crate) fn wall_coefficient(beta:f64,kappa:f64,n:usize)->f64{
+ let h=1./(2.*n as f64);let dx=h/32.;let mut integral=0.;
+ for i in 0..=32 {
+  let x=1.-h+i as f64*dx;
+  let weight=if i==0||i==32{1.}else if i%2==0{2.}else{4.};
+  integral+=weight*dx/3.*(beta*(1.-x)).exp()/x;
+ }
+ n as f64*kappa*(beta*h).exp()/(1.+kappa/(4.*0.02/0.12_f64.powi(2))*integral)
+}
+pub(crate) fn run_wall(tau:f64,width:f64,n:usize,omega:f64,wall_tau:f64)->Result<[f64;8],String>{
+ if !wall_tau.is_finite()||wall_tau<0. {return Err("Wall capture strength must be finite and nonnegative.".into());}
  let dt=60.*tau/8192.;let k=1./(2.*width*tau);
  let count=(width*n as f64) as usize;
  let sinks:Vec<f64>=(0..n).map(|i|if i<count||i>=n-count{k}else{0.}).collect();
- let mut rate=[0.;2];let mut inventory_sum=0.;let mut ledger_error:f64=0.;let mut steady_error:f64=0.;
+ let mut wall_rate=[0.;2];let mut rate=[0.;2];let mut inventory_sum=0.;let mut ledger_error:f64=0.;let mut steady_error:f64=0.;
  for (j,fraction) in [0.0759,0.9241].iter().enumerate(){
   let beta=(6.+j as f64)*1.66053906892e-27*omega*omega*0.12_f64.powi(2)/(2.*1.380649e-23*500.);
-  let mut inventory=vec![fraction/n as f64;n];let mut product=0.;let mut tails=0.;
+  let wall=wall_coefficient(beta,wall_tau/tau,n);
+  let mut inventory=vec![fraction/n as f64;n];let mut product=0.;let mut tails=0.;let mut captured=0.;
   for _ in 0..8192 {
-   inventory=reference::radial_sink_step(&inventory,beta,4.*0.02/0.12_f64.powi(2),dt,fraction/tau,&sinks,0.,0.)?;
+   inventory=reference::radial_sink_step(&inventory,beta,4.*0.02/0.12_f64.powi(2),dt,fraction/tau,&sinks,0.,wall)?;
    product+=dt*k*inventory[..count].iter().sum::<f64>();
    tails+=dt*k*inventory[n-count..].iter().sum::<f64>();
+   captured+=dt*wall*inventory[n-1];
   }
   let total=inventory.iter().sum::<f64>();inventory_sum+=total;
   rate[j]=k*inventory[..count].iter().sum::<f64>();
   let out=inventory.iter().zip(&sinks).map(|(v,k)|v*k).sum::<f64>();
-  steady_error=steady_error.max((out*tau/fraction-1.).abs());
-  ledger_error=ledger_error.max(((total+product+tails)/(61.*fraction)-1.).abs());
+  wall_rate[j]=wall*inventory[n-1];
+  steady_error=steady_error.max(((out+wall_rate[j])*tau/fraction-1.).abs());
+  ledger_error=ledger_error.max(((total+product+tails+captured)/(61.*fraction)-1.).abs());
  }
  let product=rate.iter().sum::<f64>();
- Ok([rate[0]/product,rate[0]*tau/0.0759,product,inventory_sum,ledger_error,steady_error])
+ Ok([rate[0]/product,rate[0]*tau/0.0759,product,inventory_sum,ledger_error,steady_error,wall_rate.iter().sum::<f64>()*tau,wall_rate[0]*tau/0.0759])
 }
 fn main()->Result<(),String>{
  if std::env::args().len()!=1{return Err("The declared outlet-region campaign takes no arguments.".into());}

@@ -26,6 +26,17 @@ class OutletContinuumControls(unittest.TestCase):
         values,_=continuum(.05,.125,65,1e-9,masses=(6,6))
         self.assertAlmostEqual(values[0],.0759,places=11)
 
+    def test_wall_capture_preserves_zero_rotation_composition_and_balance(self):
+        values,d=continuum(.5,.125,65,1e-9,omega=0.,wall_tau=1.)
+        self.assertAlmostEqual(values[0],.0759,places=11)
+        self.assertAlmostEqual(d['wall_fraction'],d['wall_light_fraction'],places=10)
+        self.assertGreater(d['wall_fraction'],0.)
+        self.assertLess(d['wall_fraction'],1.)
+        self.assertLess(d['species_balance'],1e-8)
+        self.assertLess(d['boundary_residual'],1e-8)
+        for strength in (-1.,float('nan')):
+            with self.assertRaises(ValueError):continuum(.5,.125,33,1e-9,wall_tau=strength)
+
     def test_undeclared_settings_fail(self):
         for tau,width in ((0,.125),(.5,0),(.5,.1),(float('nan'),.5)):
             with self.assertRaises(ValueError):continuum(tau,width,33,1e-9)
