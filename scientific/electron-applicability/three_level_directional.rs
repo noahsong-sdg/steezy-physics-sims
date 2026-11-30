@@ -2,11 +2,20 @@
 use super::*;
 #[path = "slab_directional.rs"]
 mod field;
-#[cfg(test)]
+#[cfg(any(test, newton_gmres))]
 #[path = "gmres.rs"]
 mod gmres;
 
 impl Model {
+    #[cfg(newton_gmres)]
+    pub(super) fn iterative_step(&self, y: &[f64], residual: &[f64]) -> Result<Vec<f64>, String> {
+        let rhs: Vec<_> = residual.iter().map(|v| -v).collect();
+        Ok(gmres::solve(&rhs, 32, 256, 1e-10, |z| {
+            Ok(self.residual_direction(y, z)?.1)
+        })?
+        .x)
+    }
+
     fn residual_direction(&self, y: &[f64], z: &[f64]) -> Result<(Vec<f64>, Vec<f64>), String> {
         let n = self.widths.len();
         if y.len() != 2 * n || z.len() != y.len() || z.iter().any(|v| !v.is_finite()) {

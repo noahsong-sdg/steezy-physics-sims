@@ -1,5 +1,5 @@
 //! Synthetic three-level populations coupled to nonoverlapping slab lines.
-#[cfg(directional_jacobian)]
+#[cfg(any(directional_jacobian, newton_gmres))]
 #[path = "three_level_directional.rs"]
 mod directional;
 #[cfg(analytic_jacobian)]
@@ -182,27 +182,32 @@ impl Model {
             if iteration == 60 {
                 return Err(format!("Newton iteration limit; residual {maximum}"));
             }
-            #[cfg(not(analytic_jacobian))]
-            let size = y.len();
-            #[cfg(not(analytic_jacobian))]
-            let jacobian = {
-                let mut jacobian = vec![vec![0.; size]; size];
-                for k in 0..size {
-                    let mut plus = y.clone();
-                    let mut minus = y.clone();
-                    plus[k] += 1e-4;
-                    minus[k] -= 1e-4;
-                    let rp = self.evaluate(&plus)?.residual;
-                    let rm = self.evaluate(&minus)?.residual;
-                    for i in 0..size {
-                        jacobian[i][k] = (rp[i] - rm[i]) / 2e-4;
+            #[cfg(newton_gmres)]
+            let step = self.iterative_step(&y, &state.residual)?;
+            #[cfg(not(newton_gmres))]
+            let step = {
+                #[cfg(not(analytic_jacobian))]
+                let size = y.len();
+                #[cfg(not(analytic_jacobian))]
+                let jacobian = {
+                    let mut jacobian = vec![vec![0.; size]; size];
+                    for k in 0..size {
+                        let mut plus = y.clone();
+                        let mut minus = y.clone();
+                        plus[k] += 1e-4;
+                        minus[k] -= 1e-4;
+                        let rp = self.evaluate(&plus)?.residual;
+                        let rm = self.evaluate(&minus)?.residual;
+                        for i in 0..size {
+                            jacobian[i][k] = (rp[i] - rm[i]) / 2e-4;
+                        }
                     }
-                }
-                jacobian
+                    jacobian
+                };
+                #[cfg(analytic_jacobian)]
+                let jacobian = self.analytic_jacobian(&y)?.1;
+                linear(jacobian, state.residual.iter().map(|r| -r).collect())?
             };
-            #[cfg(analytic_jacobian)]
-            let jacobian = self.analytic_jacobian(&y)?.1;
-            let step = linear(jacobian, state.residual.iter().map(|r| -r).collect())?;
             let norm = state.residual.iter().map(|r| r * r).sum::<f64>();
             let mut accepted = None;
             for power in 0..=10 {
