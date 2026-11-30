@@ -82,3 +82,30 @@ The existing changed-mesh and local-error cancellation controls pass.
 Both TypeScript typechecks, build, site check, and diff checks pass.
 The build retains its existing warning about chunks larger than 500 kB.
 The native solver remains limited to 128 cells. No larger-mesh solve has run.
+
+## Native domain extension
+
+The native input domain now includes 256 and 512 cells.
+The population-vector domain therefore includes 512 and 1024 coordinates.
+Every cell still has exactly two log-gap coordinates.
+The declared-size test covers all supported counts, including the new maximum.
+The invalid command test now uses 1024 cells beyond that maximum.
+An old invalid-256 test would conflict with the explicitly requested domain extension.
+
+The separate `test_three_level_larger.py` passes both tests in 121.555 seconds.
+It runs actual low-depth 256/512-cell analytic solves and checks physical balance, reflection, normalization, and warm-state reuse.
+It rejects undeclared counts and vectors with missing coordinates.
+All forty analytic Rust tests pass with the larger domain.
+The default solver remains central differences; the analytic method still requires its compile flag.
+No rate, mesh formula, solve criterion, line search, or energy qualification changes.
+
+The new `check_three_level_finer_spatial.py` prepares the declared nine-case study.
+It requires complete 56-call performance and 28-call storage reports, plus a complete 208-input compatible larger executable.
+It checks the exact spatial baseline identity and all seven compatible Rust source identities.
+It preserves initialization inventories, source identities, failed cases, final-grid quadrature, and raw manifests.
+Python byte compilation passes.
+Both TypeScript typechecks, build, site check, and diff checks pass.
+No larger-mesh acceptance result or extended-executable replay is claimed from these implementation checks.
+
+The four existing native integration tests also pass in 158.826 seconds.
+These times include concurrent local scientific work and are not a performance comparison.
