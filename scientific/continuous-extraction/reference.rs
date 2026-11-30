@@ -20,6 +20,14 @@ pub(crate) fn radial_step(inventory:&[f64],beta:f64,diffusion:f64,dt:f64,source:
 
 pub(crate) fn radial_boundary_step(inventory:&[f64],beta:f64,diffusion:f64,dt:f64,source:f64,sink:f64,
     boundary_source:f64,boundary_sink:f64)->Result<Vec<f64>,String> {
+    radial_sink_step(inventory,beta,diffusion,dt,source,&vec![sink;inventory.len()],boundary_source,boundary_sink)
+}
+
+pub(crate) fn radial_sink_step(inventory:&[f64],beta:f64,diffusion:f64,dt:f64,source:f64,sinks:&[f64],
+    boundary_source:f64,boundary_sink:f64)->Result<Vec<f64>,String> {
+    if inventory.len()<2 || sinks.len()!=inventory.len() || sinks.iter().any(|v|!v.is_finite()||*v<0.) {
+        return Err("Supply a finite nonnegative removal rate for each of at least two cells.".into());
+    }
     if [boundary_source,boundary_sink].iter().any(|x|!x.is_finite()||*x<0.0) {
         return Err("Boundary source and sink must be finite and nonnegative.".into());
     }
@@ -36,7 +44,7 @@ pub(crate) fn radial_boundary_step(inventory:&[f64],beta:f64,diffusion:f64,dt:f6
     // Positive elimination remainders avoid cancellation in stiff diffusion.
     let mut retained=1.0;
     for i in 0..n {
-        let remainder=1.0+dt*sink+inward[i]*retained+if i==n-1 {dt*boundary_sink}else{0.0};
+        let remainder=1.0+dt*sinks[i]+inward[i]*retained+if i==n-1 {dt*boundary_sink}else{0.0};
         let pivot=remainder+outward[i];
         diagonal[i]=pivot;
         rhs[i]=inventory[i]+dt*source/n as f64+if i==n-1 {dt*boundary_source}else{0.0}
