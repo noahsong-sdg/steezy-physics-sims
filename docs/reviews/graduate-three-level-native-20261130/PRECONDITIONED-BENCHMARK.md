@@ -14,4 +14,22 @@ Report median time and peak RSS for each case and method. Do not require a speed
 
 Python compilation passes. A separate temporary harness changes only the qualification input path to the real failed 218/244 replay. The benchmark rejects it before creating a raw directory. This checks rejection of incomplete qualification; it does not establish a successful benchmark run. The complete preconditioned replay remains a prerequisite.
 
-Type checks, build, and site checks pass. The existing large-chunk warning remains. Diff checks pass. No measured benchmark result exists yet.
+Type checks, build, and site checks pass. The existing large-chunk warning remains. Diff checks pass. No complete measured benchmark result exists yet.
+
+## Active measurement and independent verification
+
+The candidate passes all 244 retained-input comparisons before benchmark launch.
+The paired benchmark now runs with both qualified executables.
+Its result remains pending until all 56 calls finish and receive verification.
+Do not infer complete performance from early calls.
+
+The separate `verify_three_level_paired.py` checks raw identities, exact retained inputs, alternating method order, output diagnostics, comparison errors, and medians.
+It also checks executable, helper, prerequisite, and baseline identities.
+Elapsed time comes from the runner's monotonic clock; it cannot be reconstructed from the exported solver output.
+Peak RSS must match the raw process timing record.
+The verifier does not convert numerical agreement into physical validation.
+
+Python compilation passes.
+Three negative checks reject a stale persisted count, an incorrect passing counter, and a false physical-validation claim before artifact access.
+A complete positive verification requires the finished benchmark.
+Repository checks can overlap this uncontrolled local measurement; retain that limitation when reporting timing.
