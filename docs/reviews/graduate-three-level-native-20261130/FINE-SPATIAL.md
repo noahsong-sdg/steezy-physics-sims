@@ -81,3 +81,31 @@ The 172-input compatibility campaign runs before any larger-mesh acceptance
 calls. Implementation tests include the maximum declared population size,
 actual low-depth 64/128-cell balance and reflection checks, the legacy header,
 and rejection beyond the declared mesh domain.
+
+## Execution and current gate
+
+The extended solver passes 23 Rust tests and four native integration tests,
+including actual 64/128-cell balance, reflection, and input-domain controls.
+Both TypeScript typechecks, build, and site checks pass. The complete original
+paired timing study and quadrature-reuse replay are verified. The extended
+executable's own 172-output compatibility gate is complete: all outputs match
+byte for byte. Verification checks 517 raw entries, archived and current source
+identities, the executable, runner, and both prior summaries. No 64/128 acceptance
+result is claimed from these implementation tests.
+
+After that gate is complete and verified, run:
+
+```sh
+/Users/noahs/Developer/salamander-env/envs/moose/bin/python scientific/electron-applicability/check_three_level_fine_spatial.py /tmp/three-level-fine docs/reviews/graduate-three-level-native-20261130/spatial-summary.json /Users/noahs/Developer/plasma-private-data/three-level-native-spatial-20261130 docs/reviews/graduate-three-level-native-20261130/fine-compatibility-summary.json docs/reviews/graduate-three-level-native-20261130/fine-spatial-summary.json /Users/noahs/Developer/plasma-private-data/three-level-fine-spatial-20261130
+```
+
+The runner verifies the complete retained raw manifest and compatible source
+identities before new solves. It uses a fresh raw directory, saves every
+attempted call, and records a final manifest and summary. It checks source
+identities again before completion. Freeze its scientific source dependencies
+until the campaign is terminal. A nonzero final exit for failed criteria is a
+retained scientific result, not permission to change those criteria.
+
+The [compatibility summary](fine-compatibility-summary.json) is retained.
+The declared nine-case 64/128-cell acceptance campaign is now active. No finer
+resolution acceptance is claimed until its complete summary is verified.
