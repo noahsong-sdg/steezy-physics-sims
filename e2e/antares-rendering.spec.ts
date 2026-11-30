@@ -80,9 +80,8 @@ async function expectIdle(page:Page){
 
 test('Antares GPU drawing stops when idle and follows selection, camera, flow, snapshots and context restoration',async({page})=>{
  await trackDraws(page);
- await page.goto('/antares.html');
+ await page.goto('/antares-reactor.html');
  await expect(page.locator('#graphics-status')).toHaveText('Drag to orbit · select a component');
- await expect(page.locator('#open-atoms')).toBeEnabled();
  await expectIdle(page);
  let before=await draws(page);
  await openAntaresComponent(page,'pipes');
@@ -96,7 +95,7 @@ test('Antares GPU drawing stops when idle and follows selection, camera, flow, s
  await expect.poll(()=>draws(page)).toBeGreaterThan(before);
  await expectPlaybackDraw(page,'#flow-play','#flow-position');
  await page.locator('#flow-play').click();await expectIdle(page);
- await page.locator('#open-atoms').click();await expectIdle(page);
+ await page.goto('/antares-materials.html');await expect(page.locator('#open-atoms')).toBeEnabled();await page.locator('#open-atoms').click();await expectIdle(page);
  await page.locator('#atomic-position').fill('0');await page.locator('#atomic-position').dispatchEvent('input');
  before=await draws(page);await page.locator('#atomic-play').click();
  await expect.poll(async()=>Number(await page.locator('#atomic-position').inputValue())).toBeGreaterThan(1);
@@ -140,7 +139,7 @@ test('Antares GPU drawing stops when idle and follows selection, camera, flow, s
 
 test('inspection survives resize and scale context follows the displayed record',async({page})=>{
  await trackDraws(page);
- await page.goto('/antares.html');await expect(page.locator('#open-atoms')).toBeEnabled();
+ await page.goto('/antares-reactor.html');
  const canvas=page.locator('#antares-scene'),viewport=page.viewportSize()!;
  await expect(canvas).toHaveAttribute('aria-describedby','scale-note');
  await canvas.focus();await page.keyboard.press('ArrowLeft');await expectIdle(page);
@@ -157,9 +156,9 @@ test('inspection survives resize and scale context follows the displayed record'
  await page.locator('#cutaway').check();
  await expect(page.locator('[data-label="pipes"]')).not.toHaveClass(/is-internal/);
  await page.locator('#flow-position').fill('1');await page.locator('#flow-position').dispatchEvent('input');
- await expect(page.locator('#onboarding-earned')).toContainText('Foundations 0/3');
- await expect(page.locator('#onboarding-earned')).not.toContainText('passed');
- await page.locator('#view-selected-layer').click();await expect(canvas).toHaveAttribute('aria-label',/^Generic TRISO fuel particle/);
+ await expect(page.locator('#onboarding-earned')).toHaveCount(0);
+
+ await page.goto('/antares-materials.html');await expect(page.locator('#open-atoms')).toBeEnabled();await page.locator('#view-selected-layer').click();await expect(canvas).toHaveAttribute('aria-label',/^Generic TRISO fuel particle/);
  await page.locator('#open-atoms').click();await expect(canvas).toHaveAttribute('aria-label',/^Recorded SiC atoms/);
  await expect(canvas).toHaveAttribute('aria-describedby','scale-note atomic-context atomic-dimensions');
  const record=await(await page.request.get('/data/antares-sic-pilot.json')).json() as {boundsA:number[][]};
@@ -173,7 +172,7 @@ test('inspection survives resize and scale context follows the displayed record'
  await expect(page.locator('#atomic-status')).toContainText('The previous record remains displayed.');
  await expect(page.locator('[data-atomic-record="prepared0375"]')).toHaveAttribute('aria-pressed','true');
  await expect(page.locator('#atomic-dimensions')).toHaveText(previousDimensions!);
- await page.locator('#assembly').click();
+ await page.goto('/antares-reactor.html');await expect(canvas).toBeVisible();
  if(viewport.width<=800){
   const label=page.locator('[data-label]:visible');
   expect((await label.boundingBox())!.height).toBeGreaterThanOrEqual(44);

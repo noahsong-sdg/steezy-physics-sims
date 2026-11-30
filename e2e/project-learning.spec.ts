@@ -4,7 +4,7 @@ test('project route exposes all objects and checks a model boundary without a co
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  await page.goto('/learn.html');
  await expect(page.locator('#project-route tbody tr')).toHaveCount(8);
- await expect(page.locator('#project-route a[href="/antares.html"]').first()).toBeVisible();
+ await expect(page.locator('#project-route a[href="/antares-reactor.html"]').first()).toBeVisible();
  await expect(page.locator('#project-route a[href="/laurelin.html"]').first()).toBeVisible();
  const form=page.locator('#project-practice');
  await form.locator('[data-model-case]').selectOption('unsupported');
@@ -33,7 +33,7 @@ test('first-task links expose the fuel account and start materials before engine
  await page.goto('/learn.html');
  const recommended=page.getByRole('navigation',{name:'Recommended first route'});
  await expect(recommended.getByRole('link')).toHaveCount(3);
- await expect(recommended.getByRole('link').first()).toHaveAttribute('href','/antares.html#onboarding-host');
+ await expect(recommended.getByRole('link').first()).toHaveAttribute('href','/antares-reactor.html');
  await page.locator('#project-route tr').filter({hasText:'Fusion plant and fuel'}).getByRole('link',{name:'Open the model'}).click();
  await expect(page.locator('[data-plant-cycle]')).toBeVisible();
  const fuel=page.locator('[data-practice-topic="fuel"]');

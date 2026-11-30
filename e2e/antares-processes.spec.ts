@@ -2,7 +2,7 @@ import {openAntaresComponent} from './antares-course.js';
 import {test,expect} from '@playwright/test';
 
 test('component choices and the common plant account require predictions and change with their constraints',async({page})=>{
- await page.goto('/antares.html');
+ await page.goto('/antares-reactor.html');
  await openAntaresComponent(page,'exchanger');
  await page.locator('.component-decision summary').click();
  await page.locator('[data-decision-apply="0"]').click();
@@ -35,16 +35,16 @@ test('component choices and the common plant account require predictions and cha
  await page.locator('[data-account-answer]').fill('21.44');
  await page.locator('[data-account-check]').click();
  await expect(page.locator('[data-account-feedback]')).toContainText('agrees');
- await expect(page.locator('#onboarding-earned')).toContainText('Engineering pending');
+ await expect(page.locator('#onboarding-earned')).toHaveCount(0);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
 
 test('plant stages connect the diagram, component experiment, and worked cases',async({page})=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
- await page.goto('/antares.html');
+ await page.goto('/antares-reactor.html');
  await page.locator('[data-system-stage="pipes"]').click();
- await expect(page.locator('#lesson-title')).toHaveText('Sodium heat pipes');
- await expect(page.locator('#lesson-title')).toHaveText('Sodium heat pipes');
+ await expect(page.locator('#lesson-title')).toHaveText('Calculate the vapor flow needed to carry heat');
+ await expect(page.locator('#lesson-title')).toHaveText('Calculate the vapor flow needed to carry heat');
  await expect(page.locator('[data-system-region="pipes"]')).toHaveClass(/is-active/);
  await expect(page.locator('[data-system-region="generator"]')).not.toHaveClass(/is-active/);
  await expect(page.locator('[data-system-stage="pipes"]')).toBeInViewport();
@@ -78,8 +78,8 @@ test('plant stages connect the diagram, component experiment, and worked cases',
  await expect(page.locator('[data-process-pair]')).toBeHidden();
  await page.locator('#flow-position').fill('0.7');
  await expect(page.locator('[data-system-stage="cycle"]')).toHaveAttribute('aria-pressed','true');
- await expect(page.locator('#lesson-title')).toHaveText('Nitrogen power conversion');
- await expect(page.locator('#lesson-title')).toHaveText('Nitrogen power conversion');
+ await expect(page.locator('#lesson-title')).toHaveText('Find the upper bound on heat-to-work conversion');
+ await expect(page.locator('#lesson-title')).toHaveText('Find the upper bound on heat-to-work conversion');
  await expect(page.locator('[data-system-region="compressor"]')).toHaveClass(/is-active/);
  await expect(page.locator('[data-system-route="reject"]')).toHaveClass(/is-active/);
  expect(errors).toEqual([]);
@@ -87,7 +87,7 @@ test('plant stages connect the diagram, component experiment, and worked cases',
 });
 
 test('thermal steps change real controls and preserve the engineering reasoning check',async({page})=>{
- await page.goto('/antares.html');
+ await page.goto('/antares-materials.html');
  await expect(page.locator('#thermal-process-reading')).toContainText('0.00200 K/W');
  await expect(page.locator('#thermal-process-reading')).toContainText('900.0 K');
  await page.locator('[data-thermal-process="1"]').click();
@@ -106,7 +106,7 @@ test('thermal steps change real controls and preserve the engineering reasoning 
  await expect(page.locator('#thermal-spread')).toHaveValue('25');
  await expect(page.locator('[data-thermal-candidate="a"]')).toHaveAttribute('aria-pressed','true');
  await expect(page.locator('#thermal-process-reading')).toContainText('83.3 K');
- await expect(page.locator('#onboarding-earned')).toContainText('Engineering pending');
+ await expect(page.locator('#onboarding-earned')).toHaveCount(0);
  await page.locator('[data-thermal-process="0"]').click();
  await page.locator('#thermal-process-experiment').click();
  await expect(page.locator('#thermal-k')).toHaveValue('25');

@@ -48,7 +48,8 @@ export async function mountTransportLesson(){
  const worked=document.createElement('details');worked.id='transport-worked-calculation';worked.innerHTML='<summary>Calculate the selected transport estimate</summary><div id="transport-worked-terms"></div>';
  section.querySelector('#transport-diagnostic')!.after(worked);
  document.querySelector('.material-path')!.insertAdjacentElement('afterend',section);
- const el=<T extends HTMLElement>(id:string)=>section.querySelector<T>(`#${id}`)!;
+ const controls=new Map([...section.querySelectorAll<HTMLElement>('[id]')].map(node=>[node.id,node]));
+ const el=<T extends HTMLElement>(id:string)=>controls.get(id) as T;
  const select=el<HTMLSelectElement>('transport-select'),average=el<HTMLInputElement>('transport-average'),slider=el<HTMLInputElement>('transport-window');
  const fitSelect=el<HTMLSelectElement>('transport-fit-region');
  const materialPath=mountMaterialPath(section,select);

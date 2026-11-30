@@ -1,7 +1,7 @@
 import {test,expect,type Route} from '@playwright/test';
 
 test('kept material profiles use common physical axes and hide failed current records',async({page})=>{
- await page.goto('/antares.html');
+ await page.goto('/antares-materials.html');
  const select=page.locator('#transport-select');
  await expect(select).toBeEnabled({timeout:30000});
  await page.locator('#transport-comparison summary').click();
@@ -21,11 +21,11 @@ test('kept material profiles use common physical axes and hide failed current re
  const intercepted=new Promise<Route>(resolve=>{capture=resolve;});
  await page.route('**/data/antares-sic-transport-l24-fixed-width.json',route=>{capture(route);});
  await select.selectOption('l24fixed');
- const request=await intercepted;
+ const request=await intercepted;await expect(page.locator('#transport-figures')).toBeHidden();
  await expect(result).toBeHidden();
  await expect(page.locator('#transport-keep-profile')).toBeDisabled();
  await request.fulfill({status:503,body:'Unavailable'});
- await expect(page.locator('#transport-comparison-status')).toContainText('could not be loaded');
+ await expect(page.locator('#transport-comparison-status')).toContainText('could not be loaded');await expect(page.locator('#transport-figures')).toBeHidden();
  await expect(result).toBeHidden();
  await expect(page.locator('#transport-comparison-status')).toContainText('Kept: 12 cells / 30 ps');
  await page.locator('#transport-clear-profile').click();
@@ -33,7 +33,7 @@ test('kept material profiles use common physical axes and hide failed current re
 });
 
 test('selected transport calculation exposes both paths and updates with the record',async({page})=>{
- await page.goto('/antares.html');
+ await page.goto('/antares-materials.html');
  const select=page.locator('#transport-select');
  await expect(select).toBeEnabled({timeout:30000});
  await page.locator('#transport-worked-calculation > summary').click();
