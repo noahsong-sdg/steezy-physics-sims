@@ -324,3 +324,14 @@ Failed input and environment launches remain retained.
 This equal-weight surrogate does not use forward reaction-rate normalization and is not full response-normalized FW-CADIS.
 Do not replace the default preparation method or admit these results to the app.
 S-02.05 remains open.
+
+## Detector-specific forward response normalization — 30 November 2026
+
+The [forward-response study](../reviews/graduate-steel-forward-response-20261130/README.md) implements inverse detector/foil response normalization and records three forward-only native runs.
+Four normalization tests and nine adjacent importance tests pass.
+Independent summation agrees within 2.643e-16 relative difference, and all source/flux contraction checks pass.
+The forward responses fail the declared 10% limits: maximum ray and iteration differences are 32.807% and 98.475%.
+All native runs exit zero; the audit verifies unchanged forward physics and retained decisions.
+No normalized-source CE campaign follows from failed forward checks.
+Forward iteration, tally normalization, and inactive/active sensitivity require diagnosis.
+S-02.05 and app admission remain open.
