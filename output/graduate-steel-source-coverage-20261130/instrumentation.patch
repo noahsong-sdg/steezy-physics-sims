@@ -1,0 +1,34 @@
+--- a/src/random_ray/flat_source_domain.cpp
++++ b/src/random_ray/flat_source_domain.cpp
+@@ -168,6 +168,18 @@
+ void FlatSourceDomain::normalize_scalar_flux_and_volumes(
+   double total_active_distance_per_iteration)
+ {
++  int observed_sources = 0;
++  long long observed_hits = 0;
++  double observed_length = 0.0;
++  for (int64_t sr = 0; sr < n_source_regions(); sr++) {
++    if (source_regions_.external_source_present(sr)) {
++      observed_sources++;
++      observed_hits += source_regions_.n_hits(sr);
++      observed_length += source_regions_.volume(sr);
++    }
++  }
++  std::printf("SOURCE_COVER,%d,%d,%lld,%.17g\n",
++    simulation::current_batch, observed_sources, observed_hits, observed_length);
+   double normalization_factor = 1.0 / total_active_distance_per_iteration;
+   double volume_normalization_factor =
+     1.0 / (total_active_distance_per_iteration * simulation::current_batch);
+@@ -1118,6 +1130,12 @@
+           sp->r()));
+       }
+       SourceRegionKey key = lookup_source_region_key(gs);
++      std::printf("POINT_MAP,%d,%d,%lld,%lld,%.17g,%.17g,%.17g,%.17g,%.17g,%.17g\n",
++        es, model::cells[gs.lowest_coord().cell()]->id_,
++        static_cast<long long>(key.base_source_region_id),
++        static_cast<long long>(key.mesh_bin),
++        gs.r().x, gs.r().y, gs.r().z, gs.u().x, gs.u().y, gs.u().z);
++
+ 
+       // With the source region and mesh bin known, we can use the
+       // accompanying SourceRegionKey as a key into a map that stores the
