@@ -295,3 +295,7 @@ The [cold-target cooling study](../reviews/graduate-elastic-cooling-20261130/REA
 ## Electron collision data acquisition review — 30 November 2026
 
 The [source review and acquisition requirements](studies/S-01-ELECTRON-DATA-ACQUISITION.md) distinguish inspected CCC responses from wider literature leads. No wider applicable momentum-transfer table was acquired. Independent gamma-distribution planning identifies 0.001–300 eV as an initial data target for the six assumed Maxwellian temperatures from 0.5 to 20 eV. This target covers over 99.99% of number, energy, and constant-cross-section cooling moments, but does not bound actual missing collision-weighted rates. The planning JSON retains exact values. S-01.03 data completeness and discharge acceptance remain open.
+
+## Finite-temperature elastic exchange — 30 November 2026
+
+The [Maxwellian thermal-exchange study](../reviews/graduate-thermal-exchange-20261130/README.md) records 180 passing rows. Independent relative-speed integration and refinement differences remain below 5e-13. The constant-frequency analytic control passes; equal temperatures give zero exchange and unequal temperatures give the required sign. Ten imported/new Rust tests and five malformed-output controls pass. The original cold-target campaign remains byte-identical. This adds conditional back-transfer evidence under S-01.03. Energy coverage, angle conventions, distribution applicability, drift, inelastic processes, coupled temperature evolution, and discharge admission remain open.

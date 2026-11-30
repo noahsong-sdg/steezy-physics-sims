@@ -1,10 +1,10 @@
 //! Cold-target leading-order elastic cooling within supplied energies only.
 #[allow(dead_code)]
-#[path="electron_tensor.rs"]mod tensor;
+#[path="electron_tensor.rs"]pub(crate) mod tensor;
 const MASS:f64=9.1093837139e-31;
 const E:f64=1.602176634e-19;
 const TARGET:f64=7.*1.66053906892e-27;
-fn cooling(table:&tensor::Table,t:f64,log:bool,n:usize)->Result<f64,String>{
+pub(crate) fn cooling(table:&tensor::Table,t:f64,log:bool,n:usize)->Result<f64,String>{
  if !t.is_finite()||t<=0.||n<2||n%2!=0{return Err("Invalid cooling temperature or integration count.".into());}
  let mut sum=0.;
  for pair in table.0.windows(2){let a=pair[0].0;let b=pair[1].0;let h=(b-a)/n as f64;
