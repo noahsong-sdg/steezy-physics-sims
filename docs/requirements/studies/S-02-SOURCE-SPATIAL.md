@@ -25,7 +25,8 @@ Do not treat h as a measured physical source radius.
 Declare this sequence before native execution.
 For each h, use two iterations, one inactive, 2000 rays, seed 2601, and one thread.
 Run installed and isolated mapping executables sequentially.
-Require exact tally sums and sums of squares for each paired run.
+Require finite, exactly equal tally sums and sums of squares for each paired run.
+Retain any failed or nonfinite pair and continue the other declared widths; do not report that pair as a successful preparation check.
 Require all 36 native point-source components to select cell 10 and the expected local mesh bin.
 Verify physical source XML, geometry, materials, tallies, ray source, and transport distances against the retained control.
 Verify that every nonsource cell retains its original global mesh assignment and that mesh assignments do not overlap.
