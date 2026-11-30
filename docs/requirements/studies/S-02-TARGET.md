@@ -158,3 +158,31 @@ Retain the existing 1e-7 K numerical-indifference allowance.
 Keep all original failed campaigns unchanged and retain full fields and energy audits for every joint case.
 This tests the listed joint sequence, not every interaction or a rigorous continuum error bound.
 It leaves independent deposition quadrature, structural refinement, physical inputs, and experimental comparisons open.
+
+## Independent deposition integration follow-up
+
+Declare this comparison before implementing or running its numerical reference.
+Use the finest joint source for each backing, with its film cells and retained composition histories fixed.
+The present joint inputs have `radiation: null`; they do not test neutron/photon transport deposition.
+Retain that distinction in the final comparison report.
+
+The production path uses four energy-integration steps per film cell and midpoint reaction hazards.
+Changing film cells therefore changes both the deposition integration and the thermal grid.
+Use an independent energy-coordinate integration to isolate deposition integration at the fixed grid.
+Reuse the same atomic stopping and D–T cross-section functions; this compares numerical methods, not independent physical models.
+Preserve the source revision and hashes of those shared functions.
+
+For each retained composition, solve the material-column integral for each cell's exit energy.
+Integrate survival, stopping heat, reaction probability, and reaction-weighted projectile energy over that energy interval.
+Retain the existing alpha/neutron energy partition and interface absorption definition.
+Test zero reaction, constant stopping, and total energy conservation with analytic controls before admitting the reference.
+
+Use independent composite quadrature levels of 32, 64, and 128 intervals within each energy integral.
+Hold the source history times, material coefficients, beam, and thermal grid fixed.
+Require the final reference forcing difference to imply a temperature bound below 0.0005 K.
+Require the production-versus-finest-reference forcing difference to imply a bound below 0.005 K.
+Use the existing maximum-principle bound and its fixed-coefficient, identical-time-grid restrictions.
+Retain unsuccessful results and declare any extension before further acceptance runs.
+
+This comparison cannot validate atomic additivity, compound stopping, straggling, reaction data, or the interface absorption model.
+It cannot establish the numerical error in an independently supplied neutron/photon deposition field.
