@@ -69,7 +69,8 @@ Do not use one broad passing report to close all deliverables without inspection
 The three draft protocols and the [evidence inventory](GRADUATE-EVIDENCE.md) now exist.
 WP-01 remains open until their ranges, budgets, and evidence applicability receive review.
 The [finer delivered-target campaign](../reviews/graduate-target-20261129/README.md) passes its radial/time criterion for all four cases.
-Source, depth, structural, benchmark, and physical applicability checks remain open.
+The [depth, source-sampling, and coolant follow-up](../reviews/graduate-resolution-20261129/README.md) passes its separate temperature checks.
+Joint refinement, source tolerances, deposition, structural, benchmark, and physical applicability checks remain open.
 Continue WP-02 and the S-01 physical closure work in the stated dependency order.
 Use separate, bounded changes and preserve all failed evidence.
 
