@@ -1,0 +1,682 @@
+{
+  "callCount": 42,
+  "passingCalls": 42,
+  "preflight": [
+    {
+      "mode": "preflight",
+      "cells": 128,
+      "elapsedSeconds": 0.21841562492772937,
+      "peakRSSBytes": 1916928,
+      "values": [
+        0.35324458864412,
+        -0.0008548216656521553,
+        1.330190737622006,
+        -0.18586594095857986
+      ]
+    },
+    {
+      "mode": "preflight",
+      "cells": 512,
+      "elapsedSeconds": 0.629979541990906,
+      "peakRSSBytes": 5963776,
+      "values": [
+        0.35059691948243354,
+        0.000335898442134444,
+        1.234743847250087,
+        0.09428873232919029
+      ]
+    },
+    {
+      "mode": "preflight",
+      "cells": 2048,
+      "elapsedSeconds": 10.392390917055309,
+      "peakRSSBytes": 69337088,
+      "values": [
+        0.3497103298388473,
+        -3.006084539541793e-05,
+        1.2100883630327461,
+        -0.05050801398327746
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "cells": 128,
+      "full": {
+        "medianSeconds": 0.05398708302527666,
+        "medianPeakRSSBytes": 1884160
+      },
+      "directional": {
+        "medianSeconds": 0.006629209034144878,
+        "medianPeakRSSBytes": 1589248
+      },
+      "speedRatio": 8.143819684551646
+    },
+    {
+      "cells": 512,
+      "full": {
+        "medianSeconds": 0.5316794998943806,
+        "medianPeakRSSBytes": 5914624
+      },
+      "directional": {
+        "medianSeconds": 0.008825625292956829,
+        "medianPeakRSSBytes": 1687552
+      },
+      "speedRatio": 60.24270034653298
+    },
+    {
+      "cells": 2048,
+      "full": {
+        "medianSeconds": 9.255656457971781,
+        "medianPeakRSSBytes": 69255168
+      },
+      "directional": {
+        "medianSeconds": 0.02580191707238555,
+        "medianPeakRSSBytes": 1785856
+      },
+      "speedRatio": 358.7197196241526
+    }
+  ],
+  "calls": [
+    {
+      "mode": "full",
+      "cells": 128,
+      "elapsedSeconds": 0.05398708302527666,
+      "peakRSSBytes": 1900544,
+      "values": [
+        0.35324458864412,
+        -0.0008548216656521607,
+        1.330190737622006,
+        -0.1858659409585799
+      ],
+      "pair": 0,
+      "passed": true
+    },
+    {
+      "mode": "directional",
+      "cells": 128,
+      "elapsedSeconds": 0.005816041026264429,
+      "peakRSSBytes": 1589248,
+      "values": [
+        0.35324458864412,
+        -0.0008548216656521553,
+        1.330190737622006,
+        -0.18586594095857986
+      ],
+      "pair": 0,
+      "passed": true
+    },
+    {
+      "mode": "directional",
+      "cells": 128,
+      "elapsedSeconds": 0.005628583952784538,
+      "peakRSSBytes": 1589248,
+      "values": [
+        0.35324458864412,
+        -0.0008548216656521553,
+        1.330190737622006,
+        -0.18586594095857986
+      ],
+      "pair": 1,
+      "passed": true
+    },
+    {
+      "mode": "full",
+      "cells": 128,
+      "elapsedSeconds": 0.048381333239376545,
+      "peakRSSBytes": 1884160,
+      "values": [
+        0.35324458864412,
+        -0.0008548216656521607,
+        1.330190737622006,
+        -0.1858659409585799
+      ],
+      "pair": 1,
+      "passed": true
+    },
+    {
+      "mode": "full",
+      "cells": 128,
+      "elapsedSeconds": 0.038955583702772856,
+      "peakRSSBytes": 1884160,
+      "values": [
+        0.35324458864412,
+        -0.0008548216656521607,
+        1.330190737622006,
+        -0.1858659409585799
+      ],
+      "pair": 2,
+      "passed": true
+    },
+    {
+      "mode": "directional",
+      "cells": 128,
+      "elapsedSeconds": 0.006629209034144878,
+      "peakRSSBytes": 1589248,
+      "values": [
+        0.35324458864412,
+        -0.0008548216656521553,
+        1.330190737622006,
+        -0.18586594095857986
+      ],
+      "pair": 2,
+      "passed": true
+    },
+    {
+      "mode": "directional",
+      "cells": 128,
+      "elapsedSeconds": 0.005449499934911728,
+      "peakRSSBytes": 1589248,
+      "values": [
+        0.35324458864412,
+        -0.0008548216656521553,
+        1.330190737622006,
+        -0.18586594095857986
+      ],
+      "pair": 3,
+      "passed": true
+    },
+    {
+      "mode": "full",
+      "cells": 128,
+      "elapsedSeconds": 0.05528762470930815,
+      "peakRSSBytes": 1900544,
+      "values": [
+        0.35324458864412,
+        -0.0008548216656521607,
+        1.330190737622006,
+        -0.1858659409585799
+      ],
+      "pair": 3,
+      "passed": true
+    },
+    {
+      "mode": "full",
+      "cells": 128,
+      "elapsedSeconds": 0.04255937458947301,
+      "peakRSSBytes": 1916928,
+      "values": [
+        0.35324458864412,
+        -0.0008548216656521607,
+        1.330190737622006,
+        -0.1858659409585799
+      ],
+      "pair": 4,
+      "passed": true
+    },
+    {
+      "mode": "directional",
+      "cells": 128,
+      "elapsedSeconds": 0.006956708151847124,
+      "peakRSSBytes": 1589248,
+      "values": [
+        0.35324458864412,
+        -0.0008548216656521553,
+        1.330190737622006,
+        -0.18586594095857986
+      ],
+      "pair": 4,
+      "passed": true
+    },
+    {
+      "mode": "directional",
+      "cells": 128,
+      "elapsedSeconds": 0.007465125061571598,
+      "peakRSSBytes": 1589248,
+      "values": [
+        0.35324458864412,
+        -0.0008548216656521553,
+        1.330190737622006,
+        -0.18586594095857986
+      ],
+      "pair": 5,
+      "passed": true
+    },
+    {
+      "mode": "full",
+      "cells": 128,
+      "elapsedSeconds": 0.059911375399678946,
+      "peakRSSBytes": 1884160,
+      "values": [
+        0.35324458864412,
+        -0.0008548216656521607,
+        1.330190737622006,
+        -0.1858659409585799
+      ],
+      "pair": 5,
+      "passed": true
+    },
+    {
+      "mode": "full",
+      "cells": 128,
+      "elapsedSeconds": 0.05641266703605652,
+      "peakRSSBytes": 1884160,
+      "values": [
+        0.35324458864412,
+        -0.0008548216656521607,
+        1.330190737622006,
+        -0.1858659409585799
+      ],
+      "pair": 6,
+      "passed": true
+    },
+    {
+      "mode": "directional",
+      "cells": 128,
+      "elapsedSeconds": 0.007483750116080046,
+      "peakRSSBytes": 1589248,
+      "values": [
+        0.35324458864412,
+        -0.0008548216656521553,
+        1.330190737622006,
+        -0.18586594095857986
+      ],
+      "pair": 6,
+      "passed": true
+    },
+    {
+      "mode": "full",
+      "cells": 512,
+      "elapsedSeconds": 0.5343712088651955,
+      "peakRSSBytes": 5931008,
+      "values": [
+        0.35059691948243354,
+        0.00033589844213444646,
+        1.234743847250087,
+        0.09428873232919022
+      ],
+      "pair": 0,
+      "passed": true
+    },
+    {
+      "mode": "directional",
+      "cells": 512,
+      "elapsedSeconds": 0.009776500053703785,
+      "peakRSSBytes": 1671168,
+      "values": [
+        0.35059691948243354,
+        0.000335898442134444,
+        1.234743847250087,
+        0.09428873232919029
+      ],
+      "pair": 0,
+      "passed": true
+    },
+    {
+      "mode": "directional",
+      "cells": 512,
+      "elapsedSeconds": 0.010026917327195406,
+      "peakRSSBytes": 1687552,
+      "values": [
+        0.35059691948243354,
+        0.000335898442134444,
+        1.234743847250087,
+        0.09428873232919029
+      ],
+      "pair": 1,
+      "passed": true
+    },
+    {
+      "mode": "full",
+      "cells": 512,
+      "elapsedSeconds": 0.6079663331620395,
+      "peakRSSBytes": 5914624,
+      "values": [
+        0.35059691948243354,
+        0.00033589844213444646,
+        1.234743847250087,
+        0.09428873232919022
+      ],
+      "pair": 1,
+      "passed": true
+    },
+    {
+      "mode": "full",
+      "cells": 512,
+      "elapsedSeconds": 0.5316794998943806,
+      "peakRSSBytes": 5914624,
+      "values": [
+        0.35059691948243354,
+        0.00033589844213444646,
+        1.234743847250087,
+        0.09428873232919022
+      ],
+      "pair": 2,
+      "passed": true
+    },
+    {
+      "mode": "directional",
+      "cells": 512,
+      "elapsedSeconds": 0.008775374852120876,
+      "peakRSSBytes": 1703936,
+      "values": [
+        0.35059691948243354,
+        0.000335898442134444,
+        1.234743847250087,
+        0.09428873232919029
+      ],
+      "pair": 2,
+      "passed": true
+    },
+    {
+      "mode": "directional",
+      "cells": 512,
+      "elapsedSeconds": 0.008825625292956829,
+      "peakRSSBytes": 1687552,
+      "values": [
+        0.35059691948243354,
+        0.000335898442134444,
+        1.234743847250087,
+        0.09428873232919029
+      ],
+      "pair": 3,
+      "passed": true
+    },
+    {
+      "mode": "full",
+      "cells": 512,
+      "elapsedSeconds": 0.4960984159260988,
+      "peakRSSBytes": 5914624,
+      "values": [
+        0.35059691948243354,
+        0.00033589844213444646,
+        1.234743847250087,
+        0.09428873232919022
+      ],
+      "pair": 3,
+      "passed": true
+    },
+    {
+      "mode": "full",
+      "cells": 512,
+      "elapsedSeconds": 0.499462959356606,
+      "peakRSSBytes": 5931008,
+      "values": [
+        0.35059691948243354,
+        0.00033589844213444646,
+        1.234743847250087,
+        0.09428873232919022
+      ],
+      "pair": 4,
+      "passed": true
+    },
+    {
+      "mode": "directional",
+      "cells": 512,
+      "elapsedSeconds": 0.008779416792094707,
+      "peakRSSBytes": 1687552,
+      "values": [
+        0.35059691948243354,
+        0.000335898442134444,
+        1.234743847250087,
+        0.09428873232919029
+      ],
+      "pair": 4,
+      "passed": true
+    },
+    {
+      "mode": "directional",
+      "cells": 512,
+      "elapsedSeconds": 0.008207458071410656,
+      "peakRSSBytes": 1687552,
+      "values": [
+        0.35059691948243354,
+        0.000335898442134444,
+        1.234743847250087,
+        0.09428873232919029
+      ],
+      "pair": 5,
+      "passed": true
+    },
+    {
+      "mode": "full",
+      "cells": 512,
+      "elapsedSeconds": 0.503206083085388,
+      "peakRSSBytes": 5914624,
+      "values": [
+        0.35059691948243354,
+        0.00033589844213444646,
+        1.234743847250087,
+        0.09428873232919022
+      ],
+      "pair": 5,
+      "passed": true
+    },
+    {
+      "mode": "full",
+      "cells": 512,
+      "elapsedSeconds": 0.5549995000474155,
+      "peakRSSBytes": 5914624,
+      "values": [
+        0.35059691948243354,
+        0.00033589844213444646,
+        1.234743847250087,
+        0.09428873232919022
+      ],
+      "pair": 6,
+      "passed": true
+    },
+    {
+      "mode": "directional",
+      "cells": 512,
+      "elapsedSeconds": 0.009944874793291092,
+      "peakRSSBytes": 1687552,
+      "values": [
+        0.35059691948243354,
+        0.000335898442134444,
+        1.234743847250087,
+        0.09428873232919029
+      ],
+      "pair": 6,
+      "passed": true
+    },
+    {
+      "mode": "full",
+      "cells": 2048,
+      "elapsedSeconds": 9.519168542232364,
+      "peakRSSBytes": 69255168,
+      "values": [
+        0.3497103298388473,
+        -3.00608453954181e-05,
+        1.2100883630327461,
+        -0.050508013983277436
+      ],
+      "pair": 0,
+      "passed": true
+    },
+    {
+      "mode": "directional",
+      "cells": 2048,
+      "elapsedSeconds": 0.02750212512910366,
+      "peakRSSBytes": 1785856,
+      "values": [
+        0.3497103298388473,
+        -3.006084539541793e-05,
+        1.2100883630327461,
+        -0.05050801398327746
+      ],
+      "pair": 0,
+      "passed": true
+    },
+    {
+      "mode": "directional",
+      "cells": 2048,
+      "elapsedSeconds": 0.026151707861572504,
+      "peakRSSBytes": 1785856,
+      "values": [
+        0.3497103298388473,
+        -3.006084539541793e-05,
+        1.2100883630327461,
+        -0.05050801398327746
+      ],
+      "pair": 1,
+      "passed": true
+    },
+    {
+      "mode": "full",
+      "cells": 2048,
+      "elapsedSeconds": 9.255656457971781,
+      "peakRSSBytes": 69173248,
+      "values": [
+        0.3497103298388473,
+        -3.00608453954181e-05,
+        1.2100883630327461,
+        -0.050508013983277436
+      ],
+      "pair": 1,
+      "passed": true
+    },
+    {
+      "mode": "full",
+      "cells": 2048,
+      "elapsedSeconds": 8.806179541163146,
+      "peakRSSBytes": 69173248,
+      "values": [
+        0.3497103298388473,
+        -3.00608453954181e-05,
+        1.2100883630327461,
+        -0.050508013983277436
+      ],
+      "pair": 2,
+      "passed": true
+    },
+    {
+      "mode": "directional",
+      "cells": 2048,
+      "elapsedSeconds": 0.02580191707238555,
+      "peakRSSBytes": 1785856,
+      "values": [
+        0.3497103298388473,
+        -3.006084539541793e-05,
+        1.2100883630327461,
+        -0.05050801398327746
+      ],
+      "pair": 2,
+      "passed": true
+    },
+    {
+      "mode": "directional",
+      "cells": 2048,
+      "elapsedSeconds": 0.024754915852099657,
+      "peakRSSBytes": 1785856,
+      "values": [
+        0.3497103298388473,
+        -3.006084539541793e-05,
+        1.2100883630327461,
+        -0.05050801398327746
+      ],
+      "pair": 3,
+      "passed": true
+    },
+    {
+      "mode": "full",
+      "cells": 2048,
+      "elapsedSeconds": 8.511569667141885,
+      "peakRSSBytes": 69255168,
+      "values": [
+        0.3497103298388473,
+        -3.00608453954181e-05,
+        1.2100883630327461,
+        -0.050508013983277436
+      ],
+      "pair": 3,
+      "passed": true
+    },
+    {
+      "mode": "full",
+      "cells": 2048,
+      "elapsedSeconds": 9.257716333959252,
+      "peakRSSBytes": 69255168,
+      "values": [
+        0.3497103298388473,
+        -3.00608453954181e-05,
+        1.2100883630327461,
+        -0.050508013983277436
+      ],
+      "pair": 4,
+      "passed": true
+    },
+    {
+      "mode": "directional",
+      "cells": 2048,
+      "elapsedSeconds": 0.028162958100438118,
+      "peakRSSBytes": 1785856,
+      "values": [
+        0.3497103298388473,
+        -3.006084539541793e-05,
+        1.2100883630327461,
+        -0.05050801398327746
+      ],
+      "pair": 4,
+      "passed": true
+    },
+    {
+      "mode": "directional",
+      "cells": 2048,
+      "elapsedSeconds": 0.025330625008791685,
+      "peakRSSBytes": 1785856,
+      "values": [
+        0.3497103298388473,
+        -3.006084539541793e-05,
+        1.2100883630327461,
+        -0.05050801398327746
+      ],
+      "pair": 5,
+      "passed": true
+    },
+    {
+      "mode": "full",
+      "cells": 2048,
+      "elapsedSeconds": 10.207059791777283,
+      "peakRSSBytes": 69271552,
+      "values": [
+        0.3497103298388473,
+        -3.00608453954181e-05,
+        1.2100883630327461,
+        -0.050508013983277436
+      ],
+      "pair": 5,
+      "passed": true
+    },
+    {
+      "mode": "full",
+      "cells": 2048,
+      "elapsedSeconds": 9.230882124975324,
+      "peakRSSBytes": 69255168,
+      "values": [
+        0.3497103298388473,
+        -3.00608453954181e-05,
+        1.2100883630327461,
+        -0.050508013983277436
+      ],
+      "pair": 6,
+      "passed": true
+    },
+    {
+      "mode": "directional",
+      "cells": 2048,
+      "elapsedSeconds": 0.025760292075574398,
+      "peakRSSBytes": 1785856,
+      "values": [
+        0.3497103298388473,
+        -3.006084539541793e-05,
+        1.2100883630327461,
+        -0.05050801398327746
+      ],
+      "pair": 6,
+      "passed": true
+    }
+  ],
+  "sourceSHA256": {
+    "bench_slab_directional.py": "9160620f075f17b80095c8f629f280ca1d9e70e30e21cd87827bf5fcedb9ffda",
+    "bench_slab_directional.rs": "68324c844469099eb5f0ebf3ea50b7ef6692d71335158e11579a0f3a70b26530",
+    "slab_directional.rs": "2a347c77949d2f8953414d478ce658a4da3d4db0659653e6e6fc875404fde6a3",
+    "slab_tangent.rs": "358540eb74bf2f24cbe7b65d0cbb874f846c25c40deef7a2a6f82c7d0c091e7b",
+    "slab_escape.rs": "e672a50f60fccf803a761ab86f361af678a17b9949bc11acb770915e4148e4b3"
+  },
+  "executableSHA256": "9d4c7516dcfb012811cbbfc8dd4e1e168e4b58a80ed77631ea2031645818ff30",
+  "rawManifestSHA256": "5d8f03daa175626e784baa9b31027da5eac22b73895020c1932b04a1375ace9a",
+  "coupledSolverQualified": false,
+  "physicalValidation": false,
+  "appIntegrationAllowed": false
+}
