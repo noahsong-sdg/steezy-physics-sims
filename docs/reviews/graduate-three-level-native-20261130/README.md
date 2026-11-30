@@ -189,3 +189,10 @@ candidate is now being compared with these exact 64 retained inputs.
 The [1024/2048-cell results](EXTENDED-RESULT.md) pass three of five cases after independent verification.
 One spatial failure and one linear-solver failure remain open.
 Physical validation and app admission remain closed.
+
+## Preserved budget replay and study priority
+
+The [244-input larger-budget replay](GMRES-BUDGET-REPLAY-RESULT.md) completed and passed independent verification.
+Its raw data, fixed executable, sources, helpers, console, and test log remain preserved.
+The prepared extended replay is deferred while end-to-end separator and target studies take priority.
+The default solver, unresolved spatial limits, physical qualification, and app admission remain unchanged.

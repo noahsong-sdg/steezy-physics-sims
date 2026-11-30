@@ -44,4 +44,6 @@ It requires the exact eighteen input identities and their declared reference out
 The original failed input uses the successful budget experiment as its regression reference.
 Two admission tests pass, including stale counters that conceal a failed call.
 A completed extended replay and independent output verification remain required.
-The original 244-call qualification is still running.
+The [244-call qualification is complete and independently verified](GMRES-BUDGET-REPLAY-RESULT.md).
+The user has deferred the eighteen-call follow-up while the end-to-end studies take priority.
+This priority change does not waive the follow-up requirement before candidate adoption.
