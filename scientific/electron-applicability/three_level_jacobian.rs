@@ -31,7 +31,8 @@ impl Model {
         let p = populations(y)?;
         let dp = population_derivatives(y, &p);
         let mut rates = vec![self.collision; n];
-        let mut dr = vec![vec![[[0.; 3]; 3]; 2 * n]; n];
+        let mut incoming_derivative = vec![vec![0.; 2 * n]; 2 * n];
+        let mut outgoing_derivative = vec![vec![0.; 2 * n]; 2 * n];
         for (u, l, a, factor) in LINES {
             let ratio = G[u] / G[l];
             let mut depths = vec![0.; n];
@@ -58,13 +59,21 @@ impl Model {
                 rates[i][l][u] += ratio * a * field.mean[i];
                 rates[i][u][l] += a * (1. + field.mean[i]);
                 for z in 0..2 * n {
-                    dr[i][z][l][u] += ratio * a * field.derivative[i][z];
-                    dr[i][z][u][l] += a * field.derivative[i][z];
+                    let up = ratio * a * field.derivative[i][z];
+                    let down = a * field.derivative[i][z];
+                    if u > 0 {
+                        incoming_derivative[2 * i + u - 1][z] += p[i][l] * up;
+                        outgoing_derivative[2 * i + u - 1][z] += p[i][u] * down;
+                    }
+                    if l > 0 {
+                        incoming_derivative[2 * i + l - 1][z] += p[i][u] * down;
+                        outgoing_derivative[2 * i + l - 1][z] += p[i][l] * up;
+                    }
                 }
             }
         }
         let mut residual = Vec::with_capacity(2 * n);
-        let mut jacobian = vec![vec![0.; 2 * n]; 2 * n];
+        let mut jacobian = incoming_derivative;
         for i in 0..n {
             for level in 1..3 {
                 let incoming: f64 = (0..3).map(|k| p[i][k] * rates[i][k][level]).sum();
@@ -72,8 +81,9 @@ impl Model {
                 let total = incoming + outgoing;
                 residual.push((incoming - outgoing) / total);
                 for z in 0..2 * n {
-                    let mut di: f64 = (0..3).map(|k| p[i][k] * dr[i][z][k][level]).sum();
-                    let mut do_ = p[i][level] * dr[i][z][level].iter().sum::<f64>();
+                    let row = 2 * i + level - 1;
+                    let mut di = jacobian[row][z];
+                    let mut do_ = outgoing_derivative[row][z];
                     if z / 2 == i {
                         di += (0..3)
                             .map(|k| dp[i][k][z % 2] * rates[i][k][level])
