@@ -62,7 +62,7 @@ fn scaled_rate(sigma:impl Fn(f64)->f64,temperature:f64,threshold:f64,upper:f64,n
     Ok(value)
 }
 
-fn scaled_lithium_rates(temperature:f64,upper:f64,n:usize)->Result<[f64;3],&'static str> {
+pub(crate) fn scaled_lithium_rates(temperature:f64,upper:f64,n:usize)->Result<[f64;3],&'static str> {
     let valence=|energy|ionization::cross_sections(energy).unwrap()[0];
     Ok([scaled_rate(valence,temperature,5.393,upper,n)?,
         scaled_rate(|energy|ionization::cross_sections(energy).unwrap()[1],temperature,64.9,upper,n)?,
