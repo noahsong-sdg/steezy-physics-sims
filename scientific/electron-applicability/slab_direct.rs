@@ -18,9 +18,11 @@ pub fn field(
     let n = depths.len();
     let mut mean = vec![0.; n];
     let mut escaped = 0.;
-    for (s, ws) in slab::legendre(angles, 0., 1.)? {
+    let angular_nodes = slab::legendre(angles, 0., 1.)?;
+    let frequency_nodes = slab::legendre(frequencies, 0., 8.)?;
+    for (s, ws) in angular_nodes {
         let mu = s * s;
-        for (x, wx) in slab::legendre(frequencies, 0., 8.)? {
+        for &(x, wx) in &frequency_nodes {
             let profile = (-x * x).exp();
             let weight = wx / std::f64::consts::PI.sqrt() * 2. * s * ws;
             for reverse in [false, true] {

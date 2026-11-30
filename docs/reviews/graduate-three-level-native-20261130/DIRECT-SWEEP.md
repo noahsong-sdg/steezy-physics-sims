@@ -50,3 +50,22 @@ mesh, reflection, and linear controls also pass.
 The first test build used an invalid nested Rust module path. Moving the
 reference module to file scope corrected test discovery; no solver equation
 or test tolerance changed.
+
+## Frequency quadrature reuse
+
+The direct field loop regenerated the same frequency nodes for every angular
+node. `slab::legendre` is deterministic and the frequency interval/order does not
+depend on angle. Generate both node vectors once per field call and borrow the
+frequency vector in the angular loop. This removes repeated root finding while
+preserving the integration order and all physical inputs. A persistent/global
+cache is unnecessary for this local invariant and would add cache policy/state.
+
+All eleven Rust component tests still pass. A retained old/new executable probe
+compares every field value and escaped flux for 8/32/128 cells, depth scales
+1e-8/1/1e5, and 64/128 quadrature: all nine outputs are bit-identical. Probe
+source/output and seven alternating process measurements per method/size are
+retained in `output/slab-direct-quadrature-cache-20261130/`. The process runs
+show small elapsed differences (approximately 6–16%); process startup and
+concurrent work limit their interpretation. No full-solver speed claim follows.
+The separate archived coupled candidate and its active paired benchmark remain
+unchanged. This newer component still needs coupled admission checks.
