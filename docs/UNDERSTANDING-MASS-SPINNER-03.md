@@ -617,17 +617,25 @@ Both solves pass energy balance. Angular and frequency refinement also pass.
 The spatial power limit is 0.1%, so this case remains unresolved.
 The parameter q is the synthetic downward collision rate divided by the reference spontaneous rate; it is not a measured device input.
 
+The [64/128-cell follow-up](reviews/graduate-three-level-native-20261130/FINE-RESULT.md) retains all nine unresolved cases.
+All balance and final-grid quadrature checks pass, but no case passes every spatial limit.
+For τ=1, θ=1, and q=0.1, the maximum mean change is 3.74e−7 and the relative power change is 6.72e−7.
+The maximum volume-weighted local population change is 1.40e−4.
+The mean and local population limits are each 1e−4; the relative power limit is 1e−3.
+
 Predict before reading the agreement answers:
 
 1. Does agreement between independent eight-cell solvers bound the continuous-model error?
 2. Can passing quadrature and energy checks replace the failed spatial check?
 3. Two equal-volume regions have population changes +0.002 and −0.002. What are the signed volume mean and volume-weighted absolute change?
+4. Does the stated τ=1 follow-up case pass spatial qualification? Identify the limiting metric.
 
 <details><summary>Check the agreement answers</summary>
 
 1. No. The solvers can share the same discretization error. Their comparison must be combined with resolution evidence.
 2. No. Each check addresses a different source of error. The 8.83% spatial change still fails the 0.1% limit.
 3. The signed mean is zero. The volume-weighted absolute change is 0.002. Cancellation can hide a local profile error in a mean.
+4. No. The local population change is 1.40e−4, above its 1e−4 limit. The passing mean and power checks cannot replace it.
 
 </details>
 
