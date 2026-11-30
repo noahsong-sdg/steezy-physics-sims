@@ -300,3 +300,47 @@ The [volume-estimator comparison](reviews/graduate-steel-volume-estimators-20261
 4. No physical duration is defined by that count. The stationary iteration has no physical time step.
 
 </details>
+
+### Can one rare path affect several iterations?
+
+A numerical ray can cross a source region and carry a large angular flux into a distant region.
+That region's new flux then supplies part of the next iteration's scattering source.
+Other rays can carry this source contribution to the detector in a later iteration.
+The physical source can stay constant throughout this numerical sequence.
+A cluster of large detector scores therefore need not represent a physical pulse.
+
+The [source-connected ray study](reviews/graduate-steel-flux-origin-20261130/README.md) traces an actual example:
+
+1. At iteration 384, one source-connected ray supplies over 99.999% of the transport sum in three selected upstream regions.
+2. At iteration 385, same-group scattering transfers their previous flux into the local sources.
+3. Other rays carry large incoming flux into the detector at iteration 385.
+
+These observations explain the selected event. They do not establish physical benchmark agreement or general convergence.
+The [source equation audit](reviews/graduate-steel-source-feedback-20261130/README.md) verifies the update that connects the two iterations.
+Its scattering-to-total coefficient is about 0.5664, so that local update reduces the previous flux.
+A correct local equation can still receive a poorly sampled input.
+
+For a block with nonnegative scores and a positive total, define the largest-score share as `C = max(X_k) / sum(X_k)`.
+A large C means that one iteration supplies a large part of the block response.
+It does not give a confidence interval or the number of independent samples.
+Source updates can also correlate neighboring iterations because they reuse the previous flux.
+
+More inactive iterations can remove an initial-source effect.
+They do not, by themselves, ensure enough samples of a rare source-to-detector path.
+Test ray count, separate blocks, independent seeds, mesh, and physical comparisons for the required detector responses.
+Under independent sampling with finite variance, a fourfold sample increase gives the usual factor-of-two standard-error reduction.
+That rule alone does not establish the uncertainty of correlated source iterations.
+
+**Predict before reading the rare-path answers:**
+
+1. A block has 99 scores of 1 and one score of 101. What share comes from its largest score?
+2. One ray raises an upstream flux estimate. Can the next iteration change even if the physical source stays constant?
+3. You discard more inactive iterations. Does that establish adequate sampling of a rare source-to-detector path?
+
+<details><summary>Check the rare-path answers</summary>
+
+1. The total is 200. The largest-score share is 101/200 = 50.5%. This is not a confidence interval.
+2. Yes. The next scattering source uses the previous flux estimate. That update is numerical, not a physical transient.
+3. No. Check sampling and resolution against the detector responses. More inactive iterations alone do not prove convergence.
+
+</details>

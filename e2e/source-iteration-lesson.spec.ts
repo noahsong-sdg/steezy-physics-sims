@@ -31,3 +31,15 @@ test('integration-ray prediction answers work on each viewport',async({page})=>{
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  expect(errors).toEqual([]);
 });
+
+test('rare-path evidence and prediction answers fit each viewport',async({page})=>{
+ const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
+ await page.goto('/tutorial-07.html');
+ const heading=page.getByRole('heading',{name:'Can one rare path affect several iterations?',exact:true});
+ await heading.scrollIntoViewIfNeeded();await expect(heading).toBeVisible();
+ await page.getByText('Check the rare-path answers',{exact:true}).click();
+ await expect(page.getByText('The largest-score share is 101/200 = 50.5%.',{exact:false})).toBeVisible();
+ await expect(page.getByRole('link',{name:'source-connected ray study',exact:true})).toHaveAttribute('href',/graduate-steel-flux-origin-20261130/);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ expect(errors).toEqual([]);
+});
