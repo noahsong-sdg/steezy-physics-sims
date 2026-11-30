@@ -1,7 +1,7 @@
 # S-01: Electron collision data acquisition requirements
 
 **Review date:** 30 November 2026.\
-**Status:** Wider applicable elastic data not yet acquired.
+**Status:** A wider theoretical candidate is acquired; physical admission remains open.
 
 ## Decision
 
@@ -24,6 +24,7 @@ This statement concerns the inspected responses; it does not establish that wide
 | Williams, Trajmar, and Bozinis, 1976 | Crossref identifies the exact title and [DOI](https://doi.org/10.1088/0022-3700/9/9/018): electron scattering from lithium at 5.4, 10, 20, and 60 eV. | The primary article was not accessible in this check. Its numerical momentum-transfer data and uncertainty remain unverified. Do not ingest secondary summaries as measurements. |
 | Schweinzer et al., 1999 | The [institutional manuscript](https://pure.mpg.de/rest/items/item_2130751_1/component/file_2130750/content) describes recommended inelastic lithium collision fits. | Assess its fit coefficients, ranges, and uncertainties separately. Inelastic data do not replace elastic momentum transfer. |
 | OPEN-ADAS lithium ADF04 | A [local inventory](../../reviews/graduate-lithium-adas-20261130/README.md) acquires the type-3 table: nine levels, 36 excitation pairs, nine ionization rows, 14 temperatures. | These are Maxwellian temperature-rate quantities, not elastic momentum-transfer cross sections. Redistribution and app incorporation require permission under the stated terms. Physical admission remains open. |
+| Lithium optical-potential candidate and ELSEPA 2020 | The [workbook inventory](../../reviews/graduate-lithium-opm-inventory-20261130/README.md) acquires 5 eV–100 keV data. The [native reproduction](../../reviews/graduate-lithium-elsepa-20261130/README.md) checks fourteen cases and distinguishes absorption choices. | Same-method reproduction does not qualify the cross sections. Independent physical comparison, the candidate total-definition conflict, low-energy coverage, and resolved inelastic channels remain open. |
 | LXCat | Official [data categories](https://us.lxcat.net/instructions/categories.php) and download entry pages. | A wider lithium-specific complete set was not verified. General availability of complete sets does not establish lithium coverage. |
 
 The 1993 calculation and the CCC response cite different papers and methods.

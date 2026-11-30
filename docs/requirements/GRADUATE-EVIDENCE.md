@@ -507,3 +507,10 @@ All 28 completed candidate channel comparisons pass; the declared native total c
 The source trace separates tabulated elastic integration from partial-wave elastic subtraction in the absorption result.
 The remaining native cases, integration-error assessment, independent physical comparison, and applicability review remain open.
 This entry does not close G-05, G-06, S-01 discharge closure, or physical app admission.
+
+The [completed native audit](../reviews/graduate-lithium-elsepa-20261130/README.md) supersedes the preceding pending-run status.
+All fourteen cases are terminal and audited.
+LDA-I passes 28 candidate comparisons; LDA-II passes zero.
+Seventy decimal arithmetic checks explain the fourteen native total residuals without changing their original failed screens.
+The native source warns about reliability below 100 eV.
+Same-method reproduction does not close independent physical validation, complete collision data, or discharge applicability.

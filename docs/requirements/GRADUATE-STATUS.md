@@ -131,3 +131,10 @@ Seven completed lithium cases pass all 28 declared candidate channel comparisons
 The remaining cases are pending after a preserved process timeout and a separate continuation.
 The native total check fails beyond printed precision and requires assessment of its two elastic numerical estimates.
 Same-method reproduction and low-energy source warnings do not establish independent physical validation or app admission.
+
+The native ELSEPA follow-up is complete: fourteen cases and all 221 extracted vendor files pass the source audit.
+LDA-I reproduces all 28 candidate channel values; LDA-II reproduces none under the other fixed settings.
+All fourteen original native total screens remain failed.
+A separate decimal audit passes 70 identities and explains those residuals through partial-wave versus tabulated elastic estimates.
+This supports numerical provenance, not experimental accuracy or model selection.
+No native run remains active; independent physical comparison and collision-set admission remain open.
