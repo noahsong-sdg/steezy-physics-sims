@@ -8,6 +8,30 @@ This record tracks the requirements; it does not change existing physical gates.
 No study has received a complete graduate-requirement review.
 The table therefore keeps each common requirement open, including requirements with useful existing evidence.
 
+## Current radiation component status
+
+This table gives the latest completed evidence for the radiation work.
+The later component history retains earlier failures and progress statements;
+its references to a study running describe that stage, not the current state.
+These are bounded component results. They do not close a whole S-01 requirement
+or change the graduate-project acceptance decision.
+
+| Component | Current result | Remaining qualification |
+| --- | --- | --- |
+| Synthetic two-level slab | All sixteen cases meet the declared resolution checks: twelve in the [logarithmic study](../reviews/graduate-two-level-log-mesh-20261130/README.md), four in the [2048-cell follow-up](../reviews/graduate-two-level-log-fine-20261130/README.md). | Real rates, geometry, discharge coupling, and physical validation. |
+| Synthetic three-level analytic reference | [Fixed continuation](../reviews/graduate-three-level-reference-20261130/README.md): sixteen requested cases and 108 intermediate solves pass. Initial unrestricted and bounded failures remain retained. | Spatial convergence, uniqueness, time stability, and physical applicability. |
+| Native transfer at fixed populations | [Higher-order comparison](../reviews/graduate-three-level-formal-20261130/README.md): 144/144 calls pass; initial and intermediate failures remain retained. | A fixed-population check alone cannot qualify a coupled solve. |
+| Native coupled populations | [Independent comparison](../reviews/graduate-three-level-native-20261130/README.md): 108 native steps and sixteen requested comparisons pass. | Multilevel spatial convergence and physical applicability. |
+| Native coupled quadrature | [Eight-cell refinement](../reviews/graduate-three-level-native-20261130/quadrature-summary.json): sixteen cases and 48 re-solves pass. | Final-grid quadrature must also be checked during spatial refinement. |
+| Two-level numerical compatibility | [Visibility change](../reviews/graduate-three-level-formal-20261130/compatibility-summary.json): all twenty outputs remain byte-identical. | Does not qualify a changed three-level mesh. |
+| Three-level mesh extension | [Declared 8/16/32 study](../reviews/graduate-three-level-native-20261130/SPATIAL.md): implementation checks pass; its 108-input compatibility stage is active. | Complete compatibility, spatial, and final-grid quadrature evidence. |
+| Radiation learning | [Solver-balance exercise](../reviews/graduate-solver-lesson-20261130/README.md): three renderer tests and six desktop/phone checks pass. | Actual independent learner assessment and named scientific review. |
+
+**App radiation-loss admission remains closed.** These synthetic studies do not
+supply a measured neutral profile, complete atomic model, self-consistent electron
+energy or charge closure, or validated cylindrical device calculation.
+S-02 shielding/sampling and S-03 material-inference requirements also remain open.
+
 ## Common requirements
 
 Each study cell is a separate acceptance entry.
@@ -124,6 +148,12 @@ The criteria and this tracking record now exist.
 Their existence does not establish graduate-level fidelity or completion of the studies.
 The historical [cleanup review](../reviews/pause-20261129/README.md) establishes software and learning-flow checks within its recorded scope.
 It does not substitute for the new graduate acceptance review.
+
+## Component study history
+
+The following entries preserve results and decisions at successive stages.
+Use the current component table above for the latest radiation state.
+Earlier failed cases remain evidence; later results do not erase them.
 
 The [native ELSEPA reproduction](../reviews/graduate-lithium-elsepa-20261130/README.md) acquires and compiles the official 2020 source locally.
 Five supplied mercury integrated values reproduce exactly at printed precision.
