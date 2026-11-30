@@ -56,3 +56,12 @@ The change does not modify physics equations, simulation records, material estim
 - `PLAYWRIGHT_BASE_URL=http://127.0.0.1:4185 node_modules/.bin/playwright test e2e/machine-navigation.spec.ts e2e/antares-onboarding.spec.ts e2e/antares-processes.spec.ts`: 18 passed across desktop and phone.
 
 Browser checks cover the lesson sequence, material controls, engineering decisions, machine changes, direct anchors, and embedded-reader boundaries. The release must also pass the isolated build and complete desktop and phone browser suites before publication.
+
+## Browser test follow-up
+
+The first isolated run found test actions that still selected the removed Next button or the hidden apparatus bridge. These actions now use the current course control and public machine selector. The lesson, geometry, and physics assertions remain unchanged.
+
+- Full `e2e/antares.spec.ts`: 68 passed across desktop and phone.
+- `e2e/playgrounds.spec.ts --grep 'reference geometry|reactor internals'`: 4 passed across desktop and phone.
+- Rendering and Laurelin learning suites: 10 passed across desktop and phone.
+- Infrastructure typecheck and diff whitespace check: passed after the test corrections.
