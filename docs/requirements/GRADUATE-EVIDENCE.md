@@ -251,3 +251,7 @@ The [local precision study](../reviews/graduate-sparta-local-precision-20261130/
 ## Local velocity cumulative fractions — 30 November 2026
 
 The [velocity cumulative study](../reviews/graduate-sparta-velocity-cdf-20261130/README.md) records 96 native runs. All 640 analytic, 1440 refinement, and 480 precision checks pass at four speed thresholds per direction and annulus. The largest six-standard-error estimate is 4.107% of local annular inventory against a 5% budget. Retained moments, occupancy, and counts match exactly after diagnostic insertion. Peak measured memory remains below 60 MB. This adds distribution-shape evidence under S-01.07; complete distributions, physical angular laws, full-density convergence, and device applicability remain open.
+
+## Conditional electron tensor window — 30 November 2026
+
+The [electron-response study](../reviews/graduate-electron-tensor-20261130/README.md) adds a Rust elastic linear-response tensor over the retained lithium momentum-transfer energy window. All 108 quadrature rows pass independent and refinement criteria. Six Rust tests and four persisted-output controls pass. The study separates Hall current, dissipative response, neutral-frame power, and electrical boundary constraints. Its first zero-field roundoff failure is retained and has a regression test. Data-dependent results remain private. This is partial numerical evidence for S-01.02/S-01.03, not an admitted conductivity law or discharge closure.
