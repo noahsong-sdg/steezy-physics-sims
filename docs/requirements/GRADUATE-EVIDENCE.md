@@ -452,3 +452,14 @@ The [manifest fix](../reviews/graduate-library-provenance-20261130/README.md) ha
 A persisted replacement-library regression case verifies the saved identity without a native run.
 Eighteen focused tests and the required repository gates pass.
 This improves reproducibility under G-09; it does not establish library applicability or physical acceptance.
+
+## Balanced-air forward comparison and concentrated scores — 30 November 2026
+
+The [candidate comparison](../reviews/graduate-steel-candidate-forward-20261130/README.md) changes only the library reference under the retained two-seed run budget.
+Both native runs complete without negative detector increments, but block maxima remain 198.247% and 99.448% against 10%.
+The seed maximum remains 63.332%; candidate/original final responses differ by at most 0.0107%.
+The audit verifies the candidate identity, unchanged model, signed reconstruction, and independent block arithmetic.
+A separate post-hoc profile finds single iterations supplying 52.948% and 60.727% of final-block niobium responses.
+These descriptive concentrations establish rare large-score dominance for those blocks, not independent sample counts or complete source convergence.
+Trace the large fast-response scores before treating the failure as smooth source development alone.
+Eight adjacent arithmetic tests pass; S-02.05 and app admission remain open.
