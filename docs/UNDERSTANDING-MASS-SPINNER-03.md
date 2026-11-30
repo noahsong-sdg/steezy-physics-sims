@@ -454,6 +454,60 @@ Then identify a distribution measurement or kinetic calculation that could test 
 Reading these worked answers does not establish independent learner mastery.
 [Tutorial 6](UNDERSTANDING-MASS-SPINNER-06.md) explains why equal mean electron energy need not give equal reaction rates.
 
+## Does emitted light equal cooling?
+
+An excited atom can emit a photon. The photon can leave the vessel, or another atom can absorb it.
+Absorption can excite that atom again. A later collision can return excitation energy to the electrons.
+Thus, total spontaneous emission inside the gas is not generally the power that leaves the gas.
+
+Optical depth along a path is the integral of absorption coefficient over distance.
+For a uniform path, τ = κL. The coefficient κ has units of inverse metres; L is path length in metres.
+The probability of no absorption on that specified path is exp(−τ).
+This probability describes one flight. It does not include later emission, other directions, or other frequencies.
+
+The [rotor column assessment](reviews/graduate-lithium-column-20261130/README.md) tests conditional lithium columns.
+Many fail its optically thin screen. These are reference columns, not measured device profiles.
+The [two-level radiation assessment](reviews/graduate-two-level-radiation-20261130/README.md) couples absorption, emission, collisions, and populations in a separate slab model.
+It does not supply a qualified lithium cooling term to the live thermal controls.
+
+### Can energy balance close on an inaccurate grid?
+
+Integrate the steady energy equation over the slab.
+With no incoming light or other energy source, net collisional energy given to radiation equals outward radiation flux.
+Internal photon transfers cancel in the volume sum: energy leaving one cell enters another.
+This cancellation can hold on a coarse grid as well as a fine grid.
+It tests accounting; it does not establish the spatial accuracy of the populations or escaped flux.
+
+The [surface-grid assessment](reviews/graduate-two-level-mesh-20261130/README.md) provides a concrete example.
+At reference optical depth 100000, θ = 1, and destruction parameter 0.001, escaped flux falls from 0.42280448 at 128 cells to 0.41497035 at 256 cells.
+Here θ is photon energy divided by electron thermal energy.
+The fluxes use the study's dimensionless normalization; they are not watts from the rotor.
+Their relative change, using the 128-cell value as denominator, is 1.853%.
+Both energy accounts pass, but the spatial change exceeds the declared 0.1% flux limit.
+
+For unequal cell widths, a volume-mean population is Σ(wᵢpᵢ), where wᵢ is cell volume divided by total volume and Σwᵢ = 1.
+The slab has constant cross-sectional area, so its volume fractions equal its width fractions.
+An unweighted mean would give a thin surface cell the same influence as a thick interior cell.
+Use the same physical-volume weights in the collision-energy integral.
+
+Predict before reading the radiation answers:
+
+1. Does optical depth 10 and a small first-flight escape probability establish small eventual escape?
+2. Does an energy error below 1e−7 permit acceptance of the flux example above?
+3. Two cells have volume fractions 0.1 and 0.9, with upper-state fractions 0.2 and 0.6. What is the volume mean?
+
+<details><summary>Check the radiation answers</summary>
+
+1. No. Later emission and collisional destruction compete. Solve their coupled balance before calculating eventual energy escape.
+2. No. Energy accounting and spatial convergence answer different questions. The 1.853% change fails the 0.1% limit.
+3. The volume mean is 0.1 × 0.2 + 0.9 × 0.6 = 0.56. The unweighted value 0.4 is not the volume mean.
+
+</details>
+
+For an unseen case, specify a sightline and derive its optical depth from a nonuniform neutral population.
+State which atomic populations, line profiles, and boundary measurements are needed.
+Then explain why slab convergence alone would not establish cylindrical device accuracy.
+
 ## Can a field change decrease resistive heating?
 
 The first experiment changed temperature while the drive inputs stayed fixed.
