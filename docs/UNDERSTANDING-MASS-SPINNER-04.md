@@ -48,7 +48,7 @@ The plot probe does not move the 3D collection marker. Inner collection radius /
 A batch cut partitions atoms already in the vessel. Continuous collection also needs a feed, a product outlet, and a tails outlet.
 Tails are the rejected stream. Each isotope needs its own inventory account.
 
-**Predict first:** Initially, the vessel contains 100 atoms, including 8 light atoms.
+Predict first: Initially, the vessel contains 100 atoms, including 8 light atoms.
 During 10 s, feed adds 1,000 atoms, including 80 light atoms.
 Product contains 200 atoms, including 40 light atoms. Tails contain 700 atoms, including 35 light atoms.
 How many atoms remain? What are product purity, light recovery, and average product rate?
@@ -86,7 +86,7 @@ Purity describes composition. It does not show how much useful material leaves t
 The following calculation combines radial transport, finite removal regions, and irreversible wall capture.
 It uses prescribed inputs, not measured Marathon outlet or surface properties.
 
-**Predict before opening the results:** Can wall capture slightly increase product purity while reducing useful light-product flow?
+Predict before opening the results: Can wall capture slightly increase product purity while reducing useful light-product flow?
 Would a purity increase alone justify the design?
 
 1. Write one gas inventory account for each isotope i.
@@ -142,7 +142,7 @@ The calculation does not predict kilograms per day because physical inventory re
 
 </details>
 
-**Calculate:** For the zero-capture case, multiply gas inventory 1.00346 by nominal parameter 0.5 s.
+Calculate: For the zero-capture case, multiply gas inventory 1.00346 by nominal parameter 0.5 s.
 Does the actual mean gas residence time equal the nominal parameter exactly?
 Then calculate the percentage reduction in light recovery when capture strength increases from zero to one.
 Keep feed fixed for this comparison.
@@ -177,7 +177,7 @@ The live closed-vessel collection plot remains an inventory-cut model; it does n
 
 ## Why can collection slow rotation?
 
-**Predict first:** Keep applied torque constant. Supply nonrotating feed and collect rotating gas faster.
+Predict first: Keep applied torque constant. Supply nonrotating feed and collect rotating gas faster.
 If the vessel keeps the same inventory and inertia, must its rotation speed stay unchanged?
 
 <!-- equation:outlet-momentum -->
@@ -210,7 +210,7 @@ Their numerical checks do not establish device throughput.
 The [phase and transport screen](reviews/graduate-neutral-applicability-20261129/README.md) explains unresolved wall transfer and temperature assumptions.
 These studies remain separate from live app outputs.
 
-**Graduate investigation:** Specify feed, product, and tails measurement procedures for a proposed separator.
+Graduate investigation: Specify feed, product, and tails measurement procedures for a proposed separator.
 Derive isotope, angular-momentum, and energy balances across the same boundary.
 Identify which outlet or wall measurement would distinguish missing drive from missing particle inventory.
 State why equilibrium composition alone cannot determine delivered product performance.

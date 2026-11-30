@@ -471,3 +471,12 @@ The [coupled study](../reviews/graduate-reaction-thermal-20261130/README.md) lin
 ## Electrical power and perturbation regime — 30 November 2026
 
 The [power-regime screen](../reviews/graduate-electrical-power-regime-20261130/README.md) distinguishes constant electron-plus-potential energy from constant electron temperature. All 36 numerical comparisons pass independent interpolation, integration, and continuous-segment maximization. All 36 conditional combinations exceed unit first-harmonic amplitude within the supplied energy window. This identifies a pointwise inconsistency of the proposed linear approximation, not a measured distribution or an integrated-power error bound. Thirty Rust tests, two source-admission regressions, and five malformed-output controls pass. This adds partial S-01.02/S-01.03 and G-03 evidence; complete collision data, distribution response, electrical boundaries, physical applicability, and app admission remain open.
+
+## Electron-energy learning sequence — 30 November 2026
+
+The [lesson review](../reviews/graduate-electron-energy-lesson-20261130/README.md) connects changing electron inventory, stored energy, temperature, and electrical power in Tutorial 3.
+Three prediction questions and an unseen exercise distinguish conservation from physical approximation validity.
+Tutorial 6 links back to the derivation and evidence.
+All 20 focused tests and 12 desktop/phone browser checks pass, with the required build and typechecks.
+This supplies partial S-01 G-10 evidence; independent learner assessment, complete curriculum review, and named human review remain open.
+No physical calculation receives app admission from these teaching checks.
