@@ -80,6 +80,22 @@ Its zero-flow case sets wall heat transfer to zero as an adiabatic bound.
 It does not model natural convection, boiling, or a stationary coolant heat-transfer coefficient.
 A declared coolant temperature limit does not calculate critical heat flux or a pressure-dependent boiling margin.
 
+### Verify a separate steady limit
+
+Consider uniform radial heating, one perfectly mixed coolant cell, and all power $P$ deposited at the first film-cell centre.
+At steady state, every downstream layer carries the same heat rate $P$.
+The coolant balance gives $T_c=T_{in}+P/(\dot m c_p)$.
+Add the thermal resistances from the heated centre to the coolant:
+
+$$T_{first}=T_c+\frac{P}{A}\left[\frac{t_f(1-1/(2N_f))}{k_f}+R_c''+\frac{t_b}{k_b}+\frac{1}{h}\right].$$
+
+Here, $N_f$ is the number of equal-width film cells; $t_f$ and $t_b$ are film and backing thicknesses.
+The missing half-cell distance matters because this source is at the cell centre, not at the physical surface.
+This is a discrete point-source limit; a distributed film source requires its own spatial integral.
+The new series-resistance test checks both backing conductivities, nonzero contact resistance, coolant warming, and the energy balance.
+It compares the transient solver's late state with this independent steady expression.
+It does not establish the actual beam deposition profile or the channel mapping.
+
 ### Predict, derive, and diagnose
 
 1. Predict the outlet temperature rise at steady state for a fixed deposited power and doubled mass flow.

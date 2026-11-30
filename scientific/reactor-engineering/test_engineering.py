@@ -66,6 +66,24 @@ class ThermalTests(unittest.TestCase):
         self.assertLess(abs(final['energyResidualJ']),1e-6)
         self.assertGreater(final['coolantK'][-1],293.15)
 
+    def test_steady_surface_cell_heat_matches_series_resistance(self):
+        for backing_k in [15,400]:
+            with self.subTest(backing_k=backing_k):
+                source=run();settings=case();settings.update(coolantCells=1,maxStepS=.1)
+                source['config'].update(filmConductivityWMK=5,backingConductivityWMK=backing_k,
+                                        contactResistanceM2KPerW=1e-4)
+                source['history']=[dict(timeS=t,cellDepositedPowerW=[100,0,0,0],assemblyHeatW=100) for t in [0,100]]
+                result=solve(source,settings);final=result['history'][-1]
+                area=math.pi*settings['targetRadiusM']**2
+                # The source lies at the first cell centre, not at the outer surface.
+                film_distance=source['config']['filmThicknessM']*(1-1/(2*source['config']['depthCells']))
+                resistance=(film_distance/5+source['config']['backingThicknessM']/backing_k
+                            +source['config']['contactResistanceM2KPerW']+1/result['flow']['hWM2K'])/area
+                outlet=settings['coolant']['inletK']+100/(settings['coolant']['massFlowKgS']*settings['coolant']['heatCapacityJKgK'])
+                self.assertAlmostEqual(final['coolantK'][0],outlet,places=7)
+                self.assertAlmostEqual(final['maximumK'],outlet+100*resistance,places=6)
+                self.assertAlmostEqual(final['outletHeatJ']+final['storedChangeJ'],10000,places=6)
+
     def test_hot_spot_and_beam_interception(self):
         c=case();c['beamProfile']=dict(kind='top-hat',radiusM=.01)
         result=solve(run(),c)
