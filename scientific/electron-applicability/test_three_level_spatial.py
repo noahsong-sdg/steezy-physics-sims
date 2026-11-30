@@ -16,7 +16,7 @@ class SpatialTransfer(unittest.TestCase):
         return state
 
     def test_split_preserves_each_level_inventory_and_noninversion(self):
-        for cells in (8,16):
+        for cells in (8,16,32,64):
             state=self.state(cells)
             initial,error=split_initial(1000.,state)
             self.assertLess(error,1e-12)

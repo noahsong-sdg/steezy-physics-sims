@@ -16,7 +16,7 @@ def fractions(tau,cells):
 
 def split_initial(tau,state):
     n=len(state)
-    if state.shape!=(n,7) or n not in (8,16):
+    if state.shape!=(n,7) or n not in (8,16,32,64):
         raise ValueError('Require a declared coarse mesh')
     fine_widths=fractions(tau,2*n)
     if not np.allclose(fine_widths.reshape(n,2).sum(axis=1),state[:,1],rtol=0,atol=1e-12):
