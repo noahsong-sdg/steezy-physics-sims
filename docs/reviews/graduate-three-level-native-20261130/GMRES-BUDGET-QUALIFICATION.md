@@ -35,3 +35,13 @@ Recompute the unresolved path against its balanced 1024-cell state after qualifi
 Run angular and frequency refinements from the qualified 2048-cell state before accepting that path.
 The separate local population convergence failure remains open.
 Physical validation and quantitative app radiation-loss admission remain closed.
+
+## Extended replay preparation
+
+`check_three_level_budget_extended.py` checks the full 244-call qualification before creating a fresh result directory.
+It invokes the existing independent replay verifier and checks both extended-reference raw manifests.
+It requires the exact eighteen input identities and their declared reference outputs.
+The original failed input uses the successful budget experiment as its regression reference.
+Two admission tests pass, including stale counters that conceal a failed call.
+A completed extended replay and independent output verification remain required.
+The original 244-call qualification is still running.
