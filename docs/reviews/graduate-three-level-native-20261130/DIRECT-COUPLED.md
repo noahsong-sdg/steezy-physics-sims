@@ -90,3 +90,12 @@ Verify both prior raw manifests before starting. Preserve every attempted input,
 output, timing, failure, executable identity, and candidate source identity.
 A mismatch leaves this change unqualified; do not relax to a looser threshold.
 The old candidate and paired benchmark remain unchanged.
+
+## Completed quadrature-reuse qualification
+
+All 172 retained inputs finish with return code 0 and byte-identical solved
+CSV output. Verification checks all 517 raw manifest entries, five archived
+source identities, both prior summaries, the executable, and runner.
+See [the exact replay summary](reuse-summary.json). This qualifies the bounded
+algorithm change against the retained solved outputs. It does not resolve the
+nine spatial failures. The paired dense/direct benchmark remains active.

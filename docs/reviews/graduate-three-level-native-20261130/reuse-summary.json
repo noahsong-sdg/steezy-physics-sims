@@ -1,0 +1,1226 @@
+{
+  "callCount": 172,
+  "byteIdenticalCalls": 172,
+  "calls": [
+    {
+      "name": "0.01-1.0-0.001",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.41729358304291964,
+      "peakRSSBytes": 1818624
+    },
+    {
+      "name": "0.01-1.0-0.1",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.1933248331770301,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "0.01-5.0-0.001",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.1923408331349492,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "0.01-5.0-0.1",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.19491079216822982,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "0.02-1.0-0.001",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.21579425036907196,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "0.02-1.0-0.1",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.1919372919946909,
+      "peakRSSBytes": 1818624
+    },
+    {
+      "name": "0.02-5.0-0.001",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.21541662514209747,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "0.02-5.0-0.1",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.19289287505671382,
+      "peakRSSBytes": 1818624
+    },
+    {
+      "name": "0.04-1.0-0.001",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.2201944156549871,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "0.04-1.0-0.1",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.19188566599041224,
+      "peakRSSBytes": 1835008
+    },
+    {
+      "name": "0.04-5.0-0.001",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.1916985409334302,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "0.04-5.0-0.1",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.1920461249537766,
+      "peakRSSBytes": 1835008
+    },
+    {
+      "name": "0.08-1.0-0.001",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.19164741598069668,
+      "peakRSSBytes": 1802240
+    },
+    {
+      "name": "0.08-1.0-0.1",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.19206020841374993,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "0.08-5.0-0.001",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.19130908325314522,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "0.08-5.0-0.1",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.19201499968767166,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "0.16-1.0-0.001",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.19428537506610155,
+      "peakRSSBytes": 1835008
+    },
+    {
+      "name": "0.16-1.0-0.1",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.19260829128324986,
+      "peakRSSBytes": 1818624
+    },
+    {
+      "name": "0.16-5.0-0.001",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.24951079208403826,
+      "peakRSSBytes": 1835008
+    },
+    {
+      "name": "0.16-5.0-0.1",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.19276954187080264,
+      "peakRSSBytes": 1835008
+    },
+    {
+      "name": "0.32-1.0-0.001",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.19513104110956192,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "0.32-1.0-0.1",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.21934441709890962,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "0.32-5.0-0.001",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.2187637910246849,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "0.32-5.0-0.1",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.19381512515246868,
+      "peakRSSBytes": 1818624
+    },
+    {
+      "name": "0.64-1.0-0.001",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.29175187507644296,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "0.64-1.0-0.1",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.2577148750424385,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "0.64-5.0-0.001",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.2583469580858946,
+      "peakRSSBytes": 1818624
+    },
+    {
+      "name": "0.64-5.0-0.1",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.2680548341013491,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "1.0-1.0-0.001",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.2650293749757111,
+      "peakRSSBytes": 1867776
+    },
+    {
+      "name": "1.0-1.0-0.1",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.29326933389529586,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "1.0-5.0-0.001",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.2583547499962151,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "1.0-5.0-0.1",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.258111875038594,
+      "peakRSSBytes": 1835008
+    },
+    {
+      "name": "1.28-1.0-0.001",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.2939502918161452,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "1.28-1.0-0.1",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.19454083312302828,
+      "peakRSSBytes": 1818624
+    },
+    {
+      "name": "1.28-5.0-0.001",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.2583412919193506,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "1.28-5.0-0.1",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.22059587528929114,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "10.24-1.0-0.001",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.3268896248191595,
+      "peakRSSBytes": 1818624
+    },
+    {
+      "name": "10.24-1.0-0.1",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.2630535000935197,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "10.24-5.0-0.001",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.32718908274546266,
+      "peakRSSBytes": 1835008
+    },
+    {
+      "name": "10.24-5.0-0.1",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.29781629191711545,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "1000.0-1.0-0.001",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.34855166682973504,
+      "peakRSSBytes": 1818624
+    },
+    {
+      "name": "1000.0-1.0-0.1",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.32413074979558587,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "1000.0-5.0-0.001",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.2828879579901695,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "1000.0-5.0-0.1",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.31595583399757743,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "100000.0-1.0-0.001",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.21051299991086125,
+      "peakRSSBytes": 1835008
+    },
+    {
+      "name": "100000.0-1.0-0.1",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.2141452501527965,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "100000.0-5.0-0.001",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.29374704184010625,
+      "peakRSSBytes": 1818624
+    },
+    {
+      "name": "100000.0-5.0-0.1",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.21399950003251433,
+      "peakRSSBytes": 1818624
+    },
+    {
+      "name": "10485.76-1.0-0.001",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.3953875000588596,
+      "peakRSSBytes": 1818624
+    },
+    {
+      "name": "10485.76-1.0-0.1",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.21421149978414178,
+      "peakRSSBytes": 1835008
+    },
+    {
+      "name": "10485.76-5.0-0.001",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.355018500238657,
+      "peakRSSBytes": 1835008
+    },
+    {
+      "name": "10485.76-5.0-0.1",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.2990945423953235,
+      "peakRSSBytes": 1835008
+    },
+    {
+      "name": "1310.72-1.0-0.001",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.2845522090792656,
+      "peakRSSBytes": 1835008
+    },
+    {
+      "name": "1310.72-1.0-0.1",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.2194945001974702,
+      "peakRSSBytes": 1818624
+    },
+    {
+      "name": "1310.72-5.0-0.001",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.28862599981948733,
+      "peakRSSBytes": 1818624
+    },
+    {
+      "name": "1310.72-5.0-0.1",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.2100592078641057,
+      "peakRSSBytes": 1835008
+    },
+    {
+      "name": "163.84-1.0-0.001",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.3431566674262285,
+      "peakRSSBytes": 1835008
+    },
+    {
+      "name": "163.84-1.0-0.1",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.28331525018438697,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "163.84-5.0-0.001",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.3904379168525338,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "163.84-5.0-0.1",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.21169341588392854,
+      "peakRSSBytes": 1835008
+    },
+    {
+      "name": "2.56-1.0-0.001",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.30661920830607414,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "2.56-1.0-0.1",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.27382449992001057,
+      "peakRSSBytes": 1835008
+    },
+    {
+      "name": "2.56-5.0-0.001",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.27263979194685817,
+      "peakRSSBytes": 1818624
+    },
+    {
+      "name": "2.56-5.0-0.1",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.27538741705939174,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "20.48-1.0-0.001",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.34700137516483665,
+      "peakRSSBytes": 1818624
+    },
+    {
+      "name": "20.48-1.0-0.1",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.27889362489804626,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "20.48-5.0-0.001",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.34696670807898045,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "20.48-5.0-0.1",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.2787896250374615,
+      "peakRSSBytes": 1835008
+    },
+    {
+      "name": "20971.52-1.0-0.001",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.3954084999859333,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "20971.52-1.0-0.1",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.2394131668843329,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "20971.52-5.0-0.001",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.35446941712871194,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "20971.52-5.0-0.1",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.3189318748190999,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "2621.44-1.0-0.001",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.36559104174375534,
+      "peakRSSBytes": 1835008
+    },
+    {
+      "name": "2621.44-1.0-0.1",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.2905296669341624,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "2621.44-5.0-0.001",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.39876483380794525,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "2621.44-5.0-0.1",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.2890802496112883,
+      "peakRSSBytes": 1835008
+    },
+    {
+      "name": "327.68-1.0-0.001",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.36308804200962186,
+      "peakRSSBytes": 1818624
+    },
+    {
+      "name": "327.68-1.0-0.1",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.2937720827758312,
+      "peakRSSBytes": 1835008
+    },
+    {
+      "name": "327.68-5.0-0.001",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.43573266733437777,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "327.68-5.0-0.1",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.21992416633293033,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "40.96-1.0-0.001",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.40639320900663733,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "40.96-1.0-0.1",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.29687483375892043,
+      "peakRSSBytes": 1835008
+    },
+    {
+      "name": "40.96-5.0-0.001",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.3593480000272393,
+      "peakRSSBytes": 1835008
+    },
+    {
+      "name": "40.96-5.0-0.1",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.2801673337817192,
+      "peakRSSBytes": 1835008
+    },
+    {
+      "name": "41943.04-1.0-0.001",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.2838697908446193,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "41943.04-1.0-0.1",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.21569979190826416,
+      "peakRSSBytes": 1835008
+    },
+    {
+      "name": "41943.04-5.0-0.001",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.3607733338139951,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "41943.04-5.0-0.1",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.24133562529459596,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "5.12-1.0-0.001",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.345936959143728,
+      "peakRSSBytes": 1835008
+    },
+    {
+      "name": "5.12-1.0-0.1",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.2759784157387912,
+      "peakRSSBytes": 1835008
+    },
+    {
+      "name": "5.12-5.0-0.001",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.34332279162481427,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "5.12-5.0-0.1",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.2740947501733899,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "5242.88-1.0-0.001",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.3995489999651909,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "5242.88-1.0-0.1",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.29096604185178876,
+      "peakRSSBytes": 1818624
+    },
+    {
+      "name": "5242.88-5.0-0.001",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.34599454095587134,
+      "peakRSSBytes": 1818624
+    },
+    {
+      "name": "5242.88-5.0-0.1",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.276250958442688,
+      "peakRSSBytes": 1818624
+    },
+    {
+      "name": "655.36-1.0-0.001",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.3413626248948276,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "655.36-1.0-0.1",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.27608600025996566,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "655.36-5.0-0.001",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.4130477919243276,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "655.36-5.0-0.1",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.27683533262461424,
+      "peakRSSBytes": 1818624
+    },
+    {
+      "name": "81.92-1.0-0.001",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.3859305423684418,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "81.92-1.0-0.1",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.27426775032654405,
+      "peakRSSBytes": 1835008
+    },
+    {
+      "name": "81.92-5.0-0.001",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.4000424169935286,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "81.92-5.0-0.1",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.29796679224818945,
+      "peakRSSBytes": 1835008
+    },
+    {
+      "name": "83886.08-1.0-0.001",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.2798495418392122,
+      "peakRSSBytes": 1835008
+    },
+    {
+      "name": "83886.08-1.0-0.1",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.20851045800372958,
+      "peakRSSBytes": 1835008
+    },
+    {
+      "name": "83886.08-5.0-0.001",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.3493622080422938,
+      "peakRSSBytes": 1835008
+    },
+    {
+      "name": "83886.08-5.0-0.1",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.20695570902898908,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "0.01-1.0-0.001-16-64-128",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.45171558298170567,
+      "peakRSSBytes": 1884160
+    },
+    {
+      "name": "0.01-1.0-0.001-32-128-128",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 1.740376583300531,
+      "peakRSSBytes": 1933312
+    },
+    {
+      "name": "0.01-1.0-0.001-32-64-128",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 1.9990328326821327,
+      "peakRSSBytes": 1916928
+    },
+    {
+      "name": "0.01-1.0-0.001-32-64-256",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.016451625153422356,
+      "peakRSSBytes": 1687552
+    },
+    {
+      "name": "0.01-1.0-0.1-16-64-128",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.461321874987334,
+      "peakRSSBytes": 1867776
+    },
+    {
+      "name": "0.01-1.0-0.1-32-128-128",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 1.6698592500761151,
+      "peakRSSBytes": 1916928
+    },
+    {
+      "name": "0.01-1.0-0.1-32-64-128",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 1.6573767503723502,
+      "peakRSSBytes": 1966080
+    },
+    {
+      "name": "0.01-1.0-0.1-32-64-256",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.01802524970844388,
+      "peakRSSBytes": 1687552
+    },
+    {
+      "name": "0.01-5.0-0.001-16-64-128",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.46299425000324845,
+      "peakRSSBytes": 1884160
+    },
+    {
+      "name": "0.01-5.0-0.001-32-128-128",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 1.636582292150706,
+      "peakRSSBytes": 1933312
+    },
+    {
+      "name": "0.01-5.0-0.001-32-64-128",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 1.6616538329981267,
+      "peakRSSBytes": 1966080
+    },
+    {
+      "name": "0.01-5.0-0.001-32-64-256",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.017255415674299,
+      "peakRSSBytes": 1703936
+    },
+    {
+      "name": "0.01-5.0-0.1-16-64-128",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.469524750020355,
+      "peakRSSBytes": 1884160
+    },
+    {
+      "name": "0.01-5.0-0.1-32-128-128",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 1.6669215839356184,
+      "peakRSSBytes": 1933312
+    },
+    {
+      "name": "0.01-5.0-0.1-32-64-128",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 1.6991039169952273,
+      "peakRSSBytes": 1966080
+    },
+    {
+      "name": "0.01-5.0-0.1-32-64-256",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.017185292206704617,
+      "peakRSSBytes": 1687552
+    },
+    {
+      "name": "1.0-1.0-0.001-16-64-128",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.711941875051707,
+      "peakRSSBytes": 1884160
+    },
+    {
+      "name": "1.0-1.0-0.001-32-128-128",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 1.6700362088158727,
+      "peakRSSBytes": 1900544
+    },
+    {
+      "name": "1.0-1.0-0.001-32-64-128",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 2.5890117497183383,
+      "peakRSSBytes": 1949696
+    },
+    {
+      "name": "1.0-1.0-0.001-32-64-256",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.017878790851682425,
+      "peakRSSBytes": 1703936
+    },
+    {
+      "name": "1.0-1.0-0.1-16-64-128",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.7010248750448227,
+      "peakRSSBytes": 1884160
+    },
+    {
+      "name": "1.0-1.0-0.1-32-128-128",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 1.8448956669308245,
+      "peakRSSBytes": 1933312
+    },
+    {
+      "name": "1.0-1.0-0.1-32-64-128",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 2.552264084108174,
+      "peakRSSBytes": 1949696
+    },
+    {
+      "name": "1.0-1.0-0.1-32-64-256",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.018298457842320204,
+      "peakRSSBytes": 1687552
+    },
+    {
+      "name": "1.0-5.0-0.001-16-64-128",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.7342532919719815,
+      "peakRSSBytes": 1884160
+    },
+    {
+      "name": "1.0-5.0-0.001-32-128-128",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 1.721318416763097,
+      "peakRSSBytes": 1933312
+    },
+    {
+      "name": "1.0-5.0-0.001-32-64-128",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 2.5623838338069618,
+      "peakRSSBytes": 1933312
+    },
+    {
+      "name": "1.0-5.0-0.001-32-64-256",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.017938958946615458,
+      "peakRSSBytes": 1703936
+    },
+    {
+      "name": "1.0-5.0-0.1-16-64-128",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.768775291275233,
+      "peakRSSBytes": 1884160
+    },
+    {
+      "name": "1.0-5.0-0.1-32-128-128",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 1.7005074173212051,
+      "peakRSSBytes": 1900544
+    },
+    {
+      "name": "1.0-5.0-0.1-32-64-128",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 2.562210540752858,
+      "peakRSSBytes": 1949696
+    },
+    {
+      "name": "1.0-5.0-0.1-32-64-256",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.018140249885618687,
+      "peakRSSBytes": 1703936
+    },
+    {
+      "name": "1000.0-1.0-0.001-16-64-128",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 1.2428499162197113,
+      "peakRSSBytes": 1884160
+    },
+    {
+      "name": "1000.0-1.0-0.001-32-128-128",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 1.8197222091257572,
+      "peakRSSBytes": 1933312
+    },
+    {
+      "name": "1000.0-1.0-0.001-32-64-128",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 4.673004833981395,
+      "peakRSSBytes": 1966080
+    },
+    {
+      "name": "1000.0-1.0-0.001-32-64-256",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.019003333058208227,
+      "peakRSSBytes": 1703936
+    },
+    {
+      "name": "1000.0-1.0-0.1-16-64-128",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 1.1532367076724768,
+      "peakRSSBytes": 1884160
+    },
+    {
+      "name": "1000.0-1.0-0.1-32-128-128",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.017801374662667513,
+      "peakRSSBytes": 1703936
+    },
+    {
+      "name": "1000.0-1.0-0.1-32-64-128",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 4.401206457987428,
+      "peakRSSBytes": 1949696
+    },
+    {
+      "name": "1000.0-1.0-0.1-32-64-256",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.021072959061712027,
+      "peakRSSBytes": 1687552
+    },
+    {
+      "name": "1000.0-5.0-0.001-16-64-128",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 1.4022382497787476,
+      "peakRSSBytes": 1900544
+    },
+    {
+      "name": "1000.0-5.0-0.001-32-128-128",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 2.119507917203009,
+      "peakRSSBytes": 1916928
+    },
+    {
+      "name": "1000.0-5.0-0.001-32-64-128",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 4.863750332966447,
+      "peakRSSBytes": 1949696
+    },
+    {
+      "name": "1000.0-5.0-0.001-32-64-256",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.01986899971961975,
+      "peakRSSBytes": 1687552
+    },
+    {
+      "name": "1000.0-5.0-0.1-16-64-128",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.9740188750438392,
+      "peakRSSBytes": 1884160
+    },
+    {
+      "name": "1000.0-5.0-0.1-32-128-128",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 1.8093231250531971,
+      "peakRSSBytes": 1933312
+    },
+    {
+      "name": "1000.0-5.0-0.1-32-64-128",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 3.554636291693896,
+      "peakRSSBytes": 1916928
+    },
+    {
+      "name": "1000.0-5.0-0.1-32-64-256",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.01863033277913928,
+      "peakRSSBytes": 1703936
+    },
+    {
+      "name": "100000.0-1.0-0.001-16-64-128",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 1.3239223752170801,
+      "peakRSSBytes": 1884160
+    },
+    {
+      "name": "100000.0-1.0-0.001-32-128-128",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.01780895795673132,
+      "peakRSSBytes": 1703936
+    },
+    {
+      "name": "100000.0-1.0-0.001-32-64-128",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 5.15229104179889,
+      "peakRSSBytes": 1966080
+    },
+    {
+      "name": "100000.0-1.0-0.001-32-64-256",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.019234625156968832,
+      "peakRSSBytes": 1687552
+    },
+    {
+      "name": "100000.0-1.0-0.1-16-64-128",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 1.0745421252213418,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "100000.0-1.0-0.1-32-128-128",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.020134124904870987,
+      "peakRSSBytes": 1703936
+    },
+    {
+      "name": "100000.0-1.0-0.1-32-64-128",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 3.6224294169805944,
+      "peakRSSBytes": 1949696
+    },
+    {
+      "name": "100000.0-1.0-0.1-32-64-256",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.017894708085805178,
+      "peakRSSBytes": 1687552
+    },
+    {
+      "name": "100000.0-5.0-0.001-16-64-128",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 1.1921594156883657,
+      "peakRSSBytes": 1851392
+    },
+    {
+      "name": "100000.0-5.0-0.001-32-128-128",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 1.7641267501749098,
+      "peakRSSBytes": 1933312
+    },
+    {
+      "name": "100000.0-5.0-0.001-32-64-128",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 4.454344624653459,
+      "peakRSSBytes": 1966080
+    },
+    {
+      "name": "100000.0-5.0-0.001-32-64-256",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.018365874886512756,
+      "peakRSSBytes": 1687552
+    },
+    {
+      "name": "100000.0-5.0-0.1-16-64-128",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.976216709241271,
+      "peakRSSBytes": 1884160
+    },
+    {
+      "name": "100000.0-5.0-0.1-32-128-128",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 1.7444282919168472,
+      "peakRSSBytes": 1933312
+    },
+    {
+      "name": "100000.0-5.0-0.1-32-64-128",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 3.636584124993533,
+      "peakRSSBytes": 1949696
+    },
+    {
+      "name": "100000.0-5.0-0.1-32-64-256",
+      "returnCode": 0,
+      "byteIdentical": true,
+      "elapsedSeconds": 0.02126666670665145,
+      "peakRSSBytes": 1703936
+    }
+  ],
+  "priorSummarySHA256": {
+    "direct-coupled-summary.json": "350aafcbd139f1deeb2ce5ef11bad3b4176f9412253c10584830a62650987425",
+    "direct-spatial-summary.json": "05c32cc8c4aa8acdf755d126228ca248ba1e568134952849579b899d27f91236"
+  },
+  "candidateSourceSHA256": {
+    "slab_direct.rs": "40ff76256693093b5e5eb5a070f2e98817e3ea17e25f82eef8f9b17d45d65a7f",
+    "two_level_transfer.rs": "6d64e497dee44a7814ece734af15f71c5ddecf0f8d96cf83499e77fb5eccc0c2",
+    "slab_escape.rs": "e672a50f60fccf803a761ab86f361af678a17b9949bc11acb770915e4148e4b3",
+    "three_level_transfer.rs": "845618595923e4145347ba642adc054e903072ec73bdcdc93e14d006098c5f66",
+    "slab_mesh.rs": "2b96a8e7209cf5f651248ef7baf90643b2e0de6f86f0e76e9aab4efee0a8df88"
+  },
+  "executableSHA256": "cb6868bc88872c245f012300419213da2234491b85dd0a7e6dd4d65ab9bf9007",
+  "runnerSHA256": "39b918fc143fa9aa6b9b69f01f935d70b4738e796787920483f633a17f6b1f88",
+  "rawManifestSHA256": "f541b3a82fd16d7083dd7494da8b96e95a20b1f676d969b720c3c4a9a5997790",
+  "physicalValidation": false,
+  "appIntegrationAllowed": false
+}
