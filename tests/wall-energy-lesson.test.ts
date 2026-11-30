@@ -28,3 +28,26 @@ test('the existing thermal tutorial explains boundary moments and separates heat
   assert.ok(doc.querySelector(`a[href*="${evidence}"]`));
  }
 });
+
+test('the thermal tutorial distinguishes numerical energy closure from kinetic applicability',t=>{
+ const source=readFileSync('docs/UNDERSTANDING-MASS-SPINNER-03.md','utf8');
+ const tutorial=numberedTutorials.find(item=>item.number==='03')!;
+ const dom=new JSDOM(understandingPage(source,'a'.repeat(40),tutorial));t.after(()=>dom.window.close());
+ const doc=dom.window.document;
+ for(const id of ['rarefied-wall-loss','ballistic-wall-prediction'])assert.equal(doc.getElementById(id)?.tagName,'H3');
+ assert.ok(doc.querySelector('math[aria-label="Collisionless time and fixed Maxwellian comparison"]'));
+ for(const title of ['Check the rarefaction prediction','Check the collisionless prediction']){
+  const answer=[...doc.querySelectorAll('details')].find(item=>item.querySelector('summary')?.textContent===title)!;
+  assert.ok(answer);assert.equal(answer.hasAttribute('open'),false);
+ }
+ const answer=[...doc.querySelectorAll('details')].find(item=>item.querySelector('summary')?.textContent==='Check the collisionless prediction')!;
+ const rows=answer.querySelectorAll('tbody tr');
+ const box=Number.parseFloat(rows[1]!.children[1]!.textContent!)/100;
+ assert.ok(Math.abs(box-Math.exp(-(2+2/(20/3))*2/Math.sqrt(2*Math.PI)))<5e-7);
+ assert.equal(Number.parseFloat(rows[0]!.children[1]!.textContent!),8.4339);
+ for(const phrase of ['increases by a factor of 100','not a measured separator state','not yet coupled to the live thermal controls',
+  'does not establish independent learner mastery','same initial loss slope'])assert.ok(doc.body.textContent?.includes(phrase),phrase);
+ for(const evidence of ['graduate-wall-operating-20261130','graduate-ballistic-wall-20261130','jpfr2006_07-217.pdf','1.556019.pdf']){
+  assert.ok(doc.querySelector(`a[href*="${evidence}"]`));
+ }
+});
