@@ -1,4 +1,4 @@
-//! Closed collision equilibrium with a maintained Maxwellian electron bath.
+//! Conditional population equilibrium with a maintained Maxwellian electron bath.
 use std::{
     collections::BTreeMap,
     io::{self, Read},
@@ -103,17 +103,82 @@ fn generator(
     Ok((q, scale))
 }
 
+fn radiation_generator(
+    mut q: Vec<Vec<f64>>,
+    collision_scale: f64,
+    density: f64,
+    levels: &[(f64, f64)],
+    radiation: &[(usize, usize, f64)],
+) -> Result<(Vec<Vec<f64>>, f64), String> {
+    if !density.is_finite() || density <= 0. {
+        return Err("Require positive finite electron density.".into());
+    }
+    let collision_frequency = collision_scale * density;
+    if !collision_frequency.is_finite() || collision_frequency <= 0. {
+        return Err("Unrepresentable collision frequency.".into());
+    }
+    for row in &mut q {
+        for value in row {
+            *value *= collision_frequency;
+        }
+    }
+    let mut seen = std::collections::BTreeSet::new();
+    for &(upper, lower, rate) in radiation {
+        if upper >= levels.len()
+            || lower >= levels.len()
+            || upper <= lower
+            || levels[upper].1 <= levels[lower].1
+            || !rate.is_finite()
+            || rate < 0.
+            || !seen.insert((upper, lower))
+        {
+            return Err("Invalid or duplicated radiation record.".into());
+        }
+        q[lower][upper] += rate;
+        q[upper][upper] -= rate;
+    }
+    let scale = (0..q.len()).map(|i| -q[i][i]).fold(0., f64::max);
+    if !scale.is_finite() || scale <= 0. || q.iter().flatten().any(|x| !x.is_finite()) {
+        return Err("Unrepresentable total transition frequency.".into());
+    }
+    for row in &mut q {
+        for value in row {
+            *value /= scale;
+        }
+    }
+    Ok((q, scale))
+}
+
 fn main() -> Result<(), String> {
     let mut text = String::new();
     io::stdin()
         .read_to_string(&mut text)
         .map_err(|e| e.to_string())?;
     let mut temperature = None;
+    let mut density = None;
+    let mut radiation = Vec::new();
     let mut levels = BTreeMap::new();
     let mut pairs = Vec::new();
     for line in text.lines() {
         let f: Vec<_> = line.split_whitespace().collect();
         match f.as_slice() {
+            ["N", value] => {
+                if density.is_some() {
+                    return Err("Duplicate electron density.".into());
+                }
+                density = Some(
+                    value
+                        .parse::<f64>()
+                        .map_err(|_| "Invalid electron density.")?,
+                );
+            }
+            ["A", upper, lower, value] => radiation.push((
+                upper.parse::<usize>().map_err(|_| "Invalid upper index.")?,
+                lower.parse::<usize>().map_err(|_| "Invalid lower index.")?,
+                value
+                    .parse::<f64>()
+                    .map_err(|_| "Invalid radiation frequency.")?,
+            )),
             ["T", value] => {
                 if temperature.is_some() {
                     return Err("Duplicate temperature.".into());
@@ -150,6 +215,14 @@ fn main() -> Result<(), String> {
     }
     let levels: Vec<_> = levels.into_values().collect();
     let (q, scale) = generator(temperature.ok_or("Missing temperature.")?, &levels, &pairs)?;
+    let (q, scale) = if let Some(density) = density {
+        radiation_generator(q, scale, density, &levels, &radiation)?
+    } else {
+        if !radiation.is_empty() {
+            return Err("Radiation requires electron density.".into());
+        }
+        (q, scale)
+    };
     let p = stationary(q.clone())?;
     let conservation = (0..q.len())
         .map(|j| q.iter().map(|row| row[j]).sum::<f64>().abs())
@@ -158,7 +231,11 @@ fn main() -> Result<(), String> {
         .iter()
         .map(|row| row.iter().zip(&p).map(|(a, b)| a * b).sum::<f64>().abs())
         .fold(0., f64::max);
-    println!("scale_m3_s,column_sum_residual,stationary_residual");
+    if density.is_some() {
+        println!("scale_s_minus1,column_sum_residual,stationary_residual");
+    } else {
+        println!("scale_m3_s,column_sum_residual,stationary_residual");
+    }
     println!("{scale:.17e},{conservation:.17e},{residual:.17e}");
     println!("level,population");
     for (i, value) in p.iter().enumerate() {

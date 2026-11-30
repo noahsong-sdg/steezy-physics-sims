@@ -150,3 +150,7 @@ Absolute rates, radiation, open charge inventory, discharge applicability, and a
 
 The [absolute population rate conversion](../reviews/graduate-lithium-inelastic-source-20261130/ABSOLUTE-RATE-RESULTS.md) passes six synthetic integral comparisons.
 This verifies the conversion scale within its rounded coefficient budget, not the physical accuracy of lithium rates.
+
+The [conditional photon-escape population study](../reviews/graduate-lithium-inelastic-source-20261130/RADIATION-RESULTS.md) passes 25 temperature-density cases.
+Independent population and energy ledgers agree; five collision-only outputs remain byte-identical.
+Opacity, ionization, recombination, electron-energy feedback, applicable rate accuracy, and app admission remain open.

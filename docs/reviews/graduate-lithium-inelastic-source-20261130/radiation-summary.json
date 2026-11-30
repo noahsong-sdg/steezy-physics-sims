@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "cases": 25,
+  "level_count": 9,
+  "pair_count": 36,
+  "source_sha256": "ab476d2df05c674c1369d25b09901963f16c6fe026b8baa44c1318a12203ec0a",
+  "maximum_errors": {
+    "population_error": 3.3306690738754696e-16,
+    "normalization_error": 2.220446049250313e-16,
+    "energy_error": 5.007876084043115e-16,
+    "column_error": 2.776158954955442e-16,
+    "stationary_error": 2.7755575615628914e-17,
+    "scale_error": 4.421488057297704e-16
+  },
+  "physical_validation": false,
+  "app_integration_allowed": false,
+  "private_results_sha256": "dff7f750c8ce424127d6c94f02019b2acbfa3f2a04767d62b611225864acfdf8",
+  "script_sha256": "8aa12ef96ca475240ef8ded67dc87122f0b2d357c83d77f0588036f034713c72",
+  "executable_sha256": "143d9c8c9c767aaabfc32f4d36e3c4b0b39dced3db282abad3bcd8326d2463be"
+}
