@@ -43,3 +43,5 @@ The first web build rejected the stale particle binary after the contact source 
 The first binary rebuild could not find Rust on the default PATH.
 Rebuilding with `/Users/noahs/.cargo/bin` on PATH passed.
 The source-identity guard remained enabled. Both failed logs remain in the output directory.
+
+Retained logs have trailing whitespace removed. Their diagnostic text and results are unchanged.
