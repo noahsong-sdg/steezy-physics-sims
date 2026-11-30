@@ -16,6 +16,95 @@ The app shows the recorded copper and stainless steel cases in Target → Refere
 - A KV beam-envelope screen includes space charge, emittance, solenoid focusing, apertures and charge-exchange attenuation. It does not yet replace the target source footprint.
 - Native OpenMC assembly scenarios include holder, electrodes, coolant, vessel and shielding. They calculate component heating, damage-energy tallies, leakage and void-annulus dose. These are assumed CSG layouts, not measured hardware CAD.
 
+## Study: derive the solid–coolant balance
+
+Use this study with [S-02](requirements/studies/S-02-TARGET.md).
+The equations below describe the implemented constant-property scenario.
+They do not establish the actual channel geometry or material properties.
+
+### Start with conservation
+
+A solid cell has heat capacity $C_i=\rho_i c_i V_i$, in J/K.
+Integrate the heat equation over that cell:
+
+$$C_i\frac{dT_i}{dt}=P_i+\sum_j G_{ij}(T_j-T_i).$$
+
+Here, $P_i$ is deposited power in W, and $G_{ij}$ is thermal conductance in W/K.
+Each internal link contributes equal and opposite power to its two cells.
+Summing all cell equations therefore cancels internal heat transfer.
+This cancellation is the basis of the energy-ledger test.
+
+For adjacent depth cells, Fourier conduction gives:
+
+$$G_{ij}=\frac{A}{\Delta z_i/(2k_i)+R_c''+\Delta z_j/(2k_j)}.$$
+
+Use the contact resistance $R_c''$, in m² K/W, only at the film–backing interface.
+The two half-cell resistances remain present even when contact resistance is zero.
+For adjacent radial cells, the implemented conductance is $2\pi r_f\Delta z\,k/\Delta r_c$.
+Here, $r_f$ is the face radius and $\Delta r_c$ is the distance between cell centres.
+
+### Add coolant storage and transport
+
+For coolant cell $j$, use heat capacity $C_{c,j}=\rho_c A_c\Delta x\,c_p$:
+
+$$C_{c,j}\frac{dT_{c,j}}{dt}=\dot m c_p(T_{c,j-1}-T_{c,j})+\sum_iG_{ic,j}(T_i-T_{c,j}).$$
+
+The first coolant cell receives the prescribed inlet temperature.
+The first term moves enthalpy downstream; it does not create heat.
+The wall-link resistance includes the solid half-cell resistance and the convection resistance $1/h$.
+The current model shares each backing-ring area equally among coolant cells.
+This is an assumed channel-to-wall mapping, not resolved channel routing.
+
+Sum the solid and coolant equations:
+
+$$\frac{dU}{dt}=P_{\rm deposited}-\dot m c_p(T_{\rm outlet}-T_{\rm inlet}).$$
+
+The implementation records pump electricity separately.
+It does not add that electricity to the target heat source.
+The transient outlet heat rate need not equal deposited power because the assembly stores energy.
+
+### Relate flow to heat transfer and pump demand
+
+Use $A_c=\pi D^2/4$, $u=\dot m/(\rho_c A_c)$, $Re=\rho_c uD/\mu$, and $Pr=c_p\mu/k_c$.
+The implemented correlation supplies Nusselt number $Nu$, then $h=Nu\,k_c/D$.
+For admitted fully developed laminar flow, the model uses $Nu=4.36$ and Darcy friction factor $f=64/Re$.
+For admitted turbulent flow, it uses the Gnielinski relation in `coolant.py`.
+A correlation is an empirical closure, not a consequence of conservation alone.
+
+Pressure loss and pump electricity follow:
+
+$$\Delta p=f\frac{L}{D}\frac{\rho_c u^2}{2},\qquad P_{\rm pump}=\frac{\Delta p\,\dot m}{\rho_c\eta}.$$
+
+The implementation rejects transition flow, unsupported turbulent parameters, and insufficient development length.
+Its zero-flow case sets wall heat transfer to zero as an adiabatic bound.
+It does not model natural convection, boiling, or a stationary coolant heat-transfer coefficient.
+A declared coolant temperature limit does not calculate critical heat flux or a pressure-dependent boiling margin.
+
+### Predict, derive, and diagnose
+
+1. Predict the outlet temperature rise at steady state for a fixed deposited power and doubled mass flow.
+2. Derive why equal and opposite wall-link terms are necessary for the combined energy balance.
+3. Explain why finer solid cells cannot correct an incorrect channel-to-wall mapping.
+4. Predict the effect of larger contact resistance on film temperature and steady outlet heat rate.
+5. Identify which measurements would test the predicted peak film temperature.
+
+Check your reasoning before reading the answers.
+
+<details>
+<summary>Reasoning checks</summary>
+
+1. With unchanged heat capture and constant $c_p$, the steady outlet rise halves. Peak solid temperature also depends on $h$.
+2. An unmatched wall term creates or removes energy when the solid and coolant equations are summed.
+3. Refinement reduces discretization error within the assumed geometry. It does not supply missing geometry.
+4. Film temperature generally rises. At steady state, unchanged captured power still leaves through the outlet if no other loss exists.
+5. Required inputs include deposited power, footprint, film properties, contact resistance, coolant conditions, and the actual channel mapping.
+
+</details>
+
+Trace the implementation in `scientific/reactor-engineering/thermal.py`, `coolant.py`, and `scientific/rust-engineering/src/thermal.rs`.
+Run the analytic and conservation checks before interpreting a conditional operating margin.
+Actual learner answers and independent review remain separate acceptance evidence.
+
 ## Retained evidence
 
 Both `output/engineering-copper-v2/summary.json` and `output/engineering-steel-v2/summary.json` pass the declared 0.05 K radial/time refinement gate. Peak temperatures are 310.604 K and 317.070 K. Sampled elastic stress peaks are 14.877 MPa and 46.640 MPa. These numbers depend on assumed film elasticity, support and channel routing. They are not allowable loads or proof of hardware success.
