@@ -1,4 +1,7 @@
 //! Synthetic three-level populations coupled to nonoverlapping slab lines.
+#[cfg(analytic_jacobian)]
+#[path = "three_level_jacobian.rs"]
+mod jacobian;
 #[allow(dead_code)]
 mod slab_direct;
 mod slab_mesh;
@@ -176,19 +179,26 @@ impl Model {
             if iteration == 60 {
                 return Err(format!("Newton iteration limit; residual {maximum}"));
             }
+            #[cfg(not(analytic_jacobian))]
             let size = y.len();
-            let mut jacobian = vec![vec![0.; size]; size];
-            for k in 0..size {
-                let mut plus = y.clone();
-                let mut minus = y.clone();
-                plus[k] += 1e-4;
-                minus[k] -= 1e-4;
-                let rp = self.evaluate(&plus)?.residual;
-                let rm = self.evaluate(&minus)?.residual;
-                for i in 0..size {
-                    jacobian[i][k] = (rp[i] - rm[i]) / 2e-4;
+            #[cfg(not(analytic_jacobian))]
+            let jacobian = {
+                let mut jacobian = vec![vec![0.; size]; size];
+                for k in 0..size {
+                    let mut plus = y.clone();
+                    let mut minus = y.clone();
+                    plus[k] += 1e-4;
+                    minus[k] -= 1e-4;
+                    let rp = self.evaluate(&plus)?.residual;
+                    let rm = self.evaluate(&minus)?.residual;
+                    for i in 0..size {
+                        jacobian[i][k] = (rp[i] - rm[i]) / 2e-4;
+                    }
                 }
-            }
+                jacobian
+            };
+            #[cfg(analytic_jacobian)]
+            let jacobian = self.analytic_jacobian(&y)?.1;
             let step = linear(jacobian, state.residual.iter().map(|r| -r).collect())?;
             let norm = state.residual.iter().map(|r| r * r).sum::<f64>();
             let mut accepted = None;

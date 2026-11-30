@@ -69,3 +69,25 @@ The candidate remains separate until these comparisons finish.
 An accepted Jacobian changes numerical cost, not physical validation.
 It does not supply real atomic rates, measured geometry, or a discharge energy closure.
 No result from this protocol permits quantitative app radiation-loss integration.
+
+## Retained derivative failure and follow-up protocol
+
+The initial central-difference comparison fails the original 1e-7 criterion.
+Maximum differences at steps 1e-4, 5e-5, 2.5e-5, and 1.25e-5 are:
+7.32795752e-7, 1.83219118e-7, 4.58052876e-8, and 1.15459100e-8.
+The approximately fourfold reductions indicate the leading quadratic truncation error of the reference difference.
+This is evidence about the comparison method, not permission to mark the original gate passed.
+Exact candidate sources and both failed logs remain in:
+`/Users/noahs/Developer/plasma-private-data/three-level-jacobian-derivative-initial-20261130`.
+Its manifest records each retained file identity.
+
+Before the follow-up comparison, declare a fourth-order extrapolated reference:
+D4(h) = [4 D2(h/2)-D2(h)]/3.
+Here D2 is the original central residual difference.
+This removes its leading quadratic error without changing the analytic candidate.
+Use both h=1e-4 and h=5e-5, every original state, and every Jacobian element.
+Require absolute error <=1e-9, a tighter bound than the original comparison.
+Retain raw central differences and their original failures in the diagnostic output.
+Keep residual and population checks unchanged.
+The original gate remains failed; report this follow-up as separate evidence.
+Do not begin coupled acceptance unless the follow-up passes.

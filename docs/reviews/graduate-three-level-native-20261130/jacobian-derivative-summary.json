@@ -1,0 +1,19 @@
+{
+  "initialRawDirectory": "/Users/noahs/Developer/plasma-private-data/three-level-jacobian-derivative-initial-20261130",
+  "initialGatePassed": false,
+  "rawCentralMaximumByStep": [
+    7.327957520786299e-07,
+    1.8321911809948688e-07,
+    4.580528756292779e-08,
+    1.1545910005850146e-08
+  ],
+  "followupRawDirectory": "/Users/noahs/Developer/plasma-private-data/three-level-jacobian-derivative-followup-20261130",
+  "followupRawManifestSHA256": "0cb0361b2fd14af7055b2873ee19a2aeed1aef5b3364376bb5bfa0429891dff6",
+  "followupGatePassed": true,
+  "maximumExtrapolatedAbsoluteDifference": 5.872280439689348e-11,
+  "extrapolatedAbsoluteLimit": 1e-09,
+  "originalFailingCentralComparisons": 268,
+  "passingRustTests": 40,
+  "physicalValidation": false,
+  "appIntegrationAllowed": false
+}
