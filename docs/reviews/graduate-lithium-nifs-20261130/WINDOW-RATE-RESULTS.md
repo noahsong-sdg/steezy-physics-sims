@@ -31,3 +31,18 @@ The separate solver replay continues during this small calculation; no timing co
 The two existing raw-source and stale-CSV rejection tests also pass.
 Both repository typechecks, build, site check, and diff checks pass.
 The existing bundle-size warning remains.
+
+## Independent persisted-result verification
+
+The separate `verify_excitation_window_rates.py` passes against all retained results.
+It verifies thirty source windows and 120 source-method integrals.
+For linear interpolation, it uses exact exponential segment integrals rather than the runner's numerical quadrature.
+For log-energy interpolation, it uses separate adaptive segment integration.
+All results meet the original relative 1e-9 or absolute 1e-30 m³/s comparison limit.
+It also checks source identities, the original archive manifest, saved ratios, protocol identity, case order, and persisted counters.
+
+All three current rate tests pass.
+The added test checks independent integration and rejects a stale persisted count and a false physical-validation claim before artifact access.
+Verification code, updated tests, source helper, and library versions have a separate private verification manifest.
+The original result manifest and archived original tests remain unchanged.
+This verification does not bound missing contributions or establish complete rates.

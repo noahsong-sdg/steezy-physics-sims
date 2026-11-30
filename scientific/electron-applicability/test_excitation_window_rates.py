@@ -1,8 +1,12 @@
 """Check Maxwellian normalization, clipped support, and quadrature consistency."""
 import unittest
+import json
+from pathlib import Path
+import tempfile
 import numpy as np
 from scipy.constants import elementary_charge,electron_mass
 from check_excitation_window_rates import rate,close
+from verify_excitation_window_rates import integral,verify
 
 
 class WindowRates(unittest.TestCase):
@@ -26,6 +30,21 @@ class WindowRates(unittest.TestCase):
             with self.assertRaises(ValueError):rate(coarse,t,a,b)
         for table in ([[1.,-1.],[2.,1.]],[[2.,1.],[1.,1.]],[[1.,1.],[np.nan,1.]]):
             with self.assertRaises(ValueError):rate(table,1.,1.,2.)
+
+
+    def test_independent_integrals_and_stale_summary_rejection(self):
+        table=np.array([[1.,2e-20],[3.,5e-20],[15.,8e-20]])
+        for logarithmic in (False,True):
+            for temperature in (.5,20.):
+                self.assertTrue(close(integral(table,temperature,1.5,12.,logarithmic),
+                    rate(table,temperature,1.5,12.,logarithmic=logarithmic)))
+        for count,physical in ((29,False),(30,True)):
+            with self.subTest(count=count,physical=physical), tempfile.TemporaryDirectory() as directory:
+                base=Path(directory); summary=base/'summary.json'
+                summary.write_text(json.dumps(dict(caseCount=count,passingNumericalChecks=count,
+                    completeRates=False,sourcesMerged=False,physicalValidation=physical,appIntegrationAllowed=False)))
+                with self.assertRaises(AssertionError):
+                    verify(summary,base/'missing-private',base/'missing-ccc',base/'missing-nifs')
 
 
 if __name__=='__main__':
