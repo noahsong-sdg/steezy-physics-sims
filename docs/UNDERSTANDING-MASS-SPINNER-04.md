@@ -80,6 +80,101 @@ For continuous operation, report purity, recovery, and throughput over the same 
 An average batch yield divided by run duration is not evidence of sustained continuous production.
 A constant vessel inventory requires balanced total inflow and outflow. Each species must also balance at steady state.
 
+### Test useful output when the wall captures gas
+
+Purity describes composition. It does not show how much useful material leaves through the product outlet.
+The following calculation combines radial transport, finite removal regions, and irreversible wall capture.
+It uses prescribed inputs, not measured Marathon outlet or surface properties.
+
+**Predict before opening the results:** Can wall capture slightly increase product purity while reducing useful light-product flow?
+Would a purity increase alone justify the design?
+
+1. Write one gas inventory account for each isotope i.
+2. Add a separate wall inventory account.
+3. At steady gas inventory, set the gas accumulation term to zero.
+
+```math-static
+\begin{aligned}
+\frac{dN_{g,i}}{dt}&=F_i-P_i-T_i-C_i,\\
+\frac{dN_{w,i}}{dt}&=C_i,\\
+F_i&=P_i+T_i+C_i\quad\text{(steady gas)}.
+\end{aligned}
+```
+
+F, P, T, and C are feed, product, tails, and capture rates in atoms/s.
+The gas and captured wall inventories count atoms.
+The wall account assumes permanent capture without return or saturation.
+Steady gas does not imply steady wall inventory.
+
+```math-static
+\begin{aligned}
+x_P&=\frac{P_\ell}{P_\ell+P_h},\\
+\eta_\ell&=\frac{P_\ell}{F_\ell},\\
+P&=P_\ell+P_h,\\
+\overline{t}_{g}&=\frac{N_g}{F_\ell+F_h}.
+\end{aligned}
+```
+
+Subscripts ℓ and h identify light and heavy species.
+Product purity is xₚ; steady light recovery is ηℓ; product throughput is P.
+Mean gas residence time is total gas inventory divided by total feed rate at steady operation.
+The earlier startup example uses available initial atoms plus incoming atoms instead of this steady-flow denominator.
+
+<details><summary>Show the retained wall-capture results</summary>
+
+This scenario uses 500 K, 8500 rad/s, diffusivity 0.02 square metres per second, and 7.59% light species in the feed.
+The nominal removal parameter is 0.5 s.
+Each removal region occupies one eighth of cylinder volume at its respective inner or outer edge.
+Width is a volume fraction, not a radius fraction or physical aperture area.
+Capture strength is kappa times the nominal removal parameter; kappa is a prescribed boundary-transfer coefficient.
+
+| Quantity | Zero capture → capture strength 1 |
+|---|---|
+| Light-product purity | 8.0449% → 8.0805% |
+| Steady light recovery | 33.5076% → 18.5219% |
+| Product rate | 0.632259 → 0.347952 initial inventories/s |
+| Gas inventory | 1.00346 → 0.457902 initial inventories |
+| Captured fraction of total feed | 0% → 55.5775% |
+
+At capture strength 10, purity falls to 7.9577% and light recovery falls to 10.2929%.
+Purity therefore does not increase monotonically with capture in this scenario.
+The calculation does not predict kilograms per day because physical inventory remains unspecified.
+
+</details>
+
+**Calculate:** For the zero-capture case, multiply gas inventory 1.00346 by nominal parameter 0.5 s.
+Does the actual mean gas residence time equal the nominal parameter exactly?
+Then calculate the percentage reduction in light recovery when capture strength increases from zero to one.
+Keep feed fixed for this comparison.
+
+<details><summary>Check the wall-capture interpretation</summary>
+
+Mean gas residence time is approximately 0.50173 s, not exactly 0.5 s.
+The removal parameter sets a coefficient; the transport solution determines inventory and actual residence time.
+Light recovery decreases by approximately 44.7% relative to the zero-capture case.
+This is a decrease of about 15 percentage points, which is a different quantity.
+At fixed light feed, the useful light-product rate falls by the same relative amount.
+A small purity increase therefore does not establish improved useful output.
+
+Equal inner and outer collection volumes do not imply equal recovery, even without rotation.
+Cylindrical diffusion has a radial geometry factor; inner and outer regions are not interchangeable.
+Zero rotation must preserve feed composition when species transport coefficients are equal.
+It does not generally require half the feed to leave through each localized outlet.
+
+</details>
+
+### Check the evidence before choosing a design
+
+The [wall-capture study](reviews/graduate-outlet-wall-20261130/README.md) records all 108 cases, numerical criteria, and retained failures.
+The [finite-region continuum comparison](reviews/graduate-outlet-continuum-20261130/README.md) checks a separate numerical method and explains the radial-geometry control.
+These are project numerical studies, not published device measurements.
+For published separation principles and practical limits, read [Zweben, Gueroult and Fisch, Sections II C, III and IV](https://w3.pppl.gov/~fisch/fischpapers/2018/Zweben_PMF_POP18.pdf).
+That review does not validate our outlet geometry, wall coefficients, or Marathon performance.
+
+Before a design decision, obtain applicable feed and outlet geometry, surface capture and return data, physical inventory, and measured product flow and composition.
+Check numerical convergence and compare an operating condition that was not used to fit the inputs.
+The live closed-vessel collection plot remains an inventory-cut model; it does not run this offline extraction calculation.
+
 ## Why can collection slow rotation?
 
 **Predict first:** Keep applied torque constant. Supply nonrotating feed and collect rotating gas faster.
