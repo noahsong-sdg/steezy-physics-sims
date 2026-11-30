@@ -108,3 +108,7 @@ Desktop and phone checks pass. This supports part of S-01 G-02/G-10; physical ap
 The [reversible surface inventory reference](../reviews/graduate-surface-inventory-20261129/README.md) closes a separate uniform gas/surface/outlet atom account.
 Its 144-case refinement and independent matrix-exponential comparisons pass declared numerical gates.
 Rates remain mathematical sensitivity inputs. Spatial, momentum, thermal, material-data, and experimental surface requirements remain open.
+
+The [radial surface reference](../reviews/graduate-radial-surface-20261129/README.md) adds an isotope surface inventory to the outer radial cell.
+All 90 conditional cases pass declared conservation, spatial/time refinement, and independent continuous-time checks.
+The original reflecting campaign remains byte-identical. Physical surface rates, actual outlet geometry, and surface momentum/energy coupling remain open.
