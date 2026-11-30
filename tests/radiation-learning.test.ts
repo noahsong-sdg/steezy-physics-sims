@@ -54,3 +54,19 @@ test('solver lesson separates optimizer termination from physical balance',t=>{
  const evidence=[...doc.querySelectorAll('a')].find(a=>a.textContent==='bounded three-level reference');
  assert.ok(evidence?.getAttribute('href')?.includes('graduate-three-level-reference-20261130'));
 });
+
+test('agreement lesson distinguishes shared discretization error and local cancellation',t=>{
+ const source=readFileSync('docs/UNDERSTANDING-MASS-SPINNER-03.md','utf8');
+ const dom=new JSDOM(understandingPage(source,'38c4fcf292b9791073311a2fd1ad3f48070a44d1',numberedTutorials.find(p=>p.number==='03')!));
+ t.after(()=>dom.window.close());
+ const doc=dom.window.document;
+ const answer=[...doc.querySelectorAll('details')].find(d=>d.querySelector('summary')?.textContent==='Check the agreement answers');
+ assert.ok(answer);
+ assert.equal(answer.open,false);
+ assert.match(answer.textContent!,/share the same discretization error/);
+ assert.match(answer.textContent!,/8.83% spatial change still fails the 0.1% limit/);
+ assert.match(answer.textContent!,/absolute change is 0.002/);
+ assert.ok(source.indexOf('Predict before reading the agreement answers')<source.indexOf('Check the agreement answers'));
+ const evidence=[...doc.querySelectorAll('a')].find(a=>a.textContent==='coupled multilevel mesh study');
+ assert.ok(evidence?.getAttribute('href')?.includes('graduate-three-level-native-20261130'));
+});
