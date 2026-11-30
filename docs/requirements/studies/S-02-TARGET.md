@@ -113,3 +113,14 @@ This test changes film deposition resolution together with film thermal resoluti
 It therefore does not isolate deposition quadrature from solid conduction within the film.
 It also does not refine the adaptive source integrator tolerance or validate its material assumptions.
 Structural convergence and independent prompt nuclear transport remain separate requirements.
+
+### Declared coolant extension
+
+The copper 4/8/16 sequence fails: its final difference is 0.0738377 K.
+Retain this failed campaign unchanged.
+After both backings complete, add one fresh 32-cell coolant case per backing in `output/graduate-target-coolant-20261129`.
+Compare the retained 8- and 16-cell histories with that new case, at their common retained times.
+Keep all source, solid, and timestep settings unchanged.
+Require a decreasing final difference below the same 0.05 K criterion.
+Verify retained thermal hashes before reuse, and run an independent energy audit for each new case.
+This is a declared follow-up prompted by a failed numerical criterion, not a changed acceptance threshold.
