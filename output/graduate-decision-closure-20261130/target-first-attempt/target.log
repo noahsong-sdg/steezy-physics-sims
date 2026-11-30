@@ -1,0 +1,13 @@
+copper baseline 32 peak K 398.0740292740769
+copper baseline 64 peak K 398.1728321583576
+Traceback (most recent call last):
+  File "/Users/noahs/Developer/mass-spinner/scientific/reactor-engineering/joint_operating.py", line 74, in <module>
+    if __name__=='__main__': main()
+                             ~~~~^^
+  File "/Users/noahs/Developer/mass-spinner/scientific/reactor-engineering/joint_operating.py", line 50, in main
+    response=solve(run,case,retain_fields=False)
+  File "/Users/noahs/Developer/mass-spinner/scientific/reactor-engineering/thermal.py", line 113, in solve
+    operating=tube_flow(coolant,coolant['massFlowKgS'])
+  File "/Users/noahs/Developer/mass-spinner/scientific/reactor-engineering/coolant.py", line 32, in tube_flow
+    raise ValueError('Flow lies outside the admitted laminar/turbulent correlation domains.')
+ValueError: Flow lies outside the admitted laminar/turbulent correlation domains.
