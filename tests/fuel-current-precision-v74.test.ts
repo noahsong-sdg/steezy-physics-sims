@@ -17,3 +17,20 @@ test('precision cannot relax the established acceptance or demand subroundoff so
  for(const tolerance of [0,-1,Number.EPSILON,1e-10,Infinity,NaN])
   assert.throws(()=>createFuelCurrentSolver(setup,tolerance),RangeError);
 });
+test('explicit precision resolves rotating annulus open-circuit cancellation',()=>{
+ const nr=16,ri=.036,ro=.12,length=.8,b=.05,omega=10000;
+ const beta=1.602176634e-19*b/(9.1093837139e-31*1e10);
+ const voltage=-omega*b*(ro*ro-ri*ri)/2;
+ const annulus:FuelCurrentSetup={
+  radialEdgesM:Array.from({length:nr+1},(_,i)=>ri+(ro-ri)*i/nr),
+  axialEdgesM:[0,length/2,length],sigmaPerpSM:Array(nr*2).fill(10/(1+beta*beta)),
+  sigmaParallelSM:Array(nr*2).fill(10),magneticT:b,
+  innerVoltageV:[voltage,voltage],outerVoltageV:[0,0],
+  lowerVoltageV:Array(nr).fill(null),upperVoltageV:Array(nr).fill(null),
+ };
+ const result=createFuelCurrentSolver(annulus,2e-13)(Array(nr*2).fill(omega));
+ assert.ok(Math.abs(result.boundaryCurrentsA[1]+result.boundaryCurrentsA[3])<1e-10);
+ assert.ok(Math.abs(result.electrodePowerW)<1e-9);
+ assert.ok(Math.abs(result.mechanicalW)<1e-9);
+ assert.ok(result.jouleW<1e-9);
+});
