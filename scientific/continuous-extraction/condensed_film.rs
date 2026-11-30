@@ -1,9 +1,9 @@
 //! Conditional bound sites and condensed storage with supply-limited film release.
 #[derive(Clone,Copy,Debug)]
-struct State {gas:f64,bound:f64,film:f64,collected:f64}
+pub(crate) struct State {pub(crate) gas:f64,pub(crate) bound:f64,pub(crate) film:f64,pub(crate) collected:f64}
 #[derive(Clone,Copy)]
-struct Rates {feed:f64,outlet:f64,a:f64,d:f64,capacity:f64,evap:f64}
-fn step(old:State,r:Rates,dt:f64)->Result<State,String> {
+pub(crate) struct Rates {pub(crate) feed:f64,pub(crate) outlet:f64,pub(crate) a:f64,pub(crate) d:f64,pub(crate) capacity:f64,pub(crate) evap:f64}
+pub(crate) fn step(old:State,r:Rates,dt:f64)->Result<State,String> {
     if [old.gas,old.bound,old.film,old.collected,r.feed,r.outlet,r.a,r.d,r.evap].iter().any(|x|!x.is_finite()||*x<0.0)
         ||!r.capacity.is_finite()||r.capacity<=0.0||old.bound>r.capacity||!dt.is_finite()||dt<=0.0 {
         return Err("Inputs are outside their finite inventory, coverage, and rate domains.".into());

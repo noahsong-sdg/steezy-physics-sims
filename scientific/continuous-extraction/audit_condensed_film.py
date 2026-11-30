@@ -38,11 +38,12 @@ def load(path):
     return rows
 
 
-def continuous(a, d, capacity, evap, initial_film, tolerance):
+def trajectory(a, d, capacity, evap, initial_film, tolerance):
     state = np.array([1., 0., initial_film, 0.])
     time = 0.
     wet = initial_film > 0 or evap == 0
     events = []
+    segments = []
     for _ in range(12):
         def rhs(t, y):
             gas, bound, film, collected = y
@@ -64,25 +65,35 @@ def continuous(a, d, capacity, evap, initial_film, tolerance):
         assert np.min(samples) >= -1e-9
         assert np.max(samples[1]) <= capacity + 1e-9
         assert np.max(np.abs(samples.sum(axis=0) - (1 + initial_film + sample_times))) < 1e-8
+        segments.append((time, float(solution.t[-1]), solution.sol, wet))
         state = solution.y[:, -1]
         if solution.status != 1:
-            return state, events
+            return state, events, segments
         next_time = float(solution.t_events[0][0])
         assert next_time > time or time == 0, ('Repeated zero-length event.', a, d, capacity, evap, initial_film, wet, events, state.tolist())
         events.append({'time_over_tau': next_time, 'transition': 'depletion' if wet else 'growth'})
         if next_time == 5:
-            return state, events
+            return state, events, segments
         derivative = np.array(rhs(next_time, state))
         if np.all(derivative[:3] == 0):
             # At an exact autonomous equilibrium, only the collection accumulator changes.
+            start = state.copy()
+            def stationary(t, start=start, derivative=derivative, origin=next_time):
+                return start + (t-origin)*derivative
+            segments.append((next_time, 5., stationary, wet))
             state[3] += (5 - next_time) * derivative[3]
             events.append({'time_over_tau': next_time, 'transition': 'stationary_finish'})
-            return state, events
+            return state, events, segments
         # At a located phase boundary, film is exactly zero. No trajectory is clipped after a step.
         state[2] = 0.
         time = next_time
         wet = not wet
     raise AssertionError('Too many dry/wet transitions.')
+
+
+def continuous(a, d, capacity, evap, initial_film, tolerance):
+    state, events, _ = trajectory(a, d, capacity, evap, initial_film, tolerance)
+    return state, events
 
 
 def audit():

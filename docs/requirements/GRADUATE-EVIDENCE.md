@@ -124,3 +124,7 @@ The first failed refinement record is retained. Condensed-film growth, physical 
 The [condensed-film reference](../reviews/graduate-condensed-film-20261130/README.md) retains distinct gas, bound-site, film, and collected inventories.
 All 432 conditional cases pass conservation, time refinement, and independent event-driven integration checks.
 The release constraint handles empty film without post-step clipping. Physical growth/rate laws and surface momentum/energy coupling remain open.
+
+The [isothermal surface momentum/energy reference](../reviews/graduate-surface-ledgers-20261130/README.md) retains explicit capture torque and six separate physical energy accounts.
+All 432 cases pass declared ledger, independent-speed/flow, time-refinement, and numerical-dissipation gates.
+Particle outputs remain exact. Local half-range wall moments, thermodynamic rate consistency, physical energies, and temperature evolution remain open.
