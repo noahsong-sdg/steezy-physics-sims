@@ -4,8 +4,6 @@ import {mountSystemMap} from './antares-system-map.js';
 import './antares-system-map.css';
 import {mountProcessLesson} from './antares-processes-ui.js';
 import './antares-processes.css';
-import {mountOnboarding} from './antares-onboarding-ui.js';
-import './antares-onboarding.css';
 import './antares-material-path.css';
 import './antares-transport-comparison.css';
 import './antares-engineering.css';
@@ -16,12 +14,14 @@ import {ANTARES_LABELS,TRISO_LAYERS,flowFrame,type TrisoLayerId} from './antares
 import {ANTARES_COMPONENTS,antaresLesson,lessonValue,lessonCurve,LESSON_OUTPUT,type AntaresComponentId} from './antares-lessons.js';
 import {createAntaresScene,type AntaresView} from './antares-scene.js';
 import {readSicPilot,readSicTransportAtoms,readSicVacancyTransportAtoms,type SicPilot,type SicTransportAtoms} from './antares-atoms.js';
-import {mountAcceleratorLesson} from './antares-accelerator-ui.js';
+import {mountAntaresWorkspace} from './antares-workspace.js';
+import {LESSON_MATH,lessonCalculation,LESSON_GOALS,CYCLE_PARTS} from './antares-equations.js';
 import {readSicTransport,readSicVacancyTransport} from './antares-transport.js';
 import {mountTransportLesson} from './antares-transport-ui.js';
 mountMachineNavigation(document.getElementById('machine-navigation')!,'antares');
 const element=<T extends HTMLElement>(id:string)=>document.getElementById(id) as T;
 let selected:AntaresComponentId='core',view:AntaresView='assembly';
+const page=location.pathname.includes('materials')?'materials':'reactor';
 const kept=new Map<AntaresComponentId,{input:number,value:number}>();
 let scene:ReturnType<typeof createAntaresScene>|undefined;
 let playing=false,flowEnabled=false,progress=0,lastTime:number|undefined;
@@ -40,6 +40,7 @@ function format(x:number){return x.toLocaleString('en-US',{maximumSignificantDig
 function draw(){
  const lesson=antaresLesson(selected),x=Number(input.value),y=lessonValue(selected,x),saved=kept.get(selected);
  processLesson.update(x);
+ element('lesson-equation').innerHTML=`<h3>Calculate the plotted response</h3><p class="equation">${LESSON_MATH[selected].equation}</p><p>${LESSON_MATH[selected].terms}</p><p class="substitution">${lessonCalculation(selected,x)}</p>`;
  element('input-value').textContent=`${format(x)} ${lesson.unit}`;
  element('lesson-result').textContent=format(y);element('result-label').textContent=LESSON_OUTPUT[selected];
  element('comparison').textContent=saved?`Kept: ${format(saved.input)} ${lesson.unit} → ${format(saved.value)}. Current: ${format(y)}.`:'Keep a case, then change the input.';
@@ -51,7 +52,14 @@ function draw(){
 }
 function select(id:AntaresComponentId){
  systemMap.update(id);selected=id;const lesson=antaresLesson(id);scene?.select(id);
- for(const [key,text] of Object.entries({'lesson-title':lesson.name,purpose:lesson.purpose,material:lesson.material,question:lesson.question,'control-label':lesson.control,explanation:lesson.explanation,limit:lesson.limit}))element(key).textContent=text;
+ for(const [key,text] of Object.entries({'lesson-title':LESSON_GOALS[id],purpose:lesson.purpose,material:lesson.material,question:lesson.question,'control-label':lesson.control,explanation:lesson.explanation,limit:lesson.limit}))element(key).textContent=text;
+ element<HTMLSelectElement>('reactor-component').value=id;
+ if(id==='cycle'){element('purpose').innerHTML=CYCLE_PARTS.map(part=>`<button type="button" class="part-word" data-cycle-part="${part.id}" style="--part-color:${part.color}">${part.name}</button>`).join(', ')+' circulate nitrogen. Part of the transferred heat becomes mechanical work.';
+ for(const button of element('purpose').querySelectorAll<HTMLButtonElement>('[data-cycle-part]')){
+ const show=()=>scene?.highlightCycle(button.dataset.cyclePart as typeof CYCLE_PARTS[number]['id']);
+ button.addEventListener('pointerenter',show);button.addEventListener('focus',show);button.addEventListener('click',show);
+ button.addEventListener('pointerleave',()=>scene?.highlightCycle());button.addEventListener('blur',()=>scene?.highlightCycle());
+ }}
  input.min=String(lesson.min);input.max=String(lesson.max);input.step=String(lesson.step);input.value=String(lesson.value);processLesson.select(id,Number(input.value));draw();
 }
 input.addEventListener('input',()=>{playing=false;flowEnabled=false;scene?.select(selected);updateFlow();draw();});
@@ -69,11 +77,9 @@ function updateView(){
  if(view!=='atoms'){atomicPlaying=false;updateAtomicPlayback();}
  for(const id of ['flow-play','flow-reset','flow-position'])element<HTMLInputElement>(id).disabled=view!=='assembly';
  scene?.view(view,element<HTMLInputElement>('exploded').checked,element<HTMLInputElement>('cutaway').checked);
- element('assembly').hidden=view==='assembly';
  for(const id of ['exploded','cutaway'])element<HTMLInputElement>(id).disabled=view!=='assembly';
  element('scale-note').textContent=view==='atoms'?'Recorded SiC positions in angstrom. Sphere radii identify species; they are not measured atom sizes.':view==='particle'?'Generic TRISO cutaway. Layer thicknesses are enlarged for inspection; no measured size is assigned.':'Illustrative arrangement. Dimensions, spacing, and metal finishes are not Antares specifications.';
 }
-element('assembly').addEventListener('click',()=>{inspect(selected);element('antares-scene').focus({preventScroll:true});element('antares-scene').scrollIntoView({block:'center'});});
 element('view-selected-layer').addEventListener('click',()=>{
  const layer=document.querySelector<HTMLButtonElement>('[data-layer][aria-pressed="true"]')!.dataset.layer as TrisoLayerId;
  selectLayer(layer);element('antares-scene').focus({preventScroll:true});element('antares-scene').scrollIntoView({block:'center'});
@@ -82,7 +88,7 @@ element('open-atoms').addEventListener('click',()=>{view='atoms';updateView();el
 for(const id of ['cutaway','exploded'])element(id).addEventListener('change',updateView);
 element('home').addEventListener('click',()=>scene?.home());
 function inspect(id:AntaresComponentId){
- playing=false;flowEnabled=false;view='assembly';updateView();select(id);updateFlow();onboarding.selectStep(id);
+ playing=false;flowEnabled=false;view='assembly';updateView();select(id);updateFlow();
 }
 function selectLayer(id:TrisoLayerId){
  const layer=TRISO_LAYERS.find(item=>item.id===id)!;
@@ -97,7 +103,7 @@ for(const button of document.querySelectorAll<HTMLButtonElement>('[data-label]')
 function updateFlow(){
  const frame=flowFrame(progress);
  if(flowEnabled&&view==='assembly'&&selected!==frame.id)select(frame.id);
- element('flow-title').textContent=`${frame.index+1} / ${frame.name}`;element('flow-reading').textContent=frame.reading;
+ element('flow-title').textContent=frame.name;element('flow-reading').textContent=frame.reading;
  element('flow-status').textContent=playing?'Playing explanatory sequence':progress===1?'Explanation complete':'Paused';
  element('flow-play').textContent=playing?'Pause explanation':'Play explanation';element('flow-play').setAttribute('aria-pressed',String(playing));
  element<HTMLInputElement>('flow-position').value=String(progress);scene?.showFlow(progress,flowEnabled&&view==='assembly');
@@ -107,6 +113,8 @@ element('flow-reset').addEventListener('click',()=>{progress=0;playing=false;flo
 element('flow-position').addEventListener('input',()=>{progress=Number(element<HTMLInputElement>('flow-position').value);playing=false;flowEnabled=true;updateFlow();});
 try{scene=createAntaresScene(element<HTMLCanvasElement>('antares-scene'),inspect,selectLayer);element('graphics-status').textContent='Drag to orbit · select a component';}
 catch{element('graphics-status').textContent='3D is unavailable. Lessons and calculations remain available.';}
+element('reactor-component').innerHTML=ANTARES_COMPONENTS.map(item=>`<option value="${item.id}">${item.name}</option>`).join('');
+element('reactor-component').addEventListener('change',()=>inspect(element<HTMLSelectElement>('reactor-component').value as AntaresComponentId));
 select('core');updateView();
 element('layer-title').textContent=TRISO_LAYERS[3].name;element('layer-purpose').textContent=TRISO_LAYERS[3].purpose;
 scene?.selectLayer('sic');document.querySelector('[data-layer="sic"]')?.setAttribute('aria-pressed','true');updateFlow();
@@ -179,25 +187,10 @@ async function loadPilot(record:AtomicRecord){
  }
 }
 for(const button of document.querySelectorAll<HTMLButtonElement>('[data-atomic-record]'))button.addEventListener('click',()=>void loadPilot(button.dataset.atomicRecord as AtomicRecord));
-void loadPilot('original');
-mountThermalLesson(element('thermal-host'));
-mountAcceleratorLesson();
-void mountTransportLesson();
-mountVacancyLesson();
-const onboarding=mountOnboarding(element('onboarding-host'),{
- openComponent(id){inspect(id);element('component-lesson').focus({preventScroll:true});element('component-lesson').scrollIntoView({block:'start'});},
- openFields(){element('accelerator-foundations').focus({preventScroll:true});element('accelerator-foundations').scrollIntoView({block:'start'});},
- openMaterial(){selectLayer('sic');element('material-foundations').focus({preventScroll:true});element('material-foundations').scrollIntoView({block:'start'});},
- openEngineering(){element('thermal-host').focus({preventScroll:true});element('thermal-host').scrollIntoView({block:'start'});},
-},element('foundation-checkpoint-host'));
-function syncCourseFromHash(){
- const section=location.hash;
- if(/material|transport|vacancy|atomic/.test(section))onboarding.selectStep('materials');
- else if(/thermal/.test(section))onboarding.selectStep('engineering');
- else if(section==='#accelerator-foundations')onboarding.selectStep('fields');
- else if(section==='#foundation-checkpoint-host')onboarding.selectStep('checks');
-}
-window.addEventListener('hashchange',syncCourseFromHash);syncCourseFromHash();
+if(page==='materials')void loadPilot('original');
+if(page==='materials'){mountThermalLesson(element('thermal-host'));void mountTransportLesson();mountVacancyLesson();}
+mountAntaresWorkspace(page);
+if(page==='materials')selectLayer('sic');
 window.setInterval(()=>{
  if(!atomicPlaying||!pilot)return;
  const time=performance.now(),steps=Math.floor((time-lastAtomicTime)/120);
@@ -213,7 +206,7 @@ scene?.onFrame(time=>{
   if(progress===1)playing=false;updateFlow();
  }
  lastTime=time;
- const leaders:string[]=[],compactLabels=matchMedia('(max-width:800px)').matches;
+ const leaders:string[]=[],compactLabels=true;
  for(const button of document.querySelectorAll<HTMLButtonElement>('[data-label]')){
   const id=button.dataset.label as AntaresComponentId;
   const point=scene.project(id),label=compactLabels?{x:.5,y:.08}:ANTARES_LABELS[id];

@@ -15,7 +15,7 @@ export function materialEvidencePassed(claim:string,followup:string){
 export function mountMaterialPath(section:HTMLElement,select:HTMLSelectElement){
  const doc=section.ownerDocument,view=doc.defaultView!;
  const guide=doc.createElement('div');guide.className='material-investigation';guide.id='material-investigation';
- guide.innerHTML=`<p class="eyebrow">From atoms to an engineering input</p><h3>Ask one question. Compare the right records.</h3>
+ guide.innerHTML=`<p class="eyebrow">From atoms to an engineering input</p><h3>Test which simulation conditions change the conductivity estimate</h3>
  <p>Molecular dynamics (MD) advances atom positions with an interatomic potential. These records use classical MD, not density functional theory (DFT).</p>
  <details><summary>Connect this method to DFT</summary><p>DFT models electron density. Classical MD uses a specified potential to calculate forces between atoms.</p><p>This non-equilibrium molecular dynamics (NEMD) calculation imposes heat flow with hot and cold reservoirs. It estimates a finite-cell response.</p></details>
  <nav class="material-question-nav" aria-label="Materials investigation questions">${MATERIAL_QUESTIONS.map(q=>`<button data-material-question="${q.id}" aria-pressed="false">${q.name}</button>`).join('')}</nav>
@@ -72,7 +72,7 @@ export function mountMaterialPath(section:HTMLElement,select:HTMLSelectElement){
  get('material-process-inspect').addEventListener('click',()=>{
   if(loading)return;
   const targetId=step===0&&select.value==='l12vacancy1920'?'transport-vacancy-atoms':steps[step].target;
-  const target=section.querySelector<HTMLElement>(`#${targetId}`)!;
+  const target=guide.ownerDocument.getElementById(targetId)!;
   if(step===0)target.click();else{
    target.setAttribute('tabindex','-1');target.focus({preventScroll:true});target.scrollIntoView({block:'center',behavior:'auto'});
   }

@@ -14,7 +14,7 @@ const route=(id:string,d:string,kind:string)=>d.split(/(?=M)/).map(segment=>`<pa
 /** A connection map, not a cycle calculation or a startup procedure. */
 export function mountSystemMap(host:HTMLElement,onSelect:(id:AntaresComponentId)=>void,onOpen?:(id:AntaresComponentId)=>void){
  const root=host.ownerDocument.createElement('section');root.className='antares-system-map';root.setAttribute('aria-labelledby','system-map-title');
- root.innerHTML=`<p class="eyebrow">Follow the connections</p><h2 id="system-map-title">One heat path. A closed gas loop.</h2>
+ root.innerHTML=`<p class="eyebrow">Follow the connections</p><h2 id="system-map-title">Follow heat through the reactor and nitrogen loop</h2>
  <p>The 3D assembly shows illustrative parts. This map shows how heat, working fluids, work, and electricity connect.</p>
  <nav class="system-map-stages" aria-label="Plant process stages">${SYSTEM_MAP_STAGES.map(s=>`<button type="button" data-system-stage="${s.id}" aria-pressed="false">${s.title}</button>`).join('')}</nav>
  <div class="system-map-reading" aria-live="polite"><h3 id="system-stage-title"></h3><p><strong>What moves:</strong> <span id="system-moves"></span></p><p><strong>What passes across a boundary:</strong> <span id="system-boundary"></span></p><p><strong>Engineering choice:</strong> <span id="system-choice"></span></p></div>

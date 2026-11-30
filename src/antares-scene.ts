@@ -1,8 +1,10 @@
+import {metalStudioEnvironment} from './metal-studio-environment.js';
 import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {mergeGeometries,toCreasedNormals} from 'three/addons/utils/BufferGeometryUtils.js';
 import {TRISO_LAYERS,flowFrame,type TrisoLayerId} from './antares-learning.js';
+import {CYCLE_PARTS,type CyclePart} from './antares-equations.js';
 import type {AntaresComponentId} from './antares-lessons.js';
 import {buildSicSnapshots,type SicSnapshots} from './antares-atoms.js';
 export type AntaresView='assembly'|'particle'|'atoms';
@@ -86,6 +88,10 @@ export function buildAntaresAssembly(){
  for(const [x,z] of [[3,1.7],[3,3.2]]){
   const machine=part('cycle',new T.CylinderGeometry(.5,.5,.9,64),finishes.housing,[x,0,z]);machine.rotation.z=Math.PI/2;
  }
+ for(const mesh of groups.get('cycle')!.children)mesh.userData.cyclePart=mesh.position.z===1.7?'compressor':'turbine';
+ for(const mesh of groups.get('exchanger')!.children)mesh.userData.cyclePart='heater';
+ const coolerFins=Array.from({length:9},(_,i)=>new RoundedBoxGeometry(.9,.8,.045,2,.015).translate(3,-1.05,1.9+i*.12));
+ const cooler=detail('cycle',coolerFins,finishes.housing,'cooler-fins');cooler.userData.cyclePart='cooler';
  for(const z of [1.7,3.2])part('cycle',new T.BoxGeometry(1.7,.12,.12),finishes.copper,[1.95,0,z]);
  part('power',new RoundedBoxGeometry(1.2,1.7,1.1,3,.06),finishes.dark,[3,-.1,-1]);
  // These joints and machine surfaces are illustrative, not construction specifications.
@@ -156,8 +162,14 @@ export function buildAntaresAssembly(){
    }
   }
  }
+ function highlightCycle(selected?:CyclePart){
+  for(const mesh of picks){const part=CYCLE_PARTS.find(item=>item.id===mesh.userData.cyclePart);if(!part)continue;
+   mesh.material.emissive.set(part&&(!selected||selected===part.id)?part.color:0);mesh.material.emissiveIntensity=selected?.45:.2;
+  }
+ }
  function select(id:AntaresComponentId){
   for(const mesh of picks){mesh.material.emissive.setHex(componentIds.get(mesh)===id?0x614321:0);mesh.material.emissiveIntensity=.09;}
+  if(id==='cycle')highlightCycle();
  }
  function view(mode:AntaresView,exploded:boolean,cutaway:boolean){
   for(const [id,group] of groups){group.visible=mode==='assembly';group.position.x=exploded?(['shield','drums','core','pipes','exchanger','cycle','power'].indexOf(id)-2)*.55:0;}
@@ -190,7 +202,7 @@ export function buildAntaresAssembly(){
   exchanger:new T.Vector3(1.25,1.15,2.35),cycle:new T.Vector3(3.505,.2,1.7),
   power:new T.Vector3(3.6,.3,-1.2)
  };
- return {root,groups,picks,particle,layerMeshes,componentIds,layerIds,labelAnchors,select,selectLayer,showFlow,view};
+ return {root,groups,picks,particle,layerMeshes,componentIds,layerIds,labelAnchors,select,highlightCycle,selectLayer,showFlow,view};
 }
 /** A blocked anchor is internal to the visible surface along this viewing ray. */
 export function projectAntaresAnchor(model:ReturnType<typeof buildAntaresAssembly>,camera:T.PerspectiveCamera,id:AntaresComponentId){
@@ -209,22 +221,7 @@ export function createAntaresScene(canvas:HTMLCanvasElement,onSelect:(id:Antares
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(38,1,.1,100),model=buildAntaresAssembly();scene.add(model.root);
  camera.position.set(7,5,-8);const controls=new OrbitControls(camera,canvas);controls.target.set(.6,0,.6);controls.enableDamping=true;
  // Narrow studio strips give bright rims while the open cavities stay dark.
- function studioEnvironment(){
-  const pmrem=new T.PMREMGenerator(renderer),studio=new T.Scene();
-  studio.background=new T.Color(0x08090b);
-  const panels:T.Mesh<T.PlaneGeometry,T.MeshBasicMaterial>[]=[];
-  function softbox(color:number,intensity:number,width:number,height:number,position:[number,number,number]){
-   const panel=new T.Mesh(new T.PlaneGeometry(width,height),new T.MeshBasicMaterial({color,side:T.DoubleSide}));
-   panel.material.color.multiplyScalar(intensity);panel.position.set(...position);panel.lookAt(0,0,0);studio.add(panel);panels.push(panel);
-  }
-  softbox(0xf4f6ff,8,.55,8,[-4,4,-3]);
-  softbox(0xffffff,3.4,.8,7,[4,5,2]);
-  softbox(0xe4c9a0,.9,1.4,5,[1,-3,-4]);
-  softbox(0xdce3ed,.18,3,4,[7,5,-8]);
-  const target=pmrem.fromScene(studio,.06);
-  for(const panel of panels){panel.geometry.dispose();panel.material.dispose();}pmrem.dispose();
-  return target;
- }
+ const studioEnvironment=()=>metalStudioEnvironment(renderer);
  let environment=studioEnvironment();scene.environment=environment.texture;scene.environmentIntensity=.85;
  scene.add(new T.HemisphereLight(0xe9f1ff,0x17120e,.12));
  const rim=new T.DirectionalLight(0xf4f6ff,2.5);rim.position.set(-3,5,-4);
@@ -282,7 +279,7 @@ export function createAntaresScene(canvas:HTMLCanvasElement,onSelect:(id:Antares
   const fit=fitAntaresCamera(bounds,camera.aspect,currentView);camera.position.copy(fit.position);controls.target.copy(fit.target);controls.update();
  }
 
- return {...model,home,select(id:AntaresComponentId){model.select(id);dirty=true;},
+ return {...model,home,highlightCycle(part?:CyclePart){model.highlightCycle(part);dirty=true;},select(id:AntaresComponentId){model.select(id);dirty=true;},
  selectLayer(id:TrisoLayerId){model.selectLayer(id);dirty=true;},
  showFlow(progress:number,enabled:boolean){model.showFlow(progress,enabled);dirty=true;},
  setAtomicData(data:SicSnapshots){

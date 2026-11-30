@@ -3,7 +3,7 @@ import {thermalCase,thermalRange,THERMAL_ASSUMPTIONS} from './antares-thermal.js
 
 export function mountThermalLesson(host:HTMLElement){
  const section=document.createElement('section');section.className='thermal-lesson';section.id='thermal-tradeoff';
- section.innerHTML=`<p class="eyebrow">Engineering / A competing decision</p><h2>More possible work. Less temperature margin.</h2>
+ section.innerHTML=`<p class="eyebrow">Engineering / A competing decision</p><h2>Choose a hot-side temperature within the material limit</h2>
  <p>Raise an engine’s hot-side temperature. Predict what happens to its ideal work bound and the temperature of the material upstream.</p>
  <p>This assumed system is not an Antares or TRISO design. A steady slab transfers 50 kW to a reversible engine. The sink stays at 300 K.</p>
  <p>For the same geometry and heat flow, higher conductivity gives a smaller temperature difference. The engine hot side is where heat enters the engine.</p>
@@ -11,7 +11,7 @@ export function mountThermalLesson(host:HTMLElement){
  <div id="thermal-process" class="thermal-process"><p class="eyebrow">Follow the heat. Then make the choice.</p>
  <nav class="thermal-process-nav" aria-label="Heat-path reasoning"><button data-thermal-process="0" aria-pressed="true">1 / Heat flow</button><button data-thermal-process="1" aria-pressed="false">2 / Work and cooling</button><button data-thermal-process="2" aria-pressed="false">3 / Material margin</button></nav>
  <h3 id="thermal-process-title"></h3><p id="thermal-process-reading" aria-live="polite"></p><p id="thermal-process-choice"></p>
- <button id="thermal-process-experiment"></button><p><a href="#thermal-path">View the selected heat path</a>.</p><p class="note">Each experiment changes the controls below. It does not earn a reasoning check.</p></div>
+ <button id="thermal-process-experiment"></button><p><a href="#thermal-path">View the selected heat path</a>.</p><p class="note">Each experiment changes the controls below. </p></div>
  <label for="thermal-predict">At fixed conductivity, increasing hot-side temperature will…</label>
  <select id="thermal-predict"><option value="">Choose a prediction</option><option value="both">Increase the work bound and reduce temperature margin</option><option value="cooler">Increase the work bound and increase temperature margin</option><option value="same">Leave both unchanged</option></select>
  <p id="thermal-feedback" role="status">Choose a prediction, then examine the model.</p>
@@ -31,7 +31,7 @@ export function mountThermalLesson(host:HTMLElement){
  <details><summary>Examine the equations and boundaries</summary><p>ΔT = QL/(κA). T(material) = T(hot side) + ΔT. Margin = 1100 K − T(material).</p><p>η ≤ 1 − T(sink)/T(hot side). Maximum work = Qη. Minimum rejected heat = Q − maximum work.</p><p>The work value is a reversible upper bound, not a cycle prediction. Real losses reduce work and increase rejected heat.</p><p>This model omits contact resistance, radiation, temperature-dependent properties, and heat-pipe limits. Finite MD records cannot supply qualified bulk conductivity here.</p></details>
  <label for="thermal-transfer">Transfer question: only conductivity doubles. Which result changes?</label>
  <select id="thermal-transfer"><option value="">Choose an answer</option><option value="drop">The slab temperature drop halves. The ideal work bound stays fixed</option><option value="work">The ideal work bound doubles</option><option value="heat">Heat input halves</option></select><p id="thermal-transfer-feedback" role="status"></p>
- <div class="engineering-decision"><p class="eyebrow">From a material range to a decision</p><h3>Can the choice survive a lower conductivity?</h3>
+ <div class="engineering-decision"><p class="eyebrow">From a material range to a decision</p><h3>Test the decision with a lower conductivity</h3>
  <p>A finite molecular-dynamics record does not qualify bulk conductivity. Use an assumed range to examine the design sensitivity.</p>
  <p>This range is not measured uncertainty, a confidence interval, or an Antares material specification.</p>
  <label for="thermal-spread">Assumed conductivity spread <output id="thermal-spread-value"></output></label>

@@ -36,6 +36,6 @@ test('first-task links keep fuel accounting and material evidence before enginee
  assert.equal(PROJECT_ROUTES.find(route=>route.id==='plant')!.simulator,'/tutorial-05.html#chronology');
  const materials=PROJECT_ROUTES.find(route=>route.id==='materials')!;
  assert.equal(materials.simulator,materials.lesson);
- assert.equal(materials.simulator,'/antares.html#material-investigation');
+ assert.equal(materials.simulator,'/antares-materials.html#material-investigation');
  assert.match(materials.first,/assumed teaching case/);
 });
