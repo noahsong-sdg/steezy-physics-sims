@@ -4,7 +4,7 @@
 mod balance;
 
 /// Backward Euler for adjacent charge transitions; rates use s^-1.
-fn step(f: [f64; 4], ion: [f64; 3], rec: [f64; 3], dt: f64) -> Result<[f64; 4], String> {
+pub(crate) fn step(f: [f64; 4], ion: [f64; 3], rec: [f64; 3], dt: f64) -> Result<[f64; 4], String> {
     if !dt.is_finite() || dt <= 0.0 || f.iter().chain(&ion).chain(&rec).any(|x| !x.is_finite() || *x < 0.0) {
         return Err("Use positive finite step duration and finite nonnegative populations and rates.".into());
     }
@@ -60,8 +60,8 @@ fn main() -> Result<(), String> {
     for it in 0..acd.temperature_log_ev.len() {
         for (id, density) in acd.density_log_cm3.iter().enumerate() {
             let index = it*acd.density_log_cm3.len()+id;
-            let ion: [f64;3] = std::array::from_fn(|z| 10f64.powf(density+scd.rate_log_cm3_s[z][index]));
-            let rec: [f64;3] = std::array::from_fn(|z| 10f64.powf(density+acd.rate_log_cm3_s[z][index]));
+            let ion: [f64;3] = std::array::from_fn(|z| 10f64.powf(density+scd.coefficient_log10[z][index]));
+            let rec: [f64;3] = std::array::from_fn(|z| 10f64.powf(density+acd.coefficient_log10[z][index]));
             let exit = [ion[0], rec[0]+ion[1], rec[1]+ion[2], rec[2]].into_iter().fold(0.0, f64::max);
             if !exit.is_finite() || exit <= 0.0 { return Err("Invalid outgoing reaction scale.".into()); }
             for initial_charge in [0, 3] {

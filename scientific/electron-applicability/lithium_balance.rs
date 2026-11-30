@@ -3,7 +3,7 @@
 pub(crate) struct Table {
     pub(crate) density_log_cm3: Vec<f64>,
     pub(crate) temperature_log_ev: Vec<f64>,
-    pub(crate) rate_log_cm3_s: [Vec<f64>; 3],
+    pub(crate) coefficient_log10: [Vec<f64>; 3],
 }
 
 fn numbers(line: &str) -> Result<Vec<f64>, String> {
@@ -16,6 +16,15 @@ fn numbers(line: &str) -> Result<Vec<f64>, String> {
 
 /// Read only complete, unresolved lithium ADF11 tables with three charge blocks.
 pub(crate) fn parse(text: &str) -> Result<Table, String> {
+    parse_parent(text, 1)
+}
+
+/// PLT power tables use parent index zero; do not relax reaction-table identity.
+pub(crate) fn parse_line_power(text: &str) -> Result<Table, String> {
+    parse_parent(text, 0)
+}
+
+fn parse_parent(text: &str, parent: usize) -> Result<Table, String> {
     let mut lines = text.lines();
     let header = lines.next().ok_or("Missing table header.")?;
     let parts: Vec<_> = header.split('/').collect();
@@ -42,7 +51,7 @@ pub(crate) fn parse(text: &str) -> Result<Table, String> {
                 line.split('/').filter_map(|part| part.split_once('='))
                     .find(|(key, _)| key.trim() == name)?.1.trim().parse().ok()
             };
-            if charge == 3 || field("Z1") != Some(charge+1) || field("IGRD") != Some(1) || field("IPRT") != Some(1) {
+            if charge == 3 || field("Z1") != Some(charge+1) || field("IGRD") != Some(1) || field("IPRT") != Some(parent) {
                 return Err("Unexpected charge order or resolved metastable block.".into());
             }
             charge += 1;
@@ -65,7 +74,7 @@ pub(crate) fn parse(text: &str) -> Result<Table, String> {
         if axis.windows(2).any(|p| p[1] <= p[0]) { return Err("Grid must increase strictly.".into()); }
         if axis.iter().any(|x| !10f64.powf(*x).is_normal()) { return Err("Grid is outside the representable domain.".into()); }
     }
-    Ok(Table { density_log_cm3: grid, temperature_log_ev: temperature, rate_log_cm3_s: blocks })
+    Ok(Table { density_log_cm3: grid, temperature_log_ev: temperature, coefficient_log10: blocks })
 }
 
 fn equilibrium(ion: [f64; 3], recombination: [f64; 3]) -> Result<[f64; 4], String> {
@@ -93,8 +102,8 @@ fn main() -> Result<(), String> {
     for (it, t) in acd.temperature_log_ev.iter().enumerate() {
         for (id, n) in acd.density_log_cm3.iter().enumerate() {
             let index = it * acd.density_log_cm3.len() + id;
-            let ion = std::array::from_fn(|z| scd.rate_log_cm3_s[z][index]);
-            let rec = std::array::from_fn(|z| acd.rate_log_cm3_s[z][index]);
+            let ion = std::array::from_fn(|z| scd.coefficient_log10[z][index]);
+            let rec = std::array::from_fn(|z| acd.coefficient_log10[z][index]);
             rows.push((10f64.powf(*t), 10f64.powf(*n+6.0), equilibrium(ion, rec)?));
         }
     }
@@ -114,7 +123,7 @@ mod tests {
     #[test]
     fn parser_preserves_density_fastest_order_and_logarithms() {
         let table = parse(&fixture()).unwrap();
-        assert_eq!(table.rate_log_cm3_s[2], [-8.0, -9.0, -10.0, -11.0]);
+        assert_eq!(table.coefficient_log10[2], [-8.0, -9.0, -10.0, -11.0]);
         assert_eq!(table.density_log_cm3, [8.0, 9.0]);
     }
     #[test]
@@ -129,6 +138,13 @@ mod tests {
         assert_eq!(equilibrium([-10.0;3],[-10.0;3]).unwrap(), [0.25;4]);
         let f = equilibrium([-9.0;3],[-10.0;3]).unwrap();
         for (actual, weight) in f.iter().zip([1.0,10.0,100.0,1000.0]) { assert!((actual-weight/1111.0).abs()<1e-15); }
+    }
+    #[test]
+    fn line_power_parent_is_explicit_and_reaction_checks_remain_strict() {
+        let text = fixture().replace("IPRT=1", "IPRT=0");
+        assert!(parse(&text).is_err());
+        assert!(parse_line_power(&text).is_ok());
+        assert!(parse_line_power(&fixture()).is_err());
     }
     #[test]
     fn extreme_ratios_remain_normalized_and_invalid_rates_fail() {
