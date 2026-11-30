@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "prefixSumsExact": true,
+  "lastBlockScreenPassed": false,
+  "qualified": false,
+  "appIntegrationAllowed": false,
+  "maximumResponseChange": 3.7124270007217697,
+  "inputSHA256": {
+    "/Users/noahs/Developer/mass-spinner/output/graduate-steel-iteration-blocks-20261130/audit-evidence.py": "b5391aeefd665e134f156a53ea5848d003d0f1828fe3468d2290c9aec9bf83ca",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-steel-iteration-blocks-20261130/campaign.json": "fd3491811d541fd81944bfd1313909bcf4a9d7dd9d34ca7b65824ffb102b45bf",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-steel-iteration-blocks-20261130/source-update.json": "3a0b74a40ffe3953e4f87d6870bff9f3824516fa38c34bd1a081d4986f0b92b9",
+    "/Users/noahs/Developer/mass-spinner/scientific/reactor-engineering/steel_iteration_blocks.py": "f516b0cf299129bddf0707c1b504250f7df73d2317c48658d4e17e42972b87d2",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-steel-forward-response-20261130/forward-10000-20/statepoint.20.h5": "110cabbcbd6e8c948250e26570706db4cfa18337ca207baebb07e54b41ce4d2c"
+  }
+}
