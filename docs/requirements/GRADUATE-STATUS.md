@@ -1,6 +1,6 @@
 # Graduate project status and evidence record
 
-**Date:** 29 November 2026, Pacific time.\
+**Date:** 30 November 2026, Pacific time.\
 **Status:** Baseline recorded; graduate-project acceptance remains open.
 
 Use [the requirements](GRADUATE-PROJECT.md) as the acceptance definition.
@@ -47,7 +47,7 @@ This does not mean that no relevant implementation exists.
 | Study | Required deliverables | Existing evidence to assess | Principal unresolved requirements |
 | --- | --- | --- | --- |
 | S-01 | S-01.01 through S-01.09 | Orbit/formulary comparisons, collision studies, current/gas models, tutorials, and [external reference report](../EXTERNAL-REFERENCE-RESULTS-V11.md). | Closed discharge assumptions, finite-time transport evidence, extraction/throughput, applicable observations, uncertainty, and human review. |
-| S-02 | S-02.01 through S-02.11 | Both backing cases, thermal/structural models, benchmark studies, and [physical acceptance record](../../output/pause-20261129/physical-acceptance.json). | Delivered-source convergence, deep sampling, shielding discrepancy, applicable properties/supports, activation completeness, and human review. |
+| S-02 | S-02.01 through S-02.11 | Both backing cases, thermal/structural models, benchmark studies, and [physical acceptance record](../../output/pause-20261129/physical-acceptance.json). | Deep transport sampling, shielding discrepancy, applicable properties/supports, activation completeness, and human review. Delivered-source numerical checks pass only within the recorded target scope. |
 | S-03 | S-03.01 through S-03.09 | Raw perfect/vacancy runs, source inventory, transport protocols, and [Antares audit](../ANTARES-COMPLETION-AUDIT.md). | Independent inference, finite-size/bulk discrepancy, preparation controls, estimator evidence, and human review. |
 
 Create an individual evidence entry for each numbered deliverable before marking it accepted.
@@ -75,6 +75,20 @@ The same report records passing independent fixed-composition deposition-integra
 Nuclear transport deposition, structural, benchmark, and physical applicability checks remain open.
 Continue WP-02 and the S-01 physical closure work in the stated dependency order.
 Use separate, bounded changes and preserve all failed evidence.
+
+## Current scientific priorities
+
+The formal acceptance entries above remain open pending their individual evidence reviews.
+Passing a component check does not close a whole study.
+
+1. **S-02 transport sampling:** the [balanced-library forward study](../reviews/graduate-steel-candidate-forward-20261130/README.md) still fails its block and seed screens. The [flux-origin audit](../reviews/graduate-steel-flux-origin-20261130/README.md) traces one detector event to a rare source-connected ray and subsequent scattering-source updates. It verifies the selected arithmetic; it does not establish a native defect or explain every discrepancy. The [fourfold ray study](studies/S-02-RAY-REFINEMENT.md) is running. Its two-seed decision is pending. Keep app integration closed.
+2. **S-01 applicable collision data:** the [acquisition plan](studies/S-01-ELECTRON-DATA-ACQUISITION.md) records the retained 0.05–15 eV elastic window and a wider acquisition target. The [local OPEN-ADAS inventory](../reviews/graduate-lithium-adas-20261130/README.md) supplies temperature-rate metadata, not the missing elastic momentum-transfer cross sections. Its terms restrict redistribution and app incorporation. Do not extend the current elastic table with an assumed constant tail.
+3. **S-01 engineering performance:** discharge closure, extraction, purity, recovery, throughput, and power require a linked physical assessment. Conditional conservation and numerical checks do not establish measured device performance.
+4. **S-02 lifetime and S-03 transport:** retain the open support, property, activation, finite-size, preparation, and estimator requirements. More detailed models require applicable inputs and independent comparisons.
+5. **Learning and review:** the [source-iteration lesson review](../reviews/graduate-rare-path-lesson-20261130/README.md) records tutorial and browser checks. These checks do not establish learner mastery or named independent scientific review.
+
+The highest-value next acceptance result is a bounded, independently compared separator or target prediction with its numerical and physical uncertainty stated.
+A postdoctoral research claim also requires a new result; model complexity alone does not establish novelty.
 
 ## Graduate acceptance decision
 
