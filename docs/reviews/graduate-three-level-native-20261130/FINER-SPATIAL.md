@@ -109,3 +109,23 @@ No larger-mesh acceptance result or extended-executable replay is claimed from t
 
 The four existing native integration tests also pass in 158.826 seconds.
 These times include concurrent local scientific work and are not a performance comparison.
+
+## Extended executable compatibility result
+
+The separate larger-domain executable passes the [complete 208-input replay](larger-summary.json).
+Verification checks 625 raw entries, seven archived and current source identities, the executable, runner, and three baseline summaries.
+It also checks every exact input and recomputes every population and escaped-power comparison.
+The maximum population difference is 1.17827970e-12.
+The maximum relative escaped-power difference is 2.62390110e-12.
+All solves pass the unchanged balance qualification.
+The domain extension preserves the existing bounded solution evidence, including its spatial failures.
+
+Executable: `/tmp/three-level-larger`.
+Source archive: `/Users/noahs/Developer/plasma-private-data/three-level-larger-candidate-20261130`.
+Raw compatibility directory: `/Users/noahs/Developer/plasma-private-data/three-level-larger-coupled-20261130`.
+The central/analytic paired benchmark remains active; no 256/512-cell acceptance run has started.
+The next command remains gated on its complete verified result and the solver-selection decision:
+
+```sh
+/Users/noahs/Developer/salamander-env/envs/moose/bin/python scientific/electron-applicability/check_three_level_finer_spatial.py /tmp/three-level-larger docs/reviews/graduate-three-level-native-20261130/fine-spatial-summary.json /Users/noahs/Developer/plasma-private-data/three-level-fine-spatial-20261130 docs/reviews/graduate-three-level-native-20261130/larger-summary.json docs/reviews/graduate-three-level-native-20261130/finer-spatial-summary.json /Users/noahs/Developer/plasma-private-data/three-level-finer-spatial-20261130
+```
