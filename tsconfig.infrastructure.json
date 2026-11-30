@@ -43,6 +43,7 @@
     "vite.config.mjs",
     "scripts/qualify-gltf.ts",
     "scripts/study-playback-performance.ts",
+    "scripts/study-drive-closure.ts",
     "scripts/export-engineering-run.ts",
     "tests/engineering-export.test.ts",
     "scripts/reference-target-deposition.ts",
