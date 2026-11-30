@@ -124,3 +124,37 @@ Keep all source, solid, and timestep settings unchanged.
 Require a decreasing final difference below the same 0.05 K criterion.
 Verify retained thermal hashes before reuse, and run an independent energy audit for each new case.
 This is a declared follow-up prompted by a failed numerical criterion, not a changed acceptance threshold.
+
+## Joint and source-integrator follow-up
+
+Declare `output/graduate-target-joint-20261129` before execution.
+Use the same delivered beam and physical coefficients as the retained campaigns.
+All source comparisons use 32 film cells, 64 backing cells, and 320 output intervals.
+Vary relative tolerance through 1e-4, 1e-5, and 1e-6, holding absolute tolerance at 1e-8 and maximum source step at 0.2 s.
+Then vary absolute tolerance through 1e-8, 1e-9, and 1e-10 at relative tolerance 1e-6.
+Finally vary maximum source step through 0.2, 0.1, and 0.05 s at the finest tolerances.
+This gives seven distinct source calculations per backing.
+
+At identical retained times, compare depth powers using the maximum-principle forcing bound.
+For fixed thermal coefficients, the implicit thermal operator preserves positivity and cannot increase a uniform temperature-error barrier.
+Each forcing interval increases that barrier by its duration times the largest absolute cell-power difference divided by cell heat capacity.
+Sum these increments to bound the temperature difference caused by the retained source forcing.
+Use a 0.005 K bound for each successive source comparison, allocating one tenth of the inherited temperature criterion.
+This is a comparison budget, not a proof that the finest source equals the exact physical source.
+The bound does not apply to nonlinear feedback, different thermal grids, or different source time grids.
+
+For the joint study, use relative tolerance 1e-6, absolute tolerance 1e-10, and maximum source step 0.05 s throughout.
+Hold source output sampling at 320 intervals; its independent check already passed within the stated scenario.
+Refine three joint levels as follows:
+
+| Level | Radial cells | Film cells | Backing cells | Coolant cells | Maximum thermal step, s |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0 | 64 | 8 | 16 | 16 | 0.00078125 |
+| 1 | 128 | 16 | 32 | 32 | 0.000390625 |
+| 2 | 256 | 32 | 64 | 64 | 0.0001953125 |
+
+Compare the peak histories at every retained time and require decreasing differences with the final difference below 0.05 K.
+Retain the existing 1e-7 K numerical-indifference allowance.
+Keep all original failed campaigns unchanged and retain full fields and energy audits for every joint case.
+This tests the listed joint sequence, not every interaction or a rigorous continuum error bound.
+It leaves independent deposition quadrature, structural refinement, physical inputs, and experimental comparisons open.
