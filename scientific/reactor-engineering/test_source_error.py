@@ -31,8 +31,12 @@ class SourceErrorTests(unittest.TestCase):
             with self.assertRaises(ValueError):temperature_bound(source,altered,case())
 
     def test_nonfinite_capacity_and_negative_power_are_rejected(self):
-        for change in ['capacity','power']:
+        for change in ['capacity','power','cell-volume','initial-time']:
             source=run()
             if change=='capacity':source['config']['filmHeatCapacityJm3K']=float('inf')
-            else:source['history'][0]['cellDepositedPowerW'][0]=-1
+            elif change=='power':source['history'][0]['cellDepositedPowerW'][0]=-1
+            elif change=='initial-time':source['history'][0]['timeS']=-1
+            else:
+                source['config'].update(backingCells=1,backingThicknessM=float('inf'))
+                for row in source['history']:row['cellDepositedPowerW']=row['cellDepositedPowerW'][:3]
             with self.assertRaises(ValueError):temperature_bound(source,source,case())

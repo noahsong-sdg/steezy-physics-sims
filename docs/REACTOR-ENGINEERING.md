@@ -229,3 +229,45 @@ env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
 The campaign keeps radial and thermal time resolution fixed while varying each new dimension separately.
 Each case retains its source, thermal field, input hashes, and independent energy audit.
 A passing result applies only to the stated comparison and source history.
+
+## Bound source-forcing error before another thermal solve
+
+This check applies to two source exports on the same thermal grid with identical retained times.
+Keep thermal properties, initial temperature, inlet, and flow history unchanged.
+The source-integrator tolerances can differ; the thermal timesteps must remain identical.
+This restriction matters because the bound measures changed forcing, not changed discretization or material physics.
+
+Let C be the diagonal matrix of positive cell heat capacities.
+Let K contain the conduction, wall-transfer, and upwind coolant terms.
+One implicit thermal step has matrix A = C + Δt K.
+Its off-diagonal entries are nonpositive, and its row sums are at least the corresponding heat capacities.
+For this positive transport system, the inverse of A is nonnegative.
+Thus a uniform temperature-error barrier cannot grow without changed forcing.
+
+For temperature-error vector e and power-error vector δP:
+
+```math
+A e^{n+1}=C e^n+\Delta t\,\delta P^n,
+\qquad A^{-1}C\mathbf{1}\leq\mathbf{1}.
+```
+
+Define μ as the largest absolute power difference divided by its cell heat capacity, in K/s.
+Then the next maximum absolute temperature error is bounded by the previous error plus Δt μ:
+
+```math
+\|e^{n+1}\|_\infty\leq\|e^n\|_\infty+\Delta t\max_i\frac{|\delta P_i^n|}{C_i}.
+```
+
+Start with zero error when the initial states match.
+Sum the increments over the left-held source intervals.
+A source interval can contain many identical thermal substeps; their durations sum to that source interval.
+The implemented bound includes radial beam weights and each depth cell's heat capacity.
+The coolant receives no changed direct source in this comparison.
+
+The new tests compare this bound with actual changed-forcing thermal solves for both backing conductivities and cooling-trip histories.
+They also test zero difference, incompatible grids, changed beams, different times, and invalid powers or capacities.
+These tests support the implementation; the positivity argument explains why the bound applies.
+The bound can be conservative because it discards heat-transfer cancellation.
+It does not estimate nuclear-data error, missing feedback, material uncertainty, or the exact continuous-source solution.
+
+Before using this result, explain why a temperature-dependent conductivity or a changed inlet would require a different analysis.

@@ -12,15 +12,16 @@ def temperature_bound(reference,changed,case):
     if reference['source']!=changed['source']:
         raise ValueError('The forcing comparison needs the same beam.')
     times=np.array([h['timeS'] for h in reference['history']])
-    if times.tolist()!=[h['timeS'] for h in changed['history']] or len(times)<2 or not np.all(np.isfinite(times)) or not np.all(np.diff(times)>0):
+    if times.tolist()!=[h['timeS'] for h in changed['history']] or len(times)<2 or times[0]!=0 or not np.all(np.isfinite(times)) or not np.all(np.diff(times)>0):
         raise ValueError('The forcing bound needs identical increasing source times.')
     _,z,rings,_,capacity,weights=grids(reference,case)
-    if not np.all(np.isfinite(capacity)) or not np.all(capacity>0):
+    cells=rings[:,None]*np.diff(z)[None,:]*capacity[None,:]
+    if not np.all(np.isfinite(cells)) or not np.all(cells>0):
         raise ValueError('The forcing bound needs finite positive heat capacities.')
     a=np.array([h['cellDepositedPowerW'] for h in reference['history']])
     b=np.array([h['cellDepositedPowerW'] for h in changed['history']])
     if a.shape!=b.shape or a.shape!=(len(times),len(z)-1) or not np.all(np.isfinite(a)) or not np.all(np.isfinite(b)) or np.any(a<0) or np.any(b<0):
-        raise ValueError('Supply finite depth powers on the same grid.')
+        raise ValueError('Supply finite nonnegative depth powers on the same grid.')
     # A uniform temperature barrier bounds every cell under the positive implicit operator.
     rate=np.max(np.abs(a[:-1]-b[:-1])/(np.diff(z)*capacity),axis=1)*np.max(weights/rings)
     return dict(maximumTemperatureDifferenceBoundK=float(np.dot(np.diff(times),rate)),
