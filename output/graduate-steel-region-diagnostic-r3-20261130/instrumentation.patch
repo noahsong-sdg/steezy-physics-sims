@@ -1,0 +1,66 @@
+diff --git a/src/random_ray/flat_source_domain.cpp b/src/random_ray/flat_source_domain.cpp
+index 83128fd..2179d4e 100644
+--- a/src/random_ray/flat_source_domain.cpp
++++ b/src/random_ray/flat_source_domain.cpp
+@@ -311,6 +311,34 @@ int64_t FlatSourceDomain::add_source_to_scalar_flux()
+     }
+   }
+
++  if (simulation::current_batch == settings::n_batches &&
++      solve_ == RandomRaySolve::FORWARD_FOR_ADJOINT) {
++    double max_flux = 0.0;
++    for (int64_t se = 0; se < n_source_elements(); se++) {
++      max_flux = std::max(max_flux, source_regions_.scalar_flux_final(se));
++    }
++  // Observe target-region eligibility without changing transport state.
++  for (int64_t sr = 0; sr < n_source_regions(); sr++) {
++    for (int g = 0; g < negroups_; g++) {
++      for (const auto& task : source_regions_.tally_task(sr, g)) {
++        const auto id = model::tallies[task.tally_idx]->id();
++        if (std::find(fw_cadis_local_targets_.begin(),
++              fw_cadis_local_targets_.end(), id) ==
++            fw_cadis_local_targets_.end()) {
++          continue;
++        }
++        const double flux = source_regions_.scalar_flux_final(sr, g);
++        write_message(5,
++          "FWCADIS_DIAG,forward,{},{},{},{},{},{},{},{},{}", sr, g, id,
++          task.filter_idx, source_regions_.n_hits(sr),
++          simulation::current_batch, source_regions_.is_small(sr), flux,
++          flux > ZERO_FLUX_CUTOFF * max_flux);
++      }
++    }
++  }
++
++  }
++
+   // Return the number of source regions that were hit this iteration
+   return n_hits;
+ }
+@@ -1259,6 +1287,26 @@ void FlatSourceDomain::set_fw_adjoint_sources()
+     }
+   }
+
++  // Observe target-region eligibility without changing transport state.
++  for (int64_t sr = 0; sr < n_source_regions(); sr++) {
++    for (int g = 0; g < negroups_; g++) {
++      for (const auto& task : source_regions_.tally_task(sr, g)) {
++        const auto id = model::tallies[task.tally_idx]->id();
++        if (std::find(fw_cadis_local_targets_.begin(),
++              fw_cadis_local_targets_.end(), id) ==
++            fw_cadis_local_targets_.end()) {
++          continue;
++        }
++        const double flux = source_regions_.scalar_flux_final(sr, g);
++        write_message(5,
++          "FWCADIS_DIAG,adjoint,{},{},{},{},{},{},{},{},{}", sr, g, id,
++          task.filter_idx, source_regions_.n_hits(sr),
++          simulation::current_batch, source_regions_.is_small(sr), flux,
++          flux > ZERO_FLUX_CUTOFF * max_flux);
++      }
++    }
++  }
++
+   // Then, compute the adjoint source for each source region
+ #pragma omp parallel for
+   for (int64_t sr = 0; sr < n_source_regions(); sr++) {

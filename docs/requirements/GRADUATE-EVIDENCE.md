@@ -303,3 +303,13 @@ The [Maxwellian thermal-exchange study](../reviews/graduate-thermal-exchange-202
 ## Closed electron–gas temperature relaxation — 30 November 2026
 
 The [two-temperature evolution study](../reviews/graduate-elastic-relaxation-20261130/README.md) records 81 passing rows. Fine temperature differences from independent adaptive two-state integration stay below 9.430e-7 of the initial temperature difference, against a 0.002 budget. Time refinement, energy conservation, temperature ordering, independent quadrature, and adaptive-reference checks pass. Thirteen imported/new Rust tests and five malformed-output controls pass. The prior thermal-exchange campaign remains byte-identical. This adds conditional energy-feedback evidence under S-01.03. Fixed composition and maintained Maxwellian assumptions, missing data, inelastic processes, electrical closure, and app admission remain open.
+
+## Deep-steel detector-region diagnostic — 30 November 2026
+
+The [native diagnostic review](../reviews/graduate-steel-region-diagnostic-20261130/README.md) records a same-input replay with 1400 paired rows.
+All 700 target region/group entries remain eligible; none fails the small-region rule or flux cutoff.
+All weight-window datasets and forward/adjoint tally accumulators match the baseline exactly.
+Seven regression tests pass, including stale schemas and reset-counter controls.
+Earlier MPI and diagnostic-location failures remain retained.
+This rejects small-region source removal for the tested pilot, but does not resolve continuous-energy precision or the physical shielding discrepancy.
+S-02.05 remains open.

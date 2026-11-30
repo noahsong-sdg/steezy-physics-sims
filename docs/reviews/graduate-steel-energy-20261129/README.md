@@ -127,3 +127,10 @@ Page and derivation-panel width checks passed. No page errors occurred.
 The captured desktop and phone derivation images were inspected.
 The [browser log](../../../output/graduate-rare-score-browser-20261129/browser.log) records this later check.
 This verification supersedes the earlier browser-verification limitation for the new lesson only.
+
+### Subsequent region-level evidence
+
+The [native detector-region diagnostic](../graduate-steel-region-diagnostic-20261130/README.md) now tests the small-region hypothesis directly.
+All 700 target region/group entries remain eligible in a numerically identical replay.
+Thus, small-region removal does not explain this pilot's failed precision.
+Response-weighted importance remains an untested alternative; the physical benchmark and sampling requirements remain open.

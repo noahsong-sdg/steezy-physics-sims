@@ -1,0 +1,6 @@
+{
+  "sourceRevision": "a533fcd7f39f9f20bd769a37723c20c009bde079",
+  "originalSHA256": "cd799de9d6de363927aaa63afc73c778d52c4fbe000bea779e51349e43a59dfd",
+  "instrumentedSHA256": "6913208daac17650d00f41a403ac2b2fe831bc11b82e0527d1973b54a30ae4b0",
+  "scope": "Read-only final-forward and pre-adjoint target eligibility diagnostics."
+}
