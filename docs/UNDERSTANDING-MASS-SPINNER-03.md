@@ -318,6 +318,142 @@ Try an unseen case: predict the effect of changing cylinder aspect ratio before 
 Explain which conservation checks could pass even if the assumed wall law were wrong.
 Reading the worked answers does not establish independent learner mastery.
 
+## Does constant electron energy mean constant temperature?
+
+The live thermal controls evolve gas and liner temperatures under specified inputs.
+The separate offline reference also evolves charge fractions and electron energy.
+These are different models. The offline reference has not passed physical discharge acceptance.
+
+Electron temperature Te describes the assumed electron distribution and uses eV here.
+It is different from gas temperature in kelvin.
+Let m be the mean number of free electrons per lithium nucleus under quasineutrality.
+Quasineutrality means the electron charge balances the total ion charge in this uniform reference.
+Let P be ground-state ionization energy stored per nucleus.
+Electron-plus-potential energy Ue and heavy-particle thermal energy Uh are:
+
+```math-static
+\begin{aligned}
+U_e&=\frac32mT_e+P,\\
+U_h&=\frac32T_h.
+\end{aligned}
+```
+
+Both energies use eV per nucleus. Th uses eV and is common to all heavy charge states by assumption.
+Ionization changes electron number and potential storage. It does not change the number of lithium nuclei.
+The reference therefore changes electron heat capacity while keeping heavy-particle heat capacity fixed.
+It does not calculate the relaxation needed to establish a common heavy temperature.
+
+Predict before reading the electron-energy answer:
+Suppose two hypothetical states contain only neutral and singly ionized lithium.
+Keep Ue fixed while m increases from 0.01 to 0.02.
+The initial Te is 10 eV. Must the final Te be 10 eV, 5 eV, or lower than 5 eV?
+
+Use P = m I for these two charge states.
+The [NIST lithium ionization energy](https://physics.nist.gov/cgi-bin/ASD/ie.pl?format=0&spectra=Li&units=1) gives I = 5.391714996 eV.
+This is an energy-accounting comparison, not a predicted time history.
+
+<details><summary>Check the electron-energy answer</summary>
+
+The final temperature is lower than 5 eV.
+There are more free electrons, and ionization stores more of the fixed Ue as potential energy.
+Calculate the two states with Te = (Ue − P)/(1.5 m):
+
+| Quantity | Value |
+| --- | ---: |
+| Fixed Ue per nucleus | 0.203917 eV |
+| Final P per nucleus | 0.107834 eV |
+| Final electron thermal energy per nucleus | 0.096083 eV |
+| Final Te | 3.203 eV |
+
+The 5 eV answer doubles the electron count but ignores the change in potential storage.
+The 10 eV answer ignores both changes.
+Neither answer follows from fixed stored energy.
+
+</details>
+
+<h3 id="electron-power-balance">What power keeps electron temperature constant?</h3>
+
+Let H be supplied electron power, R radiation loss, and Q elastic transfer from electrons to heavy particles.
+All three use eV per nucleus per second in this reference.
+Q is signed; heavy particles can return energy when they are hotter.
+A dot means a derivative with respect to physical time.
+The two energy balances are:
+
+```math-static
+\begin{aligned}
+\dot U_e&=H-R-Q,\\
+\dot U_h&=Q.
+\end{aligned}
+```
+
+Add them. Internal elastic transfer cancels; only supplied power and radiation change the combined energy.
+Do not add ionization potential energy again as heavy-particle heat.
+Differentiate the definition of Ue with the product rule:
+
+```math-static
+\begin{aligned}
+\dot U_e&=\frac32m\dot T_e\\
+&\quad+\frac32T_e\dot m+\dot P.
+\end{aligned}
+```
+
+Predict before reading the power-balance answer:
+If H = R + Q, is Te constant while ionization increases m and P?
+Which extra terms must the supply replace to keep Te constant?
+
+<details><summary>Check the power-balance answer</summary>
+
+H = R + Q holds Ue constant at that instant.
+It does not hold Te constant when electron number or potential storage changes.
+For constant Te, the required power is:
+
+```math-static
+H_T=R+Q+\dot P+\frac32T_e\dot m.
+```
+
+The potential term supplies changing ionization storage.
+The last term supplies electron thermal energy associated with changing electron number.
+Both terms are signed; retain their signs during recombination.
+Neither condition makes the whole reacting state stationary.
+
+</details>
+
+The [coupled charge and thermal study](reviews/graduate-reaction-thermal-20261130/README.md) tests this energy account against independent time integration.
+Its numerical checks pass. Missing collision channels, wall exchange, and physical distribution assumptions remain unresolved.
+
+<h3 id="electrical-response-regime">Can an accurate heating calculation use an invalid approximation?</h3>
+
+The conditional conductivity calculation assumes a small angular disturbance about an isotropic Maxwellian electron distribution.
+Write its first-order angular distribution as f = f0(1 + A cos θ).
+Here f0 is positive, θ measures direction from the disturbance axis, and A is its dimensionless amplitude at one energy.
+The first-order term is an approximation, not a complete distribution solution.
+
+Predict before reading the electrical-response answer:
+At A = 1.2, what is the smallest value of f/f0?
+Would agreement between two numerical implementations make this distribution physical?
+Would A = 0.02 alone establish device accuracy?
+
+<details><summary>Check the electrical-response answer</summary>
+
+The minimum is 1 − A = −0.2, at cos θ = −1.
+A probability distribution cannot be negative.
+Numerical agreement can verify the calculation while leaving its physical approximation inconsistent.
+An amplitude of 0.02 avoids this particular positivity failure.
+It does not establish all approximation errors, complete collision data, or agreement with device measurements.
+
+The [electrical power regime study](reviews/graduate-electrical-power-regime-20261130/README.md) finds this positivity failure in all 36 declared conditional combinations.
+The failure occurs somewhere within the supplied 0.05–15 eV window at the calculated power-balancing field.
+Those fields use a partial conductivity contribution, not a complete physical conductivity model.
+The maximum does not bound error in integrated current or heating, and it does not measure a real electron distribution.
+
+</details>
+
+For an unseen case, derive the temperature-rate equation when recombination decreases m and P.
+State which rates you need before deciding whether Te rises or falls.
+Then identify a distribution measurement or kinetic calculation that could test the electrical approximation.
+Reading these worked answers does not establish independent learner mastery.
+[Tutorial 6](UNDERSTANDING-MASS-SPINNER-06.md) explains why equal mean electron energy need not give equal reaction rates.
+
 ## Can a field change decrease resistive heating?
 
 The first experiment changed temperature while the drive inputs stayed fixed.
@@ -346,7 +482,7 @@ It does not calculate evaporation or condensation over time.
 
 Conductivity, heat exchange and heat deposition are specified.
 Use joint spatial and timestep refinement for a wall boundary-layer accuracy test.
-The model does not calculate the electrical discharge or radial fluid momentum.
-It does not calculate ionization or separate electron and ion temperatures.
+The live coupled-separation model does not calculate the electrical discharge or radial fluid momentum.
+Its thermal controls do not calculate ionization or separate electron and ion temperatures.
 
 [Implementation and assumptions](../src/fuel-operation.ts) · [Next: 04 · a useful process](UNDERSTANDING-MASS-SPINNER-04.md)
