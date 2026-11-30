@@ -14,7 +14,7 @@ ROOT=Path(__file__).resolve().parents[2]
 OUT=ROOT/'output/graduate-sparta-cylinder-20261130'
 EXPECTED=set(itertools.product((16384,65536),(40,80),range(1,5)))
 
-def stats(path,n,steps):
+def stats(path,n,steps,require_no_collisions=True):
     lines=path.read_text().splitlines()
     starts=[i for i,line in enumerate(lines) if line.split()==['Step','Np','c_energy']]
     if len(starts)!=1: raise ValueError('Missing or duplicate SPARTA statistics header.')
@@ -29,7 +29,7 @@ def stats(path,n,steps):
         raise ValueError('Stale or incomplete SPARTA run.')
     if rows[1][1]!=int(rows[1][1]) or not 0<=rows[1][1]<=n or any(r[2]<0 for r in rows):
         raise ValueError('Invalid particle count or energy.')
-    if not any('Collide occurs    = 0 ' in line for line in lines):
+    if require_no_collisions and not any('Collide occurs    = 0 ' in line for line in lines):
         raise ValueError('Collisionless run has an invalid collision summary.')
     if not any(line=='Axisymm bad moves = 0' for line in lines):
         raise ValueError('Axisymmetric movement reported errors.')

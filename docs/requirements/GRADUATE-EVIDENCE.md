@@ -231,3 +231,7 @@ The [native SPARTA cylinder reference](../reviews/graduate-sparta-cylinder-20261
 All 16 collisionless runs pass the declared analytic and timestep screens; four invalid-log controls are rejected.
 Observed peak resident memory is 5.62–11.97 MB. The dense uniform-grid estimate remains about 1.98 GB for axisymmetric phase arrays alone under explicit planning assumptions.
 This qualifies the collisionless reference only. Matched collisional comparisons, local dense resolution, physical wall/angle data, and app admission remain open.
+
+## Conditional independent collisional reference — 30 November 2026
+
+The [matched SPARTA study](../reviews/graduate-sparta-collisional-20261130/README.md) records 192 completed native runs. Declared time, grid, and count screens pass; matched Rust survival and energy screens pass at collision strengths 0.1 and 1 for all three angular laws. This adds numerical evidence for S-01.07 and G-05/G-06 within the stated conditional model. Low axis-cell occupancy, full-density resolution, physical cross sections, and experimental applicability remain open. It does not close the complete study requirements.
