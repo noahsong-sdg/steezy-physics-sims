@@ -1,0 +1,144 @@
+{
+  "status": "passed",
+  "qualified": false,
+  "appIntegrationAllowed": false,
+  "exactActiveTallySums": 300,
+  "activeDistanceCm": 6108459.073285176,
+  "segmentCount": 5,
+  "rayCount": 5,
+  "normalizedDelta": 2.2843788668869826e-13,
+  "expectedDelta": 2.284378866886982e-13,
+  "normalizedDistance": 2.9636834817779665e-07,
+  "expectedDistance": 2.9636834817779665e-07,
+  "rayContributions": [
+    {
+      "ray": 1366,
+      "delta": 5.545312546928471e-07
+    },
+    {
+      "ray": 3255,
+      "delta": 5.118671992931922e-07
+    },
+    {
+      "ray": 4442,
+      "delta": 2.96656821774377e-07
+    },
+    {
+      "ray": 3871,
+      "delta": 3.235329515405283e-08
+    },
+    {
+      "ray": 2743,
+      "delta": -5.089288799414726e-12
+    }
+  ],
+  "segments": [
+    {
+      "ray": 1366,
+      "parentRegion": -1,
+      "distanceCm": 0.21708607489502116,
+      "incomingFlux": 0.00016583508113399148,
+      "flatSource": 2.021784295536122e-09,
+      "sigmaT": 0.015429415740072727,
+      "opticalDistance": 0.0033495111856609583,
+      "attenuation": 0.0033439125400036573,
+      "delta": 5.545312546928471e-07,
+      "positionCm": [
+        -0.02219731121605079,
+        72.10000000921293,
+        0.2791587647570259
+      ],
+      "directionXY": [
+        -0.2460627539423601,
+        0.9212934623782446
+      ]
+    },
+    {
+      "ray": 2743,
+      "parentRegion": -1,
+      "distanceCm": 0.33656637758350316,
+      "incomingFlux": 1.0392142701931562e-09,
+      "flatSource": 2.021784295536122e-09,
+      "sigmaT": 0.015429415740072727,
+      "opticalDistance": 0.005193022545427084,
+      "attenuation": 0.005179568659514189,
+      "delta": -5.089288799414726e-12,
+      "positionCm": [
+        -0.33550462355599153,
+        72.29999999405763,
+        -0.6677137950663072
+      ],
+      "directionXY": [
+        0.8035620053313326,
+        -0.5942363867456021
+      ]
+    },
+    {
+      "ray": 3255,
+      "parentRegion": -1,
+      "distanceCm": 0.24491162886299234,
+      "incomingFlux": 0.00013571248564403504,
+      "flatSource": 5.075285192113199e-10,
+      "sigmaT": 0.015429415740072727,
+      "opticalDistance": 0.003778843441978097,
+      "attenuation": 0.003771717194467783,
+      "delta": 5.118671992931922e-07,
+      "positionCm": [
+        0.48671834522281754,
+        72.1000000081662,
+        -0.6270040020410075
+      ],
+      "directionXY": [
+        -0.5322871232820098,
+        0.8166210179405772
+      ]
+    },
+    {
+      "ray": 3871,
+      "parentRegion": -1,
+      "distanceCm": 0.07148709936070594,
+      "incomingFlux": 2.9348624593694694e-05,
+      "flatSource": 5.075285192113199e-10,
+      "sigmaT": 0.015429415740072727,
+      "opticalDistance": 0.0011030042078346014,
+      "attenuation": 0.001102397684007883,
+      "delta": 3.235329515405283e-08,
+      "positionCm": [
+        0.5345472886642977,
+        72.14011946237305,
+        0.7240574456387248
+      ],
+      "directionXY": [
+        -0.8006618002705675,
+        -0.5612125421189188
+      ]
+    },
+    {
+      "ray": 4442,
+      "parentRegion": -1,
+      "distanceCm": 0.9403027447589796,
+      "incomingFlux": 2.059652251773514e-05,
+      "flatSource": 5.075285192113199e-10,
+      "sigmaT": 0.015429415740072727,
+      "opticalDistance": 0.01450832188129425,
+      "attenuation": 0.014403603039681911,
+      "delta": 2.96656821774377e-07,
+      "positionCm": [
+        0.3387918141559844,
+        72.29999999787302,
+        0.18925410976026039
+      ],
+      "directionXY": [
+        -0.3263469014425263,
+        -0.2126974496892682
+      ]
+    }
+  ],
+  "inputSHA256": {
+    "/Users/noahs/Developer/mass-spinner/output/graduate-steel-ray-segments-20261130/audit-evidence.py": "f043cba76cd89a815c86f111949c0a8a8ce88a77c1db793961380bfe0f1dd79e",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-steel-ray-segments-20261130/campaign.json": "7f4fdf93f4907f5bcaa2ccc18bae2808c2d0962a88b134e70923c10049b9d3b3",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-steel-positive-stages-20261130/evidence-audit.json": "843d1cf2ddf81b34a58ff15f637cc9118ee51daeb5177d67378f50ae21f31a23",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-steel-mgxs-generation-20261130/audit.json": "146f935dff9a39a54b64f758f57fd8aceb363b237b01daf665eb2fdffbcf575f",
+    "/Users/noahs/Developer/mass-spinner/scientific/reactor-engineering/steel_native_messages.py": "0fecfea0c4612ce19333c0a4b22ce246926e335b9e9c4ad9a8ea3f6158d9845c"
+  }
+}
