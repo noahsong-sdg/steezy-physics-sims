@@ -247,3 +247,7 @@ The [local SPARTA study](../reviews/graduate-sparta-local-20261130/README.md) re
 ## Local relative budgets and fixed sampling follow-up — 30 November 2026
 
 The [local precision study](../reviews/graduate-sparta-local-precision-20261130/README.md) retains a failed 96-run campaign. Relative analytic and refinement screens pass, but two final inner-annulus energy precision checks exceed the declared 5% target. A separately declared 24-run follow-up produces a fixed combined sample of 32 independent runs for the affected case. All 60 follow-up precision checks pass; the largest six-standard-error ratio is 2.636%. Original failure criteria and evidence remain intact. Measured peak memory stays below 57 MB. This improves numerical evidence under S-01.07 without qualifying full distributions, full density, physical cross sections, or device performance.
+
+## Local velocity cumulative fractions — 30 November 2026
+
+The [velocity cumulative study](../reviews/graduate-sparta-velocity-cdf-20261130/README.md) records 96 native runs. All 640 analytic, 1440 refinement, and 480 precision checks pass at four speed thresholds per direction and annulus. The largest six-standard-error estimate is 4.107% of local annular inventory against a 5% budget. Retained moments, occupancy, and counts match exactly after diagnostic insertion. Peak measured memory remains below 60 MB. This adds distribution-shape evidence under S-01.07; complete distributions, physical angular laws, full-density convergence, and device applicability remain open.
