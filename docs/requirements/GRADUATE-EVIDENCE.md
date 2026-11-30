@@ -154,3 +154,8 @@ The gas/bath kinetic-energy account closes. Complete film/wall energy, temperatu
 The [liquid caloric reference](../reviews/graduate-lithium-caloric-20261130/README.md) implements source-based liquid properties and a separately declared ideal atomic gas energy reference.
 Six Rust tests and independent Cp integration pass, but the exact-temperature source-table gate fails at the first displayed row.
 A lower-endpoint rounding diagnostic is retained as inference. Caloric admission, complete phase energy, and coupled wall feedback remain open.
+
+The liquid caloric follow-up compares phase enthalpy with the vapor-pressure slope at six temperatures.
+The caloric estimate is 1.61–4.42% lower under the declared ideal atomic gas approximation.
+The analytic pressure slope passes an independent finite-difference check within 1e-8 relative error.
+This diagnostic does not establish source error or physical acceptance. Phase consistency remains open before coupled wall heating.

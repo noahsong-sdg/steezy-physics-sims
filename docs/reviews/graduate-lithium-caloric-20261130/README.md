@@ -86,3 +86,52 @@ Resolve the source temperature precision without treating a fitted interpretatio
 Then assess common-reference phase energies, pressure corrections, and caloric/vapor-pressure consistency.
 Keep bulk liquid properties separate from substrate-bound energetics and measured surface kinetics.
 Complete film/wall storage and temperature feedback only with these assumptions visible.
+
+## Phase-energy consistency diagnostic
+
+The source inspection confirms that the NIST plot starts at 453.69 K.
+Its plot configuration does not establish the unrounded temperature used by the displayed table row.
+The original failed gate therefore remains unchanged.
+
+A separate diagnostic compares two latent heats without fitting either source.
+Latent heat is the molar enthalpy difference between gas and liquid at the same temperature.
+The caloric estimate uses the liquid polynomial and the declared ideal atomic gas approximation.
+The pressure estimate uses the ideal-gas, negligible-liquid-volume form of the Clapeyron equation:
+
+`L = R T² d(ln p_sat)/dT`.
+
+For the NIST Antoine fit, this gives `L = R ln(10) B T²/(T − 9.52)²`, with `B = 7918.984 K`.
+The inspected source gives a pressure-fit interval of 298.14–1599.99 K.
+The diagnostic only samples the overlap with the liquid fit.
+
+| Temperature (K) | Caloric latent heat (kJ/mol) | Pressure-slope latent heat (kJ/mol) | Relative difference |
+| --- | --- | --- | --- |
+| 500 | 154.917 | 157.549 | −1.67% |
+| 574 | 154.242 | 156.764 | −1.61% |
+| 700 | 153.164 | 155.816 | −1.70% |
+| 800 | 152.347 | 155.281 | −1.89% |
+| 1000 | 150.727 | 154.535 | −2.46% |
+| 1500 | 146.770 | 153.550 | −4.42% |
+
+These differences are not numerical integration errors.
+An independent centered derivative agrees with the analytic pressure slope within a relative limit of 1e-8.
+The gas reference uncertainty alone is 1 kJ/mol.
+This value is not a complete uncertainty budget for the comparison.
+The pressure-fit uncertainty, gas-model error, and liquid-data uncertainty remain unquantified.
+Do not interpret the difference as a statistically established source error.
+
+The physical cause remains unresolved.
+Possible contributions include the ideal atomic gas approximation and independent empirical source fits.
+A constant reference shift cannot remove the full temperature dependence of the difference.
+Do not adjust the reference or pressure coefficients to force agreement.
+A coupled model must bound this discrepancy against its heat-output budget or use a supported consistent thermodynamic description.
+
+Run the diagnostic with:
+
+```sh
+/Users/noahs/Developer/salamander-env/envs/moose/bin/python scientific/continuous-extraction/diagnose_lithium_phase_energy.py
+```
+
+The output is `output/graduate-lithium-caloric-20261130/phase-energy-diagnostic.json`.
+Its status is DIAGNOSTIC_ONLY. It does not replace the failed audit or admit app coupling.
+The diagnostic also rejects temperatures outside the liquid interval, including nonfinite values.
