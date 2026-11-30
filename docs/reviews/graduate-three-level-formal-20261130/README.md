@@ -100,3 +100,13 @@ warning remains. The twenty-call two-level compatibility campaign remains active
 This resolves the fixed-population quadrature discrepancy for the declared cases.
 It does not close the native nonlinear population solve, its spatial convergence,
 real-device cooling, or app admission.
+
+## Completed two-level compatibility result
+
+The sequential compatibility campaign is complete. All twenty two-level outputs
+are byte-identical to the original fine-grid campaign, despite different executable
+bytes. See the [compatibility summary](compatibility-summary.json).
+Every retained output hash, the manifest, each direct byte comparison, and the
+rebuilt executable hash were verified. This closes the previously pending
+numerical-behavior check for exposing the crate-local transfer entry point.
+It does not change the earlier physical and app-admission limits.

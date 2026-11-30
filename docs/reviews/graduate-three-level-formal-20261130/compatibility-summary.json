@@ -1,0 +1,88 @@
+{
+  "caseCount": 20,
+  "byteIdenticalCases": 20,
+  "cases": [
+    {
+      "name": "surface-log-1000.0-1.0-0.001-512-32-128",
+      "byteIdentical": true
+    },
+    {
+      "name": "surface-log-1000.0-1.0-0.001-1024-32-128",
+      "byteIdentical": true
+    },
+    {
+      "name": "surface-log-1000.0-1.0-0.001-2048-32-128",
+      "byteIdentical": true
+    },
+    {
+      "name": "surface-log-1000.0-1.0-0.001-2048-16-128",
+      "byteIdentical": true
+    },
+    {
+      "name": "surface-log-1000.0-1.0-0.001-2048-32-64",
+      "byteIdentical": true
+    },
+    {
+      "name": "surface-log-100000.0-1.0-0.001-512-32-128",
+      "byteIdentical": true
+    },
+    {
+      "name": "surface-log-100000.0-1.0-0.001-1024-32-128",
+      "byteIdentical": true
+    },
+    {
+      "name": "surface-log-100000.0-1.0-0.001-2048-32-128",
+      "byteIdentical": true
+    },
+    {
+      "name": "surface-log-100000.0-1.0-0.001-2048-16-128",
+      "byteIdentical": true
+    },
+    {
+      "name": "surface-log-100000.0-1.0-0.001-2048-32-64",
+      "byteIdentical": true
+    },
+    {
+      "name": "surface-log-1000.0-5.0-0.001-512-32-128",
+      "byteIdentical": true
+    },
+    {
+      "name": "surface-log-1000.0-5.0-0.001-1024-32-128",
+      "byteIdentical": true
+    },
+    {
+      "name": "surface-log-1000.0-5.0-0.001-2048-32-128",
+      "byteIdentical": true
+    },
+    {
+      "name": "surface-log-1000.0-5.0-0.001-2048-16-128",
+      "byteIdentical": true
+    },
+    {
+      "name": "surface-log-1000.0-5.0-0.001-2048-32-64",
+      "byteIdentical": true
+    },
+    {
+      "name": "surface-log-100000.0-5.0-0.001-512-32-128",
+      "byteIdentical": true
+    },
+    {
+      "name": "surface-log-100000.0-5.0-0.001-1024-32-128",
+      "byteIdentical": true
+    },
+    {
+      "name": "surface-log-100000.0-5.0-0.001-2048-32-128",
+      "byteIdentical": true
+    },
+    {
+      "name": "surface-log-100000.0-5.0-0.001-2048-16-128",
+      "byteIdentical": true
+    },
+    {
+      "name": "surface-log-100000.0-5.0-0.001-2048-32-64",
+      "byteIdentical": true
+    }
+  ],
+  "rawManifestSHA256": "126b2c5a7dba1a91aac429c5ac3c45138ec08eee64d70cda491844776adce41c",
+  "executableSHA256": "e1dacb26b1f637d6c843c7e40e59999b57daee3150f26633333fda99cfb44404"
+}

@@ -249,3 +249,11 @@ identities, source/executable identities, and baseline identities are verified.
 Maximum population change is 5.94122e-10 and maximum relative escaped-power
 change is 7.41344e-10. The declared spatial-refinement study remains next;
 these eight-cell results do not close spatial or physical qualification.
+
+
+The [two-level visibility compatibility campaign](../reviews/graduate-three-level-formal-20261130/README.md)
+is complete: all twenty retained fine-grid outputs remain byte-identical under
+the rebuilt executable. All output hashes, direct byte comparisons, the manifest,
+and executable identity are verified. The separate three-level 8/16/32 mesh
+campaign is active, beginning with its own 108-input compatibility gate. Its
+spatial outcome remains pending. No app integration is admitted by these results.
