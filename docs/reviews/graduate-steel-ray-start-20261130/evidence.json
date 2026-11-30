@@ -1,0 +1,24 @@
+{
+  "status": "checked",
+  "boundsCm": [
+    [
+      -63.5,
+      -14.1,
+      -59.5
+    ],
+    [
+      63.5,
+      151.56,
+      67.5
+    ]
+  ],
+  "diagonalCm": 244.33836293140706,
+  "inactiveDistanceCm": 244.33836293140706,
+  "initialAngularFluxRemovedBeforeScoring": true,
+  "transportDistanceConvergenceEstablished": false,
+  "inputSHA256": {
+    "/Users/noahs/Developer/mass-spinner/output/graduate-steel-long-forward-20261130/seed-2601/settings.xml": "55096c27a4051de82e262071c1e80f24de8b282620005a0e57e85f644f8f9d8e",
+    "/Users/noahs/Developer/SALAMANDER/cardinal/contrib/openmc/src/boundary_condition.cpp": "b37bf075f797e7c5002dc7ddfd6c153fb0f633ffd49ec46f96ae0cff734fbddb",
+    "/Users/noahs/Developer/SALAMANDER/cardinal/contrib/openmc/src/random_ray/random_ray.cpp": "8489e0976b2727047b0a1fff23d6fa786f5ec3a72c13bd730889a9b0a3bef3f1"
+  }
+}

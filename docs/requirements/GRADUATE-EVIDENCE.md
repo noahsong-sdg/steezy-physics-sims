@@ -396,3 +396,12 @@ Maximum block differences are 198.242% and 99.448%; the maximum between-seed dif
 The independent audit verifies retained inputs, statepoint identities, signed cumulative reconstruction, and recomputed decisions.
 Longer iteration at this sampling budget does not establish converged forward responses.
 Ray resolution, physical benchmark agreement, normalized-source CE work, and app admission remain open under S-02.05.
+
+## Initial angular-flux boundary assessment — 30 November 2026
+
+The [ray-start assessment](../reviews/graduate-steel-ray-start-20261130/README.md) traces native vacuum handling and inactive-to-active segment splitting.
+The inactive ray length equals the rectangular domain diagonal.
+Every straight interior ray reaches a vacuum boundary within that distance; the native boundary code resets its angular flux to zero.
+This rules out retained initial angular-flux memory under the checked geometry and execution path.
+It does not establish source-iteration or transport-distance convergence, or identical outputs after a distance change.
+No native or app behavior changes; S-02.05 remains open.
