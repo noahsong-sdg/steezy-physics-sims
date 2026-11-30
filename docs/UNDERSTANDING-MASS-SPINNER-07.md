@@ -582,3 +582,43 @@ Unknown film properties, coolant conditions, and failure criteria can still prev
 For full credit, report excluded cases, numerical uncertainty, and physical uncertainty separately.
 
 </details>
+
+### Does the nuclear-heating conclusion survive changed cooling and contact?
+
+The [joint nuclear study](reviews/graduate-joint-nuclear-20261130/README.md) recomputes the added response for each admitted thermal operator.
+It uses the same delivered beam, cold nuclear field, and deliberate secondary-energy overcount.
+It keeps the eight transitional-flow cases excluded.
+This closes a comparison gap between the nuclear study and the joint thermal study.
+It does not validate the cold source, unresolved film sampling, or physical operating limits.
+
+At each retained time, add the largest nuclear increment to the primary peak to obtain an upper bracket.
+The lower bracket remains the primary peak because the added response is nonnegative.
+The two spatial peaks can occur at different positions; the upper bracket is not an actual combined peak prediction.
+Compare the full histories and include observed numerical changes from both calculations when comparing the backing envelopes.
+
+All 18 admitted cases pass the added-energy and increment-refinement checks at 36 thermal levels.
+The largest added responses are 0.001258 K for copper and 0.001891 K for steel.
+After including observed primary and nuclear numerical changes, the conditional ranges are about 393.093–429.534 K and 462.782–523.599 K.
+The ranges remain separate within these assumptions. They are not measured uncertainty intervals or operating allowables.
+
+Predict before reading the joint-nuclear answer:
+
+1. Explain why the same heat field can give a different temperature increment after changing contact resistance.
+2. Derive the pointwise peak bracket from nonnegative linear superposition.
+3. Explain why this result cannot establish a shutdown-temperature or component-life limit.
+
+<details>
+<summary>Check the joint-nuclear answer</summary>
+
+The thermal operator contains the conductivities, contact resistance, coolant transfer, and advection.
+Changing that operator changes its response to the same deposited power.
+At every position, the added field is nonnegative and no larger than its spatial maximum.
+Adding these inequalities to the primary field gives the stated lower and upper peak brackets.
+Taking separate maxima without preserving the common time can make the upper estimate less informative.
+The screen retains cold-source, spatial-bin, and constant-property assumptions.
+It has no complete delayed-activation, damage, or failure model.
+
+For full credit, distinguish the old baseline response from the newly calculated joint responses.
+State which missing physical evidence can still change the conclusion.
+
+</details>
