@@ -41,3 +41,22 @@ test('integration-ray lesson separates physical source, quadrature and vacuum tr
  assert.equal(guide.href,'https://docs.openmc.org/en/stable/usersguide/random_ray.html#ray-source');
  assert.match(doc.body.textContent!,/cannot correct an omitted reaction/);
 });
+
+test('rare-path lesson links source feedback to evidence without claiming convergence',t=>{
+ const source=readFileSync('docs/UNDERSTANDING-MASS-SPINNER-07.md','utf8');
+ const dom=new JSDOM(understandingPage(source,'067cba27fd27d5593678e0f6067692d8e0ee8a91',numberedTutorials.find(p=>p.number==='07')!));
+ t.after(()=>dom.window.close());const doc=dom.window.document;
+ assert.ok([...doc.querySelectorAll('h3')].some(h=>h.textContent==='Can one rare path affect several iterations?'));
+ const answers=[...doc.querySelectorAll('details')].find(d=>d.querySelector('summary')?.textContent==='Check the rare-path answers')!;
+ assert.equal(answers.open,false);
+ assert.match(answers.textContent!,/101\/200 = 50.5%/);
+ assert.match(answers.textContent!,/numerical, not a physical transient/);
+ assert.match(answers.textContent!,/inactive iterations alone do not prove convergence/);
+ assert.ok(source.indexOf('Predict before reading the rare-path answers')<source.indexOf('Check the rare-path answers'));
+ for(const [label,path] of [['source-connected ray study','graduate-steel-flux-origin-20261130'],['source equation audit','graduate-steel-source-feedback-20261130']]){
+  const link=[...doc.querySelectorAll('a')].find(a=>a.textContent===label)!;
+  assert.ok(link.href.includes(path!));
+ }
+ assert.match(doc.body.textContent!,/do not establish physical benchmark agreement/);
+ assert.match(doc.body.textContent!,/correlate neighboring iterations/);
+});
