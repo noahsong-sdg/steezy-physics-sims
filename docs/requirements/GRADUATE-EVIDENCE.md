@@ -405,3 +405,10 @@ Every straight interior ray reaches a vacuum boundary within that distance; the 
 This rules out retained initial angular-flux memory under the checked geometry and execution path.
 It does not establish source-iteration or transport-distance convergence, or identical outputs after a distance change.
 No native or app behavior changes; S-02.05 remains open.
+
+## Integration-ray learning distinction — 30 November 2026
+
+The [Tutorial 7 sampling review](../reviews/graduate-ray-sampling-lesson-20261130/README.md) adds physical-source and integration-source distinctions with three prediction questions.
+It explains randomized sampling and the native vacuum-track behavior without changing simulation settings.
+Twenty focused unit tests and six desktop/phone browser tests pass.
+This contributes to G-10; actual learner assessment and scientific acceptance remain open.
