@@ -169,3 +169,9 @@ The [JANAF source comparison](../reviews/graduate-lithium-janaf-20261130/README.
 This narrows the larger pressure-slope discrepancy; it does not establish experimental agreement or physical acceptance.
 The 2024 NIST pressure fit differs from the older fit at three overlap points and excludes the 500/574 K cases.
 Atomic fugacity, total vapor pressure, and molecular contributions remain separate unresolved inputs.
+
+The [atomic equilibrium candidate](../reviews/graduate-atomic-equilibrium-20261130/README.md) derives fugacity from shared phase enthalpy and entropy.
+Seven temperatures pass independent formula and derivative checks. Eleven Rust tests pass; the adjacent phase suite passes 29 tests.
+All three prior caloric/film/phase CSV baselines remain byte-identical.
+JANAF atomic fugacity differences stay below 0.025% at six diagnostic points. The 700 K fit jump remains visible.
+This is piecewise numerical consistency, not physical total-vapor or device acceptance. Constitutive sensitivity, speciation, and wall feedback remain open.

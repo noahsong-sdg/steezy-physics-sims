@@ -51,3 +51,10 @@ Physical acceptance requires applicable pressure/speciation evidence and an unce
 - https://janaf.nist.gov/tables/Li-003.txt
 
 The gas Shomate fit starts above this study range. Do not extrapolate it downward.
+
+## Junction source comparison
+
+Add an exact 700 K output row to complete all six selected integer-temperature source comparisons.
+Use a five-point forward derivative on the high-temperature branch at this junction.
+Use the same 1e-8 derivative limit. Do not differentiate across the jump.
+Retain the initial six-point output and evidence separately from this seven-point campaign.

@@ -3,14 +3,15 @@ pub(crate) const R:f64=8.31446261815324;
 const LIQUID_REFERENCE:f64=2380.002;
 const GAS_REFERENCE:f64=159300.0;
 const REFERENCE_K:f64=298.15;
-const LOW:[f64;6]=[32.46972,-2.635975,-6.327128,4.230359,0.005686,-7.117319];
-const HIGH:[f64;6]=[26.00896,5.632375,-4.013227,0.873686,0.344150,-4.199690];
-pub(crate) struct Liquid {pub(crate) cp:f64,pub(crate) enthalpy:f64}
-fn polynomial(temperature:f64,c:[f64;6])->Liquid {
+const LOW:[f64;7]=[32.46972,-2.635975,-6.327128,4.230359,0.005686,-7.117319,74.29361];
+const HIGH:[f64;7]=[26.00896,5.632375,-4.013227,0.873686,0.344150,-4.199690,66.36284];
+pub(crate) struct Liquid {pub(crate) cp:f64,pub(crate) enthalpy:f64,pub(crate) entropy:f64}
+fn polynomial(temperature:f64,c:[f64;7])->Liquid {
     let t=temperature/1000.0;
-    let [a,b,c,d,e,f]=c;
+    let [a,b,c,d,e,f,g]=c;
     Liquid {cp:a+b*t+c*t*t+d*t*t*t+e/(t*t),
-        enthalpy:1000.0*(a*t+b*t*t/2.0+c*t*t*t/3.0+d*t*t*t*t/4.0-e/t+f)}
+        enthalpy:1000.0*(a*t+b*t*t/2.0+c*t*t*t/3.0+d*t*t*t*t/4.0-e/t+f),
+        entropy:a*t.ln()+b*t+c*t*t/2.0+d*t*t*t/3.0-e/(2.0*t*t)+g}
 }
 pub(crate) fn liquid(temperature:f64)->Result<Liquid,String> {
     if !temperature.is_finite()||!(453.69..=1620.12).contains(&temperature) {
@@ -23,6 +24,10 @@ pub(crate) fn gas_internal(temperature:f64)->Result<f64,String> {
         return Err("Temperature is outside the declared ideal atomic gas range.".into());
     }
     Ok(GAS_REFERENCE+2.5*R*(temperature-REFERENCE_K)-R*temperature)
+}
+pub(crate) fn gas_entropy(temperature:f64)->Result<f64,String> {
+    gas_internal(temperature)?;
+    Ok(138.782+2.5*R*(temperature/REFERENCE_K).ln())
 }
 pub(crate) fn gas_crossing(temperature:f64)->Result<f64,String> {
     Ok(gas_internal(temperature)?+0.5*R*temperature)
@@ -66,6 +71,17 @@ mod tests {
     #[test] fn low_temperature_gas_shomate_extrapolation_is_not_used() {
         for t in [298.15,500.0,1600.0] {assert!(gas_internal(t).is_ok());}
         for t in [298.14,1600.01,f64::NAN] {assert!(gas_internal(t).is_err());}
+    }
+    #[test] fn entropy_derivative_and_gas_reference_are_consistent() {
+        assert_eq!(gas_entropy(REFERENCE_K).unwrap(),138.782);
+        for t in [500.0,574.0,600.0,800.0,1000.0,1500.0] {
+            let h=0.001;
+            let slope=(liquid(t+h).unwrap().entropy-liquid(t-h).unwrap().entropy)/(2.0*h);
+            assert!((slope*t/liquid(t).unwrap().cp-1.0).abs()<1e-8);
+            let slope=(gas_entropy(t+h).unwrap()-gas_entropy(t-h).unwrap())/(2.0*h);
+            assert!((slope*t/(2.5*R)-1.0).abs()<1e-8);
+        }
+        assert!(gas_entropy(f64::NAN).is_err());
     }
     #[test] fn junction_retains_both_source_polynomials() {
         assert_eq!(liquid(700.0).unwrap().enthalpy,polynomial(700.0,HIGH).enthalpy);
