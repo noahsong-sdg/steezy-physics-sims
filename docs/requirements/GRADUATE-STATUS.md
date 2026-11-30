@@ -181,3 +181,8 @@ Further spatial qualification, multilevel extension, physical applicability, and
 The [radiation conditioning audit](../reviews/graduate-radiation-conditioning-20261130/README.md) reconstructs the exact fixed-bath population-to-flux identity for all 16 retained surface-grid cases.
 It explains how population refinement can pass while relative net cooling fails.
 This is a diagnostic of sensitivity, not a new spatial acceptance result or physical validation.
+
+The [fine fourth-power mesh study](../reviews/graduate-two-level-fine-mesh-20261130/README.md) completes 35 native calls for the seven unresolved cases.
+All seven pass source residual and energy criteria; four pass all resolution checks, while three retain spatial failures.
+All repeated 256-cell outputs remain byte-identical; the retained manifest and source identity are verified.
+The declared logarithmic reference-depth mesh is the next numerical comparison. App admission remains closed.

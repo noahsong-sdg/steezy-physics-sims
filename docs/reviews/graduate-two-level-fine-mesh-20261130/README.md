@@ -1,6 +1,6 @@
 # Fine surface-mesh study
 
-Date: 30 November 2026. Status: running; no acceptance decision.
+Date: 30 November 2026. Status: complete; three spatial failures remain.
 
 ## Problem and implementation
 
@@ -42,3 +42,27 @@ Existing tests check weighted accounting and old-command compatibility.
 The changed execution path selects the mesh before validating its permitted size; validation still precedes matrix allocation.
 No persisted app schema, network path, external data permission, or app calculation changes.
 Numerical and physical acceptance remain open. Do not connect this study to quantitative app radiation losses.
+
+## Completed results
+
+All seven cases pass source residual and energy criteria. Four pass all resolution criteria.
+Three retain failed spatial criteria; all angular and frequency comparisons pass.
+All seven repeated 256-cell outputs remain byte-identical.
+The campaign exits with status 1 because acceptance is incomplete.
+
+| theta | epsilon | reference depth | spatial flux change | resolution |
+| ---: | ---: | ---: | ---: | --- |
+| 1.0 | 0.001 | 1000.0 | 0.066954% | pass |
+| 1.0 | 0.001 | 100000.0 | 0.302524% | fail |
+| 1.0 | 0.1 | 100000.0 | 0.034293% | pass |
+| 5.0 | 0.001 | 1000.0 | 0.114180% | fail |
+| 5.0 | 0.001 | 100000.0 | 0.413381% | fail |
+| 5.0 | 0.1 | 1000.0 | 0.008814% | pass |
+| 5.0 | 0.1 | 100000.0 | 0.060197% | pass |
+
+All 71 retained file identities and the manifest hash were verified after completion.
+The 35 sequential native calls took 617.618 seconds in total.
+Maximum reported child peak resident memory was 10387456 bytes.
+These are operational observations for this machine, not a performance comparison with another solver.
+The [case table](summary.csv) and [summary](summary.json) retain the scientific decisions and identities.
+The three failed cases require further spatial work; physical and app acceptance remain open.
