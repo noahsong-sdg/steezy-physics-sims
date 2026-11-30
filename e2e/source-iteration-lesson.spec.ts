@@ -1,0 +1,20 @@
+import {test,expect} from '@playwright/test';
+
+test('source iteration lesson fits and reveals reasoning on each viewport',async({page})=>{
+ const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
+ await page.goto('/tutorial-07.html');
+ await page.getByRole('heading',{name:'Why is source iteration not physical time?',exact:true}).scrollIntoViewIfNeeded();
+ await expect(page.getByRole('heading',{name:'Why is source iteration not physical time?',exact:true})).toBeVisible();
+ const equations=page.locator('.equation-static');await expect(equations).toHaveCount(2);
+ for(const equation of await equations.all()){
+  await expect(equation.locator('math')).toHaveCount(1);
+  expect(await equation.evaluate(e=>e.scrollWidth<=e.clientWidth)).toBe(true);
+ }
+ const summary=page.getByText('Check the iteration answers',{exact:true});
+ await summary.click();
+ await expect(page.getByText('The earlier sum is 20 and the later sum is 90.',{exact:false})).toBeVisible();
+ await expect(page.getByText('The mean changes from 0.2 to 0.3.',{exact:false})).toBeVisible();
+ await expect(page.getByRole('link',{name:'native stage trace',exact:true})).toHaveAttribute('href',/graduate-steel-negative-stages-20261130/);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ expect(errors).toEqual([]);
+});

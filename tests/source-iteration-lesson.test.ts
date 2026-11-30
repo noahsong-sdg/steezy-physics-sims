@@ -1,0 +1,26 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {JSDOM} from 'jsdom';
+import {understandingPage} from '../scripts/understanding-page.mjs';
+import {numberedTutorials} from '../src/guide-topics.js';
+
+test('source iteration lesson connects numerical updates, block means and failure evidence',t=>{
+ const source=readFileSync('docs/UNDERSTANDING-MASS-SPINNER-07.md','utf8');
+ const dom=new JSDOM(understandingPage(source,'00649d4611b03bba8632f21b150ea1552f406708',numberedTutorials.find(p=>p.number==='07')!));
+ t.after(()=>dom.window.close());const doc=dom.window.document;
+ assert.equal(doc.querySelectorAll('.katex-error').length,0);
+ assert.equal(doc.querySelectorAll('.equation-static math').length,2);
+ assert.equal(doc.querySelectorAll('.equation-static button').length,0);
+ const answer=[...doc.querySelectorAll('details')].find(d=>d.querySelector('summary')?.textContent==='Check the iteration answers')!;
+ assert.equal(answer.open,false);
+ assert.match(answer.textContent!,/\(90−20\)\/20 = 3.5/);
+ assert.match(answer.textContent!,/mean changes from 0.2 to 0.3/);
+ assert.match(answer.textContent!,/no physical time step/);
+ assert.ok(source.indexOf('Predict before reading the answers')<source.indexOf('Check the iteration answers'));
+ for(const label of ['forward iteration study','native stage trace','volume-estimator comparison']){
+  const link=[...doc.querySelectorAll('a')].find(a=>a.textContent===label)!;
+  assert.match(link.href,/docs\/reviews\/graduate-steel-/);
+ }
+ assert.match(doc.body.textContent!,/positive cumulative mean can hide/);
+});
