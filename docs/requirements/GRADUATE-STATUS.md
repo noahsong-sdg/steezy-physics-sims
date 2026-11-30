@@ -147,3 +147,6 @@ A prospective nine-state detailed-balance protocol is recorded; implementation a
 The [closed lithium population check](../reviews/graduate-lithium-inelastic-source-20261130/POPULATION-RESULTS.md) passes five native nodes and 36 pairs.
 Rust, independent SciPy assembly, and analytic equilibrium agree within the prospective criteria.
 Absolute rates, radiation, open charge inventory, discharge applicability, and app admission remain open.
+
+The [absolute population rate conversion](../reviews/graduate-lithium-inelastic-source-20261130/ABSOLUTE-RATE-RESULTS.md) passes six synthetic integral comparisons.
+This verifies the conversion scale within its rounded coefficient budget, not the physical accuracy of lithium rates.

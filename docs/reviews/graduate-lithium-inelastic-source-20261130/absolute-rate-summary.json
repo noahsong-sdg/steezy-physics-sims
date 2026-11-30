@@ -1,0 +1,87 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "temperature_k": 3000.0,
+      "strength": 1.0,
+      "upward_integral_m3_s": 6.509290226945466e-16,
+      "downward_integral_m3_s": 2.62576129860993e-14,
+      "rust_scale_m3_s": 2.6257210826178214e-14,
+      "upward_relative_error": 1.5148750434330973e-16,
+      "downward_relative_error": 0.0,
+      "rust_relative_error": 1.5315936041047696e-05,
+      "passed": true
+    },
+    {
+      "temperature_k": 3000.0,
+      "strength": 3.0,
+      "upward_integral_m3_s": 1.9527870680836396e-15,
+      "downward_integral_m3_s": 7.877283895829789e-14,
+      "rust_scale_m3_s": 7.877163247853465e-14,
+      "upward_relative_error": 0.0,
+      "downward_relative_error": 0.0,
+      "rust_relative_error": 1.5315936040807356e-05,
+      "passed": true
+    },
+    {
+      "temperature_k": 10000.0,
+      "strength": 1.0,
+      "upward_integral_m3_s": 1.0234915616830165e-14,
+      "downward_integral_m3_s": 1.438188693872717e-14,
+      "rust_scale_m3_s": 1.4381666666666667e-14,
+      "upward_relative_error": 0.0,
+      "downward_relative_error": 0.0,
+      "rust_relative_error": 1.5315936040921827e-05,
+      "passed": true
+    },
+    {
+      "temperature_k": 10000.0,
+      "strength": 3.0,
+      "upward_integral_m3_s": 3.07047468504905e-14,
+      "downward_integral_m3_s": 4.31456608161815e-14,
+      "rust_scale_m3_s": 4.3145e-14,
+      "upward_relative_error": 2.0553457979958172e-16,
+      "downward_relative_error": 1.462693379214912e-16,
+      "rust_relative_error": 1.5315936040848694e-05,
+      "passed": true
+    },
+    {
+      "temperature_k": 100000.0,
+      "strength": 1.0,
+      "upward_integral_m3_s": 1.1815492779985368e-14,
+      "downward_integral_m3_s": 4.547951977740433e-15,
+      "rust_scale_m3_s": 1.1815311814653657e-14,
+      "upward_relative_error": 1.3352992040370722e-16,
+      "downward_relative_error": 1.734540973787817e-16,
+      "rust_relative_error": 1.531593604099039e-05,
+      "passed": true
+    },
+    {
+      "temperature_k": 100000.0,
+      "strength": 3.0,
+      "upward_integral_m3_s": 3.5446478339956104e-14,
+      "downward_integral_m3_s": 1.3643855933221298e-14,
+      "rust_scale_m3_s": 3.5445935443960974e-14,
+      "upward_relative_error": 0.0,
+      "downward_relative_error": 1.1563606491918782e-16,
+      "rust_relative_error": 1.531593604090137e-05,
+      "passed": true
+    }
+  ],
+  "failure_controls": {
+    "missing_volume_conversion": true,
+    "altered_energy_units": true,
+    "exchanged_weight": true
+  },
+  "fundamental_coefficient_m3_k_sqrt_s": 8.629132163236302e-12,
+  "rounded_coefficient_relative_error": 1.5315936041082723e-05,
+  "versions": {
+    "python": "3.14.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "physical_validation": false,
+  "app_integration_allowed": false,
+  "executable_sha256": "9aa9615d8e5c235abbc88d660f50e81b87884accba3f15dc3cdd7a19186eab0b",
+  "script_sha256": "c3346876e44601df209725fdc618a0d3fac4b8fbebdc1f2a00b1d224ab62cc20"
+}
