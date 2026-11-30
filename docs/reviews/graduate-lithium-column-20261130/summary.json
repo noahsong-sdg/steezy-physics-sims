@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "defaultGroundFractionThresholds": [
+    {
+      "path": "diameter",
+      "groundFractionForConservativePoint1": 4.513957341944116e-07
+    },
+    {
+      "path": "axial",
+      "groundFractionForConservativePoint1": 1.3541872025832347e-07
+    }
+  ],
+  "counts": {
+    "within-doublet-bound": 9,
+    "excluded-by-component": 45,
+    "needs-profile-overlap": 0
+  },
+  "interpretation": "Conditional uniform heavy-neutral resonance screen; no measured column or escaping-power prediction.",
+  "inputsSHA256": "31657f2770a5bfc4e068d587cb13601c38a599b4f7492dbb2e330b0435975da0",
+  "scriptSHA256": "92f25b4e45b09ae65d814bb52476e7973f8fd3f1bced94d3804b091b459d9ba9",
+  "executableSHA256": "94f35081cff9184910b2ca530c508f496e018330cfff2e97e5d890fbab0ab2d8",
+  "physicalDeviceValidation": false,
+  "appIntegrationAllowed": false,
+  "caseCount": 54,
+  "casesCSV": "summary.csv",
+  "casesSHA256": "9367b307f107d5494ddcabb4d32cf7ad41e06bf17f8dedefbfd5862093bd1caa"
+}

@@ -158,3 +158,8 @@ Opacity, ionization, recombination, electron-energy feedback, applicable rate ac
 The [resonance absorption screen](../reviews/graduate-lithium-opacity-20261130/README.md) passes six public-reference component cases.
 The retained resonance coefficient and collapsed energy pass their source-consistency budgets.
 Actual neutral columns, radiation transport, underlying reference independence, and device optical thinness remain open.
+
+The [rotor resonance-column assessment](../reviews/graduate-lithium-column-20261130/README.md) checks 54 declared uniform-reference cases.
+Column arithmetic passes; 45 cases fail the optical-depth 0.1 screen and nine meet the heavy-doublet bound.
+At default pressure and temperature, both reference sightlines fail even at heavy-neutral ground-state fraction 1e-6.
+Photon escape, real neutral profiles, state populations, thermodynamic applicability, and quantitative radiation-loss admission remain open.
