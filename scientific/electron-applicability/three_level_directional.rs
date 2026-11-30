@@ -2,6 +2,9 @@
 use super::*;
 #[path = "slab_directional.rs"]
 mod field;
+#[cfg(test)]
+#[path = "gmres.rs"]
+mod gmres;
 
 impl Model {
     fn residual_direction(&self, y: &[f64], z: &[f64]) -> Result<(Vec<f64>, Vec<f64>), String> {
@@ -74,6 +77,60 @@ impl Model {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn iterative_steps_match_dense_steps() {
+        let mut largest_residual = 0_f64;
+        let mut largest_step_error = 0_f64;
+        let mut largest_iterations = 0;
+        for tau in [0.01, 1., 1000., 100000.] {
+            for theta in [1., 5.] {
+                for q in [0.001, 0.1] {
+                    let model = Model {
+                        tau,
+                        widths: slab_mesh::logarithmic_fractions(tau, 8).unwrap(),
+                        collision: collisions(theta, q),
+                        angles: 16,
+                        frequencies: 64,
+                    };
+                    let mut y = thin_initial(theta, q, 8).unwrap();
+                    for (i, v) in y.iter_mut().enumerate() {
+                        *v += 0.02 * (i as f64 + 1.).sin();
+                    }
+                    let (residual, matrix) = model.analytic_jacobian(&y).unwrap();
+                    let rhs: Vec<_> = residual.iter().map(|v| -v).collect();
+                    let result = gmres::solve(&rhs, 16, 64, 1e-10, |z| {
+                        Ok(model.residual_direction(&y, z)?.1)
+                    })
+                    .unwrap();
+                    let norm = |v: &[f64]| v.iter().fold(0_f64, |a, b| a.hypot(*b));
+                    let remaining: Vec<_> = matrix
+                        .iter()
+                        .zip(&rhs)
+                        .map(|(row, b)| {
+                            row.iter().zip(&result.x).map(|(a, x)| a * x).sum::<f64>() - b
+                        })
+                        .collect();
+                    let relative = norm(&remaining) / norm(&rhs);
+                    let dense = linear(matrix, rhs).unwrap();
+                    let difference: Vec<_> =
+                        dense.iter().zip(&result.x).map(|(a, b)| a - b).collect();
+                    let step_error = norm(&difference) / norm(&dense);
+                    largest_residual = largest_residual.max(relative);
+                    largest_step_error = largest_step_error.max(step_error);
+                    largest_iterations = largest_iterations.max(result.iterations);
+                    println!("linear tau={tau} theta={theta} q={q} iterations={} residual={relative:.17e} step_error={step_error:.17e}",result.iterations);
+                    assert!(relative <= 1e-10, "Independent residual failed: {relative}");
+                    assert!(
+                        step_error <= 1e-7,
+                        "Dense step comparison failed: {step_error}"
+                    );
+                }
+            }
+        }
+        println!("maximum independent linear residual: {largest_residual:.17e}");
+        println!("maximum relative step error: {largest_step_error:.17e}");
+        println!("maximum linear iterations: {largest_iterations}");
+    }
     #[test]
     fn complete_direction_matches_matrix_and_independent_perturbation() {
         let mut matrix_error = 0_f64;
