@@ -112,6 +112,10 @@ In all 36 retained cases, energies with a negative first-order angular distribut
 This establishes substantial contribution within the conditional integral, not real device error or distribution validity.
 Electrical closure and app admission remain open.
 
+The [wider OPM source inventory](../reviews/graduate-lithium-opm-inventory-20261130/README.md) acquires a separate 5 eV–100 keV momentum-transfer candidate.
+Its total-column definition conflicts with the paper's stated physical total and is not admitted.
+The candidate does not replace the original finite-window table or close the low-energy and inelastic-data requirements.
+
 ## Graduate acceptance decision
 
 **Decision:** Not accepted; required evidence reviews and learner assessments remain incomplete.

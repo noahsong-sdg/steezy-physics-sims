@@ -489,3 +489,12 @@ In every case, these energies supply more than half of the conditional finite-wi
 Nine Rust tests and four Python tests pass, including malformed persisted-data and stale-identity controls.
 This adds partial G-03/G-05 evidence without changing the preceding source or fields.
 It does not bound device error, complete collision data, or qualify physical electrical coupling.
+
+## Wider lithium OPM source inventory — 30 November 2026
+
+The [new source audit](../reviews/graduate-lithium-opm-inventory-20261130/README.md) acquires a publisher supplement with 73 electron-lithium rows from 5 eV to 100 keV.
+All 729 rows across ten sheets use a total-column sum that conflicts with the paper's elastic-plus-absorption definition.
+The total column is not admitted; the separately retained momentum-transfer column remains a candidate.
+Six exact CCC overlap nodes are compared privately without interpolation or source joining.
+Six regression tests and the required repository gates pass.
+Applicable collision coverage, source uncertainty, resolved inelastic channels, and physical discharge admission remain open.
