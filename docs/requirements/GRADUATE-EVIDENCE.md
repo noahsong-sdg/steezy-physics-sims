@@ -164,3 +164,8 @@ The [fixed-temperature phase account](../reviews/graduate-wall-phase-energy-2026
 All 648 cases pass independent analytic inventory/energy and time-refinement checks. All 28 Rust tests pass.
 Common-reference shifts preserve both bath heats, and the old wall-film output remains byte-identical.
 This verifies conditional energy accounting only. Caloric consistency, physical surface inputs, finite wall temperature, and app admission remain open.
+
+The [JANAF source comparison](../reviews/graduate-lithium-janaf-20261130/README.md) finds latent-heat agreement within 2.23 J/mol at six selected temperatures.
+This narrows the larger pressure-slope discrepancy; it does not establish experimental agreement or physical acceptance.
+The 2024 NIST pressure fit differs from the older fit at three overlap points and excludes the 500/574 K cases.
+Atomic fugacity, total vapor pressure, and molecular contributions remain separate unresolved inputs.
