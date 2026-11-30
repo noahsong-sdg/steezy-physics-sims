@@ -243,3 +243,7 @@ The [weighted SPARTA campaign](../reviews/graduate-sparta-weighting-20261130/REA
 ## Local weighted moments and depletion — 30 November 2026
 
 The [local SPARTA study](../reviews/graduate-sparta-local-20261130/README.md) records 48 runs, 240 passing analytic checks, and 540 passing refinement checks. It derives an independent annular ballistic reference for inventory and directional energy. Final axis-cell means fall to about five particles; 9–21% of all cells contain fewer than two particles. This establishes a remaining population limit despite passing moment screens. Local relative-error budgets, distribution shape, and full-density resolution remain open under S-01.07.
+
+## Local relative budgets and fixed sampling follow-up — 30 November 2026
+
+The [local precision study](../reviews/graduate-sparta-local-precision-20261130/README.md) retains a failed 96-run campaign. Relative analytic and refinement screens pass, but two final inner-annulus energy precision checks exceed the declared 5% target. A separately declared 24-run follow-up produces a fixed combined sample of 32 independent runs for the affected case. All 60 follow-up precision checks pass; the largest six-standard-error ratio is 2.636%. Original failure criteria and evidence remain intact. Measured peak memory stays below 57 MB. This improves numerical evidence under S-01.07 without qualifying full distributions, full density, physical cross sections, or device performance.

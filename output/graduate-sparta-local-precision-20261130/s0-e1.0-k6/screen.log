@@ -1,0 +1,72 @@
+SPARTA (27 Aug 2026)
+Running on 1 MPI task(s)
+Created orthogonal box = (0 0 -0.5) to (0.8 0.12 0.5)
+Created 1920 child grid cells
+  CPU time = 0.00018096 secs
+  create/ghost percent = 51.9104 48.0896
+Creating particles ...
+Created 122880 particles
+  CPU time = 0.00672197 secs
+Memory usage per proc in Mbytes:
+  particles (ave,min,max) = 12.5 12.5 12.5
+  grid      (ave,min,max) = 1.51379 1.51379 1.51379
+  surf      (ave,min,max) = 0 0 0
+  modify    (ave,min,max) = 0.102539 0.102539 0.102539
+  total     (ave,min,max) = 14.1163 14.1163 14.1163
+Step Np c_local[1] c_local[2] c_local[3] c_local[4] c_local[5] c_local[6] c_local[7] c_local[8] c_local[9] c_local[10] c_local[11] c_local[12] c_local[13] c_local[14] c_local[15]
+       0   122880 9946186648585948 3.4058846189853923e-05 6.8739151202934471e-05 29838559945757932 0.00010371699087352457 0.00020624440648211496 49730933242930048 0.0001708736639444365 0.00034110030513802384 69623306540101456 0.00023919359206608291 0.00047917976691251438 0 0 5120
+      40   105233 9778474256529742 3.3588430064910378e-05 6.7843038236169013e-05 28676013042778672 9.8264653432013935e-05 0.00018977963526543154 43646178725345264 0.00014338291465063429 0.00025869916514401677 42033430893496856 0.00013940268599388231 0.0002399338341250559 0 0 4588
+      80    81358 7871636161905814 2.5311622251921114e-05 3.8127426428084632e-05 22423276325557264 7.2037185064298685e-05 0.00010573711367836272 30607349665714544 9.6872297217908993e-05 0.00014676525653917869 31832222119795792 9.9961632337513393e-05 0.00017244850436738234 1 3 4753
+     120    56492 5284990887383408 1.5972256346234173e-05 1.5134135613246022e-05 15004323322261400 4.406791057546099e-05 4.5741229640658941e-05 21288519603372440 6.4241100511721325e-05 7.6897757386430176e-05 24410517079178580 7.2705863238542703e-05 0.00010671611263927387 4 6 3122
+     160    37885 3572953865900735 9.929657890630236e-06 6.564114708261352e-06 9726671201068360 2.7126778963769811e-05 1.994360003866992e-05 14711474174356276 3.9343079489509206e-05 3.7560520902995223e-05 17846422414027776 5.0127801376120204e-05 5.8316936855762898e-05 12 19 1578
+Loop time of 0.344569 on 1 procs for 160 steps with 37885 particles
+Performance: 464.348 timesteps/s, 17.592 Mparticle-step/s
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Move    | 0.26051    | 0.26051    | 0.26051    |   0.0 | 75.60
+Coll    | 0.034226   | 0.034226   | 0.034226   |   0.0 |  9.93
+Sort    | 0.014699   | 0.014699   | 0.014699   |   0.0 |  4.27
+Comm    | 0.030173   | 0.030173   | 0.030173   |   0.0 |  8.76
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0.0049372  | 0.0049372  | 0.0049372  |   0.0 |  1.43
+MPI Sync| 1.4067e-05 | 1.4067e-05 | 1.4067e-05 |   0.0 |  0.00
+Other   |            | 1.216e-05  |            |       |  0.00
+
+Particle moves    = 12982318 (13M)
+Cells touched     = 15089601 (15.1M)
+Particle comms    = 0 (0K)
+Boundary collides = 0 (0K)
+Boundary exits    = 50169 (50.2K)
+SurfColl checks   = 0 (0K)
+SurfColl occurs   = 0 (0K)
+Surf reactions    = 0 (0K)
+Collide attempts  = 48746 (48.7K)
+Collide occurs    = 36351 (36.4K)
+Gas reactions     = 0 (0K)
+Particles stuck   = 0
+Axisymm bad moves = 0
+
+Particle-moves/CPUsec/proc: 3.7677e+07
+Particle-moves/step: 81139.5
+Cell-touches/particle/step: 1.16232
+Particle comm iterations/step: 1
+Particle fraction communicated: 0
+Particle fraction colliding with boundary: 0
+Particle fraction exiting boundary: 0.00386441
+Surface-checks/particle/step: 0
+Surface-collisions/particle/step: 0
+Surface-reactions/particle/step: 0
+Collision-attempts/particle/step: 0.0037548
+Collisions/particle/step: 0.00280004
+Gas-reactions/particle/step: 0
+
+Particles: 37885 ave 37885 max 37885 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Cells:     1920 ave 1920 max 1920 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+GhostCell: 0 ave 0 max 0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+EmptyCell: 0 ave 0 max 0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
