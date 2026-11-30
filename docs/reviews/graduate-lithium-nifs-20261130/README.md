@@ -61,3 +61,7 @@ The [five-channel overlap inventory](OVERLAP-RESULTS.md) now compares 82 retaine
 Six lower-energy nodes remain outside the shared ranges.
 Both interpolation methods and source ratios stay private; the sources remain separate.
 No physical agreement or rate-integration acceptance follows from this inventory.
+
+The [all-state acquisition](ALL-STATES-INVENTORY.md) now covers all 95 record blocks and 7377 points.
+One source record contains two negative cross sections.
+Its rejection remains explicit; 94 format-valid records do not qualify the complete set.
