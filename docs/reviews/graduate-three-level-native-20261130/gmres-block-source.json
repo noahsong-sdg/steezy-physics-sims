@@ -1,0 +1,19 @@
+{
+  "sourceSHA256": {
+    "gmres.rs": "07a87ba6df3f29b2e0d17c1e2f4a7c7febd64189ea354846e10fdf84af0d7eaa",
+    "prepare-gmres-block.py": "688e371bdad00cc2bed3251d34ca54b0821ba571493be98f81fbf68e2a7cd9e0",
+    "slab_direct.rs": "40ff76256693093b5e5eb5a070f2e98817e3ea17e25f82eef8f9b17d45d65a7f",
+    "slab_directional.rs": "2a347c77949d2f8953414d478ce658a4da3d4db0659653e6e6fc875404fde6a3",
+    "slab_escape.rs": "e672a50f60fccf803a761ab86f361af678a17b9949bc11acb770915e4148e4b3",
+    "slab_mesh.rs": "2b96a8e7209cf5f651248ef7baf90643b2e0de6f86f0e76e9aab4efee0a8df88",
+    "slab_tangent.rs": "358540eb74bf2f24cbe7b65d0cbb874f846c25c40deef7a2a6f82c7d0c091e7b",
+    "three_level_directional.rs": "bd611a86ece7e2c1e02aa5e57552b64cd80a88afcead4987fabfd0b30df6eb77",
+    "three_level_jacobian.rs": "6b5b5aba84c0d8d14b465d01ce22cadc808ff72280c2cc59bd10d83b684dec65",
+    "three_level_transfer.rs": "5edc81121af12e118d36bed11863b834254055969cf843e1825a267438dcbd2f",
+    "two_level_transfer.rs": "6d64e497dee44a7814ece734af15f71c5ddecf0f8d96cf83499e77fb5eccc0c2"
+  },
+  "compileFlags": [
+    "--cfg newton_gmres",
+    "--cfg analytic_jacobian"
+  ]
+}
