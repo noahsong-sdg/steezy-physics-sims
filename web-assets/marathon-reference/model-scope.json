@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewedOn": "2026-11-27",
+  "reviewedOn": "2026-11-29",
   "purpose": "Explore plasma separation and compare conditional beam-target designs. This project does not establish company hardware performance or a complete nuclear power plant.",
   "objectives": [
     {
@@ -68,7 +68,7 @@
     {
       "id": "coupling",
       "label": "Coupled target numerical temperature checks",
-      "evidence": "output/target-foundation-v2/campaign.json",
+      "evidence": "output/graduate-target-refinement-20261129/campaign.json",
       "field": "numericalTemperatureChecksPassed",
       "expected": true
     },

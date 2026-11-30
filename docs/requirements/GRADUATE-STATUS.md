@@ -58,7 +58,7 @@ Do not use one broad passing report to close all deliverables without inspection
 | Package | Status | Next reviewable result |
 | --- | --- | --- |
 | WP-01 | open | Three study protocols with observables, parameter ranges, comparison sources, acceptance budgets, and populated evidence entries. |
-| WP-02 | open | Existing numerical and benchmark failures explained or closed against unchanged criteria. |
+| WP-02 | in progress; radial/time target checks pass | Existing numerical and benchmark failures explained or closed against unchanged criteria. |
 | WP-03 | open | Bounded discharge/neutral closure and matched electrical/rotation comparison. |
 | WP-04 | open | Conserved extraction calculation and purity–recovery–throughput comparison. |
 | WP-05 | open | Qualified or bounded target input, feedback, support, and activation assumptions. |
@@ -68,8 +68,9 @@ Do not use one broad passing report to close all deliverables without inspection
 
 The three draft protocols and the [evidence inventory](GRADUATE-EVIDENCE.md) now exist.
 WP-01 remains open until their ranges, budgets, and evidence applicability receive review.
-The next numerical test is the finer delivered-target campaign defined in [S-02](studies/S-02-TARGET.md).
-Then start WP-02 and the S-01 physical closure work in the stated dependency order.
+The [finer delivered-target campaign](../reviews/graduate-target-20261129/README.md) passes its radial/time criterion for all four cases.
+Source, depth, structural, benchmark, and physical applicability checks remain open.
+Continue WP-02 and the S-01 physical closure work in the stated dependency order.
 Use separate, bounded changes and preserve all failed evidence.
 
 ## Graduate acceptance decision

@@ -44,7 +44,7 @@ Academic depth, numerical sophistication, and predictive authority are separate 
 | Beam delivery | A paraxial round-beam envelope with focusing, emittance, space charge, aperture interception, and prescribed gas attenuation. Advanced undergraduate to graduate accelerator modeling. | The envelope is a reduced beam model. It does not resolve the source plasma, complete particle distributions, molecular ions, or neutral-product energy deposition. |
 | Beam-target fusion | D–T cross sections, energy conversion, stopping assumptions, reaction probability, neutron production, and separate heat/power terms. Advanced undergraduate nuclear physics with graduate modeling considerations. | Linear stopping and the optional compound approximation do not establish measured lithium-tritide stopping. Assumed composition and source conditions limit device predictions. |
 | Neutron and photon transport | Browser first-flight attenuation plus offline OpenMC transport through the selected target geometry and backing materials. Undergraduate attenuation concepts; graduate Monte Carlo methods offline. | The browser model leaves scattered particles unresolved. Native transport is more complete, but detector precision and benchmark discrepancies remain open. Neither path establishes a complete plant radiation field. |
-| Target heat transfer | Live depth conduction and offline axisymmetric solid conduction coupled to a coolant channel. Undergraduate heat transfer with graduate conservative discretization and refinement work. | Delivered-source cases still fail the declared temperature convergence limit. Assumed material properties and channel mapping limit hardware interpretation. |
+| Target heat transfer | Live depth conduction and offline axisymmetric solid conduction coupled to a coolant channel. Undergraduate heat transfer with graduate conservative discretization and refinement work. | Delivered-source radial/time cases now pass the declared 0.05 K criterion. Source/depth resolution, assumed properties, and channel mapping still limit hardware interpretation. |
 | Coolant behavior | Channel energy transport, laminar/turbulent correlations, pressure drop, and pump power within declared domains. Undergraduate thermal hydraulics with selected numerical coupling. | This is a reduced single-phase channel model. It is not resolved three-dimensional turbulence, boiling, critical heat flux, or a complete coolant network. |
 | Structural response | Axisymmetric finite elements, thermal strain, elastic stress, support springs, and incremental J2 plasticity. Undergraduate solid mechanics; graduate nonlinear computational mechanics. | Actual mounting conditions and applicable material data are missing. Creep, fracture, fatigue, and irradiation effects are not established by the plastic equilibrium model. |
 | Activation and shutdown heating | Reaction production, decay networks, inventories, decay sources, and offline heating studies. Advanced undergraduate nuclear engineering with graduate data and coupling issues. | Production coverage and omitted-heating bounds remain incomplete. The studies do not establish shutdown dose, waste classification, or safe maintenance times. |
@@ -143,12 +143,12 @@ More code cannot substitute for measured inputs, applicable constitutive laws, o
 **Physical completeness:** important processes are absent or represented through prescribed coefficients.
 **Geometric fidelity:** the native target preserves its numerical geometry, but displayed company hardware remains illustrative.
 **Material fidelity:** several properties and support conditions are assumptions rather than device-specific measurements.
-**Numerical resolution:** selected calculations pass checks, while delivered-target convergence and deep-detector precision remain open.
+**Numerical resolution:** selected calculations pass checks, while source/depth resolution and deep-detector precision remain open.
 **Experimental validity:** component comparisons do not establish device-wide agreement.
 **Coupling:** an offline, one-way source connection does not capture every feedback among beam, target, radiation, coolant, and material state.
 
 The strongest next improvement is a narrower, better-supported prediction.
-Start by closing delivered copper spatial convergence and steel time convergence without changing the 0.05 K limit.
+The [delivered-target follow-up](../reviews/graduate-target-20261129/README.md) closes the copper radial and steel time checks without changing the 0.05 K limit.
 Then resolve detector statistics, matched benchmark discrepancies, activation coverage, and support/material applicability.
 For plasma separation, prioritize representative experimental observables and the missing discharge/extraction conditions.
 
@@ -162,7 +162,9 @@ This assessment inspected the source paths for current continuity, gas transport
 It also read the acceptance registry, retained external comparisons, latest Rust review, Antares audit, and cleanup review.
 Official OpenMC, SALAMANDER, and LAMMPS documentation supplied context for the external numerical methods.
 
-No new physical simulations or experiments were performed for this memo.
+The initial memo involved no new simulations or experiments.
+A later numerical follow-up on the same date updated the target radial/time statements above.
+Its linked report records the new calculations and their limited scope.
 Historical benchmark reports remain evidence for their stated cases, not proof that all later model changes share their validation.
 The academic-level labels are the author’s reasoned assessment of the inspected scope.
 

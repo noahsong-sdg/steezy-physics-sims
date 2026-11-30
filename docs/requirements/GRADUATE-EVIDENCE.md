@@ -51,7 +51,7 @@ Protocol: [S-02](studies/S-02-TARGET.md).
 | --- | --- | --- |
 | S-02.01 | Preserve one source identity and consistent beam footprint through delivery, deposition, thermal calculation, and exported results. | open; applicability and evidence review required |
 | S-02.02 | Separate charged-beam heat, nuclear deposition, escaping energy, and unresolved neutral-product energy. | open; applicability and evidence review required |
-| S-02.03 | Refine copper spatial resolution and steel time resolution to the existing 0.05 K temperature criterion. | open; applicability and evidence review required |
+| S-02.03 | [Four-case refinement and provenance review](../reviews/graduate-target-20261129/README.md). | numerical criterion met for declared cases; final study review open |
 | S-02.04 | Check source, deposition, thermal, and structural resolution separately where each affects the stated output. | open; applicability and evidence review required |
 | S-02.05 | Resolve deep-detector sampling and explain the retained matched shielding benchmark discrepancy. | open; applicability and evidence review required |
 | S-02.06 | Establish the applicable stopping, film, backing, thermal-contact, coolant, and support inputs. | open; applicability and evidence review required |
@@ -88,3 +88,6 @@ The new target campaign is `output/graduate-target-refinement-20261129`.
 Its protocol fixes the radial/time criterion before execution.
 Record its final outcome only after inspecting the complete campaign and energy audits.
 Depth, source, structural, and experimental requirements remain separate.
+
+The [solid–coolant derivation](../REACTOR-ENGINEERING.md#study-derive-the-solidcoolant-balance) supports S-02.07 and G-02/G-10.
+Its addition does not establish actual learner performance.
