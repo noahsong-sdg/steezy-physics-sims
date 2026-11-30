@@ -101,3 +101,6 @@ It supports G-03/G-10 discussion, not a solved device distribution or learner as
 
 The [neutral applicability screen](../reviews/graduate-neutral-applicability-20261129/README.md) quantifies phase and transport concerns for the open thermal reference.
 Its formula checks pass; wall loss, mixing, and physical admission remain unresolved.
+
+[Tutorial 4 continuous collection](../reviews/graduate-open-flow-lesson-20261129/README.md) adds feed/product/tails and outlet-momentum derivations, interactive limits, prediction questions, and worked answers.
+Desktop and phone checks pass. This supports part of S-01 G-02/G-10; physical applicability, actual learner assessment, and human review remain open.

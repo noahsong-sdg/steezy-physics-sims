@@ -27,7 +27,7 @@ test('every displayed tutorial, calculator and summary equation has an explicit 
  }
  const calculator=new JSDOM(equilibriumPage(readFileSync('docs/EQUILIBRIUM-COMPOSITION.md','utf8')));t.after(()=>calculator.window.close());
  assert.equal(calculator.window.document.querySelectorAll('.equation button[data-equation-plot]').length,5);
- assert.equal(count,23);
+ assert.equal(count,25);
  const summary=new JSDOM(withEquationDerivations(readFileSync('web-assets/how-it-works.html','utf8')));t.after(()=>summary.window.close());
  assert.equal(summary.window.document.querySelectorAll('.equation button[data-equation-plot]').length,2);
  assert.equal(summary.window.document.querySelectorAll('template[data-equation-derivation]').length,2);
@@ -186,4 +186,27 @@ test('rare-score plot agrees with explicit batch sample variance',()=>{
   const variance=scores.reduce((sum,value)=>sum+(value-mean)**2,0)/(40*39);
   near(at('batch-precision',count)[0]!,100*Math.sqrt(variance)/mean);
  }
+});
+
+
+test('open inventory preserves available atoms and stops at depletion',()=>{
+ const values=at('open-inventory',10);
+ assert.deepEqual(values,[200,200,700]);
+ near(values.reduce<number>((sum,n)=>sum+n!,0),100+100*10);
+ assert.deepEqual(at('open-inventory',10,{feed:90}),[100,200,700]);
+ assert.deepEqual(at('open-inventory',10,{feed:0}),[null,null,null]);
+ assert.deepEqual(at('open-inventory',10,{initial:100,feed:0,product:10,tails:0}),[0,100,0]);
+ assert.deepEqual(at('open-inventory',0,{initial:0,feed:0,product:0,tails:0}),[0,0,0]);
+});
+
+test('outlet momentum satisfies its stationary balance and drag-free limit',()=>{
+ for(const tau of [.01,.5,5]){
+  const [withOutlet,withoutOutlet]=at('outlet-momentum',tau);
+  near(10,withOutlet!*(1+1/tau));
+  near(withoutOutlet!,10);
+  assert.ok(withOutlet!<withoutOutlet!);
+  const [noDrag,undefinedReference]=at('outlet-momentum',tau,{drag:0});
+  near(noDrag!,10*tau);assert.equal(undefinedReference,null);
+ }
+ near(at('outlet-momentum',.5,{torque:0})[0]!,0);
 });
