@@ -94,3 +94,27 @@ The follow-up evidence audit passed.
 Positive deep responses have relative MCSE from 68.9% to 100%, compared with the required maximum of 10%.
 After the report update, both typechecks, the build, and the site asset check passed again.
 `git diff --check` passed. No application code changed during the transport follow-up.
+
+## Detector-region diagnosis
+
+The native `add_source_to_scalar_flux` method classifies regions below 1.5 mean intersections per iteration as small.
+`set_fw_adjoint_sources` removes their adjoint source terms before applying the local target restriction.
+The constant `MIN_HITS_PER_BATCH` is 1.5 in the reviewed native revision.
+The retained statepoints do not expose those region-level intersection counts.
+Thus, the present evidence cannot establish that this filter caused the failed precision.
+Do not infer adequate detector-region sampling from the global miss rate alone.
+
+The [forward-detector diagnostic](../../../output/graduate-steel-full-energy-20261129/forward-detector-diagnostic.json) records the five named detector tallies.
+Their reported relative batch errors range from 10.0% to 27.3% in the full-energy pilot.
+These errors come from random-ray iterations with a changing source and possible correlation.
+They are not independent-history continuous-energy precision estimates.
+The fast-only and full-energy targets cover different energy intervals; their means are not estimates of the same observable.
+
+A direct test of the small-region mechanism requires retained region-level intersection counts or suitable native instrumentation.
+Keep this causal question open until those measurements exist.
+[Tutorial 7](../../UNDERSTANDING-MASS-SPINNER-07.md) now includes a rare-score uncertainty exercise.
+
+The integrated uncertainty lesson passes sixteen focused equation and tutorial tests.
+These tests check rendered equations, plot/derivation links, and the rare-score plot against explicit sample-variance calculations.
+Both typechecks, the build, and the site asset check pass.
+This update has no new desktop or phone browser verification.
