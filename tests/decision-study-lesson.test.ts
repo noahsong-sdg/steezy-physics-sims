@@ -29,3 +29,14 @@ test('assessment preserves absent learner and reviewer evidence',()=>{
  assert.match(source,/not learner evidence or independent human review/);
  assert.match(source,/f=0.015/);
 });
+
+test('joint nuclear lesson separates a recalculated response from physical qualification',t=>{
+ const source=readFileSync('docs/UNDERSTANDING-MASS-SPINNER-07.md','utf8');
+ const config=numberedTutorials.find(item=>item.number==='07')!;
+ const dom=new JSDOM(understandingPage(source,'d677b5e9d8f62445ed5835fc3e12458c83db17c8',config));t.after(()=>dom.window.close());
+ const answer=[...dom.window.document.querySelectorAll('details')].find(d=>d.querySelector('summary')?.textContent==='Check the joint-nuclear answer');
+ assert.ok(answer);assert.equal(answer.open,false);
+ for(const text of ['eight transitional-flow cases excluded','not an actual combined peak','cold-source','delayed-activation'])assert.ok(source.includes(text),text);
+ assert.ok(dom.window.document.querySelector('a[href*="graduate-joint-nuclear-20261130"]'));
+ assert.equal(dom.window.document.querySelectorAll('.katex-error').length,0);
+});
