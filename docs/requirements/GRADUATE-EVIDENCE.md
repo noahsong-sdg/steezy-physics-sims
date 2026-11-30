@@ -480,3 +480,12 @@ Tutorial 6 links back to the derivation and evidence.
 All 20 focused tests and 12 desktop/phone browser checks pass, with the required build and typechecks.
 This supplies partial S-01 G-10 evidence; independent learner assessment, complete curriculum review, and named human review remain open.
 No physical calculation receives app admission from these teaching checks.
+
+## Electrical response contribution screen — 30 November 2026
+
+The [exposure diagnostic](../reviews/graduate-electrical-exposure-20261130/README.md) integrates the contribution from energies where the retained first-order distribution becomes negative.
+All 108 rows pass independent quadrature and resolution checks across 36 cases.
+In every case, these energies supply more than half of the conditional finite-window dissipative response.
+Nine Rust tests and four Python tests pass, including malformed persisted-data and stale-identity controls.
+This adds partial G-03/G-05 evidence without changing the preceding source or fields.
+It does not bound device error, complete collision data, or qualify physical electrical coupling.

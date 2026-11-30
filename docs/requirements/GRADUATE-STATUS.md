@@ -107,6 +107,11 @@ All combinations exceed unit first-harmonic amplitude within the supplied window
 This pointwise failure prevents qualification of that linear approximation; it does not quantify real device power error.
 Complete collision coverage and justified distribution response remain prerequisites for physical electrical coupling.
 
+The [electrical exposure diagnostic](../reviews/graduate-electrical-exposure-20261130/README.md) passes 108 numerical rows.
+In all 36 retained cases, energies with a negative first-order angular distribution supply most of the finite-window dissipative response.
+This establishes substantial contribution within the conditional integral, not real device error or distribution validity.
+Electrical closure and app admission remain open.
+
 ## Graduate acceptance decision
 
 **Decision:** Not accepted; required evidence reviews and learner assessments remain incomplete.
