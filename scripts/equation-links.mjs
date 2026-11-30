@@ -22,3 +22,9 @@ export function equationMarkup(text,id){
  const group=equationGroups[/** @type {keyof typeof equationGroups} */(id)];
  return withEquationDerivations(`<div class="equation" role="group" aria-label="Equation with plot and derivation"><button type="button" class="equation-trigger" data-equation-plot="${id}" title="Plot: ${equationPlots[group[0]].title}. Derivation included.">${renderMath(text)}<span class="equation-hint">Plot + derivation ↗</span></button></div>`);
 }
+
+/** Render an explanatory equation without promising an interactive plot. */
+/** @param {string} text */
+export function staticEquationMarkup(text){
+ return `<div class="equation-static" tabindex="0" role="region" aria-label="Explanatory equation">${renderMath(text)}</div>`;
+}
