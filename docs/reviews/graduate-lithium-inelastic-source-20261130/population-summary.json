@@ -1,0 +1,23 @@
+{
+  "source_sha256": "ab476d2df05c674c1369d25b09901963f16c6fe026b8baa44c1318a12203ec0a",
+  "node_count": 5,
+  "pair_count": 36,
+  "passed": true,
+  "physical_validation": false,
+  "app_integration_allowed": false,
+  "code_sha256": {
+    "scientific/electron-applicability/lithium_populations.rs": "be6ff98948f21e3f1b038b5de4116c1b5e57f2f60c9d6f2496929ba45173efe7",
+    "scientific/electron-applicability/check_lithium_populations.py": "58d84fbe49b5371696dc05301ddb837b64741397a9b4a403c52ada5699b3900b",
+    "scientific/electron-applicability/test_lithium_populations.py": "209749e59f9d5ea442fd3f284ba19e9f23ed5b0e0c0ca69d2b6f36dd72ea6c9e"
+  },
+  "private_result_sha256": "a96375e6bb02e6fde7570f63094b5661601d401e8802cf8cc33c70ed28996b5a",
+  "maximum_errors": {
+    "scipy_error": 1.6653345369377348e-16,
+    "boltzmann_error": 3.191891195797325e-16,
+    "normalization_error": 2.220446049250313e-16,
+    "pair_flux_error": 4.620682741329244e-15,
+    "column_residual": 1.3877787807814457e-16,
+    "stationary_residual": 5.551115123125783e-17,
+    "relative_scale_error": 2.9855756683011234e-16
+  }
+}
