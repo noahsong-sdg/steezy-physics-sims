@@ -1,0 +1,30 @@
+{
+  "status": "inventory-passed",
+  "qualified": false,
+  "appIntegrationAllowed": false,
+  "sourceURL": "https://open.adas.ac.uk/download/adf04/lilike/lilike_aug99%5D%5Bli0.dat",
+  "detailURL": "https://open.adas.ac.uk/element/detail/adf04/lilike/lilike_aug99%5D%5Bli0.dat",
+  "formatURL": "https://open.adas.ac.uk/man/appxa-04.pdf",
+  "termsURL": "https://open.adas.ac.uk/terms-and-conditions",
+  "retrievedDate": "2026-11-30",
+  "rawSHA256": "ab476d2df05c674c1369d25b09901963f16c6fe026b8baa44c1318a12203ec0a",
+  "rawBytes": 10036,
+  "scriptSHA256": "de8b2c602a704e540820a5aa66452397371b5361f3a73b10beb47acb8e7d172a",
+  "dataType": 3,
+  "levelCount": 9,
+  "excitationPairCount": 36,
+  "ionizationRowCount": 9,
+  "temperatureCount": 14,
+  "temperatureRangeK": [
+    100.0,
+    2000000.0
+  ],
+  "temperatureRangeEv": [
+    0.008617333262145178,
+    172.34666524290358
+  ],
+  "rawRedistributionAllowed": false,
+  "rawTracked": false,
+  "interpretation": "Temperature-dependent Maxwellian effective collision strengths and scaled ionization rates; not energy-resolved elastic momentum transfer.",
+  "uncertaintyBlockFound": false
+}
