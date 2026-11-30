@@ -27,3 +27,20 @@ repetitions of both executables on the same retained inputs for tau 1 and 100000
 theta 1, q 0.001, at 32 cells. Compare median times and process peak RSS, disclose
 concurrent work, and preserve samples. A speedup does not relax accuracy limits.
 Physical validation and app admission remain open.
+
+## Spatial replay implementation
+
+`check_three_level_direct_spatial.py` requires the complete sixteen-case,
+64-call dense spatial summary and verifies every raw manifest entry. It repeats
+each retained input, including its exact initial vector and quadrature order.
+It checks physical mesh identity before comparing populations and power. A
+failed dense balance or candidate balance remains a failed comparison.
+The expected spatial failure is not a reason to skip this algorithm comparison.
+
+Two unit tests pass with
+`python -m unittest discover -s scientific/electron-applicability -p
+test_three_level_direct_spatial.py`. Controls reject population-only and
+power-only disagreement, changed physical widths, nonfinite states, invalid
+power, and mismatched state shape. This checks the comparison logic, not the
+unexecuted full replay. The separately archived candidate also passes 23 Rust
+tests, including its inherited mesh, quadrature, and balance controls.
