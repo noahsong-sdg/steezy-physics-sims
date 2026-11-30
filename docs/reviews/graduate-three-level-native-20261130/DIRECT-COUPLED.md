@@ -55,3 +55,15 @@ relative escaped-power disagreement is 4.553579736e-12. The process exits 0.
 See [the complete summary](direct-coupled-summary.json). The separate 64-call
 spatial replay remains active. Historical timing differences are not a paired
 performance result, and the original spatial failures remain unresolved.
+
+## Paired full-solver benchmark running
+
+`bench_three_level_direct.py` implements the declared seven alternating paired
+repetitions for the two 32-cell cases. It verifies the dense raw manifest,
+retained dense executable, and candidate's completed 108-case baseline identity.
+Each timed solve must also meet the existing balance and agreement limits.
+Raw input, output, process timing, and peak RSS are retained for all 28 calls.
+Executable identities are checked again before the final summary. The benchmark
+records concurrent scientific work; its local timing result is not an isolated
+machine or general performance guarantee. Python compilation passes. Complete
+results and manifest verification remain pending.
