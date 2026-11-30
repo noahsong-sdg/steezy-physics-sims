@@ -514,3 +514,10 @@ LDA-I passes 28 candidate comparisons; LDA-II passes zero.
 Seventy decimal arithmetic checks explain the fourteen native total residuals without changing their original failed screens.
 The native source warns about reliability below 100 eV.
 Same-method reproduction does not close independent physical validation, complete collision data, or discharge applicability.
+
+## Inelastic source boundary, 30 November 2026
+
+The [source acquisition review](../reviews/graduate-lithium-inelastic-source-20261130/README.md) verifies a local institutional excerpt and locates a full author copy.
+The local excerpt omits the numerical fit tables; no coefficients were reconstructed or admitted.
+A separate prospective protocol defines a local nine-state detailed-balance verification using the existing type-3 ADAS file.
+That calculation has not run; excitation closure and physical validation remain open.

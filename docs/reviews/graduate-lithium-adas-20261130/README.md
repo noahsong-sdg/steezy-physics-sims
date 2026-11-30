@@ -48,3 +48,7 @@ The local inventory and `python -m py_compile` pass.
 `npm run typecheck`, `npm run typecheck:infrastructure`, `npm run build`, and `npm run check:site` pass.
 The build retains its existing large-chunk warning.
 `git diff --check` passes.
+
+Follow-up: the [source review](../graduate-lithium-inelastic-source-20261130/README.md) now acquires the institutional excerpt.
+It confirms that the fit tables are absent and locates a separate full author copy.
+This does not change the ADAS format, personal-use terms, or physical admission decision above.

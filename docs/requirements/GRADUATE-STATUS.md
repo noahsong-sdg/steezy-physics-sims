@@ -138,3 +138,8 @@ All fourteen original native total screens remain failed.
 A separate decimal audit passes 70 identities and explains those residuals through partial-wave versus tabulated elastic estimates.
 This supports numerical provenance, not experimental accuracy or model selection.
 No native run remains active; independent physical comparison and collision-set admission remain open.
+
+The [inelastic source review](../reviews/graduate-lithium-inelastic-source-20261130/README.md) verifies that the acquired institutional excerpt omits the coefficient tables.
+A full author copy is readable through the research reader, but direct local download returns HTTP 403.
+The existing ADAS rates remain distinct from energy-resolved cross sections.
+A prospective nine-state detailed-balance protocol is recorded; implementation and physical admission remain open.
