@@ -1,0 +1,750 @@
+{
+  "status": "HOMOGENEOUS_NUMERICAL_ONLY",
+  "rows": 192,
+  "histories": 96,
+  "max_energy_error": 8.614649820727024e-16,
+  "max_momentum_error": 1.734723475976807e-16,
+  "groups": [
+    {
+      "particles": 128,
+      "alpha": 1.0,
+      "mean_rate": 1.2255114871869661,
+      "collision_count": {
+        "mean": 376.1875,
+        "expected": 389.09989718186176,
+        "standard_error": 3.9699063276102624,
+        "absolute_error": 12.912397181861763,
+        "budget": 24.597637760025297
+      },
+      "equilibrium_moments": [
+        {
+          "time": 0.0,
+          "moments": {
+            "mean_x": {
+              "mean": 0.04462104035310816,
+              "expected": 0.0,
+              "standard_error": 0.022057735258428312,
+              "absolute_error": 0.04462104035310816,
+              "budget": 0.13434641155056987
+            },
+            "mean_y": {
+              "mean": 0.018095581306536337,
+              "expected": 0.0,
+              "standard_error": 0.03638412691513671,
+              "absolute_error": 0.018095581306536337,
+              "budget": 0.2203047614908203
+            },
+            "mean_z": {
+              "mean": -0.008888797141026443,
+              "expected": 0.0,
+              "standard_error": 0.025584882371561805,
+              "absolute_error": 0.008888797141026443,
+              "budget": 0.15550929422937082
+            },
+            "second_x": {
+              "mean": 0.9969163715077656,
+              "expected": 1.0,
+              "standard_error": 0.02799134749861907,
+              "absolute_error": 0.003083628492234425,
+              "budget": 0.16994808499171443
+            },
+            "second_y": {
+              "mean": 1.0315233718805952,
+              "expected": 1.0,
+              "standard_error": 0.04740818612120336,
+              "absolute_error": 0.031523371880595175,
+              "budget": 0.2864491167272202
+            },
+            "second_z": {
+              "mean": 1.0272010883057594,
+              "expected": 1.0,
+              "standard_error": 0.02072295887975298,
+              "absolute_error": 0.027201088305759402,
+              "budget": 0.12633775327851787
+            },
+            "speed_fourth": {
+              "mean": 15.460372514064916,
+              "expected": 15.0,
+              "standard_error": 0.7334524336038156,
+              "absolute_error": 0.4603725140649164,
+              "budget": 4.430714601622894
+            }
+          }
+        },
+        {
+          "time": 5.0,
+          "moments": {
+            "mean_x": {
+              "mean": 0.04462104035310816,
+              "expected": 0.0,
+              "standard_error": 0.022057735258428312,
+              "absolute_error": 0.04462104035310816,
+              "budget": 0.13434641155056987
+            },
+            "mean_y": {
+              "mean": 0.018095581306536344,
+              "expected": 0.0,
+              "standard_error": 0.036384126915136726,
+              "absolute_error": 0.018095581306536344,
+              "budget": 0.22030476149082034
+            },
+            "mean_z": {
+              "mean": -0.008888797141026457,
+              "expected": 0.0,
+              "standard_error": 0.025584882371561805,
+              "absolute_error": 0.008888797141026457,
+              "budget": 0.15550929422937082
+            },
+            "second_x": {
+              "mean": 1.061338547438908,
+              "expected": 1.0,
+              "standard_error": 0.03786132858122987,
+              "absolute_error": 0.0613385474389081,
+              "budget": 0.22916797148737922
+            },
+            "second_y": {
+              "mean": 0.9833722835627406,
+              "expected": 1.0,
+              "standard_error": 0.03390795573978065,
+              "absolute_error": 0.016627716437259354,
+              "budget": 0.20544773443868392
+            },
+            "second_z": {
+              "mean": 1.010930000692471,
+              "expected": 1.0,
+              "standard_error": 0.03207166749356088,
+              "absolute_error": 0.010930000692471076,
+              "budget": 0.19443000496136525
+            },
+            "speed_fourth": {
+              "mean": 15.797081915775053,
+              "expected": 15.0,
+              "standard_error": 0.8091006114128724,
+              "absolute_error": 0.7970819157750526,
+              "budget": 4.884603668477235
+            }
+          }
+        }
+      ]
+    },
+    {
+      "particles": 128,
+      "alpha": 1.5,
+      "mean_rate": 1.1914695014317727,
+      "collision_count": {
+        "mean": 370.875,
+        "expected": 378.2915667045878,
+        "standard_error": 4.416705974667848,
+        "absolute_error": 7.416566704587808,
+        "budget": 27.256818981416263
+      },
+      "equilibrium_moments": [
+        {
+          "time": 0.0,
+          "moments": {
+            "mean_x": {
+              "mean": 0.04462104035310816,
+              "expected": 0.0,
+              "standard_error": 0.022057735258428312,
+              "absolute_error": 0.04462104035310816,
+              "budget": 0.13434641155056987
+            },
+            "mean_y": {
+              "mean": 0.018095581306536337,
+              "expected": 0.0,
+              "standard_error": 0.03638412691513671,
+              "absolute_error": 0.018095581306536337,
+              "budget": 0.2203047614908203
+            },
+            "mean_z": {
+              "mean": -0.008888797141026443,
+              "expected": 0.0,
+              "standard_error": 0.025584882371561805,
+              "absolute_error": 0.008888797141026443,
+              "budget": 0.15550929422937082
+            },
+            "second_x": {
+              "mean": 0.9969163715077656,
+              "expected": 1.0,
+              "standard_error": 0.02799134749861907,
+              "absolute_error": 0.003083628492234425,
+              "budget": 0.16994808499171443
+            },
+            "second_y": {
+              "mean": 1.0315233718805952,
+              "expected": 1.0,
+              "standard_error": 0.04740818612120336,
+              "absolute_error": 0.031523371880595175,
+              "budget": 0.2864491167272202
+            },
+            "second_z": {
+              "mean": 1.0272010883057594,
+              "expected": 1.0,
+              "standard_error": 0.02072295887975298,
+              "absolute_error": 0.027201088305759402,
+              "budget": 0.12633775327851787
+            },
+            "speed_fourth": {
+              "mean": 15.460372514064916,
+              "expected": 15.0,
+              "standard_error": 0.7334524336038156,
+              "absolute_error": 0.4603725140649164,
+              "budget": 4.430714601622894
+            }
+          }
+        },
+        {
+          "time": 5.0,
+          "moments": {
+            "mean_x": {
+              "mean": 0.04462104035310817,
+              "expected": 0.0,
+              "standard_error": 0.022057735258428312,
+              "absolute_error": 0.04462104035310817,
+              "budget": 0.13434641155056987
+            },
+            "mean_y": {
+              "mean": 0.018095581306536355,
+              "expected": 0.0,
+              "standard_error": 0.03638412691513671,
+              "absolute_error": 0.018095581306536355,
+              "budget": 0.2203047614908203
+            },
+            "mean_z": {
+              "mean": -0.008888797141026446,
+              "expected": 0.0,
+              "standard_error": 0.0255848823715618,
+              "absolute_error": 0.008888797141026446,
+              "budget": 0.1555092942293708
+            },
+            "second_x": {
+              "mean": 1.0243648496261377,
+              "expected": 1.0,
+              "standard_error": 0.029047286116610147,
+              "absolute_error": 0.02436484962613772,
+              "budget": 0.1762837166996609
+            },
+            "second_y": {
+              "mean": 1.0245586843913301,
+              "expected": 1.0,
+              "standard_error": 0.0352939035184257,
+              "absolute_error": 0.024558684391330132,
+              "budget": 0.21376342111055419
+            },
+            "second_z": {
+              "mean": 1.0067172976766523,
+              "expected": 1.0,
+              "standard_error": 0.038531058896369104,
+              "absolute_error": 0.006717297676652301,
+              "budget": 0.23318635337821464
+            },
+            "speed_fourth": {
+              "mean": 15.750399727500895,
+              "expected": 15.0,
+              "standard_error": 0.7246141824132144,
+              "absolute_error": 0.7503997275008949,
+              "budget": 4.377685094479287
+            }
+          }
+        }
+      ]
+    },
+    {
+      "particles": 128,
+      "alpha": 2.0,
+      "mean_rate": 1.2255114871869661,
+      "collision_count": {
+        "mean": 375.4375,
+        "expected": 389.09989718186176,
+        "standard_error": 4.6582979277127965,
+        "absolute_error": 13.662397181861763,
+        "budget": 28.7279873606405
+      },
+      "equilibrium_moments": [
+        {
+          "time": 0.0,
+          "moments": {
+            "mean_x": {
+              "mean": 0.04462104035310816,
+              "expected": 0.0,
+              "standard_error": 0.022057735258428312,
+              "absolute_error": 0.04462104035310816,
+              "budget": 0.13434641155056987
+            },
+            "mean_y": {
+              "mean": 0.018095581306536337,
+              "expected": 0.0,
+              "standard_error": 0.03638412691513671,
+              "absolute_error": 0.018095581306536337,
+              "budget": 0.2203047614908203
+            },
+            "mean_z": {
+              "mean": -0.008888797141026443,
+              "expected": 0.0,
+              "standard_error": 0.025584882371561805,
+              "absolute_error": 0.008888797141026443,
+              "budget": 0.15550929422937082
+            },
+            "second_x": {
+              "mean": 0.9969163715077656,
+              "expected": 1.0,
+              "standard_error": 0.02799134749861907,
+              "absolute_error": 0.003083628492234425,
+              "budget": 0.16994808499171443
+            },
+            "second_y": {
+              "mean": 1.0315233718805952,
+              "expected": 1.0,
+              "standard_error": 0.04740818612120336,
+              "absolute_error": 0.031523371880595175,
+              "budget": 0.2864491167272202
+            },
+            "second_z": {
+              "mean": 1.0272010883057594,
+              "expected": 1.0,
+              "standard_error": 0.02072295887975298,
+              "absolute_error": 0.027201088305759402,
+              "budget": 0.12633775327851787
+            },
+            "speed_fourth": {
+              "mean": 15.460372514064916,
+              "expected": 15.0,
+              "standard_error": 0.7334524336038156,
+              "absolute_error": 0.4603725140649164,
+              "budget": 4.430714601622894
+            }
+          }
+        },
+        {
+          "time": 5.0,
+          "moments": {
+            "mean_x": {
+              "mean": 0.04462104035310818,
+              "expected": 0.0,
+              "standard_error": 0.022057735258428315,
+              "absolute_error": 0.04462104035310818,
+              "budget": 0.1343464115505699
+            },
+            "mean_y": {
+              "mean": 0.018095581306536334,
+              "expected": 0.0,
+              "standard_error": 0.03638412691513672,
+              "absolute_error": 0.018095581306536334,
+              "budget": 0.22030476149082032
+            },
+            "mean_z": {
+              "mean": -0.008888797141026446,
+              "expected": 0.0,
+              "standard_error": 0.02558488237156181,
+              "absolute_error": 0.008888797141026446,
+              "budget": 0.15550929422937085
+            },
+            "second_x": {
+              "mean": 1.0319258738985613,
+              "expected": 1.0,
+              "standard_error": 0.032921301081109966,
+              "absolute_error": 0.031925873898561274,
+              "budget": 0.1995278064866598
+            },
+            "second_y": {
+              "mean": 1.0168374866060632,
+              "expected": 1.0,
+              "standard_error": 0.035604217695743,
+              "absolute_error": 0.016837486606063212,
+              "budget": 0.215625306174458
+            },
+            "second_z": {
+              "mean": 1.006877471189496,
+              "expected": 1.0,
+              "standard_error": 0.03881367733751218,
+              "absolute_error": 0.006877471189496109,
+              "budget": 0.2348820640250731
+            },
+            "speed_fourth": {
+              "mean": 15.75061603792646,
+              "expected": 15.0,
+              "standard_error": 0.7106735648383817,
+              "absolute_error": 0.7506160379264593,
+              "budget": 4.294041389030291
+            }
+          }
+        }
+      ]
+    },
+    {
+      "particles": 512,
+      "alpha": 1.0,
+      "mean_rate": 1.2255114871869661,
+      "collision_count": {
+        "mean": 1569.1875,
+        "expected": 1565.590924881349,
+        "standard_error": 9.485172090338336,
+        "absolute_error": 3.5965751186508896,
+        "budget": 60.04221439179271
+      },
+      "equilibrium_moments": [
+        {
+          "time": 0.0,
+          "moments": {
+            "mean_x": {
+              "mean": 0.020189039935425625,
+              "expected": 0.0,
+              "standard_error": 0.00849352044649962,
+              "absolute_error": 0.020189039935425625,
+              "budget": 0.05296112267899772
+            },
+            "mean_y": {
+              "mean": -0.005636798808837395,
+              "expected": 0.0,
+              "standard_error": 0.012928131767341717,
+              "absolute_error": 0.005636798808837395,
+              "budget": 0.07956879060405031
+            },
+            "mean_z": {
+              "mean": -0.004273483739577423,
+              "expected": 0.0,
+              "standard_error": 0.010479182224758129,
+              "absolute_error": 0.004273483739577423,
+              "budget": 0.06487509334854877
+            },
+            "second_x": {
+              "mean": 0.9944788663225572,
+              "expected": 1.0,
+              "standard_error": 0.013497669062222202,
+              "absolute_error": 0.00552113367744278,
+              "budget": 0.08298601437333321
+            },
+            "second_y": {
+              "mean": 0.9993834267029774,
+              "expected": 1.0,
+              "standard_error": 0.013772063217261515,
+              "absolute_error": 0.0006165732970225823,
+              "budget": 0.0846323793035691
+            },
+            "second_z": {
+              "mean": 1.0116242200943855,
+              "expected": 1.0,
+              "standard_error": 0.02010185931642033,
+              "absolute_error": 0.011624220094385462,
+              "budget": 0.12261115589852198
+            },
+            "speed_fourth": {
+              "mean": 15.016467617340968,
+              "expected": 15.0,
+              "standard_error": 0.25145923919260266,
+              "absolute_error": 0.016467617340968133,
+              "budget": 1.5387554351556159
+            }
+          }
+        },
+        {
+          "time": 5.0,
+          "moments": {
+            "mean_x": {
+              "mean": 0.02018903993542563,
+              "expected": 0.0,
+              "standard_error": 0.008493520446499625,
+              "absolute_error": 0.02018903993542563,
+              "budget": 0.052961122678997746
+            },
+            "mean_y": {
+              "mean": -0.0056367988088374,
+              "expected": 0.0,
+              "standard_error": 0.01292813176734171,
+              "absolute_error": 0.0056367988088374,
+              "budget": 0.07956879060405025
+            },
+            "mean_z": {
+              "mean": -0.00427348373957742,
+              "expected": 0.0,
+              "standard_error": 0.010479182224758134,
+              "absolute_error": 0.00427348373957742,
+              "budget": 0.06487509334854881
+            },
+            "second_x": {
+              "mean": 0.9937890467851846,
+              "expected": 1.0,
+              "standard_error": 0.01667806974573666,
+              "absolute_error": 0.006210953214815351,
+              "budget": 0.10206841847441997
+            },
+            "second_y": {
+              "mean": 0.9989083382661367,
+              "expected": 1.0,
+              "standard_error": 0.020322245366378527,
+              "absolute_error": 0.001091661733863325,
+              "budget": 0.12393347219827117
+            },
+            "second_z": {
+              "mean": 1.0127891280685992,
+              "expected": 1.0,
+              "standard_error": 0.011495248628060867,
+              "absolute_error": 0.01278912806859922,
+              "budget": 0.0709714917683652
+            },
+            "speed_fourth": {
+              "mean": 14.987930501580912,
+              "expected": 15.0,
+              "standard_error": 0.22134885795097953,
+              "absolute_error": 0.012069498419087665,
+              "budget": 1.3580931477058773
+            }
+          }
+        }
+      ]
+    },
+    {
+      "particles": 512,
+      "alpha": 1.5,
+      "mean_rate": 1.1914695014317727,
+      "collision_count": {
+        "mean": 1522.875,
+        "expected": 1522.1022880790895,
+        "standard_error": 10.00328071184649,
+        "absolute_error": 0.772711920910524,
+        "budget": 63.063888847237116
+      },
+      "equilibrium_moments": [
+        {
+          "time": 0.0,
+          "moments": {
+            "mean_x": {
+              "mean": 0.020189039935425625,
+              "expected": 0.0,
+              "standard_error": 0.00849352044649962,
+              "absolute_error": 0.020189039935425625,
+              "budget": 0.05296112267899772
+            },
+            "mean_y": {
+              "mean": -0.005636798808837395,
+              "expected": 0.0,
+              "standard_error": 0.012928131767341717,
+              "absolute_error": 0.005636798808837395,
+              "budget": 0.07956879060405031
+            },
+            "mean_z": {
+              "mean": -0.004273483739577423,
+              "expected": 0.0,
+              "standard_error": 0.010479182224758129,
+              "absolute_error": 0.004273483739577423,
+              "budget": 0.06487509334854877
+            },
+            "second_x": {
+              "mean": 0.9944788663225572,
+              "expected": 1.0,
+              "standard_error": 0.013497669062222202,
+              "absolute_error": 0.00552113367744278,
+              "budget": 0.08298601437333321
+            },
+            "second_y": {
+              "mean": 0.9993834267029774,
+              "expected": 1.0,
+              "standard_error": 0.013772063217261515,
+              "absolute_error": 0.0006165732970225823,
+              "budget": 0.0846323793035691
+            },
+            "second_z": {
+              "mean": 1.0116242200943855,
+              "expected": 1.0,
+              "standard_error": 0.02010185931642033,
+              "absolute_error": 0.011624220094385462,
+              "budget": 0.12261115589852198
+            },
+            "speed_fourth": {
+              "mean": 15.016467617340968,
+              "expected": 15.0,
+              "standard_error": 0.25145923919260266,
+              "absolute_error": 0.016467617340968133,
+              "budget": 1.5387554351556159
+            }
+          }
+        },
+        {
+          "time": 5.0,
+          "moments": {
+            "mean_x": {
+              "mean": 0.020189039935425618,
+              "expected": 0.0,
+              "standard_error": 0.00849352044649962,
+              "absolute_error": 0.020189039935425618,
+              "budget": 0.05296112267899772
+            },
+            "mean_y": {
+              "mean": -0.0056367988088374035,
+              "expected": 0.0,
+              "standard_error": 0.012928131767341706,
+              "absolute_error": 0.0056367988088374035,
+              "budget": 0.07956879060405024
+            },
+            "mean_z": {
+              "mean": -0.004273483739577427,
+              "expected": 0.0,
+              "standard_error": 0.010479182224758127,
+              "absolute_error": 0.004273483739577427,
+              "budget": 0.06487509334854877
+            },
+            "second_x": {
+              "mean": 0.9891011543429846,
+              "expected": 1.0,
+              "standard_error": 0.010357202157461989,
+              "absolute_error": 0.010898845657015377,
+              "budget": 0.06414321294477193
+            },
+            "second_y": {
+              "mean": 0.9882175849446795,
+              "expected": 1.0,
+              "standard_error": 0.01644763222143826,
+              "absolute_error": 0.011782415055320516,
+              "budget": 0.10068579332862956
+            },
+            "second_z": {
+              "mean": 1.0281677738322559,
+              "expected": 1.0,
+              "standard_error": 0.011998529687467046,
+              "absolute_error": 0.028167773832255882,
+              "budget": 0.07399117812480227
+            },
+            "speed_fourth": {
+              "mean": 14.875822555992373,
+              "expected": 15.0,
+              "standard_error": 0.2665062882846209,
+              "absolute_error": 0.12417744400762665,
+              "budget": 1.6290377297077254
+            }
+          }
+        }
+      ]
+    },
+    {
+      "particles": 512,
+      "alpha": 2.0,
+      "mean_rate": 1.2255114871869661,
+      "collision_count": {
+        "mean": 1570.6875,
+        "expected": 1565.590924881349,
+        "standard_error": 11.361381499770761,
+        "absolute_error": 5.09657511865089,
+        "budget": 71.29947084838727
+      },
+      "equilibrium_moments": [
+        {
+          "time": 0.0,
+          "moments": {
+            "mean_x": {
+              "mean": 0.020189039935425625,
+              "expected": 0.0,
+              "standard_error": 0.00849352044649962,
+              "absolute_error": 0.020189039935425625,
+              "budget": 0.05296112267899772
+            },
+            "mean_y": {
+              "mean": -0.005636798808837395,
+              "expected": 0.0,
+              "standard_error": 0.012928131767341717,
+              "absolute_error": 0.005636798808837395,
+              "budget": 0.07956879060405031
+            },
+            "mean_z": {
+              "mean": -0.004273483739577423,
+              "expected": 0.0,
+              "standard_error": 0.010479182224758129,
+              "absolute_error": 0.004273483739577423,
+              "budget": 0.06487509334854877
+            },
+            "second_x": {
+              "mean": 0.9944788663225572,
+              "expected": 1.0,
+              "standard_error": 0.013497669062222202,
+              "absolute_error": 0.00552113367744278,
+              "budget": 0.08298601437333321
+            },
+            "second_y": {
+              "mean": 0.9993834267029774,
+              "expected": 1.0,
+              "standard_error": 0.013772063217261515,
+              "absolute_error": 0.0006165732970225823,
+              "budget": 0.0846323793035691
+            },
+            "second_z": {
+              "mean": 1.0116242200943855,
+              "expected": 1.0,
+              "standard_error": 0.02010185931642033,
+              "absolute_error": 0.011624220094385462,
+              "budget": 0.12261115589852198
+            },
+            "speed_fourth": {
+              "mean": 15.016467617340968,
+              "expected": 15.0,
+              "standard_error": 0.25145923919260266,
+              "absolute_error": 0.016467617340968133,
+              "budget": 1.5387554351556159
+            }
+          }
+        },
+        {
+          "time": 5.0,
+          "moments": {
+            "mean_x": {
+              "mean": 0.020189039935425625,
+              "expected": 0.0,
+              "standard_error": 0.008493520446499625,
+              "absolute_error": 0.020189039935425625,
+              "budget": 0.052961122678997746
+            },
+            "mean_y": {
+              "mean": -0.005636798808837402,
+              "expected": 0.0,
+              "standard_error": 0.01292813176734171,
+              "absolute_error": 0.005636798808837402,
+              "budget": 0.07956879060405025
+            },
+            "mean_z": {
+              "mean": -0.004273483739577413,
+              "expected": 0.0,
+              "standard_error": 0.010479182224758127,
+              "absolute_error": 0.004273483739577413,
+              "budget": 0.06487509334854877
+            },
+            "second_x": {
+              "mean": 1.0026988853383,
+              "expected": 1.0,
+              "standard_error": 0.011101908882993687,
+              "absolute_error": 0.0026988853383000944,
+              "budget": 0.06861145329796213
+            },
+            "second_y": {
+              "mean": 1.0097108045874785,
+              "expected": 1.0,
+              "standard_error": 0.017805682469455415,
+              "absolute_error": 0.009710804587478528,
+              "budget": 0.1088340948167325
+            },
+            "second_z": {
+              "mean": 0.9930768231941416,
+              "expected": 1.0,
+              "standard_error": 0.010409350406040766,
+              "absolute_error": 0.006923176805858411,
+              "budget": 0.0644561024362446
+            },
+            "speed_fourth": {
+              "mean": 15.063479437870258,
+              "expected": 15.0,
+              "standard_error": 0.22593128570421042,
+              "absolute_error": 0.06347943787025834,
+              "budget": 1.3855877142252626
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "rejected_persisted_controls": 4,
+  "sha256": {
+    "scientific/continuous-extraction/audit_neutral_closed_cell.py": "b30a6f0729fe201f6082536ab3ff95b5b349d448830facf740074c9339b75783",
+    "scientific/continuous-extraction/neutral_closed_cell.rs": "3232619de5d8ca3a75a0d0adad90b4753ed6cc536383490c1f1badec15e3d4ce",
+    "scientific/continuous-extraction/neutral_collision_law.rs": "eeac94815ca099e804e2b89d51aa6b72160aec13f0bd4271a7fca46a2a273380",
+    "scientific/rust-particles/src/random.rs": "dc783271b7feacf94389b95ab0e26e3ccf11e9d83db3677ffb1d33878550991b",
+    "docs/requirements/studies/S-01-NEUTRAL-CLOSED-CELL.md": "5e04146ca8f129daf9d4a697586d8a4a7ac7a64a4d996cc4cb53fc6dbae67e6f",
+    "output/graduate-neutral-closed-cell-20261130/results.csv": "367db7579db28c27c02ca7bb9450b585d477fff553f31bb5879607de62963908"
+  }
+}

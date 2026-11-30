@@ -1,0 +1,16 @@
+
+running 12 tests
+test law::elastic_tests::common_drift_does_not_change_relative_scattering ... ok
+test law::elastic_tests::zero_relative_speed_preserves_both_velocities ... ok
+test law::tests::isotropic_law_and_endpoints ... ok
+test law::elastic_tests::invalid_samples_fail_even_at_zero_relative_speed ... ok
+test law::tests::rate_has_declared_speed_power ... ok
+test law::elastic_tests::momentum_and_energy_survive_axes_and_generic_directions ... ok
+test law::tests::invalid_inputs_fail ... ok
+test random::tests::known_answer_and_exhaustion ... ok
+test tests::invalid_inputs_fail ... ok
+test tests::zero_time_preserves_initial_distribution ... ok
+test tests::same_key_reproduces_collisions ... ok
+test law::tests::angular_moments_match_midpoint_sampling ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
