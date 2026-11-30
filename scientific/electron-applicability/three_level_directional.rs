@@ -1,5 +1,8 @@
 //! Matrix-free derivative of the complete normalized population balance.
 use super::*;
+#[cfg(block_preconditioner)]
+#[path = "block_inverse.rs"]
+mod block_inverse;
 #[path = "slab_directional.rs"]
 mod field;
 #[cfg(any(test, newton_gmres))]
@@ -10,10 +13,23 @@ impl Model {
     #[cfg(newton_gmres)]
     pub(super) fn iterative_step(&self, y: &[f64], residual: &[f64]) -> Result<Vec<f64>, String> {
         let rhs: Vec<_> = residual.iter().map(|v| -v).collect();
-        Ok(gmres::solve(&rhs, 32, 256, 1e-10, |z| {
-            Ok(self.residual_direction(y, z)?.1)
-        })?
-        .x)
+        #[cfg(block_preconditioner)]
+        {
+            let inverse = block_inverse::inverse(&self.local_jacobian_blocks(y)?.1)?;
+            let result = gmres::solve(&rhs, 32, 256, 1e-10, |z| {
+                Ok(self
+                    .residual_direction(y, &block_inverse::apply(&inverse, z)?)?
+                    .1)
+            })?;
+            block_inverse::apply(&inverse, &result.x)
+        }
+        #[cfg(not(block_preconditioner))]
+        {
+            Ok(gmres::solve(&rhs, 32, 256, 1e-10, |z| {
+                Ok(self.residual_direction(y, z)?.1)
+            })?
+            .x)
+        }
     }
 
     fn residual_direction(&self, y: &[f64], z: &[f64]) -> Result<(Vec<f64>, Vec<f64>), String> {
@@ -86,6 +102,50 @@ impl Model {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[cfg(block_preconditioner)]
+    #[test]
+    fn preconditioned_steps_match_independent_matrix_residuals() {
+        let mut maximum_residual = 0_f64;
+        let mut maximum_step = 0_f64;
+        let norm = |v: &[f64]| v.iter().fold(0_f64, |a, b| a.hypot(*b));
+        for tau in [0.01, 1., 1000., 100000.] {
+            for theta in [1., 5.] {
+                for q in [0.001, 0.1] {
+                    let model = Model {
+                        tau,
+                        widths: slab_mesh::logarithmic_fractions(tau, 8).unwrap(),
+                        collision: collisions(theta, q),
+                        angles: 16,
+                        frequencies: 64,
+                    };
+                    let mut y = thin_initial(theta, q, 8).unwrap();
+                    for (i, v) in y.iter_mut().enumerate() {
+                        *v += 0.02 * (i as f64 + 1.).sin();
+                    }
+                    let (r, matrix) = model.analytic_jacobian(&y).unwrap();
+                    let step = model.iterative_step(&y, &r).unwrap();
+                    let remaining: Vec<_> = matrix
+                        .iter()
+                        .zip(&r)
+                        .map(|(row, b)| row.iter().zip(&step).map(|(a, x)| a * x).sum::<f64>() + b)
+                        .collect();
+                    let relative = norm(&remaining) / norm(&r);
+                    let dense = linear(matrix, r.iter().map(|v| -v).collect()).unwrap();
+                    let difference: Vec<_> = dense.iter().zip(&step).map(|(a, b)| a - b).collect();
+                    let error = norm(&difference) / norm(&dense);
+                    assert!(
+                        relative <= 1e-10,
+                        "Independent preconditioned residual: {relative}"
+                    );
+                    assert!(error <= 1e-7, "Preconditioned step difference: {error}");
+                    maximum_residual = maximum_residual.max(relative);
+                    maximum_step = maximum_step.max(error);
+                }
+            }
+        }
+        println!("maximum preconditioned independent residual: {maximum_residual:.17e}");
+        println!("maximum preconditioned step difference: {maximum_step:.17e}");
+    }
     #[test]
     fn iterative_steps_match_dense_steps() {
         let mut largest_residual = 0_f64;

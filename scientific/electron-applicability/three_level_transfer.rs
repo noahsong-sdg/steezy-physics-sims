@@ -5,6 +5,9 @@ mod directional;
 #[cfg(analytic_jacobian)]
 #[path = "three_level_jacobian.rs"]
 mod jacobian;
+#[cfg(any(local_blocks, block_preconditioner))]
+#[path = "three_level_blocks.rs"]
+mod local_blocks;
 #[allow(dead_code)]
 mod slab_direct;
 mod slab_mesh;
