@@ -321,3 +321,14 @@ the rebuilt executable. All output hashes, direct byte comparisons, the manifest
 and executable identity are verified. The separate three-level 8/16/32 mesh
 campaign is active, beginning with its own 108-input compatibility gate. Its
 spatial outcome remains pending. No app integration is admitted by these results.
+
+## Decision-study follow-up, 30 November 2026
+
+See the [integrated report](../reviews/graduate-decision-closure-20261130/README.md) and [assessment packet](studies/MARATHON-ASSESSMENT.md).
+The separator now has an independently checked integrated charge diagnostic and a demonstrated parameter-identifiability limit.
+The tested conditional electron-supply account is rejected; this is not a solved device discharge.
+The public-data replay retains experimental disagreements without refitting.
+The target has 18 consistent-forcing joint scenarios with numerical checks and eight explicit coolant-domain exclusions.
+Its current ranking applies only to the admitted assumed-input range and retained physical model.
+The previous fixed-forcing sweep and initial rejected run remain preserved separately.
+All common acceptance entries above retain their open status pending complete applicability review and actual learner/human evidence.

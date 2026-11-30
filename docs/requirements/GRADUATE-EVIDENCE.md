@@ -547,3 +547,16 @@ The overcounted added-temperature responses remain below 0.000762 K and 0.001246
 Secondary film sampling, source direction, physical validation, activation completeness, and app admission remain open.
 Tutorials 4 and 7 add derivations, prediction questions, and answer criteria linked to this evidence.
 These results add partial G-02/G-05/G-07/G-09/G-10 evidence; no whole study receives acceptance.
+
+## Integrated charge and joint operating inputs, 30 November 2026
+
+The [decision-closure study](../reviews/graduate-decision-closure-20261130/README.md) checks 4860 joint charge/power rows on retained neutral trajectories.
+It includes changing ion inventory instead of treating every wall-depleted trajectory as stationary.
+All 243 finest zero-wall combinations fail the conditional electron-supply screen; no operating discharge is admitted.
+An exact parameter transformation demonstrates non-identifiability of charge fraction, collision frequency, and loss time from the retained stationary diagnostics.
+The public-data replay preserves zero optical all-point matches and the electrical discrepancy without fitting or a new field solve.
+The target follow-up checks 18 admitted joint-input cases at 36 thermal levels and retains eight transitional-flow exclusions.
+Consistent interface-source partition changes the interpretation of contact sensitivity; the fixed-forcing diagnostic remains preserved separately.
+The assumed copper/steel peak ranges remain separate within the observed numerical changes, but do not establish safe operating envelopes.
+Tutorials 4 and 7 and the independent assessment packet connect these results to derivations and evidence judgment.
+G-06 physical comparison, G-11 actual learner evidence, and G-12 named human review remain open.

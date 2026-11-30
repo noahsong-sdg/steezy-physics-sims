@@ -533,3 +533,52 @@ State the assumptions behind the bracket and the measurements needed to test the
 Do not turn this prompt-heating calculation into an activation, damage, boiling, or target-life claim.
 
 </details>
+
+### What if contact and cooling change together?
+
+A one-at-a-time sensitivity can miss joint effects.
+The [joint operating study](reviews/graduate-decision-closure-20261130/README.md) changes interface resistance, coolant flow, and backing conductivity together.
+Its input ranges are assumptions, not measured uncertainty distributions.
+Each admitted case has its own thermal refinement check.
+The preceding prompt-nuclear temperature screen used different thermal operators; do not transfer its bound without a new calculation.
+
+Before calculating heat transfer, check the correlation domain.
+For a circular channel with mass flow rate mdot:
+
+```math-static
+\mathrm{Re}=\frac{4\dot m}{\pi D\mu}.
+```
+
+At 0.05 kg/s, the stated channel gives Re about 7153.
+The existing coolant model excludes this transition range.
+The study records these cases as excluded; it does not force the turbulent correlation to return a temperature.
+A separately declared 0.075 kg/s extension gives Re about 10730 and passes that domain check.
+Passing this check does not establish measured heat transfer, boiling margin, or correct channel geometry.
+
+The consistent-forcing sweep gives assumed-input peak ranges of 393.282–429.302 K for copper and 462.924–523.411 K for steel.
+Their largest final full-history changes are 0.231 K and 0.185 K, below the declared 2 K exploratory criterion.
+The ranges remain separate after expansion by those numerical changes.
+Copper is cooler within these tested assumptions; this is not a safety or general material-ranking claim.
+The contact comparison must also update the interface heat split. Otherwise, the source discretization changes inconsistently.
+
+Predict before reading the joint-operating answer:
+
+1. Explain why a rejected coolant correlation differs from a failed thermal energy balance.
+2. Predict how contact resistance and reduced flow can combine to change the film temperature.
+3. State when numerical temperature intervals prevent a material-ranking claim.
+4. List the additional evidence needed to turn an assumed temperature threshold into an operating allowable.
+
+<details>
+<summary>Check the joint-operating answer</summary>
+
+A correlation rejection means the constitutive relation does not admit the inputs.
+A failed energy balance means the calculated account does not close within its declared numerical limit.
+A successful solve cannot repair an inapplicable constitutive relation.
+Contact resistance impedes heat transfer across the interface; reduced flow can reduce heat transfer and increase coolant warming.
+Their combined response must use the coupled equations, not the sum of unrelated peak estimates.
+Overlapping numerical intervals prevent a resolved ranking at that resolution.
+Unknown film properties, coolant conditions, and failure criteria can still prevent an operating claim after numerical convergence.
+
+For full credit, report excluded cases, numerical uncertainty, and physical uncertainty separately.
+
+</details>

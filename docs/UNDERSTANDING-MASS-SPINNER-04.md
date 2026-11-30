@@ -427,3 +427,57 @@ Distinguish neutral capture from ion loss, and stationary power from transient s
 State the measurement needed to close each assumption before claiming real device power or yield.
 
 </details>
+
+### Can the ion inventory follow the neutral trajectory?
+
+A stationary charge balance is not enough when wall capture changes the gas inventory.
+Let g=f/(1−f), where f is the prescribed ion fraction.
+Let tau_i include all ion removal. Assume neutral feed, no recombination, and no recovered ionization energy.
+The required integrated ion production is:
+
+```math-static
+N_{\rm birth}=g[N_n(T)-N_n(0)]+\frac{g}{\tau_i}\int_0^T N_n(t)\,dt.
+```
+
+The first term changes stored ion inventory. The second term replaces removed ions.
+A negative total cannot describe a production-only trajectory. Do not clip it to zero.
+It means the assumed inventory and removal law need another mechanism or different inputs.
+This diagnostic prescribes the neutral trajectory; it does not return reaction changes to the neutral equations.
+
+The [decision study](reviews/graduate-decision-closure-20261130/README.md) checks 4860 joint parameter/resolution rows.
+All 243 finest zero-wall combinations fail the stated resistive electron-supply account.
+Their necessary ion-loss times range from about 937 to 15215 s, well above the tested 0.01–1 s range.
+These are conditional algebraic boundaries, not measured confinement times or a working discharge design.
+Other electron losses would increase the required supply.
+
+The assumed parameters are also not uniquely identifiable from product assay and partial power.
+For a constant neutral inventory, keep g nu_in and g/tau_i fixed.
+Then different ion fractions give the same slip and replacement demands at fixed conductivity.
+The prescribed neutral model also gives the same product.
+A charge-density measurement or an independent loss-time measurement can distinguish these cases.
+Do not use more parameter fitting to claim that the ambiguity has disappeared.
+
+Predict before reading the charge-trajectory answer:
+
+1. Derive both terms in the integrated birth equation.
+2. Explain what a negative birth count means under the stated assumptions.
+3. Double g while halving nu_in and doubling tau_i. Predict slip, replacement demand, and product.
+4. Explain why a small integrated demand does not prove that instantaneous electron supply is sufficient.
+
+<details>
+<summary>Check the charge-trajectory answer</summary>
+
+Integrate dN_i/dt = birth_rate − N_i/tau_i and substitute N_i=g N_n.
+A declining inventory reduces required births; an increasing inventory increases them.
+A negative required birth count contradicts the production-only assumptions.
+The transformation preserves g nu_in and g/tau_i, so stationary slip and replacement demand remain unchanged.
+The product remains unchanged because the neutral calculation prescribes its torque and transport independently of charge.
+This is a limitation of the observation/model pair, not proof that real devices behave identically.
+An integrated energy inequality is necessary, but it does not resolve transient electron storage or instantaneous losses.
+
+For full credit, distinguish a rejected scenario, an unresolved parameter, and an experimentally validated prediction.
+
+</details>
+
+Complete the [independent study assessment](requirements/studies/MARATHON-ASSESSMENT.md) before reading its answer criteria.
+Record your prediction and derivation first. Automated checks do not supply independent learner evidence.

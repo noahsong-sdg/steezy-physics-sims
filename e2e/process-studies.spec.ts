@@ -28,6 +28,8 @@ test('process studies expose predictions, plots, derivations, and limits',async(
  for(const [url,label] of [
   ['/tutorial-04.html','Check the discharge and wall answer'],
   ['/tutorial-07.html','Check the combined-heating answer'],
+  ['/tutorial-04.html','Check the charge-trajectory answer'],
+  ['/tutorial-07.html','Check the joint-operating answer'],
  ]){
   await page.goto(url);
   const answer=page.locator('details').filter({has:page.getByText(label,{exact:true})});
