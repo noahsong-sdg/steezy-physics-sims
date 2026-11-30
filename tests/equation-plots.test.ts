@@ -27,7 +27,7 @@ test('every displayed tutorial, calculator and summary equation has an explicit 
  }
  const calculator=new JSDOM(equilibriumPage(readFileSync('docs/EQUILIBRIUM-COMPOSITION.md','utf8')));t.after(()=>calculator.window.close());
  assert.equal(calculator.window.document.querySelectorAll('.equation button[data-equation-plot]').length,5);
- assert.equal(count,28);
+ assert.equal(count,29);
  const summary=new JSDOM(withEquationDerivations(readFileSync('web-assets/how-it-works.html','utf8')));t.after(()=>summary.window.close());
  assert.equal(summary.window.document.querySelectorAll('.equation button[data-equation-plot]').length,2);
  assert.equal(summary.window.document.querySelectorAll('template[data-equation-derivation]').length,2);
@@ -220,4 +220,13 @@ test('process plots preserve analytic composition, thermal, and decay limits',()
  near(at('activation-operating-study',0,{irradiation:1})[0]!,.5);
  near(at('activation-operating-study',1,{irradiation:1})[0]!,.25);
  near(at('activation-operating-study',3,{irradiation:0})[0]!,0);
+});
+
+test('ion replacement demand follows stationary particle balance without adding supply twice',()=>{
+ const inventory=10*Math.PI*.12**2*.8/(1.380649e-23*500);
+ const supply=.000121491210642584;
+ const demand=inventory*(.01/.99)*5.391719*1.602176634e-19;
+ near(at('ion-loss-floor',1)[0]!,demand/supply);
+ near(at('ion-loss-floor',.1)[0]!,10*demand/supply);
+ near(at('ion-loss-floor',.01)[0]!,100*demand/supply);
 });

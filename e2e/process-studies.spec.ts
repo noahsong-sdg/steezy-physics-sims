@@ -3,7 +3,7 @@ import {test,expect} from '@playwright/test';
 test('process studies expose predictions, plots, derivations, and limits',async({page})=>{
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
  for(const lesson of [
-  {url:'/tutorial-04.html',id:'process-study',answer:'Check the process answer',plots:['process-product']},
+  {url:'/tutorial-04.html',id:'process-study',answer:'Check the process answer',plots:['process-product','ion-loss-floor']},
   {url:'/tutorial-07.html',id:'operating-study',answer:'Check the operating answer',plots:['target-forcing-screen','activation-operating-study']},
  ]){
   await page.goto(lesson.url);
@@ -23,6 +23,16 @@ test('process studies expose predictions, plots, derivations, and limits',async(
    await dialog.getByRole('button',{name:'Close equation'}).click();
   }
   await answer.locator('summary').click();await expect(answer).toHaveAttribute('open','');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ }
+ for(const [url,label] of [
+  ['/tutorial-04.html','Check the discharge and wall answer'],
+  ['/tutorial-07.html','Check the combined-heating answer'],
+ ]){
+  await page.goto(url);
+  const answer=page.locator('details').filter({has:page.getByText(label,{exact:true})});
+  await expect(answer).not.toHaveAttribute('open','');
+  await answer.locator('summary').click(); await expect(answer).toHaveAttribute('open','');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  }
  expect(errors).toEqual([]);

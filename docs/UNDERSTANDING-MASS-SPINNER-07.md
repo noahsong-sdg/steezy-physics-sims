@@ -476,3 +476,60 @@ State which missing evidence can change each decision before requesting a deeper
 Completing the written exercise does not establish independent mastery until someone checks the derivations and conclusions.
 
 </details>
+
+### How does prompt nuclear heat change the delivered-target result?
+
+Use the same delivered beam for the charged and nuclear sources.
+Do not scale a heating map from a different footprint.
+The [combined-heating study](reviews/graduate-study-losses-20261130/README.md) uses fresh neutron/photon transport for copper and stainless steel 316.
+The source has 100 keV beam energy, about 9.99259 mA delivered current, and 0.00127019 m² footprint.
+Charged-particle heat is about 999.259 W. Unresolved neutral-product energy remains separate.
+
+Neutron heating and photon/electron/positron heating represent separate deposited-energy contributions.
+With photon transport enabled, use neutron heating rather than heating-local.
+Otherwise, photon energy can enter both the neutron account and the transported photon account.
+See the [OpenMC tally definitions](https://docs.openmc.org/en/stable/usersguide/tallies.html).
+
+The existing thermal equations have constant coefficients and prescribed coolant flow.
+They therefore permit superposition: add the nuclear temperature response to the charged-source temperature field.
+Both responses must use the same geometry, coefficients, boundaries, and time grid.
+The nuclear increment starts at zero temperature difference from the inlet.
+For a nonnegative added source, the largest added temperature bounds the increase of the combined peak.
+The separate peaks can occur at different positions and times. Their sum is an upper bound, not the combined peak itself.
+
+The secondary film bins still contain empty scores.
+An empty tally is not proof of zero heat.
+The study places the whole target secondary-energy budget into every source bin, then adds five standard errors.
+This deliberate energy overcount tests temperature sensitivity under piecewise-uniform deposition.
+It is not a physical energy ledger, a certified confidence interval, or a bound on arbitrary sub-bin concentration.
+
+The fine transport estimates 0.233937 mW deposited in the copper target and 0.264770 mW in the steel target.
+The overcounted thermal response stays below 0.000762 K for copper and 0.001246 K for steel.
+Final full-history refinement changes are about 2.23e-7 K and 2.42e-7 K, respectively.
+Under the stated assumptions, prompt nuclear heat does not control the backing-temperature comparison.
+This result does not remove the physical contact, coolant, activation, or damage limits.
+
+Predict before reading the combined-heating answer:
+
+1. Explain which source identity must remain common between charged and nuclear calculations.
+2. Derive superposition by subtracting the two linear thermal equations.
+3. Explain why the sum of separate peaks can overestimate the combined peak.
+4. Explain why an empty film score cannot establish zero heating.
+5. Separate sampling, mesh, source-direction, and material-property uncertainty.
+6. State what evidence would justify a temperature-dependent transport or material model next.
+
+<details>
+<summary>Check the combined-heating answer</summary>
+
+Keep the delivered current, energy-depth source, footprint, film column, and exposure history common.
+Subtracting the charged-only equation leaves a linear equation driven only by added nuclear heat.
+Use the same thermal operator and zero initial increment.
+Positivity then gives a conditional peak bracket between the charged-only peak and that peak plus the maximum nuclear increment.
+This reasoning requires the stated linear model and a valid deposition field.
+Empty scores, unresolved spatial concentration, and source/model errors do not disappear when the thermal mesh converges.
+
+For full credit, trace each deposited-energy term once.
+State the assumptions behind the bracket and the measurements needed to test them.
+Do not turn this prompt-heating calculation into an activation, damage, boiling, or target-life claim.
+
+</details>
