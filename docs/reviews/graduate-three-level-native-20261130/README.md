@@ -121,3 +121,38 @@ remain with the private quadrature campaign. The [spatial protocol](SPATIAL.md)
 defines the next independent convergence requirement. These results qualify
 coupled quadrature for the declared eight-cell cases only, not spatial accuracy,
 real-device cooling, or app admission.
+
+## Spatial implementation and active campaign
+
+The original solver fixed eight rate/population rows and sixteen Newton unknowns.
+Those fixed sizes prevented the declared mesh comparison. The extension derives
+these sizes from the mesh while retaining the same equations and arithmetic order.
+The old five-value header and its sixteen-value initial vector still select eight
+cells. A six-value header adds an explicit cell count of 8, 16, or 32, followed
+optionally by exactly twice that count of initial log gaps. Other sizes are rejected
+before the solve. The existing two-level program remains unchanged.
+
+The spatial runner verifies both preceding campaigns and their archived sources.
+It first repeats all 108 original native inputs and requires byte-identical output.
+Only then does it split each accepted cell into two children and solve 16 and 32
+cells. Nested physical fractions preserve each level's inventory. Mean population
+and local volume-weighted L1 differences are checked separately, so opposite local
+errors cannot hide behind a conserved mean. Both final-grid quadrature checks
+re-solve populations. Failed steps remain unresolved without alternate starts.
+
+Twelve Rust tests pass (including inherited controls). Three native Python tests
+and two spatial Python tests pass. They include explicit-eight versus legacy
+output identity, a sixteen-cell solve, declared sizes, old initial-vector handling,
+invalid inputs, conservative splitting, noninversion, and equal-mean/local-error
+discrimination. Both typechecks, build, and site check pass; the known chunk
+warning remains. Git diff checks pass. No app or saved-run schema changes.
+
+The full compatibility/spatial campaign is running:
+
+```sh
+/Users/noahs/Developer/salamander-env/envs/moose/bin/python scientific/electron-applicability/check_three_level_spatial.py /tmp/three-level-spatial docs/reviews/graduate-three-level-native-20261130/summary.json /Users/noahs/Developer/plasma-private-data/three-level-native-20261130 docs/reviews/graduate-three-level-native-20261130/quadrature-summary.json /Users/noahs/Developer/plasma-private-data/three-level-native-quadrature-20261130 docs/reviews/graduate-three-level-native-20261130/spatial-summary.json /Users/noahs/Developer/plasma-private-data/three-level-native-spatial-20261130
+```
+
+The source and runner remain fixed during this campaign. Neither partial outputs
+nor a compatibility pass establish spatial acceptance. A complete result and
+verified manifest remain required before any resolution claim.

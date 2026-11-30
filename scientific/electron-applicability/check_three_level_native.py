@@ -10,8 +10,8 @@ import numpy as np
 from check_three_level_continuation import depth_path, REQUESTED
 
 
-def native(executable,tau,theta,q,initial=None):
-    payload=f'{tau} {theta} {q} 64 128\n'
+def native(executable,tau,theta,q,initial=None,*,cells=None,angles=64,frequencies=128):
+    payload=f'{tau} {theta} {q} {angles} {frequencies}'+(f' {cells}' if cells is not None else '')+'\n'
     if initial is not None:
         payload+=' '.join(f'{v:.17g}' for v in initial)+'\n'
     start=time.monotonic()
@@ -25,7 +25,7 @@ def native(executable,tau,theta,q,initial=None):
         lines=result.stdout.splitlines()
         values=dict(zip(lines[0].split(','),map(float,lines[1].split(','))))
         state=np.array([list(map(float,line.split(','))) for line in lines[3:]])
-        if state.shape!=(8,7) or not np.isfinite(state).all() or not all(np.isfinite(list(values.values()))):
+        if state.shape!=(8 if cells is None else cells,7) or not np.isfinite(state).all() or not all(np.isfinite(list(values.values()))):
             raise ValueError('Invalid native solved-state output')
         row.update(values)
         row['passed']=bool(peak and values['residual']<=1e-10 and values['normalization']<=1e-12

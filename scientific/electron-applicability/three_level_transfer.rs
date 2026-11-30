@@ -48,7 +48,7 @@ fn collisions(theta: f64, q: f64) -> [[f64; 3]; 3] {
     rates
 }
 
-fn thin_initial(theta: f64, q: f64) -> Result<Vec<f64>, String> {
+fn thin_initial(theta: f64, q: f64, cells: usize) -> Result<Vec<f64>, String> {
     let mut rates = collisions(theta, q);
     for (u, l, a, _) in LINES {
         rates[u][l] += a;
@@ -70,11 +70,12 @@ fn thin_initial(theta: f64, q: f64) -> Result<Vec<f64>, String> {
     if p.iter().any(|x| *x <= 0.) || gaps.iter().any(|x| !x.is_finite() || *x <= 0.) {
         return Err("Thin equilibrium outside noninverted domain".into());
     }
-    Ok((0..8).flat_map(|_| gaps.map(f64::ln)).collect())
+    Ok((0..cells).flat_map(|_| gaps.map(f64::ln)).collect())
 }
 
 fn populations(y: &[f64]) -> Result<Vec<[f64; 3]>, String> {
-    if y.len() != 16 || y.iter().any(|x| !x.is_finite() || *x < -10. || *x > 5.) {
+    if ![16, 32, 64].contains(&y.len()) || y.iter().any(|x| !x.is_finite() || *x < -10. || *x > 5.)
+    {
         return Err("Log gaps outside declared domain".into());
     }
     y.chunks_exact(2)
@@ -109,8 +110,12 @@ struct Model {
 }
 impl Model {
     fn evaluate(&self, y: &[f64]) -> Result<State, String> {
+        let n = self.widths.len();
+        if y.len() != 2 * n {
+            return Err("Initial state does not match mesh".into());
+        }
         let p = populations(y)?;
-        let mut rates = vec![self.collision; 8];
+        let mut rates = vec![self.collision; n];
         let (mut collision, mut radiation, mut escaped) = (0., 0., 0.);
         for (u, l, a, factor) in LINES {
             let ratio = G[u] / G[l];
@@ -127,7 +132,7 @@ impl Model {
                 source.push(pop[u] / (ratio * opacity));
             }
             let (matrix, left, right) = transfer::operator(&depths, self.angles, self.frequencies)?;
-            for i in 0..8 {
+            for i in 0..n {
                 let j = matrix[i]
                     .iter()
                     .zip(&source)
@@ -143,7 +148,7 @@ impl Model {
             }
         }
         let mut residual = Vec::new();
-        for i in 0..8 {
+        for i in 0..n {
             for level in 1..3 {
                 let incoming = (0..3).map(|j| p[i][j] * rates[i][j][level]).sum::<f64>();
                 let outgoing = p[i][level] * rates[i][level].iter().sum::<f64>();
@@ -171,15 +176,16 @@ impl Model {
             if iteration == 60 {
                 return Err(format!("Newton iteration limit; residual {maximum}"));
             }
-            let mut jacobian = vec![vec![0.; 16]; 16];
-            for k in 0..16 {
+            let size = y.len();
+            let mut jacobian = vec![vec![0.; size]; size];
+            for k in 0..size {
                 let mut plus = y.clone();
                 let mut minus = y.clone();
                 plus[k] += 1e-4;
                 minus[k] -= 1e-4;
                 let rp = self.evaluate(&plus)?.residual;
                 let rm = self.evaluate(&minus)?.residual;
-                for i in 0..16 {
+                for i in 0..size {
                     jacobian[i][k] = (rp[i] - rm[i]) / 2e-4;
                 }
             }
@@ -210,11 +216,21 @@ fn main() -> Result<(), String> {
         .read_to_string(&mut text)
         .map_err(|e| e.to_string())?;
     let values: Vec<_> = text.split_whitespace().collect();
-    if values.len() != 5 && values.len() != 21 {
-        return Err(
-            "Require tau theta q angles frequencies, optionally sixteen initial log gaps".into(),
-        );
+    let legacy = values.len() == 5 || values.len() == 21;
+    if values.len() < 5 {
+        return Err("Require tau theta q angles frequencies".into());
     }
+    let (n, offset) = if legacy {
+        (8, 5)
+    } else {
+        let n = values[5]
+            .parse::<usize>()
+            .map_err(|_| "Invalid cell count")?;
+        if ![8, 16, 32].contains(&n) || (values.len() != 6 && values.len() != 6 + 2 * n) {
+            return Err("Require 8/16/32 cells and a matching initial vector".into());
+        }
+        (n, 6)
+    };
     let number = |i: usize| {
         values[i]
             .parse::<f64>()
@@ -236,7 +252,7 @@ fn main() -> Result<(), String> {
     {
         return Err("Input outside declared synthetic domain".into());
     }
-    let widths = slab_mesh::logarithmic_fractions(tau, 8)?;
+    let widths = slab_mesh::logarithmic_fractions(tau, n)?;
     let model = Model {
         tau,
         widths,
@@ -244,10 +260,12 @@ fn main() -> Result<(), String> {
         angles,
         frequencies,
     };
-    let initial = if values.len() == 21 {
-        (5..21).map(number).collect::<Result<Vec<_>, _>>()?
+    let initial = if values.len() > offset {
+        (offset..values.len())
+            .map(number)
+            .collect::<Result<Vec<_>, _>>()?
     } else {
-        thin_initial(theta, q)?
+        thin_initial(theta, q, n)?
     };
     let (y, state, iterations) = model.solve(initial)?;
     let residual = state.residual.iter().map(|r| r.abs()).fold(0., f64::max);
@@ -270,7 +288,7 @@ fn main() -> Result<(), String> {
     println!("iterations,residual,normalization,bound_distance,collision,radiation,escaped,collision_error,radiation_error");
     println!("{iterations},{residual:.17e},{normalization:.17e},{bound_distance:.17e},{:.17e},{:.17e},{:.17e},{collision_error:.17e},{radiation_error:.17e}",state.collision,state.radiation,state.escaped);
     println!("cell,width,p0,p1,p2,y0,y1");
-    for i in 0..8 {
+    for i in 0..n {
         println!(
             "{i},{:.17e},{:.17e},{:.17e},{:.17e},{:.17e},{:.17e}",
             model.widths[i],
@@ -300,10 +318,20 @@ fn main() -> Result<(), String> {
 mod tests {
     use super::*;
     #[test]
+    fn declared_population_sizes() {
+        for n in [8, 16, 32] {
+            let y = thin_initial(1., 0.001, n).unwrap();
+            assert_eq!(y.len(), 2 * n);
+            assert_eq!(populations(&y).unwrap().len(), n);
+        }
+        assert!(populations(&[1.; 18]).is_err());
+    }
+
+    #[test]
     fn thin_balance_and_population_domain() {
         for theta in [1., 5.] {
             for q in [0.001, 0.1] {
-                let p = populations(&thin_initial(theta, q).unwrap()).unwrap();
+                let p = populations(&thin_initial(theta, q, 8).unwrap()).unwrap();
                 let mut rates = collisions(theta, q);
                 for (u, l, a, _) in LINES {
                     rates[u][l] += a;
