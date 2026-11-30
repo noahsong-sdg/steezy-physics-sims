@@ -196,3 +196,23 @@ The [OPEN-ADAS terms](https://open.adas.ac.uk/terms-and-conditions) restrict red
 Retain source URLs, download hashes, commands, and local output hashes for personal analysis.
 Use synthetic data for parser tests.
 This comparison does not authorize app integration or establish discharge closure.
+
+## Declared effective charge-state balance reference
+
+Use the unresolved lithium `acd96_li.dat` and `scd96_li.dat` files from OPEN-ADAS.
+Record each source URL and SHA-256 hash outside the repository before analysis.
+Read all three adjacent charge transitions at every shared native density and temperature node.
+Do not interpolate or extrapolate. Require identical grids and complete charge coverage.
+Keep density and electron temperature prescribed; do not impose quasineutrality or energy balance in this reference.
+
+For each node, solve adjacent equilibrium balances `f[z] S[z] = f[z+1] A[z+1]` and normalize all four lithium fractions.
+Use logarithmic ratios to avoid overflow when charge fractions differ greatly.
+Require finite nonnegative fractions, normalization residual below 1e-12, and normalized balance residual below 1e-12.
+Compare each node with a separate four-by-four linear-system solution.
+Require the maximum absolute fraction difference below 1e-10.
+Use synthetic equal-rate, unequal-rate, and extreme-ratio controls before the data run.
+
+Preserve the distinction between effective coefficients and state-resolved direct ionization.
+This is an equilibrium reference at prescribed conditions, not a transient discharge model or a device prediction.
+Retain restricted input data and numerical tables outside the repository under the OPEN-ADAS terms.
+No app integration follows from these numerical checks.
