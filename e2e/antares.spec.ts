@@ -30,7 +30,7 @@ test('Antares components, comparison and scale views remain connected',async({pa
 test('guided learning, explanatory playback, and layer inspection stay synchronized',async({page})=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  await page.goto('/antares.html');
- await page.getByRole('button',{name:'Next',exact:true}).click();
+ await page.locator('#onboarding-next').click();
  await expect(page.locator('#lesson-title')).toHaveText('Reactivity control drums');
  await page.locator('#flow-position').fill('0.5');await page.locator('#flow-position').dispatchEvent('input');
  await expect(page.locator('#flow-title')).toHaveText('3 / Heat the nitrogen');
