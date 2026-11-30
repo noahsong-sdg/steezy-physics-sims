@@ -279,3 +279,7 @@ The [combined wall/extraction study](../reviews/graduate-outlet-wall-20261130/RE
 ## Extraction evidence in the existing learning flow — 30 November 2026
 
 The [Tutorial 4 integration review](../reviews/graduate-extraction-lesson-20261130/README.md) records a prediction, species-flow derivation, retained numerical results, calculation, interpretation, and evidence links. Four desktop/phone browser tests and 14 focused unit tests pass. Aligned equations and the two-column table fit the phone viewport. Saved scored practice records remain compatible. This adds part of G-10; actual learner assessment and graduate acceptance remain open.
+
+## Unequal-mass elastic recoil — 30 November 2026
+
+The [unequal-mass pair study](../reviews/graduate-unequal-elastic-pair-20261130/README.md) verifies 1080 equal-mass, isotope, and electron–lithium cases. All declared kinematic criteria pass below 4.45e-16 maximum normalized residual. Twelve Rust tests, 14 adjacent closed-cell tests, and six malformed-output controls pass. The legacy 216-row campaign remains byte-identical. This adds recoil support for mixed-species and electron–heavy-particle kinetics under S-01.03/S-01.07. Physical angular/rate data, pair selection, inelastic operators, electron distributions, and discharge closure remain open.

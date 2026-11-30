@@ -17,14 +17,25 @@ pub(crate) fn cosine(alpha: f64, u: f64) -> Result<f64,String> {
 /// Equal-mass elastic scattering for the conditional VSS angular law.
 pub(crate) fn scatter(v1: [f64;3], v2: [f64;3], alpha: f64, u: f64, w: f64)
     -> Result<([f64;3],[f64;3]),String> {
+    if !v1.iter().chain(&v2).all(|x|x.is_finite()) {return Err("Velocities must be finite.".into());}
+    let g=std::array::from_fn::<_,3,_>(|i|v1[i]-v2[i]);
+    let rotated=rotate_relative(g,alpha,u,w)?;
+    if g==[0.;3] {return Ok((v1,v2));}
+    let center=std::array::from_fn::<_,3,_>(|i|v1[i]/2.0+v2[i]/2.0);
+    let out1=std::array::from_fn(|i|center[i]+rotated[i]/2.0);
+    let out2=std::array::from_fn(|i|center[i]-rotated[i]/2.0);
+    if !out1.iter().chain(&out2).all(|x|x.is_finite()) {return Err("Scattered velocity is outside the finite range.".into());}
+    Ok((out1,out2))
+}
+
+fn rotate_relative(g:[f64;3],alpha:f64,u:f64,w:f64)->Result<[f64;3],String>{
     let c=cosine(alpha,u)?;
-    if !v1.iter().chain(&v2).all(|x|x.is_finite()) || !w.is_finite() || !(0.0..=1.0).contains(&w) {
+    if !g.iter().all(|x|x.is_finite()) || !w.is_finite() || !(0.0..=1.0).contains(&w) {
         return Err("Velocities must be finite; azimuth sample must be in [0,1].".into());
     }
-    let g=std::array::from_fn::<_,3,_>(|i|v1[i]-v2[i]);
     let speed=g[0].hypot(g[1]).hypot(g[2]);
     if !speed.is_finite() {return Err("Relative speed is outside the finite range.".into());}
-    if speed==0.0 {return Ok((v1,v2));}
+    if speed==0.0 {return Ok(g);}
     let d=g.map(|x|x/speed);
     let axis=(0..3).min_by(|&i,&j|d[i].abs().total_cmp(&d[j].abs())).unwrap();
     let mut unit=[0.0;3];unit[axis]=1.0;
@@ -35,11 +46,22 @@ pub(crate) fn scatter(v1: [f64;3], v2: [f64;3], alpha: f64, u: f64, w: f64)
     let sine=((1.0-c)*(1.0+c)).sqrt();
     let phi=std::f64::consts::TAU*w;
     let rotated=std::array::from_fn::<_,3,_>(|i|speed*(c*d[i]+sine*(e1[i]*phi.cos()+e2[i]*phi.sin())));
-    let center=std::array::from_fn::<_,3,_>(|i|v1[i]/2.0+v2[i]/2.0);
-    let out1=std::array::from_fn(|i|center[i]+rotated[i]/2.0);
-    let out2=std::array::from_fn(|i|center[i]-rotated[i]/2.0);
-    if !out1.iter().chain(&out2).all(|x|x.is_finite()) {return Err("Scattered velocity is outside the finite range.".into());}
-    Ok((out1,out2))
+    Ok(rotated)
+}
+
+/// Unequal-mass elastic kinematics; the angular law remains a study input.
+pub(crate) fn scatter_mass(v1:[f64;3],v2:[f64;3],m1:f64,m2:f64,alpha:f64,u:f64,w:f64)
+ ->Result<([f64;3],[f64;3]),String>{
+ if [m1,m2].iter().any(|m|!m.is_finite()||*m<=0.) || !v1.iter().chain(&v2).all(|v|v.is_finite()){
+  return Err("Masses must be finite and positive; velocities must be finite.".into());
+ }
+ let scale=m1.max(m2);let a=m1/scale;let b=m2/scale;let f1=a/(a+b);let f2=b/(a+b);
+ if f1==0.||f2==0.{return Err("Mass ratio is outside the representable domain.".into());}
+ let g=std::array::from_fn::<_,3,_>(|i|v1[i]-v2[i]);let rotated=rotate_relative(g,alpha,u,w)?;
+ let first=std::array::from_fn(|i|v1[i]+f2*(rotated[i]-g[i]));
+ let second=std::array::from_fn(|i|v2[i]-f1*(rotated[i]-g[i]));
+ if !first.iter().chain(&second).all(|v|v.is_finite()){return Err("Scattered velocity is outside the finite range.".into());}
+ Ok((first,second))
 }
 
 pub(crate) fn rate(speed: f64, alpha: f64) -> Result<f64,String> {
