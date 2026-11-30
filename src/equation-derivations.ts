@@ -20,6 +20,19 @@ const radial:Derivation={
 };
 
 export const equationDerivations={
+ 'solid-cell':{
+  title:'Conserve energy in a solid cell',why:'Heat input changes stored energy. Internal heat transfer must leave one cell and enter its neighbour.',
+  symbols:'Cᵢ is cell heat capacity in J/K; Tᵢ is temperature; Pᵢ is deposited power in W. Gᵢⱼ is conductance in W/K.',
+  assumptions:'Use fixed cell volume and constant material properties. The plot shows one neighbour at a specified temperature difference.',
+  steps:[step('Differentiate stored thermal energy at constant heat capacity.',math`\frac{dU_i}{dt}=C_i\frac{dT_i}{dt}`),step('Write heat entering through each conducting link. Positive conductance transfers heat from hotter to colder cells.',math`Q_{j\to i}=G_{ij}(T_j-T_i)`),step('Add deposited power and all entering link powers. Divide by heat capacity for the plotted temperature rate.',math`\frac{dT_i}{dt}=\frac{P_i+\sum_jG_{ij}(T_j-T_i)}{C_i}`)],
+ },
+ 'coolant-balance':{
+  title:'Sum solid and coolant energy',why:'The complete assembly can store energy while the coolant carries some energy away.',
+  symbols:'U is combined stored thermal energy; P is deposited power. ṁ is coolant mass flow; cₚ is specific heat; Tin and Tout are inlet and outlet temperatures.',
+  assumptions:'Use constant coolant specific heat, one inlet and outlet, and no other external heat loss. Pump electricity is recorded separately.',
+  steps:[step('Sum the solid and coolant cell equations. Every internal wall or conduction link cancels.',math`\sum_{i,j}Q_{i\to j}=0`),step('Subtract inlet enthalpy flow from outlet enthalpy flow.',math`P_{\rm outlet}=\dot m c_p(T_{\rm out}-T_{\rm in})`),step('Subtract outlet heat from deposited power to obtain the storage rate. At steady state this rate is zero.',math`\frac{dU}{dt}=P_{\rm deposited}-P_{\rm outlet},\qquad\left.\frac{dU}{dt}\right|_{\rm steady}=0`)],
+ },
+
  'plant-electricity':{
   title:'From recoverable heat to net electricity',why:'Fusion energy release does not give electric output directly. Conversion losses and internal electric use reduce the power available to the grid.',
   symbols:'Pth is recoverable thermal power delivered to the converter. η is conversion efficiency. Pgross is generated electricity. Pplant is internal electric use. Pnet is net electric output.',
