@@ -41,8 +41,15 @@ class SurfaceMesh(unittest.TestCase):
         self.assertEqual(old,explicit)
         self.assertEqual(len(old.splitlines()[2].split(',')),5)
 
+    def test_surface_mesh_above_old_limit(self):
+        d,p=native(self.executable,self.raw,.01,1,.1,258,4,8)
+        self.assertEqual(p.shape,(258,6))
+        self.assertLess(d['residual'],1e-9)
+        self.assertAlmostEqual(float(p[:,5].sum()),1,places=14)
+
     def test_invalid_mesh(self):
-        for payload in ('1 1 .1 8 32 64 unknown','1 1 .1 7 32 64 surface4'):
+        for payload in ('1 1 .1 8 32 64 unknown','1 1 .1 7 32 64 surface4',
+                        '1 1 .1 1026 32 64 surface4','1 1 .1 257 32 64 uniform'):
             result=subprocess.run([str(self.executable)],input=payload,text=True,capture_output=True)
             self.assertNotEqual(result.returncode,0)
 

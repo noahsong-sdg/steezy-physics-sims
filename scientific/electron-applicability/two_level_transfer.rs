@@ -115,6 +115,11 @@ fn main() -> Result<(), String> {
     let frequencies = f[5]
         .parse::<usize>()
         .map_err(|_| "Invalid frequency order.")?;
+    let focused = match f.get(6).copied().unwrap_or("uniform") {
+        "uniform" => false,
+        "surface4" => true,
+        _ => return Err("Require uniform or surface4 mesh.".into()),
+    };
     if !tau.is_finite()
         || tau <= 0.
         || tau > 1e5
@@ -123,17 +128,12 @@ fn main() -> Result<(), String> {
         || !epsilon.is_finite()
         || epsilon <= 0.
         || epsilon >= 1.
-        || !(2..=256).contains(&n)
+        || !(2..=if focused { 1024 } else { 256 }).contains(&n)
         || !(4..=128).contains(&angles)
         || !(8..=256).contains(&frequencies)
     {
         return Err("Input exceeds the declared coupled-model domain.".into());
     }
-    let focused = match f.get(6).copied().unwrap_or("uniform") {
-        "uniform" => false,
-        "surface4" => true,
-        _ => return Err("Require uniform or surface4 mesh.".into()),
-    };
     let fractions = if focused {
         surface_fractions(n)?
     } else {
