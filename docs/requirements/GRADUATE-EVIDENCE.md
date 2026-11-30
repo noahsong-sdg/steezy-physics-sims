@@ -221,3 +221,8 @@ The [closed neutral cell reference](../reviews/graduate-neutral-closed-cell-2026
 All 96 histories pass independent group collision-rate and equilibrium-moment screens. Final energy and mean-momentum drifts stay below 9e-16.
 All 12 imported/new tests and four malformed persisted-data controls pass. Both prior neutral CSV campaigns remain byte-identical.
 This verifies the homogeneous conditional model only. Spatial collision cells, wall transport, density-transition convergence, physical angular calibration, and app admission remain open.
+
+The [spatial neutral cylinder pilot](../reviews/graduate-neutral-cylinder-20261130/README.md) adds production wall contact and local neutral collisions.
+All 144 rows pass particle/energy accounting, independent collisionless comparisons, and declared timestep/cell/count pilot screens.
+All 20 imported/new Rust tests and four malformed persisted-data controls pass. The original closed-cell CSV remains byte-identical.
+The pilot reaches eta=1; the conditional 10 Pa mapping gives eta about 329.4. Dense-gas refinement, independent spatial validation, wall emission, physical angular calibration, and app admission remain open.

@@ -3,12 +3,12 @@
 #[allow(dead_code)]
 mod law;
 #[path="../rust-particles/src/random.rs"]
-mod random;
+pub(crate) mod random;
 use std::f64::consts::TAU;
-struct Rng {state:[f64;7], block:[f64;4], index:usize}
+pub(crate) struct Rng {state:[f64;7], block:[f64;4], index:usize}
 impl Rng {
-    fn new(key:u32)->Self {Self {state:[key as f64,0.0,0.0,0.0,0.0,0.0,0.0],block:[0.0;4],index:4}}
-    fn uniform(&mut self)->f64 {
+    pub(crate) fn new(key:u32)->Self {Self {state:[key as f64,0.0,0.0,0.0,0.0,0.0,0.0],block:[0.0;4],index:4}}
+    pub(crate) fn uniform(&mut self)->f64 {
         if self.index==4 {
             // Both fixed buffers are valid, aligned, and disjoint.
             assert_eq!(unsafe {random::mass_random_fill(self.state.as_mut_ptr(),7,self.block.as_mut_ptr(),4)},4);
@@ -16,7 +16,7 @@ impl Rng {
         }
         let u=self.block[self.index]+0.5/4294967296.0;self.index+=1;u
     }
-    fn normal(&mut self)->f64 {(-2.0*self.uniform().ln()).sqrt()*(TAU*self.uniform()).cos()}
+    pub(crate) fn normal(&mut self)->f64 {(-2.0*self.uniform().ln()).sqrt()*(TAU*self.uniform()).cos()}
 }
 fn scaled_rate(g:f64,alpha:f64)->Result<f64,String> {
     if g==0.0 {return Ok(0.0);}
@@ -30,17 +30,21 @@ fn moments(v:&[[f64;3]])->[f64;7] {
     }
     m.map(|x|x/v.len() as f64)
 }
-struct Run {initial:[f64;7], final_moments:[f64;7], attempts:usize, accepted:usize, energy_error:f64, momentum_error:f64}
-fn run(n:usize,alpha:f64,key:u32,duration:f64)->Result<Run,String> {
+/// Apply local homogeneous collisions with a declared pair intensity multiplier.
+pub(crate) fn collide(v:&mut [[f64;3]],alpha:f64,rng:&mut Rng,duration:f64,pair_factor:f64)
+    ->Result<(usize,usize),String> {
     law::cosine(alpha,0.5)?;
-    if n<2 || !duration.is_finite() || duration<0.0 {return Err("Count must exceed one; duration must be finite and nonnegative.".into());}
-    let mut rng=Rng::new(key);
-    let mut v:Vec<[f64;3]>=(0..n).map(|_|[rng.normal(),rng.normal(),rng.normal()]).collect();
-    let initial=moments(&v);
-    let energy=n as f64*initial[3..6].iter().sum::<f64>();
+    if !duration.is_finite() || duration<0.0 || !pair_factor.is_finite() || pair_factor<0.0
+        || !v.iter().flatten().all(|x|x.is_finite()) {
+        return Err("Collision inputs must be finite, with nonnegative duration and pair factor.".into());
+    }
+    let n=v.len();
+    if n<2 || pair_factor==0.0 {return Ok((0,0));}
+    let energy=n as f64*moments(v)[3..6].iter().sum::<f64>();
     let max_speed=(2.0*energy).sqrt();
     let majorant=scaled_rate(max_speed,alpha)?*(1.0+1e-10);
-    let intensity=(n-1) as f64*majorant/2.0;
+    let intensity=(n-1) as f64*majorant/2.0*(n as f64*pair_factor);
+    if intensity==0.0 {return Ok((0,0));}
     let (mut time,mut attempts,mut accepted)=(0.0,0,0);
     loop {
         time+=-rng.uniform().ln()/intensity;
@@ -57,6 +61,17 @@ fn run(n:usize,alpha:f64,key:u32,duration:f64)->Result<Run,String> {
             v[i]=a;v[j]=b;accepted+=1;
         }
     }
+    Ok((attempts,accepted))
+}
+
+struct Run {initial:[f64;7], final_moments:[f64;7], attempts:usize, accepted:usize, energy_error:f64, momentum_error:f64}
+fn run(n:usize,alpha:f64,key:u32,duration:f64)->Result<Run,String> {
+    law::cosine(alpha,0.5)?;
+    if n<2 || !duration.is_finite() || duration<0.0 {return Err("Count must exceed one; duration must be finite and nonnegative.".into());}
+    let mut rng=Rng::new(key);
+    let mut v:Vec<[f64;3]>=(0..n).map(|_|[rng.normal(),rng.normal(),rng.normal()]).collect();
+    let initial=moments(&v);
+    let (attempts,accepted)=collide(&mut v,alpha,&mut rng,duration,1.0/n as f64)?;
     let final_moments=moments(&v);
     let energy_error=(final_moments[3..6].iter().sum::<f64>()-initial[3..6].iter().sum::<f64>()).abs()/initial[3..6].iter().sum::<f64>();
     let momentum_error=(0..3).map(|j|(final_moments[j]-initial[j]).abs()).fold(0.0,f64::max);
@@ -87,5 +102,22 @@ fn main()->Result<(),String> {
         let a=run(128,2.0,7,5.0).unwrap();let b=run(128,2.0,7,5.0).unwrap();
         assert_eq!(a.final_moments,b.final_moments);assert_eq!(a.attempts,b.attempts);assert_eq!(a.accepted,b.accepted);
         assert!(a.accepted>0 && a.accepted<=a.attempts);assert!(a.energy_error<1e-11 && a.momentum_error<1e-11);
+    }
+}
+
+#[cfg(test)] mod local_cell_tests {
+    use super::*;
+    #[test] fn empty_single_cold_and_zero_weight_cells_do_not_collide() {
+        for mut v in [vec![],vec![[1.0;3]],vec![[0.0;3];2]] {
+            let original=v.clone();let mut rng=Rng::new(1);
+            assert_eq!(collide(&mut v,1.0,&mut rng,1.0,1.0).unwrap(),(0,0));assert_eq!(v,original);
+        }
+        let mut v=vec![[1.0,0.0,0.0],[-1.0,0.0,0.0]];let original=v.clone();let mut rng=Rng::new(1);
+        assert_eq!(collide(&mut v,1.0,&mut rng,1.0,0.0).unwrap(),(0,0));assert_eq!(v,original);
+    }
+    #[test] fn invalid_local_rates_fail_before_empty_cell_return() {
+        let mut rng=Rng::new(1);
+        for factor in [-1.0,f64::NAN,f64::INFINITY] {assert!(collide(&mut [],1.0,&mut rng,1.0,factor).is_err());}
+        assert!(collide(&mut [[f64::NAN;3]],1.0,&mut rng,1.0,1.0).is_err());
     }
 }
