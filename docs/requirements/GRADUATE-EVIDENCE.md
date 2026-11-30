@@ -196,3 +196,8 @@ The [rarefaction and collisionless wall lesson](../reviews/graduate-rarefied-wal
 It adds prediction questions, a worked comparison, a survival-law derivation, and published/source-evidence links.
 Twenty focused unit tests and four desktop/phone browser checks pass. The phone table was corrected and its internal width now has a regression check.
 This establishes lesson access and content checks, not learner assessment, physical model admission, or numerical app coupling.
+
+The [production particle contact check](../reviews/graduate-ballistic-particles-20261130/README.md) connects the analytic cylinder reference to the existing Rust solver.
+All 12 ensemble cases pass independent survival and kinetic-energy checks.
+All 393216 samples agree with straight-line endpoint containment; the complete crate suite passes 14 tests.
+This verifies the zero-force collisionless contact path only. Collision-law support, intermediate-density checks, and physical surface admission remain open.

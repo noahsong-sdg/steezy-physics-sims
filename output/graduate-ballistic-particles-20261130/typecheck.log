@@ -1,0 +1,4 @@
+
+> typecheck
+> tsc --noEmit --checkers 1 && tsc --noEmit --checkers 1 -p tsconfig.contracts.json
+

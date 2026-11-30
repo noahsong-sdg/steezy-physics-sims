@@ -237,3 +237,7 @@ pub unsafe extern "C" fn mass_contact_advance(
         .unwrap_or(0)
     }
 }
+
+#[cfg(test)]
+#[path = "contact_ballistic_test.rs"]
+mod ballistic_test;
