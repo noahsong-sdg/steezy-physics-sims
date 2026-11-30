@@ -66,6 +66,10 @@ test('agreement lesson distinguishes shared discretization error and local cance
  assert.match(answer.textContent!,/share the same discretization error/);
  assert.match(answer.textContent!,/8.83% spatial change still fails the 0.1% limit/);
  assert.match(answer.textContent!,/absolute change is 0.002/);
+ assert.match(answer.textContent!,/local population change is 1.40e−4, above its 1e−4 limit/);
+ const followup=[...doc.querySelectorAll('a')].find(a=>a.textContent==='64/128-cell follow-up');
+ assert.ok(followup?.getAttribute('href')?.includes('FINE-RESULT.md'));
+ assert.match(doc.body.textContent!,/no case passes every spatial limit/);
  assert.ok(source.indexOf('Predict before reading the agreement answers')<source.indexOf('Check the agreement answers'));
  const evidence=[...doc.querySelectorAll('a')].find(a=>a.textContent==='coupled multilevel mesh study');
  assert.ok(evidence?.getAttribute('href')?.includes('graduate-three-level-native-20261130'));

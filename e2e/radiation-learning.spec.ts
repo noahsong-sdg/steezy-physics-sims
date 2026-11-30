@@ -51,6 +51,8 @@ test('agreement exercise keeps answers closed and evidence visible',async({page}
  await summary.click();
  await expect(page.getByText('The solvers can share the same discretization error.',{exact:false})).toBeVisible();
  await expect(page.getByRole('link',{name:'coupled multilevel mesh study',exact:true})).toHaveAttribute('href',/graduate-three-level-native-20261130/);
+ await expect(page.getByText('The local population change is 1.40e−4, above its 1e−4 limit.',{exact:false})).toBeVisible();
+ await expect(page.getByRole('link',{name:'64/128-cell follow-up',exact:true})).toHaveAttribute('href',/FINE-RESULT.md/);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  expect(errors).toEqual([]);
 });
