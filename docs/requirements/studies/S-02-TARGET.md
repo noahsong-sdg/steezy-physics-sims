@@ -246,3 +246,10 @@ Retain the same physical model, windows, split controls, 120-second native runti
 Keep the 5,000-history and 100,000-history analyses separate.
 The repeated seeds can share random-number histories between stages; do not pool them as independent replicates.
 Report every setting regardless of its precision result.
+
+### Split-control results
+
+The [split-control review](../../reviews/graduate-steel-splits-20261129/README.md) records both completed stages.
+All twelve runs completed, but no setting passed the deep-detector precision test.
+The evidence audits passed within their stated scope.
+S-02.05 remains open. These results do not permit app integration.
