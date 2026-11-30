@@ -1,0 +1,8 @@
+
+running 4 tests
+test tests::invalid_inputs_fail ... ok
+test tests::isotropic_law_and_endpoints ... ok
+test tests::rate_has_declared_speed_power ... ok
+test tests::angular_moments_match_midpoint_sampling ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
