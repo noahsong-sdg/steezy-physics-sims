@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import platform
 from pathlib import Path
 import shutil
 import subprocess
@@ -22,8 +23,9 @@ def run(foundation,output):
     sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
     record=dict(status='running',qualified=False,appIntegrationAllowed=False,cases=[],comparisons=[],commands=[],
                 gitCommit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
+                environment=dict(python=sys.version,platform=platform.platform(),node=subprocess.check_output(['node','--version'],text=True).strip()),
                 foundationCampaignSHA256=sha(foundation/'campaign.json'))
-    paths=[Path(__file__).resolve(),ROOT/'scripts/reference-target-deposition.ts',ROOT/'scripts/references/deposition.ts',
+    paths=[Path(__file__).resolve(),ROOT/'package-lock.json',ROOT/'scripts/reference-target-deposition.ts',ROOT/'scripts/references/deposition.ts',
            ROOT/'docs/requirements/studies/S-02-TARGET.md',*sorted((ROOT/'scientific/reactor-engineering').glob('*.py')),
            *sorted((ROOT/'src').glob('*.ts'))]
     record['sourceSHA256']={str(p.relative_to(ROOT)):sha(p) for p in paths}
