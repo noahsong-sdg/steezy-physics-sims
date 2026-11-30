@@ -42,7 +42,7 @@ pub(crate) fn scatter(v1: [f64;3], v2: [f64;3], alpha: f64, u: f64, w: f64)
     Ok((out1,out2))
 }
 
-fn rate(speed: f64, alpha: f64) -> Result<f64,String> {
+pub(crate) fn rate(speed: f64, alpha: f64) -> Result<f64,String> {
     let (_,a2)=angular(alpha)?;
     if !speed.is_finite() || speed<=0.0 {return Err("Relative speed must be finite and positive.".into());}
     let energy=MASS*speed*speed/4.0;

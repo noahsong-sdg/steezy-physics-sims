@@ -216,3 +216,8 @@ The [elastic neutral-pair reference](../reviews/graduate-neutral-elastic-pair-20
 All 216 cases pass independent momentum, energy, relative-speed, scattering-angle, and transverse-mean checks within 1e-12.
 Eight Rust tests pass, including four new pair tests. Four malformed persisted-data controls are rejected.
 The prior viscosity campaign remains byte-identical. Collision selection, thermal equilibrium, physical angular data, and density-transition wall loss remain open.
+
+The [closed neutral cell reference](../reviews/graduate-neutral-closed-cell-20261130/README.md) adds continuous-time collision selection to the existing elastic law.
+All 96 histories pass independent group collision-rate and equilibrium-moment screens. Final energy and mean-momentum drifts stay below 9e-16.
+All 12 imported/new tests and four malformed persisted-data controls pass. Both prior neutral CSV campaigns remain byte-identical.
+This verifies the homogeneous conditional model only. Spatial collision cells, wall transport, density-transition convergence, physical angular calibration, and app admission remain open.
