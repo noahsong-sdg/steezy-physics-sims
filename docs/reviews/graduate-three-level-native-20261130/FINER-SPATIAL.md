@@ -123,8 +123,10 @@ The domain extension preserves the existing bounded solution evidence, including
 Executable: `/tmp/three-level-larger`.
 Source archive: `/Users/noahs/Developer/plasma-private-data/three-level-larger-candidate-20261130`.
 Raw compatibility directory: `/Users/noahs/Developer/plasma-private-data/three-level-larger-coupled-20261130`.
-The central/analytic paired benchmark remains active; no 256/512-cell acceptance run has started.
-The next command remains gated on its complete verified result and the solver-selection decision:
+The [central/analytic paired benchmark](JACOBIAN-BENCHMARK.md) is complete and verified.
+The compact analytic candidate is selected for this separate study; the default solver remains unchanged.
+No 256/512-cell acceptance result is claimed from these prerequisites.
+All declared prerequisites and the solver-selection review are complete. Run the following acceptance command:
 
 ```sh
 /Users/noahs/Developer/salamander-env/envs/moose/bin/python scientific/electron-applicability/check_three_level_finer_spatial.py /tmp/three-level-larger docs/reviews/graduate-three-level-native-20261130/fine-spatial-summary.json /Users/noahs/Developer/plasma-private-data/three-level-fine-spatial-20261130 docs/reviews/graduate-three-level-native-20261130/larger-summary.json docs/reviews/graduate-three-level-native-20261130/finer-spatial-summary.json /Users/noahs/Developer/plasma-private-data/three-level-finer-spatial-20261130

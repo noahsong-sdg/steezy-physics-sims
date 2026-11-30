@@ -1,6 +1,6 @@
 # Paired Jacobian benchmark
 
-Date: 2026-11-30. Status: running; no complete performance conclusion.
+Date: 2026-11-30. Status: complete and verified.
 
 ## Execution path
 
@@ -42,3 +42,33 @@ The build retains its existing warning about chunks larger than 500 kB.
 The benchmark does not change the default solver, browser calculations, or saved-data formats.
 The analytic derivative arrays can increase memory even if they reduce elapsed time.
 Report that tradeoff before choosing the solver for larger meshes.
+
+## Complete result
+
+All 56 calls pass balance and retained-solution comparisons.
+Verification checks 169 raw artifacts, both binaries, the qualification summary, baseline summaries, and the runner identity.
+It checks every exact input and recomputes solved-state comparisons, medians, and speed ratios.
+
+| tau | Cells | Central median seconds | Analytic median seconds | Speed ratio | Central median RSS bytes | Analytic median RSS bytes |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 32 | 2.79970654 | 0.231890917 | 12.073 | 1966080 | 2195456 |
+| 100000 | 32 | 5.36874921 | 0.427465458 | 12.559 | 1949696 | 2293760 |
+| 1000 | 128 | 58.9385546 | 4.38630529 | 13.437 | 2572288 | 5505024 |
+| 100000 | 128 | 61.5696285 | 3.42169979 | 17.994 | 2539520 | 5488640 |
+
+The original analytic candidate is faster in these four local comparisons and uses more process memory.
+Concurrent local work changes elapsed times. These ratios are not isolated-machine or general performance guarantees.
+The [separate compact comparison](JACOBIAN-COMPACT.md) supports lower memory for the compact analytic candidate, with mixed timing changes.
+Do not multiply ratios from separate concurrent-work studies into a new measured result.
+
+## Solver selection for further refinement
+
+Select the compact analytic candidate for the declared 256/512-cell study.
+It passes derivative checks, all 208 retained-input comparisons, and its paired correctness checks.
+Its memory use is lower than the original analytic candidate in both tested 128-cell cases.
+The timing tradeoff is small compared with the measured central/analytic cost difference in these bounded cases.
+This choice avoids changing accuracy criteria or replacing the existing dense Newton method.
+It does not establish a globally optimal solver or a large-mesh performance guarantee.
+The separate extended executable passes all 208 compatibility inputs.
+The default unflagged solver remains central differences.
+Spatial convergence and quantitative app radiation-loss admission remain open.
