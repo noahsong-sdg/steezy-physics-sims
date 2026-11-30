@@ -275,3 +275,7 @@ The [separate-domain continuum study](../reviews/graduate-outlet-continuum-20261
 ## Wall capture and finite-region extraction — 30 November 2026
 
 The [combined wall/extraction study](../reviews/graduate-outlet-wall-20261130/README.md) records 108 cases with separate gas, product, tails, and captured-species ledgers. All continuum comparison, refinement, and balance criteria pass. Zero capture reproduces all 36 retained outlet-region results exactly. Twelve Rust tests, five Python controls, and five malformed-output controls pass. An eight-interval boundary-quadrature failure remains intact; a 32-interval follow-up passes the unchanged analytic coefficient test. This adds conditional wall-loss sensitivity under S-01.05/S-01.06. Physical surface coefficients, finite wall storage and return, temperature feedback, outlet flow, discharge coupling, and experimental applicability remain open.
+
+## Extraction evidence in the existing learning flow — 30 November 2026
+
+The [Tutorial 4 integration review](../reviews/graduate-extraction-lesson-20261130/README.md) records a prediction, species-flow derivation, retained numerical results, calculation, interpretation, and evidence links. Four desktop/phone browser tests and 14 focused unit tests pass. Aligned equations and the two-column table fit the phone viewport. Saved scored practice records remain compatible. This adds part of G-10; actual learner assessment and graduate acceptance remain open.

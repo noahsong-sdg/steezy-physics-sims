@@ -23,6 +23,7 @@ export const numberedTutorials = [
  ]},
  {number:'04',title:'Purity and recovery',topics:[
   {id:'sample',heading:'How much light isotope did you keep?',diagram:'inventory-cut',actions:[['collection','Show end-of-run cuts'],['cut','Probe collection curve']]},
+  {id:'continuous',heading:'What changes during continuous collection?',actions:[]},
   {id:'stages',heading:'Why use more than one stage?',diagram:'stages',actions:[['cascade','Show stages reference'],['stageControls','Adjust stages']]},
   {id:'pumping',heading:'How much gas can enter a process?',diagram:'pumping',actions:[['pumping','Show pumping reference'],['pumpControls','Adjust pump speed']]},
  ]},

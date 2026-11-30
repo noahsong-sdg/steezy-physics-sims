@@ -1,6 +1,6 @@
 import {guideContents} from './guide-contents.mjs';
 import {Marked,Renderer} from 'marked';
-import {equationMarkup} from './equation-links.mjs';
+import {equationMarkup,staticEquationMarkup} from './equation-links.mjs';
 import {tsImport} from 'tsx/esm/api';
 const {guideTopics,guideActions}=/** @type {typeof import('../src/guide-topics.js')} */(await tsImport('../src/guide-topics.ts',import.meta.url));
 import {guideDiagram} from './guide-diagrams.mjs';
@@ -21,7 +21,7 @@ export function understandingPage(markdown,revision,tutorial){
  const diagrams=new Set(topics.flatMap(topic=>topic.diagram??[])),usedDiagrams=new Set();
  const baseRenderer=new Renderer();
  const parser=new Marked({renderer:{
-  code({lang,text}){if(lang!=='math')return false;const html=equationMarkup(text,equationPlot);equationPlot='';return html;},
+  code({lang,text}){if(lang==='math-static')return staticEquationMarkup(text);if(lang!=='math')return false;const html=equationMarkup(text,equationPlot);equationPlot='';return html;},
   table(token){return baseRenderer.table.call(this,token).replace('<table>','<table tabindex="0" aria-label="Comparison table. If necessary, scroll horizontally.">');},
   html({text}){
    if(text.startsWith('<!-- equation:')){const marker=/^<!-- equation:([a-z][a-z-]*) -->\s*$/.exec(text);if(!marker)throw new Error('Invalid equation marker');equationPlot=marker[1];return '';}
