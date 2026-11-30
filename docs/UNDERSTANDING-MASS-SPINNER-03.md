@@ -470,6 +470,54 @@ Many fail its optically thin screen. These are reference columns, not measured d
 The [two-level radiation assessment](reviews/graduate-two-level-radiation-20261130/README.md) couples absorption, emission, collisions, and populations in a separate slab model.
 It does not supply a qualified lithium cooling term to the live thermal controls.
 
+### Can prescribed light change the populations?
+
+Yes. Absorption moves atoms upward in energy. Stimulated emission adds a downward process.
+Let A be the spontaneous decay rate, r the upper-to-lower statistical weight ratio, and j the dimensionless profile-averaged photon occupation.
+For a narrow line, j is the profile mean intensity divided by 2hν³/c².
+The [Einstein-rate derivation](https://lweb.cfa.harvard.edu/~avrett/nonltenotes.pdf), PDF pages 4–6, gives upward radiative rate rAj and downward rate A(1+j).
+All these transition rates have units of inverse seconds; j and r have no units.
+
+Let C_up and C_down be collision rates per atom, including electron density.
+For upper-state fraction p, stationary population balance gives:
+
+```text
+(1-p)*(C_up+r*A*j) = p*(C_down+A*(1+j))
+p = (C_up+r*A*j)/(C_up+C_down+A*(1+(1+r)*j))
+```
+
+The first equation equates total upward and downward transitions per atom.
+Expand its left side and collect every term proportional to p to obtain the second equation.
+At j=0, it reduces to the earlier collision-plus-spontaneous-emission result.
+When Aj dominates both collision rates and A, p tends to r/(1+r).
+A stronger radiation field increases both absorption and stimulated emission; it does not put every atom in the upper state.
+
+For Planck radiation at the electron temperature and Maxwellian collisions, each pair has the Boltzmann population ratio.
+This supplies an equilibrium control for a multilevel solver as well as a two-state solver.
+A vacuum-bounded slab need not have that radiation field, even when the electron temperature is uniform.
+
+The [prescribed-radiation study](reviews/graduate-prescribed-radiation-20261130/README.md) passes 39 synthetic cases, including nine equal-temperature three-state controls.
+Its radiation field is supplied as an input. It does not solve transport or calculate escaping power.
+The live thermal controls do not use this study as a cooling term.
+
+Predict before reading the occupation answers:
+
+1. With negligible collisions, r=3, and j=1, what is p?
+2. If j becomes very large under the same assumptions, does p tend to 1?
+3. If every Planck-equilibrium control passes, has the solver established the radiation field inside a real rotor?
+
+<details><summary>Check the occupation answers</summary>
+
+1. The upper fraction is 3/(1+4) = 0.6.
+2. No. It tends to 3/4 = 0.75. Stimulated downward transitions also increase with j.
+3. No. The controls test specified rate terms and equilibrium. The real radiation field still needs transport, applicable populations and line profiles, boundary conditions, and independent evidence.
+
+</details>
+
+For an unseen case, set j=0.1 and r=2 while collisions remain negligible.
+Derive the upper fraction and the upward and downward radiative transition counts per atom.
+Check their equality. Then state which additional equation would be needed if j were an unknown.
+
 ### Can energy balance close on an inaccurate grid?
 
 Integrate the steady energy equation over the slab.

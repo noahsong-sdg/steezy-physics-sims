@@ -196,3 +196,7 @@ The [prescribed-radiation population study](../reviews/graduate-prescribed-radia
 All 39 synthetic cases pass analytic, independent assembly, and declared energy checks; the nine equal-bath cases match Boltzmann equilibrium.
 All 25 earlier radiation and five collision-only outputs remain byte-identical.
 This verifies prescribed-field rate terms, not self-consistent radiation, escaping power, physical discharge applicability, or app admission.
+
+The [occupation lesson review](../reviews/graduate-occupation-lesson-20261130/README.md) links the prescribed-radiation study to Tutorial 3.
+It adds a rate-balance derivation, limiting cases, prediction questions, and published evidence.
+Both renderer tests and four desktop/phone checks pass. These checks do not establish learner mastery or physical radiation-loss admission.
