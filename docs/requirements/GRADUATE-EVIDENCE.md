@@ -16,7 +16,7 @@ All 36 study/requirement combinations remain open.
 | --- | --- | --- |
 | G-01 | Three [study protocols](studies/S-01-SEPARATION.md). | Review each question, observable, and applicable range. |
 | G-02 | Source models and existing derivations. | Trace each retained term, boundary, and conservation law. |
-| G-03 | Scope memo and study protocols. | Quantify applicable regimes and omitted-process budgets. |
+| G-03 | Scope memo, study protocols, and [neutral phase/transport screen](../reviews/graduate-neutral-applicability-20261129/README.md). | Surface-transfer data, local gradients, and omitted-process budgets remain open. |
 | G-04 | Retained solver source and numerical studies. | Document discretization and estimator assumptions for each study. |
 | G-05 | Orbit, thermal, transport, and implementation comparisons. | Complete independent refinement and statistical checks. |
 | G-06 | Historical argon, shielding, and SiC comparisons. | Resolve discrepancies and assess source applicability. |
@@ -98,3 +98,6 @@ Desktop and phone checks establish interface behavior, not learner mastery.
 [Tutorial 6](../UNDERSTANDING-MASS-SPINNER-06.md#does-mean-electron-energy-determine-the-reaction-rate) adds a same-mean electron-distribution prediction and derivation.
 The [shape sensitivity reference](../reviews/graduate-lithium-shape-20261129/README.md) passes numerical integration checks for assumed distributions.
 It supports G-03/G-10 discussion, not a solved device distribution or learner assessment.
+
+The [neutral applicability screen](../reviews/graduate-neutral-applicability-20261129/README.md) quantifies phase and transport concerns for the open thermal reference.
+Its formula checks pass; wall loss, mixing, and physical admission remain unresolved.
