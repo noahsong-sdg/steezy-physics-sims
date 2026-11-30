@@ -18,6 +18,8 @@ A **live scenario** follows controls. A **recorded reference** is a saved case. 
 The [Antares learning laboratory](antares.html) connects an illustrative reactor overview to recorded SiC material calculations.
 Its numerical checks do not establish reactor performance or a physical vacancy effect.
 
+See the [graduate-level project requirements](docs/requirements/GRADUATE-PROJECT.md) for the depth standard, bounded studies, evidence gates, and work order.
+
 See the [restart memo](docs/memos/RESTART-20261129.md) before resuming development or scientific runs.
 
 ## Development and evidence
