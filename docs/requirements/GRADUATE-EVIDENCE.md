@@ -445,3 +445,10 @@ The audited candidate replaces the entire air dataset and preserves the six othe
 All seven candidate materials pass the existing data-balance criterion; the original library remains unchanged.
 The initial post-processing failure is retained, and recovery reuses the completed control transport without a rerun.
 Spectral applicability, uncertainty, convergence, benchmark agreement, and app admission remain open under S-02.05.
+
+## Referenced-library provenance — 30 November 2026
+
+The [manifest fix](../reviews/graduate-library-provenance-20261130/README.md) hashes the library referenced by the loaded model rather than an assumed source-directory filename.
+A persisted replacement-library regression case verifies the saved identity without a native run.
+Eighteen focused tests and the required repository gates pass.
+This improves reproducibility under G-09; it does not establish library applicability or physical acceptance.

@@ -47,8 +47,9 @@ def run(source, output, rays=100000, batches=100, inactive=30, seed=2201, energy
     source, output = Path(source).resolve(), Path(output).resolve()
     if output.exists():
         raise FileExistsError(output)
-    inputs = [source/name for name in ['model.xml', 'mgxs.h5', 'pilot.json']]
+    inputs = [source/name for name in ['model.xml', 'pilot.json']]
     model = load_multigroup_model(source/'model.xml')
+    inputs.append(Path(model.materials.cross_sections))
     balance = require_balanced_library(model.materials.cross_sections)
     generators = model.settings.weight_window_generators
     if len(generators) != 1:

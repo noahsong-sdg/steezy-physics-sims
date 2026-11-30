@@ -98,5 +98,27 @@ class ScatteringBalanceTests(unittest.TestCase):
             self.assertEqual(json.loads((output/'pilot.json').read_text())['status'], 'failed')
             model.convert_to_random_ray.assert_not_called();model.run.assert_not_called()
 
+    def test_manifest_hashes_referenced_library_after_replacement(self):
+        from steel_fast_importance import run
+        import hashlib
+        import json
+        with tempfile.TemporaryDirectory() as temp:
+            source = Path(temp)/'source';source.mkdir()
+            for name in ['model.xml', 'pilot.json']:(source/name).write_text('retained input')
+            replacement = Path(temp)/'replacement.h5';self.write_library(replacement, missing=False)
+            materials = openmc.Materials();materials.cross_sections = str(replacement)
+            model = SimpleNamespace(materials=materials,
+                                    settings=SimpleNamespace(weight_window_generators=[SimpleNamespace(mesh=None)]),
+                                    export_to_xml=Mock(), run=Mock(side_effect=RuntimeError('stop before transport')))
+            previous = Path.cwd();output = Path(temp)/'new'
+            with patch('steel_fast_importance.load_multigroup_model', return_value=model), \
+                 patch('steel_fast_importance.configure_importance_domain', return_value={}):
+                with self.assertRaisesRegex(RuntimeError, 'stop before transport'):run(source, output)
+            self.assertEqual(Path.cwd(), previous)
+            record = json.loads((output/'pilot.json').read_text())
+            self.assertEqual(record['inputSHA256'][str(Path(materials.cross_sections))], hashlib.sha256(replacement.read_bytes()).hexdigest())
+            self.assertNotIn(str(source/'mgxs.h5'), record['inputSHA256'])
+            self.assertTrue(record['multigroupBalance']['passed'])
+
 
 if __name__ == '__main__':unittest.main()
