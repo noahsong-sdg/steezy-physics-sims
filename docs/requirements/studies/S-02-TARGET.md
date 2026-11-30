@@ -186,3 +186,26 @@ Retain unsuccessful results and declare any extension before further acceptance 
 
 This comparison cannot validate atomic additivity, compound stopping, straggling, reaction data, or the interface absorption model.
 It cannot establish the numerical error in an independently supplied neutron/photon deposition field.
+
+## Corrected FNG importance-domain pilot
+
+The retained fast-importance model starts integration rays in a cube from -1 to 1 cm on each axis.
+Its geometry has six vacuum planes enclosing a much larger three-dimensional domain.
+The installed OpenMC converter replaced unbounded geometry limits with those small default coordinates.
+The retained model also lacks a source-region mesh matching the weight-window mesh.
+These are verified input errors; their contribution to the failed detector precision remains unquantified.
+
+Use the six physical vacuum planes to define the integration-ray box and the shared source-region/weight-window mesh.
+Use one domain diagonal for inactive distance and five diagonals for active distance.
+Retain the existing 10/27/10 mesh dimensions and multigroup library for the first corrected pilot.
+Do not change the benchmark's physical neutron source, materials, geometry, or reaction-rate tallies.
+
+Declare `output/graduate-steel-domain-20261129` before execution.
+Use the retained `fng-cadis-pilot-v5` multigroup library, 5,000 rays per batch, 20 batches, 10 inactive batches, and seed 2601.
+Record separate forward and adjoint source-region miss rates, runtime, memory where measured, and positive weight-window coverage.
+Use a source-region miss-rate screen below 1% for both solves before a continuous-energy follow-up.
+This pilot assesses the corrected numerical integration setup; it cannot close the 10% detector-precision or independent-seed requirements.
+If the screen fails, preserve the pilot and declare a resolution or sampling extension before further acceptance runs.
+Retain all earlier failed windows and continuous-energy calculations unchanged.
+
+The [OpenMC random-ray guide](https://docs.openmc.org/en/stable/usersguide/random_ray.html) explains full-domain ray sampling and matching mesh requirements.

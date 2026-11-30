@@ -35,6 +35,34 @@ def window_coverage(windows):
     return dict(totalBins=bins, positiveBins=positive, usable=bool(positive))
 
 
+def configure_importance_domain(model, mesh):
+    """Use the six vacuum planes of the rectangular FNG domain, in cm."""
+    planes = {'x-plane': [], 'y-plane': [], 'z-plane': []}
+    for surface in model.geometry.get_all_surfaces().values():
+        if surface.boundary_type == 'transmission':
+            continue
+        if surface.boundary_type != 'vacuum' or surface.type not in planes:
+            raise ValueError('FNG importance requires six axis-aligned vacuum boundary planes.')
+        planes[surface.type].append(float(surface.coefficients[surface.type[0]+'0']))
+    if any(len(values) != 2 for values in planes.values()):
+        raise ValueError('FNG importance requires two vacuum planes per axis.')
+    lower = np.array([min(values) for values in planes.values()])
+    upper = np.array([max(values) for values in planes.values()])
+    if not np.all(np.isfinite([lower, upper])) or np.any(upper <= lower):
+        raise ValueError('FNG boundary planes must define a finite positive volume.')
+    mesh.lower_left = lower
+    mesh.upper_right = upper
+    model.settings.random_ray['ray_source'] = openmc.IndependentSource(
+        space=openmc.stats.Box(lower, upper), angle=openmc.stats.Isotropic())
+    model.settings.random_ray['source_region_meshes'] = [(mesh, [model.geometry.root_universe])]
+    chord = float(np.linalg.norm(upper-lower))
+    model.settings.random_ray['distance_inactive'] = chord
+    model.settings.random_ray['distance_active'] = 5*chord
+    return dict(lowerLeftCm=lower.tolist(), upperRightCm=upper.tolist(),
+                inactiveDistanceCm=chord, activeDistanceCm=5*chord,
+                sourceRegionMeshMatchesWeightWindows=True)
+
+
 def run(source, output, rays=100000):
     source, output = Path(source).resolve(), Path(output).resolve()
     output.mkdir(parents=True, exist_ok=False)
@@ -60,6 +88,7 @@ def run(source, output, rays=100000):
         mesh.lower_left = (-50, -4.3, -50)
         mesh.upper_right = (50, 130.76, 50)
         mesh.dimension = (10, 27, 10)
+        manifest['integrationDomain'] = configure_importance_domain(model, mesh)
         tally = openmc.Tally(name='deep_detector_flux')
         tally.filters = [openmc.CellFilter(CELLS[1][8:]), openmc.EnergyFilter(openmc.mgxs.GROUP_STRUCTURES['CASMO-70'])]
         tally.scores = ['flux']

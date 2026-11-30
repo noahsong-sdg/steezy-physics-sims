@@ -5,7 +5,7 @@ import os
 from pathlib import Path
 import openmc
 from official_fng import CELLS, sha
-from steel_cadis_pilot import window_coverage
+from steel_cadis_pilot import window_coverage, configure_importance_domain
 from lxml import etree
 
 
@@ -28,25 +28,31 @@ def load_multigroup_model(path):
     return model
 
 
-def run(source, output):
+def run(source, output, rays=100000, batches=100, inactive=30, seed=2201):
+    if any(not isinstance(v, int) or isinstance(v, bool) for v in [rays, batches, inactive, seed]) or rays<1 or batches<2 or not 0<=inactive<batches or seed<1:
+        raise ValueError('Supply positive rays and seed, and more batches than inactive batches.')
     source, output = Path(source).resolve(), Path(output).resolve()
     if output.exists():
         raise FileExistsError(output)
     inputs = [source/name for name in ['model.xml', 'mgxs.h5', 'pilot.json']]
     model = load_multigroup_model(source/'model.xml')
+    generators = model.settings.weight_window_generators
+    if len(generators) != 1:
+        raise ValueError('The FNG importance study requires one weight-window generator.')
+    domain = configure_importance_domain(model, generators[0].mesh)
     tally = openmc.Tally(name='deep_detector_fast_flux')
     tally.filters = [openmc.CellFilter(CELLS[1][8:]), openmc.EnergyFilter([1e6,20e6])]
     tally.scores = ['flux']
     model.tallies = openmc.Tallies([tally])
     for generator in model.settings.weight_window_generators:
         generator.targets = [tally.id]
-    model.settings.batches = 100
-    model.settings.inactive = 30
-    model.settings.particles = 100000
-    model.settings.seed = 2201
+    model.settings.batches = batches
+    model.settings.inactive = inactive
+    model.settings.particles = rays
+    model.settings.seed = seed
     output.mkdir(parents=True)
     record = dict(qualified=False, status='started', target='integrated 1-20 MeV flux in last five group-1 detectors; not IRDFF response',
-                  raysPerBatch=100000, batches=100, inactive=30,
+                  raysPerBatch=rays, batches=batches, inactive=inactive, seed=seed, integrationDomain=domain,
                   inputSHA256={str(p):sha(p) for p in inputs+[Path(__file__).resolve(),Path(__file__).with_name('steel_cadis_pilot.py')]})
     previous = Path.cwd()
     try:
@@ -67,4 +73,8 @@ def run(source, output):
 if __name__ == '__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('source'); parser.add_argument('output')
-    args=parser.parse_args(); run(args.source,args.output)
+    parser.add_argument('--rays',type=int,default=100000)
+    parser.add_argument('--batches',type=int,default=100)
+    parser.add_argument('--inactive',type=int,default=30)
+    parser.add_argument('--seed',type=int,default=2201)
+    args=parser.parse_args(); run(args.source,args.output,args.rays,args.batches,args.inactive,args.seed)
