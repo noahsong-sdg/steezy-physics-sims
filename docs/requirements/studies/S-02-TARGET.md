@@ -208,4 +208,12 @@ This pilot assesses the corrected numerical integration setup; it cannot close t
 If the screen fails, preserve the pilot and declare a resolution or sampling extension before further acceptance runs.
 Retain all earlier failed windows and continuous-energy calculations unchanged.
 
+If the corrected pilot exits successfully and passes both miss-rate screens, declare two continuous-energy sampling checks.
+Use fresh seeds 2701 and 2801 with 100,000 histories per run.
+Retain native split controls: 12 history splits, maximum split 2, and maximum lower-bound ratio 10.
+Keep the official source, geometry, materials, tallies, and existing 10% per-run deep-detector precision screen unchanged.
+Require five-combined-standard-error consistency across independent seeds separately from precision.
+Use `output/graduate-steel-domain-ce-2701` and `output/graduate-steel-domain-ce-2801` for these checks.
+Do not increase histories or change the response target after inspecting a failed precision result without declaring a separate follow-up.
+
 The [OpenMC random-ray guide](https://docs.openmc.org/en/stable/usersguide/random_ray.html) explains full-domain ray sampling and matching mesh requirements.
