@@ -521,6 +521,45 @@ Check their equality. Then state which additional equation would be needed if j 
 ### Can energy balance close on an inaccurate grid?
 
 Integrate the steady energy equation over the slab.
+<h3 id="solver-termination-balance">Does solver success prove population balance?</h3>
+
+A nonlinear optimizer can stop because its next step is small.
+It can also stop because its objective changes very little.
+Neither condition alone proves that the rate equations balance.
+For level i, let I_i be total incoming population per unit time and O_i be total outgoing population per unit time.
+Check the dimensionless residual:
+
+```text
+R_i = (I_i - O_i)/(I_i + O_i)
+```
+
+The denominator is positive for the populated, connected levels in this study.
+Check every independent level balance. Do not replace this test with the optimizer termination flag.
+Also check population normalization, the allowed parameter range, and independent energy balance.
+
+The [bounded three-level reference](reviews/graduate-three-level-reference-20261130/README.md) supplies a failed example.
+At reference depth 1, theta 1, and collision rate q=0.001, the optimizer reports successful termination.
+Its maximum absolute population residual is about 0.943, against a limit of 1e-10.
+Its parameter vector also reaches the declared numerical bound.
+These are synthetic slab inputs, not measured rotor conditions.
+
+Predict before reading the solver answers:
+
+1. Does the termination flag permit us to accept this case?
+2. If one level has R_i=0.943, what is its incoming-to-outgoing rate ratio?
+3. If a gradual optical-depth continuation finds a balanced state, does that prove the state is unique or stable in time?
+
+<details><summary>Check the solver answers</summary>
+
+1. No. The residual fails the declared limit. The parameter-bound and energy checks also fail for this retained case.
+2. Rearrange R=(I-O)/(I+O): I/O=(1+R)/(1-R). At R=0.943, I/O is about 34.1. The incoming and outgoing rates are far from balance.
+3. No. Continuation changes the starting state of successive numerical solves. It is not physical time evolution. Uniqueness and stability need separate evidence.
+
+</details>
+
+Unseen case: a calculation has R=0.2 and normalized populations. Calculate I/O and explain whether normalization proves rate balance.
+Before using its output, state which numerical and physical checks are still required.
+
 With no incoming light or other energy source, net collisional energy given to radiation equals outward radiation flux.
 Internal photon transfers cancel in the volume sum: energy leaving one cell enters another.
 This cancellation can hold on a coarse grid as well as a fine grid.
