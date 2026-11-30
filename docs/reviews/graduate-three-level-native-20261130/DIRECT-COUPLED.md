@@ -44,3 +44,14 @@ power-only disagreement, changed physical widths, nonfinite states, invalid
 power, and mismatched state shape. This checks the comparison logic, not the
 unexecuted full replay. The separately archived candidate also passes 23 Rust
 tests, including its inherited mesh, quadrature, and balance controls.
+
+## Completed eight-cell replay
+
+All 108 candidate calls pass both independent balance qualification and the
+retained-result comparison. Verification checked all 325 raw manifest entries,
+five archived candidate sources, the runner, executable, and baseline summary.
+Maximum absolute population disagreement is 9.953149416e-13; maximum
+relative escaped-power disagreement is 4.553579736e-12. The process exits 0.
+See [the complete summary](direct-coupled-summary.json). The separate 64-call
+spatial replay remains active. Historical timing differences are not a paired
+performance result, and the original spatial failures remain unresolved.
