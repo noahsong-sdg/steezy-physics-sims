@@ -66,6 +66,75 @@ Model info → Sensitivity & tested inputs calculates results for selected coeff
 
 Spatial argon reference shows saved mesh refinements, not experimental accuracy or a live lithium mesh control. The live thermal Refined option gives a timestep-error estimate, not spatial convergence.
 
+## Does mean electron energy determine the reaction rate?
+
+An electron energy distribution gives the fraction of electrons in each energy range.
+A Maxwellian is one distribution shape. A mean energy does not uniquely specify that shape.
+Electron temperature in this example is an energy parameter in eV, not the neutral-gas temperature in kelvin.
+
+**Predict first:** Two electron populations have the same mean energy and density.
+One population is Maxwellian. The other contains a cold majority and a hot minority.
+Must their lithium ionization rates be equal? Must the hot minority always increase the rate?
+
+Let p(E) be the normalized probability density of electron energy.
+The integral of p(E) over all energies is one. The mean energy is the integral of E p(E).
+A rate coefficient uses a different weight:
+
+<math display="block" aria-label="Rate coefficient is the integral of cross section times speed times energy probability density">
+<mrow><mi>k</mi><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><mi>σ</mi><mo>(</mo><mi>E</mi><mo>)</mo><mi>v</mi><mo>(</mo><mi>E</mi><mo>)</mo><mi>p</mi><mo>(</mo><mi>E</mi><mo>)</mo><mspace width="0.2em"/><mi>d</mi><mi>E</mi></mrow>
+</math>
+
+Electron speed is v(E) = √(2eE/mₑ), where mₑ is electron mass.
+
+Here E uses eV, e converts eV to joules, and the cross section σ uses m².
+The rate coefficient k uses m³/s. Multiplication by electron density gives a reaction frequency per target atom.
+Equality of one weighted integral does not require equality of another.
+
+For a Maxwellian with parameter T, the mean energy is 3T/2.
+Compare it with this assumed mixture:
+
+<math display="block" aria-label="Energy distribution of the mixture">
+<mrow><msub><mi>p</mi><mtext>mix</mtext></msub><mo>(</mo><mi>E</mi><mo>)</mo><mo>=</mo><mfrac><mn>8</mn><mn>9</mn></mfrac><msub><mi>p</mi><mi>M</mi></msub><mo>(</mo><mi>E</mi><mo>;</mo><mi>T</mi><mo>/</mo><mn>2</mn><mo>)</mo><mo>+</mo><mfrac><mn>1</mn><mn>9</mn></mfrac><msub><mi>p</mi><mi>M</mi></msub><mo>(</mo><mi>E</mi><mo>;</mo><mn>5</mn><mi>T</mi><mo>)</mo></mrow>
+</math>
+
+Its weights add to one. Its mean energy is also 3T/2, because (8/9)(T/2) + (1/9)(5T) = T.
+The reaction integral is linear in p, so:
+
+<math display="block" aria-label="Rate coefficient of the mixture">
+<mrow><msub><mi>k</mi><mtext>mix</mtext></msub><mo>=</mo><mfrac><mn>8</mn><mn>9</mn></mfrac><msub><mi>k</mi><mi>M</mi></msub><mo>(</mo><mi>T</mi><mo>/</mo><mn>2</mn><mo>)</mo><mo>+</mo><mfrac><mn>1</mn><mn>9</mn></mfrac><msub><mi>k</mi><mi>M</mi></msub><mo>(</mo><mn>5</mn><mi>T</mi><mo>)</mo></mrow>
+</math>
+
+This identity does not assume that the mixture is a stationary plasma distribution.
+
+<details><summary>Check the electron-distribution prediction</summary>
+
+The rates need not be equal. Ionization selects electrons above a threshold and weights their energy-dependent cross section and speed.
+Near threshold, a hot minority can strongly increase the rate.
+At a higher mean energy, the cold majority can reduce the rate despite the hot minority.
+The sign depends on the cross section and the full distribution.
+
+For the retained theoretical lithium 2s fit, the following ratios pass the declared integration checks:
+
+| Mean-energy parameter T | Mixture rate divided by Maxwellian rate |
+| --- | ---: |
+| 1 eV | 10.49 |
+| 2 eV | 1.104 |
+| 5 eV | 0.5272 |
+
+These are assumed distribution examples, not measured lithium plasma rates or bounds on possible rates.
+The underlying fit has physical limitations, especially below approximately 10 eV incident energy.
+Accurate integration does not remove those limitations.
+
+</details>
+
+**Graduate exercise:** Construct two normalized energy distributions with the same mean and different rates for a threshold cross section.
+Derive the reaction rate for each distribution. State which extra observations or kinetic equations would select a physical distribution.
+A complete answer must distinguish a mathematical counterexample from a predicted electron population.
+
+Read the [distribution-shape study](reviews/graduate-lithium-shape-20261129/README.md) for resolution checks and source definitions.
+Read the [electron-timescale screen](reviews/graduate-electron-regime-20261129/README.md) before treating Maxwellian rates as device evidence.
+Neither calculation establishes an electron distribution for Marathon equipment.
+
 ## Which predictions have sufficient evidence?
 
 Suppose the model predicts neutral gas speed at one radius, but the instrument measures a spectrum across the whole vessel.
