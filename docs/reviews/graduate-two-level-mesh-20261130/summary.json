@@ -1,0 +1,11 @@
+{
+  "caseCount": 16,
+  "numericalPassingCases": 16,
+  "resolutionPassingCases": 9,
+  "rawFileCount": 160,
+  "rawManifestSHA256": "9f3aa9b08e8e23aa903c7226e99ca6c17fbed6b760bbc8f67e2872890411e076",
+  "scriptSHA256": "3588f14bd0dc1be5bf48dfa2c6ad9e8addbbc0aca8ffedc26352147a874f31b0",
+  "executableSHA256": "f9e082fcf24e4498258bd7dae32bcdde547d225d3ea46aed61a64550f56b2837",
+  "physicalDeviceValidation": false,
+  "appIntegrationAllowed": false
+}

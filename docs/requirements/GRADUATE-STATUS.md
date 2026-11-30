@@ -171,3 +171,9 @@ This is first-flight transport only; re-emission, coupled populations, cylindric
 The [coupled two-level radiation study](../reviews/graduate-two-level-radiation-20261130/README.md) adds absorption, re-emission, stimulated emission, and population-dependent opacity.
 All 16 cases pass independent population and energy checks, but eight high-opacity cases fail spatial resolution criteria.
 Angular and frequency refinement pass; high-opacity spatial qualification, multilevel extension, physical applicability, and app admission remain open.
+
+The [surface-focused two-level assessment](../reviews/graduate-two-level-mesh-20261130/README.md) completes all 16 declared cases.
+All pass independent population, nonlinear residual, and energy criteria; nine pass all resolution checks.
+Seven high-opacity cases still fail spatial criteria, while angular and frequency checks pass.
+All 96 historical uniform outputs remain byte-identical, and 160 new raw outputs are retained.
+Further spatial qualification, multilevel extension, physical applicability, and app admission remain open.

@@ -73,13 +73,34 @@ fn solve(mut a: Vec<Vec<f64>>, mut b: Vec<f64>) -> Result<Vec<f64>, String> {
     Ok(y)
 }
 
+fn surface_fractions(n: usize) -> Result<Vec<f64>, String> {
+    if n % 2 != 0 {
+        return Err("Surface-focused cells require an even count.".into());
+    }
+    let half = n / 2;
+    let mut fractions: Vec<_> = (0..half)
+        .map(|i| {
+            let lower = i as f64 / half as f64;
+            let upper = (i + 1) as f64 / half as f64;
+            0.5 * (upper.powi(4) - lower.powi(4))
+        })
+        .collect();
+    fractions.extend(fractions.clone().into_iter().rev());
+    if fractions.iter().any(|x| !x.is_finite() || *x <= 0.)
+        || (fractions.iter().sum::<f64>() - 1.).abs() > 1e-12
+    {
+        return Err("Invalid surface-focused physical widths.".into());
+    }
+    Ok(fractions)
+}
+
 fn main() -> Result<(), String> {
     let mut text = String::new();
     io::stdin()
         .read_to_string(&mut text)
         .map_err(|e| e.to_string())?;
     let f: Vec<_> = text.split_whitespace().collect();
-    if f.len() != 6 {
+    if f.len() != 6 && f.len() != 7 {
         return Err("Require depth, theta, destruction parameter, cells, angular order, and frequency order.".into());
     }
     let tau = f[0].parse::<f64>().map_err(|_| "Invalid depth.")?;
@@ -108,6 +129,21 @@ fn main() -> Result<(), String> {
     {
         return Err("Input exceeds the declared coupled-model domain.".into());
     }
+    let focused = match f.get(6).copied().unwrap_or("uniform") {
+        "uniform" => false,
+        "surface4" => true,
+        _ => return Err("Require uniform or surface4 mesh.".into()),
+    };
+    let fractions = if focused {
+        surface_fractions(n)?
+    } else {
+        vec![1. / n as f64; n]
+    };
+    let ground_depths = if focused {
+        fractions.iter().map(|w| tau * w).collect::<Vec<_>>()
+    } else {
+        vec![tau / n as f64; n]
+    };
     let b = 1. / theta.exp_m1();
     if !b.is_finite() || b <= 0. {
         return Err("Unrepresentable thermal occupation.".into());
@@ -116,7 +152,8 @@ fn main() -> Result<(), String> {
     for iteration in 0..100 {
         let depths: Vec<_> = source
             .iter()
-            .map(|s| tau / n as f64 / (1. + 4. * s))
+            .zip(&ground_depths)
+            .map(|(s, depth)| depth / (1. + 4. * s))
             .collect();
         let (lambda, left, right) = operator(&depths, angles, frequencies)?;
         let j: Vec<f64> = lambda
@@ -131,26 +168,60 @@ fn main() -> Result<(), String> {
         if residual <= 1e-13 {
             let upper: Vec<_> = source.iter().map(|s| 3. * s / (1. + 4. * s)).collect();
             let q = epsilon / (1. - epsilon) / (-(-theta).exp_m1());
-            let collision = tau / n as f64
-                * upper
+            let collision = if focused {
+                upper
                     .iter()
-                    .map(|p| q * ((-theta).exp() * (1. - p) - p / 3.))
-                    .sum::<f64>();
+                    .zip(&ground_depths)
+                    .map(|(p, depth)| depth * q * ((-theta).exp() * (1. - p) - p / 3.))
+                    .sum::<f64>()
+            } else {
+                tau / n as f64
+                    * upper
+                        .iter()
+                        .map(|p| q * ((-theta).exp() * (1. - p) - p / 3.))
+                        .sum::<f64>()
+            };
+            let mean_upper = if focused {
+                upper
+                    .iter()
+                    .zip(&fractions)
+                    .map(|(p, w)| p * w)
+                    .sum::<f64>()
+            } else {
+                upper.iter().sum::<f64>() / n as f64
+            };
             let flux_left = left.iter().zip(&source).map(|(w, s)| w * s).sum::<f64>();
             let flux_right = right.iter().zip(&source).map(|(w, s)| w * s).sum::<f64>();
             let flux = flux_left + flux_right;
             let energy = (flux - collision).abs() / flux.abs().max(collision.abs());
             println!("iterations,residual,mean_upper,flux,collision_flux,energy_error,left_flux,right_flux");
-            println!("{iteration},{residual:.17e},{:.17e},{flux:.17e},{collision:.17e},{energy:.17e},{flux_left:.17e},{flux_right:.17e}",upper.iter().sum::<f64>()/n as f64);
-            println!("cell,source,mean_intensity,upper_fraction,opacity_fraction");
-            for i in 0..n {
+            println!("{iteration},{residual:.17e},{:.17e},{flux:.17e},{collision:.17e},{energy:.17e},{flux_left:.17e},{flux_right:.17e}",mean_upper);
+            if focused {
                 println!(
-                    "{i},{:.17e},{:.17e},{:.17e},{:.17e}",
-                    source[i],
-                    j[i],
-                    upper[i],
-                    depths[i] * n as f64 / tau
+                    "cell,source,mean_intensity,upper_fraction,opacity_fraction,physical_fraction"
                 );
+            } else {
+                println!("cell,source,mean_intensity,upper_fraction,opacity_fraction");
+            }
+            for i in 0..n {
+                if focused {
+                    println!(
+                        "{i},{:.17e},{:.17e},{:.17e},{:.17e},{:.17e}",
+                        source[i],
+                        j[i],
+                        upper[i],
+                        depths[i] / ground_depths[i],
+                        fractions[i]
+                    );
+                } else {
+                    println!(
+                        "{i},{:.17e},{:.17e},{:.17e},{:.17e}",
+                        source[i],
+                        j[i],
+                        upper[i],
+                        depths[i] * n as f64 / tau
+                    );
+                }
             }
             return Ok(());
         }
