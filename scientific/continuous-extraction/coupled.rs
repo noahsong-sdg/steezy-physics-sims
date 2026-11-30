@@ -9,34 +9,42 @@ const T:f64=500.0;
 const X:f64=0.0759;
 
 #[derive(Clone,Copy)]
-struct Config {cells:usize,steps:usize,tau:f64,duration:f64,feed:f64,sink:f64,
-    drag:f64,torque:f64,feed_omega:f64,feed_t:f64,initial_omega:f64,masses:[f64;2]}
-struct State {mass:[Vec<f64>;2],l:f64}
+pub(crate) struct Config {
+    pub(crate) cells:usize,pub(crate) steps:usize,pub(crate) tau:f64,pub(crate) duration:f64,
+    pub(crate) feed:f64,pub(crate) sink:f64,pub(crate) drag:f64,pub(crate) torque:f64,
+    pub(crate) feed_omega:f64,pub(crate) feed_t:f64,pub(crate) initial_omega:f64,
+    pub(crate) gas_t:f64,pub(crate) masses:[f64;2],
+}
+pub(crate) struct State {pub(crate) mass:[Vec<f64>;2],pub(crate) l:f64}
 #[derive(Default)]
-struct Ledger {product:[f64;2],tails:[f64;2],drive_l:f64,feed_l:f64,out_l:f64,drag_l:f64,
-    drive_w:f64,feed_e:f64,out_e:f64,drag_e:f64,bath:f64,numerical:f64}
+pub(crate) struct Ledger {
+    pub(crate) product:[f64;2],pub(crate) tails:[f64;2],
+    pub(crate) drive_l:f64,pub(crate) feed_l:f64,pub(crate) out_l:f64,pub(crate) drag_l:f64,
+    pub(crate) drive_w:f64,pub(crate) feed_e:f64,pub(crate) out_e:f64,pub(crate) drag_e:f64,
+    pub(crate) bath:f64,pub(crate) numerical:f64,
+}
 struct Output {omega:f64,purity:f64,recovery:f64,rate:f64,species_error:f64,
     momentum_error:f64,energy_error:f64,numerical_fraction:f64,bath:f64,drive:f64}
-fn total(s:&State)->f64 {s.mass.iter().flatten().sum()}
-fn inertia(c:Config,s:&State)->f64 {
+pub(crate) fn total(s:&State)->f64 {s.mass.iter().flatten().sum()}
+pub(crate) fn inertia(c:Config,s:&State)->f64 {
     s.mass.iter().enumerate().map(|(j,values)|values.iter().enumerate()
         .map(|(i,n)|n*c.masses[j]*U*R2*(i as f64+0.5)/c.cells as f64).sum::<f64>()).sum()
 }
 fn feed_inertia(c:Config)->f64 {c.feed*(X*c.masses[0]+(1.0-X)*c.masses[1])*U*R2/2.0}
-fn energy(c:Config,s:&State)->f64 {1.5*KB*T*total(s)+s.l*s.l/(2.0*inertia(c,s))}
-fn relative(error:f64,scale:f64)->f64 {
+pub(crate) fn energy(c:Config,s:&State)->f64 {1.5*KB*c.gas_t*total(s)+s.l*s.l/(2.0*inertia(c,s))}
+pub(crate) fn relative(error:f64,scale:f64)->f64 {
     if scale>0.0 {error.abs()/scale}else if error==0.0 {0.0}else{f64::INFINITY}
 }
-fn config(cells:usize,steps:usize,tau:f64)->Config {
+pub(crate) fn config(cells:usize,steps:usize,tau:f64)->Config {
     let uniform=(X*6.0+(1.0-X)*7.0)*U*R2/2.0;
     Config {cells,steps,tau,duration:5.0*tau,feed:1.0/tau,sink:1.0/tau,drag:2.0,
-        torque:2.0*uniform*8500.0,feed_omega:0.0,feed_t:T,initial_omega:0.0,masses:[6.0,7.0]}
+        torque:2.0*uniform*8500.0,feed_omega:0.0,feed_t:T,initial_omega:0.0,gas_t:T,masses:[6.0,7.0]}
 }
-fn initial(c:Config)->State {
+pub(crate) fn initial(c:Config)->State {
     let mut s=State {mass:[vec![X/c.cells as f64;c.cells],vec![(1.0-X)/c.cells as f64;c.cells]],l:0.0};
     s.l=inertia(c,&s)*c.initial_omega;s
 }
-fn step(c:Config,old:&State,dt:f64)->Result<(State,Ledger),String> {
+pub(crate) fn step(c:Config,old:&State,dt:f64)->Result<(State,Ledger),String> {
     let old_i=inertia(c,old);let old_omega=old.l/old_i;
     let input_i=feed_inertia(c);let feed_l=dt*input_i*c.feed_omega;
     let l=(old.l+dt*c.torque+feed_l)/(1.0+dt*(c.sink+c.drag));
@@ -50,7 +58,7 @@ fn step(c:Config,old:&State,dt:f64)->Result<(State,Ledger),String> {
     let evaluate=|speed:f64|->Result<State,String> {
         let mut mass=[Vec::new(),Vec::new()];
         for j in 0..2 {
-            let beta=c.masses[j]*U*speed*speed*R2/(2.0*KB*T);
+            let beta=c.masses[j]*U*speed*speed*R2/(2.0*KB*c.gas_t);
             mass[j]=reference::radial_step(&old.mass[j],beta,4.0*0.02/R2,dt,
                 c.feed*if j==0 {X}else{1.0-X},c.sink)?;
         }
@@ -77,17 +85,21 @@ fn step(c:Config,old:&State,dt:f64)->Result<(State,Ledger),String> {
     ledger.feed_e=dt*(1.5*KB*c.feed_t*c.feed+0.5*input_i*c.feed_omega*c.feed_omega);
     ledger.out_e=dt*c.sink*energy(c,&next);ledger.drag_e=dt*c.drag*omega*next.l;
     let radial_i=new_i-old_i-dt*input_i+dt*c.sink*new_i;
-    ledger.bath=dt*c.feed*1.5*KB*(T-c.feed_t)-0.5*omega*omega*radial_i
+    ledger.bath=dt*c.feed*1.5*KB*(c.gas_t-c.feed_t)-0.5*omega*omega*radial_i
         -0.5*dt*input_i*(omega-c.feed_omega).powi(2);
     ledger.numerical=0.5*old_i*(omega-old_omega).powi(2);
     Ok((next,ledger))
 }
-fn run(c:Config)->Result<Output,String> {
+pub(crate) fn validate(c:Config)->Result<(),String> {
     if c.cells<2||c.cells%2!=0||c.steps==0||!c.tau.is_finite()||c.tau<=0.0
         ||!c.duration.is_finite()||c.duration<=0.0||c.masses.iter().any(|v|!v.is_finite()||*v<=0.0)
         ||[c.feed,c.sink,c.drag].iter().any(|v|!v.is_finite()||*v<0.0)
         ||[c.torque,c.feed_omega,c.initial_omega].iter().any(|v|!v.is_finite())
-        ||!c.feed_t.is_finite()||c.feed_t<=0.0 {return Err("Invalid open momentum reference.".into());}
+        ||!c.feed_t.is_finite()||c.feed_t<=0.0||!c.gas_t.is_finite()||c.gas_t<=0.0 {return Err("Invalid open momentum reference.".into());}
+    Ok(())
+}
+fn run(c:Config)->Result<Output,String> {
+    validate(c)?;
     let mut state=initial(c);let e0=energy(c,&state);let l0=state.l;
     let mut led=Ledger::default();let dt=c.duration/c.steps as f64;
     for _ in 0..c.steps {
