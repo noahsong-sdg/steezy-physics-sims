@@ -124,3 +124,10 @@ The criteria and this tracking record now exist.
 Their existence does not establish graduate-level fidelity or completion of the studies.
 The historical [cleanup review](../reviews/pause-20261129/README.md) establishes software and learning-flow checks within its recorded scope.
 It does not substitute for the new graduate acceptance review.
+
+The [native ELSEPA reproduction](../reviews/graduate-lithium-elsepa-20261130/README.md) acquires and compiles the official 2020 source locally.
+Five supplied mercury integrated values reproduce exactly at printed precision.
+Seven completed lithium cases pass all 28 declared candidate channel comparisons under LDA-I.
+The remaining cases are pending after a preserved process timeout and a separate continuation.
+The native total check fails beyond printed precision and requires assessment of its two elastic numerical estimates.
+Same-method reproduction and low-energy source warnings do not establish independent physical validation or app admission.

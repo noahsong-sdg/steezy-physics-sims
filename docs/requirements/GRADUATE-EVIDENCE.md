@@ -498,3 +498,12 @@ The total column is not admitted; the separately retained momentum-transfer colu
 Six exact CCC overlap nodes are compared privately without interpolation or source joining.
 Six regression tests and the required repository gates pass.
 Applicable collision coverage, source uncertainty, resolved inelastic channels, and physical discharge admission remain open.
+
+## Native lithium source reproduction, 30 November 2026
+
+See the [prospective protocol and partial report](../reviews/graduate-lithium-elsepa-20261130/README.md).
+The official archive identity, native build, supplied mercury reproduction, and seven completed LDA-I cases provide partial reproducibility evidence.
+All 28 completed candidate channel comparisons pass; the declared native total check fails beyond printed precision.
+The source trace separates tabulated elastic integration from partial-wave elastic subtraction in the absorption result.
+The remaining native cases, integration-error assessment, independent physical comparison, and applicability review remain open.
+This entry does not close G-05, G-06, S-01 discharge closure, or physical app admission.
