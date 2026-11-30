@@ -14,40 +14,47 @@ struct Config {cells:usize,steps:usize,tau:f64,duration:f64,omega:f64,
 struct ResultRow {remaining:[f64;2],product:[f64;2],tails:[f64;2],
     product_rate:[f64;2],balance:f64}
 
-fn species(c:Config,mass:f64,fraction:f64)->Result<(f64,f64,f64,f64),String> {
-    let n=c.cells;
-    let dt=c.duration/c.steps as f64;
-    let beta=mass*U*c.omega*c.omega*0.12_f64.powi(2)/(2.0*K*500.0);
+pub(crate) fn radial_step(inventory:&[f64],beta:f64,diffusion:f64,dt:f64,source:f64,sink:f64)->Result<Vec<f64>,String> {
+    let n=inventory.len();
     let z=beta/n as f64;
     let b=bernoulli(z);
-    let diffusion=4.0*0.02/0.12_f64.powi(2);
-    let sink=if c.extraction {1.0/c.tau}else{0.0};
     let mut outward=vec![0.0;n];let mut inward=vec![0.0;n];
     for i in 0..n-1 {
         let scale=dt*diffusion*(i+1) as f64*n as f64;
         outward[i]=scale*(b+z);inward[i+1]=scale*b;
     }
+    let mut next=vec![0.0;n];
+    let mut diagonal=vec![0.0;n];let mut rhs=vec![0.0;n];
+    // Positive elimination remainders avoid cancellation in stiff diffusion.
+    let mut retained=1.0;
+    for i in 0..n {
+        let remainder=1.0+dt*sink+inward[i]*retained;
+        let pivot=remainder+outward[i];
+        diagonal[i]=pivot;
+        rhs[i]=inventory[i]+dt*source/n as f64
+            +if i>0 {outward[i-1]*rhs[i-1]/diagonal[i-1]}else{0.0};
+        retained=remainder/pivot;
+    }
+    next[n-1]=rhs[n-1]/diagonal[n-1];
+    for i in (0..n-1).rev() {
+        next[i]=(rhs[i]+inward[i+1]*next[i+1])/diagonal[i];
+    }
+    if next.iter().any(|v|!v.is_finite()||*v<0.0) {
+        return Err("Inventory is outside the finite nonnegative domain.".into());
+    }
+    Ok(next)
+}
+
+fn species(c:Config,mass:f64,fraction:f64)->Result<(f64,f64,f64,f64),String> {
+    let n=c.cells;
+    let dt=c.duration/c.steps as f64;
+    let beta=mass*U*c.omega*c.omega*0.12_f64.powi(2)/(2.0*K*500.0);
+    let diffusion=4.0*0.02/0.12_f64.powi(2);
+    let sink=if c.extraction {1.0/c.tau}else{0.0};
     let mut inventory=vec![c.initial*fraction/n as f64;n];
     let (mut product,mut tails)=(0.0,0.0);
     for _ in 0..c.steps {
-        let mut diagonal=vec![0.0;n];let mut rhs=vec![0.0;n];
-        // Positive elimination remainders avoid cancellation in stiff diffusion.
-        let mut retained=1.0;
-        for i in 0..n {
-            let remainder=1.0+dt*sink+inward[i]*retained;
-            let pivot=remainder+outward[i];
-            diagonal[i]=pivot;
-            rhs[i]=inventory[i]+dt*c.feed*fraction/n as f64
-                +if i>0 {outward[i-1]*rhs[i-1]/diagonal[i-1]}else{0.0};
-            retained=remainder/pivot;
-        }
-        inventory[n-1]=rhs[n-1]/diagonal[n-1];
-        for i in (0..n-1).rev() {
-            inventory[i]=(rhs[i]+inward[i+1]*inventory[i+1])/diagonal[i];
-        }
-        if inventory.iter().any(|v|!v.is_finite()||*v<0.0) {
-            return Err("Inventory is outside the finite nonnegative domain.".into());
-        }
+        inventory=radial_step(&inventory,beta,diffusion,dt,c.feed*fraction,sink)?;
         product+=dt*sink*inventory[..n/2].iter().sum::<f64>();
         tails+=dt*sink*inventory[n/2..].iter().sum::<f64>();
     }
