@@ -1,0 +1,72 @@
+SPARTA (27 Aug 2026)
+Running on 1 MPI task(s)
+Created orthogonal box = (0 0 -0.5) to (0.8 0.12 0.5)
+Created 7680 child grid cells
+  CPU time = 0.000503063 secs
+  create/ghost percent = 30.8057 69.1943
+Creating particles ...
+Created 122880 particles
+  CPU time = 0.00711989 secs
+Memory usage per proc in Mbytes:
+  particles (ave,min,max) = 12.5 12.5 12.5
+  grid      (ave,min,max) = 1.51379 1.51379 1.51379
+  surf      (ave,min,max) = 0 0 0
+  modify    (ave,min,max) = 0.410156 0.410156 0.410156
+  total     (ave,min,max) = 14.424 14.424 14.424
+Step Np c_local[1] c_local[2] c_local[3] c_local[4] c_local[5] c_local[6] c_local[7] c_local[8] c_local[9] c_local[10] c_local[11] c_local[12] c_local[13] c_local[14] c_local[15]
+       0   122880 9946186648585948 3.4814700288481577e-05 6.809477531283073e-05 29838559945757172 0.00010205764409848982 0.00020604483682021678 49730933242929392 0.00017155346015602043 0.00034726431478998825 69623306540101584 0.00024104887883460792 0.00047785190332502264 0 0 2560
+      40   104861 9482711186754932 3.2693165828430388e-05 6.4886949595283484e-05 29079645183248568 9.5126289501488317e-05 0.00019416579183475772 42997966013126504 0.0001447113308143833 0.00025254217759214414 42091871215439256 0.00013949745464724328 0.0002417056130993245 69 90 2443
+      80    79816 7971411005185118 2.5343538430281681e-05 3.8928132340077513e-05 21931659933077020 7.0325825726403907e-05 0.00010375959960420461 30530211678441524 9.6020729689199965e-05 0.00014663739791208899 31086312082668112 9.6180963173370966e-05 0.00016795671131241132 135 185 1321
+     120    55464 5234509889066630 1.5142535816130948e-05 1.498008660560969e-05 14932203755986176 4.5571425055801355e-05 4.6325368789807599e-05 20972952657186796 6.1453184321674185e-05 7.5466492392596218e-05 23790067566996192 6.9305617565099416e-05 0.00010547576804753078 226 467 1699
+     160    37042 3388513403851755 9.3791193461431242e-06 6.2065893163563508e-06 9645998734490492 2.6895102781031396e-05 1.9782867160922497e-05 14706563676390710 4.1093171134733908e-05 3.8089713526646961e-05 17510997629915248 4.7810055168135818e-05 5.8683654686127746e-05 575 1180 779
+Loop time of 0.429215 on 1 procs for 160 steps with 37042 particles
+Performance: 372.774 timesteps/s, 13.808 Mparticle-step/s
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Move    | 0.30896    | 0.30896    | 0.30896    |   0.0 | 71.98
+Coll    | 0.0422     | 0.0422     | 0.0422     |   0.0 |  9.83
+Sort    | 0.015506   | 0.015506   | 0.015506   |   0.0 |  3.61
+Comm    | 0.046674   | 0.046674   | 0.046674   |   0.0 | 10.87
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0.015864   | 0.015864   | 0.015864   |   0.0 |  3.70
+MPI Sync| 6.1989e-06 | 6.1989e-06 | 6.1989e-06 |   0.0 |  0.00
+Other   |            | 5.722e-06  |            |       |  0.00
+
+Particle moves    = 12872938 (12.9M)
+Cells touched     = 17064884 (17.1M)
+Particle comms    = 0 (0K)
+Boundary collides = 0 (0K)
+Boundary exits    = 49973 (50K)
+SurfColl checks   = 0 (0K)
+SurfColl occurs   = 0 (0K)
+Surf reactions    = 0 (0K)
+Collide attempts  = 54916 (54.9K)
+Collide occurs    = 36360 (36.4K)
+Gas reactions     = 0 (0K)
+Particles stuck   = 0
+Axisymm bad moves = 0
+
+Particle-moves/CPUsec/proc: 2.99918e+07
+Particle-moves/step: 80455.9
+Cell-touches/particle/step: 1.32564
+Particle comm iterations/step: 1
+Particle fraction communicated: 0
+Particle fraction colliding with boundary: 0
+Particle fraction exiting boundary: 0.00388202
+Surface-checks/particle/step: 0
+Surface-collisions/particle/step: 0
+Surface-reactions/particle/step: 0
+Collision-attempts/particle/step: 0.004266
+Collisions/particle/step: 0.00282453
+Gas-reactions/particle/step: 0
+
+Particles: 37042 ave 37042 max 37042 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Cells:     7680 ave 7680 max 7680 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+GhostCell: 0 ave 0 max 0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+EmptyCell: 0 ave 0 max 0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
