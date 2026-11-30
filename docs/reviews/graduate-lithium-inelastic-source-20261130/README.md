@@ -59,3 +59,18 @@ No app model, raw ADAS file, frozen solver, or physical acceptance threshold cha
 - `git diff --check`: pass.
 
 This change contains source records and a prospective protocol, not a new numerical implementation.
+
+## Additional software source identified
+
+The [official DataCite record](https://api.datacite.org/dois/10.17632/vxc5vzp5mn.1)
+identifies the Mendeley CPC archive ELRAT / PRORAT, catalogue ADBL_v1_0, as a
+supplement to DOI 10.1016/0010-4655(95)00032-B. Its stated scope is inelastic
+rate integration for monoenergetic lithium and Maxwellian electrons/protons.
+The [inventory](cpc-1995-inventory.json) retains the downloaded metadata hash.
+The archive landing page and public metadata endpoint return HTTP 403; no
+program files, numerical coefficients, or licence text were acquired.
+The metadata names a CPC journal licence. Access metadata is not permission
+to redistribute code or incorporate its data in the app. The code predates
+the 1999 paper; their numerical relationship remains unverified. This is a
+source lead for an independent rate calculation, not a completed data set or
+physical validation. Raw metadata is retained privately beside its identity.
