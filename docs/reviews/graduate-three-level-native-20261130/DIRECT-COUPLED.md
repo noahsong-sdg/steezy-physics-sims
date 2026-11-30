@@ -77,3 +77,16 @@ is 8.67361738e-13; maximum relative power disagreement is 1.161071239e-12.
 See [the retained summary](direct-spatial-summary.json). This confirms algorithm
 agreement for the retained meshes. The nine original spatial failures remain
 open. Paired timing measurements remain active.
+
+## Quadrature-reuse coupled qualification protocol
+
+Declared before the new coupled runs. Create a separate archived candidate with
+only the frequency-node reuse change from the completed direct candidate.
+Repeat all 108 baseline and 64 spatial/quadrature inputs. Require return code 0
+and byte-identical solved CSV output against each previously qualified direct
+result. This stronger compatibility test preserves every population and balance
+diagnostic, including iteration counts; it does not establish mesh convergence.
+Verify both prior raw manifests before starting. Preserve every attempted input,
+output, timing, failure, executable identity, and candidate source identity.
+A mismatch leaves this change unqualified; do not relax to a looser threshold.
+The old candidate and paired benchmark remain unchanged.
