@@ -10,8 +10,8 @@ const MASS:f64=7.0*1.66053906892e-27;
 const VOLUME:f64=0.01;
 const AREA:f64=0.1;
 #[derive(Clone,Copy)]
-struct Model {gas_k:f64,wall_k:f64,alpha:f64,frequency:f64,nstar:f64}
-fn model(gas_k:f64,wall_k:f64,alpha:f64)->Result<Model,String> {
+pub(crate) struct Model {pub(crate) gas_k:f64,pub(crate) wall_k:f64,alpha:f64,pub(crate) frequency:f64,pub(crate) nstar:f64}
+pub(crate) fn model(gas_k:f64,wall_k:f64,alpha:f64)->Result<Model,String> {
     if !gas_k.is_finite()||gas_k<=0.0||!alpha.is_finite()||alpha<=0.0||alpha>1.0 {
         return Err("Temperature must be positive; exchange probability must be in (0, 1].".into());
     }
@@ -23,7 +23,7 @@ fn model(gas_k:f64,wall_k:f64,alpha:f64)->Result<Model,String> {
     Ok(Model {gas_k,wall_k,alpha,frequency,nstar})
 }
 // Accounts: captured atoms, returned atoms, incident kinetic energy, return kinetic energy, gas-bath energy.
-fn step(gas:f64,film:f64,m:Model,dt:f64)->Result<(f64,f64,[f64;5]),String> {
+pub(crate) fn step(gas:f64,film:f64,m:Model,dt:f64)->Result<(f64,f64,[f64;5]),String> {
     if [gas,film,dt].iter().any(|x|!x.is_finite())||gas<0.0||film<0.0||dt<=0.0 {
         return Err("Invalid gas/film state or time step.".into());
     }

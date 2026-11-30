@@ -159,3 +159,8 @@ The liquid caloric follow-up compares phase enthalpy with the vapor-pressure slo
 The caloric estimate is 1.61–4.42% lower under the declared ideal atomic gas approximation.
 The analytic pressure slope passes an independent finite-difference check within 1e-8 relative error.
 This diagnostic does not establish source error or physical acceptance. Phase consistency remains open before coupled wall heating.
+
+The [fixed-temperature phase account](../reviews/graduate-wall-phase-energy-20261130/README.md) adds bulk liquid-film storage and a shared gas/liquid energy reference.
+All 648 cases pass independent analytic inventory/energy and time-refinement checks. All 28 Rust tests pass.
+Common-reference shifts preserve both bath heats, and the old wall-film output remains byte-identical.
+This verifies conditional energy accounting only. Caloric consistency, physical surface inputs, finite wall temperature, and app admission remain open.
