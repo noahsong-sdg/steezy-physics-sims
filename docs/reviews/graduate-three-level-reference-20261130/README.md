@@ -67,3 +67,31 @@ and theta=5, q=0.001, tau=100000 (residual 1.87e-5).
 Both fail collision-energy balance despite optimizer termination.
 The exact bounded source is retained as `bounded-reference.py` in the private raw directory.
 The [fixed continuation protocol](CONTINUATION.md) defines the next solver test.
+
+## Fixed continuation implementation
+
+The separate `check_three_level_continuation.py` runner implements the declared
+path. Its initial state solves the normalized three-state collision plus
+spontaneous-decay generator with no incident radiation. Each accepted parameter
+vector initializes the next depth. A failed step stops that theta/q path.
+Every attempted step is written before the final summary; requested cases and
+bridge cases remain distinct. No equations or acceptance limits change.
+The default LTE-started reference call remains available for reproduction.
+
+Nine tests pass with:
+
+```sh
+/Users/noahs/Developer/salamander-env/envs/moose/bin/python -m unittest discover -s scientific/electron-applicability -p 'test_three_level*.py'
+```
+
+The added tests check all-level thin balance, the fixed path, accepted-state
+handoff, failure stopping, and the formerly failed unit-depth case.
+Both typechecks, build, and site checks pass; the existing chunk warning remains.
+The full continuation campaign is running in a fresh private directory:
+
+```sh
+/Users/noahs/Developer/salamander-env/envs/moose/bin/python scientific/electron-applicability/check_three_level_continuation.py docs/reviews/graduate-three-level-reference-20261130/continuation-summary.json /Users/noahs/Developer/plasma-private-data/three-level-reference-continuation-20261130
+```
+
+The campaign outcome remains pending. This reference does not change app behavior,
+saved data, external data access, or physical admission.

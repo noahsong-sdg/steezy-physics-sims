@@ -68,7 +68,7 @@ def radiation_state(p,widths,line_depths):
     return states
 
 
-def solve_case(tau,theta,q):
+def solve_case(tau,theta,q,initial_log_gaps=None):
     u=np.linspace(0,1,9);distance=2*np.minimum(u,1-u)
     left=np.expm1(distance*np.log1p(tau/2))/tau
     widths=np.diff(np.where(u<=.5,left,1-left))
@@ -84,7 +84,8 @@ def solve_case(tau,theta,q):
         inflow=np.einsum('bi,bij->bj',p,edges)
         outflow=p*edges.sum(axis=2)
         return ((inflow-outflow)/(inflow+outflow))[:,1:].ravel()
-    initial=np.tile(np.log(theta*np.diff(ENERGIES)),8)
+    initial=(np.tile(np.log(theta*np.diff(ENERGIES)),8) if initial_log_gaps is None
+             else np.asarray(initial_log_gaps,dtype=float).copy())
     solution=least_squares(equation,initial,bounds=(-10.,5.),jac='3-point',max_nfev=1000,ftol=1e-13,xtol=1e-13,gtol=1e-13)
     bound_distance=float(min(np.min(solution.x+10),np.min(5-solution.x)))
     residual=float(max(abs(equation(solution.x))))
@@ -109,7 +110,7 @@ def solve_case(tau,theta,q):
     radiation_error=abs(escaped-net_radiation)/denominator
     normalization=float(max(abs(p.sum(axis=1)-1)))
     return dict(tau=tau,theta=theta,q=q,rootSuccess=bool(solution.success),rootMessage=str(solution.message),residual=residual,
-                boundDistance=bound_distance,normalizationError=normalization,minimumPopulation=float(p.min()),physicalFractions=widths.tolist(),populations=p.tolist(),lines=line_results,
+                logGaps=solution.x.tolist(),boundDistance=bound_distance,normalizationError=normalization,minimumPopulation=float(p.min()),physicalFractions=widths.tolist(),populations=p.tolist(),lines=line_results,
                 collisionPower=collisional,netRadiativePower=net_radiation,escapedPower=escaped,collisionEnergyError=collision_error,radiationEnergyError=radiation_error,
                 passed=bool(solution.success and bound_distance>1e-4 and residual<=1e-10 and normalization<=1e-12 and collision_error<=1e-7 and radiation_error<=1e-7))
 
@@ -128,7 +129,7 @@ if __name__=='__main__':
                 except (ValueError,FloatingPointError,OverflowError) as error:
                     result=dict(tau=tau,theta=theta,q=q,passed=False,error=str(error))
                 (raw/f'case-{tau}-{theta}-{q}.json').write_text(json.dumps(result,indent=2)+'\n')
-                row={k:v for k,v in result.items() if k not in ('physicalFractions','populations','lines')}
+                row={k:v for k,v in result.items() if k not in ('physicalFractions','populations','lines','logGaps')}
                 rows.append(row);print(json.dumps(row),flush=True)
     manifest={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(raw.iterdir())}
     (raw/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
