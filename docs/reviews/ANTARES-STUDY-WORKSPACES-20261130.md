@@ -61,3 +61,9 @@ The release record contains the exact final checks and deployment result. Interf
 - Desktop screenshots and two phone views were inspected. No horizontal overflow was observed in the tested views.
 
 The initial failures were the moved evidence target, the former section order, and an obsolete documentation URL assertion. Their replacements retain the scientific checks. CI must qualify the exact committed artifact before deployment.
+
+## CI follow-up: axis-label margin
+
+Linux font metrics exposed a clipped energy-axis label after its font size increased. Its left edge extended slightly outside the SVG view box. The local font metrics did not expose this case.
+
+The two center-column transport plots now reserve 12 additional SVG units on the left. The data coordinates, reservoir widths, and font size stay unchanged. This adds the missing space without shrinking the labels or changing a scientific calculation. The browser regression now requires at least four rendered pixels of left margin. A unit test also checks the enlarged view box.
