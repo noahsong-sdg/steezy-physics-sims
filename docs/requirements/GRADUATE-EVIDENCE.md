@@ -463,3 +463,7 @@ A separate post-hoc profile finds single iterations supplying 52.948% and 60.727
 These descriptive concentrations establish rare large-score dominance for those blocks, not independent sample counts or complete source convergence.
 Trace the large fast-response scores before treating the failure as smooth source development alone.
 Eight adjacent arithmetic tests pass; S-02.05 and app admission remain open.
+
+## Coupled charge and heavy thermal reference — 30 November 2026
+
+The [coupled study](../reviews/graduate-reaction-thermal-20261130/README.md) links changing electron inventory, radiation, and finite-window neutral heat exchange in Rust. All 72 coupled rows and 24 zero-exchange controls pass their declared numerical criteria. Independent interpolation, quadrature, and adaptive integration support the comparison. Thirty-one Rust tests and five malformed-output controls pass. The original 162-row chemistry output remains byte-identical. This adds conditional evidence for S-01.03 and G-05. Common heavy temperature, Maxwellian applicability, missing collision data, electron–ion exchange, walls, electrical closure, experimental comparison, and app admission remain open.

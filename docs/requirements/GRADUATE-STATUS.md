@@ -97,6 +97,11 @@ The audit verifies unchanged physical sources and window bounds.
 This negative result does not close forward convergence, source spatial convergence, or physical benchmark requirements.
 Keep app integration closed.
 
+The [coupled reaction and heavy thermal reference](../reviews/graduate-reaction-thermal-20261130/README.md) passes 96 declared rows.
+It includes changing electron inventory and opposite elastic energy transfers.
+Independent time integration and unchanged legacy outputs support numerical correctness.
+Physical discharge applicability, missing channels, electrical closure, and app admission remain open.
+
 ## Graduate acceptance decision
 
 **Decision:** Not accepted; required evidence reviews and learner assessments remain incomplete.

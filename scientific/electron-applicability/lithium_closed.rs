@@ -1,13 +1,13 @@
 //! Uniform lithium energy pilot. No walls, flow, or electrical closure.
 #[allow(dead_code)]
 #[path = "lithium_balance.rs"]
-mod balance;
+pub(crate) mod balance;
 #[allow(dead_code)]
 #[path = "lithium_transient.rs"]
-mod transient;
+pub(crate) mod transient;
 const EV_J: f64 = 1.602176634e-19;
-const ION: [f64;3] = [5.391714996,75.6400970,122.45435913];
-const NUCLEI_CM3: f64 = 10.0/(1.380649e-23*500.0*0.99)*1e-6;
+pub(crate) const ION: [f64;3] = [5.391714996,75.6400970,122.45435913];
+pub(crate) const NUCLEI_CM3: f64 = 10.0/(1.380649e-23*500.0*0.99)*1e-6;
 
 fn bracket(grid: &[f64], x: f64) -> Result<(usize,f64),String> {
     if !x.is_finite() || x<grid[0] || x>grid[grid.len()-1] { return Err("State is outside the supplied atomic-data domain.".into()); }
@@ -31,15 +31,15 @@ fn sample(table: &balance::Table, density_cm3: f64, temperature_ev: f64) -> Resu
     Ok(values)
 }
 
-fn mean_charge(f: [f64;4]) -> f64 { f[1]+2.0*f[2]+3.0*f[3] }
-fn potential(f: [f64;4]) -> f64 { ION[0]*f[1]+(ION[0]+ION[1])*f[2]+ION.iter().sum::<f64>()*f[3] }
-fn temperature(f: [f64;4], energy: f64) -> Result<f64,String> {
+pub(crate) fn mean_charge(f: [f64;4]) -> f64 { f[1]+2.0*f[2]+3.0*f[3] }
+pub(crate) fn potential(f: [f64;4]) -> f64 { ION[0]*f[1]+(ION[0]+ION[1])*f[2]+ION.iter().sum::<f64>()*f[3] }
+pub(crate) fn temperature(f: [f64;4], energy: f64) -> Result<f64,String> {
     let value=(energy-potential(f))/(1.5*mean_charge(f));
     if !value.is_finite() || value<=0.0 { return Err("Electron thermal energy must remain positive.".into()); }
     Ok(value)
 }
 
-fn coefficients(tables: &[balance::Table;4], f: [f64;4], energy: f64) -> Result<[[f64;3];4],String> {
+pub(crate) fn coefficients(tables: &[balance::Table;4], f: [f64;4], energy: f64) -> Result<[[f64;3];4],String> {
     let density=NUCLEI_CM3*mean_charge(f);
     let t=temperature(f,energy)?;
     let mut values=[[0.0;3];4];
@@ -48,9 +48,9 @@ fn coefficients(tables: &[balance::Table;4], f: [f64;4], energy: f64) -> Result<
     }
     Ok(values)
 }
-fn radiation(f: [f64;4], c: [[f64;3];4]) -> f64 { (0..3).map(|z|c[2][z]*f[z]+c[3][z]*f[z+1]).sum() }
+pub(crate) fn radiation(f: [f64;4], c: [[f64;3];4]) -> f64 { (0..3).map(|z|c[2][z]*f[z]+c[3][z]*f[z+1]).sum() }
 
-fn run(tables: &[balance::Table;4], initial: [f64;4], initial_t: f64, heat: f64, duration: f64, steps: usize) -> Result<([f64;4],f64,f64,f64,f64),String> {
+pub(crate) fn run(tables: &[balance::Table;4], initial: [f64;4], initial_t: f64, heat: f64, duration: f64, steps: usize) -> Result<([f64;4],f64,f64,f64,f64),String> {
     if steps==0 || !heat.is_finite() || heat<0.0 { return Err("Use a positive step count and finite nonnegative heating.".into()); }
     let initial_energy=potential(initial)+1.5*mean_charge(initial)*initial_t;
     let mut energy=initial_energy;
