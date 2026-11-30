@@ -32,3 +32,10 @@ test('reactor workspace keeps model, calculation and reading together without pr
  Object.assign(globalThis,{document:dom.window.document,location:dom.window.location});
  try{const panels=mountAntaresWorkspace('reactor');assert.ok(panels.model.querySelector('#antares-scene'));assert.ok(panels.plots.querySelector('#lesson-equation'));assert.ok(panels.reading.querySelector('#purpose'));assert.equal(dom.window.document.querySelector('.project-note')!.textContent,ANTARES_NOTE);assert.equal(dom.window.document.querySelectorAll('.eyebrow,#onboarding-host,#assembly').length,0);}finally{Object.assign(globalThis,{document:prior,location:priorLocation});dom.window.close();}
 });
+
+test('material plots reserve space for large axis labels without changing data coordinates',()=>{
+ const dom=new JSDOM(readFileSync('antares.html','utf8'),{url:'https://example.test/antares-materials.html',pretendToBeVisual:true}),prior=globalThis.document,priorLocation=globalThis.location;
+ dom.window.document.querySelector('main')!.insertAdjacentHTML('beforeend','<svg id="transport-profile" viewBox="0 0 520 250"></svg><svg id="transport-energy" viewBox="0 0 520 250"></svg>');
+ Object.assign(globalThis,{document:dom.window.document,location:dom.window.location});
+ try{const panels=mountAntaresWorkspace('materials');for(const id of ['transport-profile','transport-energy'])assert.equal(panels.plots.querySelector(`#${id}`)!.getAttribute('viewBox'),'-12 0 532 250');}finally{Object.assign(globalThis,{document:prior,location:priorLocation});dom.window.close();}
+});
