@@ -59,7 +59,7 @@ Do not use one broad passing report to close all deliverables without inspection
 | --- | --- | --- |
 | WP-01 | open | Three study protocols with observables, parameter ranges, comparison sources, acceptance budgets, and populated evidence entries. |
 | WP-02 | in progress; radial/time target checks pass | Existing numerical and benchmark failures explained or closed against unchanged criteria. |
-| WP-03 | open | Bounded discharge/neutral closure and matched electrical/rotation comparison. |
+| WP-03 | in progress; synthetic coupled charge/energy pilot passes | Bounded discharge/neutral closure and matched electrical/rotation comparison. |
 | WP-04 | open | Conserved extraction calculation and purity–recovery–throughput comparison. |
 | WP-05 | open | Qualified or bounded target input, feedback, support, and activation assumptions. |
 | WP-06 | open | Supported SiC inference with independent sampling and finite-size/estimator assessment. |
