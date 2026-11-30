@@ -412,3 +412,14 @@ The [Tutorial 7 sampling review](../reviews/graduate-ray-sampling-lesson-2026113
 It explains randomized sampling and the native vacuum-track behavior without changing simulation settings.
 Twenty focused unit tests and six desktop/phone browser tests pass.
 This contributes to G-10; actual learner assessment and scientific acceptance remain open.
+
+## Controlled randomized Halton comparison — 30 November 2026
+
+The [sampling comparison](../reviews/graduate-steel-halton-20261130/README.md) changes only the numerical ray sampling method at the retained 400-batch budget.
+Both seeds complete without negative detector/group increments.
+Only three and one of twenty final-block checks pass; maximum changes remain 92.025% and 50.418%.
+The maximum between-seed difference is 88.654%, against the unchanged 10% limit.
+The audit verifies native settings, control identities, statepoints, signed reconstruction, and independent block arithmetic.
+Eight adjacent arithmetic tests pass.
+This does not establish converged responses or justify replacing the default sampler.
+S-02.05, normalized-source CE work, and app admission remain open.
