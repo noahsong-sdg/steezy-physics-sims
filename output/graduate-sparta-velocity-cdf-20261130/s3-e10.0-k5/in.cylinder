@@ -1,0 +1,76 @@
+seed 5
+units si
+dimension 2
+global gridcut 0.0
+boundary o ao p
+create_box 0 0.8 0 0.12 -0.5 0.5
+create_grid 160 48 1
+global weight cell radius/only
+global nrho 4.39717991676964209e+19 fnum 5.39615161056097109e+13
+species ../li.species Li
+mixture gas Li vstream 0 0 0 temp 500.0
+create_particles gas n 491520
+collide vss gas ../li-a1.0.vss
+collide_modify scheme mcf partners random
+compute props grid all gas n nrho usq vsq wsq
+compute geometry property/grid all vol
+variable mask0 grid "((cylo+cyhi)/2>=0.00000000000000000e+00)&&((cylo+cyhi)/2<2.99999999999999989e-02)"
+variable number0 grid c_props[2]*c_geometry*v_mask0
+variable axial0 grid 5.81188673309999972e-27*c_props[2]*c_props[3]*c_geometry*v_mask0
+variable transverse0 grid 5.81188673309999972e-27*c_props[2]*(c_props[4]+c_props[5])*c_geometry*v_mask0
+variable mask1 grid "((cylo+cyhi)/2>=2.99999999999999989e-02)&&((cylo+cyhi)/2<5.99999999999999978e-02)"
+variable number1 grid c_props[2]*c_geometry*v_mask1
+variable axial1 grid 5.81188673309999972e-27*c_props[2]*c_props[3]*c_geometry*v_mask1
+variable transverse1 grid 5.81188673309999972e-27*c_props[2]*(c_props[4]+c_props[5])*c_geometry*v_mask1
+variable mask2 grid "((cylo+cyhi)/2>=5.99999999999999978e-02)&&((cylo+cyhi)/2<8.99999999999999967e-02)"
+variable number2 grid c_props[2]*c_geometry*v_mask2
+variable axial2 grid 5.81188673309999972e-27*c_props[2]*c_props[3]*c_geometry*v_mask2
+variable transverse2 grid 5.81188673309999972e-27*c_props[2]*(c_props[4]+c_props[5])*c_geometry*v_mask2
+variable mask3 grid "((cylo+cyhi)/2>=8.99999999999999967e-02)&&((cylo+cyhi)/2<1.19999999999999996e-01)"
+variable number3 grid c_props[2]*c_geometry*v_mask3
+variable axial3 grid 5.81188673309999972e-27*c_props[2]*c_props[3]*c_geometry*v_mask3
+variable transverse3 grid 5.81188673309999972e-27*c_props[2]*(c_props[4]+c_props[5])*c_geometry*v_mask3
+variable empty grid c_props[1]==0
+variable low grid c_props[1]<2
+variable axis grid c_props[1]*(cylo==0)
+compute local reduce sum v_number0 v_axial0 v_transverse0 v_number1 v_axial1 v_transverse1 v_number2 v_axial2 v_transverse2 v_number3 v_axial3 v_transverse3 v_empty v_low v_axis
+stats 80
+compute radius property/grid all yc
+variable weight particle grid2part(c_radius)
+variable cdf0 particle "v_weight*(y>=0.00000000000000000e+00)*(y<2.99999999999999989e-02)*(abs(vx)<=3.85321355240071455e+02)"
+variable cdf1 particle "v_weight*(y>=0.00000000000000000e+00)*(y<2.99999999999999989e-02)*(abs(vx)<=7.70642710480142910e+02)"
+variable cdf2 particle "v_weight*(y>=0.00000000000000000e+00)*(y<2.99999999999999989e-02)*(abs(vx)<=1.54128542096028582e+03)"
+variable cdf3 particle "v_weight*(y>=0.00000000000000000e+00)*(y<2.99999999999999989e-02)*(abs(vx)<=2.31192813144042884e+03)"
+variable cdf4 particle "v_weight*(y>=0.00000000000000000e+00)*(y<2.99999999999999989e-02)*((vy*vy+vz*vz)<=1.48472546804045327e+05)"
+variable cdf5 particle "v_weight*(y>=0.00000000000000000e+00)*(y<2.99999999999999989e-02)*((vy*vy+vz*vz)<=5.93890187216181308e+05)"
+variable cdf6 particle "v_weight*(y>=0.00000000000000000e+00)*(y<2.99999999999999989e-02)*((vy*vy+vz*vz)<=2.37556074886472523e+06)"
+variable cdf7 particle "v_weight*(y>=0.00000000000000000e+00)*(y<2.99999999999999989e-02)*((vy*vy+vz*vz)<=5.34501168494563270e+06)"
+variable cdf8 particle "v_weight*(y>=2.99999999999999989e-02)*(y<5.99999999999999978e-02)*(abs(vx)<=3.85321355240071455e+02)"
+variable cdf9 particle "v_weight*(y>=2.99999999999999989e-02)*(y<5.99999999999999978e-02)*(abs(vx)<=7.70642710480142910e+02)"
+variable cdf10 particle "v_weight*(y>=2.99999999999999989e-02)*(y<5.99999999999999978e-02)*(abs(vx)<=1.54128542096028582e+03)"
+variable cdf11 particle "v_weight*(y>=2.99999999999999989e-02)*(y<5.99999999999999978e-02)*(abs(vx)<=2.31192813144042884e+03)"
+variable cdf12 particle "v_weight*(y>=2.99999999999999989e-02)*(y<5.99999999999999978e-02)*((vy*vy+vz*vz)<=1.48472546804045327e+05)"
+variable cdf13 particle "v_weight*(y>=2.99999999999999989e-02)*(y<5.99999999999999978e-02)*((vy*vy+vz*vz)<=5.93890187216181308e+05)"
+variable cdf14 particle "v_weight*(y>=2.99999999999999989e-02)*(y<5.99999999999999978e-02)*((vy*vy+vz*vz)<=2.37556074886472523e+06)"
+variable cdf15 particle "v_weight*(y>=2.99999999999999989e-02)*(y<5.99999999999999978e-02)*((vy*vy+vz*vz)<=5.34501168494563270e+06)"
+variable cdf16 particle "v_weight*(y>=5.99999999999999978e-02)*(y<8.99999999999999967e-02)*(abs(vx)<=3.85321355240071455e+02)"
+variable cdf17 particle "v_weight*(y>=5.99999999999999978e-02)*(y<8.99999999999999967e-02)*(abs(vx)<=7.70642710480142910e+02)"
+variable cdf18 particle "v_weight*(y>=5.99999999999999978e-02)*(y<8.99999999999999967e-02)*(abs(vx)<=1.54128542096028582e+03)"
+variable cdf19 particle "v_weight*(y>=5.99999999999999978e-02)*(y<8.99999999999999967e-02)*(abs(vx)<=2.31192813144042884e+03)"
+variable cdf20 particle "v_weight*(y>=5.99999999999999978e-02)*(y<8.99999999999999967e-02)*((vy*vy+vz*vz)<=1.48472546804045327e+05)"
+variable cdf21 particle "v_weight*(y>=5.99999999999999978e-02)*(y<8.99999999999999967e-02)*((vy*vy+vz*vz)<=5.93890187216181308e+05)"
+variable cdf22 particle "v_weight*(y>=5.99999999999999978e-02)*(y<8.99999999999999967e-02)*((vy*vy+vz*vz)<=2.37556074886472523e+06)"
+variable cdf23 particle "v_weight*(y>=5.99999999999999978e-02)*(y<8.99999999999999967e-02)*((vy*vy+vz*vz)<=5.34501168494563270e+06)"
+variable cdf24 particle "v_weight*(y>=8.99999999999999967e-02)*(y<1.19999999999999996e-01)*(abs(vx)<=3.85321355240071455e+02)"
+variable cdf25 particle "v_weight*(y>=8.99999999999999967e-02)*(y<1.19999999999999996e-01)*(abs(vx)<=7.70642710480142910e+02)"
+variable cdf26 particle "v_weight*(y>=8.99999999999999967e-02)*(y<1.19999999999999996e-01)*(abs(vx)<=1.54128542096028582e+03)"
+variable cdf27 particle "v_weight*(y>=8.99999999999999967e-02)*(y<1.19999999999999996e-01)*(abs(vx)<=2.31192813144042884e+03)"
+variable cdf28 particle "v_weight*(y>=8.99999999999999967e-02)*(y<1.19999999999999996e-01)*((vy*vy+vz*vz)<=1.48472546804045327e+05)"
+variable cdf29 particle "v_weight*(y>=8.99999999999999967e-02)*(y<1.19999999999999996e-01)*((vy*vy+vz*vz)<=5.93890187216181308e+05)"
+variable cdf30 particle "v_weight*(y>=8.99999999999999967e-02)*(y<1.19999999999999996e-01)*((vy*vy+vz*vz)<=2.37556074886472523e+06)"
+variable cdf31 particle "v_weight*(y>=8.99999999999999967e-02)*(y<1.19999999999999996e-01)*((vy*vy+vz*vz)<=5.34501168494563270e+06)"
+compute shape reduce sum v_cdf0 v_cdf1 v_cdf2 v_cdf3 v_cdf4 v_cdf5 v_cdf6 v_cdf7 v_cdf8 v_cdf9 v_cdf10 v_cdf11 v_cdf12 v_cdf13 v_cdf14 v_cdf15 v_cdf16 v_cdf17 v_cdf18 v_cdf19 v_cdf20 v_cdf21 v_cdf22 v_cdf23 v_cdf24 v_cdf25 v_cdf26 v_cdf27 v_cdf28 v_cdf29 v_cdf30 v_cdf31
+stats_style step np c_local[1] c_local[2] c_local[3] c_local[4] c_local[5] c_local[6] c_local[7] c_local[8] c_local[9] c_local[10] c_local[11] c_local[12] c_local[13] c_local[14] c_local[15] c_shape[1] c_shape[2] c_shape[3] c_shape[4] c_shape[5] c_shape[6] c_shape[7] c_shape[8] c_shape[9] c_shape[10] c_shape[11] c_shape[12] c_shape[13] c_shape[14] c_shape[15] c_shape[16] c_shape[17] c_shape[18] c_shape[19] c_shape[20] c_shape[21] c_shape[22] c_shape[23] c_shape[24] c_shape[25] c_shape[26] c_shape[27] c_shape[28] c_shape[29] c_shape[30] c_shape[31] c_shape[32]
+stats_modify format float %.17g
+timestep 4.86606821683110681e-07
+run 320
