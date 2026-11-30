@@ -167,3 +167,7 @@ Photon escape, real neutral profiles, state populations, thermodynamic applicabi
 The [fixed-source slab transport study](../reviews/graduate-lithium-transfer-20261130/README.md) passes 22 final cases after a grazing-ray quadrature correction.
 The initial three failed cases remain preserved, and independent angular and frequency refinements pass unchanged criteria.
 This is first-flight transport only; re-emission, coupled populations, cylindrical geometry, and radiation-loss app admission remain open.
+
+The [coupled two-level radiation study](../reviews/graduate-two-level-radiation-20261130/README.md) adds absorption, re-emission, stimulated emission, and population-dependent opacity.
+All 16 cases pass independent population and energy checks, but eight high-opacity cases fail spatial resolution criteria.
+Angular and frequency refinement pass; high-opacity spatial qualification, multilevel extension, physical applicability, and app admission remain open.

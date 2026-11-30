@@ -1,7 +1,7 @@
 //! Fixed-source first-flight escape through a uniform plane-parallel slab.
 use std::io::{self, Read};
 
-fn legendre(n: usize, low: f64, high: f64) -> Result<Vec<(f64, f64)>, String> {
+pub(crate) fn legendre(n: usize, low: f64, high: f64) -> Result<Vec<(f64, f64)>, String> {
     let mut points = Vec::with_capacity(n);
     for i in 0..n.div_ceil(2) {
         let mut z = (std::f64::consts::PI * (i as f64 + 0.75) / (n as f64 + 0.5)).cos();

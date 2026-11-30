@@ -1,0 +1,16 @@
+{
+  "sourceURL": "https://lweb.cfa.harvard.edu/~avrett/nonltenotes.pdf",
+  "source": "Eugene H. Avrett, Introduction to Non-LTE Radiative Transfer and Atmospheric Modeling, July 2008",
+  "sourceSections": "Two-level source function; population source function and stimulated emission",
+  "versions": {
+    "python": "3.14.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "codeSHA256": {
+    "scientific/electron-applicability/two_level_transfer.rs": "03597e507f8e9ffc0e501deda3455748f59acd43d7765d3de51a9bd7a33032aa",
+    "scientific/electron-applicability/check_two_level_transfer.py": "caff42a12c453dfd6b7f427a980d1b4d0c89ebc0371147de9b458beb88e3e07d",
+    "scientific/electron-applicability/test_two_level_transfer.py": "19723eb48177dae7422c53a0f8ee2f65761c51b1e258a4879099339a206f7314",
+    "scientific/electron-applicability/slab_escape.rs": "e672a50f60fccf803a761ab86f361af678a17b9949bc11acb770915e4148e4b3"
+  }
+}
