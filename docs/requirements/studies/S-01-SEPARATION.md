@@ -216,3 +216,25 @@ Preserve the distinction between effective coefficients and state-resolved direc
 This is an equilibrium reference at prescribed conditions, not a transient discharge model or a device prediction.
 Retain restricted input data and numerical tables outside the repository under the OPEN-ADAS terms.
 No app integration follows from these numerical checks.
+
+## Declared transient effective-rate reference
+
+Use the same hash-verified ACD96 and SCD96 lithium files as the equilibrium reference.
+Keep electron density and temperature fixed at each of the 400 shared native nodes.
+Solve `df/dt = Q f` for adjacent charge transitions with rates `ne S` and `ne A`.
+Electron density in cm^-3 and rate coefficients in cm³/s give transition rates in s^-1.
+Use backward Euler with a four-state tridiagonal solve. Do not clip or renormalize the result.
+
+Start separately from all-neutral and fully stripped lithium.
+Use durations 0.1, 1, and 10 divided by the largest outgoing transition rate.
+These durations probe the fast reaction scale; they do not establish relaxation to equilibrium.
+Use 256, 512, and 1,024 equal steps for each duration and initial state.
+Require finite nonnegative fractions and inventory residual below 1e-10 throughout each calculation.
+Compare all endpoints with an independent matrix exponential of the same generator.
+Require finest maximum absolute fraction error below 1e-3 and decreasing error across the three levels.
+Treat errors below 1e-12 as numerically indistinguishable.
+Test zero rates, two-state analytic relaxation, and equilibrium preservation with synthetic inputs.
+
+This reference assumes effective excited-state elimination remains applicable during the transient.
+It does not test that assumption. It does not solve electron balance, quasineutrality, energy balance, or wall losses.
+Keep all restricted input and numerical data outside the repository. Do not connect these results to the app.
