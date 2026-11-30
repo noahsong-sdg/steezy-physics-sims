@@ -33,6 +33,20 @@ Use both backing studies and the declared channel dimensions and coolant propert
 6. Propose an observation that constrains contact resistance independently of backing conductivity.
 7. State which film, boiling, structural, or activation claim remains unsupported.
 
+## New stationary-case task
+
+Use R=0.12 m, L=0.8 m, and n0=10/(kB 500) per cubic metre.
+For this unseen exercise only, assume Te=0.6 eV, mass=7 u, and k=4e-18 m³/s.
+Use I=0.9 A, sigma=0.75 S/m, and inner radius=0.3 R.
+Do not classify the supplied rate as a measurement or a fitted operating point.
+
+1. Derive the end/core density ratio required by stationary particle balance. Test the declared depleted-edge domain.
+2. Derive the electron-channel charge ceiling and calculate its percentage.
+3. Explain why a reduced charge ceiling does not permit direct reuse of the old neutral product curve.
+4. Derive the three-term electrical/mechanical power account. Identify the missing collision and heat-partition evidence.
+5. Explain what a missing root within a declared temperature interval establishes, and what it does not establish.
+6. Propose a separate end-flux measurement and a genuinely reserved operating condition before fitting.
+
 ## Written design review
 
 Write one page with the proposed operating question, assumptions, relevant evidence, and conclusion.
@@ -55,6 +69,13 @@ Do not replace excluded transitional flow with an unqualified extrapolation.
 Use each case's last full-history numerical difference when comparing ranges.
 Separate an assumed sensitivity envelope from measured probability or component survival.
 The changed thermal operator requires a new nuclear response calculation before transferring its bound.
+
+For the new stationary case, the required edge ratio is about 0.806.
+The optimistic charge ceiling is about 5.98768e-7, or 0.0000598768%.
+These are conditional exercise values, not new device results.
+Check your derivation and units before comparing rounded numbers.
+The mechanical account must include neutral work and ion-neutral slip heat as well as resistive power.
+Do not assign slip heat to electrons without a justified partition.
 
 Mark each rubric criterion as met, not met, or not assessed.
 Require derivation, regime judgment, numerical judgment, unseen prediction, evidence judgment, and engineering judgment separately.

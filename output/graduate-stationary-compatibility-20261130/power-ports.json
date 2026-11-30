@@ -1,0 +1,973 @@
+{
+  "kind": "conditional-stationary-power-ports",
+  "rows": [
+    {
+      "case": [
+        1.0,
+        0.5,
+        0.5,
+        6.0,
+        0.3
+      ],
+      "torque_nm": 7.378072392003731e-05,
+      "ion_slip_rad_s": 1254978001.2799876,
+      "slip_heat_w": 92593.185438159,
+      "neutral_work_w": 0.0,
+      "ion_work_w": 92593.185438159,
+      "mechanical_residual": 0.0,
+      "conditional_external_minimum_w": 92593.18568114142,
+      "minimum_to_ohmic_ratio": 381069483.0984199,
+      "slip_rim_speed_over_c": 0.5023387217886532,
+      "subluminal_slip": true,
+      "rotating_identity_residual": 0.0
+    },
+    {
+      "case": [
+        1.0,
+        0.5,
+        0.5,
+        6.0,
+        1.0
+      ],
+      "torque_nm": 7.378072392003731e-05,
+      "ion_slip_rad_s": 4683442668.445773,
+      "slip_heat_w": 345547.79051592044,
+      "neutral_work_w": 0.0,
+      "ion_work_w": 345547.7905159204,
+      "mechanical_residual": 1.6845039242346307e-16,
+      "conditional_external_minimum_w": 345547.79075890285,
+      "minimum_to_ohmic_ratio": 1422110245.388339,
+      "slip_rim_speed_over_c": 1.8746739793350398,
+      "subluminal_slip": false,
+      "rotating_identity_residual": 1.6845008670268494e-16
+    },
+    {
+      "case": [
+        1.0,
+        0.5,
+        0.5,
+        7.0,
+        0.3
+      ],
+      "torque_nm": 7.378072392003731e-05,
+      "ion_slip_rad_s": 994108473.1234069,
+      "slip_heat_w": 73346.04280208792,
+      "neutral_work_w": 0.0,
+      "ion_work_w": 73346.0428020879,
+      "mechanical_residual": 1.9840082262696532e-16,
+      "conditional_external_minimum_w": 73346.04304507034,
+      "minimum_to_ohmic_ratio": 301857404.5691573,
+      "slip_rim_speed_over_c": 0.3979186720394708,
+      "subluminal_slip": true,
+      "rotating_identity_residual": 0.0
+    },
+    {
+      "case": [
+        1.0,
+        0.5,
+        0.5,
+        7.0,
+        1.0
+      ],
+      "torque_nm": 7.378072392003731e-05,
+      "ion_slip_rad_s": 3706934666.2640452,
+      "slip_heat_w": 273500.3232012432,
+      "neutral_work_w": 0.0,
+      "ion_work_w": 273500.3232012431,
+      "mechanical_residual": 2.1282483410682429e-16,
+      "conditional_external_minimum_w": 273500.3234442256,
+      "minimum_to_ohmic_ratio": 1125597160.4762366,
+      "slip_rim_speed_over_c": 1.483800369493236,
+      "subluminal_slip": false,
+      "rotating_identity_residual": 2.12824346100667e-16
+    },
+    {
+      "case": [
+        1.0,
+        0.5,
+        1.0,
+        6.0,
+        1.0
+      ],
+      "torque_nm": 7.378072392003731e-05,
+      "ion_slip_rad_s": 4378559312.967599,
+      "slip_heat_w": 323053.2758375706,
+      "neutral_work_w": 0.0,
+      "ion_work_w": 323053.27583757066,
+      "mechanical_residual": 1.8017975754170618e-16,
+      "conditional_external_minimum_w": 323053.276080553,
+      "minimum_to_ohmic_ratio": 1329533529.1000857,
+      "slip_rim_speed_over_c": 1.7526362106017752,
+      "subluminal_slip": false,
+      "rotating_identity_residual": 0.0
+    },
+    {
+      "case": [
+        1.0,
+        0.5,
+        1.0,
+        7.0,
+        1.0
+      ],
+      "torque_nm": 7.378072392003731e-05,
+      "ion_slip_rad_s": 3467343916.2928734,
+      "slip_heat_w": 255823.14422382542,
+      "neutral_work_w": 0.0,
+      "ion_work_w": 255823.14422382542,
+      "mechanical_residual": 0.0,
+      "conditional_external_minimum_w": 255823.14446680783,
+      "minimum_to_ohmic_ratio": 1052846305.1513094,
+      "slip_rim_speed_over_c": 1.387897723414859,
+      "subluminal_slip": false,
+      "rotating_identity_residual": 1.1376515287072625e-16
+    },
+    {
+      "case": [
+        1.0,
+        0.5,
+        2.0,
+        6.0,
+        1.0
+      ],
+      "torque_nm": 7.378072392003731e-05,
+      "ion_slip_rad_s": 4118683969.3018765,
+      "slip_heat_w": 303879.48485294514,
+      "neutral_work_w": 0.0,
+      "ion_work_w": 303879.48485294514,
+      "mechanical_residual": 0.0,
+      "conditional_external_minimum_w": 303879.48509592755,
+      "minimum_to_ohmic_ratio": 1250623331.0568998,
+      "slip_rim_speed_over_c": 1.6486141099527767,
+      "subluminal_slip": false,
+      "rotating_identity_residual": 0.0
+    },
+    {
+      "case": [
+        1.0,
+        0.5,
+        2.0,
+        7.0,
+        1.0
+      ],
+      "torque_nm": 7.378072392003731e-05,
+      "ion_slip_rad_s": 3262861107.051424,
+      "slip_heat_w": 240736.2545287884,
+      "neutral_work_w": 0.0,
+      "ion_work_w": 240736.2545287884,
+      "mechanical_residual": 0.0,
+      "conditional_external_minimum_w": 240736.25477177082,
+      "minimum_to_ohmic_ratio": 990755847.6801871,
+      "slip_rim_speed_over_c": 1.3060479755170187,
+      "subluminal_slip": false,
+      "rotating_identity_residual": 0.0
+    },
+    {
+      "case": [
+        1.0,
+        1.0,
+        0.5,
+        6.0,
+        0.3
+      ],
+      "torque_nm": 7.378072392003731e-05,
+      "ion_slip_rad_s": 2509956002.559975,
+      "slip_heat_w": 185186.370876318,
+      "neutral_work_w": 0.0,
+      "ion_work_w": 185186.370876318,
+      "mechanical_residual": 0.0,
+      "conditional_external_minimum_w": 185186.3709978092,
+      "minimum_to_ohmic_ratio": 1524277929.3936796,
+      "slip_rim_speed_over_c": 1.0046774435773065,
+      "subluminal_slip": false,
+      "rotating_identity_residual": 0.0
+    },
+    {
+      "case": [
+        1.0,
+        1.0,
+        0.5,
+        6.0,
+        1.0
+      ],
+      "torque_nm": 7.378072392003731e-05,
+      "ion_slip_rad_s": 9366885336.891546,
+      "slip_heat_w": 691095.5810318409,
+      "neutral_work_w": 0.0,
+      "ion_work_w": 691095.5810318408,
+      "mechanical_residual": 1.6845039242346307e-16,
+      "conditional_external_minimum_w": 691095.5811533321,
+      "minimum_to_ohmic_ratio": 5688440978.553356,
+      "slip_rim_speed_over_c": 3.7493479586700795,
+      "subluminal_slip": false,
+      "rotating_identity_residual": 0.0
+    },
+    {
+      "case": [
+        1.0,
+        1.0,
+        0.5,
+        7.0,
+        0.3
+      ],
+      "torque_nm": 7.378072392003731e-05,
+      "ion_slip_rad_s": 1988216946.2468138,
+      "slip_heat_w": 146692.08560417584,
+      "neutral_work_w": 0.0,
+      "ion_work_w": 146692.0856041758,
+      "mechanical_residual": 1.9840082262696532e-16,
+      "conditional_external_minimum_w": 146692.08572566704,
+      "minimum_to_ohmic_ratio": 1207429615.2766292,
+      "slip_rim_speed_over_c": 0.7958373440789416,
+      "subluminal_slip": true,
+      "rotating_identity_residual": 0.0
+    },
+    {
+      "case": [
+        1.0,
+        1.0,
+        0.5,
+        7.0,
+        1.0
+      ],
+      "torque_nm": 7.378072392003731e-05,
+      "ion_slip_rad_s": 7413869332.528091,
+      "slip_heat_w": 547000.6464024864,
+      "neutral_work_w": 0.0,
+      "ion_work_w": 547000.6464024864,
+      "mechanical_residual": 0.0,
+      "conditional_external_minimum_w": 547000.6465239776,
+      "minimum_to_ohmic_ratio": 4502388638.904946,
+      "slip_rim_speed_over_c": 2.9676007389864725,
+      "subluminal_slip": false,
+      "rotating_identity_residual": 0.0
+    },
+    {
+      "case": [
+        1.0,
+        1.0,
+        1.0,
+        6.0,
+        1.0
+      ],
+      "torque_nm": 7.378072392003731e-05,
+      "ion_slip_rad_s": 8757118625.935198,
+      "slip_heat_w": 646106.5516751412,
+      "neutral_work_w": 0.0,
+      "ion_work_w": 646106.5516751413,
+      "mechanical_residual": 1.8017975754170618e-16,
+      "conditional_external_minimum_w": 646106.5517966325,
+      "minimum_to_ohmic_ratio": 5318134113.400343,
+      "slip_rim_speed_over_c": 3.5052724212035504,
+      "subluminal_slip": false,
+      "rotating_identity_residual": 1.8017958265239407e-16
+    },
+    {
+      "case": [
+        1.0,
+        1.0,
+        1.0,
+        7.0,
+        1.0
+      ],
+      "torque_nm": 7.378072392003731e-05,
+      "ion_slip_rad_s": 6934687832.585748,
+      "slip_heat_w": 511646.28844765096,
+      "neutral_work_w": 0.0,
+      "ion_work_w": 511646.28844765096,
+      "mechanical_residual": 0.0,
+      "conditional_external_minimum_w": 511646.28856914217,
+      "minimum_to_ohmic_ratio": 4211385217.6052384,
+      "slip_rim_speed_over_c": 2.7757954468297186,
+      "subluminal_slip": false,
+      "rotating_identity_residual": 1.1376529231501523e-16
+    },
+    {
+      "case": [
+        1.0,
+        1.0,
+        2.0,
+        6.0,
+        1.0
+      ],
+      "torque_nm": 7.378072392003731e-05,
+      "ion_slip_rad_s": 8237367938.603753,
+      "slip_heat_w": 607758.9697058903,
+      "neutral_work_w": 0.0,
+      "ion_work_w": 607758.9697058903,
+      "mechanical_residual": 0.0,
+      "conditional_external_minimum_w": 607758.9698273815,
+      "minimum_to_ohmic_ratio": 5002493321.227599,
+      "slip_rim_speed_over_c": 3.2972282199055534,
+      "subluminal_slip": false,
+      "rotating_identity_residual": 1.915483069816355e-16
+    },
+    {
+      "case": [
+        1.0,
+        1.0,
+        2.0,
+        7.0,
+        1.0
+      ],
+      "torque_nm": 7.378072392003731e-05,
+      "ion_slip_rad_s": 6525722214.102846,
+      "slip_heat_w": 481472.50905757665,
+      "neutral_work_w": 0.0,
+      "ion_work_w": 481472.50905757665,
+      "mechanical_residual": 0.0,
+      "conditional_external_minimum_w": 481472.50917906786,
+      "minimum_to_ohmic_ratio": 3963023387.720747,
+      "slip_rim_speed_over_c": 2.612095951034037,
+      "subluminal_slip": false,
+      "rotating_identity_residual": 0.0
+    },
+    {
+      "case": [
+        1.0,
+        2.0,
+        0.5,
+        6.0,
+        0.3
+      ],
+      "torque_nm": 7.378072392003731e-05,
+      "ion_slip_rad_s": 5019912005.11995,
+      "slip_heat_w": 370372.741752636,
+      "neutral_work_w": 0.0,
+      "ion_work_w": 370372.741752636,
+      "mechanical_residual": 0.0,
+      "conditional_external_minimum_w": 370372.7418133816,
+      "minimum_to_ohmic_ratio": 6097111714.574718,
+      "slip_rim_speed_over_c": 2.009354887154613,
+      "subluminal_slip": false,
+      "rotating_identity_residual": 1.5715941210380389e-16
+    },
+    {
+      "case": [
+        1.0,
+        2.0,
+        0.5,
+        6.0,
+        1.0
+      ],
+      "torque_nm": 7.378072392003731e-05,
+      "ion_slip_rad_s": 18733770673.783092,
+      "slip_heat_w": 1382191.1620636818,
+      "neutral_work_w": 0.0,
+      "ion_work_w": 1382191.1620636815,
+      "mechanical_residual": 1.6845039242346307e-16,
+      "conditional_external_minimum_w": 1382191.1621244273,
+      "minimum_to_ohmic_ratio": 22753763911.213425,
+      "slip_rim_speed_over_c": 7.498695917340159,
+      "subluminal_slip": false,
+      "rotating_identity_residual": 1.6845031599316451e-16
+    },
+    {
+      "case": [
+        1.0,
+        2.0,
+        0.5,
+        7.0,
+        0.3
+      ],
+      "torque_nm": 7.378072392003731e-05,
+      "ion_slip_rad_s": 3976433892.493628,
+      "slip_heat_w": 293384.1712083517,
+      "neutral_work_w": 0.0,
+      "ion_work_w": 293384.1712083517,
+      "mechanical_residual": 0.0,
+      "conditional_external_minimum_w": 293384.1712690973,
+      "minimum_to_ohmic_ratio": 4829718458.106517,
+      "slip_rim_speed_over_c": 1.5916746881578834,
+      "subluminal_slip": false,
+      "rotating_identity_residual": 0.0
+    },
+    {
+      "case": [
+        1.0,
+        2.0,
+        0.5,
+        7.0,
+        1.0
+      ],
+      "torque_nm": 7.378072392003731e-05,
+      "ion_slip_rad_s": 14827738665.056181,
+      "slip_heat_w": 1094001.2928049727,
+      "neutral_work_w": 0.0,
+      "ion_work_w": 1094001.2928049725,
+      "mechanical_residual": 2.1282483410682429e-16,
+      "conditional_external_minimum_w": 1094001.2928657182,
+      "minimum_to_ohmic_ratio": 18009554552.619785,
+      "slip_rim_speed_over_c": 5.935201477972944,
+      "subluminal_slip": false,
+      "rotating_identity_residual": 2.128247121050752e-16
+    },
+    {
+      "case": [
+        1.0,
+        2.0,
+        1.0,
+        6.0,
+        1.0
+      ],
+      "torque_nm": 7.378072392003731e-05,
+      "ion_slip_rad_s": 17514237251.870396,
+      "slip_heat_w": 1292213.1033502824,
+      "neutral_work_w": 0.0,
+      "ion_work_w": 1292213.1033502826,
+      "mechanical_residual": 1.8017975754170618e-16,
+      "conditional_external_minimum_w": 1292213.103411028,
+      "minimum_to_ohmic_ratio": 21272536450.60137,
+      "slip_rim_speed_over_c": 7.010544842407101,
+      "subluminal_slip": false,
+      "rotating_identity_residual": 0.0
+    },
+    {
+      "case": [
+        1.0,
+        2.0,
+        1.0,
+        7.0,
+        1.0
+      ],
+      "torque_nm": 7.378072392003731e-05,
+      "ion_slip_rad_s": 13869375665.171494,
+      "slip_heat_w": 1023292.5768953017,
+      "neutral_work_w": 0.0,
+      "ion_work_w": 1023292.5768953017,
+      "mechanical_residual": 0.0,
+      "conditional_external_minimum_w": 1023292.5769560473,
+      "minimum_to_ohmic_ratio": 16845540867.42095,
+      "slip_rim_speed_over_c": 5.551590893659436,
+      "subluminal_slip": false,
+      "rotating_identity_residual": 1.137653620372879e-16
+    },
+    {
+      "case": [
+        1.0,
+        2.0,
+        2.0,
+        6.0,
+        1.0
+      ],
+      "torque_nm": 7.378072392003731e-05,
+      "ion_slip_rad_s": 16474735877.207504,
+      "slip_heat_w": 1215517.9394117806,
+      "neutral_work_w": 0.0,
+      "ion_work_w": 1215517.9394117806,
+      "mechanical_residual": 0.0,
+      "conditional_external_minimum_w": 1215517.939472526,
+      "minimum_to_ohmic_ratio": 20009973281.910397,
+      "slip_rim_speed_over_c": 6.594456439811106,
+      "subluminal_slip": false,
+      "rotating_identity_residual": 1.9154840580930608e-16
+    },
+    {
+      "case": [
+        1.0,
+        2.0,
+        2.0,
+        7.0,
+        1.0
+      ],
+      "torque_nm": 7.378072392003731e-05,
+      "ion_slip_rad_s": 13051444428.205696,
+      "slip_heat_w": 962945.0181151537,
+      "neutral_work_w": 0.0,
+      "ion_work_w": 962945.0181151537,
+      "mechanical_residual": 0.0,
+      "conditional_external_minimum_w": 962945.0181758993,
+      "minimum_to_ohmic_ratio": 15852093547.882994,
+      "slip_rim_speed_over_c": 5.224191902068075,
+      "subluminal_slip": false,
+      "rotating_identity_residual": 0.0
+    },
+    {
+      "case": [
+        64.0,
+        0.5,
+        0.5,
+        6.0,
+        0.3
+      ],
+      "torque_nm": 0.004721966330882388,
+      "ion_slip_rad_s": 19609031.269999806,
+      "slip_heat_w": 92593.185438159,
+      "neutral_work_w": 0.0,
+      "ion_work_w": 92593.185438159,
+      "mechanical_residual": 0.0,
+      "conditional_external_minimum_w": 92594.18069415657,
+      "minimum_to_ohmic_ratio": 93035.54152793455,
+      "slip_rim_speed_over_c": 0.007849042527947707,
+      "subluminal_slip": true,
+      "rotating_identity_residual": 1.5709158313995704e-16
+    },
+    {
+      "case": [
+        64.0,
+        0.5,
+        0.5,
+        6.0,
+        1.0
+      ],
+      "torque_nm": 0.004721966330882388,
+      "ion_slip_rad_s": 73178791.69446523,
+      "slip_heat_w": 345547.79051592055,
+      "neutral_work_w": 0.0,
+      "ion_work_w": 345547.79051592055,
+      "mechanical_residual": 0.0,
+      "conditional_external_minimum_w": 345548.78577191813,
+      "minimum_to_ohmic_ratio": 347195.88388387195,
+      "slip_rim_speed_over_c": 0.029291780927110007,
+      "subluminal_slip": true,
+      "rotating_identity_residual": 0.0
+    },
+    {
+      "case": [
+        64.0,
+        0.5,
+        0.5,
+        7.0,
+        0.3
+      ],
+      "torque_nm": 0.004721966330882388,
+      "ion_slip_rad_s": 15532944.892553234,
+      "slip_heat_w": 73346.04280208792,
+      "neutral_work_w": 0.0,
+      "ion_work_w": 73346.04280208792,
+      "mechanical_residual": 0.0,
+      "conditional_external_minimum_w": 73347.0380580855,
+      "minimum_to_ohmic_ratio": 73696.6551682513,
+      "slip_rim_speed_over_c": 0.006217479250616732,
+      "subluminal_slip": true,
+      "rotating_identity_residual": 0.0
+    },
+    {
+      "case": [
+        64.0,
+        0.5,
+        0.5,
+        7.0,
+        1.0
+      ],
+      "torque_nm": 0.004721966330882388,
+      "ion_slip_rad_s": 57920854.1603757,
+      "slip_heat_w": 273500.3232012431,
+      "neutral_work_w": 0.0,
+      "ion_work_w": 273500.3232012431,
+      "mechanical_residual": 0.0,
+      "conditional_external_minimum_w": 273501.3184572407,
+      "minimum_to_ohmic_ratio": 274804.994012753,
+      "slip_rim_speed_over_c": 0.02318438077333181,
+      "subluminal_slip": true,
+      "rotating_identity_residual": 0.0
+    },
+    {
+      "case": [
+        64.0,
+        0.5,
+        1.0,
+        6.0,
+        1.0
+      ],
+      "torque_nm": 0.004721966330882388,
+      "ion_slip_rad_s": 68414989.26511873,
+      "slip_heat_w": 323053.2758375706,
+      "neutral_work_w": 0.0,
+      "ion_work_w": 323053.27583757066,
+      "mechanical_residual": 1.8017975754170618e-16,
+      "conditional_external_minimum_w": 323054.2710935682,
+      "minimum_to_ohmic_ratio": 324594.14650881,
+      "slip_rim_speed_over_c": 0.027384940790652738,
+      "subluminal_slip": true,
+      "rotating_identity_residual": 1.8015737446894047e-16
+    },
+    {
+      "case": [
+        64.0,
+        0.5,
+        1.0,
+        7.0,
+        1.0
+      ],
+      "torque_nm": 0.004721966330882388,
+      "ion_slip_rad_s": 54177248.69207615,
+      "slip_heat_w": 255823.14422382542,
+      "neutral_work_w": 0.0,
+      "ion_work_w": 255823.14422382542,
+      "mechanical_residual": 0.0,
+      "conditional_external_minimum_w": 255824.139479823,
+      "minimum_to_ohmic_ratio": 257043.55472444076,
+      "slip_rim_speed_over_c": 0.021685901928357173,
+      "subluminal_slip": true,
+      "rotating_identity_residual": 0.0
+    },
+    {
+      "case": [
+        64.0,
+        0.5,
+        2.0,
+        6.0,
+        1.0
+      ],
+      "torque_nm": 0.004721966330882388,
+      "ion_slip_rad_s": 64354437.02034182,
+      "slip_heat_w": 303879.48485294514,
+      "neutral_work_w": 0.0,
+      "ion_work_w": 303879.48485294514,
+      "mechanical_residual": 0.0,
+      "conditional_external_minimum_w": 303880.4801089427,
+      "minimum_to_ohmic_ratio": 305328.9614396728,
+      "slip_rim_speed_over_c": 0.025759595468012136,
+      "subluminal_slip": true,
+      "rotating_identity_residual": 1.91523208055462e-16
+    },
+    {
+      "case": [
+        64.0,
+        0.5,
+        2.0,
+        7.0,
+        1.0
+      ],
+      "torque_nm": 0.004721966330882388,
+      "ion_slip_rad_s": 50982204.797678486,
+      "slip_heat_w": 240736.25452878833,
+      "neutral_work_w": 0.0,
+      "ion_work_w": 240736.25452878833,
+      "mechanical_residual": 0.0,
+      "conditional_external_minimum_w": 240737.2497847859,
+      "minimum_to_ohmic_ratio": 241884.75163090497,
+      "slip_rim_speed_over_c": 0.020406999617453413,
+      "subluminal_slip": true,
+      "rotating_identity_residual": 0.0
+    },
+    {
+      "case": [
+        64.0,
+        1.0,
+        0.5,
+        6.0,
+        0.3
+      ],
+      "torque_nm": 0.004721966330882388,
+      "ion_slip_rad_s": 39218062.53999961,
+      "slip_heat_w": 185186.370876318,
+      "neutral_work_w": 0.0,
+      "ion_work_w": 185186.370876318,
+      "mechanical_residual": 0.0,
+      "conditional_external_minimum_w": 185186.86850431678,
+      "minimum_to_ohmic_ratio": 372139.1661117382,
+      "slip_rim_speed_over_c": 0.015698085055895414,
+      "subluminal_slip": true,
+      "rotating_identity_residual": 1.5712562329974233e-16
+    },
+    {
+      "case": [
+        64.0,
+        1.0,
+        0.5,
+        6.0,
+        1.0
+      ],
+      "torque_nm": 0.004721966330882388,
+      "ion_slip_rad_s": 146357583.3889304,
+      "slip_heat_w": 691095.5810318409,
+      "neutral_work_w": 0.0,
+      "ion_work_w": 691095.5810318408,
+      "mechanical_residual": 1.6845039242346307e-16,
+      "conditional_external_minimum_w": 691096.0786598397,
+      "minimum_to_ohmic_ratio": 1388780.5355354873,
+      "slip_rim_speed_over_c": 0.05858356185421999,
+      "subluminal_slip": true,
+      "rotating_identity_residual": 0.0
+    },
+    {
+      "case": [
+        64.0,
+        1.0,
+        0.5,
+        7.0,
+        0.3
+      ],
+      "torque_nm": 0.004721966330882388,
+      "ion_slip_rad_s": 31065889.785106465,
+      "slip_heat_w": 146692.08560417584,
+      "neutral_work_w": 0.0,
+      "ion_work_w": 146692.0856041758,
+      "mechanical_residual": 1.9840082262696532e-16,
+      "conditional_external_minimum_w": 146692.58323217463,
+      "minimum_to_ohmic_ratio": 294783.6206730052,
+      "slip_rim_speed_over_c": 0.012434958501233462,
+      "subluminal_slip": true,
+      "rotating_identity_residual": 1.983465526315128e-16
+    },
+    {
+      "case": [
+        64.0,
+        1.0,
+        0.5,
+        7.0,
+        1.0
+      ],
+      "torque_nm": 0.004721966330882388,
+      "ion_slip_rad_s": 115841708.32075141,
+      "slip_heat_w": 547000.6464024864,
+      "neutral_work_w": 0.0,
+      "ion_work_w": 547000.6464024863,
+      "mechanical_residual": 2.1282483410682429e-16,
+      "conditional_external_minimum_w": 547001.1440304852,
+      "minimum_to_ohmic_ratio": 1099216.9760510123,
+      "slip_rim_speed_over_c": 0.046368761546663625,
+      "subluminal_slip": true,
+      "rotating_identity_residual": 0.0
+    },
+    {
+      "case": [
+        64.0,
+        1.0,
+        1.0,
+        6.0,
+        1.0
+      ],
+      "torque_nm": 0.004721966330882388,
+      "ion_slip_rad_s": 136829978.53023747,
+      "slip_heat_w": 646106.5516751412,
+      "neutral_work_w": 0.0,
+      "ion_work_w": 646106.5516751413,
+      "mechanical_residual": 1.8017975754170618e-16,
+      "conditional_external_minimum_w": 646107.04930314,
+      "minimum_to_ohmic_ratio": 1298373.58603524,
+      "slip_rim_speed_over_c": 0.054769881581305475,
+      "subluminal_slip": true,
+      "rotating_identity_residual": 1.801685653101383e-16
+    },
+    {
+      "case": [
+        64.0,
+        1.0,
+        1.0,
+        7.0,
+        1.0
+      ],
+      "torque_nm": 0.004721966330882388,
+      "ion_slip_rad_s": 108354497.3841523,
+      "slip_heat_w": 511646.28844765085,
+      "neutral_work_w": 0.0,
+      "ion_work_w": 511646.28844765085,
+      "mechanical_residual": 0.0,
+      "conditional_external_minimum_w": 511646.78607564967,
+      "minimum_to_ohmic_ratio": 1028171.218897763,
+      "slip_rim_speed_over_c": 0.043371803856714346,
+      "subluminal_slip": true,
+      "rotating_identity_residual": 1.1375650799237033e-16
+    },
+    {
+      "case": [
+        64.0,
+        1.0,
+        2.0,
+        6.0,
+        1.0
+      ],
+      "torque_nm": 0.004721966330882388,
+      "ion_slip_rad_s": 128708874.04068363,
+      "slip_heat_w": 607758.9697058903,
+      "neutral_work_w": 0.0,
+      "ion_work_w": 607758.9697058903,
+      "mechanical_residual": 0.0,
+      "conditional_external_minimum_w": 607759.4673338891,
+      "minimum_to_ohmic_ratio": 1221312.8457586912,
+      "slip_rim_speed_over_c": 0.051519190936024264,
+      "subluminal_slip": true,
+      "rotating_identity_residual": 0.0
+    },
+    {
+      "case": [
+        64.0,
+        1.0,
+        2.0,
+        7.0,
+        1.0
+      ],
+      "torque_nm": 0.004721966330882388,
+      "ion_slip_rad_s": 101964409.595357,
+      "slip_heat_w": 481472.5090575768,
+      "neutral_work_w": 0.0,
+      "ion_work_w": 481472.5090575768,
+      "mechanical_residual": 0.0,
+      "conditional_external_minimum_w": 481473.00668557564,
+      "minimum_to_ohmic_ratio": 967536.0065236202,
+      "slip_rim_speed_over_c": 0.040813999234906834,
+      "subluminal_slip": true,
+      "rotating_identity_residual": 0.0
+    },
+    {
+      "case": [
+        64.0,
+        2.0,
+        0.5,
+        6.0,
+        0.3
+      ],
+      "torque_nm": 0.004721966330882388,
+      "ion_slip_rad_s": 78436125.07999921,
+      "slip_heat_w": 370372.7417526359,
+      "neutral_work_w": 0.0,
+      "ion_work_w": 370372.74175263586,
+      "mechanical_residual": 1.5715967821504279e-16,
+      "conditional_external_minimum_w": 370372.99056663533,
+      "minimum_to_ohmic_ratio": 1488553.6644469525,
+      "slip_rim_speed_over_c": 0.03139617011179082,
+      "subluminal_slip": true,
+      "rotating_identity_residual": 0.0
+    },
+    {
+      "case": [
+        64.0,
+        2.0,
+        0.5,
+        6.0,
+        1.0
+      ],
+      "torque_nm": 0.004721966330882388,
+      "ion_slip_rad_s": 292715166.7778608,
+      "slip_heat_w": 1382191.1620636818,
+      "neutral_work_w": 0.0,
+      "ion_work_w": 1382191.1620636815,
+      "mechanical_residual": 1.6845039242346307e-16,
+      "conditional_external_minimum_w": 1382191.410877681,
+      "minimum_to_ohmic_ratio": 5555119.142141949,
+      "slip_rim_speed_over_c": 0.11716712370843999,
+      "subluminal_slip": true,
+      "rotating_identity_residual": 1.6844550102417392e-16
+    },
+    {
+      "case": [
+        64.0,
+        2.0,
+        0.5,
+        7.0,
+        0.3
+      ],
+      "torque_nm": 0.004721966330882388,
+      "ion_slip_rad_s": 62131779.57021294,
+      "slip_heat_w": 293384.1712083517,
+      "neutral_work_w": 0.0,
+      "ion_work_w": 293384.1712083517,
+      "mechanical_residual": 0.0,
+      "conditional_external_minimum_w": 293384.4200223511,
+      "minimum_to_ohmic_ratio": 1179131.4826920207,
+      "slip_rim_speed_over_c": 0.024869917002466928,
+      "subluminal_slip": true,
+      "rotating_identity_residual": 0.0
+    },
+    {
+      "case": [
+        64.0,
+        2.0,
+        0.5,
+        7.0,
+        1.0
+      ],
+      "torque_nm": 0.004721966330882388,
+      "ion_slip_rad_s": 231683416.64150286,
+      "slip_heat_w": 1094001.2928049727,
+      "neutral_work_w": 0.0,
+      "ion_work_w": 1094001.2928049727,
+      "mechanical_residual": 0.0,
+      "conditional_external_minimum_w": 1094001.541618972,
+      "minimum_to_ohmic_ratio": 4396864.904204049,
+      "slip_rim_speed_over_c": 0.09273752309332726,
+      "subluminal_slip": true,
+      "rotating_identity_residual": 0.0
+    },
+    {
+      "case": [
+        64.0,
+        2.0,
+        1.0,
+        6.0,
+        1.0
+      ],
+      "torque_nm": 0.004721966330882388,
+      "ion_slip_rad_s": 273659957.06047493,
+      "slip_heat_w": 1292213.1033502824,
+      "neutral_work_w": 0.0,
+      "ion_work_w": 1292213.1033502826,
+      "mechanical_residual": 1.8017975754170618e-16,
+      "conditional_external_minimum_w": 1292213.3521642818,
+      "minimum_to_ohmic_ratio": 5193491.34414096,
+      "slip_rim_speed_over_c": 0.10953976316261095,
+      "subluminal_slip": true,
+      "rotating_identity_residual": 0.0
+    },
+    {
+      "case": [
+        64.0,
+        2.0,
+        1.0,
+        7.0,
+        1.0
+      ],
+      "torque_nm": 0.004721966330882388,
+      "ion_slip_rad_s": 216708994.7683046,
+      "slip_heat_w": 1023292.5768953017,
+      "neutral_work_w": 0.0,
+      "ion_work_w": 1023292.5768953017,
+      "mechanical_residual": 0.0,
+      "conditional_external_minimum_w": 1023292.825709301,
+      "minimum_to_ohmic_ratio": 4112681.875591052,
+      "slip_rim_speed_over_c": 0.08674360771342869,
+      "subluminal_slip": true,
+      "rotating_identity_residual": 1.137609697010061e-16
+    },
+    {
+      "case": [
+        64.0,
+        2.0,
+        2.0,
+        6.0,
+        1.0
+      ],
+      "torque_nm": 0.004721966330882388,
+      "ion_slip_rad_s": 257417748.08136725,
+      "slip_heat_w": 1215517.9394117806,
+      "neutral_work_w": 0.0,
+      "ion_work_w": 1215517.9394117806,
+      "mechanical_residual": 0.0,
+      "conditional_external_minimum_w": 1215518.18822578,
+      "minimum_to_ohmic_ratio": 4885248.383034765,
+      "slip_rim_speed_over_c": 0.10303838187204853,
+      "subluminal_slip": true,
+      "rotating_identity_residual": 1.9154217986522043e-16
+    },
+    {
+      "case": [
+        64.0,
+        2.0,
+        2.0,
+        7.0,
+        1.0
+      ],
+      "torque_nm": 0.004721966330882388,
+      "ion_slip_rad_s": 203928819.190714,
+      "slip_heat_w": 962945.0181151535,
+      "neutral_work_w": 0.0,
+      "ion_work_w": 962945.0181151537,
+      "mechanical_residual": 1.2089508708898404e-16,
+      "conditional_external_minimum_w": 962945.2669291529,
+      "minimum_to_ohmic_ratio": 3870141.0260944804,
+      "slip_rim_speed_over_c": 0.08162799846981367,
+      "subluminal_slip": true,
+      "rotating_identity_residual": 1.208900482454593e-16
+    }
+  ],
+  "qualified": false,
+  "app_integration_allowed": false,
+  "sha256": {
+    "scientific/electron-applicability/stationary_power_ports.py": "697aadb45d0aa5c59c3d032142f2646b1111719d0089ba0894ca860562a9f535",
+    "output/graduate-stationary-compatibility-20261130/run.json": "bd976f16628fb4cc83c80ad2fbbacc73043f01a17124f853d17123dde814a2a7",
+    "output/graduate-stationary-compatibility-20261130/audit.json": "28ecb0931b73404828ba31a4425c002744909ebfa38186a082663ef7c21271e9",
+    "docs/requirements/studies/S-01-STATIONARY-POWER-PORTS.md": "e7fa00601074518c201cdf169e0f50af3c9b058d352aeaa5569bbf0f10a3a814"
+  }
+}

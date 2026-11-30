@@ -1,0 +1,17 @@
+{
+  "status": "RUN_COMPLETE",
+  "source_revision": "95b1075b1702f3055ad922f30e0fadd4968b5616",
+  "sha256": {
+    "scientific/electron-applicability/stationary_compatibility.rs": "ee2b6788e044f8ce79a5443aa916aabacc59ccf3de6eea957ac1d3507786f4da",
+    "scientific/electron-applicability/lithium_rates.rs": "117fd54f90f28391d28d739f80f25ba1f871afa5d7e3479a6431817adbf7c9da",
+    "scientific/electron-applicability/lithium_ionization.rs": "c779d416cbea7d0ecd80a598f0778ab7d6f792637cde36ef91a349560fcdfe19",
+    "scientific/electron-applicability/run_stationary_compatibility.py": "3eebff39cff930cc8ff0adee8487600757d94e070fc853387ef483218533b00d",
+    "scientific/electron-applicability/audit_stationary_compatibility.py": "f34e194bd72ea8e49813eadc06cb260dfd312ec0caf4e6b9cca6ffa1a3795114",
+    "docs/requirements/studies/S-01-STATIONARY-COMPATIBILITY.md": "11f100bcfa52752b78addce8e015b2ecd0e37c6c7eaca03729131e134de73b1e",
+    "output/graduate-stationary-compatibility-20261130/stationary-compatibility": "e971669d6f26218c722646e4a24e87898436b174526254f1c7214cbeedb5ba61",
+    "output/graduate-stationary-compatibility-20261130/results.csv": "3f41de5a073ee9c37493c9b09a62c395f5d7e08e2368732f1650b242391a7d47"
+  },
+  "returncode": 0,
+  "elapsed_s": 1.2890326250344515,
+  "child_peak_rss_platform_units": 112852992
+}
