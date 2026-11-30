@@ -99,3 +99,13 @@ source identities, both prior summaries, the executable, and runner.
 See [the exact replay summary](reuse-summary.json). This qualifies the bounded
 algorithm change against the retained solved outputs. It does not resolve the
 nine spatial failures. The paired dense/direct benchmark remains active.
+
+## Completed paired full-solver timing
+
+All 28 timed calls pass balance and agreement. Verification checks 85 raw
+manifest entries, both executables, the runner, and both baseline summaries.
+See [all paired samples](direct-paired-summary.json). Median dense/direct
+time ratios are 1.448 at tau 1.0, 1.528 at tau 100000.0.
+These measure the original direct candidate before frequency-node reuse.
+Concurrent scientific work was present; the result is local performance
+evidence. It does not establish a speed ratio for the newer reuse candidate.
