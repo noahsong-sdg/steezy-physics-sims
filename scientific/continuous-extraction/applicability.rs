@@ -4,7 +4,7 @@ const KB:f64=1.380649e-23;
 const MASS:f64=(0.0759*6.0+0.9241*7.0)*1.66053906892e-27;
 const R:f64=0.12;
 const LENGTH:f64=0.8;
-fn vapor_pressure(t:f64)->Option<f64> {
+pub(crate) fn vapor_pressure(t:f64)->Option<f64> {
     if t.is_finite()&&(298.14..=1599.99).contains(&t) {
         Some(1e5*10.0_f64.powf(4.98831-7918.984/(t-9.52)))
     }else{None}

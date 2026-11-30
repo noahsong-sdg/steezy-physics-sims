@@ -134,3 +134,7 @@ The [surface thermal reference](../reviews/graduate-surface-thermal-20261130/REA
 All 864 conditional rows pass independent continuous total-energy integration, time refinement, and declared numerical gates.
 Particle inventories and angular speed match the preceding reference exactly.
 Synthetic temperature-independent rates, local wall moments, physical applicability, measurements, and human review remain open.
+
+The [bulk evaporation calculation comparison](../reviews/graduate-evaporation-reference-20261130/README.md) verifies the NIST-based Rust formula independently.
+It retains areal-rate differences and an annual arithmetic inconsistency in a published calculation.
+This is not a matched experimental validation. Physical surface coefficients and device admission remain open.
