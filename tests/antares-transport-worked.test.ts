@@ -27,11 +27,13 @@ test('selected calculation refreshes and hides stale terms during failed downloa
  };
  try{
   await mountTransportLesson();
+  const plotPanel=dom.window.document.createElement('aside');dom.window.document.body.append(plotPanel);
+  for(const id of ['transport-profile','transport-energy','transport-status','transport-parameters'])plotPanel.append(dom.window.document.getElementById(id)!);
   const select=dom.window.document.querySelector<HTMLSelectElement>('#transport-select')!;
   const terms=dom.window.document.querySelector('#transport-worked-terms')!;
   assert.match(terms.textContent!,/4\.562/);
   const change=async(value:string)=>{select.value=value;select.dispatchEvent(new dom.window.Event('change'));await new Promise(resolve=>setImmediate(resolve));};
-  await change('l12vacancy1920');assert.match(terms.textContent!,/4\.386/);
+  await change('l12vacancy1920');assert.match(terms.textContent!,/4\.386/);assert.ok(plotPanel.querySelector('#transport-profile .curve'));assert.match(plotPanel.querySelector('#transport-parameters')!.textContent!,/863 atoms/);
   await change('l24extended');assert.match(terms.textContent!,/Mean κ/);assert.doesNotMatch(terms.textContent!,/Mean κ = \(κ1 \+ κ2\)\/2 = 4\.386/);
   fail=true;
   select.value='l12';select.dispatchEvent(new dom.window.Event('change'));

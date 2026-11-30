@@ -1,66 +1,25 @@
 import {openAntaresComponent} from './antares-course.js';
 import {selectTransportRecord} from './antares-record-ready.js';
 import {test,expect} from '@playwright/test';
-test('Antares components, comparison and scale views remain connected',async({page})=>{
- const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
- await page.goto('/antares.html');
- await expect(page.locator('#graphics-status')).toHaveText('Drag to orbit · select a component');
- await page.getByRole('button',{name:'Keep this case',exact:true}).click();
- await page.locator('#lesson-input').fill('100');await page.locator('#lesson-input').dispatchEvent('input');
- await expect(page.locator('#lesson-result')).toHaveText('0.1');
- await expect(page.locator('#comparison')).toContainText('Kept: 50');
+test('reactor components and retained cases remain connected',async({page})=>{
+ const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));await page.goto('/antares-reactor.html');
+ await page.locator('#save-case').click();await page.locator('#lesson-input').fill('100');await expect(page.locator('#lesson-result')).toHaveText('0.1');await expect(page.locator('#comparison')).toContainText('Kept: 50');
  for(const id of ['core','drums','pipes','exchanger','cycle','power','shield'])await openAntaresComponent(page,id);
- await expect(page.locator('#onboarding-current')).toContainText('7 / 11');
- await expect(page.locator('#components')).toHaveCount(0);
- await page.locator('#view-selected-layer').click();
- await expect(page.locator('#cutaway')).toBeDisabled();
- await expect(page.locator('#scale-note')).toContainText('Generic TRISO cutaway');
- await expect(page.locator('#lesson-title')).toHaveText('Graphite core and TRISO fuel');
- await page.locator('.visual').screenshot({path:`output/antares/particle-${test.info().project.name}.png`});
- await page.getByRole('button',{name:'Return to reactor',exact:true}).click();
- await expect(page.locator('#cutaway')).toBeEnabled();
- await page.locator('#exploded').check();await page.locator('#cutaway').uncheck();
- await page.getByRole('button',{name:'Reset view',exact:true}).click();
- await page.locator('#antares-scene').focus();await page.keyboard.press('ArrowLeft');
- await page.locator('.visual').screenshot({path:`output/antares/assembly-${test.info().project.name}.png`});
- expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
- expect(errors).toEqual([]);
+ await page.locator('#exploded').check();await page.locator('#cutaway').uncheck();await page.locator('#home').click();await page.locator('#antares-scene').focus();await page.keyboard.press('ArrowLeft');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);expect(errors).toEqual([]);
 });
-
-test('guided learning, explanatory playback, and layer inspection stay synchronized',async({page})=>{
- const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
- await page.goto('/antares.html');
- await page.locator('#onboarding-next').click();
- await expect(page.locator('#lesson-title')).toHaveText('Reactivity control drums');
- await page.locator('#flow-position').fill('0.5');await page.locator('#flow-position').dispatchEvent('input');
- await expect(page.locator('#flow-title')).toHaveText('3 / Heat the nitrogen');
- await expect(page.locator('#lesson-title')).toHaveText('Primary heat exchanger');
- await page.getByRole('button',{name:'Play explanation',exact:true}).click();
- await expect(page.locator('#flow-play')).toHaveAttribute('aria-pressed','true');
- await expect.poll(async()=>Number(await page.locator('#flow-position').inputValue())).toBeGreaterThan(.5);
- await page.getByRole('button',{name:'Pause explanation',exact:true}).click();
- const paused=await page.locator('#flow-position').inputValue();
- await page.getByRole('button',{name:'Silicon carbide',exact:true}).click();
- await expect(page.locator('#antares-scene')).toHaveAttribute('aria-label',/^Generic TRISO fuel particle/);
- await expect(page.locator('#layer-title')).toHaveText('Silicon carbide');
- await expect(page.locator('#flow-play')).toBeDisabled();
- await page.getByRole('button',{name:'Porous carbon buffer',exact:true}).click();
- await expect(page.locator('#layer-purpose')).toContainText('fuel expansion');
- await openAntaresComponent(page,'pipes');
- await expect(page.locator('#antares-scene')).toHaveAttribute('aria-label',/^Illustrative 3D reactor/);
- await expect(page.locator('#flow-play')).toBeEnabled();
- await expect(page.locator('#flow-position')).toHaveValue(paused);
- await expect(page.locator('[data-label="pipes"]')).toBeVisible();
- await page.locator('.visual').screenshot({path:`output/antares/learning-${test.info().project.name}.png`});
- expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
- expect(errors).toEqual([]);
+test('explanatory playback selects the corresponding component and pauses',async({page})=>{
+ await page.goto('/antares-reactor.html');await openAntaresComponent(page,'drums');
+ await page.locator('#flow-position').fill('0.5');await expect(page.locator('#flow-title')).toHaveText('Heat the nitrogen');await expect(page.locator('#reactor-component')).toHaveValue('exchanger');
+ await page.locator('#flow-play').click();await expect.poll(async()=>Number(await page.locator('#flow-position').inputValue())).toBeGreaterThan(.5);
+ await page.locator('#flow-play').click();const paused=await page.locator('#flow-position').inputValue();await openAntaresComponent(page,'pipes');await expect(page.locator('#flow-position')).toHaveValue(paused);
 });
 
 test('recorded atomic snapshots expose the failed numerical screen and remain inspectable',async({page})=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  const response=await page.request.get('/data/antares-sic-pilot.json');
  expect(response.ok()).toBe(true);expect((await response.json()).kind).toBe('sic-stability-pilot-v1');
- await page.goto('/antares.html');
+ await page.goto('/antares-materials.html');
  await expect(page.locator('#open-atoms')).toBeEnabled();
  await page.locator('#open-atoms').click();
  await expect(page.locator('#scale-note')).toContainText('Recorded SiC positions');
@@ -74,8 +33,8 @@ test('recorded atomic snapshots expose the failed numerical screen and remain in
  await page.locator('#atomic-play').click();
  await page.locator('#open-atoms').click();
  await page.locator('.visual').screenshot({path:`output/antares/atoms-${test.info().project.name}.png`});
- await page.locator('#assembly').click();
- await expect(page.locator('#flow-play')).toBeEnabled();
+ await page.locator('[data-layer="sic"]').click();
+ await expect(page.locator('#antares-scene')).toHaveAttribute('aria-label',/^Generic TRISO/);
  await expect(page.locator('#atomic-play')).toHaveAttribute('aria-pressed','false');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  expect(errors).toEqual([]);
@@ -83,7 +42,7 @@ test('recorded atomic snapshots expose the failed numerical screen and remain in
 
 test('accelerator foundations connect charge state, teaching plots, and source limits',async({page})=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
- await page.goto('/antares.html');
+ await page.goto('/antares-accelerator.html');
  await page.locator('#accelerator-input').fill('2');await page.locator('#accelerator-input').dispatchEvent('input');
  await expect(page.locator('#accelerator-result')).toHaveText('2');
  await page.locator('#accelerator-neutral').check();
@@ -103,7 +62,7 @@ test('accelerator foundations connect charge state, teaching plots, and source l
 
 test('atomic playback advances and pauses while render callbacks are stopped',async({page})=>{
  await page.addInitScript(()=>{window.requestAnimationFrame=()=>0;});
- await page.goto('/antares.html');
+ await page.goto('/antares-materials.html');
  await expect(page.locator('#open-atoms')).toBeEnabled();
  await page.locator('#open-atoms').click();
  await page.locator('#atomic-play').click();
@@ -118,11 +77,11 @@ test('transport profiles expose failed screens and preserve the atom-view contex
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  const response=await page.request.get('/data/antares-sic-transport.json');expect(response.ok()).toBe(true);
  expect((await response.json()).kind).toBe('sic-transport-pilot-v1');
- await page.goto('/antares.html');
+ await page.goto('/antares-materials.html');
  await expect(page.locator('#transport-status')).toContainText('transport screens failed');
- const sections=await page.locator('main > section').evaluateAll(nodes=>nodes.map(node=>node.className));
- expect(sections.indexOf('accelerator-intro')).toBeLessThan(sections.indexOf('material-path'));
- expect(sections.indexOf('material-path')).toBeLessThan(sections.indexOf('transport-lesson'));
+ const sections=await page.locator('.study-reading > *').evaluateAll(nodes=>nodes.map(node=>node.id));
+ expect(sections.indexOf('material-foundations')).toBeLessThan(sections.indexOf('transport-lesson'));
+ await expect(page.locator('.study-plots #transport-profile')).toBeVisible();
  await expect(page.locator('#transport-verdict')).toContainText('4 declared screens failed');
  await expect(page.locator('#transport-failures li')).toHaveCount(4);
  await expect(page.locator('#transport-time')).toContainText('Full average');
@@ -181,7 +140,7 @@ test('transport profiles expose failed screens and preserve the atom-view contex
 
 test('a missing selected transport record cannot leave another cell result visible',async({page})=>{
  await page.route('**/data/antares-sic-transport-l24.json',route=>route.fulfill({status:404,body:'Missing record'}));
- await page.goto('/antares.html');
+ await page.goto('/antares-materials.html');
  await expect(page.locator('#transport-verdict')).toContainText('4 declared screens failed');
  await page.locator('#transport-select').selectOption('l24');
  await expect(page.locator('#transport-status')).toContainText('selected transport record could not be loaded');
@@ -198,7 +157,7 @@ test('a vacancy record cannot inherit perfect-crystal labels or leave the prior 
   data.parameters.vacancy={species:'C',count:1,original_lattice_sites:1728};
   await route.fulfill({response,json:data});
  });
- await page.goto('/antares.html');
+ await page.goto('/antares-materials.html');
  await expect(page.locator('#transport-record')).toBeVisible();
  await page.locator('#transport-select').selectOption('l24');
  await expect(page.locator('#transport-status')).toContainText('No transport result is shown.');
@@ -216,7 +175,7 @@ test('transport reservoir bands use the recorded physical width',async({page})=>
  fixture.parameters.reservoir_width_A=2;
  const expectedWidth=410*2/fixture.parameters.box_lengths_A[2];
  await page.route('**/data/antares-sic-transport.json',route=>route.fulfill({json:fixture}));
- await page.goto('/antares.html');
+ await page.goto('/antares-materials.html');
  await expect(page.locator('#transport-record')).toBeVisible();
  for(const slab of ['.hot-slab','.cold-slab']){
   expect(Number(await page.locator(`#transport-profile ${slab}`).getAttribute('width'))).toBeCloseTo(expectedWidth,10);
@@ -225,7 +184,7 @@ test('transport reservoir bands use the recorded physical width',async({page})=>
 
 test('prepared numerical records switch together with snapshots, plots, and downloads',async({page})=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
- await page.goto('/antares.html');await expect(page.locator('#open-atoms')).toBeEnabled();
+ await page.goto('/antares-materials.html');await expect(page.locator('#open-atoms')).toBeEnabled();
  await page.locator('#open-atoms').click();
  for(const [record,step,file] of [['prepared075','0.075','0075'],['prepared0375','0.0375','00375']]){
   await page.locator(`[data-atomic-record="${record}"]`).click();
@@ -250,7 +209,7 @@ test('prepared numerical records switch together with snapshots, plots, and down
 
 test('static vacancy lesson shows actual configurations and keeps transport claims separate',async({page})=>{
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
- await page.goto('/antares.html');
+ await page.goto('/antares-materials.html');
  await expect(page.locator('#vacancy-status')).toContainText('1000 atoms');
  await expect(page.locator('#vacancy-checks')).toContainText('8 of 8');
  await page.locator('#vacancy-state').selectOption('initial');
@@ -281,7 +240,7 @@ test('static vacancy lesson shows actual configurations and keeps transport clai
 
 test('missing static vacancy data leaves the result unavailable',async({page})=>{
  await page.route('**/data/antares-sic-vacancies.json',route=>route.fulfill({status:404,body:'missing'}));
- await page.goto('/antares.html');
+ await page.goto('/antares-materials.html');
  await expect(page.locator('#vacancy-status')).toContainText('No vacancy result is shown');
  await expect(page.locator('#vacancy-species')).toBeDisabled();
  await expect(page.locator('#vacancy-state')).toBeDisabled();
@@ -291,7 +250,7 @@ test('missing static vacancy data leaves the result unavailable',async({page})=>
 
 test('transport length and bath-width controls retain failed physical screens',async({page})=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
- await page.goto('/antares.html');
+ await page.goto('/antares-materials.html');
  await selectTransportRecord(page,'l24fixed','antares-sic-transport-l24-fixed-width.json');
  await expect(page.locator('#transport-parameters')).toContainText('1728 atoms');
  await expect(page.locator('#transport-parameters')).toContainText('4.424 Å initial reservoir width');
@@ -318,7 +277,7 @@ test('transport length and bath-width controls retain failed physical screens',a
 
 test('transport second-seed repeat retains failures and reveals shared bath initialization',async({page})=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
- await page.goto('/antares.html');
+ await page.goto('/antares-materials.html');
  await selectTransportRecord(page,'l12long','antares-sic-transport-l12-long.json');
  await expect(page.locator('#transport-seeds')).toHaveText('Executed random seeds: initial velocity 829173; hot bath 829174; cold bath 829175.');
  await page.locator('#transport-average').uncheck();
@@ -343,7 +302,7 @@ test('transport second-seed repeat retains failures and reveals shared bath init
 
 test('transport damping control preserves failed sampling and paired comparison limits',async({page})=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
- await page.goto('/antares.html');
+ await page.goto('/antares-materials.html');
  await selectTransportRecord(page,'l12damping','antares-sic-transport-l12-damping02.json');
  await expect(page.locator('#transport-parameters')).toContainText('0.2 ps reservoir damping');
  await expect(page.locator('#transport-verdict')).toContainText('2 declared screens failed');
@@ -364,7 +323,7 @@ test('transport damping control preserves failed sampling and paired comparison 
 
 test('transport disjoint-seed repeat retains failures despite stable halves',async({page})=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
- await page.goto('/antares.html');
+ await page.goto('/antares-materials.html');
  await selectTransportRecord(page,'l12disjoint','antares-sic-transport-l12-seed929173.json');
  await expect(page.locator('#transport-seeds')).toHaveText('Executed random seeds: initial velocity 929173; hot bath 929174; cold bath 929175.');
  await expect(page.locator('#transport-verdict')).toContainText('3 declared screens failed');
@@ -381,7 +340,7 @@ test('transport disjoint-seed repeat retains failures despite stable halves',asy
 
 test('transport fixed-width L48 retains sampling failures and the physical reservoir bands',async({page})=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
- await page.goto('/antares.html');
+ await page.goto('/antares-materials.html');
  await selectTransportRecord(page,'l48fixed','antares-sic-transport-l48-fixed-width.json');
  await expect(page.locator('#transport-parameters')).toContainText('3456 atoms');
  await expect(page.locator('#transport-parameters')).toContainText('4.424 Å initial reservoir width');
@@ -400,7 +359,7 @@ test('transport fixed-width L48 retains sampling failures and the physical reser
 
 test('transport temperature-difference control separates targets from measured response',async({page})=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
- await page.goto('/antares.html');
+ await page.goto('/antares-materials.html');
  await selectTransportRecord(page,'l12gradient','antares-sic-transport-l12-delta100.json');
  await expect(page.locator('#transport-parameters')).toContainText('reservoirs at 1550 and 1450 K');
  await expect(page.locator('#transport-failures li')).toHaveText(['Agreement between the two heat paths','Linear temperature profiles','Block sampling','Agreement between measurement halves']);
@@ -417,7 +376,7 @@ test('transport temperature-difference control separates targets from measured r
 
 test('transport wider transverse cell passes local screens while retaining material limits',async({page})=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
- await page.goto('/antares.html');
+ await page.goto('/antares-materials.html');
  await selectTransportRecord(page,'t4l12','antares-sic-transport-t4-l12.json');
  await expect(page.locator('#transport-parameters')).toContainText('1536 atoms');
  await expect(page.locator('#transport-status')).toHaveText('Completed pilot · local screens passed; bulk conductivity remains unverified');
@@ -450,7 +409,7 @@ test('transport wider transverse cell passes local screens while retaining mater
 
 test('transport extension exposes all 480 ps and preserves the failed shorter record',async({page})=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
- await page.goto('/antares.html');
+ await page.goto('/antares-materials.html');
  await selectTransportRecord(page,'l12extended','antares-sic-transport-l12-480ps.json');
  await expect(page.locator('#transport-status')).toHaveText('Completed pilot · local screens passed; bulk conductivity remains unverified');
  await expect(page.locator('#transport-diagnostic')).toContainText('4.151 W/(m K)');
@@ -484,7 +443,7 @@ test('transport extension exposes all 480 ps and preserves the failed shorter re
 
 
 test('complete bath controls show failed checks and retain full measurement plots',async({page})=>{
- await page.goto('/antares.html');
+ await page.goto('/antares-materials.html');
  for(const [key,failures,value,file] of [
   ['l12damping480',['Agreement between measurement halves'],'4.312','damping02'],
   ['l12gradient480',['Block sampling','Agreement between measurement halves'],'3.874','delta100'],
@@ -504,7 +463,7 @@ test('complete bath controls show failed checks and retain full measurement plot
 
 
 test('complete L24 record exposes all windows and preserves the failed shorter record',async({page})=>{
- await page.goto('/antares.html');
+ await page.goto('/antares-materials.html');
  await selectTransportRecord(page,'l24extended','antares-sic-transport-l24-fixed-width-480ps.json');
  await expect(page.locator('#transport-parameters')).toContainText('1728 atoms');
  await expect(page.locator('#transport-time')).toHaveText('Full average · 0–480 ps');
@@ -523,7 +482,7 @@ test('complete L24 record exposes all windows and preserves the failed shorter r
 
 
 test('complete L48 record exposes all windows and preserves failed shorter screens',async({page})=>{
- await page.goto('/antares.html');
+ await page.goto('/antares-materials.html');
  await selectTransportRecord(page,'l48extended','antares-sic-transport-l48-fixed-width-480ps.json');
  await expect(page.locator('#transport-parameters')).toContainText('3456 atoms');
  await expect(page.locator('#transport-time')).toHaveText('Full average · 0–480 ps');
@@ -544,7 +503,7 @@ test('complete L48 record exposes all windows and preserves failed shorter scree
 
 test('recorded transport atoms retain reference identity through playback and stability switching',async({page})=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
- await page.goto('/antares.html');
+ await page.goto('/antares-materials.html');
  await expect(page.locator('[data-atomic-record=transport]')).toBeEnabled();
  await selectTransportRecord(page,'l48extended','antares-sic-transport-l48-fixed-width-480ps.json');
  await page.locator('#transport-reference-atoms').click();
@@ -573,7 +532,7 @@ test('recorded transport atoms retain reference identity through playback and st
 
 test('an invalid transport atom record cannot receive the reference labels',async({page})=>{
  await page.route('**/data/antares-sic-transport-l12-480ps-atoms.json',route=>route.fulfill({json:{kind:'sic-stability-pilot-v1'}}));
- await page.goto('/antares.html');
+ await page.goto('/antares-materials.html');
  await expect(page.locator('#atomic-status')).toContainText('Stability screen failed');
  await page.locator('#open-atoms').click();
  await page.locator('[data-atomic-record=transport]').click();
@@ -586,7 +545,7 @@ test('an invalid transport atom record cannot receive the reference labels',asyn
 });
 
 test('material evidence distinguishes source sampling and transport methods',async({page})=>{
- await page.goto('/antares.html');
+ await page.goto('/antares-materials.html');
  const evidence=page.locator('#material-evidence');
  await evidence.locator('summary').click();
  await expect(evidence).toContainText('at least 9.6 ns per calculation');
@@ -598,7 +557,7 @@ test('material evidence distinguishes source sampling and transport methods',asy
 });
 
 test('transport context opens on request while measurement controls remain available',async({page})=>{
- await page.goto('/antares.html');
+ await page.goto('/antares-materials.html');
  const context=page.locator('#transport-context');
  await expect(context).not.toHaveAttribute('open');
  await expect(page.locator('#transport-average')).toBeVisible();
@@ -629,7 +588,7 @@ test('transport context opens on request while measurement controls remain avail
 });
 
 test('fit-region exploration changes the plotted bins without changing declared checks',async({page})=>{
- await page.goto('/antares.html');
+ await page.goto('/antares-materials.html');
  await selectTransportRecord(page,'l24extended','antares-sic-transport-l24-fixed-width-480ps.json');
  await page.getByText('Does the fitted region change the estimate?',{exact:true}).click();
  await expect(page.locator('#transport-fit-result')).toContainText('5.226 W/(m K)');
@@ -655,7 +614,7 @@ test('fit-region exploration changes the plotted bins without changing declared 
 
 test('completed disjoint-seed repeat exposes 480 ps and preserves its failed prefix',async({page})=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
- await page.goto('/antares.html');
+ await page.goto('/antares-materials.html');
  await selectTransportRecord(page,'l12disjoint480','antares-sic-transport-l12-480ps-seed929173.json');
  await expect(page.locator('#transport-status')).toHaveText('Completed pilot · local screens passed; bulk conductivity remains unverified');
  await expect(page.locator('#transport-seeds')).toHaveText('Executed random seeds: initial velocity 929173; hot bath 929174; cold bath 929175.');
@@ -681,7 +640,7 @@ test('completed disjoint-seed repeat exposes 480 ps and preserves its failed pre
 
 
 test('completed 1920 ps bath study exposes endpoints and preserves failed shorter controls',async({page})=>{
- await page.goto('/antares.html');
+ await page.goto('/antares-materials.html');
  for(const [key,value,file] of [
   ['l12final','4.227',''],
   ['l12damping1920','4.192','-damping02'],
@@ -705,7 +664,7 @@ test('completed 1920 ps bath study exposes endpoints and preserves failed shorte
 
 test('completed carbon vacancy transport and atoms retain their own identity',async({page})=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
- await page.goto('/antares.html');
+ await page.goto('/antares-materials.html');
  await expect(page.locator('#transport-select')).toBeEnabled();
  await selectTransportRecord(page,'l12vacancy1920','antares-sic-transport-l12-carbon-vacancy-1920ps.json');
  await expect(page.locator('#transport-parameters')).toContainText('863 atoms');
@@ -741,7 +700,7 @@ test('vacancy comparison links raw evidence and both complete calculations',asyn
  expect(report.records.map((record:{atoms:number})=>record.atoms)).toEqual([864,863]);
  expect(report.records.every((record:{failed_local_checks:string[]})=>record.failed_local_checks.length===0)).toBe(true);
  expect(report.relative_change).toBeCloseTo(.037651669870346405,12);
- await page.goto('/antares.html');
+ await page.goto('/antares-materials.html');
  const comparison=page.locator('#transport-vacancy-comparison');
  await comparison.locator('summary').click();
  await expect(comparison).toContainText('3.765% above');
@@ -759,7 +718,7 @@ test('vacancy comparison links raw evidence and both complete calculations',asyn
 });
 
 test('component inspection preserves the learner camera and reset remains explicit',async({page})=>{
- await page.goto('/antares.html');
+ await page.goto('/antares-reactor.html');
  await expect(page.locator('#graphics-status')).toContainText('Drag to orbit');
  const leaders=page.locator('#label-leaders');
  await expect(leaders.locator('path').first()).toBeAttached();
@@ -788,7 +747,7 @@ test('component inspection preserves the learner camera and reset remains explic
 });
 
 test('thermal decision links material margin to an ideal work bound',async({page})=>{
- await page.goto('/antares.html');
+ await page.goto('/antares-materials.html');
  await expect(page.locator('#thermal-result')).toContainText('Margin: 200.0 K');
  await page.locator('#thermal-predict').selectOption('cooler');
  await expect(page.locator('#thermal-feedback')).toContainText('margin falls');

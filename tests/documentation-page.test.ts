@@ -12,7 +12,7 @@ test('the documentation index connects all project objects to seven tutorials an
  assert.deepEqual([...doc.querySelectorAll('.guide-contents a')].map(a=>a.getAttribute('href')),['#project-route','#project-practice','#tutorials','#documentation']);
  assert.equal(doc.querySelectorAll('main section').length,4);
  assert.equal(doc.querySelectorAll('#project-route tbody tr').length,8);
- for(const href of ['/antares.html','/laurelin.html','/?level=4','/?level=3#method-guide'])assert.ok(doc.querySelector(`#project-route a[href="${href}"]`),href);
+ for(const href of ['/antares-reactor.html','/laurelin.html','/?level=4','/?level=3#method-guide'])assert.ok(doc.querySelector(`#project-route a[href="${href}"]`),href);
  assert.match(doc.querySelector('#project-route')!.textContent!,/independent reviewer/);
  assert.doesNotMatch(doc.body.textContent!,/undefined/);
  assert.match(doc.querySelector('#tutorials')!.parentElement!.querySelector('a[href="/tutorial-07.html"]')!.parentElement!.textContent!,/Beam stopping, neutron output and target heat/);

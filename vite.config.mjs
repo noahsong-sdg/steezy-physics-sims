@@ -5,7 +5,10 @@ import {equilibriumIdentityPlugin} from './scripts/equilibrium-identity-plugin.m
 const require=createRequire(import.meta.url);
 const three=resolve(dirname(require.resolve('three')),'..');
 export default {
-  plugins:[equilibriumIdentityPlugin(process.cwd())],
+  plugins:[equilibriumIdentityPlugin(process.cwd()),{name:'antares-subpages',
+  /** @param {import('vite').ViteDevServer} server */
+  configureServer(server){server.middlewares.use((req,_res,next)=>{if(/^\/antares-(reactor|materials|accelerator)(\.html)?(?:\?|$)/.test(req.url??''))req.url='/antares.html';next();});},
+ }],
   publicDir:'web-assets',
   resolve:{alias:[
     {find:'three/webgpu',replacement:resolve(three,'build/three.webgpu.js')},

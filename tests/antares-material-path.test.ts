@@ -94,7 +94,7 @@ test('evidence inspection transfers keyboard focus to the displayed evidence wit
  document.addEventListener('antares-learning-check',event=>checks.push(event));
  for(const [step,id] of [[1,'transport-energy'],[2,'transport-profile'],[3,'transport-diagnostic'],[4,'transport-verdict']] as const){
   const target=step<3?document.createElementNS('http://www.w3.org/2000/svg','svg'):document.createElement('div');
-  target.id=id;section.append(target);let scrolled=0;
+  target.id=id;(step<3?document.body:section).append(target);let scrolled=0;
   target.scrollIntoView=()=>{scrolled++;};
   document.querySelector<HTMLButtonElement>(`[data-material-step="${step}"]`)!.click();
   const action=document.querySelector<HTMLButtonElement>('#material-process-inspect')!;action.focus();action.click();
