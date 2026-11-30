@@ -147,6 +147,85 @@ Compare Temperature profile with Species energy profile to see this difference.
 The first gives temperature at a radius. The second gives thermal energy stored by a species in a cell.
 Neither curve represents the path of one atom.
 
+<h3 id="wall-crossing-energy">Which atoms reach the wall?</h3>
+
+A wall does not sample all gas atoms at the same rate.
+Atoms with larger normal speeds reach it more often.
+This changes the energy carried by each crossing atom.
+
+Assume an atomic Maxwellian next to a locally flat wall, with no mean normal velocity.
+A Maxwellian is a thermal velocity distribution.
+Let n be local number density, m atom mass, T gas temperature, and kB Boltzmann's constant.
+The incident particle flux J is the number of atoms reaching unit wall area each second:
+
+<math display="block" aria-label="Incident particle flux from a local Maxwellian">
+<mrow><mi>J</mi><mo>=</mo><mi>n</mi><msqrt><mfrac><mrow><msub><mi>k</mi><mi>B</mi></msub><mi>T</mi></mrow><mrow><mn>2</mn><mi>π</mi><mi>m</mi></mrow></mfrac></msqrt></mrow>
+</math>
+
+J has units m⁻² s⁻¹. Use density next to the wall, not whole-vessel mean density.
+For normal velocity v, the crossing probability includes an extra factor v.
+The normal kinetic-energy moment therefore uses the ratio of the third and first Gaussian velocity moments.
+It gives kB T per crossing atom.
+The two tangential thermal directions contribute another kB T.
+Thus, incident thermal energy is 2kB T, rather than the bulk average 3kB T/2.
+Tangential mean speed u adds organized energy m u²/2.
+
+This result needs the assumed local distribution.
+It does not establish that the separator has a Maxwellian at its wall.
+A resolved local temperature alone cannot establish that distribution.
+
+<h3 id="wall-work-and-heat">Does energy transfer always become wall heat?</h3>
+
+Predict first: gas and wall have equal temperatures, but the gas moves faster along the wall.
+Suppose each incident atom returns through fully diffuse emission.
+Fully diffuse emission uses the wall temperature and wall mean velocity.
+Do equal particle counts imply zero torque or zero wall heat?
+
+Let uw be wall tangential speed. Let r be the boundary radius.
+For equal incident and return particle flux J, the net angular-momentum flux is r m J (u − uw).
+The laboratory energy flux and wall mechanical power are different:
+
+<math display="block" aria-label="Laboratory energy flux and wall mechanical power per area"><mtable columnalign="left"><mtr><mtd><msub><mi>q</mi><mtext>lab</mtext></msub><mo>=</mo><mi>J</mi><mo>[</mo><mn>2</mn><msub><mi>k</mi><mi>B</mi></msub><mo>(</mo><mi>T</mi><mo>−</mo><msub><mi>T</mi><mi>w</mi></msub><mo>)</mo><mo>+</mo><mfrac><mi>m</mi><mn>2</mn></mfrac><mo>(</mo><msup><mi>u</mi><mn>2</mn></msup><mo>−</mo><msubsup><mi>u</mi><mi>w</mi><mn>2</mn></msubsup><mo>)</mo><mo>]</mo></mtd></mtr><mtr><mtd><msub><mi>p</mi><mtext>work</mtext></msub><mo>=</mo><msub><mi>u</mi><mi>w</mi></msub><mi>m</mi><mi>J</mi><mo>(</mo><mi>u</mi><mo>−</mo><msub><mi>u</mi><mi>w</mi></msub><mo>)</mo></mtd></mtr></mtable>
+</math>
+
+Both quantities have units W/m². Subtract mechanical power from laboratory energy transfer to obtain wall-frame heat:
+
+<math display="block" aria-label="Wall heat is thermal exchange plus tangential slip dissipation">
+<mrow><msub><mi>q</mi><mtext>heat</mtext></msub><mo>=</mo><mi>J</mi><mo>[</mo><mn>2</mn><msub><mi>k</mi><mi>B</mi></msub><mo>(</mo><mi>T</mi><mo>−</mo><msub><mi>T</mi><mi>w</mi></msub><mo>)</mo><mo>+</mo><mfrac><mi>m</mi><mn>2</mn></mfrac><msup><mrow><mo>(</mo><mi>u</mi><mo>−</mo><msub><mi>u</mi><mi>w</mi></msub><mo>)</mo></mrow><mn>2</mn></msup><mo>]</mo></mrow>
+</math>
+
+At equal temperature, tangential slip still produces positive heat.
+This is gas–wall slip, separate from the earlier ion–neutral slip example.
+Do not add this boundary heat to an existing drag loss without reconciling both models.
+
+<details><summary>Check the wall-energy prediction</summary>
+
+Equal particle counts do not require equal momentum or energy transfer.
+Take equal temperatures, J = 10²⁰ m⁻² s⁻¹, u = 1000 m/s, and uw = 500 m/s.
+Set the atom mass to seven atomic mass units.
+
+| Energy rate per area | Calculated value |
+| --- | ---: |
+| Laboratory energy transfer | 0.43589 W/m² |
+| Wall mechanical power | 0.29059 W/m² |
+| Wall-frame heat | 0.14530 W/m² |
+
+The first row equals the sum of the other two.
+Calling all laboratory energy transfer heat would overestimate this example's wall heating by a factor of three.
+These are conditional calculations, not measured lithium wall properties.
+
+</details>
+
+Now predict what changes when the wall retains some atoms.
+The equal-flux heat formula no longer applies directly.
+The wall inventory changes, so stored mass energy and binding energy must enter its balance.
+A desorption barrier alone does not supply a complete release law.
+
+Read the [local wall moment reference](reviews/graduate-wall-moments-20261130/README.md) for independent quadrature and moving-frame checks.
+The [surface thermal reference](reviews/graduate-surface-thermal-20261130/README.md) tests a separate uniform inventory model with synthetic rates.
+The local wall law is not yet coupled to that model or the live thermal controls.
+The [surface-data review](reviews/graduate-lithium-surface-data-20261129/README.md) records which material inputs remain unsupported.
+
 ## Can a field change decrease resistive heating?
 
 The first experiment changed temperature while the drive inputs stayed fixed.
