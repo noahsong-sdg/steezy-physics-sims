@@ -560,3 +560,14 @@ Consistent interface-source partition changes the interpretation of contact sens
 The assumed copper/steel peak ranges remain separate within the observed numerical changes, but do not establish safe operating envelopes.
 Tutorials 4 and 7 and the independent assessment packet connect these results to derivations and evidence judgment.
 G-06 physical comparison, G-11 actual learner evidence, and G-12 named human review remain open.
+
+
+## Joint thermal and nuclear response, 30 November 2026
+
+The [joint nuclear study](../reviews/graduate-joint-nuclear-20261130/README.md) recomputes the added response for all 18 admitted joint thermal cases.
+All 36 added thermal solves pass energy and full-history refinement checks.
+Eight transitional-flow cases retain their original exclusions.
+The conditional backing envelopes remain separate after observed primary and nuclear numerical changes are included.
+This closes transfer of the baseline nuclear response to changed thermal operators within the stated cold-source assumptions.
+Source direction, film sampling, activation, physical validation, and live app admission remain open.
+Tutorial 7 adds a derivation and assessment task for this distinction.
