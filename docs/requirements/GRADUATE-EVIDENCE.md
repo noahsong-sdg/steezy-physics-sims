@@ -239,3 +239,7 @@ The [matched SPARTA study](../reviews/graduate-sparta-collisional-20261130/READM
 ## Radial weighting qualification — 30 November 2026
 
 The [weighted SPARTA campaign](../reviews/graduate-sparta-weighting-20261130/README.md) records 160 runs with physical inventory and energy observables. Declared global analytic, refinement, and unweighted-reference checks pass. Initial axis-cell occupancy improves through radial particle weights. Observed peak memory is below 20 MB. Local distribution checks, sampling after removal, clone correlation, and full-density convergence remain open. This evidence supports part of S-01.07; it does not close the complete requirement.
+
+## Local weighted moments and depletion — 30 November 2026
+
+The [local SPARTA study](../reviews/graduate-sparta-local-20261130/README.md) records 48 runs, 240 passing analytic checks, and 540 passing refinement checks. It derives an independent annular ballistic reference for inventory and directional energy. Final axis-cell means fall to about five particles; 9–21% of all cells contain fewer than two particles. This establishes a remaining population limit despite passing moment screens. Local relative-error budgets, distribution shape, and full-density resolution remain open under S-01.07.
