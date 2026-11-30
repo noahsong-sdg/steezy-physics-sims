@@ -1,0 +1,27 @@
+{
+  "status": "running",
+  "sourceSHA256": {
+    "three_level_transfer.rs": "7df83d2bfa78764d1bd6bde6296872b9319d0bdf0bfde1fb4bbc628bcb93985c",
+    "three_level_jacobian.rs": "6b5b5aba84c0d8d14b465d01ce22cadc808ff72280c2cc59bd10d83b684dec65",
+    "slab_tangent.rs": "358540eb74bf2f24cbe7b65d0cbb874f846c25c40deef7a2a6f82c7d0c091e7b",
+    "slab_direct.rs": "40ff76256693093b5e5eb5a070f2e98817e3ea17e25f82eef8f9b17d45d65a7f",
+    "slab_mesh.rs": "2b96a8e7209cf5f651248ef7baf90643b2e0de6f86f0e76e9aab4efee0a8df88",
+    "slab_escape.rs": "e672a50f60fccf803a761ab86f361af678a17b9949bc11acb770915e4148e4b3",
+    "two_level_transfer.rs": "6d64e497dee44a7814ece734af15f71c5ddecf0f8d96cf83499e77fb5eccc0c2",
+    "check_three_level_native.py": "b4df2dbf8d76a50173ed4da7a58c056ccc0082b266c4f506b7f6f975c6646013",
+    "check_three_level_spatial.py": "d9236dac506d97360cd6c93e141bfbcf8b079e4db69e5babd8adbba6272bf596",
+    "check_three_level_finer_spatial.py": "da80af23c202ee8912473df351c2f838ca8cf9ead286a31c306e0369a8843cb5"
+  },
+  "executableSHA256": "511f71a720f3933adaa2d9072a98e1d872cb00f8ef642955ffebcadb63c09b28",
+  "sourceArchive": "/Users/noahs/Developer/plasma-private-data/three-level-finer-candidate-20261130",
+  "rawDirectory": "/Users/noahs/Developer/plasma-private-data/three-level-finer-spatial-20261130",
+  "inputSummarySHA256": {
+    "fine-spatial-summary.json": "5c975b588bfbe47663bc1135a5738e1efc3d2c407130c20e483197434d2d34d7",
+    "larger-summary.json": "22043f475abbdb608bc36d167c2fc3e1d3d09d8872850f709bb1777957559a53",
+    "jacobian-paired-summary.json": "151e400c18a9b2f742ad5744585d5741be94b83628f1188526f6ce7b51dfac34",
+    "compact-paired-summary.json": "a023cfe28eca7a1a26c8eb91a5318733eea0c400a3272134c051fdc5eab21e4c"
+  },
+  "spatialQualificationEstablished": false,
+  "physicalValidation": false,
+  "appIntegrationAllowed": false
+}

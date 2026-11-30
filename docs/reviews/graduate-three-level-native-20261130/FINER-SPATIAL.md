@@ -131,3 +131,12 @@ All declared prerequisites and the solver-selection review are complete. Run the
 ```sh
 /Users/noahs/Developer/salamander-env/envs/moose/bin/python scientific/electron-applicability/check_three_level_finer_spatial.py /tmp/three-level-larger docs/reviews/graduate-three-level-native-20261130/fine-spatial-summary.json /Users/noahs/Developer/plasma-private-data/three-level-fine-spatial-20261130 docs/reviews/graduate-three-level-native-20261130/larger-summary.json docs/reviews/graduate-three-level-native-20261130/finer-spatial-summary.json /Users/noahs/Developer/plasma-private-data/three-level-finer-spatial-20261130
 ```
+
+## Active acceptance campaign
+
+The declared acceptance campaign is now running in its fresh raw directory.
+The live runner and native process are verified after prerequisite checks.
+The [start record](finer-start.json) records all ten frozen source identities and the executable identity.
+It also records all four prerequisite summary identities and the separate source archive.
+Do not change these scientific sources or rebuild the executable until the campaign is terminal.
+No spatial acceptance decision is available from the start record or partial call log.
