@@ -142,3 +142,7 @@ This is not a matched experimental validation. Physical surface coefficients and
 The [local wall moment reference](../reviews/graduate-wall-moments-20261130/README.md) adds crossing-weighted particle, angular-momentum, and laboratory-energy fluxes.
 All 1296 cases pass independent Gaussian quadrature, with seven Rust tests for limiting cases and moving-frame identities.
 It remains separate from the uniform surface solver. Local distribution, physical capture/emission laws, conservative coupling, measurements, and review remain open.
+
+[Tutorial 3 wall energy](../reviews/graduate-wall-energy-lesson-20261130/README.md) connects local boundary moments to a derivation and prediction exercise.
+Eight focused unit tests and both desktop/phone checks pass.
+It distinguishes laboratory energy transfer, mechanical work, and wall heat. Actual learner assessment and physical model admission remain open.

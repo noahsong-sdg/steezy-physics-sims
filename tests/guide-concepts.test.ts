@@ -100,6 +100,16 @@ test('tutorial sections use a diagram, a comparison table or a direct explanatio
     for(let n=heading.nextElementSibling;n&&n.tagName!=='H2';n=n.nextElementSibling)nodes.push(n);
     const text=nodes.map(node=>node.textContent).join(' ');
     assert.equal(nodes[0]?.tagName,'P','explain why the source question matters before giving instructions');
+    if(heading.textContent==='How does heat reach the coolant?'){
+     assert.match(text,/offline engineering scenarios, not a new live cooling model/);
+     assert.match(text,/Each internal heat transfer enters one cell and leaves another/);
+     assert.match(text,/Outlet heat need not equal deposited power during a transient/);
+     assert.ok(nodes.some(node=>node.querySelector('[data-equation-plot="solid-cell"]')));
+     assert.ok(nodes.some(node=>node.querySelector('[data-equation-plot="coolant-balance"]')));
+     assert.ok(nodes.some(node=>node.querySelector('a[href$="REACTOR-ENGINEERING.md#study-derive-the-solidcoolant-balance"]')));
+     assert.ok(nodes.some(node=>node.matches('details')));
+     continue;
+    }
     const action=heading.id==='loading'?'beamTarget':'beamSource';
     if(heading.id!=='limits')assert.ok(nodes.some(node=>node.querySelector(`[data-guide-action="${action}"]`)),'connect the explanation to its source or target controls');
     switch(heading.id){
