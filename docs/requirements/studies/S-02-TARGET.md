@@ -88,3 +88,28 @@ Retain commands, runtimes, peak memory where measured, inputs, sources, full fie
 Archive unique results and verify their hashes.
 Review every S-02 deliverable and G-01 through G-12 in the [evidence record](../GRADUATE-EVIDENCE.md).
 Keep new coupled and delayed results outside the app until all applicable existing gates pass.
+
+## Follow-up depth, sampling, and coolant refinement
+
+Declare this follow-up before execution in `output/graduate-target-resolution-20261129`.
+Use the delivered inputs and cases from the completed radial/time campaign above.
+Hold 256 radial cells and 0.000390625 s maximum thermal steps fixed.
+Use the baseline source resolution of 8 film cells, 32 backing cells, and 160 output intervals.
+Refine film cells through 8, 16, and 32 while holding other settings fixed.
+Refine backing cells through 16, 32, and 64 independently.
+Refine source output intervals through 80, 160, and 320 independently.
+Refine coolant cells through 4, 8, and 16 independently.
+Run all nine distinct cases for each backing, including the shared baseline.
+
+Compare peak-temperature histories only at times explicitly retained by every level in that dimension.
+Do not interpolate missing values into the acceptance comparison.
+Report common times so reduced temporal coverage remains visible.
+Require final differences below 0.05 K and decreasing differences, allowing numerical equality when all differences remain below 1e-7 K.
+This reuses the inherited per-dimension numerical criterion; it does not bound the combined error by 0.05 K.
+Every case must pass the independent energy audit.
+Preserve the source export, thermal field, resolution input, commands, and hashes.
+
+This test changes film deposition resolution together with film thermal resolution.
+It therefore does not isolate deposition quadrature from solid conduction within the film.
+It also does not refine the adaptive source integrator tolerance or validate its material assumptions.
+Structural convergence and independent prompt nuclear transport remain separate requirements.

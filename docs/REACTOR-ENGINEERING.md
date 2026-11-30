@@ -179,3 +179,37 @@ Its numerical checks do not close the device qualification gates.
 See [the remaining-gate checks](reviews/physics-validation-remaining-20261127/README.md) for the newer sampling and activation sensitivity trials.
 They include independent seeds, separate support refinements, and explicit unsuccessful sampling records.
 No new app reference is published.
+
+## Independent source-resolution export
+
+For a fresh calculation, the export command accepts an optional fourth path after the engineering case.
+That JSON file can specify `depthCells`, `backingCells`, and `samples`.
+The target solver checks their admitted ranges.
+Without this path, the exporter retains 32 backing cells and 160 output intervals.
+A retained completed run keeps its original mesh and history; it cannot accept a resolution change.
+The export records the resolution-file hash when supplied.
+
+```sh
+node_modules/.bin/tsx scripts/export-engineering-run.ts \
+ output/delivered-input.json output/fresh-source.json \
+ output/engineering-case.json output/resolution.json
+```
+
+Example resolution input:
+
+```json
+{"depthCells":16,"backingCells":32,"samples":160}
+```
+
+Use the [declared follow-up](requirements/studies/S-02-TARGET.md#follow-up-depth-sampling-and-coolant-refinement) before running the full refinement campaign.
+
+```sh
+env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
+ /Users/noahs/Developer/salamander-env/envs/moose/bin/python \
+ scripts/run-target-resolution.py output/graduate-target-refinement-20261129 \
+ output/fresh-target-resolution
+```
+
+The campaign keeps radial and thermal time resolution fixed while varying each new dimension separately.
+Each case retains its source, thermal field, input hashes, and independent energy audit.
+A passing result applies only to the stated comparison and source history.
