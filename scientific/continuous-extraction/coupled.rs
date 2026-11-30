@@ -13,7 +13,7 @@ pub(crate) struct Config {
     pub(crate) cells:usize,pub(crate) steps:usize,pub(crate) tau:f64,pub(crate) duration:f64,
     pub(crate) feed:f64,pub(crate) sink:f64,pub(crate) drag:f64,pub(crate) torque:f64,
     pub(crate) feed_omega:f64,pub(crate) feed_t:f64,pub(crate) initial_omega:f64,
-    pub(crate) gas_t:f64,pub(crate) masses:[f64;2],
+    pub(crate) gas_t:f64,pub(crate) masses:[f64;2],pub(crate) diffusivity:f64,
 }
 pub(crate) struct State {pub(crate) mass:[Vec<f64>;2],pub(crate) l:f64}
 #[derive(Default)]
@@ -38,7 +38,7 @@ pub(crate) fn relative(error:f64,scale:f64)->f64 {
 pub(crate) fn config(cells:usize,steps:usize,tau:f64)->Config {
     let uniform=(X*6.0+(1.0-X)*7.0)*U*R2/2.0;
     Config {cells,steps,tau,duration:5.0*tau,feed:1.0/tau,sink:1.0/tau,drag:2.0,
-        torque:2.0*uniform*8500.0,feed_omega:0.0,feed_t:T,initial_omega:0.0,gas_t:T,masses:[6.0,7.0]}
+        torque:2.0*uniform*8500.0,feed_omega:0.0,feed_t:T,initial_omega:0.0,gas_t:T,masses:[6.0,7.0],diffusivity:0.02}
 }
 pub(crate) fn initial(c:Config)->State {
     let mut s=State {mass:[vec![X/c.cells as f64;c.cells],vec![(1.0-X)/c.cells as f64;c.cells]],l:0.0};
@@ -59,7 +59,7 @@ pub(crate) fn step(c:Config,old:&State,dt:f64)->Result<(State,Ledger),String> {
         let mut mass=[Vec::new(),Vec::new()];
         for j in 0..2 {
             let beta=c.masses[j]*U*speed*speed*R2/(2.0*KB*c.gas_t);
-            mass[j]=reference::radial_step(&old.mass[j],beta,4.0*0.02/R2,dt,
+            mass[j]=reference::radial_step(&old.mass[j],beta,4.0*c.diffusivity/R2,dt,
                 c.feed*if j==0 {X}else{1.0-X},c.sink)?;
         }
         Ok(State {mass,l})
@@ -93,7 +93,7 @@ pub(crate) fn step(c:Config,old:&State,dt:f64)->Result<(State,Ledger),String> {
 pub(crate) fn validate(c:Config)->Result<(),String> {
     if c.cells<2||c.cells%2!=0||c.steps==0||!c.tau.is_finite()||c.tau<=0.0
         ||!c.duration.is_finite()||c.duration<=0.0||c.masses.iter().any(|v|!v.is_finite()||*v<=0.0)
-        ||[c.feed,c.sink,c.drag].iter().any(|v|!v.is_finite()||*v<0.0)
+        ||[c.feed,c.sink,c.drag,c.diffusivity].iter().any(|v|!v.is_finite()||*v<0.0)
         ||[c.torque,c.feed_omega,c.initial_omega].iter().any(|v|!v.is_finite())
         ||!c.feed_t.is_finite()||c.feed_t<=0.0||!c.gas_t.is_finite()||c.gas_t<=0.0 {return Err("Invalid open momentum reference.".into());}
     Ok(())

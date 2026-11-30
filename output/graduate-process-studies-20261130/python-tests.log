@@ -1,0 +1,9 @@
+test_complete_account_passes (test_process.ProcessTests.test_complete_account_passes) ... ok
+test_omitted_resistive_energy_is_rejected (test_process.ProcessTests.test_omitted_resistive_energy_is_rejected) ... ok
+test_stale_missing_duplicate_and_nonfinite_rows_fail (test_process.ProcessTests.test_stale_missing_duplicate_and_nonfinite_rows_fail) ... ok
+test_wrong_recovery_denominator_is_rejected (test_process.ProcessTests.test_wrong_recovery_denominator_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.022s
+
+OK
