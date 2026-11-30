@@ -34,7 +34,7 @@ release/assets/three.module-CF_BHsct.js              352.62 kB │ gzip:  84.36 
 release/assets/legacy-renderer-T6yB89Oz.js           619.17 kB │ gzip: 172.51 kB
 release/assets/main-Cu8Ea_Ak.js                      849.93 kB │ gzip: 288.66 kB
 
-[plugin builtin:vite-reporter] 
+[plugin builtin:vite-reporter]
 (!) Some chunks are larger than 500 kB after minification. Consider:
 - Using dynamic import() to code-split the application
 - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting

@@ -1,4 +1,3 @@
 
 > typecheck:infrastructure
 > tsc --noEmit --checkers 1 -p tsconfig.infrastructure.json
-
