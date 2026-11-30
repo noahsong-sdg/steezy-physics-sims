@@ -1,9 +1,9 @@
 //! Local effective-rate equilibrium reference; no energy or discharge closure.
 #[derive(Debug)]
-struct Table {
-    density_log_cm3: Vec<f64>,
-    temperature_log_ev: Vec<f64>,
-    rate_log_cm3_s: [Vec<f64>; 3],
+pub(crate) struct Table {
+    pub(crate) density_log_cm3: Vec<f64>,
+    pub(crate) temperature_log_ev: Vec<f64>,
+    pub(crate) rate_log_cm3_s: [Vec<f64>; 3],
 }
 
 fn numbers(line: &str) -> Result<Vec<f64>, String> {
@@ -15,7 +15,7 @@ fn numbers(line: &str) -> Result<Vec<f64>, String> {
 }
 
 /// Read only complete, unresolved lithium ADF11 tables with three charge blocks.
-fn parse(text: &str) -> Result<Table, String> {
+pub(crate) fn parse(text: &str) -> Result<Table, String> {
     let mut lines = text.lines();
     let header = lines.next().ok_or("Missing table header.")?;
     let parts: Vec<_> = header.split('/').collect();
