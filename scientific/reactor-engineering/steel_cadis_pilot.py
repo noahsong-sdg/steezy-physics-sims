@@ -7,6 +7,7 @@ import openmc
 import numpy as np
 from official_fng import CELLS, sha
 from published import XS
+from steel_multigroup_balance import require_balanced_library
 
 
 def isotropic_importance_sources(sources, edges=None):
@@ -69,7 +70,7 @@ def run(source, output, rays=100000):
     inputs = [source / name for name in ('geometry.xml', 'materials.xml', 'settings.xml')]
     manifest = dict(qualified=False, status='started', raysPerBatch=rays, target='deep group-1 neutron flux, not IRDFF reaction response',
                     importanceSource='Isotropic surrogate only; CE benchmark source must stay unchanged',
-                    inputSHA256={str(p): sha(p) for p in inputs + [XS, Path(__file__).resolve()]})
+                    inputSHA256={str(p): sha(p) for p in inputs + [XS, Path(__file__).resolve(), Path(__file__).with_name('steel_multigroup_balance.py')]})
     record = output / 'pilot.json'
     record.write_text(json.dumps(manifest, indent=2) + '\n')
     model = openmc.Model.from_xml(geometry=inputs[0], materials=inputs[1], settings=inputs[2])
@@ -83,6 +84,7 @@ def run(source, output, rays=100000):
         model.convert_to_multigroup(method='stochastic_slab', groups='CASMO-70',
                                     particles=2000, batches=30, inactive=10,
                                     mgxs_path=str(output / 'mgxs.h5'))
+        manifest['multigroupBalance'] = require_balanced_library(output/'mgxs.h5')
         model.convert_to_random_ray()
         mesh = openmc.RegularMesh()
         mesh.lower_left = (-50, -4.3, -50)

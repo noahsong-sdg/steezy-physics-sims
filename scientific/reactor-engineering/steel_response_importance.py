@@ -3,6 +3,7 @@ import numpy as np
 import openmc
 from official_fng import CELLS
 from steel_fast_importance import load_multigroup_model
+from steel_multigroup_balance import require_balanced_library
 
 
 def group_average(energy, response, edges, interpolation='linear-linear'):
@@ -29,6 +30,7 @@ def group_average(energy, response, edges, interpolation='linear-linear'):
 
 def configure(model_path, tally_path):
     model = load_multigroup_model(model_path)
+    balance = require_balanced_library(model.materials.cross_sections)
     edges = np.asarray(openmc.mgxs.GROUP_STRUCTURES['CASMO-70'])
     tables = {}
     for tally in openmc.Tallies.from_xml(tally_path):
@@ -57,5 +59,5 @@ def configure(model_path, tally_path):
     model.settings.inactive = 10
     model.settings.seed = 2601
     return model, dict(groupEdgesEv=edges.tolist(), normalizedResponses={k:v.tolist() for k,v in tables.items()},
-                       combinedShape=shape.tolist(), cells=CELLS[1][8:],
+                       combinedShape=shape.tolist(), cells=CELLS[1][8:], multigroupBalance=balance,
                        normalization='Equal unit-sum foil shapes; not forward-response normalization')

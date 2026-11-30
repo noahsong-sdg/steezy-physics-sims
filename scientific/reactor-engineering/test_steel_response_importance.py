@@ -25,14 +25,17 @@ class ResponseImportanceTests(unittest.TestCase):
         cells = {cell: openmc.Cell() for cell in CELLS[1][8:]}
         generator = SimpleNamespace(targets=[1])
         settings = SimpleNamespace(weight_window_generators=[generator], random_ray={})
-        model = SimpleNamespace(settings=settings, geometry=SimpleNamespace(get_all_cells=lambda:cells))
+        model = SimpleNamespace(settings=settings, geometry=SimpleNamespace(get_all_cells=lambda:cells),
+                                materials=SimpleNamespace(cross_sections='unused'))
         tallies = []
         for name in ['nb93','al27','ni58','au197']:
             response = openmc.EnergyFunctionFilter([0,20e6],[1,1])
             tallies.append(SimpleNamespace(name=name+'_irdff_rr',find_filter=lambda kind,r=response:r))
         with patch('steel_response_importance.load_multigroup_model',return_value=model), \
+             patch('steel_response_importance.require_balanced_library',return_value={'passed':True}) as balance, \
              patch.object(openmc.Tallies,'from_xml',return_value=tallies):
             configured, record = configure('unused','unused')
+        balance.assert_called_once_with('unused')
         self.assertIsNone(generator.targets)
         self.assertEqual(len(settings.random_ray['adjoint_source']), 5)
         for source, cell in zip(settings.random_ray['adjoint_source'], CELLS[1][8:]):

@@ -7,6 +7,7 @@ from pathlib import Path
 import openmc
 from official_fng import CELLS, sha
 from steel_cadis_pilot import window_coverage, configure_importance_domain
+from steel_multigroup_balance import require_balanced_library
 from lxml import etree
 
 
@@ -48,6 +49,7 @@ def run(source, output, rays=100000, batches=100, inactive=30, seed=2201, energy
         raise FileExistsError(output)
     inputs = [source/name for name in ['model.xml', 'mgxs.h5', 'pilot.json']]
     model = load_multigroup_model(source/'model.xml')
+    balance = require_balanced_library(model.materials.cross_sections)
     generators = model.settings.weight_window_generators
     if len(generators) != 1:
         raise ValueError('The FNG importance study requires one weight-window generator.')
@@ -63,7 +65,8 @@ def run(source, output, rays=100000, batches=100, inactive=30, seed=2201, energy
     record = dict(qualified=False, status='started', target=f'flux from {energy_min_ev:g} to 20000000 eV in last five group-1 detectors; not IRDFF response',
                   targetEnergyBoundsEv=[energy_min_ev, 20e6],
                   raysPerBatch=rays, batches=batches, inactive=inactive, seed=seed, integrationDomain=domain,
-                  inputSHA256={str(p):sha(p) for p in inputs+[Path(__file__).resolve(),Path(__file__).with_name('steel_cadis_pilot.py')]})
+                  multigroupBalance=balance,
+                  inputSHA256={str(p):sha(p) for p in inputs+[Path(__file__).resolve(),Path(__file__).with_name('steel_cadis_pilot.py'),Path(__file__).with_name('steel_multigroup_balance.py')]})
     previous = Path.cwd()
     try:
         os.chdir(output)

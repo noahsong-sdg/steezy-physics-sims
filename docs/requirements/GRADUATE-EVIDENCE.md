@@ -423,3 +423,14 @@ The audit verifies native settings, control identities, statepoints, signed reco
 Eight adjacent arithmetic tests pass.
 This does not establish converged responses or justify replacing the default sampler.
 S-02.05, normalized-source CE work, and app admission remain open.
+
+## Retained multigroup scattering defect and preparation gate — 30 November 2026
+
+The [data-balance review](../reviews/graduate-steel-mgxs-balance-20261130/README.md) finds 24 empty outgoing scattering rows in `air_4` with positive required scattering removal.
+The largest relative balance residual is approximately 99.971%; the other six materials close to roundoff.
+The native source path consumes neutron-production scattering without a second multiplicity factor.
+New library generation, retained fast importance, and response-source preparation now reject failed scattering bookkeeping.
+The original library remains unchanged, and the audit independently reproduces the rejection and affected groups.
+Twenty-three focused tests and the required repository gates pass.
+Missing-row generation cause, replacement library qualification, forward convergence, and physical benchmark agreement remain open.
+Earlier PRNG and Halton studies retain their exact-input diagnostic value; neither qualifies this incomplete physical surrogate.
