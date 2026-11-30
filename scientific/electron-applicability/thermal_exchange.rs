@@ -1,8 +1,8 @@
 //! Maxwellian elastic exchange; finite supplied window and no relative drift.
 #[allow(dead_code)]
-#[path="elastic_cooling.rs"]mod cold;
+#[path="elastic_cooling.rs"]pub(crate) mod cold;
 const RATIO:f64=9.1093837139e-31/(7.*1.66053906892e-27);
-fn exchange(table:&cold::tensor::Table,te:f64,tg:f64,log:bool,n:usize)->Result<f64,String>{
+pub(crate) fn exchange(table:&cold::tensor::Table,te:f64,tg:f64,log:bool,n:usize)->Result<f64,String>{
  if !te.is_finite()||te<=0.||!tg.is_finite()||tg<0.{return Err("Require positive electron temperature and nonnegative finite gas temperature.".into());}
  let relative=te+RATIO*tg;
  let loss=cold::cooling(table,relative,log,n)?;
