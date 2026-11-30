@@ -1,0 +1,9 @@
+{
+  "verified": true,
+  "transportRuns": 8,
+  "thermalLevels": 6,
+  "qualified": false,
+  "appIntegrationAllowed": false,
+  "transportSHA256": "1b7001c1beee50680cfe9d450e67cbd5ec8da94b192380e51789f3aaad2451a6",
+  "combinedSHA256": "0851ae849a88b8f55ca69f9d6414fac59a6f8a010ceaf42175a2dfb87a33d22b"
+}

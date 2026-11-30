@@ -6,9 +6,11 @@ import {DEFAULT_COUPLED_TARGET} from '../../src/coupled-target.js';
 import {E_CHARGE} from '../../src/physics.js';
 
 const intervals=Number(process.argv[3]??400);
+const frozen=process.argv[4]?JSON.parse(readFileSync(process.argv[4],'utf8')):null;
+if(frozen&&(!frozen.beam||!frozen.target))throw Error('Supply frozen beam and target inputs.');
 const beam={...DEFAULT_FUSION_BEAM,stoppingModel:'geant4-bragg' as const,
- materialColumnM2:1e21,targetColumnM2:1e21,intervals};
-const result=simulateFusionBeam(beam),target=DEFAULT_COUPLED_TARGET;
+ materialColumnM2:1e21,targetColumnM2:1e21,...frozen?.beam,intervals};
+const result=simulateFusionBeam(beam),target={...DEFAULT_COUPLED_TARGET,...frozen?.target};
 const bins=result.profiles.slice(1).map((right,i)=>{
  const left=result.profiles[i],probability=right.fusionProbability-left.fusionProbability;
  const tau=Math.log(left.survivingFraction/right.survivingFraction);
