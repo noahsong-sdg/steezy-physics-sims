@@ -346,3 +346,14 @@ The audit verifies statepoints, cumulative reconstruction, corrected helper resu
 Four block tests and four normalization tests pass, including unsigned stale-count rejection.
 No native normalization defect or converged forward response is established.
 Normalized-source CE comparisons and app admission remain closed under S-02.05.
+
+## Source normalization and negative iteration scores — 30 November 2026
+
+The [source-normalization diagnostic](../reviews/graduate-steel-source-normalization-20261130/README.md) preserves exact sums at all four prior statepoints.
+The source factor varies from 0.1532744 to 0.1666312 and follows inverse estimated source-region volume.
+Two highest-energy detector increments are negative, so the original nonnegative-spectrum analysis remains failed.
+A separately declared signed diagnostic preserves those values and removes only direct output scaling.
+Its final-block response change remains 361.812%, compared with 371.243% before scale removal.
+Four diagnostic tests and four adjacent block tests pass.
+No native normalization defect, converged forward spectrum, CE precision, or app admission is established.
+The next diagnosis must trace the negative scores through native source update, transport, and stabilization.
