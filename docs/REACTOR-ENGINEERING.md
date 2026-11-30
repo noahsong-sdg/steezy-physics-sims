@@ -271,3 +271,57 @@ The bound can be conservative because it discards heat-transfer cancellation.
 It does not estimate nuclear-data error, missing feedback, material uncertainty, or the exact continuous-source solution.
 
 Before using this result, explain why a temperature-dependent conductivity or a changed inlet would require a different analysis.
+
+## Independent deposition integration at a fixed composition
+
+The [declared study](requirements/studies/S-02-TARGET.md#independent-deposition-integration-follow-up) separates beam integration from thermal-grid refinement.
+The production beam path uses four substeps per film cell.
+Changing the number of film cells changes both beam integration and thermal resolution.
+The independent reference holds the cells and retained composition fixed.
+
+Let \(N\) be material column in m⁻² and \(S(E)>0\) the stopping cross section in keV m².
+Let \(f_T\) be the cell's fixed tritium fraction and \(\sigma(0.6E)\) the reaction cross section.
+The projectile energy is \(E\), in keV. The factor 0.6 converts to the existing D–T centre-of-mass energy convention.
+The exit energy satisfies
+
+\[
+N_{\rm cell}=\int_{E_{\rm out}}^{E_{\rm in}}\frac{dE}{S(E)}.
+\]
+
+Define accumulated reaction hazard and survival by
+
+\[
+H(E)=f_T\int_E^{E_{\rm in}}\frac{\sigma(0.6u)}{S(u)}\,du,
+\qquad p(E)=\exp[-H(E)].
+\]
+
+The cell reaction probability is \(1-p(E_{\rm out})\).
+Stopping heat and reaction-weighted projectile energy, per entering particle, are
+
+\[
+q_{\rm stop}=\int_{E_{\rm out}}^{E_{\rm in}}p(E)\,dE,
+\qquad
+k_{\rm reaction}=f_T\int_{E_{\rm out}}^{E_{\rm in}}E\,p(E)\frac{\sigma(0.6E)}{S(E)}\,dE.
+\]
+
+Integration of \(d[Ep(E)]/dE\) gives the independent beam-energy check:
+
+\[
+E_{\rm in}=E_{\rm out}p(E_{\rm out})+q_{\rm stop}+k_{\rm reaction}.
+\]
+
+Multiply these cell contributions by survival through the preceding cells.
+Apply the existing reaction-energy partition and specified alpha deposition fraction.
+Retain the existing massless interface absorption convention for the transmitted beam.
+These choices isolate integration error without changing the physical model.
+
+The reference uses composite Simpson quadrature and bisection for the exit energy.
+Its analytic tests cover constant stopping, exponential attenuation, variable stopping, and the complete energy balance.
+The output contains recalculated powers at retained compositions. It is not a new time-evolved target solution.
+The reference shares physical stopping and reaction functions with production code.
+Stopping uses composition normalized only within the admitted packing roundoff limit; reaction hazard retains the raw isotope population.
+Agreement therefore cannot validate compound stopping, reaction data, straggling, or neutron/photon transport.
+
+**Prediction question:** If the reaction cross section is zero, where must every unit of incident beam energy go?
+Derive the stopping and transmitted terms before running the analytic control.
+Then explain why energy conservation alone cannot establish the correct deposition profile.
