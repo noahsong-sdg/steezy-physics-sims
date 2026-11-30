@@ -201,3 +201,8 @@ The [production particle contact check](../reviews/graduate-ballistic-particles-
 All 12 ensemble cases pass independent survival and kinetic-energy checks.
 All 393216 samples agree with straight-line endpoint containment; the complete crate suite passes 14 tests.
 This verifies the zero-force collisionless contact path only. Collision-law support, intermediate-density checks, and physical surface admission remain open.
+
+The [particle count and time-partition extension](../reviews/graduate-ballistic-counts-20261130/README.md) passes all 36 ensemble cases across three counts.
+The 2064384 sampled paths retain the existing survival and energy budgets; estimated standard errors show the declared count scaling.
+All 486 deterministic paths match across one, four, and sixteen flight steps. All 15 Rust crate tests pass.
+This closes these collisionless numerical checks only. Neutral collision-law support and intermediate-density validation remain open.

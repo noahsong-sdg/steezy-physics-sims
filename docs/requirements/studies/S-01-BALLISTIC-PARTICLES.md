@@ -29,3 +29,25 @@ A later collision campaign must check timestep, cell size, and particle count se
 
 Run the narrow Rust test, the complete crate tests, and the repository build and type checks.
 Retain raw test output and record the result before making a physical claim.
+
+## Particle-count extension
+
+Before this extension run, add counts 8192 and 131072 around the original count 32768.
+Keep the same cases, keys, reference values, and six-standard-error acceptance rule.
+The same stream prefix appears at each count. Count estimates are therefore correlated.
+Require the 131072-to-8192 standard-error ratio to fall between 0.20 and 0.30 for each observable.
+Independent sampling predicts 0.25. This checks sampled uncertainty scaling, not monotone observed error.
+Do not require absolute reference error to decrease for every stream; random error need not decrease monotonically.
+Keep the original single-count result and logs as historical evidence.
+There are 36 case/key/count combinations and 2064384 sampled paths in the extended campaign.
+No collision or cell-size claim follows from this count extension.
+
+## Time-partition extension
+
+For zero-force paths, first-contact time must not depend on the time partition.
+Use both aspect ratios, radii 0, 0.3, 0.9, and axial fractions 0.1, 0.5, 0.9.
+Use each Cartesian velocity component from {-1, 0, 1} and final scaled time 2.
+Compare one step with 4 and 16 equal steps for all 486 paths.
+Require the same hit surface and absolute contact-time and phase-space differences below 2e-12.
+Stop each split path at its first hit. Never restart an absorbed particle.
+This exact straight-line check does not test finite-field Boris convergence or collision splitting error.

@@ -18,7 +18,8 @@ fn first_contact_matches_collisionless_survival_and_energy() {
     let mut scratch = vec![0.; SCRATCH];
     for (ell, q, expected_s, expected_e) in CASES {
         for seed in [17., 193.] {
-            let n = 32768;
+            let mut coarse_errors = [0.; 2];
+            for n in [8192, 32768, 131072] {
             let mut state = [seed, 0., 0., 0., 0., 0., 0.];
             let mut sums = [0.; 3];
             let mut hits = [0usize; 4];
@@ -58,7 +59,54 @@ fn first_contact_matches_collisionless_survival_and_energy() {
             assert!((s-expected_s).abs() <= 6.*se_s+1e-4);
             assert!((e-expected_e).abs() <= 6.*se_e+1e-4);
             assert!(hits[1] > 0 && hits[2] > 0 && hits[3] > 0);
+            if n == 8192 { coarse_errors = [se_s, se_e]; }
+            if n == 131072 {
+                // A sixteen-fold count increase should reduce standard errors by four.
+                for (fine, coarse) in [se_s, se_e].into_iter().zip(coarse_errors) {
+                    assert!((0.20..0.30).contains(&(fine/coarse)));
+                }
+            }
             println!("ell={ell} q={q} seed={seed} n={n} S={s:.9} E={e:.9} seS={se_s:.9} seE={se_e:.9}");
+            }
+        }
+    }
+}
+
+#[test]
+fn collisionless_contact_is_invariant_under_time_partition() {
+    let mut scratch = vec![0.; SCRATCH];
+    for ell in [1., 20./3.] {
+        for radius in [0., 0.3, 0.9] {
+            for fraction in [0.1, 0.5, 0.9] {
+                for vx in [-1., 0., 1.] {
+                    for vy in [-1., 0., 1.] {
+                        for vz in [-1., 0., 1.] {
+                            let initial = [radius, 0., fraction*ell, vx, vy, vz];
+                            let mut reference = [0.; 8];
+                            advance(&initial, 7., 1., &[2., 1., ell, 0., 0., 0., 0.],
+                                    &mut reference, &mut scratch).unwrap();
+                            for steps in [4, 16] {
+                                let dt = 2./steps as f64;
+                                let mut p = initial;
+                                let mut out = [0.; 8];
+                                let mut elapsed = 0.;
+                                for _ in 0..steps {
+                                    advance(&p, 7., 1., &[dt, 1., ell, 0., 0., 0., 0.],
+                                            &mut out, &mut scratch).unwrap();
+                                    elapsed += out[6];
+                                    p.copy_from_slice(&out[..6]);
+                                    if out[7] != 0. { break; }
+                                }
+                                assert_eq!(out[7], reference[7]);
+                                assert!((elapsed-reference[6]).abs() < 2e-12);
+                                for (actual, expected) in p.iter().zip(&reference[..6]) {
+                                    assert!((actual-expected).abs() < 2e-12);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 }
