@@ -71,7 +71,8 @@ WP-01 remains open until their ranges, budgets, and evidence applicability recei
 The [finer delivered-target campaign](../reviews/graduate-target-20261129/README.md) passes its radial/time criterion for all four cases.
 The [depth, source-sampling, and coolant follow-up](../reviews/graduate-resolution-20261129/README.md) passes its separate temperature checks.
 The [joint and source-tolerance campaign](../reviews/graduate-joint-20261129/README.md) passes for both backings within its declared scope.
-Independent deposition, structural, benchmark, and physical applicability checks remain open.
+The same report records passing independent fixed-composition deposition-integration checks.
+Nuclear transport deposition, structural, benchmark, and physical applicability checks remain open.
 Continue WP-02 and the S-01 physical closure work in the stated dependency order.
 Use separate, bounded changes and preserve all failed evidence.
 

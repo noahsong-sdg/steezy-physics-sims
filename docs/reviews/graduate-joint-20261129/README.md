@@ -1,7 +1,7 @@
-# Joint target refinement and source-tolerance checks
+# Joint target refinement and deposition integration
 
 **Date:** 29 November 2026, Pacific time.
-**Result:** Both backings pass the declared joint temperature and retained-forcing checks.
+**Result:** Both backings pass the declared joint temperature, retained-forcing, and fixed-composition deposition-integration checks.
 **Scope:** Conditional numerical evidence. Physical acceptance and app integration remain open.
 
 ## Why this comparison was necessary
@@ -75,13 +75,40 @@ env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
 These inputs have `radiation: null`.
 They test charged-beam and specified deposited-alpha heating, without neutron/photon return deposition.
 They do not establish numerical convergence of a supplied nuclear transport field.
-The independent fixed-grid deposition campaign is `output/graduate-target-deposition-20261129`; its outcome needs a separate evidence review.
+The independent fixed-grid deposition campaign is `output/graduate-target-deposition-20261129`.
 
 The new offline reference integrates over projectile energy instead of using the production cell substeps.
 It reuses physical stopping and reaction functions, while retaining the same interface absorption definition.
 This isolates numerical integration without changing the physical model or app behavior.
 Its [derivation](../../REACTOR-ENGINEERING.md#independent-deposition-integration-at-a-fixed-composition) includes analytic energy controls and a prediction question.
 The reference preserves raw reaction populations and the admitted stopping-composition normalization separately.
+
+The reference uses 32/64/128 quadrature intervals, with the finest joint material grid and retained compositions fixed.
+Each bound applies to the difference between retained forcing histories under the stated fixed-coefficient thermal model.
+
+| Backing | Final reference-refinement bound, K | Production-versus-reference bound, K | Result |
+| --- | ---: | ---: | --- |
+| copper | 8.95624525e-10 | 2.51316138e-7 | pass |
+| stainless316 | 8.87528571e-10 | 2.51461537e-7 | pass |
+
+The declared limits are 0.0005 K for reference refinement and 0.005 K for the production comparison.
+Reference differences at these levels reflect floating-point precision; they do not establish an observed convergence order.
+The [deposition evidence audit](../../../output/graduate-target-deposition-20261129/evidence-audit.json) verifies source, input, case, and output hashes.
+It recomputes all comparison bounds and checks 1,968 retained-state energy balances.
+The largest energy-balance discrepancy is 6.82121026e-13 W.
+This ledger check complements the analytic tests; it does not independently validate the shared physical functions.
+
+Run the deposition comparison only after the joint campaign completes:
+
+```sh
+env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
+ /Users/noahs/Developer/salamander-env/envs/moose/bin/python \
+ scripts/run-deposition-reference.py output/graduate-target-joint-20261129 output/fresh-deposition
+```
+
+The deposition campaign source is commit `db6b720`.
+Its campaign SHA-256 is `b31383a237650991dee3fe631c7c4710aee098f79869ddf671bb1df185366e0e`.
+Both campaigns keep `qualified: false` and `appIntegrationAllowed: false`.
 
 Structural refinement, applicable properties and supports, feedback, activation, and experimental benchmark discrepancies remain open.
 No material-survival, device-performance, or measured-accuracy claim follows from this campaign.
