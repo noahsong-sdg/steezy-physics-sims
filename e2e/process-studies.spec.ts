@@ -3,7 +3,7 @@ import {test,expect} from '@playwright/test';
 test('process studies expose predictions, plots, derivations, and limits',async({page})=>{
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
  for(const lesson of [
-  {url:'/tutorial-04.html',id:'process-study',answer:'Check the process answer',plots:['process-product','ion-loss-floor']},
+  {url:'/tutorial-04.html',id:'process-study',answer:'Check the process answer',plots:['process-product','ion-loss-floor','stationary-charge']},
   {url:'/tutorial-07.html',id:'operating-study',answer:'Check the operating answer',plots:['target-forcing-screen','activation-operating-study']},
  ]){
   await page.goto(lesson.url);
@@ -32,6 +32,8 @@ test('process studies expose predictions, plots, derivations, and limits',async(
   ['/tutorial-04.html','Check the power-port answer'],
   ['/tutorial-04.html','Check the current-drive answer'],
   ['/tutorial-04.html','Check the wall-energy and temperature answer'],
+  ['/tutorial-04.html','Check the stationary compatibility answer'],
+  ['/tutorial-07.html','Check the target evidence-priority answer'],
   ['/tutorial-07.html','Check the joint-operating answer'],
   ['/tutorial-07.html','Check the joint-nuclear answer'],
  ]){

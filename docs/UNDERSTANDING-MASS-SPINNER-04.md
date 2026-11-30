@@ -569,5 +569,51 @@ Explain why a small required h does not prove that axial confinement can produce
 
 </details>
 
+### Can the prescribed plasma replace its lost charge?
+
+Predict first: can charge fraction, electron temperature, end loss, and current be chosen independently in a stationary plasma?
+Use the [stationary compatibility study](reviews/graduate-stationary-compatibility-20261130/README.md) to test your answer.
+Its source uses the [published lithium ionization fit](https://doi.org/10.6028/jres.087.006), with an explicit near-threshold limitation.
+Its equations describe an assumed uniform, singly charged reference, not measured Marathon hardware.
+
+<!-- equation:stationary-charge -->
+
+```math
+\dot N_i=N_i[n_0 k(T_e)-\lambda],\qquad \lambda=\frac{2h c_s}{L}
+```
+
+For a nonzero stationary population, cancel Ni and derive the condition on Te and h.
+Then derive the maximum population if all resistive electron power supplies ionization and the stated electron escape energy.
+Explain why that population is an optimistic ceiling, rather than the operating charge fraction.
+
+<details>
+<summary>Check the stationary compatibility answer</summary>
+
+Particle balance requires n0 k(Te)=lambda.
+The [published particle-balance account](https://descanso.jpl.nasa.gov/SciTechBook/series1/Goebel_03_Chap3_plasphys.pdf) explains why production and loss cannot be selected independently.
+The restricted energy account gives Ni_max=Q/[e lambda (chi+2 Te+phi)].
+Use f=Ni/(N0+Ni), with N0 the neutral population; do not confuse density and population.
+The study finds 48 bracketed cases among 180 input combinations in the declared 0.5–20 eV interval.
+The other cases have no bracketed answer in that interval, rather than a zero charge prediction.
+The largest bracketed ceiling is 0.00069285%, far below the earlier prescribed 1%.
+This result is conditional on its source, distribution, feed reservoir, and boundary model.
+
+Now test torque transfer before copying an old product curve.
+The retained all-transfer law requires slip=torque/(Ji nu_in).
+Its electromagnetic mechanical work includes neutral work plus slip heat; resistive power alone is not terminal electrical power.
+Twenty-one algebraic cases demand a slip rim speed at or above light speed and reject that nonrelativistic calculation.
+Subluminal cases still need applicable velocity-dependent collisions and ion momentum losses.
+The result diagnoses incompatible assumptions; it does not predict extreme power requirements for a real separator.
+
+For an investigation, halve the theoretical ionization rate and solve particle balance again before changing the charge ceiling.
+At fixed end ratio, a rate change also changes Te; it is not simply a proportional error bar on delivered product.
+Keep rate sensitivity, numerical refinement, and experimental uncertainty separate.
+Do not assign probabilities to the assumed sensitivity factors.
+
+For full credit, identify a density observation and an end-flux observation that could reject the assumed balance.
+Explain why fitting the same optical profile cannot determine both observations.
+
+</details>
+
 Complete the [independent study assessment](requirements/studies/MARATHON-ASSESSMENT.md) before reading its answer criteria.
 Record your prediction and derivation first. Automated checks do not supply independent learner evidence.

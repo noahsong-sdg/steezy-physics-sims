@@ -27,7 +27,7 @@ test('every displayed tutorial, calculator and summary equation has an explicit 
  }
  const calculator=new JSDOM(equilibriumPage(readFileSync('docs/EQUILIBRIUM-COMPOSITION.md','utf8')));t.after(()=>calculator.window.close());
  assert.equal(calculator.window.document.querySelectorAll('.equation button[data-equation-plot]').length,5);
- assert.equal(count,29);
+ assert.equal(count,30);
  const summary=new JSDOM(withEquationDerivations(readFileSync('web-assets/how-it-works.html','utf8')));t.after(()=>summary.window.close());
  assert.equal(summary.window.document.querySelectorAll('.equation button[data-equation-plot]').length,2);
  assert.equal(summary.window.document.querySelectorAll('template[data-equation-derivation]').length,2);
@@ -229,4 +229,15 @@ test('ion replacement demand follows stationary particle balance without adding 
  near(at('ion-loss-floor',1)[0]!,demand/supply);
  near(at('ion-loss-floor',.1)[0]!,10*demand/supply);
  near(at('ion-loss-floor',.01)[0]!,100*demand/supply);
+});
+
+
+test('stationary charge plot distinguishes source, loss, and net growth',()=>{
+ const te=.6,rate=4,n0=10/(1.380649e-23*500);
+ const cs=Math.sqrt(1.602176634e-19*te/(7*1.66053906892e-27));
+ const balanced=.8*n0*rate*1e-18/(2*cs);
+ const values=at('stationary-charge',balanced,{electron:te,rate});
+ near(values[0]!,n0*rate*1e-18);near(values[1]!,values[0]!);near(values[2]!,0);
+ assert.ok(at('stationary-charge',balanced/2,{electron:te,rate})[2]!>0);
+ assert.ok(at('stationary-charge',1,{electron:te,rate})[2]!<0);
 });

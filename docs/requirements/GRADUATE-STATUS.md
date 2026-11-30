@@ -10,6 +10,16 @@ The table therefore keeps each common requirement open, including requirements w
 
 ## Current study priority
 
+The [stationary charge/power study](../reviews/graduate-stationary-compatibility-20261130/README.md) checks compatibility before further discharge coupling.
+Its 540 rows pass numerical checks; 48 of 180 input combinations have bracketed stationary roots in the declared interval.
+All bracketed charge ceilings are below the former 1% assumption.
+The retained all-transfer drag law then demands extreme slip; 21 of 48 cases require a rim speed at or above light speed.
+These failures reject combined assumptions, not real separator designs.
+The [individual requirement review](GRADUATE-REVIEW-20261130.md) records partial evidence and remaining requirements for both studies.
+The fresh target audit passes; the fresh public replay retains zero all-point optical matches.
+Human review, actual learner evidence, full physical closure, and final graduate acceptance remain open.
+
+
 The [end-loss and drag-heat study](../reviews/graduate-end-loss-20261130/README.md) adds electron escape energy and gas thermal feedback.
 At the reference 1% ion fraction, all six assumed one-second lifetime cases fail the new charge/electron power floor.
 The 144 analytic wall rows pass independent flux-moment checks.

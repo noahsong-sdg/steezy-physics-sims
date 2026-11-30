@@ -20,6 +20,17 @@ const radial:Derivation={
 };
 
 export const equationDerivations={
+ 'stationary-charge':{
+  title:'Require charge production to match loss',why:'A stationary charge fraction must have a source that replaces the lost pairs.',
+  symbols:'Ni is ion count; ne is electron density; n0 is neutral density; V is volume; k is the ionization rate coefficient. h is end/core density ratio; cs is Bohm speed; L is length.',
+  assumptions:'Uniform quasineutral singly charged plasma, ground-state impact ionization, cold-ion absorbing end faces, and no recombination or other charge source/loss. Temperature and rate are independent plot inputs, not a solved electron distribution.',
+  steps:[
+   step('Use quasineutrality and integrate the uniform ionization source over the volume.',math`n_e=N_i/V,\qquad S=n_e n_0 k V=N_i n_0 k`),
+   step('Divide the two end-face Bohm losses by the ion population.',math`c_s=\sqrt{eT_e/m_i},\qquad L_i=N_i\lambda,\qquad\lambda=2hc_s/L`),
+   step('Subtract loss from source. For a nonzero stationary population, divide by the population.',math`\dot N_i=N_i(n_0 k-\lambda),\qquad \dot N_i=0,\ N_i>0\ \Longrightarrow\ n_0 k=\lambda`),
+   step('This equation sets compatibility only. It does not determine the charge population or establish stability.',math`h_{\rm required}=\frac{L n_0 k}{2c_s}`),
+  ],
+ },
  'ion-loss-floor':{
   title:'Test the ion replacement energy channel',why:'A prescribed conductivity does not prove that the electron-energy budget can maintain the assumed charge inventory.',
   symbols:'Ni is ion count. Tau_i is ion-loss time. Chi is the ground-state ionization energy. I is current and Re is resistance.',

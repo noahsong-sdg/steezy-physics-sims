@@ -7,6 +7,12 @@ This record separates existing evidence from completed requirement reviews.
 The source baseline is commit `5d05904`; current protocol and solver changes remain under review.
 No named independent human review or actual learner assessment is recorded here.
 
+## Current bounded review
+
+The [30 November review](GRADUATE-REVIEW-20261130.md) checks each separator and target deliverable against current evidence.
+It records the stationary charge/power incompatibility, fresh target audit, public replay, and remaining learner/human-review requirements.
+This supplements the historical inventory below; it does not establish complete acceptance.
+
 ## Common requirements
 
 Each row applies separately to each of the three studies.
