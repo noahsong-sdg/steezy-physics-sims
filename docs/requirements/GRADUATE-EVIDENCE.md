@@ -368,3 +368,13 @@ Seven stage and message-decoding tests pass, including native float32 source dec
 The first wrapped-record parser failure remains retained, and the same log is re-analyzed without another native run.
 This locates the numerical stage but does not establish a remedy or qualify forward convergence.
 A controlled volume-estimator comparison is next; S-02.05 and app admission remain open.
+
+## Controlled forward volume-estimator comparison — 30 November 2026
+
+The [volume-estimator study](../reviews/graduate-steel-volume-estimators-20261130/README.md) changes only the native estimator setting under the retained 80-batch sampling budget.
+The per-iteration estimator has zero negative detector/group increments; the retained hybrid result has two.
+All twenty final response comparisons still fail the 10% limit, with a maximum difference of 383.067% for the new run.
+The audit verifies unchanged physics, cumulative reconstruction, positivity, and the separate failed convergence decision.
+Eight adjacent arithmetic tests pass.
+This supports the estimator mechanism for the observed negative samples but does not establish accuracy or a default-method replacement.
+Normalized-source CE comparisons, S-02.05, and app admission remain open.
