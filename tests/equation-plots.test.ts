@@ -27,7 +27,7 @@ test('every displayed tutorial, calculator and summary equation has an explicit 
  }
  const calculator=new JSDOM(equilibriumPage(readFileSync('docs/EQUILIBRIUM-COMPOSITION.md','utf8')));t.after(()=>calculator.window.close());
  assert.equal(calculator.window.document.querySelectorAll('.equation button[data-equation-plot]').length,5);
- assert.equal(count,25);
+ assert.equal(count,28);
  const summary=new JSDOM(withEquationDerivations(readFileSync('web-assets/how-it-works.html','utf8')));t.after(()=>summary.window.close());
  assert.equal(summary.window.document.querySelectorAll('.equation button[data-equation-plot]').length,2);
  assert.equal(summary.window.document.querySelectorAll('template[data-equation-derivation]').length,2);
@@ -209,4 +209,15 @@ test('outlet momentum satisfies its stationary balance and drag-free limit',()=>
   near(noDrag!,10*tau);assert.equal(undefinedReference,null);
  }
  near(at('outlet-momentum',.5,{torque:0})[0]!,0);
+});
+
+test('process plots preserve analytic composition, thermal, and decay limits',()=>{
+ near(at('process-product',0)[0]!,0);near(at('process-product',1)[0]!,100);
+ near(at('process-product',.5)[0]!,100*6/13);
+ assert.deepEqual(at('target-forcing-screen',0),[293.15,293.15]);
+ near(at('target-forcing-screen',1)[0]!,398.220185529089);
+ near(at('target-forcing-screen',1.2)[1]!,507.35400461376406);
+ near(at('activation-operating-study',0,{irradiation:1})[0]!,.5);
+ near(at('activation-operating-study',1,{irradiation:1})[0]!,.25);
+ near(at('activation-operating-study',3,{irradiation:0})[0]!,0);
 });

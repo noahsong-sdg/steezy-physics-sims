@@ -20,6 +20,25 @@ const radial:Derivation={
 };
 
 export const equationDerivations={
+ 'process-product':{
+  title:'Define the delivered product',why:'Use one collection window before comparing purity, recovery, and mass rate.',
+  symbols:'C6 and C7 are collected atom counts. N60 is initial light inventory. F6 is supplied light atoms. The isotope masses are m6 and m7.',
+  assumptions:'Both product counts cover the same physical window. Available-light recovery includes initial inventory. The plot uses integer masses 6 u and 7 u.',
+  steps:[step('Divide collected light atoms by total collected atoms.',math`x_P=C_6/(C_6+C_7)`),step('Divide collected light atoms by initial plus supplied light atoms.',math`\mathcal R=C_6/(N_{60}+F_6)`),step('Multiply counts by their separate isotope masses before dividing by collection duration.',math`\overline{\dot m}_P=(m_6C_6+m_7C_7)/(t_f-t_0)`),step('Convert the atom fraction to a mass fraction.',math`w_6=m_6x_P/[m_6x_P+m_7(1-x_P)]`)],
+ },
+ 'target-forcing-screen':{
+  title:'Scale a fixed thermal forcing',why:'Compare source sensitivity with the retained numerical refinement difference.',
+  symbols:'C and K are the fixed capacity and heat-transfer matrices. Theta is temperature minus inlet temperature. P is the forcing history.',
+  assumptions:'Constant coefficients, fixed source shape and boundaries, and zero initial temperature rise. The screen is not a material allowance.',
+  steps:[step('Subtract the constant inlet temperature from the linear thermal system.',math`C\dot\theta+K\theta=P(t),\quad\theta(0)=0`),step('Multiply the equation by a positive source scale s.',math`C\,d(s\theta)/dt+K(s\theta)=sP(t)`),step('Uniqueness gives the scaled temperature rise. Positive scaling also preserves the peak location.',math`T_{\rm peak}(s)=T_{\rm in}+s[T_{\rm peak}(1)-T_{\rm in}]`),step('Solve for current only when forcing scales with current and every other assumption remains fixed.',math`I_{\rm screen}=I_0(T_{\rm screen}-T_{\rm in})/[T_{\rm peak}(1)-T_{\rm in}]`)],
+ },
+ 'activation-operating-study':{
+  title:'Build up and decay one activation product',why:'Beam shutdown removes production but does not instantly remove radioactive inventory.',
+  symbols:'q is production rate, lambda is decay constant, N is product inventory, and epsilon_dep is locally deposited energy per decay.',
+  assumptions:'Constant production during irradiation, zero initial inventory, no parents or competing removal, and fixed deposited decay energy. This is not a complete activation network.',
+  steps:[step('Balance constant production against radioactive decay.',math`\dot N=q-\lambda N`),step('Integrate from zero initial inventory to irradiation time t_irr.',math`N_{\rm end}=q(1-e^{-\lambda t_{\rm irr}})/\lambda`),step('Set production to zero after shutdown and integrate decay.',math`N(t)=N_{\rm end}e^{-\lambda t}`),step('Multiply decay rate by deposited energy per decay.',math`P(t)=q\epsilon_{\rm dep}(1-e^{-\lambda t_{\rm irr}})e^{-\lambda t}`)],
+ },
+
  'open-inventory':{
   title:'Conserve atoms during collection',why:'A product count must agree with feed, tails, and the atoms still in the vessel.',
   symbols:'N is vessel atom count. F, P, and W are feed, product, and tails number rates in atoms/s. Subscript zero marks the initial count.',

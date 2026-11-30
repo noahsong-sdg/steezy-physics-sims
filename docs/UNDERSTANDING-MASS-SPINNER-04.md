@@ -280,3 +280,77 @@ The inlet then limits the effective speed even if the outer pump becomes much la
 Increasing conductance instead reduces the required pressure drop for a specified gas load. This is not flow at fixed upstream pressure or feedback on closed-vessel rotation.
 
 [Routing and pumping implementation](../src/fuel-centrifuge.ts) · [Next: 05 · Fusion fuel cycle](UNDERSTANDING-MASS-SPINNER-05.md)
+
+## Can a separator deliver useful product at acceptable power?
+
+Treat the separator as a complete process boundary.
+Feed and initial inventory enter the account. Product, tails, retained gas, and wall capture must all appear.
+An enriched radius alone does not establish delivered purity, recovery, or throughput.
+
+The [executed separator study](reviews/graduate-process-studies-20261130/README.md) joins drive, radial transport, collection, and a partial electrical account.
+Its [protocol](requirements/studies/S-01-PROCESS-ACCOUNT.md) declares the cases and checks.
+It is a conditional neutral-gas study, not an admitted Marathon operating point.
+The browser's end-of-run cuts remain inventory cuts. They do not run this offline extraction model.
+
+Let C₆ and C₇ be collected isotope counts over one stated collection window.
+Let N₆₀ be initial light atoms and F₆ be supplied light atoms during that window:
+
+<!-- equation:process-product -->
+
+```math
+x_P=\frac{C_6}{C_6+C_7},\qquad
+\mathcal{R}_{\rm available}=\frac{C_6}{N_{60}+F_6},\qquad
+\overline{\dot m}_P=\frac{m_6C_6+m_7C_7}{t_f-t_0}.
+```
+
+Derive each expression from its units and its process boundary.
+An endpoint composition uses instantaneous isotope rates instead. It need not equal the collected mixture.
+Feed-only recovery during startup can include atoms that were already inside the vessel.
+State the denominator before comparing recoveries.
+
+For an ideal annular current path, torque is I B (R²−a²)/2.
+The electrical account includes torque times angular speed and I²Rₑ.
+Integrate both powers over the same collection window before dividing by collected light atoms.
+This account excludes ion slip, discharge maintenance, pumps, feed preparation, and heat-management electricity.
+Its small modeled power does not establish low facility power.
+
+The study uses five residence times, starts from rest, and holds temperature through a recorded external bath.
+At 5 s residence time, integrated purity is 7.75595%, available-light recovery is 36.5233%, and average product is 0.0516946 mg/s.
+At 0.05 s, these values are 7.59062%, 41.6446%, and 6.02415 mg/s.
+Changing residence time also changes the supplied feed rate in this experiment.
+Endpoint results are not demonstrated steady values.
+
+[Wijnakker and Granneman](https://www.degruyterbrill.com/document/doi/10.1515/zna-1980-0815/pdf) measured rotation and heating in argon and xenon centrifuges.
+Their evidence explains why drive and thermal balances matter. It does not validate the assumed lithium outlets or product assay.
+The study links each published source to its transfer limit.
+
+Predict before reading the process answer:
+
+1. Predict whether the highest-purity case must also have the largest delivered light-isotope rate.
+2. Derive the light-isotope mass fraction from atom purity and both isotope masses.
+3. Calculate delivered light mass rates for the two cases above.
+4. Explain why dividing collected light by supplied light alone changes the startup recovery.
+5. Predict the effect of halving conductivity at fixed torque, field, and geometry.
+6. Inspect the study's sensitivity envelope and numerical refinement difference. Identify which evidence has a probability interpretation.
+7. Propose one measurement that could change the process conclusion. State the observable and the model term it tests.
+
+<details>
+<summary>Check the process answer</summary>
+
+The light mass fraction is 6x_P/[6x_P+7(1−x_P)] in the stated integer-mass approximation.
+The two delivered light mass rates are about 0.003475 and 0.3962 mg/s, respectively.
+The higher-purity case delivers much less light isotope in this comparison.
+Feed-only recovery omits initial light inventory from its denominator.
+Halving conductivity doubles resistive power under this fixed-current mapping.
+It does not change the neutral transport solution because conductivity does not enter that solver.
+This is a dependency control, not a self-consistent discharge result.
+Neither the assumed-input envelope nor a refinement difference is a measured confidence interval.
+
+For full credit, derive the product equations and close both species balances.
+Close angular momentum with feed, outlet, drive, and drag terms.
+Include mechanical work and resistive heat in one stated window, and identify all omitted loads.
+Distinguish numerical change, input sensitivity, experimental error, and model discrepancy.
+A proposed measurement must test an applicable drive, transport, wall, or outlet term.
+An attractive animation or a passing conservation check does not establish independent learner mastery.
+
+</details>
