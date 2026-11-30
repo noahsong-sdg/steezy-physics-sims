@@ -533,3 +533,17 @@ Tutorials 4 and 7 contain assessment exercises and answer criteria linked to the
 G-01 through G-12 remain open pending whole-study review, applicable uncertainty evidence, learner work, and named independent review.
 The [244-call component replay](../reviews/graduate-three-level-native-20261130/GMRES-BUDGET-REPLAY-RESULT.md) is preserved separately.
 Further component qualification is deferred unless it affects a study conclusion.
+
+
+## Separator losses and delivered-target nuclear heat, 30 November 2026
+
+The [follow-up study](../reviews/graduate-study-losses-20261130/README.md) adds conservative outer-wall capture and conditional ion power demands to S-01.
+All 60 rows and 24 refinement comparisons pass; the zero-wall control preserves the preceding process result.
+Wall capture can increase purity while reducing delivered light mass.
+The prescribed ion-replacement demand exceeds resistive supply under the stated stationary assumptions; a closed discharge remains open.
+S-02 now has eight fresh delivered-source neutron/photon runs and six thermal-increment levels for copper and stainless steel 316.
+The independent audit passes raw-field reconstruction, identity, energy, and declared seed/grid/refinement checks.
+The overcounted added-temperature responses remain below 0.000762 K and 0.001246 K under the stated spatial assumptions.
+Secondary film sampling, source direction, physical validation, activation completeness, and app admission remain open.
+Tutorials 4 and 7 add derivations, prediction questions, and answer criteria linked to this evidence.
+These results add partial G-02/G-05/G-07/G-09/G-10 evidence; no whole study receives acceptance.
