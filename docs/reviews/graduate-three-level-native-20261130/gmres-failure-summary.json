@@ -1,0 +1,150 @@
+{
+  "returnCode": 1,
+  "exactFailureReproduced": true,
+  "linearSolves": [
+    [
+      {
+        "n": 4096,
+        "iterations": 0,
+        "rhsNorm": 0.03961254136038138,
+        "relativeResidual": 1.0,
+        "restart": 32,
+        "maximum": 256
+      },
+      {
+        "n": 4096,
+        "iterations": 32,
+        "rhsNorm": 0.03961254136038138,
+        "relativeResidual": 1.7482552778631763e-05,
+        "restart": 32,
+        "maximum": 256
+      },
+      {
+        "n": 4096,
+        "iterations": 64,
+        "rhsNorm": 0.03961254136038138,
+        "relativeResidual": 2.335096048301442e-06,
+        "restart": 32,
+        "maximum": 256
+      },
+      {
+        "n": 4096,
+        "iterations": 96,
+        "rhsNorm": 0.03961254136038138,
+        "relativeResidual": 1.040831519137388e-07,
+        "restart": 32,
+        "maximum": 256
+      },
+      {
+        "n": 4096,
+        "iterations": 128,
+        "rhsNorm": 0.03961254136038138,
+        "relativeResidual": 2.501321649443217e-09,
+        "restart": 32,
+        "maximum": 256
+      },
+      {
+        "n": 4096,
+        "iterations": 160,
+        "rhsNorm": 0.03961254136038138,
+        "relativeResidual": 9.618329687126418e-11,
+        "restart": 32,
+        "maximum": 256
+      }
+    ],
+    [
+      {
+        "n": 4096,
+        "iterations": 0,
+        "rhsNorm": 4.562145067413663e-05,
+        "relativeResidual": 1.0,
+        "restart": 32,
+        "maximum": 256
+      },
+      {
+        "n": 4096,
+        "iterations": 32,
+        "rhsNorm": 4.562145067413663e-05,
+        "relativeResidual": 0.005498903930605496,
+        "restart": 32,
+        "maximum": 256
+      },
+      {
+        "n": 4096,
+        "iterations": 64,
+        "rhsNorm": 4.562145067413663e-05,
+        "relativeResidual": 0.001563566854282194,
+        "restart": 32,
+        "maximum": 256
+      },
+      {
+        "n": 4096,
+        "iterations": 96,
+        "rhsNorm": 4.562145067413663e-05,
+        "relativeResidual": 8.231984764512128e-05,
+        "restart": 32,
+        "maximum": 256
+      },
+      {
+        "n": 4096,
+        "iterations": 128,
+        "rhsNorm": 4.562145067413663e-05,
+        "relativeResidual": 1.5067079571125174e-05,
+        "restart": 32,
+        "maximum": 256
+      },
+      {
+        "n": 4096,
+        "iterations": 160,
+        "rhsNorm": 4.562145067413663e-05,
+        "relativeResidual": 2.051905490969009e-06,
+        "restart": 32,
+        "maximum": 256
+      },
+      {
+        "n": 4096,
+        "iterations": 192,
+        "rhsNorm": 4.562145067413663e-05,
+        "relativeResidual": 6.927381165077461e-08,
+        "restart": 32,
+        "maximum": 256
+      },
+      {
+        "n": 4096,
+        "iterations": 224,
+        "rhsNorm": 4.562145067413663e-05,
+        "relativeResidual": 1.4770919996448576e-08,
+        "restart": 32,
+        "maximum": 256
+      },
+      {
+        "n": 4096,
+        "iterations": 256,
+        "rhsNorm": 4.562145067413663e-05,
+        "relativeResidual": 6.718762874472657e-10,
+        "restart": 32,
+        "maximum": 256
+      }
+    ]
+  ],
+  "sourceSHA256": {
+    "three_level_blocks.rs": "b593aef6deed3e4f8e46aa2c77abe9074d2e31c434cc061ee7e4bdebfc48a69d",
+    "slab_local.rs": "d1b8592bac3fdc5d66a090f547f5306798a18b9ded6d96b56ea54d16075966f1",
+    "slab_tangent.rs": "358540eb74bf2f24cbe7b65d0cbb874f846c25c40deef7a2a6f82c7d0c091e7b",
+    "slab_direct.rs": "40ff76256693093b5e5eb5a070f2e98817e3ea17e25f82eef8f9b17d45d65a7f",
+    "two_level_transfer.rs": "6d64e497dee44a7814ece734af15f71c5ddecf0f8d96cf83499e77fb5eccc0c2",
+    "block_inverse.rs": "c1f4ebd30bb35a232522f6d11119f32bd65667319c12eb765ffa9c12769e2ff3",
+    "three_level_jacobian.rs": "6b5b5aba84c0d8d14b465d01ce22cadc808ff72280c2cc59bd10d83b684dec65",
+    "three_level_directional.rs": "ca16cddd9f94fe5a5d0a41e861180c2e70d49bdd65c689a8bc2c3d8ba7e75c40",
+    "slab_escape.rs": "e672a50f60fccf803a761ab86f361af678a17b9949bc11acb770915e4148e4b3",
+    "gmres.rs": "f2b1a25726dc0a13bff8a42df5855a9f77497b9eb3a86cc0d84866bcaf0b176e",
+    "slab_directional.rs": "2a347c77949d2f8953414d478ce658a4da3d4db0659653e6e6fc875404fde6a3",
+    "three_level_transfer.rs": "2699d64964332ac6d6feb846a6d2d67001a3366443ffbd5eee188680413fd12a",
+    "slab_mesh.rs": "2b96a8e7209cf5f651248ef7baf90643b2e0de6f86f0e76e9aab4efee0a8df88"
+  },
+  "inputSHA256": "671c87fceeb3acb1a909a02b38d36f064a40a7cfc69e73729412254df2f16ddd",
+  "executableSHA256": "a985d900a287df45830e1b7df4fa8a8ce18e2d81e710bf4aeee329e17040d5b0",
+  "rawManifestSHA256": "001bea7e8c8d9510f21799c4eb1bc2f106bd5231f2a9c6b6eb08a11fabd43f51",
+  "physicalValidation": false,
+  "appIntegrationAllowed": false
+}
