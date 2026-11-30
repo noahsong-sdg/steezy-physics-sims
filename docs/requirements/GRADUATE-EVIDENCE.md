@@ -378,3 +378,11 @@ The audit verifies unchanged physics, cumulative reconstruction, positivity, and
 Eight adjacent arithmetic tests pass.
 This supports the estimator mechanism for the observed negative samples but does not establish accuracy or a default-method replacement.
 Normalized-source CE comparisons, S-02.05, and app admission remain open.
+
+## Source-iteration reasoning in Tutorial 7 — 30 November 2026
+
+The [lesson review](../reviews/graduate-iteration-lesson-20261130/README.md) adds stationary iteration, disjoint block derivation, cumulative-mean masking, and signed-estimator interpretation.
+Four prediction questions and retained evidence links remain in the existing Tutorial 7 reader.
+Nineteen focused tests and four desktop/phone browser checks pass.
+The change adds G-10 learning evidence without solver admission, progress-schema changes, or claims of actual learner assessment.
+G-11, G-12, and graduate acceptance remain open.
