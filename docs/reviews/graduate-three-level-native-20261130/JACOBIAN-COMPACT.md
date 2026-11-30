@@ -43,9 +43,29 @@ The maximum extrapolated-reference Jacobian difference remains 5.87228044e-11.
 Both TypeScript typechecks, build, site check, and diff checks pass.
 The build retains its existing warning about chunks larger than 500 kB.
 
-The complete 208-input replay is active using a separate executable and source archive.
+The [complete 208-input replay](compact-summary.json) passes using a separate executable and source archive.
+Verification checks 625 raw artifacts, all candidate sources, executable and runner identities, and three baseline summary identities.
+It also verifies exact input bytes and recomputes every population and power comparison.
+The maximum population difference is 1.17827970e-12; the maximum relative escaped-power difference is 2.62390110e-12.
 Executable: `/tmp/three-level-compact`.
 Sources: `/Users/noahs/Developer/plasma-private-data/three-level-compact-candidate-20261130`.
 Raw replay: `/Users/noahs/Developer/plasma-private-data/three-level-compact-coupled-20261130`.
 The default central-difference solver remains unchanged.
 Neither the original analytic binary nor the active paired benchmark binary is overwritten.
+
+## Paired storage measurement
+
+The declared 28-call original/compact benchmark is active.
+The runner requires both complete 208-call qualification records and their matching executable identities.
+It verifies baseline raw manifests and alternates method order over seven pairs per case.
+It checks executable identities again after the last call.
+All inputs, outputs, timings, peak RSS, and failed decisions are retained.
+Both benchmark campaigns can overlap; their reports disclose concurrent local work.
+Partial observations do not establish the complete memory or speed result.
+
+```sh
+/Users/noahs/Developer/salamander-env/envs/moose/bin/python scientific/electron-applicability/bench_three_level_compact.py /tmp/three-level-jacobian /tmp/three-level-compact docs/reviews/graduate-three-level-native-20261130/compact-paired-summary.json /Users/noahs/Developer/plasma-private-data/three-level-compact-paired-20261130
+```
+
+The runner passes Python byte compilation.
+No final adoption decision or larger-mesh acceptance run has occurred.
