@@ -73,3 +73,6 @@ Missing threshold intervals and high-energy contributions remain unbounded; thes
 The [experimental source review](EXPERIMENTAL-SOURCES.md) identifies three retained resonance-excitation measurement records.
 Method pages and reference links are archived; original uncertainty and normalization reviews remain open.
 No experimental residual calculation or physical acceptance follows from this source inventory.
+
+The later [experimental diagnostic comparison](EXPERIMENTAL-COMPARISON-RESULTS.md) retains all 73 measurement points and verifies 292 source-method decisions.
+Unsupported points remain excluded without extrapolation; original uncertainty and observable qualification remain open.
