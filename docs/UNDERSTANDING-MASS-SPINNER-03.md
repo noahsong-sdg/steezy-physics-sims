@@ -226,6 +226,98 @@ The [surface thermal reference](reviews/graduate-surface-thermal-20261130/README
 The local wall law is not yet coupled to that model or the live thermal controls.
 The [surface-data review](reviews/graduate-lithium-surface-data-20261129/README.md) records which material inputs remain unsupported.
 
+<h3 id="rarefied-wall-loss">When does the wall-flux model stop applying?</h3>
+
+The earlier crossing-flux equation assumes a local Maxwellian velocity distribution.
+An energy balance can close even when this distribution is no longer a good approximation.
+Check the physical regime as well as the energy balance.
+
+The Knudsen number, Kn, compares a mean-free-path estimate with a stated geometric length.
+The mean free path is a characteristic distance between gas collisions.
+For the same gas at fixed temperature, the viscosity-based estimate varies inversely with pressure.
+At fixed volume and temperature, gas pressure varies with gas atom count.
+
+Predict first: the gas loses 99% of its atoms at fixed volume and temperature.
+Does bulk Kn decrease, stay fixed, or increase?
+
+<details><summary>Check the rarefaction prediction</summary>
+
+The remaining gas pressure is one hundredth of its initial value.
+Bulk Kn increases by a factor of 100 under this screening convention.
+A calculation that starts with small bulk Kn can therefore leave that regime as gas enters the film.
+Small bulk Kn alone does not establish a Maxwellian distribution next to an absorbing wall.
+
+</details>
+
+The [conditional operating-inventory screen](reviews/graduate-wall-operating-20261130/README.md) starts from 10 Pa at 500 K.
+One 500 K case reaches bulk Kn near 116 after gas loss, despite small initial Kn near 0.0054.
+This is a conditional offline calculation, not a measured separator state.
+It gives a reason to examine kinetic transport before adding more wall-temperature detail.
+
+<h3 id="ballistic-wall-prediction">What happens without gas collisions?</h3>
+
+Consider a separate limiting case with no collisions or forces.
+Atoms start uniformly inside a cylinder, with Maxwellian initial velocities.
+Each atom sticks when it first reaches a wall.
+There is no gas bath, reflected flux, or emitted flux.
+This collisionless case does not describe the full history of the initially collisional 10 Pa case.
+
+Let sigma² = kB T/m use the initial temperature, R be cylinder radius, and ell = L/R be its aspect ratio.
+Define the dimensionless time q and the fixed-Maxwellian comparison:
+
+<math display="block" aria-label="Collisionless time and fixed Maxwellian comparison">
+<mtable>
+<mtr><mtd><mi>q</mi><mo>=</mo><mfrac><mrow><mi>σ</mi><mi>t</mi></mrow><mi>R</mi></mfrac></mtd></mtr>
+<mtr><mtd><msub><mi>S</mi><mi>box</mi></msub><mo>=</mo><mi>exp</mi><mo>(</mo><mo>−</mo><mi>c</mi><mi>q</mi><mo>)</mo></mtd></mtr>
+<mtr><mtd><mi>c</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mo>+</mo><mn>2</mn><mo>/</mo><mi>ell</mi></mrow><msqrt><mrow><mn>2</mn><mi>π</mi></mrow></msqrt></mfrac></mtd></mtr>
+</mtable>
+</math>
+
+Here Sbox is the surviving atom fraction if the gas stays uniform and Maxwellian at its initial temperature.
+The collisionless model instead follows straight-line motion and the changing survivor distribution.
+Fast atoms can leave before slow atoms.
+
+Predict first: at ell = 20/3 and q = 2, must the survivors still have mean kinetic energy 1.5 kB T?
+Will matching the initial loss rate make both survival predictions agree later?
+
+<details><summary>Check the collisionless prediction</summary>
+
+Neither conclusion follows from the initial Maxwellian distribution.
+The verified collisionless reference gives:
+
+| Quantity at q = 2 | Value |
+| --- | ---: |
+| Ballistic surviving atom fraction | 8.4339% |
+| Fixed-Maxwellian surviving atom fraction | 15.9592% |
+| Ballistic mean energy per survivor | 0.45834 kB T |
+| Fixed-Maxwellian mean energy per survivor | 1.5 kB T |
+
+Both models have the same initial loss slope and initial mean captured energy of 2 kB T.
+Their later predictions differ because surviving atoms no longer sample the initial spatial and velocity distributions.
+The survivor mean energy does not specify a complete temperature or Maxwellian distribution.
+A constant loss-rate correction cannot reproduce both the atom and energy histories.
+
+</details>
+
+Derive the survival calculation in three steps:
+
+1. Translate an initial position by its velocity times elapsed time. A straight path stays inside a convex cylinder if its endpoint stays inside.
+2. Calculate the remaining overlap of the initial and translated cross-section disks. Calculate the axial interval overlap separately.
+3. Average these overlap fractions over the independent initial radial and axial velocity distributions. Multiply the two averages to obtain survival.
+
+For the axial part, a given velocity vz contributes max(1 − |vz|t/L, 0).
+For the radial part, displacement |vperp|t sets the overlap of two radius-R disks.
+Weight the same integrals by speed squared to calculate surviving kinetic energy.
+The [collisionless reference](reviews/graduate-ballistic-wall-20261130/README.md) provides the full derivation, independent quadrature, and refinement checks.
+
+The [published transport fit](https://www.jspf.or.jp/JPFRS/PDF/Vol7/jpfr2006_07-217.pdf) and [mean-free-path convention](https://srd.nist.gov/jpcrdreprint/1.556019.pdf) support the regime screen.
+They do not measure the lithium capture law for this apparatus.
+The offline studies are not yet coupled to the live thermal controls.
+A spatial collision model, an applicable wall law, and physical comparisons remain necessary.
+Try an unseen case: predict the effect of changing cylinder aspect ratio before running the reference.
+Explain which conservation checks could pass even if the assumed wall law were wrong.
+Reading the worked answers does not establish independent learner mastery.
+
 ## Can a field change decrease resistive heating?
 
 The first experiment changed temperature while the drive inputs stayed fixed.

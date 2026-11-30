@@ -191,3 +191,8 @@ The [collisionless cylinder reference](../reviews/graduate-ballistic-wall-202611
 All 54 rows pass independent quadrature/refinement checks, and five Rust tests pass.
 The initial loss and 2 kT crossing-energy limits agree with Maxwellian wall moments, but later survival and survivor energy differ.
 This supplies a missing kinetic limit. A supported spatial collision/wall model and intermediate-density validation remain open before physical coupling.
+
+The [rarefaction and collisionless wall lesson](../reviews/graduate-rarefied-wall-lesson-20261130/README.md) integrates the new kinetic limits into existing Tutorial 3.
+It adds prediction questions, a worked comparison, a survival-law derivation, and published/source-evidence links.
+Twenty focused unit tests and four desktop/phone browser checks pass. The phone table was corrected and its internal width now has a regression check.
+This establishes lesson access and content checks, not learner assessment, physical model admission, or numerical app coupling.
