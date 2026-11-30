@@ -64,3 +64,33 @@ Next, compare continuous-energy detector responses under the declared follow-up 
 Keep the 10% per-run precision and independent-seed criteria unchanged.
 Do not combine repeated seeds across importance settings as independent evidence.
 S-02.05 and app integration remain open.
+
+## Continuous-energy follow-up
+
+Both declared 100,000-history runs completed successfully with split-counter limit 12.
+Seeds 2701 and 2801 sampled 10 and 9 positive deep responses, respectively, out of 19.
+Neither run pair passed any of the nineteen detector precision checks.
+The earlier fast-only cases sampled 7 and 10 positive responses at these seeds.
+These counts do not establish a reliable improvement.
+
+The native wall times are 4.459 and 3.697 seconds.
+Peak resident memory is 332.3 and 335.5 MB, using decimal units.
+The evidence audit checks unchanged source terms, geometry, materials, and tallies against the earlier fast-only cases.
+It also verifies input hashes, statepoint seeds/counts, native exit records, and recomputed precision decisions.
+
+- [Transport campaign](../../../output/graduate-steel-full-energy-ce-20261129/campaign.json).
+- [Per-detector precision](../../../output/graduate-steel-full-energy-ce-20261129/precision.json).
+- [Transport evidence audit](../../../output/graduate-steel-full-energy-ce-20261129/evidence-audit.json).
+- [Transport audit script](../../../output/graduate-steel-full-energy-ce-20261129/audit-evidence.py).
+
+The cutoff change does not resolve sampling at the declared history count.
+Retain the default fast-only preparation setting until a comparison supports a change.
+Do not interpret these noisy detector estimates as a physical benchmark discrepancy.
+Before another campaign, assess the adjoint source construction, detector source-region sampling, and response-weighted source alternatives.
+A larger history budget alone does not diagnose those mechanisms.
+S-02.05 remains open. App integration remains closed.
+
+The follow-up evidence audit passed.
+Positive deep responses have relative MCSE from 68.9% to 100%, compared with the required maximum of 10%.
+After the report update, both typechecks, the build, and the site asset check passed again.
+`git diff --check` passed. No application code changed during the transport follow-up.
