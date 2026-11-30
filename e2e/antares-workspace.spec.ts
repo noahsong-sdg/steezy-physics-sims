@@ -1,9 +1,9 @@
 import {test,expect} from '@playwright/test';
 test('Antares overview opens three separate visual subjects without progress controls',async({page},info)=>{
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('/antares.html');
- await expect(page.locator('.project-note')).toContainText("not actually antares's reactor");await expect(page.locator('.antares-subjects article')).toHaveCount(3);await expect(page.locator('.antares-subjects canvas')).toHaveCount(3);
+ await expect(page.locator('.project-note')).toContainText("not actually antares's reactor");await expect(page.locator('.antares-subjects article')).toHaveCount(3);await expect(page.locator('.antares-subjects canvas')).toHaveCount(3);await expect(page.locator('.antares-subjects h2')).toHaveText(['Reactor','Materials','Accelerator']);
  await expect(page.locator('#onboarding-current,#onboarding-earned,#onboarding-next,#onboarding-back,.eyebrow,#assembly')).toHaveCount(0);
- await page.getByRole('link',{name:'Learn how reactor heat becomes electricity',exact:true}).click();await expect(page.locator('#reactor-component')).toBeVisible();await expect(page.locator('#reactor-component option')).toHaveCount(7);
+ await page.getByRole('link',{name:'Reactor',exact:true}).click();await expect(page.locator('#reactor-component')).toBeVisible();await expect(page.locator('#reactor-component option')).toHaveCount(7);await expect(page.locator('.project-note')).toHaveCount(0);
  await page.locator('#reactor-component').selectOption('cycle');await expect(page.locator('#lesson-equation')).toContainText('η ≤');await expect(page.locator('#lesson-equation')).toContainText('66.67 %');
  await page.getByRole('button',{name:'turbine',exact:true}).focus();await expect(page.locator('#lesson-result')).toHaveText('66.67');
  await expect(page.locator('.study-model canvas')).toBeVisible();await expect(page.locator('.study-plots #lesson-plot')).toBeVisible();
@@ -50,4 +50,17 @@ test('accelerator renders geometry and redraws after WebGL restoration',async({p
  await expect.poll(async()=>(await frame())?.colors??0).toBeGreaterThan(20);const before=(await frame())!.draws;
  await page.locator('#accelerator-scene').evaluate(async node=>{const gl=(node as HTMLCanvasElement).getContext('webgl2')!,extension=gl.getExtension('WEBGL_lose_context');if(!extension)throw new Error('Context-loss extension is required.');await new Promise<void>(resolve=>{node.addEventListener('webglcontextrestored',()=>resolve(),{once:true});node.addEventListener('webglcontextlost',()=>setTimeout(()=>extension.restoreContext(),100),{once:true});extension.loseContext();});});
  await expect.poll(async()=>(await frame())?.draws??0).toBeGreaterThan(before);expect((await frame())!.colors).toBeGreaterThan(20);
+});
+
+test('equations open derivations with keyboard access and retain the selected lesson',async({page})=>{
+ await page.goto('/antares-reactor.html');await page.locator('#reactor-component').selectOption('cycle');
+ const equation=page.locator('#lesson-equation [data-antares-derivation]');await equation.focus();await page.keyboard.press('Enter');
+ const dialog=page.getByRole('dialog');await expect(dialog).toBeVisible();await expect(dialog).toContainText('total entropy change');await expect(dialog.locator('math')).toHaveCount(3);
+ await page.keyboard.press('Escape');await expect(dialog).not.toBeVisible();await expect(equation).toBeFocused();
+ await page.locator('#reactor-component').selectOption('pipes');await equation.click();await expect(dialog).toContainText('phase-change energy');await dialog.getByRole('button',{name:'Close derivation'}).click();
+ await page.locator('#lesson-input').fill('750');await equation.click();await expect(dialog).toContainText('required mass flow');await page.keyboard.press('Escape');await expect(page.locator('#lesson-result')).toHaveText('187.5');
+ await page.goto('/antares-materials.html');await expect(page.locator('.project-note')).toHaveCount(0);await expect(page.locator('.study-reading>.chapter-reading')).toContainText('spatial temperature profile');
+ await page.locator('[data-antares-derivation="transport"]').first().click();await expect(page.getByRole('dialog')).toContainText('two heat paths');await page.keyboard.press('Escape');
+ await page.goto('/antares-accelerator.html');await expect(page.locator('.project-note')).toHaveCount(0);await page.locator('[data-accelerator="magnetic"]').click();
+ await page.locator('[data-antares-derivation="magnetic"]').click();await expect(page.getByRole('dialog')).toContainText('dot product');await expect(page.getByRole('dialog')).toContainText('zero');
 });
