@@ -90,6 +90,13 @@ Passing a component check does not close a whole study.
 The highest-value next acceptance result is a bounded, independently compared separator or target prediction with its numerical and physical uncertainty stated.
 A postdoctoral research claim also requires a new result; model complexity alone does not establish novelty.
 
+The [separate approximate-importance study](../reviews/graduate-steel-approximate-importance-20261130/README.md) is complete.
+Both CE seeds completed, but 0/19 detector pairs passed the unchanged precision screen.
+The native XML reader rejected zero cutoff; the supported HDF5 path retained that control without an executable change.
+The audit verifies unchanged physical sources and window bounds.
+This negative result does not close forward convergence, source spatial convergence, or physical benchmark requirements.
+Keep app integration closed.
+
 ## Graduate acceptance decision
 
 **Decision:** Not accepted; required evidence reviews and learner assessments remain incomplete.
