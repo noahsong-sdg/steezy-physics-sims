@@ -102,6 +102,11 @@ It includes changing electron inventory and opposite elastic energy transfers.
 Independent time integration and unchanged legacy outputs support numerical correctness.
 Physical discharge applicability, missing channels, electrical closure, and app admission remain open.
 
+The [electrical power regime screen](../reviews/graduate-electrical-power-regime-20261130/README.md) completes 36 independent numerical comparisons.
+All combinations exceed unit first-harmonic amplitude within the supplied window at their calculated power-balancing fields.
+This pointwise failure prevents qualification of that linear approximation; it does not quantify real device power error.
+Complete collision coverage and justified distribution response remain prerequisites for physical electrical coupling.
+
 ## Graduate acceptance decision
 
 **Decision:** Not accepted; required evidence reviews and learner assessments remain incomplete.
