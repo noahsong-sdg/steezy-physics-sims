@@ -1,6 +1,6 @@
 # Logarithmic slab mesh comparison
 
-Date: 30 November 2026. Status: numerical campaign running; no acceptance decision.
+Date: 30 November 2026. Status: complete; four spatial failures remain.
 
 ## Problem and change
 
@@ -51,3 +51,21 @@ Campaign command:
 ```sh
 /Users/noahs/Developer/salamander-env/envs/moose/bin/python scientific/electron-applicability/check_two_level_log_mesh.py /tmp/two-level-log-mesh docs/reviews/graduate-two-level-log-mesh-20261130/summary.json /Users/noahs/Developer/plasma-private-data/two-level-log-mesh-20261130
 ```
+
+## Completed campaign
+
+All 16 independent population, source residual, and energy checks pass.
+Twelve cases pass all resolution checks; four fail spatial refinement.
+All angular and frequency checks pass. The campaign exits with status 1 because acceptance is incomplete.
+All 112 raw native and independent files and the manifest identity were verified after completion.
+See the [case table](summary.csv) and [identity summary](summary.json).
+
+| theta | epsilon | reference depth | failed spatial flux change |
+| ---: | ---: | ---: | ---: |
+| 1.0 | 0.001 | 1000.0 | 0.224508% |
+| 1.0 | 0.001 | 100000.0 | 0.447402% |
+| 5.0 | 0.001 | 1000.0 | 0.332410% |
+| 5.0 | 0.001 | 100000.0 | 0.488800% |
+
+The logarithmic map is not a complete remedy at the declared resolution.
+Keep all failed evidence and continue spatial qualification before quantitative radiation-loss admission.

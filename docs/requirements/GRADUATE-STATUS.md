@@ -186,3 +186,8 @@ The [fine fourth-power mesh study](../reviews/graduate-two-level-fine-mesh-20261
 All seven pass source residual and energy criteria; four pass all resolution checks, while three retain spatial failures.
 All repeated 256-cell outputs remain byte-identical; the retained manifest and source identity are verified.
 The declared logarithmic reference-depth mesh is the next numerical comparison. App admission remains closed.
+
+The [logarithmic slab mesh study](../reviews/graduate-two-level-log-mesh-20261130/README.md) completes all 16 declared cases.
+All independent population, source residual, and energy criteria pass; twelve cases pass resolution and four retain spatial failures.
+All angular and frequency checks pass. All 112 raw identities and the manifest are verified.
+The mesh change does not close spatial qualification, multilevel physics, physical validation, or app admission.
