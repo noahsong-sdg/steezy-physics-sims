@@ -13,9 +13,9 @@ else{
  for(const child of [...main.children])if(!child.matches('.intro'))child.remove();
  const cards=document.createElement('section');cards.className='antares-subjects';cards.setAttribute('aria-label','Select an Antares subject');
  cards.innerHTML=[
-  ['reactor','Learn how reactor heat becomes electricity','Inspect the core, heat pipes, heat exchanger, and power equipment. Connect each component to its equation and engineering limits.'],
-  ['materials','Learn how material structure affects heat transport','Inspect TRISO layers and recorded SiC atoms. Calculate conductivity from reservoir energy and temperature gradients. Test the limits of each record.'],
-  ['accelerator','Learn how electric fields, magnets, and vacuum affect a beam','Inspect a generic accelerator. Connect each hardware region to a test-particle equation. Compare charged and neutral particles.'],
+  ['reactor','Reactor','Inspect the core, heat pipes, heat exchanger, and power equipment. Connect each component to its equation and engineering limits.'],
+  ['materials','Materials','Inspect TRISO layers and recorded SiC atoms. Calculate conductivity from reservoir energy and temperature gradients. Test the limits of each record.'],
+  ['accelerator','Accelerator','Inspect a generic accelerator. Connect each hardware region to a test-particle equation. Compare charged and neutral particles.'],
  ].map(([id,title,text])=>`<article><a class="canvas-wrap preview-link" href="/antares-${id}.html" aria-label="Open the ${id} lesson"><canvas id="preview-${id}" aria-label="${id==='materials'?'Generic TRISO particle':id==='reactor'?'Illustrative reactor':'Generic accelerator'} preview. Drag to orbit."></canvas></a><h2><a href="/antares-${id}.html">${title}</a></h2><p>${text}</p></article>`).join('');main.append(cards);
  for(const link of cards.querySelectorAll<HTMLAnchorElement>('.preview-link')){let down=[0,0];link.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];});link.addEventListener('click',e=>{if(e.detail&&Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)e.preventDefault();});}
  const sources=document.querySelector<HTMLAnchorElement>('header>a:last-child')!;sources.href='/antares-reactor.html#sources';
