@@ -8,11 +8,40 @@ fn angular(alpha: f64) -> Result<(f64, f64), String> {
     if !alpha.is_finite() || alpha <= 0.0 {return Err("Alpha must be finite and positive.".into());}
     Ok((2.0/(alpha+1.0), 4.0*alpha/((alpha+1.0)*(alpha+2.0))))
 }
-fn cosine(alpha: f64, u: f64) -> Result<f64,String> {
+pub(crate) fn cosine(alpha: f64, u: f64) -> Result<f64,String> {
     angular(alpha)?;
     if !u.is_finite() || !(0.0..=1.0).contains(&u) {return Err("Uniform sample must be in [0,1].".into());}
     Ok(2.0*u.powf(1.0/alpha)-1.0)
 }
+
+/// Equal-mass elastic scattering for the conditional VSS angular law.
+pub(crate) fn scatter(v1: [f64;3], v2: [f64;3], alpha: f64, u: f64, w: f64)
+    -> Result<([f64;3],[f64;3]),String> {
+    let c=cosine(alpha,u)?;
+    if !v1.iter().chain(&v2).all(|x|x.is_finite()) || !w.is_finite() || !(0.0..=1.0).contains(&w) {
+        return Err("Velocities must be finite; azimuth sample must be in [0,1].".into());
+    }
+    let g=std::array::from_fn::<_,3,_>(|i|v1[i]-v2[i]);
+    let speed=g[0].hypot(g[1]).hypot(g[2]);
+    if !speed.is_finite() {return Err("Relative speed is outside the finite range.".into());}
+    if speed==0.0 {return Ok((v1,v2));}
+    let d=g.map(|x|x/speed);
+    let axis=(0..3).min_by(|&i,&j|d[i].abs().total_cmp(&d[j].abs())).unwrap();
+    let mut unit=[0.0;3];unit[axis]=1.0;
+    let cross=|a:[f64;3],b:[f64;3]|[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+    let transverse=cross(d,unit);
+    let norm=transverse[0].hypot(transverse[1]).hypot(transverse[2]);
+    let e1=transverse.map(|x|x/norm);let e2=cross(d,e1);
+    let sine=((1.0-c)*(1.0+c)).sqrt();
+    let phi=std::f64::consts::TAU*w;
+    let rotated=std::array::from_fn::<_,3,_>(|i|speed*(c*d[i]+sine*(e1[i]*phi.cos()+e2[i]*phi.sin())));
+    let center=std::array::from_fn::<_,3,_>(|i|v1[i]/2.0+v2[i]/2.0);
+    let out1=std::array::from_fn(|i|center[i]+rotated[i]/2.0);
+    let out2=std::array::from_fn(|i|center[i]-rotated[i]/2.0);
+    if !out1.iter().chain(&out2).all(|x|x.is_finite()) {return Err("Scattered velocity is outside the finite range.".into());}
+    Ok((out1,out2))
+}
+
 fn rate(speed: f64, alpha: f64) -> Result<f64,String> {
     let (_,a2)=angular(alpha)?;
     if !speed.is_finite() || speed<=0.0 {return Err("Relative speed must be finite and positive.".into());}
@@ -65,5 +94,35 @@ fn main()->Result<(),String> {
         }
         for t in [99.0,3001.0,f64::NAN] {assert!(row(t,1.0).is_err());}
         for u in [-0.1,1.1,f64::NAN] {assert!(cosine(1.0,u).is_err());}
+    }
+}
+
+#[cfg(test)] mod elastic_tests {
+    use super::*;
+    #[test] fn zero_relative_speed_preserves_both_velocities() {
+        let v=[12.0,-7.0,3.0];assert_eq!(scatter(v,v,2.0,0.4,0.2).unwrap(),(v,v));
+    }
+    #[test] fn invalid_samples_fail_even_at_zero_relative_speed() {
+        for (a,u,w) in [(0.0,0.5,0.5),(1.0,-0.1,0.5),(1.0,0.5,f64::NAN),(1.0,0.5,1.1)] {
+            assert!(scatter([0.0;3],[0.0;3],a,u,w).is_err());
+        }
+        assert!(scatter([f64::NAN,0.0,0.0],[0.0;3],1.0,0.5,0.5).is_err());
+    }
+    #[test] fn momentum_and_energy_survive_axes_and_generic_directions() {
+        for v in [[1.0,0.0,0.0],[0.0,1.0,0.0],[0.0,0.0,1.0],[1.0,2.0,3.0]] {
+            for a in [1.0,1.5,2.0] {for u in [0.0,0.3,1.0] {
+                let (x,y)=scatter(v,[0.0;3],a,u,0.7).unwrap();
+                for i in 0..3 {assert!((x[i]+y[i]-v[i]).abs()<1e-13);}
+                let energy:f64=x.iter().chain(&y).map(|z|z*z).sum();
+                assert!((energy-v.iter().map(|z|z*z).sum::<f64>()).abs()<1e-12);
+            }}
+        }
+    }
+    #[test] fn common_drift_does_not_change_relative_scattering() {
+        let v1=[1.0,2.0,3.0];let v2=[-4.0,0.0,1.0];let drift=[100.0,-50.0,20.0];
+        let (x,y)=scatter(v1,v2,1.5,0.4,0.7).unwrap();
+        let shifted=|v:[f64;3]|std::array::from_fn(|i|v[i]+drift[i]);
+        let (sx,sy)=scatter(shifted(v1),shifted(v2),1.5,0.4,0.7).unwrap();
+        for i in 0..3 {assert!((sx[i]-x[i]-drift[i]).abs()<1e-12);assert!((sy[i]-y[i]-drift[i]).abs()<1e-12);}
     }
 }

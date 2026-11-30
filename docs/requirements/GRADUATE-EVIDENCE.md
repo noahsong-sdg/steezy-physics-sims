@@ -211,3 +211,8 @@ The [neutral collision-law calibration](../reviews/graduate-neutral-collision-la
 All four Rust tests and four malformed persisted-data controls pass. Relative comparison errors remain below 7e-16.
 Three angular laws reproduce the same fitted viscosity but give momentum-transfer cross-section ratios 1, 7/9, and 2/3.
 This identifies a missing physical constraint. Differential scattering or applicable diffusion evidence, collision dynamics, density-transition checks, and app admission remain open.
+
+The [elastic neutral-pair reference](../reviews/graduate-neutral-elastic-pair-20261130/README.md) verifies the conditional VSS velocity update.
+All 216 cases pass independent momentum, energy, relative-speed, scattering-angle, and transverse-mean checks within 1e-12.
+Eight Rust tests pass, including four new pair tests. Four malformed persisted-data controls are rejected.
+The prior viscosity campaign remains byte-identical. Collision selection, thermal equilibrium, physical angular data, and density-transition wall loss remain open.
