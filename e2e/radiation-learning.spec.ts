@@ -40,3 +40,17 @@ test('solver balance exercise reveals answers without overflow',async({page})=>{
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  expect(errors).toEqual([]);
 });
+
+test('agreement exercise keeps answers closed and evidence visible',async({page})=>{
+ const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
+ await page.goto('/tutorial-03.html');
+ const heading=page.getByRole('heading',{name:'Can two agreeing solvers share a mesh error?',exact:true});
+ await heading.scrollIntoViewIfNeeded();await expect(heading).toBeVisible();
+ const summary=page.getByText('Check the agreement answers',{exact:true});
+ await expect(summary.locator('..')).toHaveJSProperty('open',false);
+ await summary.click();
+ await expect(page.getByText('The solvers can share the same discretization error.',{exact:false})).toBeVisible();
+ await expect(page.getByRole('link',{name:'coupled multilevel mesh study',exact:true})).toHaveAttribute('href',/graduate-three-level-native-20261130/);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ expect(errors).toEqual([]);
+});
