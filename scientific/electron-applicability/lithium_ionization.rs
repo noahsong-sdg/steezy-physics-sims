@@ -4,7 +4,7 @@ use std::env;
 
 /// Return 2s and 1s subshell cross sections in m² at incident electron energy in eV.
 /// Preserve the paper's thresholds, 5.393 and 64.9 eV, for source reproduction.
-fn cross_sections(energy_ev: f64) -> Result<[f64; 2], &'static str> {
+pub(crate) fn cross_sections(energy_ev: f64) -> Result<[f64; 2], &'static str> {
     if !energy_ev.is_finite() || energy_ev < 0.0 {
         return Err("Supply a finite nonnegative incident energy in eV.");
     }
