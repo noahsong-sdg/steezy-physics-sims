@@ -27,7 +27,7 @@ test('every displayed tutorial, calculator and summary equation has an explicit 
  }
  const calculator=new JSDOM(equilibriumPage(readFileSync('docs/EQUILIBRIUM-COMPOSITION.md','utf8')));t.after(()=>calculator.window.close());
  assert.equal(calculator.window.document.querySelectorAll('.equation button[data-equation-plot]').length,5);
- assert.equal(count,20);
+ assert.equal(count,22);
  const summary=new JSDOM(withEquationDerivations(readFileSync('web-assets/how-it-works.html','utf8')));t.after(()=>summary.window.close());
  assert.equal(summary.window.document.querySelectorAll('.equation button[data-equation-plot]').length,2);
  assert.equal(summary.window.document.querySelectorAll('template[data-equation-derivation]').length,2);
@@ -165,3 +165,14 @@ test('equation dialog updates curves, preserves undefined results and returns fo
  assert.equal(dialog.querySelectorAll('#equation-derivation-panel li').length,3);
  assert.equal(doc.querySelectorAll('template')[0].content.querySelectorAll('li').length,4,'opening a derivation must not consume its template');
 });
+
+ test('thermal plots preserve heat signs, equilibrium and the combined power ledger',()=>{
+ near(at('solid-cell',-50)[0]!,0);
+ near(at('solid-cell',0)[0]!,10);
+ near(at('solid-cell',50)[0]!,20);
+ for(const flow of [0,.05,.1,.2]){
+  const [deposited,outlet,storage]=at('coolant-balance',flow);
+  near(deposited!,outlet!+storage!);near(outlet!,flow*4180*2);
+ }
+ near(at('coolant-balance',1000/(4180*2))[2]!,0);
+ });

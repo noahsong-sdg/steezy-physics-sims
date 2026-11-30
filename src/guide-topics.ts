@@ -45,6 +45,7 @@ export const numberedTutorials = [
   {id:'stopping',heading:'Why do most ions heat the target?',actions:[]},
   {id:'current',heading:'What changes when beam current increases?',actions:[['beamSource','Open the source example']]},
   {id:'loading',heading:'Why does output change during a pulse?',actions:[['beamTarget','Open the target example']]},
+  {id:'coolant',heading:'How does heat reach the coolant?',actions:[]},
   {id:'limits',heading:'What does this source tell us about a power plant?',actions:[]},
  ]},
 ] as const satisfies readonly {number:string;title:string;topics:readonly GuideTopic[]}[];

@@ -24,6 +24,9 @@ const rotorNote='Exact two-population solution from rest. Each inertia is 10⁻�
 const plot=(title:string,x:Input,y:string,labels:readonly string[],inputs:readonly Input[],note:string,values:EquationPlot['values']):EquationPlot=>({title,x,y,labels,inputs,note,values});
 
 export const equationPlots={
+ 'solid-cell':plot('Heat balance in one solid cell',input('difference','Neighbour minus cell temperature (K)',-100,100,1,0),'Temperature rate (K/s)',['Cell temperature rate'],[input('power','Deposited power (W)',0,1000,10,100),input('conductance','Thermal conductance (W/K)',0,20,.1,2),input('capacity','Cell heat capacity (J/K)',1,100,1,10)],'Instantaneous one-link balance with constant positive heat capacity. This is not a transient solution or a target temperature prediction.',(difference,p)=>[(p.power+p.conductance*difference)/p.capacity]),
+ 'coolant-balance':plot('Combined solid and coolant energy balance',input('flow','Mass flow (kg/s)',0,.2,.001,.1),'Power (W)',['Deposited power','Outlet heat','Storage rate'],[input('power','Deposited power (W)',0,2000,10,1000),input('cp','Coolant specific heat (J/kg/K)',100,5000,10,4180),input('rise','Outlet minus inlet temperature (K)',0,20,.1,2)],'An instantaneous account with specified outlet rise and constant specific heat. Negative storage means cooling. This does not supply a heat-transfer correlation or a zero-flow convection model.',(flow,p)=>[p.power,flow*p.cp*p.rise,p.power-flow*p.cp*p.rise]),
+
  'plant-electricity':plot('Plant electricity balance',input('internal','Internal electric use (MW)',0,1000,10,150),'Power (MW)',['Gross electricity','Net electricity','Conversion heat rejection'],[input('thermal','Recoverable thermal power (MW)',0,2000,10,1000),input('efficiency','Conversion efficiency (%)',0,100,1,40)],'Conditional plant account, not a Marathon prediction. Thermal power includes energy delivered to the converter. Internal use includes all plant electric loads. Conversion heat rejection is not total site heat rejection.',(internal,p)=>{const gross=p.thermal*p.efficiency/100;return [gross,gross-internal,p.thermal-gross];}),
  speed:plot('Tangential speed',radius,'Speed (m/s)',['Gas speed'],[omega],'Rigid rotation: angular speed stays constant. Speed increases with distance from the axis.',(r,p)=>[p.omega*r/100]),
  density:plot('Density relative to the axis',radius,'Density / own axis density',['⁶Li','⁷Li'],[temperature,omega],neutral+' These ratios are not isotope percentages.',(r,p)=>[6.0151228874,7.0160034366].map(m=>Math.exp(m*1.66053906892e-27*p.omega**2*(r/100)**2/(2*k*p.temperature)))),
@@ -60,6 +63,7 @@ export const equationPlots={
 
 export type EquationPlotId=keyof typeof equationPlots;
 export const equationGroups={
+ 'solid-cell':['solid-cell'],'coolant-balance':['coolant-balance'],
  'plant-electricity':['plant-electricity'],
  'radial-balance':['pressure','density'],speed:['speed'],density:['density'],composition:['composition'],pressure:['pressure','density-gradient'],
  'gas-law':['gas-pressure','mass-density','log-gradient'],separation:['separation'],
