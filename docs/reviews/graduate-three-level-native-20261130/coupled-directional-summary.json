@@ -1,0 +1,24 @@
+{
+  "caseCount": 16,
+  "passingCases": 16,
+  "testCount": 72,
+  "defaultTestCount": 23,
+  "maximumMatrixProductError": 3.552713678800501e-15,
+  "maximumExtrapolatedPerturbationError": 1.0249845416865355e-10,
+  "sourceSHA256": {
+    "three_level_transfer.rs": "17712b155c6df4ab87831fd00e23d49849ee3a46ca3b68060cda7dc58362d8ac",
+    "three_level_directional.rs": "d211a662594bdce15cf3d07e62f0919421e70bca7a2ba8343720849da8c08198",
+    "three_level_jacobian.rs": "6b5b5aba84c0d8d14b465d01ce22cadc808ff72280c2cc59bd10d83b684dec65",
+    "slab_directional.rs": "2a347c77949d2f8953414d478ce658a4da3d4db0659653e6e6fc875404fde6a3",
+    "slab_tangent.rs": "358540eb74bf2f24cbe7b65d0cbb874f846c25c40deef7a2a6f82c7d0c091e7b",
+    "slab_direct.rs": "40ff76256693093b5e5eb5a070f2e98817e3ea17e25f82eef8f9b17d45d65a7f",
+    "slab_mesh.rs": "2b96a8e7209cf5f651248ef7baf90643b2e0de6f86f0e76e9aab4efee0a8df88",
+    "slab_escape.rs": "e672a50f60fccf803a761ab86f361af678a17b9949bc11acb770915e4148e4b3",
+    "two_level_transfer.rs": "6d64e497dee44a7814ece734af15f71c5ddecf0f8d96cf83499e77fb5eccc0c2"
+  },
+  "testExecutableSHA256": "7445a886c42f1e0b1b6bf68b1558652f5fb2df1af5f1f1b41eddecc3571e3798",
+  "rawManifestSHA256": "0bf5e85c30eaca3ce2bb4867151e4d355f2600ce052f3944f8963a8e7740260c",
+  "coupledSolverQualified": false,
+  "physicalValidation": false,
+  "appIntegrationAllowed": false
+}

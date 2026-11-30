@@ -1,4 +1,7 @@
 //! Synthetic three-level populations coupled to nonoverlapping slab lines.
+#[cfg(directional_jacobian)]
+#[path = "three_level_directional.rs"]
+mod directional;
 #[cfg(analytic_jacobian)]
 #[path = "three_level_jacobian.rs"]
 mod jacobian;
