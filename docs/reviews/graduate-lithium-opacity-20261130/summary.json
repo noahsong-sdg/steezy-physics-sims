@@ -1,0 +1,127 @@
+{
+  "passed": true,
+  "nist_url": "https://physics.nist.gov/PhysRefData/Handbook/Tables/lithiumtable3.htm",
+  "source_sha256": "ab476d2df05c674c1369d25b09901963f16c6fe026b8baa44c1318a12203ec0a",
+  "cases": [
+    {
+      "upper_weight": 4.0,
+      "wavenumber_cm_inverse": 14903.957,
+      "temperature_k": 300.0,
+      "wavelength_m": 6.70962751704128e-07,
+      "oscillator_strength": 0.49809359543055254,
+      "doppler_hz": 1258187268.786461,
+      "integrated_m2_hz": 1.3219448107039288e-06,
+      "sigma0_m2": 5.927793983669284e-16,
+      "column_tau_point1_m2_inverse": 168696820900817.38,
+      "column_tau1_m2_inverse": 1686968209008173.8,
+      "oscillator_error": 2.525483484561164e-06,
+      "sigma_error": 0.0,
+      "passed": true
+    },
+    {
+      "upper_weight": 4.0,
+      "wavenumber_cm_inverse": 14903.957,
+      "temperature_k": 1000.0,
+      "wavelength_m": 6.70962751704128e-07,
+      "oscillator_strength": 0.49809359543055254,
+      "doppler_hz": 2297125162.267201,
+      "integrated_m2_hz": 1.3219448107039288e-06,
+      "sigma0_m2": 3.246786481099077e-16,
+      "column_tau_point1_m2_inverse": 307996847289288.9,
+      "column_tau1_m2_inverse": 3079968472892889.0,
+      "oscillator_error": 2.525483484561164e-06,
+      "sigma_error": 0.0,
+      "passed": true
+    },
+    {
+      "upper_weight": 4.0,
+      "wavenumber_cm_inverse": 14903.957,
+      "temperature_k": 3000.0,
+      "wavelength_m": 6.70962751704128e-07,
+      "oscillator_strength": 0.49809359543055254,
+      "doppler_hz": 3978737492.391694,
+      "integrated_m2_hz": 1.3219448107039288e-06,
+      "sigma0_m2": 1.8745330488637897e-16,
+      "column_tau_point1_m2_inverse": 533466188076081.06,
+      "column_tau1_m2_inverse": 5334661880760810.0,
+      "oscillator_error": 2.525483484561164e-06,
+      "sigma_error": 0.0,
+      "passed": true
+    },
+    {
+      "upper_weight": 2.0,
+      "wavenumber_cm_inverse": 14903.622,
+      "temperature_k": 300.0,
+      "wavelength_m": 6.709778334420989e-07,
+      "oscillator_strength": 0.24905799386811778,
+      "doppler_hz": 1258158988.1939282,
+      "integrated_m2_hz": 6.610021200406985e-07,
+      "sigma0_m2": 2.9640968616000027e-16,
+      "column_tau_point1_m2_inverse": 337370891267097.7,
+      "column_tau1_m2_inverse": 3373708912670977.0,
+      "oscillator_error": 2.5254834847832086e-06,
+      "sigma_error": 2.220446049250313e-16,
+      "passed": true
+    },
+    {
+      "upper_weight": 2.0,
+      "wavenumber_cm_inverse": 14903.622,
+      "temperature_k": 1000.0,
+      "wavelength_m": 6.709778334420989e-07,
+      "oscillator_strength": 0.24905799386811778,
+      "doppler_hz": 2297073529.205635,
+      "integrated_m2_hz": 6.610021200406985e-07,
+      "sigma0_m2": 1.62350271372859e-16,
+      "column_tau_point1_m2_inverse": 615952157975373.5,
+      "column_tau1_m2_inverse": 6159521579753735.0,
+      "oscillator_error": 2.5254834847832086e-06,
+      "sigma_error": 4.440892098500626e-16,
+      "passed": true
+    },
+    {
+      "upper_weight": 2.0,
+      "wavenumber_cm_inverse": 14903.622,
+      "temperature_k": 3000.0,
+      "wavelength_m": 6.709778334420989e-07,
+      "oscillator_strength": 0.24905799386811778,
+      "doppler_hz": 3978648061.3057113,
+      "integrated_m2_hz": 6.610021200406985e-07,
+      "sigma0_m2": 9.373297288012893e-17,
+      "column_tau_point1_m2_inverse": 1066860432645038.5,
+      "column_tau1_m2_inverse": 1.0668604326450384e+16,
+      "oscillator_error": 2.5254834847832086e-06,
+      "sigma_error": 4.440892098500626e-16,
+      "passed": true
+    }
+  ],
+  "doublet_column_bounds": [
+    {
+      "temperature_k": 300.0,
+      "conservative_doublet_column_tau_point1_m2_inverse": 112462019316400.58
+    },
+    {
+      "temperature_k": 1000.0,
+      "conservative_doublet_column_tau_point1_m2_inverse": 205326616140581.06
+    },
+    {
+      "temperature_k": 3000.0,
+      "conservative_doublet_column_tau_point1_m2_inverse": 355636131301678.4
+    }
+  ],
+  "gaussian_normalization_error": 0.0,
+  "failure_controls": {
+    "temperature": true,
+    "mass": true,
+    "weight": true,
+    "energy_units": true
+  },
+  "source_comparison": {
+    "a_relative_difference": 0.016260162601626105,
+    "term_energy_relative_difference": 3.667957191089144e-06,
+    "passed": true
+  },
+  "script_sha256": "1aaf464cc6d72f695aa5bd45ad66707cb14ab99c140ee4f9bac86d03526b6d5d",
+  "executable_sha256": "94f35081cff9184910b2ca530c508f496e018330cfff2e97e5d890fbab0ab2d8",
+  "physical_device_validation": false,
+  "app_integration_allowed": false
+}

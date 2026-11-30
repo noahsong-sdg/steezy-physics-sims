@@ -1,0 +1,19 @@
+{
+  "url": "https://physics.nist.gov/PhysRefData/Handbook/Tables/lithiumtable3.htm",
+  "checkedDate": "2026-11-30",
+  "access": "Official table and bibliography checked through the research reader; direct local acquisition returned HTTP 403.",
+  "rawHtmlAcquired": false,
+  "radiativeReference": "FW96: Fuhr and Wiese, CRC Handbook, 77th edition (1996)",
+  "energyReference": "REB95: Radziemski, Engleman and Brault, Physical Review A 52, 4462 (1995)",
+  "interpretation": "Compilation consistency only; underlying experimental independence not established.",
+  "versions": {
+    "python": "3.14.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "code_sha256": {
+    "scientific/electron-applicability/lithium_opacity.rs": "849ea6caada322b77e007095ad7e443433289323b87589f15121acf8134387d5",
+    "scientific/electron-applicability/check_lithium_opacity.py": "1aaf464cc6d72f695aa5bd45ad66707cb14ab99c140ee4f9bac86d03526b6d5d",
+    "scientific/electron-applicability/test_lithium_opacity.py": "7148da800ceec0fe23ffb387af78bc91968cbcafc20fcae56b2a30b5a07d2aa9"
+  }
+}

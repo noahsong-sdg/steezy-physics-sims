@@ -154,3 +154,7 @@ This verifies the conversion scale within its rounded coefficient budget, not th
 The [conditional photon-escape population study](../reviews/graduate-lithium-inelastic-source-20261130/RADIATION-RESULTS.md) passes 25 temperature-density cases.
 Independent population and energy ledgers agree; five collision-only outputs remain byte-identical.
 Opacity, ionization, recombination, electron-energy feedback, applicable rate accuracy, and app admission remain open.
+
+The [resonance absorption screen](../reviews/graduate-lithium-opacity-20261130/README.md) passes six public-reference component cases.
+The retained resonance coefficient and collapsed energy pass their source-consistency budgets.
+Actual neutral columns, radiation transport, underlying reference independence, and device optical thinness remain open.
