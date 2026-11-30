@@ -112,3 +112,7 @@ Rates remain mathematical sensitivity inputs. Spatial, momentum, thermal, materi
 The [radial surface reference](../reviews/graduate-radial-surface-20261129/README.md) adds an isotope surface inventory to the outer radial cell.
 All 90 conditional cases pass declared conservation, spatial/time refinement, and independent continuous-time checks.
 The original reflecting campaign remains byte-identical. Physical surface rates, actual outlet geometry, and surface momentum/energy coupling remain open.
+
+The [lithium surface source review](../reviews/graduate-lithium-surface-data-20261129/README.md) records coverage-dependent release evidence and candidate public component comparisons.
+It excludes non-lithium gauge transients and substrate-mismatched sticking data from coefficient calibration.
+No physical surface coefficient is admitted. Finite substrate capacity, condensed-film behavior, and matched measurement operators remain required.
