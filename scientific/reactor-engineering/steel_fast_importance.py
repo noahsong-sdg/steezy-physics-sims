@@ -2,6 +2,7 @@
 import argparse
 import json
 import os
+import math
 from pathlib import Path
 import openmc
 from official_fng import CELLS, sha
@@ -28,9 +29,20 @@ def load_multigroup_model(path):
     return model
 
 
-def run(source, output, rays=100000, batches=100, inactive=30, seed=2201):
+def detector_flux_target(energy_min_ev=1e6):
+    """Set the energy range without changing the physical benchmark tallies."""
+    if isinstance(energy_min_ev, bool) or not isinstance(energy_min_ev, (int, float)) or not math.isfinite(energy_min_ev) or not 0 <= energy_min_ev < 20e6:
+        raise ValueError('Supply a finite lower energy from zero to less than 20 MeV.')
+    tally = openmc.Tally(name='deep_detector_fast_flux' if energy_min_ev == 1e6 else 'deep_detector_flux')
+    tally.filters = [openmc.CellFilter(CELLS[1][8:]), openmc.EnergyFilter([energy_min_ev, 20e6])]
+    tally.scores = ['flux']
+    return tally
+
+
+def run(source, output, rays=100000, batches=100, inactive=30, seed=2201, energy_min_ev=1e6):
     if any(not isinstance(v, int) or isinstance(v, bool) for v in [rays, batches, inactive, seed]) or rays<1 or batches<2 or not 0<=inactive<batches or seed<1:
         raise ValueError('Supply positive rays and seed, and more batches than inactive batches.')
+    tally = detector_flux_target(energy_min_ev)
     source, output = Path(source).resolve(), Path(output).resolve()
     if output.exists():
         raise FileExistsError(output)
@@ -40,9 +52,6 @@ def run(source, output, rays=100000, batches=100, inactive=30, seed=2201):
     if len(generators) != 1:
         raise ValueError('The FNG importance study requires one weight-window generator.')
     domain = configure_importance_domain(model, generators[0].mesh)
-    tally = openmc.Tally(name='deep_detector_fast_flux')
-    tally.filters = [openmc.CellFilter(CELLS[1][8:]), openmc.EnergyFilter([1e6,20e6])]
-    tally.scores = ['flux']
     model.tallies = openmc.Tallies([tally])
     for generator in model.settings.weight_window_generators:
         generator.targets = [tally.id]
@@ -51,7 +60,8 @@ def run(source, output, rays=100000, batches=100, inactive=30, seed=2201):
     model.settings.particles = rays
     model.settings.seed = seed
     output.mkdir(parents=True)
-    record = dict(qualified=False, status='started', target='integrated 1-20 MeV flux in last five group-1 detectors; not IRDFF response',
+    record = dict(qualified=False, status='started', target=f'flux from {energy_min_ev:g} to 20000000 eV in last five group-1 detectors; not IRDFF response',
+                  targetEnergyBoundsEv=[energy_min_ev, 20e6],
                   raysPerBatch=rays, batches=batches, inactive=inactive, seed=seed, integrationDomain=domain,
                   inputSHA256={str(p):sha(p) for p in inputs+[Path(__file__).resolve(),Path(__file__).with_name('steel_cadis_pilot.py')]})
     previous = Path.cwd()
@@ -77,4 +87,5 @@ if __name__ == '__main__':
     parser.add_argument('--batches',type=int,default=100)
     parser.add_argument('--inactive',type=int,default=30)
     parser.add_argument('--seed',type=int,default=2201)
-    args=parser.parse_args(); run(args.source,args.output,args.rays,args.batches,args.inactive,args.seed)
+    parser.add_argument('--energy-min-ev',type=float,default=1e6)
+    args=parser.parse_args(); run(args.source,args.output,args.rays,args.batches,args.inactive,args.seed,args.energy_min_ev)

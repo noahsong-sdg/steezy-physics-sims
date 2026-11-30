@@ -253,3 +253,19 @@ The [split-control review](../../reviews/graduate-steel-splits-20261129/README.m
 All twelve runs completed, but no setting passed the deep-detector precision test.
 The evidence audits passed within their stated scope.
 S-02.05 remains open. These results do not permit app integration.
+
+## Full-energy importance pilot
+
+The native random-ray filter validator does not support the benchmark's energy-function response filters.
+The current fast-flux target excludes energies below 1 MeV.
+Declare `output/graduate-steel-full-energy-20261129` before execution.
+Use `fng-cadis-pilot-v5`, the corrected full domain, and the existing 10/27/10 mesh.
+Use 5,000 rays per batch, 20 batches, 10 inactive batches, and seed 2601.
+Change only the target's lower energy from 1 MeV to zero.
+Keep the upper energy at 20 MeV and retain the five deep group-1 detector cells.
+The target remains flux. It is not an IRDFF reaction-response target.
+Record native exit status, runtime, peak resident memory, miss rates, and weight-window coverage by energy.
+Apply a 120-second native runtime limit. Retain a timeout as incomplete evidence.
+Require forward and adjoint miss rates below 1% before a continuous-energy follow-up.
+This pilot does not close detector precision, benchmark agreement, or device qualification.
+Declare any continuous-energy follow-up separately before execution.
