@@ -19,6 +19,7 @@ export const numberedTutorials = [
  {number:'03',title:'Heating and cooling',topics:[
   {id:'budget',heading:'Why add a temperature model?',diagram:'energy',actions:[['work','Show drive work'],['thermal','Open thermal controls'],['thermalPlot','Show temperature']]},
   {id:'flow',heading:'Where does the heat go?',diagram:'heat-flow',actions:[['thermalProfile','Show temperature profile'],['gasEnergy','Show species energy']]},
+  {id:'electron-energy',heading:'Does constant electron energy mean constant temperature?',actions:[]},
   {id:'limits',heading:'Can a field change decrease resistive heating?',diagram:'magnetic',actions:[['magneticLeverage','Show magnetic leverage'],['lithiumSurfaces','Show lithium surfaces']]},
  ]},
  {number:'04',title:'Purity and recovery',topics:[

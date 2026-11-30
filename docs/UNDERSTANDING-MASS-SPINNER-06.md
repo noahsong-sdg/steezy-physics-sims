@@ -72,7 +72,7 @@ An electron energy distribution gives the fraction of electrons in each energy r
 A Maxwellian is one distribution shape. A mean energy does not uniquely specify that shape.
 Electron temperature in this example is an energy parameter in eV, not the neutral-gas temperature in kelvin.
 
-**Predict first:** Two electron populations have the same mean energy and density.
+Predict first: Two electron populations have the same mean energy and density.
 One population is Maxwellian. The other contains a cold majority and a hot minority.
 Must their lithium ionization rates be equal? Must the hot minority always increase the rate?
 
@@ -127,13 +127,16 @@ Accurate integration does not remove those limitations.
 
 </details>
 
-**Graduate exercise:** Construct two normalized energy distributions with the same mean and different rates for a threshold cross section.
+Graduate exercise: Construct two normalized energy distributions with the same mean and different rates for a threshold cross section.
 Derive the reaction rate for each distribution. State which extra observations or kinetic equations would select a physical distribution.
 A complete answer must distinguish a mathematical counterexample from a predicted electron population.
 
 Read the [distribution-shape study](reviews/graduate-lithium-shape-20261129/README.md) for resolution checks and source definitions.
 Read the [electron-timescale screen](reviews/graduate-electron-regime-20261129/README.md) before treating Maxwellian rates as device evidence.
 Neither calculation establishes an electron distribution for Marathon equipment.
+
+[Tutorial 3: electron energy and temperature](UNDERSTANDING-MASS-SPINNER-03.md#electron-energy) derives the changing-electron-number energy balance.
+Its [electrical-response exercise](UNDERSTANDING-MASS-SPINNER-03.md#electrical-response-regime) tests a physical approximation that accurate numerical integration cannot establish.
 
 ## Which predictions have sufficient evidence?
 
