@@ -240,3 +240,12 @@ reference identities, six source identities, and executable hash are verified.
 Peak native RSS is 1.84 MiB. The declared coupled quadrature study is now running.
 Multilevel spatial convergence, real rate applicability, electron/charge feedback,
 physical validation, and app admission remain open.
+
+
+The [coupled native quadrature study](../reviews/graduate-three-level-native-20261130/README.md)
+completes all sixteen cases and 48 re-solves with unchanged criteria. All angular,
+frequency, combined, native residual, and energy comparisons pass. All 145 raw
+identities, source/executable identities, and baseline identities are verified.
+Maximum population change is 5.94122e-10 and maximum relative escaped-power
+change is 7.41344e-10. The declared spatial-refinement study remains next;
+these eight-cell results do not close spatial or physical qualification.

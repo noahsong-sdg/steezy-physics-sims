@@ -1,6 +1,6 @@
 # Coupled native three-level populations
 
-Date: 30 November 2026. Status: initial independent comparison complete, 16/16 pass; coupled quadrature running.
+Date: 30 November 2026. Status: initial independent and coupled quadrature comparisons complete; spatial qualification open.
 
 ## Gap and method
 
@@ -105,3 +105,19 @@ This establishes initial independent discrete-method agreement for the synthetic
 eight-cell model. It does not establish coupled quadrature or spatial convergence,
 real rates, physical device cooling, or app admission. The declared coupled
 quadrature campaign has started after verification of the complete baseline.
+
+## Completed coupled quadrature result
+
+All sixteen cases and 48 re-solves pass the unchanged criteria. See the
+[quadrature summary](quadrature-summary.json). Maximum population changes are
+5.94122e-10 for combined/angular refinement and 1.01253e-13 for frequency
+refinement, against the 1e-6 limit. Maximum relative escaped-power changes are
+7.40714e-10 combined, 2.67925e-10 angular, and 7.41344e-10 frequency, against
+1e-5. Every native population and energy qualification also passes.
+
+All 145 raw identities, the manifest, five source identities, executable hash,
+and baseline summary/manifest identities are verified. Exact source copies
+remain with the private quadrature campaign. The [spatial protocol](SPATIAL.md)
+defines the next independent convergence requirement. These results qualify
+coupled quadrature for the declared eight-cell cases only, not spatial accuracy,
+real-device cooling, or app admission.
