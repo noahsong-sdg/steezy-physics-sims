@@ -150,3 +150,7 @@ It distinguishes laboratory energy transfer, mechanical work, and wall heat. Act
 The [local wall/film reference](../reviews/graduate-wall-film-20261130/README.md) connects local particle crossing flux to finite film availability.
 All 648 cases pass analytic growth/depletion and time-refinement checks, with 16 Rust tests.
 The gas/bath kinetic-energy account closes. Complete film/wall energy, temperature feedback, actual exchange probabilities, spatial validity, and measurements remain open.
+
+The [liquid caloric reference](../reviews/graduate-lithium-caloric-20261130/README.md) implements source-based liquid properties and a separately declared ideal atomic gas energy reference.
+Six Rust tests and independent Cp integration pass, but the exact-temperature source-table gate fails at the first displayed row.
+A lower-endpoint rounding diagnostic is retained as inference. Caloric admission, complete phase energy, and coupled wall feedback remain open.
