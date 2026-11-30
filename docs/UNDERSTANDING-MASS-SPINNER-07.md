@@ -344,3 +344,46 @@ That rule alone does not establish the uncertainty of correlated source iteratio
 3. No. Check sampling and resolution against the detector responses. More inactive iterations alone do not prove convergence.
 
 </details>
+
+### Does a point input guarantee a point-source calculation?
+
+No. The input can specify one coordinate, while the numerical method spreads emission over a finite region.
+In this model, the native solver finds the cell and mesh bin that contain the point.
+It applies the external source to that region, then normalizes the total source strength.
+Correct total strength does not establish the correct spatial shape.
+
+The [native point-source mapping](reviews/graduate-steel-point-mapping-20261130/README.md) verifies this behavior for the retained steel importance model.
+All 36 source components select one void region below the material boundary.
+This is a result for that numerical model, not a measurement of the physical neutron source.
+
+The [local source-mesh study](reviews/graduate-steel-source-spatial-20261130/README.md) keeps the input point fixed and changes only the mesh in the emitting void cell.
+Its source box has width 2h in x, depth h in y, and width 2h in z.
+Thus, its volume is `V = (2h)(h)(2h) = 4h³`.
+Its center is at y=-h/2, so the box approaches the point from the void side as h decreases.
+The other 505 cell assignments stay fixed.
+The parameter h is a numerical resolution setting, not a measured source radius.
+
+Two errors now need separate checks:
+
+- **Source representation:** Does the detector response approach a stable result as the emitting region shrinks?
+- **Sampling:** Do enough numerical tracks cross that region and carry its contribution to the detector?
+
+A smaller box can improve spatial representation while receiving fewer tracks at fixed ray count.
+A native mapping check can pass even when detector sampling is inadequate.
+The [source-coverage protocol](requirements/studies/S-02-SOURCE-COVERAGE.md) separates these questions.
+It counts active track segments; those counts are not independent neutron histories.
+Keep the detector convergence and physical benchmark checks as separate requirements.
+
+**Predict before reading the source-shape answers:**
+
+1. You halve h in all three dimensions. What happens to source volume and the center's distance below the boundary?
+2. You shrink the source box but keep the same number of rays. Must detector sampling improve?
+3. Logged and unlogged native runs have identical tallies. Does that prove an accurate point-source approximation?
+
+<details><summary>Check the source-shape answers</summary>
+
+1. Volume falls by a factor of eight because it scales as h³. The center's distance below the boundary halves.
+2. No. A smaller emitting region can receive fewer numerical tracks. Check coverage and detector response stability separately.
+3. No. Equality checks that logging preserves the tested calculation. Source spatial convergence and physical validation remain separate.
+
+</details>
