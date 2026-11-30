@@ -581,7 +581,7 @@ test('transport context opens on request while measurement controls remain avail
  }));
  for(const bounds of labelBounds){
   expect(bounds.height).toBeGreaterThanOrEqual(11);
-  expect(bounds.left).toBeGreaterThanOrEqual(0);
+  expect(bounds.left).toBeGreaterThanOrEqual(4);
   expect(bounds.right).toBeLessThanOrEqual(bounds.width);
  }
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
