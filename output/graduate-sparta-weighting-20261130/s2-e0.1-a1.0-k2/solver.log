@@ -1,0 +1,92 @@
+SPARTA (27 Aug 2026)
+Running on 1 MPI task(s)
+seed 2
+units si
+dimension 2
+global gridcut 0.0
+boundary o ao p
+create_box 0 0.8 0 0.12 -0.5 0.5
+Created orthogonal box = (0 0 -0.5) to (0.8 0.12 0.5)
+create_grid 80 24 1
+Created 1920 child grid cells
+  CPU time = 0.000196934 secs
+  create/ghost percent = 51.2107 48.7893
+global weight cell radius/only
+global nrho 4.39717991676964160e+17 fnum 2.15846064422438794e+12
+species ../li.species Li
+mixture gas Li vstream 0 0 0 temp 500.0
+create_particles gas n 122880
+Created 122880 particles
+  CPU time = 0.00806689 secs
+collide vss gas ../li-a1.0.vss
+collide_modify scheme mcf partners random
+compute gasprops grid all gas nrho kerho
+compute geometry property/grid all vol
+variable atoms grid c_gasprops[1]*c_geometry
+variable energy grid c_gasprops[2]*c_geometry
+compute inventory reduce sum v_atoms v_energy
+stats 160
+stats_style step np c_inventory[1] c_inventory[2]
+stats_modify format float %.17g
+timestep 9.73213643366221362e-07
+run 160
+Memory usage per proc in Mbytes:
+  particles (ave,min,max) = 12.5 12.5 12.5
+  grid      (ave,min,max) = 1.51379 1.51379 1.51379
+  surf      (ave,min,max) = 0 0 0
+  modify    (ave,min,max) = 0.0585938 0.0585938 0.0585938
+  total     (ave,min,max) = 14.0724 14.0724 14.0724
+Step Np c_inventory[1] c_inventory[2]
+       0   122880 15913898637737604 0.00016591283350708103
+     160    36963 4561091752675051 2.5142655247900058e-05
+Loop time of 0.34744 on 1 procs for 160 steps with 36963 particles
+Performance: 460.511 timesteps/s, 17.022 Mparticle-step/s
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Move    | 0.26888    | 0.26888    | 0.26888    |   0.0 | 77.39
+Coll    | 0.031273   | 0.031273   | 0.031273   |   0.0 |  9.00
+Sort    | 0.015786   | 0.015786   | 0.015786   |   0.0 |  4.54
+Comm    | 0.031329   | 0.031329   | 0.031329   |   0.0 |  9.02
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0.00014806 | 0.00014806 | 0.00014806 |   0.0 |  0.04
+MPI Sync| 1.4782e-05 | 1.4782e-05 | 1.4782e-05 |   0.0 |  0.00
+Other   |            | 9.775e-06  |            |       |  0.00
+
+Particle moves    = 12776880 (12.8M)
+Cells touched     = 14846837 (14.8M)
+Particle comms    = 0 (0K)
+Boundary collides = 0 (0K)
+Boundary exits    = 50717 (50.7K)
+SurfColl checks   = 0 (0K)
+SurfColl occurs   = 0 (0K)
+Surf reactions    = 0 (0K)
+Collide attempts  = 4834 (4.83K)
+Collide occurs    = 3518 (3.52K)
+Reactions         = 0 (0K)
+Particles stuck   = 0
+Axisymm bad moves = 0
+
+Particle-moves/CPUsec/proc: 3.67743e+07
+Particle-moves/step: 79855.5
+Cell-touches/particle/step: 1.16201
+Particle comm iterations/step: 1
+Particle fraction communicated: 0
+Particle fraction colliding with boundary: 0
+Particle fraction exiting boundary: 0.00396944
+Surface-checks/particle/step: 0
+Surface-collisions/particle/step: 0
+Surf-reactions/particle/step: 0
+Collision-attempts/particle/step: 0.00037834
+Collisions/particle/step: 0.000275341
+Reactions/particle/step: 0
+
+Particles: 36963 ave 36963 max 36963 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Cells:      1920 ave 1920 max 1920 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+GhostCell: 0 ave 0 max 0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+EmptyCell: 0 ave 0 max 0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0

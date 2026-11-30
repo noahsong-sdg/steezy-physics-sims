@@ -235,3 +235,7 @@ This qualifies the collisionless reference only. Matched collisional comparisons
 ## Conditional independent collisional reference — 30 November 2026
 
 The [matched SPARTA study](../reviews/graduate-sparta-collisional-20261130/README.md) records 192 completed native runs. Declared time, grid, and count screens pass; matched Rust survival and energy screens pass at collision strengths 0.1 and 1 for all three angular laws. This adds numerical evidence for S-01.07 and G-05/G-06 within the stated conditional model. Low axis-cell occupancy, full-density resolution, physical cross sections, and experimental applicability remain open. It does not close the complete study requirements.
+
+## Radial weighting qualification — 30 November 2026
+
+The [weighted SPARTA campaign](../reviews/graduate-sparta-weighting-20261130/README.md) records 160 runs with physical inventory and energy observables. Declared global analytic, refinement, and unweighted-reference checks pass. Initial axis-cell occupancy improves through radial particle weights. Observed peak memory is below 20 MB. Local distribution checks, sampling after removal, clone correlation, and full-density convergence remain open. This evidence supports part of S-01.07; it does not close the complete requirement.
