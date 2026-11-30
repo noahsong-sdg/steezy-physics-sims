@@ -120,3 +120,7 @@ No physical surface coefficient is admitted. Finite substrate capacity, condense
 The [finite substrate-site reference](../reviews/graduate-finite-sites-20261130/README.md) adds bounded coverage and a conservative nonlinear endpoint solve.
 All 162 conditional cases pass independent continuous integration and declared time-refinement gates after tightening the root tolerance.
 The first failed refinement record is retained. Condensed-film growth, physical capacity/rates, and surface momentum/energy coupling remain open.
+
+The [condensed-film reference](../reviews/graduate-condensed-film-20261130/README.md) retains distinct gas, bound-site, film, and collected inventories.
+All 432 conditional cases pass conservation, time refinement, and independent event-driven integration checks.
+The release constraint handles empty film without post-step clipping. Physical growth/rate laws and surface momentum/energy coupling remain open.
