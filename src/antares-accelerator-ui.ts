@@ -1,5 +1,5 @@
 import {equationButton} from './antares-derivations.js';
-import {ACCELERATOR_READING,readingParagraphs} from './antares-reading.js';
+import {acceleratorChapter,acceleratorChoice,acceleratorCaption} from './antares-chapters.js';
 import {createAcceleratorScene} from './antares-accelerator-scene.js';
 import {ACCELERATOR_CONCEPTS,acceleratorValue,type AcceleratorConcept} from './antares-accelerator.js';
 
@@ -13,12 +13,12 @@ export function mountAcceleratorLesson(){
  function draw(){
   const lesson=ACCELERATOR_CONCEPTS.find(x=>x.id===selected)!,x=Number(input.value),value=acceleratorValue(selected,x,neutral.checked);
   const equation=selected==='electric'?'ΔK = qΔV → ΔK/(q₀V₀) = (q/q₀)(ΔV/V₀)':selected==='vacuum'?'P(no collision) = exp(−τ); τ = L/λ':'|F| = |q|vB → |F|/(q₀v₀B₀) = (|q|/q₀)(B/B₀)';
-  const terms=selected==='electric'?'Positive charge q₀ and voltage V₀ define arbitrary reference scales. ΔK is the kinetic-energy gain. A neutral particle has q = 0.':selected==='vacuum'?'τ is dimensionless optical depth. L is path length. λ is collision mean free path. Independent collisions give exponential survival.':'Velocity is perpendicular to B and fixed at v₀. A magnet changes the direction of a charged particle without changing kinetic energy.';
   const substitution=selected==='vacuum'?`exp(−${x.toFixed(1)})`:`${neutral.checked?0:1} × ${x.toFixed(1)}`;
-  get('accelerator-equation').innerHTML=`<h2>Calculate the plotted response</h2>${equationButton(selected,equation)}<p>${terms}</p><p>${substitution} = ${value.toPrecision(4)}. ${lesson.output}.</p>`;
+  get('accelerator-equation').innerHTML=`<h2>Current calculation</h2>${equationButton(selected,equation)}<p>${substitution} = ${value.toPrecision(4)}. ${lesson.output}.</p>`;
   get('accelerator-input-value').textContent=x.toFixed(1);
   get('accelerator-result').textContent=value.toLocaleString('en-US',{maximumSignificantDigits:4});
   get('accelerator-output-label').textContent=lesson.output;
+  const caption=document.getElementById('response-caption');if(caption)caption.textContent=acceleratorCaption(selected,neutral.checked);
   get('accelerator-particle-state').textContent=neutral.checked?'Neutral test particle: q = 0':'Positive test particle: q = q₀';
   const max=selected==='vacuum'?1:4,px=(v:number)=>55+v*110,py=(v:number)=>175-v/max*150;
   const points=Array.from({length:81},(_,i)=>{const v=i/20;return `${i?'L':'M'}${px(v)},${py(acceleratorValue(selected,v,neutral.checked))}`;}).join(' ');
@@ -33,7 +33,7 @@ export function mountAcceleratorLesson(){
   selected=id;const lesson=ACCELERATOR_CONCEPTS.find(x=>x.id===id)!;
   for(const button of document.querySelectorAll<HTMLButtonElement>('[data-accelerator]'))button.setAttribute('aria-pressed',String(button.dataset.accelerator===id));
   for(const [key,text] of Object.entries({'accelerator-title':id==='electric'?'Calculate energy gain from an electric field':id==='vacuum'?'Calculate the fraction without gas collisions':'Calculate magnetic force and compare charge states','accelerator-question':lesson.question,'accelerator-reading':lesson.reading,'accelerator-limit':lesson.limit,'accelerator-control-label':lesson.control}))get(key).textContent=text;
-  get('accelerator-reading').innerHTML=readingParagraphs(ACCELERATOR_READING[id]);
+  get('accelerator-reading').innerHTML=acceleratorChapter(id);get('accelerator-choice').innerHTML=acceleratorChoice(id);
   neutral.disabled=id==='vacuum';draw();
  }
  get('accelerator-concepts').innerHTML=ACCELERATOR_CONCEPTS.map(item=>`<button data-accelerator="${item.id}" aria-pressed="false">${item.name}</button>`).join('');

@@ -5,7 +5,7 @@ test('Antares overview opens three separate visual subjects without progress con
  await expect(page.locator('#onboarding-current,#onboarding-earned,#onboarding-next,#onboarding-back,.eyebrow,#assembly')).toHaveCount(0);
  await page.getByRole('link',{name:'Reactor',exact:true}).click();await expect(page.locator('#reactor-component')).toBeVisible();await expect(page.locator('#reactor-component option')).toHaveCount(7);await expect(page.locator('.project-note')).toHaveCount(0);
  await page.locator('#reactor-component').selectOption('cycle');await expect(page.locator('#lesson-equation')).toContainText('η ≤');await expect(page.locator('#lesson-equation')).toContainText('66.67 %');
- await page.getByRole('button',{name:'turbine',exact:true}).focus();await expect(page.locator('#lesson-result')).toHaveText('66.67');
+ await page.getByRole('button',{name:'turbine',exact:true}).first().focus();await expect(page.locator('#lesson-result')).toHaveText('66.67');
  await expect(page.locator('.study-model canvas')).toBeVisible();await expect(page.locator('.study-plots #lesson-plot')).toBeVisible();
  const panels=await page.locator('.study-workspace>section').evaluateAll(nodes=>nodes.map(node=>({x:node.getBoundingClientRect().x,w:node.getBoundingClientRect().width})));
  if(info.project.name==='desktop'){expect(panels[2].w/panels[0].w).toBeCloseTo(2,0);expect(panels[1].x).toBeGreaterThan(panels[0].x);}
@@ -59,8 +59,25 @@ test('equations open derivations with keyboard access and retain the selected le
  await page.keyboard.press('Escape');await expect(dialog).not.toBeVisible();await expect(equation).toBeFocused();
  await page.locator('#reactor-component').selectOption('pipes');await equation.click();await expect(dialog).toContainText('phase-change energy');await dialog.getByRole('button',{name:'Close derivation'}).click();
  await page.locator('#lesson-input').fill('750');await equation.click();await expect(dialog).toContainText('required mass flow');await page.keyboard.press('Escape');await expect(page.locator('#lesson-result')).toHaveText('187.5');
- await page.goto('/antares-materials.html');await expect(page.locator('.project-note')).toHaveCount(0);await expect(page.locator('.study-reading>.chapter-reading')).toContainText('spatial temperature profile');
+ await page.goto('/antares-materials.html');await expect(page.locator('.project-note')).toHaveCount(0);await expect(page.locator('.study-reading>.chapter-reading').first()).toContainText('coating function, atomic motion');
  await page.locator('[data-antares-derivation="transport"]').first().click();await expect(page.getByRole('dialog')).toContainText('two heat paths');await page.keyboard.press('Escape');
  await page.goto('/antares-accelerator.html');await expect(page.locator('.project-note')).toHaveCount(0);await page.locator('[data-accelerator="magnetic"]').click();
- await page.locator('[data-antares-derivation="magnetic"]').click();await expect(page.getByRole('dialog')).toContainText('dot product');await expect(page.getByRole('dialog')).toContainText('zero');
+ await page.locator('#accelerator-equation [data-antares-derivation="magnetic"]').click();await expect(page.getByRole('dialog')).toContainText('dot product');await expect(page.getByRole('dialog')).toContainText('zero');
+});
+
+test('chapters explain the example before the experiment and keep figures connected',async({page})=>{
+ await page.goto('/antares-reactor.html');
+ await page.locator('#reactor-component').selectOption('cycle');
+ await expect(page.locator('#component-reading')).toContainText('W = Qh − Qc');
+ await expect(page.locator('#component-reading')).toContainText('666.7 and 750 W');
+ await expect(page.locator('#component-practice')).not.toHaveAttribute('open');
+ await expect(page.locator('#response-caption')).toContainText('reversible efficiency bound');
+ const order=await page.locator('#component-lesson').evaluate(node=>[...node.querySelectorAll('h3,legend')].map(x=>x.textContent));
+ expect(order.indexOf('A worked example')).toBeLessThan(order.indexOf('Change the input and compare Figure 2'));
+ await page.locator('#component-reading [data-antares-derivation="cycle"]').click();await expect(page.getByRole('dialog')).toContainText('entropy');await page.keyboard.press('Escape');
+ await page.locator('#reactor-component').selectOption('pipes');await expect(page.locator('#response-caption')).toContainText('Required vapor flow');await expect(page.locator('#component-reading')).not.toContainText('666.7');
+ await page.goto('/antares-materials.html#vacancy-lesson');await expect(page.locator('#material-vacancy-appendix')).toHaveAttribute('open','');await expect(page.locator('#vacancy-state')).toBeVisible();
+ await page.goto('/antares-materials.html');await expect(page.locator('#material-vacancy-appendix')).not.toHaveAttribute('open');
+ await page.evaluate(()=>{location.hash='vacancy-lesson';});await expect(page.locator('#material-vacancy-appendix')).toHaveAttribute('open','');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
