@@ -84,3 +84,9 @@ Rust 1.100.1 runs six tests successfully, including the three inherited cross-se
 The separate adaptive calculation records differences for every positive subshell rate.
 Both project typechecks, build, site asset check, and `git diff --check` passed.
 The build retains its bundle-size warning. No app model or browser behavior changed.
+
+## Subsequent correction
+
+The [threshold-scaled follow-up](../graduate-lithium-rates-scaled-20261129/README.md) passes all fourteen subshell numerical screens.
+It retains this failed uniform-grid study and preserves the default command's output.
+The correction does not change the physical data or discharge limitations above.
