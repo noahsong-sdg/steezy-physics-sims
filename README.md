@@ -2,6 +2,8 @@
 
 Explore plasma separation and conditional beam-target designs. This is an educational and research workbench. It does not establish company hardware performance or a complete nuclear power plant.
 
+Project preferences: [style and working guidelines](PROJECT-STYLE-GUIDELINES.md).
+
 [Open the simulator](https://fieldwork-plasma-lab.fieldwork-plasma-lab.workers.dev)
 
 | Question | Available | Still needed |
