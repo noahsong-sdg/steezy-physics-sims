@@ -301,3 +301,23 @@ Test interpolation at native nodes, in logarithmic cells, and outside both domai
 This pilot omits electron–heavy-particle energy exchange, walls, flow, electrical closure, and photon reabsorption.
 It assumes Maxwellian electrons, effective excited-state elimination, and ground-state potential storage.
 It cannot establish a steady discharge, device performance, or app admission.
+
+## Declared electron-timescale applicability screen
+
+Assess the six initial states and the 54 finest coupled-pilot endpoints before adding wall closure.
+At each state, calculate the instantaneous temperature and mean-charge rates from the same differential equations.
+Use `tau_T = Te/abs(dTe/dt)` and `tau_m = mean_charge/abs(dmean_charge/dt)` when their denominators are nonzero.
+A zero derivative has no finite local change time. Do not insert a denominator floor.
+Compare the shorter available change time with an approximate Coulomb electron collision time.
+
+Use the NRL 2009 thermal electron–electron Coulomb logarithm and basic electron collision-time prefactor.
+Call this combination a collision-time proxy, not an exact electron-distribution relaxation time.
+Record its dependence on the already-assumed thermal distribution and weak-coupling approximation.
+Also record Debye length, electrons per Debye sphere, plasma-frequency times change time, and magnetic scale ratios at 0.5 T.
+The uniform pilot has no magnetic transport equation; these magnetic quantities describe a conditional scenario only.
+
+Report ratios without assigning an experimental acceptance threshold.
+A short collision-time proxy cannot establish a Maxwellian distribution.
+A long collision-time proxy identifies an unresolved thermalization requirement; it does not prove a measured non-Maxwellian distribution.
+Check the formulas independently and test their units and magnetic-frequency identity.
+Keep detailed state-dependent results outside the repository with the restricted-data evidence.
