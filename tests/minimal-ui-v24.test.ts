@@ -1,3 +1,4 @@
+import {JSDOM} from 'jsdom';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -5,12 +6,11 @@ import {setupExperience} from '../src/experience-ui.js';
 
 const html=readFileSync('index.html','utf8');
 
-test('centrifuge is primary and the other three playgrounds are disclosed under Advanced',()=>{
- const nav=html.match(/<nav class="level-navigation"[^>]*>([\s\S]*?)<\/nav>/)![1];
- assert.deepEqual([...nav.matchAll(/<button data-level="(\d)" aria-pressed="(?:true|false)">([^<]+)<\/button>/g)]
-  .map(match=>[match[1],match[2]]),[['2','Centrifuge'],['1','Mass Spinner'],['3','Models'],['4','Research']]);
- assert.match(nav,/<details id="advanced-simulators"[^>]*><summary>Advanced<\/summary>/);
- assert.match(nav,/<div id="advanced-marathon"><\/div>/);
+test('the machine selector replaces the global playground menus',()=>{
+ const nav=html.match(/<nav class="level-navigation"[^>]*>([\s\S]*?)<\/nav>/)!;
+ assert.match(nav[0],/aria-label="Select a machine"/);
+ assert.equal(nav[1],'');
+ assert.doesNotMatch(html,/advanced-simulators|show-reactor|data-level="[134]"/);
  for(const text of ['Rotating ions & collection','Beam, target & neutron output','02 / BEAM–TARGET PLAYGROUND',
   'level-description','level-boundary','learning-path-heading','level-introduction'])assert.ok(!html.includes(text),text);
  assert.equal([...html.matchAll(/<h1\b/g)].length,1);
@@ -61,16 +61,18 @@ test('switching all playgrounds changes the accessible title without recreating 
  const buttons=['1','2','3','4'].map(level=>({dataset:{level},events:new Map(),
   addEventListener(type:string,handler:()=>unknown){this.events.set(type,handler);},setAttribute(){}}));
  const location={search:'?level=1',href:'https://example.com/?level=1'};
- const document={body:{dataset:{}},getElementById:(id:string)=>nodes.get(id)??null,querySelectorAll:()=>buttons};
+ const dom=new JSDOM('<nav></nav>');t.after(()=>dom.window.close());
+ const document={querySelector:()=>dom.window.document.querySelector('nav'),body:{dataset:{}},getElementById:(id:string)=>nodes.get(id)??null,querySelectorAll:()=>buttons};
  const globals={document,location,history:{replaceState(_a:unknown,_b:unknown,url:URL){location.href=url.href;}}};
  for(const [key,value]of Object.entries(globals)){
   const previous=Object.getOwnPropertyDescriptor(globalThis,key);
   Object.defineProperty(globalThis,key,{value,configurable:true,writable:true});
   t.after(()=>{if(previous)Object.defineProperty(globalThis,key,previous);else Reflect.deleteProperty(globalThis,key);});
  }
+ nodes.set('marathon-apparatus',{value:'centrifuge',addEventListener(){},dispatchEvent(){}});
  const ui=setupExperience({invalidate(){},selectMode(){},showView(){},showResearch(){}});
  for(const [index,title]of ['Mass Spinner','Marathon centrifuge','Models','Research'].entries()){
-  buttons[index].events.get('click')();
+  const machine=dom.window.document.querySelector('select')!;machine.value=index===1?'centrifuge':String(index+1);machine.dispatchEvent(new dom.window.Event('change'));
   assert.equal(ui.level,String(index+1));assert.equal(node('level-title').textContent,title);
   assert.equal(node('share-playground').hidden,false);
  }

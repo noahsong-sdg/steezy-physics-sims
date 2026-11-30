@@ -180,8 +180,8 @@ test('Docs opens an attached walkthrough while preserving the running simulator'
 test('Marathon reference geometry discloses paper dimensions and unknown hardware size',async({page},info)=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  await page.goto('/?level=2');
- await page.getByRole('button',{name:'Reactor',exact:true}).click();
- await expect(page.locator('#show-reactor')).toHaveAttribute('aria-pressed','true');
+ await page.getByRole('combobox',{name:'Select a machine',exact:true}).selectOption('source');
+ await expect(page.getByRole('combobox',{name:'Select a machine',exact:true})).toHaveValue('source');
  await expect(page.locator('#fusion-apparatus canvas')).toBeVisible();
  await page.locator('#marathon-apparatus').selectOption('blanket');
  await expect(page.locator('#blanket-render canvas')).toBeVisible();
@@ -220,7 +220,7 @@ test('Marathon reference geometry discloses paper dimensions and unknown hardwar
 
 test('reactor internals respond to source controls and distinguish normalized power reference',async({page},info)=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
- await page.goto('/?level=2');await page.getByRole('button',{name:'Reactor',exact:true}).click();
+ await page.goto('/?level=2');await page.getByRole('combobox',{name:'Select a machine',exact:true}).selectOption('source');
  const processes=page.locator('#fusion-apparatus .reactor-processes');
  await expect(processes).toHaveAttribute('data-basis','initial source');
  const initial=Number(await processes.getAttribute('data-beam-count'));expect(initial).toBeGreaterThan(0);

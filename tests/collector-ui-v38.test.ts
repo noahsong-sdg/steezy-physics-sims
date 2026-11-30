@@ -30,7 +30,7 @@ test('01 and Models preserve independent masks across navigation and Reset',t=>{
  const experience=setupExperience({selectMode(){},invalidate(){},showView(){},showResearch(){}});
  const mask=()=>[document.getElementById('collector-inner-fraction'),document.getElementById('collector-outer-fraction')].map(node=>Number((node as HTMLInputElement).value));
  const set=(level:string,inner:number,outer:number)=>restoreScenario(document,{version:2,level,controls:{'collector-inner-fraction':inner,'collector-outer-fraction':outer}});
- const enter=(level:string)=>(document.querySelector(`[data-level="${level}"]`) as HTMLButtonElement).click();
+ const enter=(level:string)=>{const machine=document.querySelector<HTMLSelectElement>('.machine-selector')!;machine.value=level;machine.dispatchEvent(new dom.window.Event('change'));};
  set('3',.25,.75);enter('1');assert.deepEqual(mask(),[0,1]);set('1',.1,.9);enter('3');assert.deepEqual(mask(),[.25,.75]);enter('1');assert.deepEqual(mask(),[.1,.9]);experience.reset();assert.deepEqual(mask(),[0,1]);
 });
 test('01 and Models links roundtrip exact collector surface and aperture with ordered-domain checks',t=>{

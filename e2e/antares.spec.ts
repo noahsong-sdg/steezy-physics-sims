@@ -1,3 +1,4 @@
+import {openAntaresComponent} from './antares-course.js';
 import {selectTransportRecord} from './antares-record-ready.js';
 import {test,expect} from '@playwright/test';
 test('Antares components, comparison and scale views remain connected',async({page})=>{
@@ -8,14 +9,15 @@ test('Antares components, comparison and scale views remain connected',async({pa
  await page.locator('#lesson-input').fill('100');await page.locator('#lesson-input').dispatchEvent('input');
  await expect(page.locator('#lesson-result')).toHaveText('0.1');
  await expect(page.locator('#comparison')).toContainText('Kept: 50');
- for(const component of await page.locator('[data-component]').all())await component.click();
- await expect(page.locator('#selection-count')).toHaveText('7 of 7 components shown');
- await page.getByRole('button',{name:'TRISO particle',exact:true}).click();
+ for(const id of ['core','drums','pipes','exchanger','cycle','power','shield'])await openAntaresComponent(page,id);
+ await expect(page.locator('#onboarding-current')).toContainText('7 / 11');
+ await expect(page.locator('#components')).toHaveCount(0);
+ await page.locator('#view-selected-layer').click();
  await expect(page.locator('#cutaway')).toBeDisabled();
  await expect(page.locator('#scale-note')).toContainText('Generic TRISO cutaway');
  await expect(page.locator('#lesson-title')).toHaveText('Graphite core and TRISO fuel');
  await page.locator('.visual').screenshot({path:`output/antares/particle-${test.info().project.name}.png`});
- await page.getByRole('button',{name:'Assembly',exact:true}).click();
+ await page.getByRole('button',{name:'Return to reactor',exact:true}).click();
  await expect(page.locator('#cutaway')).toBeEnabled();
  await page.locator('#exploded').check();await page.locator('#cutaway').uncheck();
  await page.getByRole('button',{name:'Reset view',exact:true}).click();
@@ -39,13 +41,13 @@ test('guided learning, explanatory playback, and layer inspection stay synchroni
  await page.getByRole('button',{name:'Pause explanation',exact:true}).click();
  const paused=await page.locator('#flow-position').inputValue();
  await page.getByRole('button',{name:'Silicon carbide',exact:true}).click();
- await expect(page.locator('#particle')).toHaveAttribute('aria-pressed','true');
+ await expect(page.locator('#antares-scene')).toHaveAttribute('aria-label',/^Generic TRISO fuel particle/);
  await expect(page.locator('#layer-title')).toHaveText('Silicon carbide');
  await expect(page.locator('#flow-play')).toBeDisabled();
  await page.getByRole('button',{name:'Porous carbon buffer',exact:true}).click();
  await expect(page.locator('#layer-purpose')).toContainText('fuel expansion');
- await page.locator('[data-component="pipes"]').click();
- await expect(page.locator('#assembly')).toHaveAttribute('aria-pressed','true');
+ await openAntaresComponent(page,'pipes');
+ await expect(page.locator('#antares-scene')).toHaveAttribute('aria-label',/^Illustrative 3D reactor/);
  await expect(page.locator('#flow-play')).toBeEnabled();
  await expect(page.locator('#flow-position')).toHaveValue(paused);
  await expect(page.locator('[data-label="pipes"]')).toBeVisible();
@@ -59,7 +61,7 @@ test('recorded atomic snapshots expose the failed numerical screen and remain in
  const response=await page.request.get('/data/antares-sic-pilot.json');
  expect(response.ok()).toBe(true);expect((await response.json()).kind).toBe('sic-stability-pilot-v1');
  await page.goto('/antares.html');
- await expect(page.locator('#atoms')).toBeEnabled();
+ await expect(page.locator('#open-atoms')).toBeEnabled();
  await page.locator('#open-atoms').click();
  await expect(page.locator('#scale-note')).toContainText('Recorded SiC positions');
  await expect(page.locator('#atomic-status')).toContainText('Stability screen failed.');
@@ -70,7 +72,7 @@ test('recorded atomic snapshots expose the failed numerical screen and remain in
  await expect(page.locator('#atomic-play')).toHaveAttribute('aria-pressed','true');
  await expect.poll(async()=>Number(await page.locator('#atomic-position').inputValue())).toBeGreaterThan(1);
  await page.locator('#atomic-play').click();
- await page.locator('#atoms').click();
+ await page.locator('#open-atoms').click();
  await page.locator('.visual').screenshot({path:`output/antares/atoms-${test.info().project.name}.png`});
  await page.locator('#assembly').click();
  await expect(page.locator('#flow-play')).toBeEnabled();
@@ -172,7 +174,7 @@ test('transport profiles expose failed screens and preserve the atom-view contex
  await expect(page.locator('#transport-download')).toHaveAttribute('href','/data/antares-sic-transport.json');
  await page.locator('.transport-lesson').screenshot({path:`output/antares/transport-${test.info().project.name}.png`,scale:'css'});
  await expect(page.locator('#open-atoms')).toBeEnabled();await page.locator('#transport-atoms').click();
- await expect(page.locator('#atoms')).toHaveAttribute('aria-pressed','true');
+ await expect(page.locator('#antares-scene')).toHaveAttribute('aria-label',/^Recorded SiC atoms/);
  await expect(page.locator('#atomic-status')).toContainText('Stability screen failed');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);expect(errors).toEqual([]);
 });
@@ -236,7 +238,7 @@ test('prepared numerical records switch together with snapshots, plots, and down
   await page.locator('#atomic-position').fill('100');await page.locator('#atomic-position').dispatchEvent('input');
   await expect(page.locator('#atomic-time')).toContainText('30 ps / 30 ps');
  }
- await page.locator('#atoms').click();
+ await page.locator('#open-atoms').click();
  await page.locator('.visual').screenshot({path:`output/antares/prepared-atoms-${test.info().project.name}.png`});
  await page.locator('[data-atomic-record="original"]').click();
  await expect(page.locator('#atomic-status')).toContainText('512 atoms');
@@ -778,7 +780,7 @@ test('component inspection preserves the learner camera and reset remains explic
  }));
  await settle();
  const inspected=await leaders.innerHTML();
- await page.locator('[data-component="core"]').click();
+ await openAntaresComponent(page,'core');
  await settle();
  expect(await leaders.innerHTML()).toBe(inspected);
  await page.getByRole('button',{name:'Reset view',exact:true}).click();

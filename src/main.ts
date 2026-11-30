@@ -1,3 +1,4 @@
+import './machine-navigation.css';
 import './style.css';
 import './component-inspector.css';
 import './apparatus.css';

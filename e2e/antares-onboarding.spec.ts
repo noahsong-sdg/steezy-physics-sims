@@ -1,3 +1,4 @@
+import {openAntaresComponent} from './antares-course.js';
 import {test,expect} from '@playwright/test';
 
 test('the onboarding route connects physics, material evidence and an engineering decision',async({page})=>{
@@ -5,14 +6,14 @@ test('the onboarding route connects physics, material evidence and an engineerin
  await page.goto('/antares.html');
  const earned=page.locator('#onboarding-earned');
  await expect(earned).toContainText('Foundations 0/3');
- await page.locator('#onboarding-activities-title').click();
- await page.locator('[data-route-component="pipes"]').click();
+ await openAntaresComponent(page,'pipes');
+ await page.locator('#view-component-lesson').click();
  await expect(page.locator('#lesson-title')).toHaveText('Sodium heat pipes');
  await expect(page.locator('#component-lesson')).toBeFocused();
  await page.keyboard.press('Tab');
  await expect(page.locator('#component-lesson a').first()).toBeFocused();
  await expect(earned).toContainText('Foundations 0/3');
- await page.locator('#onboarding-fields').click();
+ for(let step=3;step<8;step++)await page.locator('#onboarding-next').click();
  await expect(page.locator('#accelerator-heading')).toBeInViewport();
  await expect(page.locator('#accelerator-foundations')).toBeFocused();
  await page.keyboard.press('Tab');
@@ -32,7 +33,7 @@ test('the onboarding route connects physics, material evidence and an engineerin
  await page.locator('input[name="route-energy"][value="0"]').check();
  await page.locator('[data-foundation-check="energy"]').click();
  await page.getByRole('button',{name:'Continue to material evidence',exact:true}).click();
- await expect(page.locator('#particle')).toHaveAttribute('aria-pressed','true');
+ await expect(page.locator('#antares-scene')).toHaveAttribute('aria-label',/^Generic TRISO fuel particle/);
  await expect(page.locator('#layer-title')).toHaveText('Silicon carbide');
  await expect(page.locator('#transport-select')).toBeEnabled();
  await page.locator('[data-material-question="defects"]').click();
@@ -50,7 +51,7 @@ test('the onboarding route connects physics, material evidence and an engineerin
  await page.locator('#material-claim').selectOption('finite');
  await page.getByRole('link',{name:'Continue to the engineering choice',exact:true}).click();
  await expect(page.locator('#thermal-tradeoff')).toBeInViewport();
- await expect(page.locator('[data-route-stage="engineering"]')).toHaveAttribute('aria-current','step');
+ await expect(page.locator('#onboarding-current')).toContainText('11 / 11 · Engineering choice');
  await expect(page.locator('#thermal-range-result')).toContainText('40.0–60.0 W/(m K)');
  await page.locator('#thermal-keep').click();
  await page.locator('#thermal-hot').fill('1000');await page.locator('#thermal-hot').dispatchEvent('input');
@@ -75,16 +76,16 @@ test('the onboarding route connects physics, material evidence and an engineerin
 
 test('scale and component links connect the shared viewer to its lesson',async({page})=>{
  await page.goto('/antares.html');
- await page.locator('[data-component="pipes"]').click();
+ await openAntaresComponent(page,'pipes');
  await page.locator('#view-component-lesson').click();
  await expect(page.locator('#lesson-title')).toBeInViewport();
  await expect(page.locator('#lesson-title')).toHaveText('Sodium heat pipes');
  await page.getByRole('link',{name:'Return to the 3D assembly',exact:true}).click();
- await expect(page.locator('#assembly')).toBeInViewport();
+ await expect(page.locator('#antares-scene')).toBeInViewport();
  await page.locator('[data-layer="buffer"]').click();
  await page.locator('#view-selected-layer').click();
  await expect(page.locator('#antares-scene')).toBeInViewport();
- await expect(page.locator('#particle')).toHaveAttribute('aria-pressed','true');
+ await expect(page.locator('#antares-scene')).toHaveAttribute('aria-label',/^Generic TRISO fuel particle/);
  await expect(page.locator('[data-layer="buffer"]')).toHaveAttribute('aria-pressed','true');
  await page.locator('#view-layer-reading').click();
  await expect(page.locator('#layer-title')).toBeInViewport();
