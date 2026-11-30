@@ -206,3 +206,8 @@ The [particle count and time-partition extension](../reviews/graduate-ballistic-
 The 2064384 sampled paths retain the existing survival and energy budgets; estimated standard errors show the declared count scaling.
 All 486 deterministic paths match across one, four, and sixteen flight steps. All 15 Rust crate tests pass.
 This closes these collisionless numerical checks only. Neutral collision-law support and intermediate-density validation remain open.
+
+The [neutral collision-law calibration](../reviews/graduate-neutral-collision-law-20261130/README.md) verifies 12 conditional VSS rows against independent angular and energy quadrature.
+All four Rust tests and four malformed persisted-data controls pass. Relative comparison errors remain below 7e-16.
+Three angular laws reproduce the same fitted viscosity but give momentum-transfer cross-section ratios 1, 7/9, and 2/3.
+This identifies a missing physical constraint. Differential scattering or applicable diffusion evidence, collision dynamics, density-transition checks, and app admission remain open.
