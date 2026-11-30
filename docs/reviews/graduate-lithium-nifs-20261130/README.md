@@ -69,3 +69,7 @@ Its rejection remains explicit; 94 format-valid records do not qualify the compl
 The [shared-window rate study](WINDOW-RATE-RESULTS.md) passes thirty numerical integration checks for the five overlapping channels.
 Each source remains separate, and all source-dependent values remain private.
 Missing threshold intervals and high-energy contributions remain unbounded; these are not complete excitation rates.
+
+The [experimental source review](EXPERIMENTAL-SOURCES.md) identifies three retained resonance-excitation measurement records.
+Method pages and reference links are archived; original uncertainty and normalization reviews remain open.
+No experimental residual calculation or physical acceptance follows from this source inventory.
