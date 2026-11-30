@@ -8,6 +8,21 @@ This record tracks the requirements; it does not change existing physical gates.
 No study has received a complete graduate-requirement review.
 The table therefore keeps each common requirement open, including requirements with useful existing evidence.
 
+## Current study priority
+
+The original objective is graduate-level understanding of Marathon's processes.
+Prioritize the end-to-end separator account, then the target transport, heating, and operating-limit comparison for both backings.
+The [process study](../reviews/graduate-process-studies-20261130/README.md) reports delivered composition, recovery, throughput, drive balances, and a partial electrical account.
+Its 165 rows and 66 final refinement comparisons pass declared numerical checks.
+Tutorials 4 and 7 now include derivations, investigations, prediction questions, and assessment criteria.
+The target account verifies retained input, case, and thermal hashes for both backings before deriving fixed-forcing sensitivity screens.
+These assumed ranges are not measured uncertainty distributions. Whole-study physical acceptance and learner assessment remain open.
+
+The [current 244-input solver replay](../reviews/graduate-three-level-native-20261130/GMRES-BUDGET-REPLAY-RESULT.md) is complete and preserved after independent verification.
+The prepared eighteen-input follow-up is deferred. The candidate remains unadopted.
+Pursue deeper solver work when its error can change a stated process conclusion.
+Keep discharge closure, wall loss, source/material uncertainty, deep steel sampling, failure properties, and activation completeness visible.
+
 ## Current radiation component status
 
 This table gives the latest completed evidence for the radiation work.

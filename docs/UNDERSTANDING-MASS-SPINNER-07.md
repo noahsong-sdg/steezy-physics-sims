@@ -387,3 +387,92 @@ Keep the detector convergence and physical benchmark checks as separate requirem
 3. No. Equality checks that logging preserves the tested calculation. Source spatial convergence and physical validation remain separate.
 
 </details>
+
+## Which target uncertainty controls the operating conclusion?
+
+Use the [two-backing study](reviews/graduate-process-studies-20261130/README.md#target-transport-heat-and-two-backings) as a complete engineering investigation.
+Follow charged-particle delivery, stopping, reactions, deposited heat, solid conduction, contact transfer, and coolant heat removal.
+Keep escaped radiation and unresolved neutral products outside target heat until their deposition is known.
+[Marathon's public description](https://www.marathonfusion.com/beam-driven-fusion/) supports the beam–lithium-tritide architecture, not our assumed dimensions or coefficients.
+
+The retained copper and stainless-steel peaks are 398.2202 K and 471.6533 K.
+Both use a 293.15 K inlet, the same charged source, and the declared backing properties.
+Returning nuclear-radiation heat is disabled in these retained thermal cases.
+They do not establish combined charged-particle and nuclear heating.
+Their final joint temperature-history differences are about 0.026 K.
+These numerical checks do not establish material lifetime or absolute temperature accuracy.
+
+With fixed thermal coefficients, source shape, and equal initial/inlet temperature, scale the deposited forcing by s:
+
+<!-- equation:target-forcing-screen -->
+
+```math
+T_{\rm peak}(s)=T_{\rm in}+s[T_{\rm peak}(1)-T_{\rm in}],\qquad
+I_{\rm screen}=I_0\frac{T_{\rm screen}-T_{\rm in}}{T_{\rm peak}(1)-T_{\rm in}}.
+```
+
+Derive this relation by subtracting the uniform inlet temperature from the linear thermal equations.
+It fails when source shape, material properties, heat transfer, phase, or target loading changes with the scaled condition.
+Use it as a frozen-forcing sensitivity, not a physical current limit.
+
+An assumed ±20% forcing range gives copper peaks of 377.2061–419.2342 K.
+It gives steel peaks of 435.9527–507.3540 K.
+This range is much larger than the final mesh differences. It is not a measured uncertainty interval.
+A column contact estimate, ΔT = (P/A)R_contact, gives 78.67 K at an assumed resistance of 1e-4 m² K/W.
+That estimate does not add a verified temperature field or prove a reversal of the backing ranking.
+
+A target must also meet shutdown requirements.
+For an activation product with production rate q, decay constant λ, and deposited energy per decay ε_dep:
+
+<!-- equation:activation-operating-study -->
+
+```math
+\frac{dN}{dt}=q-\lambda N,\qquad
+P_{\rm decay}(t)=\lambda N(t)\epsilon_{\rm dep}.
+```
+
+A complete network adds parent production and competing removal paths.
+After shutdown, zero beam heating does not imply zero decay heating.
+An incomplete network cannot bound omitted heat without further production and decay evidence.
+The deep steel transport, activation completeness, support geometry, and applicable failure properties remain open.
+
+Predict before reading the operating answer:
+
+1. Derive the frozen-forcing relation and list its required assumptions.
+2. Calculate each backing's temperature at 1.2 times the forcing. Compare with an arbitrary 500 K exercise screen.
+3. Calculate each current crossing with delivered current I₀ = 9.9925905 mA. Explain why neither crossing is an operating allowance.
+4. Compare the contact estimate with the backing temperature difference. State what this comparison establishes and what it cannot establish.
+5. Derive shutdown heat after constant production q for irradiation time t_irr, starting from zero activation inventory.
+6. Name one missing measurement for each conclusion: peak temperature, target retention, structural life, and shutdown heat.
+7. Specify which unresolved solver result must improve before making a shielding claim.
+
+<details>
+<summary>Check the operating answer</summary>
+
+The 1.2× peaks are 419.2342 K for copper and 507.3540 K for steel.
+Only steel crosses the selected 500 K exercise screen.
+The frozen-forcing current crossings are 19.6723 mA and 11.5794 mA.
+The screen is not a validated film, backing, retention, or safety allowable.
+The calculation also omits changes to source distribution and material response at the new current.
+The 78.67 K contact estimate exceeds the 73.43 K backing difference, but uses a separate one-dimensional approximation.
+It identifies a potentially important unknown; it does not establish a new material ranking.
+
+For cooling time t after shutdown, the single-product result is:
+
+```math-static
+P_{\rm decay}(t)=q\epsilon_{\rm dep}(1-e^{-\lambda t_{\rm irr}})e^{-\lambda t}.
+```
+
+It assumes constant production, no parent feed, no competing removal, and a fixed deposited decay-energy fraction.
+It does not bound unmodeled activation products.
+Applicable stopping/contact data test peak temperature; transport and release data test retention.
+Support, strength, cyclic loading, and irradiation data test structural life.
+Production-path and decay-deposition data test shutdown heat.
+Shielding needs resolved deep-detector precision and published benchmark agreement, not just a nonzero score.
+
+For full credit, preserve the energy boundary and avoid double counting transported photon energy.
+Separate mesh error, assumed-input sensitivity, experimental uncertainty, and incomplete physics.
+State which missing evidence can change each decision before requesting a deeper solver.
+Completing the written exercise does not establish independent mastery until someone checks the derivations and conclusions.
+
+</details>

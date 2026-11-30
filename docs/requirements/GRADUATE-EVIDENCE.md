@@ -521,3 +521,15 @@ The [source acquisition review](../reviews/graduate-lithium-inelastic-source-202
 The local excerpt omits the numerical fit tables; no coefficients were reconstructed or admitted.
 A separate prospective protocol defines a local nine-state detailed-balance verification using the existing type-3 ADAS file.
 That calculation has not run; excitation closure and physical validation remain open.
+
+## End-to-end study evidence, 30 November 2026
+
+S-01 now has a [common delivered-product and electrical account](../reviews/graduate-process-studies-20261130/README.md).
+The numerical evidence includes 165 scenarios/resolutions, 66 passing final refinement comparisons, and explicit source identities.
+The old default momentum output remains byte-identical.
+S-02 reuses hash-verified joint thermal evidence for copper and stainless steel 316.
+Frozen-forcing and contact estimates separate assumed sensitivity from numerical changes; they do not establish operating allowables.
+Tutorials 4 and 7 contain assessment exercises and answer criteria linked to these studies and published evidence.
+G-01 through G-12 remain open pending whole-study review, applicable uncertainty evidence, learner work, and named independent review.
+The [244-call component replay](../reviews/graduate-three-level-native-20261130/GMRES-BUDGET-REPLAY-RESULT.md) is preserved separately.
+Further component qualification is deferred unless it affects a study conclusion.
