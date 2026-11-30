@@ -335,3 +335,14 @@ All native runs exit zero; the audit verifies unchanged forward physics and reta
 No normalized-source CE campaign follows from failed forward checks.
 Forward iteration, tally normalization, and inactive/active sensitivity require diagnosis.
 S-02.05 and app admission remain open.
+
+## Disjoint forward iteration blocks — 30 November 2026
+
+The [iteration-block diagnosis](../reviews/graduate-steel-iteration-blocks-20261130/README.md) records one 80-batch solve with four intermediate statepoints.
+Its early tally sums match the earlier 20-batch calculation exactly.
+All twenty final detector/foil comparisons fail the declared 10% screen; the maximum difference is 371.243%.
+Threshold responses decrease while gold capture increases, confirming unresolved response-spectrum iteration dependence.
+The audit verifies statepoints, cumulative reconstruction, corrected helper results, and the exact early prefix.
+Four block tests and four normalization tests pass, including unsigned stale-count rejection.
+No native normalization defect or converged forward response is established.
+Normalized-source CE comparisons and app admission remain closed under S-02.05.
