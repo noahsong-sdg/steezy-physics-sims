@@ -386,3 +386,13 @@ Four prediction questions and retained evidence links remain in the existing Tut
 Nineteen focused tests and four desktop/phone browser checks pass.
 The change adds G-10 learning evidence without solver admission, progress-schema changes, or claims of actual learner assessment.
 G-11, G-12, and graduate acceptance remain open.
+
+## Longer forward iteration and seed screen — 30 November 2026
+
+The [longer forward study](../reviews/graduate-steel-long-forward-20261130/README.md) records two completed 400-batch native runs with 5000 rays per batch.
+Both runs have zero negative detector/group increments.
+Only two and zero of twenty final-block checks pass the unchanged 10% limit.
+Maximum block differences are 198.242% and 99.448%; the maximum between-seed difference is 63.332%.
+The independent audit verifies retained inputs, statepoint identities, signed cumulative reconstruction, and recomputed decisions.
+Longer iteration at this sampling budget does not establish converged forward responses.
+Ray resolution, physical benchmark agreement, normalized-source CE work, and app admission remain open under S-02.05.
