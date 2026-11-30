@@ -142,6 +142,11 @@ In all 36 retained cases, energies with a negative first-order angular distribut
 This establishes substantial contribution within the conditional integral, not real device error or distribution validity.
 Electrical closure and app admission remain open.
 
+The [finite-force fixed-bath velocity control](../reviews/graduate-finite-force-20261130/README.md) passes all sixteen discrete-ledger checks and four finest-grid accuracy assessments.
+Three coarse weak-force energy failures remain retained.
+It verifies positive velocity advection against analytic characteristics and moments, not a nonlinear Boltzmann or lithium collision model.
+Magnetic response, complete applicable collision data, reacting energy/charge closure, electrical boundaries, and physical admission remain open.
+
 The [wider OPM source inventory](../reviews/graduate-lithium-opm-inventory-20261130/README.md) acquires a separate 5 eV–100 keV momentum-transfer candidate.
 Its total-column definition conflicts with the paper's stated physical total and is not admitted.
 The candidate does not replace the original finite-window table or close the low-energy and inelastic-data requirements.
