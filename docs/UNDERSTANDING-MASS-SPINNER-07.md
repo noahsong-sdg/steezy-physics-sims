@@ -144,3 +144,53 @@ See [Marathon's source description](https://www.marathonfusion.com/beam-driven-f
 [the beam calculation](../src/fusion-reactor.ts), and [the coupled target calculation](../src/coupled-target.ts).
 The [target qualification record](COUPLED-TARGET-V35.md) separates numerical checks from measured accuracy.
 [Tutorial 5](UNDERSTANDING-MASS-SPINNER-05.md#jobs) explains the different fuel-cycle jobs.
+
+### Why does a detector score not establish precision?
+
+A deep detector can receive very few neutron histories.
+A nonzero estimate can then have a large sampling error.
+A zero estimate can mean that the run missed a rare contribution.
+
+For this exercise, let each of B independent, equal-size batches give a detector score X_b.
+The mean score and its estimated standard error are:
+
+<!-- equation:batch-precision -->
+
+```math
+\bar X=\frac{1}{B}\sum_{b=1}^{B}X_b,
+\qquad
+\operatorname{SE}(\bar X)=\sqrt{\frac{\sum_{b=1}^{B}(X_b-\bar X)^2}{B(B-1)}}.
+```
+
+Suppose one batch scores A and every other batch scores zero.
+The sum of squared deviations is A²(B−1)/B.
+Thus, the mean and estimated standard error both equal A/B.
+The relative standard error is 100%, even when A is large.
+
+If all batches score zero, the formula gives a zero mean and zero estimated standard error.
+Their ratio is undefined. This result does not prove that the physical response is zero.
+Two seeds can both miss a rare contribution and appear to agree.
+Seed agreement and adequate sampling precision are separate requirements.
+
+Splitting creates weighted descendant particles from one history.
+Those descendants share part of their path. Do not count them as independent source histories.
+The formula also needs care for correlated batches or an evolving source.
+Random-ray iteration errors cannot replace independent continuous-energy detector checks.
+
+**Predict before calculating:**
+
+1. Forty batches give scores of zero, except one score of 8. Calculate the mean and estimated standard error.
+2. A second seed gives forty zero scores. Does agreement within a wide error range establish precision?
+3. More splitting gives more positive detector bins. What must you check before selecting that setting?
+
+<details><summary>Check your reasoning</summary>
+
+1. The mean and estimated standard error both equal 0.2. The relative standard error is 100%.
+2. No. The second run has undefined relative standard error. Neither result establishes useful precision.
+3. Check per-response errors, independent-seed consistency, runtime, memory, and unchanged physical inputs. Positive-bin counts alone are insufficient.
+
+</details>
+
+The [steel sampling study](reviews/graduate-steel-splits-20261129/README.md) gives an actual example.
+The [full-energy follow-up](reviews/graduate-steel-energy-20261129/README.md) retains another failed precision test.
+These failures identify an evidence limit. They do not establish a zero detector response or a physical shielding failure.

@@ -26,6 +26,12 @@ export const equationDerivations={
   assumptions:'Use fixed cell volume and constant material properties. The plot shows one neighbour at a specified temperature difference.',
   steps:[step('Differentiate stored thermal energy at constant heat capacity.',math`\frac{dU_i}{dt}=C_i\frac{dT_i}{dt}`),step('Write heat entering through each conducting link. Positive conductance transfers heat from hotter to colder cells.',math`Q_{j\to i}=G_{ij}(T_j-T_i)`),step('Add deposited power and all entering link powers. Divide by heat capacity for the plotted temperature rate.',math`\frac{dT_i}{dt}=\frac{P_i+\sum_jG_{ij}(T_j-T_i)}{C_i}`)],
  },
+ 'batch-precision':{
+  title:'Estimate uncertainty from independent batches',why:'One rare contribution can set both the mean and its estimated error.',
+  symbols:'B is the batch count. Xb is a batch score; X̄ is the mean. SE is estimated standard error. k batches have equal positive score A.',
+  assumptions:'Use independent equal-size batches with finite variance. The plot uses B = 40. Correlated descendants are not independent source histories.',
+  steps:[step('Average the batch scores.',math`\bar X=\frac{1}{B}\sum_b X_b`),step('Divide the sample variance by the batch count to estimate the variance of the mean.',math`\operatorname{SE}^2(\bar X)=\frac{\sum_b(X_b-\bar X)^2}{B(B-1)}`),step('For k equal positive scores and B minus k zero scores, substitute the mean kA/B.',math`\frac{\operatorname{SE}(\bar X)}{\bar X}=\sqrt{\frac{B-k}{k(B-1)}},\quad k>0`),step('One scored batch gives 100% estimated relative error. With no scores the ratio is undefined.',math`k=1:\ \operatorname{SE}(\bar X)/\bar X=1;\qquad k=0:\ 0/0`)],
+ },
  'coolant-balance':{
   title:'Sum solid and coolant energy',why:'The complete assembly can store energy while the coolant carries some energy away.',
   symbols:'U is combined stored thermal energy; P is deposited power. ṁ is coolant mass flow; cₚ is specific heat; Tin and Tout are inlet and outlet temperatures.',
