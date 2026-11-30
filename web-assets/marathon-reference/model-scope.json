@@ -67,7 +67,7 @@
     },
     {
       "id": "coupling",
-      "label": "Coupled target numerical temperature checks",
+      "label": "Target radial and time temperature checks",
       "evidence": "output/graduate-target-refinement-20261129/campaign.json",
       "field": "numericalTemperatureChecksPassed",
       "expected": true
