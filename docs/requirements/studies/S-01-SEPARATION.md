@@ -238,3 +238,32 @@ Test zero rates, two-state analytic relaxation, and equilibrium preservation wit
 This reference assumes effective excited-state elimination remains applicable during the transient.
 It does not test that assumption. It does not solve electron balance, quasineutrality, energy balance, or wall losses.
 Keep all restricted input and numerical data outside the repository. Do not connect these results to the app.
+
+## Declared reaction-energy ledger
+
+Add PLT96 and PRB96 lithium power coefficients to the fixed-condition transient reference.
+Require all four files to have identical native grids and complete charge coverage.
+Keep excitation radiation, recombination radiation, and net ionization-potential change separate.
+PLT coefficients multiply the lower charge population. PRB coefficients multiply the higher charge population.
+Power coefficients use W cm³; multiplication by electron density in cm^-3 gives power per lithium nucleus.
+Use NIST ground-state ionization energies of 5.391714996, 75.6400970, and 122.45435913 eV.
+These are ledger inputs, not replacements for the historical Younger fit thresholds.
+
+At each implicit reaction step, integrate radiation with the new population.
+Calculate potential-energy transfer from the same new-population reaction fluxes.
+Check that integrated potential transfer equals the population-derived potential-energy change.
+Define required electron-bath energy as radiation plus net potential transfer.
+Preserve its sign. Recombination can release potential energy.
+Do not add all emitted photon energy and gross ionization energy without subtracting recombination potential release.
+
+Use all 400 native nodes, both initial states, and all three durations from the transient protocol.
+Refine through 512, 1,024, and 2,048 steps.
+Compare integrated radiation with an independent augmented matrix exponential.
+Require finest relative radiation error below 0.5% and decreasing errors, with a 1e-12 indifference allowance.
+Require finest potential-energy error below 1e-3 of the fully stripped ground-state potential energy.
+Require the potential-transfer identity residual below 1e-10 of total absolute integrated transfer plus that potential-energy scale.
+Test zero radiation, constant radiation, and opposite ionization/recombination potential signs with synthetic inputs.
+
+This ledger describes the signed energy needed by a fixed electron bath.
+It does not calculate electron temperature, external power delivery, wall heat, or radiation reabsorption.
+Keep restricted tables and numerical results outside the repository. No app integration follows from this campaign.
