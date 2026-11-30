@@ -32,6 +32,14 @@ Do not use positron–lithium data for electron collisions.
 Do not use solid lithium data for isolated neutral lithium atoms.
 No author contact or purchase was made.
 
+## Independent ionization overlap
+
+The [exact-node comparison](../../reviews/graduate-ionization-overlap-20261130/README.md) now checks the existing Younger 2s fit against all 13 retained CCC continuum values from 6 to 15 eV.
+The fit is higher at every retained energy; seven points lie below the paper's 10 eV experimental-agreement caveat.
+This is a comparison of theories, not experimental validation or a source-selection decision.
+Source-dependent numerical results remain beside the restricted data.
+The comparison does not extend the elastic window or close the complete collision-set requirement.
+
 ## Required energy range
 
 For an assumed Maxwellian, number and kinetic-energy fractions follow gamma distributions with shapes 3/2 and 5/2.
