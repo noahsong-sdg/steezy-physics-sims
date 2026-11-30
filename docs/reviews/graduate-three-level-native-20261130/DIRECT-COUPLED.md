@@ -67,3 +67,13 @@ Executable identities are checked again before the final summary. The benchmark
 records concurrent scientific work; its local timing result is not an isolated
 machine or general performance guarantee. Python compilation passes. Complete
 results and manifest verification remain pending.
+
+## Completed spatial replay
+
+All 64 spatial/quadrature candidate calls pass balance and comparison criteria.
+Verification checked 193 raw artifacts, five archived candidate sources, the
+executable, runner, and dense spatial summary. Maximum population disagreement
+is 8.67361738e-13; maximum relative power disagreement is 1.161071239e-12.
+See [the retained summary](direct-spatial-summary.json). This confirms algorithm
+agreement for the retained meshes. The nine original spatial failures remain
+open. Paired timing measurements remain active.
