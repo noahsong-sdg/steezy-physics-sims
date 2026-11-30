@@ -94,3 +94,7 @@ Its addition does not establish actual learner performance.
 
 [Tutorial 7](../UNDERSTANDING-MASS-SPINNER-07.md#how-does-heat-reach-the-coolant) now presents two linked thermal equations, derivations, and prediction questions.
 Desktop and phone checks establish interface behavior, not learner mastery.
+
+[Tutorial 6](../UNDERSTANDING-MASS-SPINNER-06.md#does-mean-electron-energy-determine-the-reaction-rate) adds a same-mean electron-distribution prediction and derivation.
+The [shape sensitivity reference](../reviews/graduate-lithium-shape-20261129/README.md) passes numerical integration checks for assumed distributions.
+It supports G-03/G-10 discussion, not a solved device distribution or learner assessment.
