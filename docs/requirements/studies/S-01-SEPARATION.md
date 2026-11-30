@@ -147,3 +147,20 @@ A zero finest contrast has no relative effect-resolution decision; retain its ab
 These screens test a numerical contrast, not experimental sensitivity or a closed discharge.
 Retain failures and report whether the changes decrease along each refinement sequence.
 Do not add the space and time differences as a proven bound on continuum error.
+
+## Declared Maxwellian lithium rate reference
+
+Declare `output/graduate-lithium-rates-20261129` before execution.
+Use the retained Younger ground-state 2s and 1s fits separately.
+Assume Maxwellian electron temperatures of 0.5, 1, 2, 5, 10, 20, and 50 eV.
+These values are study inputs, not measured electron temperatures.
+Integrate `sigma(E) E exp(-E/Te)` with the SI Maxwellian speed prefactor.
+Split the integration at 5.393, 10, and 64.9 eV.
+Use composite Simpson quadrature with 256, 512, and 1,024 intervals per nonempty segment.
+Compare upper energies of 1,000 and 2,000 eV separately from interval refinement.
+Require finest rate changes below 0.1% for each positive subshell rate.
+Report any numerical underflow or unresolved zero explicitly.
+Report the fraction of the 2s rate from below 10 eV.
+Do not infer a physical error bound from that fraction or the cutoff comparison.
+Verify quadrature with cubic polynomials and a finite-interval constant-cross-section Maxwellian integral.
+Keep subshell rates separate; they do not establish net charge-state production or a steady ion fraction.
