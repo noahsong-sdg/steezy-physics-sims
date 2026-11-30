@@ -9,6 +9,23 @@ from steel_cadis_transport import prepare, sampling_controls
 
 
 class TransportControlsTests(unittest.TestCase):
+    def test_explicit_counter_preserves_weight_bounds_and_physical_source(self):
+        from lxml import etree
+        for limit in [12,24,36]:
+            mesh=openmc.RegularMesh();mesh.lower_left=(0,0,0);mesh.upper_right=(1,1,1);mesh.dimension=(1,1,1)
+            window=openmc.WeightWindows(mesh,[.1],upper_bound_ratio=5,energy_bounds=[0,20e6])
+            settings=openmc.Settings();settings.source=openmc.IndependentSource(angle=openmc.stats.Monodirectional((0,1,0)))
+            before=etree.tostring(settings.source[0].to_xml_element())
+            sampling_controls(settings,[window],limit)
+            self.assertEqual(settings.max_history_splits,limit)
+            self.assertEqual(before,etree.tostring(settings.source[0].to_xml_element()))
+            np.testing.assert_array_equal(window.lower_ww_bounds,[[[[.1]]]])
+            np.testing.assert_array_equal(window.upper_ww_bounds,[[[[.5]]]])
+        for invalid in [0,-1,True,2.5,float('inf')]:
+            with self.assertRaisesRegex(ValueError,'positive integer'):
+                sampling_controls(settings,[window],invalid)
+            self.assertEqual(settings.max_history_splits,36)
+
     def test_controls_preserve_windows_and_source_through_xml(self):
         mesh = openmc.RegularMesh()
         mesh.lower_left, mesh.upper_right, mesh.dimension = (0,0,0), (1,1,2), (1,1,2)

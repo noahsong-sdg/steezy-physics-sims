@@ -217,3 +217,21 @@ Use `output/graduate-steel-domain-ce-2701` and `output/graduate-steel-domain-ce-
 Do not increase histories or change the response target after inspecting a failed precision result without declaring a separate follow-up.
 
 The [OpenMC random-ray guide](https://docs.openmc.org/en/stable/usersguide/random_ray.html) explains full-domain ray sampling and matching mesh requirements.
+
+## Fixed-cost split-counter study
+
+Declare `output/graduate-steel-splits-20261129` before execution.
+Use the admitted corrected-domain windows from `graduate-steel-domain-20261129-r3` without changing their values.
+Compare split-counter limits 12, 24, and 36, with maximum split 2 and maximum lower-bound ratio 10 fixed.
+Use 5,000 histories per run: 40 batches with 125 source particles each.
+Use seeds 3001 and 3101 at every limit, giving six serial runs.
+The repeated seeds support comparisons between settings; only the two distinct seeds provide independent-run checks within each setting.
+Keep source, geometry, materials, nuclear data, and response tallies unchanged.
+
+Retain all nineteen declared deep-detector response checks and the existing 10% per-run precision criterion.
+Keep independent-seed consistency separate from precision.
+Record runtime, native exit status, peak resident memory, zero scores, and per-response standard errors.
+Allow at most 120 seconds of native execution per run; retain any timeout as an incomplete result.
+Do not infer useful precision from a zero-score bin or a single rare score.
+This study tests sampling efficiency at fixed history count; it is not a general convergence or benchmark-agreement test.
+Declare any larger-history confirmation before executing it.
