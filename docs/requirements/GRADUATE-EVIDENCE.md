@@ -116,3 +116,7 @@ The original reflecting campaign remains byte-identical. Physical surface rates,
 The [lithium surface source review](../reviews/graduate-lithium-surface-data-20261129/README.md) records coverage-dependent release evidence and candidate public component comparisons.
 It excludes non-lithium gauge transients and substrate-mismatched sticking data from coefficient calibration.
 No physical surface coefficient is admitted. Finite substrate capacity, condensed-film behavior, and matched measurement operators remain required.
+
+The [finite substrate-site reference](../reviews/graduate-finite-sites-20261130/README.md) adds bounded coverage and a conservative nonlinear endpoint solve.
+All 162 conditional cases pass independent continuous integration and declared time-refinement gates after tightening the root tolerance.
+The first failed refinement record is retained. Condensed-film growth, physical capacity/rates, and surface momentum/energy coupling remain open.
