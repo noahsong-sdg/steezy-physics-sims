@@ -55,3 +55,30 @@ campaign completion. A complete summary and verified identities are required.
 Even complete agreement leaves coupled quadrature and spatial convergence,
 physical atomic-rate applicability, charge/energy feedback, cylindrical geometry,
 physical validation, and app admission open.
+
+## Prepared coupled quadrature check
+
+Fixed-population transfer checks cannot bound the response of solved populations
+to quadrature. The separate [quadrature protocol](QUADRATURE.md) and
+`check_three_level_native_quadrature.py` now define that next test.
+It verifies a complete accepted baseline, its executable and every raw manifest
+entry before creating new outputs. It then solves each requested case at three
+higher-order settings from the native baseline parameters, retaining independent
+angular, frequency, and combined comparisons. No reference populations supply
+starting states. Failed solves and comparisons remain failures.
+
+This is the smallest extension that tests coupled quadrature: it reuses the
+existing native executable and does not change the active baseline runner or
+solver. The code is prepared; the campaign has not started because the baseline
+is still running. That dependency is scientific evidence, not a user-approval step.
+
+`python -m unittest discover -s scientific/electron-applicability -p 'test_three_level_native_quadrature.py'`
+passes two tests. An incomplete baseline cannot create a new campaign directory;
+truncated and nonfinite state outputs are rejected. Python compilation, both
+project typechecks, build, and site check pass. The known chunk warning remains.
+
+After a complete, verified baseline, run with fresh output and raw paths:
+
+```sh
+/Users/noahs/Developer/salamander-env/envs/moose/bin/python scientific/electron-applicability/check_three_level_native_quadrature.py /tmp/three-level-transfer docs/reviews/graduate-three-level-native-20261130/summary.json /Users/noahs/Developer/plasma-private-data/three-level-native-20261130 docs/reviews/graduate-three-level-native-20261130/quadrature-summary.json /Users/noahs/Developer/plasma-private-data/three-level-native-quadrature-20261130
+```
