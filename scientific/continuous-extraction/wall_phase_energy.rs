@@ -1,13 +1,13 @@
 //! Conditional fixed-temperature phase account; physical acceptance remains open.
 #[allow(dead_code)]
 #[path="wall_film.rs"]
-mod film;
+pub(crate) mod film;
 #[allow(dead_code)]
 #[path="lithium_caloric.rs"]
-mod caloric;
+pub(crate) mod caloric;
 const NA:f64=6.02214076e23;
-struct Account {gas:f64,film:f64,captured:f64,returned:f64,cross:f64,gas_bath:f64,wall_bath:f64,gas_change:f64,film_change:f64}
-fn advance(gas:f64,solid:f64,m:film::Model,dt:f64,zero:f64)->Result<Account,String> {
+pub(crate) struct Account {pub(crate) gas:f64,pub(crate) film:f64,pub(crate) captured:f64,pub(crate) returned:f64,pub(crate) cross:f64,pub(crate) gas_bath:f64,pub(crate) wall_bath:f64,pub(crate) gas_change:f64,pub(crate) film_change:f64}
+pub(crate) fn advance(gas:f64,solid:f64,m:film::Model,dt:f64,zero:f64)->Result<Account,String> {
     if !zero.is_finite() {return Err("The shared energy reference must be finite.".into());}
     let ug=caloric::gas_internal(m.gas_k)?+zero;
     let ul=caloric::liquid(m.wall_k)?.enthalpy+zero;

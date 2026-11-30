@@ -3,8 +3,8 @@
 #[path="lithium_caloric.rs"]
 mod caloric;
 use caloric::R;
-struct Equilibrium {log_fugacity:f64,latent:f64}
-fn equilibrium(temperature:f64)->Result<Equilibrium,String> {
+pub(crate) struct Equilibrium {pub(crate) log_fugacity:f64,latent:f64}
+pub(crate) fn equilibrium(temperature:f64)->Result<Equilibrium,String> {
     let l=caloric::liquid(temperature)?;
     let h=caloric::gas_internal(temperature)?+R*temperature;
     let entropy=caloric::gas_entropy(temperature)?-l.entropy;

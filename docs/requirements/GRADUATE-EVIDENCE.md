@@ -175,3 +175,8 @@ Seven temperatures pass independent formula and derivative checks. Eleven Rust t
 All three prior caloric/film/phase CSV baselines remain byte-identical.
 JANAF atomic fugacity differences stay below 0.025% at six diagnostic points. The 700 K fit jump remains visible.
 This is piecewise numerical consistency, not physical total-vapor or device acceptance. Constitutive sensitivity, speciation, and wall feedback remain open.
+
+The [fixed-inventory constitutive comparison](../reviews/graduate-wall-constitutive-20261130/README.md) compares both wall equilibrium laws at identical physical inventories and times.
+All 1296 rows pass analytic and refinement checks. Five new tests pass within a 45-test imported Rust harness.
+The law choice changes 18 of 216 paired fine-step wet/dry decisions; the largest normalized gas difference is 29.57%.
+This near-equilibrium sensitivity does not establish device uncertainty. Actual-pressure applicability, molecular composition, physical surface data, and wall feedback remain open.
