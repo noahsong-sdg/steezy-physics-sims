@@ -15,3 +15,13 @@ Verify baseline manifests before execution. Record candidate source, executable,
 The separate candidate build passes all 76 combined tests. The unchanged default build passes all 23 tests. Type checks, build, and site checks pass. The existing large-chunk warning remains. The candidate reports unused dense-solver and diagnostic-field warnings.
 
 The [start record](gmres-start.json) identifies the frozen candidate and replay inputs. The 244-input campaign is active. It has retained linear-convergence failures; no complete replay acceptance is claimed. A [separate restart diagnostic](GMRES-RESTART-DIAGNOSTIC.md) passes two selected failed inputs. The diagnostic does not change the running campaign.
+
+## Completed replay
+
+The original restart-32 campaign is complete. Its process exits with code 1. It passes 218 of 244 calls: 108/108 continuation, 60/64 original spatial, 25/36 fine, and 25/36 finer calls. All 26 failures reach the linear iteration limit. Every successful call passes the original balance and reference comparisons.
+
+All 733 raw hashes, ten source identities, three helper identities, four baseline identities, executable identity, and 244 input byte comparisons pass verification. Output diagnostics and every available reference comparison were independently recomputed. See [the summary](gmres-replay-summary.json). The start record retains its historical running state.
+
+The unpreconditioned candidate is not qualified for the complete retained-input range. The separate restart and block diagnostics remain distinct evidence. They do not change this failed result. No app admission or physical validation follows.
+
+The independent verifier also rejects a deliberately incorrect persisted passing-call count. Run it with `summary_path raw_directory source_archive executable`. It verifies archived solver sources, so later source changes do not erase the historical result. Current helper identities must match the recorded helper identities.
