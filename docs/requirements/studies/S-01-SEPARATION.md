@@ -102,3 +102,24 @@ A synthetic unseen case can assess learner judgment and numerical generalization
 Retain model revision, source/data hashes, full predictions, residuals, uncertainty assumptions, failed cases, and reproduction commands.
 The final report must separate the electrical/rotation comparison from the isotope/extraction scenario.
 Review each S-01 deliverable and G-01 through G-12 individually in the [evidence record](../GRADUATE-EVIDENCE.md).
+
+## Declared prescribed-coefficient sensitivity screen
+
+Declare `output/graduate-drive-closure-20261129` before execution.
+Use the synthetic lithium scenario above at 0.03 A, 1 s, and cut fraction 0.65.
+Change conductivity, ion fraction, and collision frequency separately by factors 0.5 and 2.
+Keep all other inputs fixed. Include the unchanged baseline, giving seven cases.
+These factors define an exploratory range. They are not measured uncertainty distributions.
+Use 64 cells and 512 steps, then 128 cells and 1,024 steps for every case.
+Record neutral angular speed, product purity, recovery, average batch product rate, and reference Ohmic power.
+Calculate total inventory from the stated neutral pressure and ion fraction.
+The average batch product rate is collected inventory divided by run duration, not continuous throughput.
+Record species, angular-momentum, and energy residuals separately from changes in the outputs.
+Retain the 1% numerical comparison criterion and 1e-10 normalized species balance criterion above.
+This joint screen cannot replace separate space and time convergence studies.
+
+Check a structural prediction independently: conductivity cannot change fixed-temperature mechanics in this model.
+It changes reference Ohmic power inversely because current is prescribed.
+This prediction tests the actual dependency path. It does not establish a physically closed discharge.
+Do not use rotation alone to infer conductivity from this model.
+Do not integrate new physical claims into the app from this exploratory screen.
