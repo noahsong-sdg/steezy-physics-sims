@@ -9,7 +9,7 @@ test('reactor components and retained cases remain connected',async({page})=>{
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);expect(errors).toEqual([]);
 });
 test('explanatory playback selects the corresponding component and pauses',async({page})=>{
- await page.goto('/antares-reactor.html');await openAntaresComponent(page,'drums');
+ await page.goto('/antares-reactor.html');await openAntaresComponent(page,'drums');await page.locator('#reactor-sequence>summary').click();
  await page.locator('#flow-position').fill('0.5');await expect(page.locator('#flow-title')).toHaveText('Heat the nitrogen');await expect(page.locator('#reactor-component')).toHaveValue('exchanger');
  await page.locator('#flow-play').click();await expect.poll(async()=>Number(await page.locator('#flow-position').inputValue())).toBeGreaterThan(.5);
  await page.locator('#flow-play').click();const paused=await page.locator('#flow-position').inputValue();await openAntaresComponent(page,'pipes');await expect(page.locator('#flow-position')).toHaveValue(paused);
@@ -210,6 +210,7 @@ test('prepared numerical records switch together with snapshots, plots, and down
 test('static vacancy lesson shows actual configurations and keeps transport claims separate',async({page})=>{
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto('/antares-materials.html');
+ await page.locator('#material-vacancy-appendix>summary').click();
  await expect(page.locator('#vacancy-status')).toContainText('1000 atoms');
  await expect(page.locator('#vacancy-checks')).toContainText('8 of 8');
  await page.locator('#vacancy-state').selectOption('initial');
@@ -241,6 +242,7 @@ test('static vacancy lesson shows actual configurations and keeps transport clai
 test('missing static vacancy data leaves the result unavailable',async({page})=>{
  await page.route('**/data/antares-sic-vacancies.json',route=>route.fulfill({status:404,body:'missing'}));
  await page.goto('/antares-materials.html');
+ await page.locator('#material-vacancy-appendix>summary').click();
  await expect(page.locator('#vacancy-status')).toContainText('No vacancy result is shown');
  await expect(page.locator('#vacancy-species')).toBeDisabled();
  await expect(page.locator('#vacancy-state')).toBeDisabled();

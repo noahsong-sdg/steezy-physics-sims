@@ -28,7 +28,7 @@ export const REACTOR_READING:Record<AntaresComponentId,readonly string[]>={
  ],
  cycle:[
   'Heat is energy transfer caused by a temperature difference. A power cycle converts part of that transfer into work and rejects the remainder to a colder environment. Continuous heat rejection is therefore part of power generation, not an incidental loss that can be removed entirely.',
-  'In a closed Brayton cycle, the compressor raises gas pressure before heating. The turbine then extracts work as the hot gas expands, and the cooler prepares the gas for compression again. The turbine must supply both compressor work and the useful shaft output. A recuperator transfers heat internally from the hot return stream to the colder compressed stream.',
+  'In a closed Brayton cycle, the compressor raises gas pressure before the heater adds heat. The turbine then extracts work as the hot gas expands, and the cooler prepares the gas for compression again. The turbine must supply both compressor work and the useful shaft output. A recuperator transfers heat internally from the hot return stream to the colder compressed stream.',
   'The reversible efficiency bound follows from energy conservation and the entropy balance between two reservoirs. It depends on their absolute temperatures, not on the identity of the working gas. The graph shows this bound so that temperature has a clear physical meaning before a more detailed cycle is introduced.',
   'Raising the hot-side temperature increases the bound, but also raises demands on upstream materials. A real Brayton calculation must include pressure ratio, compressor and turbine efficiencies, recuperation, and pressure losses. The Carnot curve alone cannot predict the electrical output of that cycle.',
  ],
