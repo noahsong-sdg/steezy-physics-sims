@@ -164,3 +164,18 @@ Report the fraction of the 2s rate from below 10 eV.
 Do not infer a physical error bound from that fraction or the cutoff comparison.
 Verify quadrature with cubic polynomials and a finite-interval constant-cross-section Maxwellian integral.
 Keep subshell rates separate; they do not establish net charge-state production or a steady ion fraction.
+
+## Declared threshold-scaled lithium rate follow-up
+
+Declare `output/graduate-lithium-rates-scaled-20261129` before execution.
+Preserve the earlier uniform-energy-grid results and default CLI behavior.
+Use `x = (E - I) / Te` for each subshell threshold I.
+Factor `exp(-I/Te)` out of the quadrature and restore it in the final rate.
+Split x at 1, 5, 20, and 50 where these points lie within the requested energy range.
+Keep the same seven temperatures, two upper energies, and 256/512/1,024 intervals per segment.
+Retain the 0.1% finest-refinement and cutoff-comparison screens for each positive subshell rate.
+Require agreement within 0.1% with the retained threshold-scaled adaptive reference.
+Test a finite-interval constant cross section at the low-temperature inner-shell threshold.
+Reject a positive integral that underflows to a zero final rate.
+Report the below-10-eV valence contribution separately.
+This numerical change does not change the cross sections, physical data limits, or discharge claim boundaries.
