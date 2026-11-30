@@ -38,11 +38,18 @@ class NativeThreeLevel(unittest.TestCase):
         self.assertTrue(row['passed'],result.stderr)
         self.assertEqual(state.shape,(16,7))
 
+    def test_fine_mesh_command_and_balance(self):
+        for cells in (64,128):
+            _,result,row,state=native(self.executable,.01,5.,.001,cells=cells)
+            self.assertTrue(row['passed'],result.stderr)
+            self.assertEqual(state.shape,(cells,7))
+            np.testing.assert_allclose(state[:,2:5],state[::-1,2:5],rtol=0,atol=1e-13)
+
     def test_invalid_inputs_fail_before_solve(self):
         valid='.01 1 .001 64 128'
         for payload in ('',valid+' 1',valid.replace('.01','NaN',1),valid.replace(' 1 ',' 0 '),
                         valid.replace('.001','-1'),valid.replace('64','32'),valid.replace('128','64'),
-                        valid+' '+' '.join(['6']*16),valid+' 7',valid+' 64',valid+' 16 1'):
+                        valid+' '+' '.join(['6']*16),valid+' 7',valid+' 256',valid+' 16 1'):
             with self.subTest(payload=payload):
                 result=subprocess.run([str(self.executable)],input=payload,text=True,capture_output=True)
                 self.assertNotEqual(result.returncode,0)

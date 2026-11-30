@@ -62,3 +62,22 @@ test_three_level_spatial.py` passes both tests; inventory and noninversion check
 now cover coarse sizes 8/16/32/64. Existing local-error cancellation and changed
 mesh rejection controls also pass. The Rust domain extension and acceptance
 runs remain pending; this preparation does not claim larger-mesh convergence.
+
+## Solver extension and cost fix
+
+The separate three-level solver now uses the qualified direct field evaluation
+with frequency-node reuse. The previous path built each full transport matrix
+only to multiply it by the current source. A scalar intensity sweep computes
+that same field with less work and storage; the verified coupled comparisons
+justify this replacement. It avoids changing Newton's method, physical rates,
+line profiles, or boundary conditions.
+
+The input/population domain now also accepts 64 and 128 physical cells, with
+exactly two log-gap unknowns per cell. Invalid counts and mismatched vectors
+remain rejected before solving. Thin stationary populations, finite-difference
+steps, line search, and all acceptance criteria are unchanged. A separate
+executable and archived source set preserve the dense historical calculation.
+The 172-input compatibility campaign runs before any larger-mesh acceptance
+calls. Implementation tests include the maximum declared population size,
+actual low-depth 64/128-cell balance and reflection checks, the legacy header,
+and rejection beyond the declared mesh domain.

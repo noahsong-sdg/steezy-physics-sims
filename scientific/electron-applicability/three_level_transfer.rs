@@ -1,4 +1,6 @@
 //! Synthetic three-level populations coupled to nonoverlapping slab lines.
+#[allow(dead_code)]
+mod slab_direct;
 mod slab_mesh;
 #[allow(dead_code)]
 #[path = "two_level_transfer.rs"]
@@ -74,7 +76,8 @@ fn thin_initial(theta: f64, q: f64, cells: usize) -> Result<Vec<f64>, String> {
 }
 
 fn populations(y: &[f64]) -> Result<Vec<[f64; 3]>, String> {
-    if ![16, 32, 64].contains(&y.len()) || y.iter().any(|x| !x.is_finite() || *x < -10. || *x > 5.)
+    if ![16, 32, 64, 128, 256].contains(&y.len())
+        || y.iter().any(|x| !x.is_finite() || *x < -10. || *x > 5.)
     {
         return Err("Log gaps outside declared domain".into());
     }
@@ -131,20 +134,17 @@ impl Model {
                 depths.push(tau * self.widths[i] * opacity);
                 source.push(pop[u] / (ratio * opacity));
             }
-            let (matrix, left, right) = transfer::operator(&depths, self.angles, self.frequencies)?;
+            let (mean, boundary) =
+                slab_direct::field(&depths, &source, self.angles, self.frequencies)?;
+            escaped += gap * a * ratio / tau * boundary;
             for i in 0..n {
-                let j = matrix[i]
-                    .iter()
-                    .zip(&source)
-                    .map(|(w, s)| w * s)
-                    .sum::<f64>();
+                let j = mean[i];
                 rates[i][l][u] += ratio * a * j;
                 rates[i][u][l] += a * (1. + j);
                 collision += self.widths[i]
                     * gap
                     * (self.collision[l][u] * p[i][l] - self.collision[u][l] * p[i][u]);
                 radiation += self.widths[i] * gap * a * (p[i][u] * (1. + j) - ratio * p[i][l] * j);
-                escaped += gap * a * ratio / tau * (left[i] + right[i]) * source[i];
             }
         }
         let mut residual = Vec::new();
@@ -226,8 +226,8 @@ fn main() -> Result<(), String> {
         let n = values[5]
             .parse::<usize>()
             .map_err(|_| "Invalid cell count")?;
-        if ![8, 16, 32].contains(&n) || (values.len() != 6 && values.len() != 6 + 2 * n) {
-            return Err("Require 8/16/32 cells and a matching initial vector".into());
+        if ![8, 16, 32, 64, 128].contains(&n) || (values.len() != 6 && values.len() != 6 + 2 * n) {
+            return Err("Require 8/16/32/64/128 cells and a matching initial vector".into());
         }
         (n, 6)
     };
@@ -319,7 +319,7 @@ mod tests {
     use super::*;
     #[test]
     fn declared_population_sizes() {
-        for n in [8, 16, 32] {
+        for n in [8, 16, 32, 64, 128] {
             let y = thin_initial(1., 0.001, n).unwrap();
             assert_eq!(y.len(), 2 * n);
             assert_eq!(populations(&y).unwrap().len(), n);
