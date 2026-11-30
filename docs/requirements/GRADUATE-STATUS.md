@@ -66,7 +66,9 @@ Do not use one broad passing report to close all deliverables without inspection
 | WP-07 | open | Integrated graduate derivations, investigations, and actual learner-assessment evidence. |
 | WP-08 | open | Requirement-by-requirement reproduction and named human review. |
 
-The immediate next implementation task is WP-01.
+The three draft protocols and the [evidence inventory](GRADUATE-EVIDENCE.md) now exist.
+WP-01 remains open until their ranges, budgets, and evidence applicability receive review.
+The next numerical test is the finer delivered-target campaign defined in [S-02](studies/S-02-TARGET.md).
 Then start WP-02 and the S-01 physical closure work in the stated dependency order.
 Use separate, bounded changes and preserve all failed evidence.
 

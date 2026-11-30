@@ -1,0 +1,90 @@
+# S-02 protocol: delivered source and target operating margin
+
+**Declared:** 29 November 2026, Pacific time.\
+**State:** Protocol defined before the new refinement campaign.\
+**Requirement basis:** [Graduate requirements](../GRADUATE-PROJECT.md), S-02 and G-01 through G-12.
+
+## Question and decision
+
+Determine which declared source, cooling, material, or support assumptions control the target operating margin.
+Retain both copper and stainless-steel backing cases.
+The immediate decision is whether the existing delivered-source temperature result meets its numerical requirement.
+A later material comparison requires applicable inputs and resolved uncertainty.
+
+The primary numerical observable is maximum solid temperature at every retained source time.
+The complete peak history, not only its final value, determines the temperature refinement error.
+Other observables are deposited power, coolant outlet temperature, detector response, stress, and delayed heat.
+Do not equate sampled stress with component life.
+
+## Frozen physical scenario
+
+Use `scientific/reactor-engineering/default-source.json` and both backing JSON files.
+The beam source is 100 keV D+, 0.01 A, and 10 s exposure followed by 5 s cooling.
+Retain the declared compound-stopping approximation, film thickness, backing thickness, and material coefficients.
+These inputs define a scenario; they are not measurements of Marathon hardware.
+
+Use the existing delivery calculation to recompute charged current and the top-hat footprint.
+Keep neutral-product energy unresolved rather than assigning it to target heat.
+Use the same source and footprint for reaction, deposition, thermal forcing, and export.
+Retain source, input, case, and code hashes.
+
+The scenario uses a 0.07 m target radius and a 0.01 m diameter, 2 m coolant channel.
+Its prescribed 0.1 kg/s flow and channel-to-wall mapping remain assumptions.
+No new geometry, contact resistance, support stiffness, or property is fitted during numerical refinement.
+
+## Prospective refinement campaign
+
+Use fresh output `output/graduate-target-refinement-20261129`.
+Run the existing four-case campaign with `--refine-delivered` after regression checks.
+Keep imposed-source cases as unchanged controls.
+
+For delivered cases, use radial levels 64, 128, and 256.
+Use time levels 0.0015625, 0.00078125, and 0.000390625 s.
+The final case uses 256 radial cells and the smallest timestep.
+Refine one direction while holding the other final setting fixed.
+Keep depth discretization and source sampling fixed in this radial/time test.
+This campaign does not establish depth or source convergence.
+
+The earlier copper spatial difference was 0.0557673 K at 64 versus 128 cells.
+The earlier steel time difference was 0.0623993 K at 0.0015625 versus 0.00078125 s.
+Those failed records remain unchanged.
+Extending the radial implementation bound permits the next refinement; it does not change the acceptance threshold.
+
+## Acceptance budgets
+
+Retain the existing temperature limit of 0.05 K and the requirement for decreasing successive errors.
+Use maximum absolute differences across the retained peak-temperature histories.
+Preserve independent source-energy reconstruction and the existing thermal ledger limit of 1e-5 of max(1 J, deposited energy).
+The 0.05 K value is an inherited numerical criterion, not an experimental accuracy claim.
+
+For Rust/reference implementation comparisons, retain temperature tolerances of 1e-11 relative plus 1e-8 K absolute.
+Retain energy tolerances of 1e-10 relative plus 1e-7 J absolute.
+These checks test equivalent implementations; they do not validate source or material physics.
+
+For the inherited deep-detector screen, require each independent run to have positive responses and relative Monte Carlo standard error at most 10%.
+Retain consistency within five combined standard errors between the two seeds.
+This is a precision screen, not proof of benchmark agreement or general convergence.
+Do not increase histories blindly when the importance model fails to sample relevant paths.
+
+Keep published benchmark measurement intervals, energy bins, detector responses, and original discrepancy criteria fixed.
+Do not fit a source normalization to hide a mismatch.
+Activation acceptance must inspect reachable production paths and bound omitted heat over the claimed shutdown interval.
+If the omitted-heat budget is not yet defensible, keep shutdown acceptance open.
+
+## Applicability and uncertainty
+
+Assess source distribution, stopping, film properties, thermal contact, backing properties, coolant correlation, and support geometry separately.
+Use assumed ranges as sensitivity studies rather than measured probability distributions.
+Propagate applicable uncertainties to temperature or margin before ranking materials.
+
+For each omitted feedback, estimate its effect on the primary observable.
+Include the feedback if its effect exceeds the allocated output budget.
+Test source/deposition, depth, coolant, and structural resolution before an extended operating-margin claim.
+A radial/time pass does not close those separate requirements.
+
+## Evidence and integration
+
+Retain commands, runtimes, peak memory where measured, inputs, sources, full fields, checks, and failed results.
+Archive unique results and verify their hashes.
+Review every S-02 deliverable and G-01 through G-12 in the [evidence record](../GRADUATE-EVIDENCE.md).
+Keep new coupled and delayed results outside the app until all applicable existing gates pass.

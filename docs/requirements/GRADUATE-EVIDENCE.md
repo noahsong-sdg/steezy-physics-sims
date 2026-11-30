@@ -1,0 +1,90 @@
+# Graduate evidence record
+
+**Date:** 29 November 2026, Pacific time.
+**Review state:** Initial evidence inventory; no study is accepted.
+
+This record separates existing evidence from completed requirement reviews.
+The source baseline is commit `5d05904`; current protocol and solver changes remain under review.
+No named independent human review or actual learner assessment is recorded here.
+
+## Common requirements
+
+Each row applies separately to each of the three studies.
+All 36 study/requirement combinations remain open.
+
+| Requirement | Existing evidence to inspect | Remaining acceptance work |
+| --- | --- | --- |
+| G-01 | Three [study protocols](studies/S-01-SEPARATION.md). | Review each question, observable, and applicable range. |
+| G-02 | Source models and existing derivations. | Trace each retained term, boundary, and conservation law. |
+| G-03 | Scope memo and study protocols. | Quantify applicable regimes and omitted-process budgets. |
+| G-04 | Retained solver source and numerical studies. | Document discretization and estimator assumptions for each study. |
+| G-05 | Orbit, thermal, transport, and implementation comparisons. | Complete independent refinement and statistical checks. |
+| G-06 | Historical argon, shielding, and SiC comparisons. | Resolve discrepancies and assess source applicability. |
+| G-07 | Sensitivity studies and statistical screens. | Separate numerical, sampling, input, and model uncertainty. |
+| G-08 | Existing assumed-range sweeps. | Assess identifiability and discriminating observations. |
+| G-09 | Source snapshots, hashes, commands, and retained outputs. | Reproduce the final study from its exact recorded revision. |
+| G-10 | Existing Docs and tutorials. | Map derivations and investigations to all required outcomes. |
+| G-11 | No qualifying learner evidence recorded. | Assess actual derivation, unseen prediction, and design judgment. |
+| G-12 | No qualifying human reviewer recorded. | Obtain independent named human physics review. |
+
+## S-01 deliverables
+
+Protocol: [S-01](studies/S-01-SEPARATION.md).
+
+| ID | Required evidence | Status |
+| --- | --- | --- |
+| S-01.01 | Derive the current, torque, momentum, species, and energy balances used in the study. | open; applicability and evidence review required |
+| S-01.02 | Identify prescribed conductivity, mobility, ionization, neutral coupling, and wall/electrode assumptions. | open; applicability and evidence review required |
+| S-01.03 | Add a bounded electron-energy and ionization closure, or demonstrate that prescribing them meets the declared output budget. | open; applicability and evidence review required |
+| S-01.04 | Compare electrical and rotation observables under the same stated conditions where data permit. | open; applicability and evidence review required |
+| S-01.05 | Resolve feed, product, and tails inventories with explicit mixing and loss assumptions. | open; applicability and evidence review required |
+| S-01.06 | Calculate purity, recovery, and throughput together; do not report equilibrium enrichment as delivered product performance. | open; applicability and evidence review required |
+| S-01.07 | Examine collision-cell resolution, particle sampling, timestep effects, and applicable independent collision/orbit comparisons. | open; applicability and evidence review required |
+| S-01.08 | Assess the symmetry and stability assumptions; identify when nonaxisymmetric physics could invalidate the result. | open; applicability and evidence review required |
+| S-01.09 | Reserve at least one operating condition from input fitting for the final comparison where the data permit. | open; applicability and evidence review required |
+
+## S-02 deliverables
+
+Protocol: [S-02](studies/S-02-TARGET.md).
+
+| ID | Required evidence | Status |
+| --- | --- | --- |
+| S-02.01 | Preserve one source identity and consistent beam footprint through delivery, deposition, thermal calculation, and exported results. | open; applicability and evidence review required |
+| S-02.02 | Separate charged-beam heat, nuclear deposition, escaping energy, and unresolved neutral-product energy. | open; applicability and evidence review required |
+| S-02.03 | Refine copper spatial resolution and steel time resolution to the existing 0.05 K temperature criterion. | open; applicability and evidence review required |
+| S-02.04 | Check source, deposition, thermal, and structural resolution separately where each affects the stated output. | open; applicability and evidence review required |
+| S-02.05 | Resolve deep-detector sampling and explain the retained matched shielding benchmark discrepancy. | open; applicability and evidence review required |
+| S-02.06 | Establish the applicable stopping, film, backing, thermal-contact, coolant, and support inputs. | open; applicability and evidence review required |
+| S-02.07 | Derive channel heat transfer and pressure-drop relations, with explicit limits on single-phase correlation use. | open; applicability and evidence review required |
+| S-02.08 | Assess feedback from temperature, composition, and deformation; include it or bound its effect against the output budget. | open; applicability and evidence review required |
+| S-02.09 | Demonstrate a physically meaningful support/load definition before interpreting peak stress or plastic response. | open; applicability and evidence review required |
+| S-02.10 | Complete relevant activation production coverage and bound omitted delayed heat for any shutdown-heating claim. | open; applicability and evidence review required |
+| S-02.11 | Identify fatigue, creep, fracture, and irradiation evidence required before a life prediction. | open; applicability and evidence review required |
+
+## S-03 deliverables
+
+Protocol: [S-03](studies/S-03-MATERIALS.md).
+
+| ID | Required evidence | Status |
+| --- | --- | --- |
+| S-03.01 | Derive the heat-flux estimator, two-path periodic geometry factor, temperature-gradient fit, and unit conversion. | open; applicability and evidence review required |
+| S-03.02 | Explain preparation, potential choice, reservoir behavior, equilibration, and the applicable physical regime. | open; applicability and evidence review required |
+| S-03.03 | Examine cell length and transverse size separately from measurement duration and reservoir settings. | open; applicability and evidence review required |
+| S-03.04 | Use independent trajectories and account for time correlation when calculating uncertainty. | open; applicability and evidence review required |
+| S-03.05 | Declare an effect size and inference criterion before the acceptance comparison. | open; applicability and evidence review required |
+| S-03.06 | Control or quantify the effects of equilibrium volume and preparation differences between the two cells. | open; applicability and evidence review required |
+| S-03.07 | Explain the bulk-conductivity discrepancy or restrict the reported result to finite cells with an explicit unresolved discrepancy. | open; applicability and evidence review required |
+| S-03.08 | Use a second suitable transport method, or justify and independently test the principal estimator assumptions. | open; applicability and evidence review required |
+| S-03.09 | State the evidence needed to transfer the result to a component-scale material model. | open; applicability and evidence review required |
+
+## Evidence admission
+
+For each accepted entry, record the exact model revision, evidence path, command, operating range, reviewer, and review date.
+Retain the previous failed result when a new calculation supersedes it.
+A protocol is a declared test, not a passing result.
+A numerical pass does not establish experimental agreement or hardware performance.
+
+The new target campaign is `output/graduate-target-refinement-20261129`.
+Its protocol fixes the radial/time criterion before execution.
+Record its final outcome only after inspecting the complete campaign and energy audits.
+Depth, source, structural, and experimental requirements remain separate.

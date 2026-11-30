@@ -1,0 +1,98 @@
+# S-01 protocol: drive, transport, and extraction
+
+**Declared:** 29 November 2026, Pacific time.\
+**State:** Protocol defined before new graduate-study execution.\
+**Requirement basis:** [Graduate requirements](../GRADUATE-PROJECT.md), S-01 and G-01 through G-12.
+
+## Question and decision
+
+Determine whether electrical drive, neutral momentum transfer, radial transport, or extraction limits a declared separation scenario.
+Compare interventions using delivered product composition and throughput, not equilibrium enrichment alone.
+The study supports mechanism selection and conditional operating comparisons.
+It cannot establish Marathon performance without applicable independent device observations.
+
+Primary observables are optical neutral-rotation measurements and product isotope fractions with their sampling definitions.
+Secondary outputs are current, bulk voltage, torque, species inventories, product rate, recovery, and energy flow.
+A local velocity is not an optical centroid.
+A volume composition is not an extracted product assay.
+
+## Evidence and operating range
+
+Start from the retained [1979 argon challenge](../../../EXPERIMENTAL-PROFILE-V79.md) and its source records.
+The apparatus radius is 0.06 m and symmetric half-length is 0.24 m.
+Use the original cathode and anode boundaries, 0.13 T, and one 100 A branch per half apparatus.
+Retain viscosity 1.14e-4 Pa s, effective anisotropies 3 and 9, and bulk voltages 16.5, 18.5, and 20.5 V.
+These are declared comparison cases, not measured uncertainty distributions.
+
+The historical challenge already informed model development.
+It is development evidence for any changed model; it cannot become a fresh experimental holdout.
+The 1979 conference and journal records are not independent experiments.
+Do not transfer argon transport coefficients to lithium isotope separation without an applicability assessment.
+
+Use a separate synthetic isotope scenario for extraction verification.
+Use the current lithium scenario: radius 0.12 m, length 0.8 m, 500 K, and neutral pressure 10 Pa.
+Use light-isotope fraction 0.0759, ion fraction 0.01, magnetic field 0.5 T, and radial diffusivity 0.02 m²/s.
+Start both populations at rest with uniform composition.
+Use collision frequency 1e4 Hz, drag frequency 2 Hz, conductivity 1 S/m, and drive inner-radius fraction 0.3.
+Compare currents 0 and 0.03 A, durations 0.5, 1, and 2 s, and cut fractions 0.35 and 0.65.
+This first control is a batch with no injection or untracked loss.
+Calculate initial inventory from neutral pressure, volume, temperature, and the stated ion fraction.
+At the declared duration, partition the remaining inventory into explicit product and tails collections.
+A batch yield divided by duration is an average batch rate, not a continuous-flow throughput.
+Continuous feed and residence-time calculations require a separate declared protocol before their acceptance run.
+Do not fit extraction inputs to produce a desired enrichment.
+Its numerical controls cannot substitute for product-assay measurements.
+
+## Model and observation chain
+
+Derive charge continuity with the declared conductivity tensor and electrical boundaries.
+Derive azimuthal momentum with electrical torque, neutral exchange, viscosity, and wall losses.
+Derive species and energy conservation, including feed, products, tails, and unresolved losses.
+List every prescribed coefficient and the equation or measurement that would determine it.
+
+Use the retained uniform-local-emissivity centroid only within its declared optical assumptions.
+Assess brightness and spectral-estimator alternatives from independent source evidence.
+Do not select an observation operator using the smallest rotation residual.
+A new discharge closure must use independently sourced reaction/transport data and explicit electron/neutral balances.
+
+Test symmetry and stability through applicable timescale and dimensionless estimates.
+Identify whether omitted meridional flow or nonaxisymmetric behavior can exceed the observable budget.
+Add those equations only when this assessment demonstrates the need.
+
+## Acceptance budgets and controls
+
+Retain the historical charge, torque, and power residual limit below 1e-8 of their stated positive scales.
+Retain its finest-mesh relative-change limit below 5% for chord velocity, normalization, and power.
+Retain its experimental limit of 20% per admitted resolved signal and extraction contribution below 5% of that signal.
+The numerical allowance is therefore at most one quarter of the experimental error criterion for the inherited comparison.
+Retain original masks, unresolved points, and reported extraction intervals.
+Do not interpret extraction bounds as Gaussian measurement uncertainty.
+
+For new extraction algebra controls, require normalized species-balance residuals below 1e-10 per complete calculation.
+Use total initial plus injected inventory as the scale; treat an empty closed system separately.
+Require refined purity, recovery, and rate differences below 1% of their declared nonzero reference scales.
+This numerical allowance targets conditional process comparisons at a 10% output-change scale.
+If the observed signal is too small, report the unresolved response instead of dividing by a convenient floor.
+These are prospective numerical criteria, not an established product accuracy claim.
+
+Controls must include zero drive, reversed forcing, no extraction, no separation, equal species masses, and closed inventory.
+Refine space, time, collision cells, and particle sampling separately where those dimensions apply.
+Compare independent algorithms at matching physical inputs; conservation alone cannot verify a distribution law.
+
+## Uncertainty and confirmation
+
+Separate optical mapping, digitization, transport properties, geometry assumptions, numerical error, and particle sampling.
+Test whether different parameter combinations reproduce the same observable.
+Recommend the measurement that distinguishes the remaining explanations.
+Do not infer all transport coefficients from one optical profile.
+
+Before fitting a new model, reserve a separate applicable operating condition for confirmation.
+Record prior source exposure, fit inputs, and the held-out condition.
+If no usable independent condition exists, leave experimental confirmation open.
+A synthetic unseen case can assess learner judgment and numerical generalization only.
+
+## Required evidence
+
+Retain model revision, source/data hashes, full predictions, residuals, uncertainty assumptions, failed cases, and reproduction commands.
+The final report must separate the electrical/rotation comparison from the isotope/extraction scenario.
+Review each S-01 deliverable and G-01 through G-12 individually in the [evidence record](../GRADUATE-EVIDENCE.md).
