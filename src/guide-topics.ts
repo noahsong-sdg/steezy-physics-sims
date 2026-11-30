@@ -40,6 +40,7 @@ export const numberedTutorials = [
  {number:'06',title:'Model accuracy',topics:[
   {id:'questions',heading:'What does a test show?',actions:[['modelInfo','Open qualification and evidence']]},
   {id:'sensitivity',heading:'Which input can change the result?',actions:[['pin','Pin accepted run A'],['diffusion','Adjust diffusivity'],['newRun','New run'],['separationPlot','Show separation over time']]},
+  {id:'data-window',heading:'Can a partial rate pass every numerical check?',actions:[]},
   {id:'prediction',heading:'Which predictions have sufficient evidence?',diagram:'diagnostic',actions:[['modelInfo','Open measured-reference assessment']]},
  ]},
  {number:'07',title:'Beam-driven neutron source',topics:[

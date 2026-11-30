@@ -138,6 +138,55 @@ Neither calculation establishes an electron distribution for Marathon equipment.
 [Tutorial 3: electron energy and temperature](UNDERSTANDING-MASS-SPINNER-03.md#electron-energy) derives the changing-electron-number energy balance.
 Its [electrical-response exercise](UNDERSTANDING-MASS-SPINNER-03.md#electrical-response-regime) tests a physical approximation that accurate numerical integration cannot establish.
 
+## Can a partial rate pass every numerical check?
+
+A data window is the energy interval supplied by a collision table.
+An excitation threshold is the minimum incident energy needed for the stated transition.
+The first supplied energy can exceed that threshold.
+
+Predict before reading the data-window answer: Two tables give the same excitation rate contribution from 5 to 15 eV.
+Both integrations pass refinement checks. Must their complete rates agree?
+Does a small electron population outside this window guarantee a small missing reaction rate?
+
+For an assumed Maxwellian, the normalized energy density is
+`p(E) = 2 sqrt(E) exp(-E/T) / (sqrt(pi) T^(3/2))`.
+Multiply this density by the electron speed derived above and by the cross section.
+Restrict the integral to the supplied window [a, b]:
+
+<math display="block" aria-label="Window rate equals Maxwellian prefactor times the finite energy integral">
+<mrow><msub><mi>k</mi><mtext>window</mtext></msub><mo>=</mo><msqrt><mfrac><mrow><mn>8</mn><mi>e</mi></mrow><mrow><mi>π</mi><msub><mi>m</mi><mi>e</mi></msub></mrow></mfrac></msqrt><msup><mi>T</mi><mrow><mo>−</mo><mn>3</mn><mo>/</mo><mn>2</mn></mrow></msup><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>σ</mi><mo>(</mo><mi>E</mi><mo>)</mo><mi>E</mi><msup><mi>e</mi><mrow><mo>−</mo><mi>E</mi><mo>/</mo><mi>T</mi></mrow></msup><mi>d</mi><mi>E</mi></mrow>
+</math>
+
+Here E and T use eV, e converts eV to joules, and σ uses m².
+The resulting coefficient uses m³/s.
+The complete rate also includes the contributions below a and above b.
+Refining quadrature inside [a, b] cannot calculate either missing contribution.
+
+<details><summary>Check the data-window answer</summary>
+
+The complete rates need not agree.
+The sources can differ outside the compared interval, including an unsampled interval above the excitation threshold.
+The reaction weight is σ(E) v(E), not electron probability alone.
+A small missing electron fraction cannot bound the missing rate without a justified bound on that weight.
+
+The retained five-channel study passes thirty numerical checks for shared-window contributions.
+It uses separate source tables and two interpolation choices.
+It does not establish complete rates, experimental accuracy, or an electron distribution in Marathon equipment.
+A difference between interpolants measures sensitivity to that choice; it is not a measured uncertainty interval.
+
+</details>
+
+Graduate exercise: Assume a constant cross section only inside a finite window.
+Integrate E exp(-E/T) exactly and compare the result with numerical quadrature.
+Then construct two nonnegative cross sections that agree inside the window and differ outside it.
+Explain why their matching partial rates do not determine matching complete rates.
+State which physical evidence would bound each missing contribution.
+Do not assign a zero value to an unsampled interval without that evidence.
+
+Read the [shared-window rate evidence](reviews/graduate-lithium-nifs-20261130/WINDOW-RATE-RESULTS.md) for methods and claim limits.
+Read the [collision-data requirements](requirements/studies/S-01-ELECTRON-DATA-ACQUISITION.md) for unresolved source coverage.
+This exercise supports assessment; it does not establish independent learner mastery.
+
 ## Which predictions have sufficient evidence?
 
 Suppose the model predicts neutral gas speed at one radius, but the instrument measures a spectrum across the whole vessel.
