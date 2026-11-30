@@ -65,3 +65,7 @@ No physical agreement or rate-integration acceptance follows from this inventory
 The [all-state acquisition](ALL-STATES-INVENTORY.md) now covers all 95 record blocks and 7377 points.
 One source record contains two negative cross sections.
 Its rejection remains explicit; 94 format-valid records do not qualify the complete set.
+
+The [shared-window rate study](WINDOW-RATE-RESULTS.md) passes thirty numerical integration checks for the five overlapping channels.
+Each source remains separate, and all source-dependent values remain private.
+Missing threshold intervals and high-energy contributions remain unbounded; these are not complete excitation rates.

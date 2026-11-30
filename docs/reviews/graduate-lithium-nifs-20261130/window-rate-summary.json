@@ -1,0 +1,165 @@
+{
+  "caseCount": 30,
+  "passingNumericalChecks": 30,
+  "cases": [
+    {
+      "channel": "2p",
+      "temperatureEV": 0.5,
+      "numericalPassed": true
+    },
+    {
+      "channel": "2p",
+      "temperatureEV": 1.0,
+      "numericalPassed": true
+    },
+    {
+      "channel": "2p",
+      "temperatureEV": 2.0,
+      "numericalPassed": true
+    },
+    {
+      "channel": "2p",
+      "temperatureEV": 5.0,
+      "numericalPassed": true
+    },
+    {
+      "channel": "2p",
+      "temperatureEV": 10.0,
+      "numericalPassed": true
+    },
+    {
+      "channel": "2p",
+      "temperatureEV": 20.0,
+      "numericalPassed": true
+    },
+    {
+      "channel": "3s",
+      "temperatureEV": 0.5,
+      "numericalPassed": true
+    },
+    {
+      "channel": "3s",
+      "temperatureEV": 1.0,
+      "numericalPassed": true
+    },
+    {
+      "channel": "3s",
+      "temperatureEV": 2.0,
+      "numericalPassed": true
+    },
+    {
+      "channel": "3s",
+      "temperatureEV": 5.0,
+      "numericalPassed": true
+    },
+    {
+      "channel": "3s",
+      "temperatureEV": 10.0,
+      "numericalPassed": true
+    },
+    {
+      "channel": "3s",
+      "temperatureEV": 20.0,
+      "numericalPassed": true
+    },
+    {
+      "channel": "3p",
+      "temperatureEV": 0.5,
+      "numericalPassed": true
+    },
+    {
+      "channel": "3p",
+      "temperatureEV": 1.0,
+      "numericalPassed": true
+    },
+    {
+      "channel": "3p",
+      "temperatureEV": 2.0,
+      "numericalPassed": true
+    },
+    {
+      "channel": "3p",
+      "temperatureEV": 5.0,
+      "numericalPassed": true
+    },
+    {
+      "channel": "3p",
+      "temperatureEV": 10.0,
+      "numericalPassed": true
+    },
+    {
+      "channel": "3p",
+      "temperatureEV": 20.0,
+      "numericalPassed": true
+    },
+    {
+      "channel": "3d",
+      "temperatureEV": 0.5,
+      "numericalPassed": true
+    },
+    {
+      "channel": "3d",
+      "temperatureEV": 1.0,
+      "numericalPassed": true
+    },
+    {
+      "channel": "3d",
+      "temperatureEV": 2.0,
+      "numericalPassed": true
+    },
+    {
+      "channel": "3d",
+      "temperatureEV": 5.0,
+      "numericalPassed": true
+    },
+    {
+      "channel": "3d",
+      "temperatureEV": 10.0,
+      "numericalPassed": true
+    },
+    {
+      "channel": "3d",
+      "temperatureEV": 20.0,
+      "numericalPassed": true
+    },
+    {
+      "channel": "4s",
+      "temperatureEV": 0.5,
+      "numericalPassed": true
+    },
+    {
+      "channel": "4s",
+      "temperatureEV": 1.0,
+      "numericalPassed": true
+    },
+    {
+      "channel": "4s",
+      "temperatureEV": 2.0,
+      "numericalPassed": true
+    },
+    {
+      "channel": "4s",
+      "temperatureEV": 5.0,
+      "numericalPassed": true
+    },
+    {
+      "channel": "4s",
+      "temperatureEV": 10.0,
+      "numericalPassed": true
+    },
+    {
+      "channel": "4s",
+      "temperatureEV": 20.0,
+      "numericalPassed": true
+    }
+  ],
+  "overlapSHA256": "dff3b8e37d2e158e6fa44414fedc8a75066a1707fe1a5786aafe51af8458ec94",
+  "privateResultSHA256": "e6f314ca0533084724db679bfc9d284b554d385efe907774bca886098a258e18",
+  "runnerSHA256": "e361040df35a3a31c5e01b3a600cffbec218faf1092a3415e952a533b0bacbec",
+  "protocolSHA256": "260ba1184355d093536c3a76238ccc5b6c26df2253c4d5ff2accc9ee9c496fc7",
+  "completeRates": false,
+  "sourcesMerged": false,
+  "physicalValidation": false,
+  "appIntegrationAllowed": false,
+  "rawManifestSHA256": "3eec5e4ccfc3d93b18ce1339ae72fc4137cfca26a8a2af45f1c80b6017c2208b"
+}
