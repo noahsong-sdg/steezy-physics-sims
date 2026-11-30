@@ -1,15 +1,15 @@
 //! Paired constitutive comparison at identical physical inventories and elapsed time.
 #[allow(dead_code)]
 #[path="wall_phase_energy.rs"]
-mod phase;
+pub(crate) mod phase;
 #[allow(dead_code)]
 #[path="atomic_equilibrium.rs"]
 mod atomic;
 const KB:f64=1.380649e-23;
 const NA:f64=6.02214076e23;
 #[derive(Clone,Copy)]
-enum Law {Antoine,Caloric}
-fn selected_model(tg:f64,tw:f64,alpha:f64,law:Law)->Result<phase::film::Model,String> {
+pub(crate) enum Law {Antoine,Caloric}
+pub(crate) fn selected_model(tg:f64,tw:f64,alpha:f64,law:Law)->Result<phase::film::Model,String> {
     let mut model=phase::film::model(tg,tw,alpha)?;
     if let Law::Caloric=law {
         let pressure=atomic::equilibrium(tw)?.log_fugacity.exp();
@@ -17,8 +17,8 @@ fn selected_model(tg:f64,tw:f64,alpha:f64,law:Law)->Result<phase::film::Model,St
     }
     Ok(model)
 }
-struct ResultRow {gas:f64,film:f64,sums:[f64;7],atom_error:f64,energy_error:f64}
-fn simulate(g0:f64,f0:f64,n0:f64,m:phase::film::Model,duration:f64,steps:usize)->Result<ResultRow,String> {
+pub(crate) struct ResultRow {pub(crate) gas:f64,pub(crate) film:f64,pub(crate) sums:[f64;7],pub(crate) atom_error:f64,pub(crate) energy_error:f64}
+pub(crate) fn simulate(g0:f64,f0:f64,n0:f64,m:phase::film::Model,duration:f64,steps:usize)->Result<ResultRow,String> {
     if steps==0||!duration.is_finite()||duration<=0.0||!n0.is_finite()||n0<=0.0 {
         return Err("The count scale, duration, and step count must be positive.".into());
     }

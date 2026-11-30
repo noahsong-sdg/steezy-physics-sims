@@ -180,3 +180,9 @@ The [fixed-inventory constitutive comparison](../reviews/graduate-wall-constitut
 All 1296 rows pass analytic and refinement checks. Five new tests pass within a 45-test imported Rust harness.
 The law choice changes 18 of 216 paired fine-step wet/dry decisions; the largest normalized gas difference is 29.57%.
 This near-equilibrium sensitivity does not establish device uncertainty. Actual-pressure applicability, molecular composition, physical surface data, and wall feedback remain open.
+
+The [operating-inventory screen](../reviews/graduate-wall-operating-20261130/README.md) repeats the law comparison in the conditional 10 Pa at 500 K cylinder mapping.
+All 432 rows pass analytic and refinement checks; the imported Rust harness passes 46 tests.
+The maximum law-choice gas difference is 1.327% of initial total atoms. However, 60 of 144 fine endpoints exceed the bulk Kn review trigger.
+At the 500 K reference, bulk Kn rises from 0.0054 to about 116 after gas depletion.
+This prioritizes kinetic/spatial wall-arrival closure before physical wall feedback. Numerical conservation does not admit the fixed Maxwellian gas assumption.
