@@ -1,0 +1,33 @@
+{
+  "status": "started",
+  "qualified": false,
+  "appIntegrationAllowed": false,
+  "runs": [
+    {
+      "case": "beam-weighted",
+      "status": "started",
+      "xmlSHA256": {
+        "settings.xml": "f8946a9dfdad4c4a8ee60fa376324942523f8fb4c110e14d24cd3d482c34c4d7",
+        "materials.xml": "41908a4f068c6ba033302cf907766e1563f761068a43d75d39671e1313dc9236",
+        "geometry.xml": "e8d717af22e48e3486e6b64bab3bdf9b13599623ec669e90fc7286c4c0c67d55",
+        "tallies.xml": "8baad9c7b03a999cac148828a14c4206651a4884cc46ddb2aa624d8fd1088e5d"
+      },
+      "nativeExitCode": 0,
+      "wallTimeS": 5.23289162479341,
+      "logSHA256": "77e32eb7de84831cc8bd726254da9adc5e73bf565b2878d9e91ae44d80487583"
+    }
+  ],
+  "inputSHA256": {
+    "/Users/noahs/Developer/mass-spinner/output/physics-validation-followup/fng-str-onaxis-1001/geometry.xml": "ebaa8fddbb2987f5c539cf9ae31e81eb9cee80cb39f52cad1ce5425f835c9b27",
+    "/Users/noahs/Developer/mass-spinner/output/physics-validation-followup/fng-str-onaxis-1001/materials.xml": "55fd29454f2b3639a98d22cb4f0f5a6787241f7d183437ca5d5b760853914431",
+    "/Users/noahs/Developer/mass-spinner/output/physics-validation-followup/fng-str-onaxis-1001/settings.xml": "77092a39f7a5888ecafe7a3e49376b0a7483b373f2f2616a8c4e08839b7dcc99",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-steel-mgxs-generation-20261130/run.py": "ed036e836f92536c1d858b31985bd9de5f11116b50709b03b169298e2b39a51f",
+    "/Users/noahs/Developer/SALAMANDER/cardinal/install/bin/openmc": "7b28df8c85f6c5da68d3626dd75641955b72788ca90cdf031bc88768d16f9974",
+    "/Users/noahs/Developer/SALAMANDER/cross_sections/endfb-vii.1-hdf5/cross_sections.xml": "2789cb61537a56a14b555ca97f439ed14896bd6db9bfe6460e066db3c96843db",
+    "/Users/noahs/Developer/mass-spinner/docs/requirements/studies/S-02-MGXS-GENERATION.md": "1df285379ddc2d2e9a89f0cfc7511d8809f0b3c80757758d5ab0ad4c0ca956a8",
+    "/Users/noahs/Developer/mass-spinner/scientific/reactor-engineering/steel_multigroup_balance.py": "beb8d3e7e407a2bd5e4516b825e43915793bd452d02efe84c0ac7889646422bd",
+    "/Users/noahs/Developer/mass-spinner/scientific/reactor-engineering/steel_cadis_pilot.py": "05e4dd7bf377f7fb05e61a50e4ce7d3836be45416f8b748ef4ddab45829fb0fe",
+    "/Users/noahs/Developer/salamander-env/envs/moose/lib/python3.14/site-packages/openmc/model/model.py": "1edbbbc74d852e336a74fd23e282888e9847938539d648b219514b36eedd1173",
+    "/Users/noahs/Developer/salamander-env/envs/moose/lib/python3.14/site-packages/openmc/mgxs/mgxs.py": "4ee235cc08bcc58acdf9b1e371db6eb0931b298d36eeccc88330138a1c3954e1"
+  }
+}

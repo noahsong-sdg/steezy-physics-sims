@@ -434,3 +434,14 @@ The original library remains unchanged, and the audit independently reproduces t
 Twenty-three focused tests and the required repository gates pass.
 Missing-row generation cause, replacement library qualification, forward convergence, and physical benchmark agreement remain open.
 Earlier PRNG and Halton studies retain their exact-input diagnostic value; neither qualifies this incomplete physical surrogate.
+
+## Scattering-generation cause and candidate input — 30 November 2026
+
+The [retained generation study](../reviews/graduate-steel-mgxs-generation-20261130/README.md) reproduces every original library dataset and attribute exactly.
+Its raw tallies show positive track-length scattering and zero sampled outgoing scores in the same 24 failed air groups.
+Equal-group slab generation leaves 24 other air rows incomplete.
+An isolated-air calculation at the same history budget has no empty rows and passes removal bookkeeping.
+The audited candidate replaces the entire air dataset and preserves the six other datasets and group boundaries exactly.
+All seven candidate materials pass the existing data-balance criterion; the original library remains unchanged.
+The initial post-processing failure is retained, and recovery reuses the completed control transport without a rerun.
+Spectral applicability, uncertainty, convergence, benchmark agreement, and app admission remain open under S-02.05.
