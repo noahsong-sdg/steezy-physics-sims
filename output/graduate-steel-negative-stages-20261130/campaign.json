@@ -1,0 +1,25 @@
+{
+  "sourceRevision": "a533fcd7f39f9f20bd769a37723c20c009bde079",
+  "originalSHA256": "cd799de9d6de363927aaa63afc73c778d52c4fbe000bea779e51349e43a59dfd",
+  "instrumentedSHA256": "4ab5598c11f8cfbdd0af7caaead849378ea751e34cd830c6862714d3d3623fc7",
+  "status": "failed",
+  "sourceRestored": true,
+  "qualified": false,
+  "appIntegrationAllowed": false,
+  "inputSHA256": {
+    "/Users/noahs/Developer/mass-spinner/output/graduate-steel-negative-stages-20261130/run.py": "e3b12aad897ec547fb77991d5aff2424867290b2bf87acf21d94d60e7f0fb9f8",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-steel-negative-stages-20261130/instrumentation.patch": "9c15e7b54015f421ad6dd4550e1f63a3fa91e71f3ffe92e073766f963686972b",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-steel-negative-stages-20261130/native/bin/openmc": "2dd599463a9818577108e46eea28456f36e478095e65bd7c8abe7b78d9b9d52f",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-steel-negative-stages-20261130/native/lib/libopenmc.dylib": "924d691f7d8a7377f7d0f75a996532142a62e142131902c76d3e19cdb7efb680",
+    "/Users/noahs/Developer/mass-spinner/scientific/reactor-engineering/steel_negative_stages.py": "52f93e845f342751166831eae7eda7f6af5fffdcc9bb054621869ee03fe22c21",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-steel-negative-stages-20261130/forward/settings.xml": "c470f303b20d5e3d54716b06a65cb1f5b0178bea7ed046ad97feaf20d7e0a78a",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-steel-negative-stages-20261130/forward/materials.xml": "f66c287bcbe381b0cc92f9978cf3646e37cc8938c6d3d049a3395bd8bcd1ea00",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-steel-negative-stages-20261130/forward/geometry.xml": "52bb24d3c0ed82d264e25113c590cb043f86bf3ed6fcc210b9e24601a300958b",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-steel-negative-stages-20261130/forward/tallies.xml": "80c6593b8306b77c6b6bbaec6b76eee86a25e2ee006b454a97ad6801deba552e"
+  },
+  "nativeExitCode": 0,
+  "wallTimeS": 86.15462924959138,
+  "logSHA256": "4e7bb42d58c355d45905a8b5eae87392dd92097114147ac6ae85b92d3fb727db",
+  "maximumResidentSetBytes": 272547840,
+  "error": "Invalid stage schema."
+}

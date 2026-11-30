@@ -357,3 +357,14 @@ Its final-block response change remains 361.812%, compared with 371.243% before 
 Four diagnostic tests and four adjacent block tests pass.
 No native normalization defect, converged forward spectrum, CE precision, or app admission is established.
 The next diagnosis must trace the negative scores through native source update, transport, and stabilization.
+
+## Negative-score native stage trace — 30 November 2026
+
+The [stage trace](../reviews/graduate-steel-negative-stages-20261130/README.md) reproduces all retained cumulative tally sums exactly.
+Both negative estimates arise when a signed transport correction exceeds a positive flat source in region 10156.
+The selected volume matches the simulation-averaged volume; stabilization does not apply to this group.
+Verified region scores reproduce the retained negative statepoint increments.
+Seven stage and message-decoding tests pass, including native float32 source decoding without relaxed tolerances.
+The first wrapped-record parser failure remains retained, and the same log is re-analyzed without another native run.
+This locates the numerical stage but does not establish a remedy or qualify forward convergence.
+A controlled volume-estimator comparison is next; S-02.05 and app admission remain open.
