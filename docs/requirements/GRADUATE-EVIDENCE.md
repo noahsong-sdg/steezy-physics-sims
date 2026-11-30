@@ -104,3 +104,7 @@ Its formula checks pass; wall loss, mixing, and physical admission remain unreso
 
 [Tutorial 4 continuous collection](../reviews/graduate-open-flow-lesson-20261129/README.md) adds feed/product/tails and outlet-momentum derivations, interactive limits, prediction questions, and worked answers.
 Desktop and phone checks pass. This supports part of S-01 G-02/G-10; physical applicability, actual learner assessment, and human review remain open.
+
+The [reversible surface inventory reference](../reviews/graduate-surface-inventory-20261129/README.md) closes a separate uniform gas/surface/outlet atom account.
+Its 144-case refinement and independent matrix-exponential comparisons pass declared numerical gates.
+Rates remain mathematical sensitivity inputs. Spatial, momentum, thermal, material-data, and experimental surface requirements remain open.
