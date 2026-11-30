@@ -1,0 +1,20 @@
+{
+  "runs": [
+    {
+      "seed": 2701,
+      "nativeExitCode": 0,
+      "wallTimeS": 3.3724658330902457,
+      "maximumResidentSetBytes": 331972608,
+      "logSHA256": "423ec9646f789cb75116dd46ca77093c22b73fb4f67d02f2a64482d894b161ec"
+    },
+    {
+      "seed": 2801,
+      "nativeExitCode": 0,
+      "wallTimeS": 2.4442521249875426,
+      "maximumResidentSetBytes": 336281600,
+      "logSHA256": "92be18035294cf3c432eadaf2a9c47a919df6ca18455d8d9d9199035848b088f"
+    }
+  ],
+  "qualified": false,
+  "appIntegrationAllowed": false
+}
