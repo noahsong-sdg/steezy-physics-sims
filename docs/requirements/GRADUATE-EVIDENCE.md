@@ -34,7 +34,7 @@ Protocol: [S-01](studies/S-01-SEPARATION.md).
 | ID | Required evidence | Status |
 | --- | --- | --- |
 | S-01.01 | Derive the current, torque, momentum, species, and energy balances used in the study. | open; applicability and evidence review required |
-| S-01.02 | Identify prescribed conductivity, mobility, ionization, neutral coupling, and wall/electrode assumptions. | open; applicability and evidence review required |
+| S-01.02 | Identify prescribed conductivity, mobility, ionization, neutral coupling, and wall/electrode assumptions. | [Prescribed-drive dependency and sensitivity screen](../reviews/graduate-drive-closure-20261129/README.md); physical applicability review remains open |
 | S-01.03 | Add a bounded electron-energy and ionization closure, or demonstrate that prescribing them meets the declared output budget. | open; applicability and evidence review required |
 | S-01.04 | Compare electrical and rotation observables under the same stated conditions where data permit. | open; applicability and evidence review required |
 | S-01.05 | Resolve feed, product, and tails inventories with explicit mixing and loss assumptions. | open; applicability and evidence review required |
