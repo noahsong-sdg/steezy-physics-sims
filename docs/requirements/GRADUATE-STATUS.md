@@ -177,3 +177,7 @@ All pass independent population, nonlinear residual, and energy criteria; nine p
 Seven high-opacity cases still fail spatial criteria, while angular and frequency checks pass.
 All 96 historical uniform outputs remain byte-identical, and 160 new raw outputs are retained.
 Further spatial qualification, multilevel extension, physical applicability, and app admission remain open.
+
+The [radiation conditioning audit](../reviews/graduate-radiation-conditioning-20261130/README.md) reconstructs the exact fixed-bath population-to-flux identity for all 16 retained surface-grid cases.
+It explains how population refinement can pass while relative net cooling fails.
+This is a diagnostic of sensitivity, not a new spatial acceptance result or physical validation.
