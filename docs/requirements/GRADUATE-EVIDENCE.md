@@ -226,3 +226,8 @@ The [spatial neutral cylinder pilot](../reviews/graduate-neutral-cylinder-202611
 All 144 rows pass particle/energy accounting, independent collisionless comparisons, and declared timestep/cell/count pilot screens.
 All 20 imported/new Rust tests and four malformed persisted-data controls pass. The original closed-cell CSV remains byte-identical.
 The pilot reaches eta=1; the conditional 10 Pa mapping gives eta about 329.4. Dense-gas refinement, independent spatial validation, wall emission, physical angular calibration, and app admission remain open.
+
+The [native SPARTA cylinder reference](../reviews/graduate-sparta-cylinder-20261130/README.md) adds an independent axisymmetric spatial implementation.
+All 16 collisionless runs pass the declared analytic and timestep screens; four invalid-log controls are rejected.
+Observed peak resident memory is 5.62–11.97 MB. The dense uniform-grid estimate remains about 1.98 GB for axisymmetric phase arrays alone under explicit planning assumptions.
+This qualifies the collisionless reference only. Matched collisional comparisons, local dense resolution, physical wall/angle data, and app admission remain open.
