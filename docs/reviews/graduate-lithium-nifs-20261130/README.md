@@ -56,3 +56,8 @@ The private manifest identifies raw pages, parsed data, and acquisition and chec
 Both repository typechecks, the build, site check, and diff checks pass.
 The build retains its existing large-chunk warning.
 The checks overlap the separate paired benchmark, whose uncontrolled-load limitation remains explicit.
+
+The [five-channel overlap inventory](OVERLAP-RESULTS.md) now compares 82 retained CCC energies with the selected NIFS records.
+Six lower-energy nodes remain outside the shared ranges.
+Both interpolation methods and source ratios stay private; the sources remain separate.
+No physical agreement or rate-integration acceptance follows from this inventory.

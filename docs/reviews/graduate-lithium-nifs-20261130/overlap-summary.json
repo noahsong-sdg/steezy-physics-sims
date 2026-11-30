@@ -1,0 +1,55 @@
+{
+  "channels": [
+    {
+      "channel": "2p",
+      "recordNo": 232033,
+      "compared": 22,
+      "excluded": 2
+    },
+    {
+      "channel": "3s",
+      "recordNo": 232034,
+      "compared": 16,
+      "excluded": 1
+    },
+    {
+      "channel": "3p",
+      "recordNo": 232035,
+      "compared": 15,
+      "excluded": 1
+    },
+    {
+      "channel": "3d",
+      "recordNo": 232036,
+      "compared": 15,
+      "excluded": 1
+    },
+    {
+      "channel": "4s",
+      "recordNo": 232037,
+      "compared": 14,
+      "excluded": 1
+    }
+  ],
+  "sourceSHA256": {
+    "ccc-inventory": "1ed75e6c4e13f31bc7b1d910195c46839a6eb512c525a894c96d7934f5b83418",
+    "nifs-manifest": "ec483bb4418a9e095150c67f4ee6c64c74e61911ef18e8c12dabf94d9b7d2372",
+    "2p.html": "c090ae3a19d98851eb67a67a7299518db155d5552ff068c2e0e8e32723d74baa",
+    "2p.csv": "f83555c9c1a1d5bead05210244f686302e3d941242e6e50fa6ecdf88458277d7",
+    "3s.html": "91ce39ce809deb8add58d8d821281375266d87cf2d17f7e58880b293e88e4929",
+    "3s.csv": "a0eb4d6d05ffd7292c2284e34ce892e56cecf04aa0879050f65e4be11b972e89",
+    "3p.html": "dd6b96fa3593c44ff0ed312db86a55508f3767286e721b39eb39bd59a9bb3b82",
+    "3p.csv": "6b456e7967ebf654d027be911bbf033303e2fa48f8323cda8d85d41b6f492b51",
+    "3d.html": "100b907109f67020739047b24c402e3a45c2c766564b4042898a337ad1ade928",
+    "3d.csv": "5f87c12d223e8e1b71fb48478aa2dacec702e4957f73f938a56ff66971483667",
+    "4s.html": "75b0c5d782060e841a71405ec473f9aa5c5de76bae1eff803eb64838eb147b64",
+    "4s.csv": "87e27293df05eba1b9c9f27d7a051524d1a062e90222c1732bdbb6f1608f7bfe"
+  },
+  "privateResultSHA256": "44031903da592308479cc0df14e5db0e76a94f2bc1aa283f8df9a65cddbc38c5",
+  "runnerSHA256": "36a022be6b33220deaf0bf10c9ea046339b80a1a7b8efeacff1a40a415aad86c",
+  "protocolSHA256": "2bda541b13f51fc5454c3c1b8373b9952954fc08f39db9e08850c35e6cf9f182",
+  "physicalValidation": false,
+  "sourcesMerged": false,
+  "ratesIntegrated": false,
+  "appIntegrationAllowed": false
+}
