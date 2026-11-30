@@ -1,8 +1,9 @@
+import {openAntaresComponent} from './antares-course.js';
 import {test,expect} from '@playwright/test';
 
 test('component choices and the common plant account require predictions and change with their constraints',async({page})=>{
  await page.goto('/antares.html');
- await page.locator('[data-component="exchanger"]').click();
+ await openAntaresComponent(page,'exchanger');
  await page.locator('.component-decision summary').click();
  await page.locator('[data-decision-apply="0"]').click();
  await expect(page.locator('#lesson-input')).toHaveValue('0.01');
@@ -42,7 +43,7 @@ test('plant stages connect the diagram, component experiment, and worked cases',
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  await page.goto('/antares.html');
  await page.locator('[data-system-stage="pipes"]').click();
- await expect(page.locator('[data-component="pipes"]')).toHaveAttribute('aria-pressed','true');
+ await expect(page.locator('#lesson-title')).toHaveText('Sodium heat pipes');
  await expect(page.locator('#lesson-title')).toHaveText('Sodium heat pipes');
  await expect(page.locator('[data-system-region="pipes"]')).toHaveClass(/is-active/);
  await expect(page.locator('[data-system-region="generator"]')).not.toHaveClass(/is-active/);
@@ -71,13 +72,13 @@ test('plant stages connect the diagram, component experiment, and worked cases',
  await expect(page.locator('[data-process-case][aria-pressed="true"]')).toHaveCount(0);
  await expect(page.locator('[data-process-pair]')).toBeVisible();
  // A component selection and a flow selection must update the same map state.
- await page.locator('[data-component="exchanger"]').click();
+ await openAntaresComponent(page,'exchanger');
  await expect(page.locator('[data-system-stage="exchanger"]')).toHaveAttribute('aria-pressed','true');
  await expect(page.locator('[data-process-step="0"]')).toHaveAttribute('aria-pressed','true');
  await expect(page.locator('[data-process-pair]')).toBeHidden();
  await page.locator('#flow-position').fill('0.7');
  await expect(page.locator('[data-system-stage="cycle"]')).toHaveAttribute('aria-pressed','true');
- await expect(page.locator('[data-component="cycle"]')).toHaveAttribute('aria-pressed','true');
+ await expect(page.locator('#lesson-title')).toHaveText('Nitrogen power conversion');
  await expect(page.locator('#lesson-title')).toHaveText('Nitrogen power conversion');
  await expect(page.locator('[data-system-region="compressor"]')).toHaveClass(/is-active/);
  await expect(page.locator('[data-system-route="reject"]')).toHaveClass(/is-active/);

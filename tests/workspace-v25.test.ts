@@ -94,7 +94,7 @@ test('real navigation drives the workspace from an initial deep link through all
  const f=fixture(t);setupExperience({selectMode(){},invalidate(){},showView(){},showResearch(){},onLevelChange:level=>f.workspace.setLevel(level)});
  assert.equal(f.document.body.dataset.level,'2');assert.equal(f.node('fusion-apparatus').parentElement!.hidden,false);
  for(const level of ['3','4','1','2']){
-  f.document.querySelector(`button[data-level="${level}"]`)!.click();
+  const machine=f.document.querySelector<HTMLSelectElement>('.machine-selector')!;machine.value=level==='2'?'centrifuge':level;machine.dispatchEvent(new f.window.Event('change'));
   assert.equal(f.document.querySelector('.sim-workspace')!.getAttribute('data-level'),level);
   assert.equal(f.document.body.dataset.level,level);
  }
@@ -105,15 +105,15 @@ test('playground navigation lives beside the brand and stays available in every 
  const brand=header.querySelector('.brand')!,navigation=header.querySelector('.level-navigation')!;
  assert.equal(brand.textContent,'Mass Spinner');assert.equal(brand.nextElementSibling,navigation);
  assert.equal(f.document.querySelectorAll('.level-navigation').length,1);
- assert.equal(navigation.querySelectorAll('button[data-level]').length,4);
+ assert.equal(navigation.querySelectorAll('button[data-level]').length,0);
  const styles=['style','component-inspector','apparatus','marathon-layout','target-exposure','target-loading','minimal','workspace','coupled-target'];
  for(const file of styles){
   const style=f.document.createElement('style');style.textContent=readFileSync(`src/${file}.css`,'utf8');f.document.head.append(style);
  }
  setupExperience({selectMode(){},invalidate(){},showView(){},showResearch(){},onLevelChange:level=>f.workspace.setLevel(level)});
  for(const level of ['1','2','3','4']){
-  const button=navigation.querySelector<HTMLButtonElement>(`button[data-level="${level}"]`)!;button.click();
-  assert.equal(f.document.body.dataset.level,level);assert.equal(button.getAttribute('aria-pressed'),'true');
+  const machine=navigation.querySelector<HTMLSelectElement>('.machine-selector')!;machine.value=level==='2'?'centrifuge':level;machine.dispatchEvent(new f.window.Event('change'));
+  assert.equal(f.document.body.dataset.level,level);assert.equal(machine.value,level==='2'?'centrifuge':level);
   assert.equal(f.window.getComputedStyle(navigation).display,'flex');
  }
  assert.equal(parseFloat(f.window.getComputedStyle(brand).letterSpacing),0);
@@ -234,19 +234,19 @@ test('Escape on a resizer dismisses its rail, and unavailable actions cannot str
 test('Reactor navigation exposes distinct beam and power-reference scenes without changing saved apparatus values',t=>{
  const f=fixture(t);setupExperience({selectMode(){},invalidate(){},showView(){},showResearch(){},onLevelChange:level=>f.workspace.setLevel(level)});
  const select=f.node('marathon-apparatus') as HTMLSelectElement;
- f.node('show-reactor').click();
+ const machine=f.document.querySelector<HTMLSelectElement>('.machine-selector')!;machine.value='source';machine.dispatchEvent(new f.window.Event('change'));
  assert.equal(select.value,'source');assert.equal(f.document.body.dataset.level,'2');
- assert.equal(f.node('show-reactor').getAttribute('aria-pressed'),'true');
+ assert.equal(machine.value,'source');
  assert.equal(f.node('fusion-apparatus').parentElement!.hidden,false);
- assert.equal(select.closest<HTMLElement>('.world-context')!.hidden,false);
+ assert.equal(select.closest<HTMLElement>('.world-context')!.hidden,true);
  assert.equal(select.closest('#advanced-marathon'),null);
  select.value='blanket';select.dispatchEvent(new f.window.Event('change'));
  assert.equal(f.node('blanket-render').parentElement!.hidden,false);
  assert.equal(f.node('level-title').textContent,'Fusion power reference');
- f.document.querySelector<HTMLButtonElement>('button[data-level="2"]')!.click();
+ machine.value='centrifuge';machine.dispatchEvent(new f.window.Event('change'));
  assert.equal(select.value,'centrifuge');assert.equal(select.closest<HTMLElement>('.world-context')!.hidden,true);
- assert.equal(f.node('show-reactor').getAttribute('aria-pressed'),'false');
- f.document.querySelector<HTMLButtonElement>('button[data-level="3"]')!.click();f.node('show-reactor').click();
+ assert.equal(machine.value,'centrifuge');
+ machine.value='3';machine.dispatchEvent(new f.window.Event('change'));machine.value='source';machine.dispatchEvent(new f.window.Event('change'));
  assert.equal(f.document.body.dataset.level,'2');assert.equal(select.value,'source');
 });
 

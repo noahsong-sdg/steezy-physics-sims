@@ -1,3 +1,5 @@
+import './machine-navigation.css';
+import {mountMachineNavigation} from './machine-navigation.js';
 import {mountSystemMap} from './antares-system-map.js';
 import './antares-system-map.css';
 import {mountProcessLesson} from './antares-processes-ui.js';
@@ -10,16 +12,17 @@ import './antares-engineering.css';
 import {mountThermalLesson} from './antares-thermal-ui.js';
 import {mountVacancyLesson} from './antares-vacancies-ui.js';
 import './antares.css';
-import {ANTARES_LABELS,TRISO_LAYERS,flowFrame,learningNeighbor,type TrisoLayerId} from './antares-learning.js';
+import {ANTARES_LABELS,TRISO_LAYERS,flowFrame,type TrisoLayerId} from './antares-learning.js';
 import {ANTARES_COMPONENTS,antaresLesson,lessonValue,lessonCurve,LESSON_OUTPUT,type AntaresComponentId} from './antares-lessons.js';
 import {createAntaresScene,type AntaresView} from './antares-scene.js';
 import {readSicPilot,readSicTransportAtoms,readSicVacancyTransportAtoms,type SicPilot,type SicTransportAtoms} from './antares-atoms.js';
 import {mountAcceleratorLesson} from './antares-accelerator-ui.js';
 import {readSicTransport,readSicVacancyTransport} from './antares-transport.js';
 import {mountTransportLesson} from './antares-transport-ui.js';
+mountMachineNavigation(document.getElementById('machine-navigation')!,'antares');
 const element=<T extends HTMLElement>(id:string)=>document.getElementById(id) as T;
 let selected:AntaresComponentId='core',view:AntaresView='assembly';
-const kept=new Map<AntaresComponentId,{input:number,value:number}>(),visited=new Set<AntaresComponentId>();
+const kept=new Map<AntaresComponentId,{input:number,value:number}>();
 let scene:ReturnType<typeof createAntaresScene>|undefined;
 let playing=false,flowEnabled=false,progress=0,lastTime:number|undefined;
 let pilot:SicPilot|SicTransportAtoms|undefined,atomicPlaying=false,atomicIndex=0,lastAtomicTime=0;
@@ -47,16 +50,10 @@ function draw(){
  svg.innerHTML=`<title>${LESSON_OUTPUT[selected]} against ${lesson.control}</title><path class="axis" d="M55 20V180H495"/><path class="curve" d="${path}"/>${saved?`<circle class="saved" cx="${px(saved.input)}" cy="${py(saved.value)}" r="6"/>`:''}<circle class="current" cx="${px(x)}" cy="${py(y)}" r="5"/><text x="55" y="202">${format(lesson.min)}</text><text x="495" y="202" text-anchor="end">${format(lesson.max)}</text><text x="45" y="28" text-anchor="end">${format(ymax)}</text><text x="45" y="183" text-anchor="end">${format(ymin)}</text><text x="275" y="225" text-anchor="middle">${lesson.control} / ${lesson.unit||'dimensionless'}</text>`;
 }
 function select(id:AntaresComponentId){
- systemMap.update(id);selected=id;visited.add(id);const lesson=antaresLesson(id);scene?.select(id);
- for(const button of document.querySelectorAll<HTMLButtonElement>('[data-component]'))button.setAttribute('aria-pressed',String(button.dataset.component===id));
- element<HTMLButtonElement>('previous-component').disabled=learningNeighbor(id,-1)===null;
- element<HTMLButtonElement>('next-component').disabled=learningNeighbor(id,1)===null;
- element('selection-count').textContent=`${visited.size} of 7 components shown`;
+ systemMap.update(id);selected=id;const lesson=antaresLesson(id);scene?.select(id);
  for(const [key,text] of Object.entries({'lesson-title':lesson.name,purpose:lesson.purpose,material:lesson.material,question:lesson.question,'control-label':lesson.control,explanation:lesson.explanation,limit:lesson.limit}))element(key).textContent=text;
  input.min=String(lesson.min);input.max=String(lesson.max);input.step=String(lesson.step);input.value=String(lesson.value);processLesson.select(id,Number(input.value));draw();
 }
-element('components').innerHTML=ANTARES_COMPONENTS.map((item,i)=>`<button data-component="${item.id}" aria-pressed="false"><span>0${i+1}</span>${item.name}</button>`).join('');
-for(const button of document.querySelectorAll<HTMLButtonElement>('[data-component]'))button.addEventListener('click',()=>inspect(button.dataset.component as AntaresComponentId));
 input.addEventListener('input',()=>{playing=false;flowEnabled=false;scene?.select(selected);updateFlow();draw();});
 element('save-case').addEventListener('click',()=>{kept.set(selected,{input:Number(input.value),value:lessonValue(selected,Number(input.value))});draw();});
 element('reset-case').addEventListener('click',()=>{input.value=String(antaresLesson(selected).value);draw();});
@@ -72,11 +69,11 @@ function updateView(){
  if(view!=='atoms'){atomicPlaying=false;updateAtomicPlayback();}
  for(const id of ['flow-play','flow-reset','flow-position'])element<HTMLInputElement>(id).disabled=view!=='assembly';
  scene?.view(view,element<HTMLInputElement>('exploded').checked,element<HTMLInputElement>('cutaway').checked);
- for(const id of ['assembly','particle','atoms'])element(id).setAttribute('aria-pressed',String(view===id));
+ element('assembly').hidden=view==='assembly';
  for(const id of ['exploded','cutaway'])element<HTMLInputElement>(id).disabled=view!=='assembly';
  element('scale-note').textContent=view==='atoms'?'Recorded SiC positions in angstrom. Sphere radii identify species; they are not measured atom sizes.':view==='particle'?'Generic TRISO cutaway. Layer thicknesses are enlarged for inspection; no measured size is assigned.':'Illustrative arrangement. Dimensions, spacing, and metal finishes are not Antares specifications.';
 }
-for(const id of ['assembly','particle','atoms'] as const)element(id).addEventListener('click',()=>{view=id;if(id==='particle')select('core');updateView();});
+element('assembly').addEventListener('click',()=>{inspect(selected);element('antares-scene').focus({preventScroll:true});element('antares-scene').scrollIntoView({block:'center'});});
 element('view-selected-layer').addEventListener('click',()=>{
  const layer=document.querySelector<HTMLButtonElement>('[data-layer][aria-pressed="true"]')!.dataset.layer as TrisoLayerId;
  selectLayer(layer);element('antares-scene').focus({preventScroll:true});element('antares-scene').scrollIntoView({block:'center'});
@@ -85,7 +82,7 @@ element('open-atoms').addEventListener('click',()=>{view='atoms';updateView();el
 for(const id of ['cutaway','exploded'])element(id).addEventListener('change',updateView);
 element('home').addEventListener('click',()=>scene?.home());
 function inspect(id:AntaresComponentId){
- playing=false;flowEnabled=false;view='assembly';updateView();select(id);updateFlow();
+ playing=false;flowEnabled=false;view='assembly';updateView();select(id);updateFlow();onboarding.selectStep(id);
 }
 function selectLayer(id:TrisoLayerId){
  const layer=TRISO_LAYERS.find(item=>item.id===id)!;
@@ -97,7 +94,6 @@ element('triso-layers').innerHTML=TRISO_LAYERS.map(layer=>`<button data-layer="$
 for(const button of document.querySelectorAll<HTMLButtonElement>('[data-layer]'))button.addEventListener('click',()=>selectLayer(button.dataset.layer as TrisoLayerId));
 element('component-labels').innerHTML='<svg id="label-leaders" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"></svg>'+ANTARES_COMPONENTS.map(item=>`<button data-label="${item.id}" tabindex="-1" aria-hidden="true">${item.name}</button>`).join('');
 for(const button of document.querySelectorAll<HTMLButtonElement>('[data-label]'))button.addEventListener('click',()=>inspect(button.dataset.label as AntaresComponentId));
-for(const [id,direction] of [['previous-component',-1],['next-component',1]] as const)element(id).addEventListener('click',()=>{const next=learningNeighbor(selected,direction);if(next)inspect(next);});
 function updateFlow(){
  const frame=flowFrame(progress);
  if(flowEnabled&&view==='assembly'&&selected!==frame.id)select(frame.id);
@@ -110,7 +106,7 @@ element('flow-play').addEventListener('click',()=>{if(progress===1)progress=0;pl
 element('flow-reset').addEventListener('click',()=>{progress=0;playing=false;flowEnabled=true;updateFlow();});
 element('flow-position').addEventListener('input',()=>{progress=Number(element<HTMLInputElement>('flow-position').value);playing=false;flowEnabled=true;updateFlow();});
 try{scene=createAntaresScene(element<HTMLCanvasElement>('antares-scene'),inspect,selectLayer);element('graphics-status').textContent='Drag to orbit · select a component';}
-catch{element('graphics-status').textContent='3D is unavailable. Component buttons and calculations remain available.';}
+catch{element('graphics-status').textContent='3D is unavailable. Lessons and calculations remain available.';}
 select('core');updateView();
 element('layer-title').textContent=TRISO_LAYERS[3].name;element('layer-purpose').textContent=TRISO_LAYERS[3].purpose;
 scene?.selectLayer('sic');document.querySelector('[data-layer="sic"]')?.setAttribute('aria-pressed','true');updateFlow();
@@ -170,7 +166,7 @@ async function loadPilot(record:AtomicRecord){
   element('atomic-notice').textContent=pilot.kind==='sic-transport-snapshots-v1'?`Recorded reservoir-driven positions, with no interpolation. Snapshots are ${format(pilot.frames[1].timePs-pilot.frames[0].timePs)} ps apart and do not resolve atomic vibrations or phonon propagation. Playback speed is illustrative.`:'These are recorded classical MD snapshots, with no interpolation. The sampling interval does not resolve individual atomic vibrations. Playback speed is illustrative. This pilot does not calculate thermal conductivity.';
   element('atomic-context').textContent=record==='vacancy'?'Complete 1920 ps carbon-vacancy record, seed 829173. This cell contains 432 silicon atoms and 431 carbon atoms. One carbon atom was removed from 864 original sites. No marker tracks the vacancy position. Gold identifies silicon; blue identifies carbon, not temperature.':record==='transport'?'Complete 480 ps reference, seed 829173. These atoms belong to the 12-cell reference, regardless of the selected transport comparison below. Gold identifies silicon; blue identifies carbon, not temperature.':record==='original'?'Original pilot: the density, box shape, and time step differ from the prepared pair. Do not interpret this as an isolated time-step comparison.':'Prepared pair: both runs use identical initial atoms, velocities, box, and 30 ps duration. Only the time step changes. The numerical screens do not validate conductivity.';
   for(const button of document.querySelectorAll<HTMLButtonElement>('[data-atomic-record]'))button.setAttribute('aria-pressed',String(button.dataset.atomicRecord===record));
-  for(const id of ['atoms','open-atoms','atomic-play','atomic-position'])element<HTMLInputElement>(id).disabled=!scene;
+  for(const id of ['open-atoms','atomic-play','atomic-position'])element<HTMLInputElement>(id).disabled=!scene;
   const end=pilot.frames.at(-1)!.timePs,temperatures=pilot.temperature.map(p=>p[1]);
   const low=Math.floor(Math.min(...temperatures)/100)*100,high=Math.ceil(Math.max(...temperatures)/100)*100;
   const path=pilot.temperature.map(([t,temp],i)=>`${i?'L':'M'}${55+t/end*440},${155-(temp-low)/(high-low)*135}`).join(' ');
@@ -194,8 +190,14 @@ const onboarding=mountOnboarding(element('onboarding-host'),{
  openMaterial(){selectLayer('sic');element('material-foundations').focus({preventScroll:true});element('material-foundations').scrollIntoView({block:'start'});},
  openEngineering(){element('thermal-host').focus({preventScroll:true});element('thermal-host').scrollIntoView({block:'start'});},
 },element('foundation-checkpoint-host'));
-document.querySelector('.material-next a')!.addEventListener('click',()=>onboarding.selectStage('engineering'));
-document.querySelector('.engineering-decision a[href="#transport-lesson"]')!.addEventListener('click',()=>onboarding.selectStage('materials'));
+function syncCourseFromHash(){
+ const section=location.hash;
+ if(/material|transport|vacancy|atomic/.test(section))onboarding.selectStep('materials');
+ else if(/thermal/.test(section))onboarding.selectStep('engineering');
+ else if(section==='#accelerator-foundations')onboarding.selectStep('fields');
+ else if(section==='#foundation-checkpoint-host')onboarding.selectStep('checks');
+}
+window.addEventListener('hashchange',syncCourseFromHash);syncCourseFromHash();
 window.setInterval(()=>{
  if(!atomicPlaying||!pilot)return;
  const time=performance.now(),steps=Math.floor((time-lastAtomicTime)/120);

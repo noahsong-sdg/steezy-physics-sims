@@ -1,3 +1,4 @@
+import {mountMachineNavigation} from './machine-navigation.js';
 import {setupViewsDiagram} from './guide-views.js';
 import {setupSampleDiagram} from './guide-sample.js';
 import {setupForceDiagram} from './guide-force.js';
@@ -8,6 +9,17 @@ import {mountProjectPractice} from './project-learning.js';
 /** Links in the separate reader work without this script. Embedded readers use application actions. */
 export function setupGuideReader(win:Pick<Window,'document'|'parent'|'opener'|'location'|'matchMedia'|'addEventListener'|'open'>=window){
  const doc=win.document,embedded=win.parent!==win;doc.body.classList.toggle('embedded',embedded);
+ if(!embedded){
+  const header=doc.querySelector('header');
+  if(header){
+   header.classList.add('study-header');
+   const brand=doc.createElement('a'),navigation=doc.createElement('nav'),reading=doc.createElement('a');
+   brand.href='/';brand.textContent='Mass Spinner';navigation.setAttribute('aria-label','Select a machine');
+   reading.href='/learn.html';reading.textContent='Docs & tutorials';header.replaceChildren(brand,navigation,reading);
+   mountMachineNavigation(navigation,'');
+   const style=doc.createElement('link');style.rel='stylesheet';style.href='/machine-navigation.css';doc.head.append(style);
+  }
+ }
  setupEquationPlots(doc);
  setupPlantGuide(doc);
  const projectPractice=doc.getElementById('project-practice');if(projectPractice)mountProjectPractice(projectPractice);
