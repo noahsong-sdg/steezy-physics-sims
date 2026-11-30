@@ -313,3 +313,14 @@ Seven regression tests pass, including stale schemas and reset-counter controls.
 Earlier MPI and diagnostic-location failures remain retained.
 This rejects small-region source removal for the tested pilot, but does not resolve continuous-energy precision or the physical shielding discrepancy.
 S-02.05 remains open.
+
+## Response-shaped steel importance surrogate — 30 November 2026
+
+The [response-shaped importance study](../reviews/graduate-steel-response-importance-20261130/README.md) adds exact linear-linear response group averages and native cell-local adjoint source preparation.
+Six regression tests pass, and the importance pilot produces usable windows.
+Two unchanged-physics CE runs sample six and four positive deep responses; zero of nineteen detector pairs pass precision.
+The audit verifies source identities, detector constraints, native completion, and recomputed precision decisions.
+Failed input and environment launches remain retained.
+This equal-weight surrogate does not use forward reaction-rate normalization and is not full response-normalized FW-CADIS.
+Do not replace the default preparation method or admit these results to the app.
+S-02.05 remains open.

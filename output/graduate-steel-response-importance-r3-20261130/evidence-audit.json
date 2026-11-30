@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "qualified": false,
+  "appIntegrationAllowed": false,
+  "positiveDeepResponses": [
+    6,
+    4
+  ],
+  "precisionPairsPassed": 0,
+  "detectorPairs": 19,
+  "scope": "Evidence integrity and unchanged CE physics; precision acceptance is separate.",
+  "inputSHA256": {
+    "/Users/noahs/Developer/mass-spinner/output/graduate-steel-response-importance-r3-20261130/audit-evidence.py": "d1409ae4afa69d5f6ed9175e6d6b7e7911bc85d8bc9a333af61f9fef46160268",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-steel-response-importance-r3-20261130/pilot.json": "0f2b0ace87d2b951bec813fb1b62dc1692eeaee55be096bb73798e13a3efa9a0",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-steel-response-importance-r3-20261130/precision.json": "ce0f81050130dfd5fbed10e68e795dff9afe2c8ab5d73ca7b572d8ee32379089",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-steel-response-importance-r3-20261130/ce-campaign-r2.json": "2996c911eef77cd7c726a6e307b25d2f379e7c73d443c390fe8822f0cd59910b",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-steel-response-importance-r3-20261130/run-ce-r2.py": "895b5533977a88c4b0ccaea9e6a2d0e1542e2ca9ccb198c350ea8a53a008c302"
+  }
+}
