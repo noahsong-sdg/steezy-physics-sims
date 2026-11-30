@@ -1,0 +1,107 @@
+{
+  "retainedOutputCount": 128,
+  "byteIdentical": true,
+  "measurements": [
+    {
+      "label": "short",
+      "repeat": 0,
+      "kind": "old",
+      "seconds": 0.16913704108446836,
+      "peakRSSBytes": 1802240
+    },
+    {
+      "label": "short",
+      "repeat": 0,
+      "kind": "new",
+      "seconds": 0.13090008310973644,
+      "peakRSSBytes": 1785856
+    },
+    {
+      "label": "short",
+      "repeat": 1,
+      "kind": "new",
+      "seconds": 0.13107629213482141,
+      "peakRSSBytes": 1785856
+    },
+    {
+      "label": "short",
+      "repeat": 1,
+      "kind": "old",
+      "seconds": 0.16483737481757998,
+      "peakRSSBytes": 1802240
+    },
+    {
+      "label": "short",
+      "repeat": 2,
+      "kind": "old",
+      "seconds": 0.16989250015467405,
+      "peakRSSBytes": 1802240
+    },
+    {
+      "label": "short",
+      "repeat": 2,
+      "kind": "new",
+      "seconds": 0.13127379212528467,
+      "peakRSSBytes": 1785856
+    },
+    {
+      "label": "long",
+      "repeat": 0,
+      "kind": "old",
+      "seconds": 4.433405084069818,
+      "peakRSSBytes": 2310144
+    },
+    {
+      "label": "long",
+      "repeat": 0,
+      "kind": "new",
+      "seconds": 2.6615484999492764,
+      "peakRSSBytes": 2310144
+    },
+    {
+      "label": "long",
+      "repeat": 1,
+      "kind": "new",
+      "seconds": 2.643820791039616,
+      "peakRSSBytes": 2293760
+    },
+    {
+      "label": "long",
+      "repeat": 1,
+      "kind": "old",
+      "seconds": 4.4376671253703535,
+      "peakRSSBytes": 2293760
+    },
+    {
+      "label": "long",
+      "repeat": 2,
+      "kind": "old",
+      "seconds": 4.426253208424896,
+      "peakRSSBytes": 2310144
+    },
+    {
+      "label": "long",
+      "repeat": 2,
+      "kind": "new",
+      "seconds": 2.6607661661691964,
+      "peakRSSBytes": 2293760
+    }
+  ],
+  "comparisons": {
+    "short": {
+      "oldMedianSeconds": 0.16913704108446836,
+      "newMedianSeconds": 0.13107629213482141,
+      "speedup": 1.2903709612909917
+    },
+    "long": {
+      "oldMedianSeconds": 4.433405084069818,
+      "newMedianSeconds": 2.6607661661691964,
+      "speedup": 1.6662137171011746
+    }
+  },
+  "oldExecutableSHA256": "540a580d3871713325b3debf6b3d29093a7e2def3e227b18d1afd06a81ba6d02",
+  "newExecutableSHA256": "838896eff178adb088f6948dc22fc51059667471ae44a01441b06beb6f715b84",
+  "sourceSHA256": "af3dba0358ebcbba4fbe74f246c6c1f865a8932d2b876df69230a02ef70376c5",
+  "scriptSHA256": "6d8b96a5c6050c056341f322dac1602e6822032efdd9f5e91a3d143fe1678ab2",
+  "rawManifestSHA256": "6bad7d9823d7253505eacbad9341606b0fbbe11a16e017e9f9c0a2c0ccda50b0"
+}

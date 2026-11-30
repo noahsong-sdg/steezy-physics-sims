@@ -28,7 +28,8 @@ fn operator(depths: &[f64], angles: usize, frequencies: usize) -> Result<Operato
                         1. - removed / d
                     };
                     let retained = 1. - local;
-                    for j in 0..n {
+                    let contributing = if reverse { i + 1..n } else { 0..i };
+                    for j in contributing {
                         matrix[i][j] += mean_weight * retained * incoming[j];
                         incoming[j] *= (-d).exp();
                     }
@@ -248,6 +249,23 @@ fn main() -> Result<(), String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn nonuniform_operator_reciprocity_and_reflection() {
+        let depths = [0.01, 0.3, 1., 3.];
+        let (matrix, left, right) = operator(&depths, 16, 64).unwrap();
+        let reversed: Vec<_> = depths.iter().copied().rev().collect();
+        let (mirror, mirror_left, mirror_right) = operator(&reversed, 16, 64).unwrap();
+        for i in 0..4 {
+            assert!((left[i] - mirror_right[3 - i]).abs() < 1e-12);
+            assert!((right[i] - mirror_left[3 - i]).abs() < 1e-12);
+            for j in 0..4 {
+                assert!(matrix[i][j] > 0.);
+                assert!((depths[i] * matrix[i][j] - depths[j] * matrix[j][i]).abs() < 1e-12);
+                assert!((matrix[i][j] - mirror[3 - i][3 - j]).abs() < 1e-12);
+            }
+        }
+    }
+
     #[test]
     fn known_linear_source_system() {
         let y = solve(vec![vec![2., 1.], vec![1., 3.]], vec![1., 2.]).unwrap();
