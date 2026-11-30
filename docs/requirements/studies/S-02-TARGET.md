@@ -269,3 +269,16 @@ Apply a 120-second native runtime limit. Retain a timeout as incomplete evidence
 Require forward and adjoint miss rates below 1% before a continuous-energy follow-up.
 This pilot does not close detector precision, benchmark agreement, or device qualification.
 Declare any continuous-energy follow-up separately before execution.
+
+### Full-energy pilot result and declared transport follow-up
+
+The [full-energy review](../../reviews/graduate-steel-energy-20261129/README.md) records the completed pilot and passing integration screen.
+Declare `output/graduate-steel-full-energy-ce-2701` and `output/graduate-steel-full-energy-ce-2801` before execution.
+Use the admitted full-energy windows, 100,000 histories, 40 batches, and seeds 2701 and 2801.
+Use split-counter limit 12, maximum split 2, and maximum lower-bound ratio 10.
+Keep the original physical source, geometry, materials, nuclear data, and response tallies unchanged.
+Allow 120 seconds per native run. Preserve incomplete results.
+Keep the 10% per-run detector precision and five-combined-standard-error seed-consistency tests unchanged.
+Compare with the earlier fast-only runs descriptively at the same history count.
+Repeated seeds across settings are not additional independent replicates.
+No detector precision or physical agreement is inferred from positive weight-window coverage alone.
