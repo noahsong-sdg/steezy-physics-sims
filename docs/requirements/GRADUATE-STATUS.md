@@ -218,3 +218,15 @@ qualification, real discharge applicability, or app admission.
 The [solver-balance lesson](../reviews/graduate-solver-lesson-20261130/README.md)
 adds the corresponding derivation and prediction exercise to Tutorial 3; three
 renderer tests and six desktop/phone checks pass. Learner assessment remains open.
+
+
+The [native fixed-population transfer comparison](../reviews/graduate-three-level-formal-20261130/README.md)
+retains initial 119/144 and intermediate 142/144 outcomes. The separately declared
+higher-order confirmation passes all 144 calls against the independent analytic
+reference and separate angular/frequency refinements at unchanged 1e-6 budgets.
+All 576 follow-up input/output identities and recorded source/reference identities
+are verified; 288 earlier outputs remain byte-identical. Three focused tests pass.
+This resolves the fixed-population angular-resolution discrepancy only. The
+native coupled population solver, multilevel spatial convergence, physical
+validation, and app admission remain open. Two-level output compatibility is
+still running and cannot yet be claimed complete.

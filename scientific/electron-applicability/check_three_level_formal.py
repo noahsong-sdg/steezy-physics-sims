@@ -18,8 +18,7 @@ def probe(executable,depths,source,angles,frequencies):
     return payload,result.stdout,boundary,intensity
 
 
-if __name__=='__main__':
-    executable,reference,output,raw=map(Path,sys.argv[1:])
+def campaign(executable,reference,output,raw,settings):
     executable=executable.resolve()
     raw.mkdir(parents=True,exist_ok=True)
     if list(raw.iterdir()):
@@ -42,7 +41,7 @@ if __name__=='__main__':
                     factor=gap*rate*ratio/line['depth']
                     expected_boundary=np.array([line['leftPower'],line['rightPower']])/factor
                     results=[]
-                    for angles,frequencies in ((32,128),(16,128),(32,64)):
+                    for angles,frequencies in settings:
                         payload,stdout,boundary,intensity=probe(executable,depth,source,angles,frequencies)
                         name=f"{tau}-{theta}-{q}-{line['upper']}-{line['lower']}-{angles}-{frequencies}"
                         (raw/f'{name}.in').write_text(payload)
@@ -67,4 +66,13 @@ if __name__=='__main__':
                  nativePopulationSolveEstablished=False,spatialResolutionEstablished=False,physicalValidation=False,appIntegrationAllowed=False)
     output.write_text(json.dumps(summary,indent=2)+'\n')
     print(json.dumps({k:v for k,v in summary.items() if k not in ('cases','referenceSHA256','sourceSHA256')}))
-    sys.exit(0 if len(rows)==144 and all(r['passed'] for r in rows) else 1)
+    return len(rows)==144 and all(r['passed'] for r in rows)
+
+
+if __name__=='__main__':
+    executable,reference,output,raw=map(Path,sys.argv[1:5])
+    profile=sys.argv[5] if len(sys.argv)==6 else 'initial'
+    settings={'initial':((32,128),(16,128),(32,64)),
+              'fine':((64,256),(32,256),(64,128)),
+              'high':((128,256),(64,256),(128,128))}[profile]
+    sys.exit(0 if campaign(executable,reference,output,raw,settings) else 1)

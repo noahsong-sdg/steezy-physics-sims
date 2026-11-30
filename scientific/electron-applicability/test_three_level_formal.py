@@ -26,9 +26,19 @@ class FormalProbe(unittest.TestCase):
         self.assertLess(abs(float(intensity.mean())-(1-escape)),1e-9)
         np.testing.assert_allclose(intensity,intensity[::-1],atol=1e-13,rtol=0)
 
+    def test_thin_line_grazing_ray_resolution(self):
+        from check_two_level_transfer import independent_operator
+        values=np.loadtxt(Path(__file__).with_name('formal-angular-regression.in'),skiprows=1)
+        depths,source=values.T
+        expected=independent_operator(depths)@source
+        _,_,_,coarse=probe(self.executable,depths,source,32,128)
+        _,_,_,fine=probe(self.executable,depths,source,64,256)
+        self.assertGreater(float(max(abs(coarse-expected))/max(source)),1e-6)
+        self.assertLess(float(max(abs(fine-expected))/max(source)),1e-6)
+
     def test_invalid_domain_is_rejected(self):
         valid='32 128\n'+'0.125 1\n'*8
-        for payload in ('',valid.replace('32 128','3 128'),valid.replace('0.125','NaN',1),
+        for payload in ('',valid.replace('32 128','3 128'),valid.replace('32 128','256 128'),valid.replace('0.125','NaN',1),
                         valid.replace('0.125','-1',1),valid.replace('0.125 1','0.125 0',1),valid+'1 1'):
             with self.subTest(payload=payload):
                 result=subprocess.run([str(self.executable)],input=payload,text=True,capture_output=True)

@@ -19,7 +19,7 @@ fn main() -> Result<(), String> {
     let frequencies = values[1]
         .parse::<usize>()
         .map_err(|_| "Invalid frequency order")?;
-    if ![16, 32].contains(&angles) || ![64, 128].contains(&frequencies) {
+    if ![16, 32, 64, 128].contains(&angles) || ![64, 128, 256].contains(&frequencies) {
         return Err("Quadrature exceeds declared probe settings.".into());
     }
     let mut depths = Vec::new();

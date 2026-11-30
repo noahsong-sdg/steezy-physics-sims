@@ -1,6 +1,6 @@
 # Native transfer at three-level reference populations
 
-Date: 30 November 2026. Status: 119/144 calls pass; numerical admission remains open.
+Date: 30 November 2026. Status: higher-order fixed-population comparison passes 144/144; coupled admission remains open.
 
 The independent reference supplies coupled populations but has no independent
 native transfer comparison. The new fixed-population probe isolates this missing
@@ -57,3 +57,46 @@ Use a fresh raw directory for a new calculation. Preserve the failed campaign.
 This phase does not solve native populations or establish spatial convergence,
 physical cooling accuracy, or app admission. The full coupled native comparison
 and its resolution checks remain required.
+
+## Quadrature diagnosis and resolution
+
+The [first follow-up](REFINEMENT.md) passes 142/144 calls; its
+[summary](fine-summary.json) retains the two 32-angle intensity failures.
+At 64/256, all 48 lines pass, with maximum intensity error 7.55162e-8.
+Frequency refinement alone leaves the two failures. This isolates inadequate
+angular resolution as the limiting error in those comparisons: too few angular
+samples resolve the thin-line, near-parallel propagation contribution poorly.
+
+The separately declared [higher-order confirmation](HIGH-ORDER.md) passes all
+144 calls; see its [summary](high-summary.json).
+
+| Setting | Maximum normalized intensity error | Maximum boundary relative error |
+| --- | --- | --- |
+| 128/256 | 1.89711e-8 | 1.86971e-9 |
+| 64/256 | 7.55162e-8 | 4.65430e-8 |
+| 128/128 | 1.89711e-8 | 1.86971e-9 |
+
+Separate 64-to-128 angular and 128-to-256 frequency comparisons pass unchanged
+1e-6 budgets. Maximum angular intensity change is 7.33360e-8; maximum frequency
+boundary change is 7.53173e-10. The physical inputs and analytic kernels stay fixed.
+Increasing only probe order is the appropriate correction: the evidence identifies
+resolution sensitivity, so no change to rates, sweep equations, or tolerances is
+needed. The main two-level program and its supported orders remain unchanged.
+
+The runner retains its four-argument initial mode. Optional `fine` and `high`
+profiles run the two declared follow-ups with the same comparison calculation.
+Use the corresponding fresh private directories and summary paths.
+Exact initial and intermediate sources remain with their respective raw campaigns.
+Both follow-up manifests and all 576 raw input/output identities, reference
+identities, and recorded source identities are verified. The final executable
+hash is verified. All 288 prior probe outputs remain byte-identical.
+
+Three focused tests now pass, including a public synthetic thin-line fixture
+that reproduces the 32-angle failure and verifies the 64-angle correction against
+the independent analytic operator. Oversized angular settings remain rejected.
+Both typechecks, build, site check, and Git diff checks pass; the known chunk
+warning remains. The twenty-call two-level compatibility campaign remains active.
+
+This resolves the fixed-population quadrature discrepancy for the declared cases.
+It does not close the native nonlinear population solve, its spatial convergence,
+real-device cooling, or app admission.
