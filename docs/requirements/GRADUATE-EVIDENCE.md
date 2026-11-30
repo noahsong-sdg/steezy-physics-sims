@@ -186,3 +186,8 @@ All 432 rows pass analytic and refinement checks; the imported Rust harness pass
 The maximum law-choice gas difference is 1.327% of initial total atoms. However, 60 of 144 fine endpoints exceed the bulk Kn review trigger.
 At the 500 K reference, bulk Kn rises from 0.0054 to about 116 after gas depletion.
 This prioritizes kinetic/spatial wall-arrival closure before physical wall feedback. Numerical conservation does not admit the fixed Maxwellian gas assumption.
+
+The [collisionless cylinder reference](../reviews/graduate-ballistic-wall-20261130/README.md) tests first-wall survival and kinetic energy without collisions or a gas bath.
+All 54 rows pass independent quadrature/refinement checks, and five Rust tests pass.
+The initial loss and 2 kT crossing-energy limits agree with Maxwellian wall moments, but later survival and survivor energy differ.
+This supplies a missing kinetic limit. A supported spatial collision/wall model and intermediate-density validation remain open before physical coupling.
