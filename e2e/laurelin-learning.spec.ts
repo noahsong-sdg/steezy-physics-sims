@@ -14,7 +14,7 @@ test('pulse parameters and their response stay available with the teaching path'
  expect(a&&b).toBeTruthy();
  expect(a!.x+a!.width<=b!.x+1||a!.y+a!.height<=b!.y+1).toBeTruthy();
  await expect(page.locator('#ledger')).toContainText('Thermal balance residual');
- await expect(page.getByRole('link',{name:'Learning route'})).toHaveAttribute('href','/learn.html');
+ await expect(page.getByRole('combobox',{name:'Select a machine',exact:true})).toHaveValue('laurelin');
 });
 
 test('pulse practice predicts before comparing and changes the signed energy problem',async({page})=>{

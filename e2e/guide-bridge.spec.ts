@@ -163,13 +163,13 @@ test('tutorial actions return from the reactor to the centrifuge without replaci
  await frame.locator('[data-guide-action="look"]').click();
  await expect(page.getByRole('complementary',{name:'What to look for'})).toBeVisible();
  await frame.goto('/tutorial-05.html');
- const reactor=page.getByRole('button',{name:'Reactor',exact:true});
- for(const target of [reactor,page.locator('.playground-reading-links a').nth(0),page.locator('.playground-reading-links a').nth(1),page.getByRole('button',{name:'Docs & tutorials',exact:true})]){
+ const reactor=page.getByRole('combobox',{name:'Select a machine',exact:true});
+ for(const target of [reactor,page.getByRole('button',{name:'Docs & tutorials',exact:true})]){
   await expect(target).toBeVisible();
   expect(await target.evaluate(element=>{const r=element.getBoundingClientRect();return element.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));})).toBe(true);
  }
  await info.attach('usable-simulator-header',{body:await page.locator('.world-top').screenshot(),contentType:'image/png'});
- await reactor.click();await expect(page.locator('#marathon-apparatus')).toHaveValue('source');
+ await reactor.selectOption('source');await expect(page.locator('#marathon-apparatus')).toHaveValue('source');
  await expect(page.getByRole('complementary',{name:'What to look for'})).toBeHidden();
  await expect(page.locator('#window-guide')).toBeVisible();
  await frame.locator('[data-guide-action="inventoryExperiment"]').click();await expect(page.locator('#marathon-apparatus')).toHaveValue('centrifuge',{timeout:30_000});
@@ -180,7 +180,7 @@ test('tutorial actions return from the reactor to the centrifuge without replaci
 test('standalone beam entry and advanced navigation keep the reader with the correct apparatus',async({page})=>{
  await page.goto('/?level=2&try=beamDynamics&lesson=/tutorial-05.html%23beam');
  await expect(page.locator('#marathon-apparatus')).toHaveValue('source');await expect(page.locator('#coupled-plot')).toHaveValue('source');await expect(page.locator('#window-guide')).toBeVisible();
- await page.getByText('Advanced',{exact:true}).click();await page.getByRole('button',{name:'Models',exact:true}).click();
+ await page.getByRole('combobox',{name:'Select a machine',exact:true}).selectOption('3');
  await page.getByRole('button',{name:'Docs & tutorials',exact:true}).click();
  const frame=await readerFrame(page);await frame.goto('/guide.html');
  await frame.getByRole('link',{name:'Tutorial 1',exact:true}).click();

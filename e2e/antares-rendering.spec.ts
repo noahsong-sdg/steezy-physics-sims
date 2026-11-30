@@ -1,3 +1,4 @@
+import {openAntaresComponent} from './antares-course.js';
 import {test,expect,type Page} from '@playwright/test';
 
 async function trackDraws(page:Page){
@@ -81,10 +82,10 @@ test('Antares GPU drawing stops when idle and follows selection, camera, flow, s
  await trackDraws(page);
  await page.goto('/antares.html');
  await expect(page.locator('#graphics-status')).toHaveText('Drag to orbit · select a component');
- await expect(page.locator('#atoms')).toBeEnabled();
+ await expect(page.locator('#open-atoms')).toBeEnabled();
  await expectIdle(page);
  let before=await draws(page);
- await page.locator('[data-component="pipes"]').click();
+ await openAntaresComponent(page,'pipes');
  await expect.poll(()=>draws(page)).toBeGreaterThan(before);await expectIdle(page);
  before=await draws(page);
  await page.locator('#antares-scene').focus();await page.keyboard.press('ArrowLeft');
@@ -95,7 +96,7 @@ test('Antares GPU drawing stops when idle and follows selection, camera, flow, s
  await expect.poll(()=>draws(page)).toBeGreaterThan(before);
  await expectPlaybackDraw(page,'#flow-play','#flow-position');
  await page.locator('#flow-play').click();await expectIdle(page);
- await page.locator('#atoms').click();await expectIdle(page);
+ await page.locator('#open-atoms').click();await expectIdle(page);
  await page.locator('#atomic-position').fill('0');await page.locator('#atomic-position').dispatchEvent('input');
  before=await draws(page);await page.locator('#atomic-play').click();
  await expect.poll(async()=>Number(await page.locator('#atomic-position').inputValue())).toBeGreaterThan(1);
@@ -106,7 +107,7 @@ test('Antares GPU drawing stops when idle and follows selection, camera, flow, s
  await page.addInitScript(()=>{(window as unknown as {antaresCaptureFrame:boolean}).antaresCaptureFrame=true;});
  await page.reload();
  await expect(page.locator('#graphics-status')).toHaveText('Drag to orbit · select a component');
- await expect(page.locator('#atoms')).toBeEnabled();await expectIdle(page);
+ await expect(page.locator('#open-atoms')).toBeEnabled();await expectIdle(page);
  const canvas=page.locator('#antares-scene'),imageBefore=await canvas.screenshot(),frameBefore=await framebuffer(page);before=await draws(page);
  await canvas.evaluate(async element=>{
   const gl=(element as HTMLCanvasElement).getContext('webgl2')!;
@@ -139,7 +140,7 @@ test('Antares GPU drawing stops when idle and follows selection, camera, flow, s
 
 test('inspection survives resize and scale context follows the displayed record',async({page})=>{
  await trackDraws(page);
- await page.goto('/antares.html');await expect(page.locator('#atoms')).toBeEnabled();
+ await page.goto('/antares.html');await expect(page.locator('#open-atoms')).toBeEnabled();
  const canvas=page.locator('#antares-scene'),viewport=page.viewportSize()!;
  await expect(canvas).toHaveAttribute('aria-describedby','scale-note');
  await canvas.focus();await page.keyboard.press('ArrowLeft');await expectIdle(page);
@@ -156,10 +157,10 @@ test('inspection survives resize and scale context follows the displayed record'
  await page.locator('#cutaway').check();
  await expect(page.locator('[data-label="pipes"]')).not.toHaveClass(/is-internal/);
  await page.locator('#flow-position').fill('1');await page.locator('#flow-position').dispatchEvent('input');
- await expect(page.locator('#selection-count')).toContainText('components shown');
- await expect(page.locator('#selection-count')).not.toContainText('explored');
- await page.locator('#particle').click();await expect(canvas).toHaveAttribute('aria-label',/^Generic TRISO fuel particle/);
- await page.locator('#atoms').click();await expect(canvas).toHaveAttribute('aria-label',/^Recorded SiC atoms/);
+ await expect(page.locator('#onboarding-earned')).toContainText('Foundations 0/3');
+ await expect(page.locator('#onboarding-earned')).not.toContainText('passed');
+ await page.locator('#view-selected-layer').click();await expect(canvas).toHaveAttribute('aria-label',/^Generic TRISO fuel particle/);
+ await page.locator('#open-atoms').click();await expect(canvas).toHaveAttribute('aria-label',/^Recorded SiC atoms/);
  await expect(canvas).toHaveAttribute('aria-describedby','scale-note atomic-context atomic-dimensions');
  const record=await(await page.request.get('/data/antares-sic-pilot.json')).json() as {boundsA:number[][]};
  for(const [low,high]of record.boundsA)await expect(page.locator('#atomic-dimensions')).toContainText((high-low).toLocaleString('en-US',{maximumSignificantDigits:4}));
