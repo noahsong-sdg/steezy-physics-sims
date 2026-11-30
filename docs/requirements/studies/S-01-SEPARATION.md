@@ -267,3 +267,37 @@ Test zero radiation, constant radiation, and opposite ionization/recombination p
 This ledger describes the signed energy needed by a fixed electron bath.
 It does not calculate electron temperature, external power delivery, wall heat, or radiation reabsorption.
 Keep restricted tables and numerical results outside the repository. No app integration follows from this campaign.
+
+## Declared closed-volume electron-energy pilot
+
+Use a spatially uniform lithium population with fixed total nuclear density and no particle flux through its boundary.
+Set `ne = nLi sum(z f[z])` by quasineutrality. This assumes lithium supplies all free electrons.
+Use the synthetic scenario's total nuclear density `10/(kB 500 (1 - 0.01))` in m^-3.
+The 10 Pa input describes the initial reference neutral population, not a constant pressure during heating.
+
+Track energy per lithium nucleus in eV: `U = 1.5 mean_charge Te + sum(f[z] cumulative_I[z])`.
+Solve `dU/dt = prescribed_heating - radiated_power` with charge transitions from the effective coefficients.
+Recalculate electron temperature from U and the new charge fractions after every step.
+Do not prescribe electron density or clamp temperature, density, or fractions to table bounds.
+Use bilinear interpolation of logarithmic coefficients in logarithmic electron density and temperature.
+Reject states outside the supplied tables. Numerical interpolation checks do not bound physical interpolation error.
+
+Use initial electron temperatures 1, 5, and 20 eV and initial singly ionized fractions 0.01 and 0.1.
+Keep all other lithium initially neutral.
+Use constant heating equal to 0, 1, or 2 times each initial state's radiation loss.
+These are synthetic forcing cases, not a model of electrical power delivery.
+Define the initial energy timescale as electron thermal energy divided by radiation plus absolute potential-transfer power plus `1.5 Te abs(dmean_charge/dt)`.
+Use durations 0.1, 0.5, and 1 times this initial scale, giving 54 cases.
+Refine each case through 512, 1,024, and 2,048 fixed steps.
+Freeze coefficients at each step's old state; use the conservative implicit reaction step and new-population radiation.
+
+Compare endpoints with an independent adaptive ODE calculation using separately implemented interpolation.
+Require finest relative temperature and density errors below 0.1%, and absolute fraction errors below 1e-4.
+Require errors to decrease across refinement, with a 1e-10 numerical-indifference allowance.
+Require inventory residual below 1e-10 and normalized total-energy residual below 1e-10 throughout each run.
+Retain failures and domain exits without extrapolation or replacement inputs.
+Test interpolation at native nodes, in logarithmic cells, and outside both domain boundaries.
+
+This pilot omits electron–heavy-particle energy exchange, walls, flow, electrical closure, and photon reabsorption.
+It assumes Maxwellian electrons, effective excited-state elimination, and ground-state potential storage.
+It cannot establish a steady discharge, device performance, or app admission.
