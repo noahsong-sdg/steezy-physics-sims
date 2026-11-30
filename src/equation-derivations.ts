@@ -20,6 +20,28 @@ const radial:Derivation={
 };
 
 export const equationDerivations={
+ 'open-inventory':{
+  title:'Conserve atoms during collection',why:'A product count must agree with feed, tails, and the atoms still in the vessel.',
+  symbols:'N is vessel atom count. F, P, and W are feed, product, and tails number rates in atoms/s. Subscript zero marks the initial count.',
+  assumptions:'Use constant specified number flows and no other source or loss. Apply the account to each isotope separately. It does not determine the flows.',
+  steps:[
+   step('Atoms enter through feed and leave through product and tails.',math`\frac{dN}{dt}=F-P-W`),
+   step('Integrate constant flows over the same time interval.',math`N(t)=N_0+(F-P-W)t`),
+   step('Move collected counts to the other side. Available atoms equal vessel atoms plus both collected inventories.',math`N_0+Ft=N(t)+Pt+Wt`),
+   step('Require a nonnegative inventory. If specified removal depletes the vessel, the account cannot continue with unchanged flows.',math`N(t)\geq0;\qquad P+W>F:\ t\leq\frac{N_0}{P+W-F}`),
+  ],
+ },
+ 'outlet-momentum':{
+  title:'Include angular momentum in collected gas',why:'Collecting rotating atoms removes angular momentum, even when feed maintains the total atom count.',
+  symbols:'L is angular momentum; I is fixed inertia; Ω is speed. τd is drive torque; γ is drag frequency; τr is residence time.',
+  assumptions:'Use rigid neutral rotation, fixed inertia, zero-rotation feed, uniform removal, and a stationary state. No discharge or heat equation is solved.',
+  steps:[
+   step('Uniform removal at frequency one over residence time removes the same fraction of every cell and its angular momentum.',math`\dot L_{\rm outlet}=L/\tau_r`),
+   step('Subtract outlet momentum and drag from applied drive. The nonrotating feed adds no angular momentum.',math`\frac{dL}{dt}=\tau_d-\gamma L-\frac{L}{\tau_r}`),
+   step('Set the derivative to zero and use L equals inertia times angular speed.',math`\Omega_{\rm steady}=\frac{\tau_d}{I(\gamma+1/\tau_r)}`),
+   step('Without outlet removal, the reference steady speed requires positive drag. With zero drag and nonzero torque, speed continues to change.',math`\Omega_{\rm no\ outlet}=\frac{\tau_d}{I\gamma},\quad\gamma>0;\qquad\gamma=0:\ \frac{dL}{dt}=\tau_d`),
+  ],
+ },
  'solid-cell':{
   title:'Conserve energy in a solid cell',why:'Heat input changes stored energy. Internal heat transfer must leave one cell and enter its neighbour.',
   symbols:'Cᵢ is cell heat capacity in J/K; Tᵢ is temperature; Pᵢ is deposited power in W. Gᵢⱼ is conductance in W/K.',
