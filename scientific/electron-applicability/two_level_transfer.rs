@@ -6,7 +6,11 @@ mod slab_mesh;
 use std::io::{self, Read};
 type Operator = (Vec<Vec<f64>>, Vec<f64>, Vec<f64>);
 
-fn operator(depths: &[f64], angles: usize, frequencies: usize) -> Result<Operator, String> {
+pub(crate) fn operator(
+    depths: &[f64],
+    angles: usize,
+    frequencies: usize,
+) -> Result<Operator, String> {
     let n = depths.len();
     let mut matrix = vec![vec![0.; n]; n];
     let (mut left, mut right) = (vec![0.; n], vec![0.; n]);
