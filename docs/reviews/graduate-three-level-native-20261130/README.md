@@ -165,3 +165,21 @@ An independent file comparison checked each retained CSV against its new raw
 output. This establishes compatibility of the old input path; it does not
 establish spatial convergence. The declared 16/32-cell and final-grid quadrature
 campaign remains active. No active solver source was changed for this record.
+
+## Completed 16/32-cell campaign
+
+The [spatial summary](spatial-summary.json) records sixteen cases and 64 native
+solves. All solves pass the original balance criteria; all sixteen cases pass
+final-grid angular and frequency refinement. Seven cases pass the complete
+spatial criteria; nine fail. The process exits 1 as required for these failures.
+The maximum relative escaped-power change is 0.0883192043 (8.83%).
+The tau=1, theta=1, q=0.1 case passes power refinement but fails the local
+population criterion (5.54e-4 against 1e-4). This demonstrates why both
+profile and integrated-output checks remain required.
+
+Verification checked all 409 raw manifest entries, six source identities, the
+executable, and both prior-summary identities. Exact sources were then archived
+beside the raw results. No criterion was changed. The completed compatibility
+gate remains 108/108 byte-identical outputs. Further spatial refinement, physical
+validation, and app admission remain open. The separately archived direct-sweep
+candidate is now being compared with these exact 64 retained inputs.
