@@ -128,3 +128,9 @@ The release constraint handles empty film without post-step clipping. Physical g
 The [isothermal surface momentum/energy reference](../reviews/graduate-surface-ledgers-20261130/README.md) retains explicit capture torque and six separate physical energy accounts.
 All 432 cases pass declared ledger, independent-speed/flow, time-refinement, and numerical-dissipation gates.
 Particle outputs remain exact. Local half-range wall moments, thermodynamic rate consistency, physical energies, and temperature evolution remain open.
+
+
+The [surface thermal reference](../reviews/graduate-surface-thermal-20261130/README.md) adds conservative uniform gas temperature with finite sites and film.
+All 864 conditional rows pass independent continuous total-energy integration, time refinement, and declared numerical gates.
+Particle inventories and angular speed match the preceding reference exactly.
+Synthetic temperature-independent rates, local wall moments, physical applicability, measurements, and human review remain open.
