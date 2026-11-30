@@ -24,6 +24,7 @@ const rotorNote='Exact two-population solution from rest. Each inertia is 10â»â
 const plot=(title:string,x:Input,y:string,labels:readonly string[],inputs:readonly Input[],note:string,values:EquationPlot['values']):EquationPlot=>({title,x,y,labels,inputs,note,values});
 
 export const equationPlots={
+ 'ion-loss-floor':plot('Conditional ion replacement demand',input('loss','Ion-loss time (s)',.01,1,.01,1),'Ion replacement demand / prescribed resistive power',['Demand / resistive power'],[], 'Ground-state lithium, ion fraction 0.01, 10 Pa neutral inventory at 500 K, no recovered ionization energy, and no other electron heat source. This tests a stationary energy account; it does not predict a discharge.',loss=>[(10*Math.PI*.12**2*.8/(k*500))*(.01/.99)*5.391719*e/loss/.000121491210642584]),
  'process-product':plot('Collected light mass fraction',input('purity','Collected light atom fraction',0,1,.001,.0775595),'Light mass fraction (%)',['Light mass fraction'],[],'Integer isotope masses 6 u and 7 u. This converts a specified collected atom fraction; it does not predict separation or throughput.',x=>[100*6*x/(6*x+7*(1-x))]),
  'target-forcing-screen':plot('Frozen target heat-load screen',input('scale','Deposited forcing scale',0,2,.01,1),'Peak temperature (K)',['Copper','Steel 316'],[],'Retained fixed-coefficient scenarios at a 293.15 K inlet. Source shape and boundary conditions stay fixed. This is not a material allowable or a new target solve.',x=>[293.15+x*(398.220185529089-293.15),293.15+x*(471.6533371781367-293.15)]),
  'activation-operating-study':plot('Single-product shutdown heat',input('time','Cooling time / half-life',0,10,.1,0),'Heat / saturated-production heat',['Normalized decay heat'],[input('irradiation','Irradiation time / half-life',0,10,.1,1)],'Constant production, initially zero product, no parent feed or competing removal, fixed deposited decay energy. Other activation products remain outside this example.',(x,p)=>[(1-2**(-p.irradiation))*2**(-x)]),
@@ -70,6 +71,7 @@ export const equationPlots={
 
 export type EquationPlotId=keyof typeof equationPlots;
 export const equationGroups={
+ 'ion-loss-floor':['ion-loss-floor'],
  'process-product':['process-product'],'target-forcing-screen':['target-forcing-screen'],'activation-operating-study':['activation-operating-study'],
  'open-inventory':['open-inventory'],'outlet-momentum':['outlet-momentum'],
  'batch-precision':['batch-precision'],

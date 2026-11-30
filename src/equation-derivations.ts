@@ -20,6 +20,13 @@ const radial:Derivation={
 };
 
 export const equationDerivations={
+ 'ion-loss-floor':{
+  title:'Test the ion replacement energy channel',why:'A prescribed conductivity does not prove that the electron-energy budget can maintain the assumed charge inventory.',
+  symbols:'Ni is ion count. Tau_i is ion-loss time. Chi is the ground-state ionization energy. I is current and Re is resistance.',
+  assumptions:'Stationary singly charged lithium, replacement from ground-state atoms, no recovered ionization energy, and no other electron heat source. Stored electron energy is excluded from this stationary test.',
+  steps:[step('Balance ion production against the prescribed loss rate.',math`\dot N_{\rm birth}=N_i/\tau_i`),step('Multiply the birth rate by energy required for each ground-state ion.',math`P_{\rm ion}=N_i\chi/\tau_i`),step('Compare this demand with resistive electrical power available to the electron channel.',math`P_{\rm ion}\le I^2R_e`),step('Do not add a use of electrical energy to that same supply as a separate source.',math`I^2R_e=P_{\rm ion}+P_{\rm other}\quad\text{only if the stationary channel closes}`)],
+ },
+
  'process-product':{
   title:'Define the delivered product',why:'Use one collection window before comparing purity, recovery, and mass rate.',
   symbols:'C6 and C7 are collected atom counts. N60 is initial light inventory. F6 is supplied light atoms. The isotope masses are m6 and m7.',

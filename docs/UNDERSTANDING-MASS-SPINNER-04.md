@@ -354,3 +354,76 @@ A proposed measurement must test an applicable drive, transport, wall, or outlet
 An attractive animation or a passing conservation check does not establish independent learner mastery.
 
 </details>
+
+### Can the assumed discharge maintain its ions?
+
+The previous process study gives a partial electrical account.
+A discharge must also maintain its charged population and transfer torque through ion-neutral slip.
+The [executed loss study](reviews/graduate-study-losses-20261130/README.md) tests these missing demands without claiming a closed discharge.
+
+For prescribed collision coupling Gamma, the algebraic ion torque balance gives a speed difference torque/Gamma.
+Its slip heating is torque²/Gamma. The source supplies neutral mechanical work plus this slip heat under the stated assumptions.
+Ion acceleration, ion outlet momentum, electrode losses, and a measured collision law remain outside this diagnostic.
+
+An independent ion-loss time determines how many new ions the stationary discharge must make each second.
+[NIST](https://physics.nist.gov/PhysRefData/Handbook/Tables/lithiumtable1.htm) gives 5.391719 eV for ground-state lithium ionization:
+
+<!-- equation:ion-loss-floor -->
+
+```math
+\dot N_{\rm birth}=\frac{N_i}{\tau_i},\qquad
+P_{\rm ion}=\frac{N_i\chi}{\tau_i},\qquad
+P_{\rm ion}\le I^2R_e.
+```
+
+The last inequality is necessary only for the declared stationary electron channel without another source or recovered ionization energy.
+It does not calculate a measured plasma lifetime or a complete electron distribution.
+Ionization consumes electrical energy. Adding its demand to I²R would count a use and its supply twice.
+Stored electron energy requires a transient balance; it does not appear in this stationary test.
+
+For the no-wall, 5 s residence case, the one-second ion-loss demand is 0.457458 W.
+The prescribed resistive power is 0.000121491 W. The required channel does not close under these assumptions.
+At a 0.01 s ion-loss time, the ionization demand becomes 45.7458 W.
+The algebraic slip demand adds a separate 0.0113408 W to the neutral torque-work requirement in the no-wall case.
+These figures are conditional demands, not measured facility loads.
+
+### Can wall capture improve purity while damaging the process?
+
+The new wall boundary removes isotope inventory, angular momentum, and carried energy together.
+Its capture coefficient is not a measured sticking probability. It does not describe ion loss or re-emission.
+At 5 s residence time, capture strength one raises collected purity from 7.75595% to 8.56296%.
+Light recovery falls from 36.5233% to 9.68564%, and average product falls from 0.0516946 to 0.0124025 mg/s.
+Thus, purity alone still gives the wrong process ranking.
+
+At strength ten, the bulk Knudsen proxy reaches about 0.790 as the gas inventory falls.
+The fixed collisional transport and collision-frequency assumptions then need kinetic review.
+Passing the wall energy ledger does not remove this applicability limit.
+All 60 numerical cases and 24 refinement comparisons pass their declared checks.
+Capture and ion-loss ranges remain sensitivity scenarios, not measured confidence intervals.
+
+Predict before reading the loss answer:
+
+1. Derive the ion birth rate from a stationary particle balance.
+2. Calculate the ionization demand at 0.1 s. Compare it with the prescribed resistive power.
+3. Explain why adding both numbers does not close the electron-energy balance.
+4. List the three accounts that must change when atoms leave through the wall.
+5. Compare delivered light mass rate before and after strength-one capture.
+6. Explain why a small numerical residual cannot validate the strongest-capture result.
+
+<details>
+<summary>Check the discharge and wall answer</summary>
+
+The required birth rate is N_i/tau_i. At 0.1 s, the stated demand is 4.57458 W.
+It exceeds the prescribed electron-channel supply under the stationary assumptions.
+The energy demand is a possible use of that supply, not another independent source.
+A different voltage/current relation, another heat source, energy recovery, or a different charge balance needs explicit evidence.
+The wall must remove species inventory, angular momentum, and thermal plus rotational energy.
+Using the separate isotope masses, delivered light mass rate falls by about 73.4% in the strength-one comparison.
+At strong capture, rarefaction and large implied slip challenge the assumed transport and collision laws.
+A conservation test checks the equations' account; it cannot establish their physical applicability.
+
+For full credit, close particle, angular momentum, and energy balances with one common boundary and collection window.
+Distinguish neutral capture from ion loss, and stationary power from transient stored energy.
+State the measurement needed to close each assumption before claiming real device power or yield.
+
+</details>
