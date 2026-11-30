@@ -24,7 +24,7 @@ or change the graduate-project acceptance decision.
 | Native coupled populations | [Independent comparison](../reviews/graduate-three-level-native-20261130/README.md): 108 native steps and sixteen requested comparisons pass. | Multilevel spatial convergence and physical applicability. |
 | Native coupled quadrature | [Eight-cell refinement](../reviews/graduate-three-level-native-20261130/quadrature-summary.json): sixteen cases and 48 re-solves pass. | Final-grid quadrature must also be checked during spatial refinement. |
 | Two-level numerical compatibility | [Visibility change](../reviews/graduate-three-level-formal-20261130/compatibility-summary.json): all twenty outputs remain byte-identical. | Does not qualify a changed three-level mesh. |
-| Three-level mesh extension | [Declared 8/16/32 study](../reviews/graduate-three-level-native-20261130/SPATIAL.md): implementation checks pass; its 108-input compatibility stage is active. | Complete compatibility, spatial, and final-grid quadrature evidence. |
+| Three-level mesh extension | [Declared 8/16/32 study](../reviews/graduate-three-level-native-20261130/SPATIAL.md): implementation checks pass; [108/108 retained outputs remain byte-identical](../reviews/graduate-three-level-native-20261130/spatial-compatibility-summary.json). Spatial and final-grid quadrature runs are active. | Complete compatibility, spatial, and final-grid quadrature evidence. |
 | Radiation learning | [Solver-balance exercise](../reviews/graduate-solver-lesson-20261130/README.md): three renderer tests and six desktop/phone checks pass. | Actual independent learner assessment and named scientific review. |
 
 **App radiation-loss admission remains closed.** These synthetic studies do not

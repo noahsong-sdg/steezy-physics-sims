@@ -156,3 +156,12 @@ The full compatibility/spatial campaign is running:
 The source and runner remain fixed during this campaign. Neither partial outputs
 nor a compatibility pass establish spatial acceptance. A complete result and
 verified manifest remain required before any resolution claim.
+
+## Mesh-extension compatibility result
+
+The [compatibility summary](spatial-compatibility-summary.json) records 108/108
+retained native outputs as byte-identical after the variable-mesh extension.
+An independent file comparison checked each retained CSV against its new raw
+output. This establishes compatibility of the old input path; it does not
+establish spatial convergence. The declared 16/32-cell and final-grid quadrature
+campaign remains active. No active solver source was changed for this record.
