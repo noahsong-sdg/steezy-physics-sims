@@ -55,8 +55,8 @@ def run(output, sweeps=False, refine_delivered=False):
                     case=output/(name+'-case.json')
                     settings=json.loads(input_path.read_text())['engineeringCase']
                     if refine_delivered:
-                        settings.update(radialCells=128,radialRefinement=[32,64,128],maxStepS=.00078125,
-                                        timeRefinementS=[.003125,.0015625,.00078125])
+                        settings.update(radialCells=256,radialRefinement=[64,128,256],maxStepS=.000390625,
+                                        timeRefinementS=[.0015625,.00078125,.000390625])
                     case.write_text(json.dumps(settings,indent=2)+'\n')
                 source=output/(name+'-source.json');result_path=output/name
                 command([ROOT/'node_modules/.bin/tsx',ROOT/'scripts/export-engineering-run.ts',input_path,source,case],name+'-source')

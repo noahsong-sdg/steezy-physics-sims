@@ -37,7 +37,7 @@ fn matrix(input: &[f64], output: &mut [f64]) -> Result<(), ()> {
         .checked_add(nz.checked_mul(3).ok_or(())?)
         .and_then(|x| x.checked_add(10))
         .ok_or(())?;
-    if nr > 128
+    if nr > 256
         || nc > 128
         || nf >= nz
         || n > i32::MAX as usize
@@ -145,7 +145,7 @@ fn vector(input: &[f64], output: &mut [f64]) -> Result<(), ()> {
         .and_then(|x| x.checked_add(9))
         .ok_or(())?;
     if input.len() != expected
-        || nr > 128
+        || nr > 256
         || nc > 128
         || input[4] <= 0.
         || input[5] <= 0.

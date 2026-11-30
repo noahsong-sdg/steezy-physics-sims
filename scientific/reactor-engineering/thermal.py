@@ -14,8 +14,8 @@ from rust_thermal import NativeThermal
 def grids(run, c):
     target = run['config']
     nr, nf, nb = c['radialCells'], target['depthCells'], target['backingCells']
-    if not isinstance(nr, int) or not 2 <= nr <= 128:
-        raise ValueError('Use 2–128 radial cells.')
+    if not isinstance(nr, int) or not 2 <= nr <= 256:
+        raise ValueError('Use 2–256 radial cells.')
     if not math.isfinite(c['targetRadiusM']) or c['targetRadiusM'] <= 0:
         raise ValueError('Supply a positive target radius.')
     r = np.linspace(0, c['targetRadiusM'], nr+1)

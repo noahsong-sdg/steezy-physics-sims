@@ -32,6 +32,17 @@ class RustThermalTests(unittest.TestCase):
                         source['config'].update(backingConductivityWMK=k,backingHeatCapacityJm3K=cv,contactResistanceM2KPerW=1e-4,initialK=310)
                         self.compare(source,settings)
 
+    def test_next_radial_refinement_matches_reference_and_conserves_energy(self):
+        source=run();settings=case();settings.update(radialCells=256,lossOfCoolingS=0)
+        result=self.compare(source,settings)
+        self.assertEqual(len(result['history'][-1]['temperatureK']),256)
+        self.assertAlmostEqual(result['history'][-1]['storedChangeJ'],100,places=7)
+        self.assertLess(abs(result['history'][-1]['energyResidualJ']),1e-7)
+        for backend in ['rust','python-reference']:
+            settings['radialCells']=257
+            with self.assertRaisesRegex(ValueError,'2–256 radial cells'):
+                solve(source,settings,backend=backend)
+
     def test_laminar_limit_crossing_and_zero_power(self):
         settings=case();settings['coolant'].update(massFlowKgS=.0001,maximumK=293.150001)
         self.assertTrue(self.compare(run(),settings)['singlePhaseLimitExceeded'])
