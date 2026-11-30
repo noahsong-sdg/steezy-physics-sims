@@ -230,3 +230,13 @@ This resolves the fixed-population angular-resolution discrepancy only. The
 native coupled population solver, multilevel spatial convergence, physical
 validation, and app admission remain open. Two-level output compatibility is
 still running and cannot yet be claimed complete.
+
+
+The [coupled native three-level study](../reviews/graduate-three-level-native-20261130/README.md)
+completes all 108 continuation steps and sixteen independent requested comparisons
+with unchanged criteria. Maximum population difference is 5.95973e-10 and maximum
+relative escaped-power difference is 2.67786e-10. All 325 raw identities, sixteen
+reference identities, six source identities, and executable hash are verified.
+Peak native RSS is 1.84 MiB. The declared coupled quadrature study is now running.
+Multilevel spatial convergence, real rate applicability, electron/charge feedback,
+physical validation, and app admission remain open.

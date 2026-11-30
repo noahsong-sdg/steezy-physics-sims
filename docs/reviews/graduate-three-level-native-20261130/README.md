@@ -1,6 +1,6 @@
 # Coupled native three-level populations
 
-Date: 30 November 2026. Status: initial comparison campaign running.
+Date: 30 November 2026. Status: initial independent comparison complete, 16/16 pass; coupled quadrature running.
 
 ## Gap and method
 
@@ -69,8 +69,8 @@ starting states. Failed solves and comparisons remain failures.
 
 This is the smallest extension that tests coupled quadrature: it reuses the
 existing native executable and does not change the active baseline runner or
-solver. The code is prepared; the campaign has not started because the baseline
-is still running. That dependency is scientific evidence, not a user-approval step.
+solver. The verified baseline is now complete and the coupled quadrature campaign is
+running in its fresh declared directory. No quadrature acceptance decision is yet available.
 
 `python -m unittest discover -s scientific/electron-applicability -p 'test_three_level_native_quadrature.py'`
 passes two tests. An incomplete baseline cannot create a new campaign directory;
@@ -82,3 +82,26 @@ After a complete, verified baseline, run with fresh output and raw paths:
 ```sh
 /Users/noahs/Developer/salamander-env/envs/moose/bin/python scientific/electron-applicability/check_three_level_native_quadrature.py /tmp/three-level-transfer docs/reviews/graduate-three-level-native-20261130/summary.json /Users/noahs/Developer/plasma-private-data/three-level-native-20261130 docs/reviews/graduate-three-level-native-20261130/quadrature-summary.json /Users/noahs/Developer/plasma-private-data/three-level-native-quadrature-20261130
 ```
+
+## Complete initial native comparison
+
+All 108 continuation steps pass native qualification. All sixteen requested
+comparisons pass against the retained analytic-kernel reference; see the
+[initial native summary](summary.json). The largest absolute cell-population
+difference is 5.95973e-10 (limit 1e-6), and the largest relative escaped-power
+difference is 2.67786e-10 (limit 1e-5).
+Maximum native residual is 9.33324e-13. Maximum relative energy discrepancy
+is 2.57771e-10. All population, opacity, normalization, and bound checks pass.
+
+All 325 raw identities (108 input/output/timing triplets plus the call log),
+the manifest, sixteen reference identities, six source identities, and executable
+hash are verified. Exact source copies remain with the private raw campaign.
+Peak native per-call RSS is 1,933,312 bytes (1.84 MiB); summed measured call
+duration is 372.62 seconds. These are campaign observations, not a controlled
+language speed comparison. The Python reference was not timed under the same
+protocol, so these values establish no Rust speedup over Python.
+
+This establishes initial independent discrete-method agreement for the synthetic
+eight-cell model. It does not establish coupled quadrature or spatial convergence,
+real rates, physical device cooling, or app admission. The declared coupled
+quadrature campaign has started after verification of the complete baseline.
