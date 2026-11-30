@@ -18,7 +18,9 @@ from steel_cadis_transport import prepare
 from steel_precision import report
 
 
-def run(output):
+def run(output, particles=125):
+    if isinstance(particles, bool) or not isinstance(particles, int) or particles < 1:
+        raise ValueError('Supply a positive integer particle count per batch.')
     output=Path(output).resolve()
     if output.exists():raise FileExistsError(output)
     output.mkdir(parents=True)
@@ -42,9 +44,9 @@ def run(output):
             completed=[]
             for seed in [3001,3101]:
                 path=output/('split-'+str(limit)+'-seed-'+str(seed))
-                prepare(source,importance,path,particles=125,seed=seed,max_history_splits=limit)
+                prepare(source,importance,path,particles=particles,seed=seed,max_history_splits=limit)
                 args=['/usr/bin/time','-l',EXE,'-s','1']
-                row=dict(splitCounterLimit=limit,seed=seed,histories=5000,directory=path.name,argv=args,status='running',timeoutS=120)
+                row=dict(splitCounterLimit=limit,seed=seed,histories=40*particles,directory=path.name,argv=args,status='running',timeoutS=120)
                 record['runs'].append(row);save();start=time.monotonic()
                 with (path/'run.log').open('w') as stream:
                     process=subprocess.Popen(args,cwd=path,env=dict(os.environ,**record['environment']),stdout=stream,stderr=subprocess.STDOUT,start_new_session=True)
@@ -76,4 +78,5 @@ def run(output):
 
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('output');run(parser.parse_args().output)
+    parser=argparse.ArgumentParser();parser.add_argument('output');parser.add_argument('--particles',type=int,default=125)
+    args=parser.parse_args();run(args.output,args.particles)

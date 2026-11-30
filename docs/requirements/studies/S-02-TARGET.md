@@ -235,3 +235,14 @@ Allow at most 120 seconds of native execution per run; retain any timeout as an 
 Do not infer useful precision from a zero-score bin or a single rare score.
 This study tests sampling efficiency at fixed history count; it is not a general convergence or benchmark-agreement test.
 Declare any larger-history confirmation before executing it.
+
+### Declared 100,000-history split-counter follow-up
+
+All six 5,000-history runs complete below 336 MB maximum resident memory.
+Limit 36 produces more positive deep responses, but no setting passes the detector-precision screen.
+Declare `output/graduate-steel-splits-100k-20261129` for the next comparison.
+Run every limit and seed again with 2,500 particles per batch, giving 100,000 histories per run.
+Retain the same physical model, windows, split controls, 120-second native runtime limit, and unchanged detector criteria.
+Keep the 5,000-history and 100,000-history analyses separate.
+The repeated seeds can share random-number histories between stages; do not pool them as independent replicates.
+Report every setting regardless of its precision result.
