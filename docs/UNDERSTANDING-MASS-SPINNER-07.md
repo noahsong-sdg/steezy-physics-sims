@@ -73,6 +73,62 @@ The temperature response also depends on the target, backing, contact and coolin
 Replacement, release, diffusion and renewal affect loading only when their selected coefficients are nonzero.
 These are assumed material inputs. The model does not show measured accuracy for lithium-tritide loading or target lifetime.
 
+## How does heat reach the coolant?
+
+A target can conserve energy and still predict an incorrect peak temperature.
+We must test the source distribution, solid heat flow, and coolant transport separately.
+The following equations describe the offline engineering scenarios, not a new live cooling model.
+
+For solid cell i, heat capacity Cᵢ is density times specific heat times cell volume.
+Deposited power Pᵢ heats that cell. Thermal conductance Gᵢⱼ moves heat between cells:
+
+<!-- equation:solid-cell -->
+
+```math
+C_i\frac{dT_i}{dt}=P_i+\sum_jG_{ij}(T_j-T_i).
+```
+
+Each internal heat transfer enters one cell and leaves another.
+Those terms cancel when we sum the solid and coolant balances.
+With constant coolant specific heat cₚ, mass flow ṁ, and no other external heat loss:
+
+<!-- equation:coolant-balance -->
+
+```math
+\begin{aligned}
+\frac{dU}{dt}&=P_{\mathrm{dep}}-P_{\mathrm{out}},\\
+P_{\mathrm{out}}&=\dot m c_p(T_{\mathrm{out}}-T_{\mathrm{in}}).
+\end{aligned}
+```
+
+U is combined stored thermal energy; Pdep is deposited power and Pout is outlet heat rate.
+Outlet heat need not equal deposited power during a transient.
+At steady state, the storage rate vanishes.
+The coolant rise is then deposited power divided by ṁcₚ.
+This result does not determine the film temperature.
+Film temperature also depends on conduction, contact resistance, convection, and the beam footprint.
+
+The offline model shares each backing-ring area among coolant cells.
+This is a specified channel mapping, not a resolved channel route.
+It uses single-phase pipe correlations and rejects unsupported flow regimes.
+Its zero-flow case is an adiabatic bound; it does not calculate natural convection or boiling.
+The [engineering derivation](REACTOR-ENGINEERING.md#study-derive-the-solidcoolant-balance) gives the resistances and an independent steady-state test.
+
+Before reading the checks, answer these questions:
+
+1. At fixed captured power, what happens to steady outlet temperature rise when mass flow doubles?
+2. Can a closed energy ledger establish the correct beam footprint or channel geometry?
+3. Which refinements must remain separate before interpreting peak temperature or component survival?
+
+<details>
+<summary>Check the prediction</summary>
+
+1. The rise halves when specific heat stays constant. Film temperature also depends on the changed heat-transfer coefficient.
+2. No. Incorrect spatial inputs can conserve total energy.
+3. Separate source sampling, deposition depth, solid space/time resolution, and coolant resolution. Stress and material failure need their own evidence.
+
+</details>
+
 ## What does this source tell us about a power plant?
 
 Neutron output is useful for a neutron source. It does not show that the system supplies net electricity.
