@@ -39,6 +39,10 @@ supply a measured neutral profile, complete atomic model, self-consistent electr
 energy or charge closure, or validated cylindrical device calculation.
 S-02 shielding/sampling and S-03 material-inference requirements also remain open.
 
+The [1024/2048-cell extension](../reviews/graduate-three-level-native-20261130/EXTENDED-SPATIAL.md) passes all 244 retained-input comparisons after independent verification.
+Its five-case spatial campaign is now running with fixed source and executable identities.
+No new spatial acceptance decision is available; keep all five failures open.
+
 ## Common requirements
 
 Each study cell is a separate acceptance entry.

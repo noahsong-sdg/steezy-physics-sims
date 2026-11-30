@@ -101,6 +101,23 @@ This changes the test build command, not the solver.
 
 Both repository typechecks, build, site check, and working diff check pass.
 The existing bundle-size warning remains.
+
+## Extended executable qualification and campaign start
+
+The [extended replay](extended-replay-summary.json) is complete: all 244 retained-input comparisons pass.
+The independent verifier checks 733 raw hashes, thirteen source identities, helper identities, four baselines, and all exact inputs.
+It recomputes every available population and escaped-power comparison.
+Maximum population difference is 1.8741119767184955e-12.
+Maximum relative escaped-power difference is 3.623323863166661e-12.
+All residual, normalization, population-boundary, and energy checks pass.
+The original replay manifest remains unchanged; extra helper and console copies have a separate archive manifest.
+
+The spatial runner passes replay, paired-benchmark, source, and retained-baseline checks before creating its fresh raw directory.
+The [campaign start record](extended-spatial-start.json) identifies the executable, thirteen sources, six helpers, and three prerequisite summaries.
+The native process is verified live on the first 1024-cell solve.
+Do not change these sources or helpers, or rebuild the executable, while the campaign runs.
+No spatial acceptance decision follows from successful qualification or a partial call log.
+Keep all five unresolved cases open until complete result verification.
 The candidate build retains the existing unused dense-function and diagnostic-field warnings.
 
 The separate 244-input replay has started.
