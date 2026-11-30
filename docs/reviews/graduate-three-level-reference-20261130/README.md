@@ -1,6 +1,6 @@
 # Coupled three-level radiation reference
 
-Date: 30 November 2026. Status: bounded reference campaign running; no numerical admission.
+Date: 30 November 2026. Status: bounded reference complete, 14/16 pass; no numerical admission.
 
 ## Gap and implementation
 
@@ -57,3 +57,13 @@ Use a new raw directory for a new run; retain the existing failures.
 A missing final summary or unresolved case prevents reference acceptance.
 Even a fully passing eight-cell reference would establish neither spatial resolution nor methodologically independent native agreement.
 Real rate accuracy, inversion regimes, overlapping lines, continua, cylindrical geometry, charge balance, electron-energy feedback, and app admission remain open.
+
+## Bounded campaign result
+
+The [bounded summary](summary.json) records fourteen passing cases and two failures.
+All sixteen raw-output hashes and the source hash were verified.
+The failures are theta=1, q=0.001, tau=1 (bound-active, residual 0.943),
+and theta=5, q=0.001, tau=100000 (residual 1.87e-5).
+Both fail collision-energy balance despite optimizer termination.
+The exact bounded source is retained as `bounded-reference.py` in the private raw directory.
+The [fixed continuation protocol](CONTINUATION.md) defines the next solver test.

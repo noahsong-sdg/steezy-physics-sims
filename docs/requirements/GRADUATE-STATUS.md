@@ -203,6 +203,6 @@ Both renderer tests and four desktop/phone checks pass. These checks do not esta
 
 The [three-level reference study](../reviews/graduate-three-level-reference-20261130/README.md) defines synthetic shared-population coupling across three nonoverlapping lines.
 Its first unrestricted solve passes ten cases and fails six; the original source, manifest, and sixteen outputs are verified and retained.
-A declared bounded follow-up is running. Six analytic/domain/regression controls pass, but complete reference acceptance is not established.
+The bounded follow-up is complete: fourteen cases pass and two fail residual/energy criteria despite optimizer termination. All sixteen raw hashes and the bounded source identity are verified. A fixed optical-depth continuation protocol is declared before its calculation. Six analytic/domain/regression controls pass, but complete reference acceptance is not established.
 The separate 2048-cell two-level study remains active; no completed-case result closes its whole campaign.
 Native multilevel agreement, spatial qualification, physical validation, and app admission remain open.
