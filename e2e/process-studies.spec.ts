@@ -30,6 +30,7 @@ test('process studies expose predictions, plots, derivations, and limits',async(
   ['/tutorial-07.html','Check the combined-heating answer'],
   ['/tutorial-04.html','Check the charge-trajectory answer'],
   ['/tutorial-04.html','Check the power-port answer'],
+  ['/tutorial-04.html','Check the current-drive answer'],
   ['/tutorial-07.html','Check the joint-operating answer'],
   ['/tutorial-07.html','Check the joint-nuclear answer'],
  ]){

@@ -10,6 +10,13 @@ The table therefore keeps each common requirement open, including requirements w
 
 ## Current study priority
 
+The [current-driven study](../reviews/graduate-current-drive-20261130/README.md) now changes torque and neutral product with current.
+Its first 100 runs conserve the declared quantities; 29 of 40 initial refinement comparisons pass.
+Only two high-current no-wall scenarios pass the necessary integrated birth-energy test.
+Both candidates now pass separate final time and spatial checks through the bounded follow-up campaigns.
+The longer-residence case requires 65,536 time steps; its earlier time and combined-comparison failures remain retained.
+Charge and thermal closure remain open. No app admission follows from these tests.
+
 The [separator research protocol](studies/S-01-RESEARCH.md) now defines competing explanations and decision gates.
 The [power-port replay](../reviews/graduate-separator-port-20261130/README.md) preserves all 4,860 charge-demand rows.
 At the finest grid, zero cases pass the original resistive supply test; 45 remain unresolved under a generous slip-heat return assumption.

@@ -103,6 +103,14 @@ fn run(c:Config,strength:f64)->Result<Vec<f64>,String> {
         n*bath/c.duration,n*wall_e/c.duration,species,momentum,energy,
         coupled::relative(numerical,drive_e.abs()),coupled::total(&state)])
 }
+pub(crate) fn current_case(cells:usize,steps:usize,tau:f64,strength:f64,multiplier:f64)->Result<Vec<f64>,String> {
+    if !multiplier.is_finite()||multiplier<=0. {
+        return Err("Current multiplier must be finite and positive.".into());
+    }
+    let mut c=coupled::config(cells,steps,tau);
+    c.torque*=multiplier;
+    run(c,strength)
+}
 fn main()->Result<(),String> {
     println!("tau_s,wall_strength,cells,steps,purity,recovery,product_kg_s,wall_available_fraction,wall_light_fraction,omega_rad_s,neutral_drive_w,slip_w,ohmic_w,ion_floor_w_at_1s,max_slip_rad_s,bath_into_gas_w,wall_export_w,species_error,momentum_error,energy_error,numerical_fraction,remaining_inventory");
     for tau in [0.05,0.5,5.] {for wall in [0.,0.1,1.,10.] {
@@ -140,5 +148,14 @@ fn main()->Result<(),String> {
     }
     #[test] fn negative_capture_is_rejected() {
         let c=coupled::config(16,128,0.5);assert!(step(c,&coupled::initial(c),0.01,-1.).is_err());
+    }
+    #[test] fn current_control_preserves_baseline_and_changes_product() {
+        let c=coupled::config(16,128,0.5);
+        assert_eq!(current_case(16,128,0.5,1.,1.).unwrap(),run(c,1.).unwrap());
+        let a=current_case(16,128,0.5,1.,0.5).unwrap();
+        let b=current_case(16,128,0.5,1.,2.).unwrap();
+        assert!(b[0]>a[0]&&b[5]>a[5]);
+        assert!((b[8]/a[8]-16.).abs()<1e-12);
+        for bad in [0.,-1.,f64::NAN,f64::INFINITY] {assert!(current_case(16,128,0.5,1.,bad).is_err());}
     }
 }

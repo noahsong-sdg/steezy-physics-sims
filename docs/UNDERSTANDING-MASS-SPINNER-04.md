@@ -504,5 +504,33 @@ Its MHD assumptions do not establish a lithium discharge closure.
 
 </details>
 
+### Change current and predict delivered product
+
+Predict first: if current increases, does collected light-isotope mass necessarily increase?
+Explain how faster rotation can change both radial separation and the time available for inner-volume collection.
+State which thermal assumption can fail when the drive power increases.
+Calculate the torque coefficient from B = 0.5 T, outer radius 0.12 m, and inner radius 0.036 m.
+At 1.44138 A, calculate torque and the energy remaining after a 0.457458 W birth demand consumes 0.497628 W of resistive supply.
+
+<details>
+<summary>Check the current-drive answer</summary>
+
+Higher current changes torque, rotation, radial transport, and the delivered product together.
+In the conditional 0.5 s, zero-wall study, raising current by 64 times reduces light recovery from 40.25% to about 0.7945%.
+Purity increases only from 0.07631 to about 0.08194.
+Partial input rises from about 0.287 W to 609 W.
+The refined high-current case passes the necessary birth-energy test and its declared numerical checks.
+That does not prove an attainable discharge.
+The fixed-temperature model does not calculate the thermal response to the larger drive.
+The torque coefficient is B times the squared-radius difference, divided by two: 0.003276 N m/A.
+Torque is about 0.004722 N m. Only about 0.04017 W remains for other electron losses.
+The 5 s case also passes its final separate numerical checks, but recovers only about 0.06877% of available light atoms.
+
+The [current-driven study](reviews/graduate-current-drive-20261130/README.md) preserves failed convergence comparisons and physical limits.
+Its current changes torque before transport runs. Product is not copied from a lower-current trajectory.
+Use delivered light mass and power with purity; do not rank the cases by purity alone.
+
+</details>
+
 Complete the [independent study assessment](requirements/studies/MARATHON-ASSESSMENT.md) before reading its answer criteria.
 Record your prediction and derivation first. Automated checks do not supply independent learner evidence.

@@ -7,6 +7,16 @@ fn run(tau:f64,width:f64,n:usize,omega:f64)->Result<[f64;6],String>{
 }
 pub(crate) fn wall_coefficient(beta:f64,kappa:f64,n:usize)->f64{
  let h=1./(2.*n as f64);let dx=h/32.;let mut integral=0.;
+ if kappa==0. {return 0.;}
+ if beta*h>600. {
+  // Cancel the common exponential before either part overflows.
+  for i in 0..=32 {
+   let x=1.-h+i as f64*dx;
+   let weight=if i==0||i==32{1.}else if i%2==0{2.}else{4.};
+   integral+=weight*dx/3.*(beta*(1.-x-h)).exp()/x;
+  }
+  return n as f64*kappa/((-beta*h).exp()+kappa/(4.*0.02/0.12_f64.powi(2))*integral);
+ }
  for i in 0..=32 {
   let x=1.-h+i as f64*dx;
   let weight=if i==0||i==32{1.}else if i%2==0{2.}else{4.};
@@ -51,6 +61,14 @@ fn main()->Result<(),String>{
 }
 #[cfg(test)]mod tests{
  use super::*;
+ #[test]fn strong_wall_drift_does_not_overflow(){
+  assert!(wall_coefficient(1e6,2.,32).is_finite());
+  assert!(wall_coefficient(1e6,2.,32)>0.);
+  assert_eq!(wall_coefficient(1e6,0.,32),0.);
+  let low=wall_coefficient(600.*64.,2.,32);
+  let high=wall_coefficient((600.+1e-10)*64.,2.,32);
+  assert!((high/low-1.).abs()<1e-10);
+ }
  #[test]fn uniform_sink_preserves_existing_step_exactly(){
   let gas=vec![0.1;16];
   assert_eq!(reference::radial_step(&gas,2.,4.,0.01,2.,3.).unwrap(),
