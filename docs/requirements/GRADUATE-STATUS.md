@@ -40,8 +40,11 @@ energy or charge closure, or validated cylindrical device calculation.
 S-02 shielding/sampling and S-03 material-inference requirements also remain open.
 
 The [1024/2048-cell extension](../reviews/graduate-three-level-native-20261130/EXTENDED-SPATIAL.md) passes all 244 retained-input comparisons after independent verification.
-Its five-case spatial campaign is now running with fixed source and executable identities.
-No new spatial acceptance decision is available; keep all five failures open.
+The [completed spatial campaign](../reviews/graduate-three-level-native-20261130/EXTENDED-RESULT.md) passes three of five cases after independent verification.
+Seventeen of eighteen attempted solves pass balance checks; all eight final-grid quadrature checks pass.
+One local population failure and one GMRES iteration-limit failure remain open.
+The original sixteen-case set now has fourteen bounded passes across different mesh ranges.
+Physical validation and app radiation-loss admission remain closed.
 
 ## Common requirements
 

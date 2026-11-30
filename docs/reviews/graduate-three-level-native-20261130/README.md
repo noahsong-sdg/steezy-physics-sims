@@ -183,3 +183,9 @@ beside the raw results. No criterion was changed. The completed compatibility
 gate remains 108/108 byte-identical outputs. Further spatial refinement, physical
 validation, and app admission remain open. The separately archived direct-sweep
 candidate is now being compared with these exact 64 retained inputs.
+
+## Completed extended spatial campaign
+
+The [1024/2048-cell results](EXTENDED-RESULT.md) pass three of five cases after independent verification.
+One spatial failure and one linear-solver failure remain open.
+Physical validation and app admission remain closed.
