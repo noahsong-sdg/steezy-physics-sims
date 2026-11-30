@@ -82,3 +82,9 @@ The audit uses the scientific Python environment. It does not independently solv
 `npm run typecheck`, `npm run typecheck:infrastructure`, `npm run build`, and `npm run check:site` passed.
 The build retains its bundle-size warning. `git diff --check` passed.
 No application model changed. This study does not close discharge validation or the complete S-01 requirements.
+
+### Subsequent contrast refinement
+
+The [separate space/time study](../graduate-drive-resolution-20261129/README.md) resolves the small collision-rate contrasts within the prescribed model.
+It tests matched-resolution differences rather than treating the earlier absolute-output changes as an error bound on those differences.
+Its numerical result does not establish experimental sensitivity or close the discharge model.
