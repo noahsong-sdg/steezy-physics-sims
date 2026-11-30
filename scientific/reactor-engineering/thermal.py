@@ -44,7 +44,7 @@ def grids(run, c):
     return r, z, rings, k, cv, weights
 
 
-def solve(run, c, backend='rust'):
+def solve(run, c, backend='rust', additional_power=None, retain_fields=True):
     if backend not in ('rust','python-reference'):
         raise ValueError('Select rust or python-reference thermal operations.')
     r, z, rings, k, cv, weights = grids(run, c)
@@ -58,6 +58,9 @@ def solve(run, c, backend='rust'):
     powers = np.array([row['cellDepositedPowerW'] for row in history])
     if powers.shape != (len(times), nz) or not np.all(np.isfinite(powers)) or np.any(powers < 0):
         raise ValueError('Export a current run with nonnegative depth-resolved power.')
+    extra = None if additional_power is None else np.asarray(additional_power, dtype=float)
+    if extra is not None and (extra.shape != (len(times), nr, nz) or not np.all(np.isfinite(extra)) or np.any(extra < 0)):
+        raise ValueError('Additional power must give finite nonnegative W for every time, radial cell, and depth cell.')
     if any(abs(sum(row['cellDepositedPowerW'])-row['assemblyHeatW']) > 1e-8*max(1,row['assemblyHeatW']) for row in history):
         raise ValueError('Depth power does not match its assembly integral.')
     if not math.isfinite(c['maxStepS']) or c['maxStepS'] <= 0:
@@ -124,7 +127,7 @@ def solve(run, c, backend='rust'):
     def sample(time):
         solid=(theta[:ns]+inlet).reshape(nr,nz)
         stored=stored_j if native else float(capacity@(theta-initial))
-        return dict(timeS=float(time),temperatureK=solid.tolist(),coolantK=(theta[ns:]+inlet).tolist(),
+        return dict(timeS=float(time),**(dict(temperatureK=solid.tolist()) if retain_fields else {}),coolantK=(theta[ns:]+inlet).tolist(),
                     maximumK=float(solid.max()),storedChangeJ=float(stored),
                     depositedJ=power_j,outletHeatJ=outlet_j,pumpElectricJ=pump_j,
                     energyResidualJ=float(power_j-outlet_j-stored))
@@ -147,15 +150,17 @@ def solve(run, c, backend='rust'):
             flow=stopped if mode else operating
             if native:
                 rhs=native.right_hand_side(theta,dt,weights,powers[i])
+                if extra is not None: rhs[:ns] += extra[i].ravel()
             else:
                 forcing=np.r_[(weights[:,None]*powers[i]).ravel(), np.zeros(nc)]
+                if extra is not None: forcing[:ns] += extra[i].ravel()
                 rhs=capacity/dt*theta+forcing
             theta=factor.solve(rhs)
             if native is None and (not np.all(np.isfinite(theta)) or np.any(theta+inlet <= 0)):
                 raise ValueError('The thermal solution is nonfinite or nonphysical.')
             if native:
                 deposited,outlet,pump,stored_j,exceeded=native.audit(theta,advection,flow['pumpPowerW'])
-                power_j+=float(deposited);outlet_j+=float(outlet);pump_j+=float(pump)
+                power_j+=float(deposited) + (0.0 if extra is None else dt*float(extra[i].sum()));outlet_j+=float(outlet);pump_j+=float(pump)
                 temperature_limit_exceeded |= bool(exceeded)
             else:
                 power_j += dt*float(forcing.sum())
@@ -169,4 +174,4 @@ def solve(run, c, backend='rust'):
                 radialEdgesM=r.tolist(),depthEdgesM=z.tolist(),history=rows,flow=operating,
                 interceptedFraction=float(weights.sum()),outsideTargetFraction=float(1-weights.sum()),
                 singlePhaseLimitExceeded=temperature_limit_exceeded,
-                scope='One-way depth source; constant properties; prescribed wall/channel area mapping; insulated front/side. No boiling, phase change or damage feedback.')
+                scope=('One-way depth source' if extra is None else 'One-way primary depth source plus explicit radial/depth additional power')+'; constant properties; prescribed wall/channel area mapping; insulated front/side. No boiling, phase change or damage feedback.')
