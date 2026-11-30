@@ -2,6 +2,7 @@
 #[allow(dead_code)]
 #[path = "slab_escape.rs"]
 mod slab;
+mod slab_mesh;
 use std::io::{self, Read};
 type Operator = (Vec<Vec<f64>>, Vec<f64>, Vec<f64>);
 
@@ -115,10 +116,11 @@ fn main() -> Result<(), String> {
     let frequencies = f[5]
         .parse::<usize>()
         .map_err(|_| "Invalid frequency order.")?;
-    let focused = match f.get(6).copied().unwrap_or("uniform") {
+    let mesh = f.get(6).copied().unwrap_or("uniform");
+    let focused = match mesh {
         "uniform" => false,
-        "surface4" => true,
-        _ => return Err("Require uniform or surface4 mesh.".into()),
+        "surface4" | "surface-log" => true,
+        _ => return Err("Require uniform, surface4, or surface-log mesh.".into()),
     };
     if !tau.is_finite()
         || tau <= 0.
@@ -134,10 +136,10 @@ fn main() -> Result<(), String> {
     {
         return Err("Input exceeds the declared coupled-model domain.".into());
     }
-    let fractions = if focused {
-        surface_fractions(n)?
-    } else {
-        vec![1. / n as f64; n]
+    let fractions = match mesh {
+        "surface-log" => slab_mesh::logarithmic_fractions(tau, n)?,
+        "surface4" => surface_fractions(n)?,
+        _ => vec![1. / n as f64; n],
     };
     let ground_depths = if focused {
         fractions.iter().map(|w| tau * w).collect::<Vec<_>>()
