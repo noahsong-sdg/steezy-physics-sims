@@ -53,7 +53,7 @@ Protocol: [S-02](studies/S-02-TARGET.md).
 | S-02.02 | Separate charged-beam heat, nuclear deposition, escaping energy, and unresolved neutral-product energy. | open; applicability and evidence review required |
 | S-02.03 | [Four-case refinement and provenance review](../reviews/graduate-target-20261129/README.md). | numerical criterion met for declared cases; final study review open |
 | S-02.04 | [Depth, sampling, and coolant checks](../reviews/graduate-resolution-20261129/README.md); [joint, source-tolerance, and deposition-integration checks](../reviews/graduate-joint-20261129/README.md). | declared temperature and fixed-composition integration checks pass; nuclear transport deposition, structural, and final applicability review open |
-| S-02.05 | Resolve deep-detector sampling and explain the retained matched shielding benchmark discrepancy. | open; applicability and evidence review required |
+| S-02.05 | Resolve deep-detector sampling and explain the retained matched shielding benchmark discrepancy. | [importance-domain errors corrected](../reviews/graduate-steel-domain-20261129/README.md); detector precision and shielding discrepancy remain open |
 | S-02.06 | Establish the applicable stopping, film, backing, thermal-contact, coolant, and support inputs. | open; applicability and evidence review required |
 | S-02.07 | Derive channel heat transfer and pressure-drop relations, with explicit limits on single-phase correlation use. | open; applicability and evidence review required |
 | S-02.08 | Assess feedback from temperature, composition, and deformation; include it or bound its effect against the output budget. | open; applicability and evidence review required |
