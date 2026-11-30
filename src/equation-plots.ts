@@ -24,6 +24,10 @@ const rotorNote='Exact two-population solution from rest. Each inertia is 10⁻�
 const plot=(title:string,x:Input,y:string,labels:readonly string[],inputs:readonly Input[],note:string,values:EquationPlot['values']):EquationPlot=>({title,x,y,labels,inputs,note,values});
 
 export const equationPlots={
+ 'stationary-charge':plot('Stationary charge compatibility',input('edge','End/core density ratio',.001,1,.001,.8),'Frequency (s⁻¹)',['Production per ion','End loss per ion','Net growth per ion'],[input('electron','Electron temperature (eV)',.5,1,.01,.6),input('rate','Assumed ionization rate (10⁻¹⁸ m³/s)',.1,20,.1,4)],'Uniform quasineutral singly charged 7 u lithium. Neutral density is 10/(kB × 500 K); length is 0.8 m. The rate coefficient is an assumed input. This plot checks balance; it does not calculate k(Te), evolve the plasma, or predict delivered product.',(h,p)=>{
+  const source=10/(k*500)*p.rate*1e-18,loss=2*h*Math.sqrt(e*p.electron/(7*1.66053906892e-27))/.8;
+  return [source,loss,source-loss];
+ }),
  'ion-loss-floor':plot('Conditional ion replacement demand',input('loss','Ion-loss time (s)',.01,1,.01,1),'Ion replacement demand / prescribed resistive power',['Demand / resistive power'],[], 'Ground-state lithium, ion fraction 0.01, 10 Pa neutral inventory at 500 K, no recovered ionization energy, and no other electron heat source. This tests a stationary energy account; it does not predict a discharge.',loss=>[(10*Math.PI*.12**2*.8/(k*500))*(.01/.99)*5.391719*e/loss/.000121491210642584]),
  'process-product':plot('Collected light mass fraction',input('purity','Collected light atom fraction',0,1,.001,.0775595),'Light mass fraction (%)',['Light mass fraction'],[],'Integer isotope masses 6 u and 7 u. This converts a specified collected atom fraction; it does not predict separation or throughput.',x=>[100*6*x/(6*x+7*(1-x))]),
  'target-forcing-screen':plot('Frozen target heat-load screen',input('scale','Deposited forcing scale',0,2,.01,1),'Peak temperature (K)',['Copper','Steel 316'],[],'Retained fixed-coefficient scenarios at a 293.15 K inlet. Source shape and boundary conditions stay fixed. This is not a material allowable or a new target solve.',x=>[293.15+x*(398.220185529089-293.15),293.15+x*(471.6533371781367-293.15)]),
@@ -71,6 +75,7 @@ export const equationPlots={
 
 export type EquationPlotId=keyof typeof equationPlots;
 export const equationGroups={
+ 'stationary-charge':['stationary-charge'],
  'ion-loss-floor':['ion-loss-floor'],
  'process-product':['process-product'],'target-forcing-screen':['target-forcing-screen'],'activation-operating-study':['activation-operating-study'],
  'open-inventory':['open-inventory'],'outlet-momentum':['outlet-momentum'],

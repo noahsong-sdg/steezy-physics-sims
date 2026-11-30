@@ -622,3 +622,31 @@ For full credit, distinguish the old baseline response from the newly calculated
 State which missing physical evidence can still change the conclusion.
 
 </details>
+
+### Which result changes the next engineering decision?
+
+Predict first: should the next target effort refine a 0.0019 K prompt increment, or constrain the heat-removal and material assumptions?
+Use the [current evidence review](requirements/GRADUATE-REVIEW-20261130.md) and compare numerical budgets before answering.
+Separate the baseline 0.05 K criterion from the joint input sweep's exploratory 2 K criterion.
+
+<details>
+<summary>Check the target evidence-priority answer</summary>
+
+The prompt increment passes its separate numerical check under the frozen source and linear-property assumptions.
+It does not dominate the retained temperature sensitivity to thermal inputs.
+The fresh audit checks both backings, all 36 thermal levels, and all eight flow exclusions.
+The input sweep's primary calculation has not met the 0.05 K final-study requirement across every case.
+Do not promote its 2 K exploratory pass to that stronger claim.
+
+Constrain beam delivery, film/backing properties, physical contact, and coolant conditions before interpreting an operating limit.
+Test temperature and source feedback where they can change the backing comparison.
+A support condition must describe a physical load path before peak stress can support a failure claim.
+An ideal clamped corner can produce a mesh-dependent local maximum; more cells alone do not define a real support.
+Use applicable contact geometry and a declared stress observable before a failure comparison.
+Fatigue, creep, fracture, and irradiation need additional material evidence before a life prediction.
+
+For full credit, give one observation that distinguishes contact resistance from deposited heat.
+State which delayed-activation channels must be accounted for before a shutdown-temperature claim.
+Explain why a small prompt temperature increment cannot establish a small delayed heat inventory.
+
+</details>

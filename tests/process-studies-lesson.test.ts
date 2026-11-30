@@ -46,3 +46,19 @@ test('combined target assessment keeps source identity, peak bounds and sampling
  assert.ok(source.indexOf('Predict before reading the combined-heating answer')<source.indexOf('Check the combined-heating answer'));
  assert.equal(dom.window.document.querySelectorAll('.katex-error').length,0);
 });
+
+for (const [number,label,limits] of [
+ ['04','Check the stationary compatibility answer',['not terminal electrical power','above light speed','not predict extreme power requirements']],
+ ['07','Check the target evidence-priority answer',['0.05 K final-study requirement','2 K exploratory pass','before a life prediction']],
+] as const) {
+ test(`tutorial ${number} retains the new physical acceptance boundary`,t=>{
+  const source=readFileSync(`docs/UNDERSTANDING-MASS-SPINNER-${number}.md`,'utf8');
+  const config=numberedTutorials.find(item=>item.number===number)!;
+  const dom=new JSDOM(understandingPage(source,'95b1075b1702f3055ad922f30e0fadd4968b5616',config));
+  t.after(()=>dom.window.close());
+  const answer=[...dom.window.document.querySelectorAll('details')].find(d=>d.querySelector('summary')?.textContent===label);
+  assert.ok(answer);assert.equal(answer.open,false);
+  for (const limit of limits) assert.ok(answer.textContent?.includes(limit));
+  assert.equal(dom.window.document.querySelectorAll('.katex-error').length,0);
+ });
+}
