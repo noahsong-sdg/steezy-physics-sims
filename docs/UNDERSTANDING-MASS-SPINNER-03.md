@@ -595,6 +595,47 @@ For an unseen case, specify a sightline and derive its optical depth from a nonu
 State which atomic populations, line profiles, and boundary measurements are needed.
 Then explain why slab convergence alone would not establish cylindrical device accuracy.
 
+<h3 id="agreement-versus-resolution">Can two agreeing solvers share a mesh error?</h3>
+
+Yes. Independent methods can solve the same coarse equations accurately.
+Their agreement tests those discrete equations. It does not prove that the grid resolves the continuous model.
+
+For an output Q, separate three differences:
+
+Q_code − Q_real = (Q_code − Q_discrete) + (Q_discrete − Q_model) + (Q_model − Q_real).
+
+The terms describe implementation/solve error, discretization error, and physical model discrepancy.
+Here Q_model is the exact output of the stated continuous model, with the same inputs.
+Q_real is the corresponding physical observable. Neither is known from solver agreement alone.
+This identity does not give numerical error bounds. The terms can have opposite signs.
+Input and measurement uncertainty also need separate treatment.
+
+The [coupled multilevel mesh study](reviews/graduate-three-level-native-20261130/README.md) gives a concrete warning.
+Its original eight-cell native/reference population comparison passes an absolute limit of 1e−6.
+But at reference optical depth 100000, θ=1, and q=0.001, escaped power changes by 8.83% between 16 and 32 cells.
+Both solves pass energy balance. Angular and frequency refinement also pass.
+The spatial power limit is 0.1%, so this case remains unresolved.
+The parameter q is the synthetic downward collision rate divided by the reference spontaneous rate; it is not a measured device input.
+
+Predict before reading the agreement answers:
+
+1. Does agreement between independent eight-cell solvers bound the continuous-model error?
+2. Can passing quadrature and energy checks replace the failed spatial check?
+3. Two equal-volume regions have population changes +0.002 and −0.002. What are the signed volume mean and volume-weighted absolute change?
+
+<details><summary>Check the agreement answers</summary>
+
+1. No. The solvers can share the same discretization error. Their comparison must be combined with resolution evidence.
+2. No. Each check addresses a different source of error. The 8.83% spatial change still fails the 0.1% limit.
+3. The signed mean is zero. The volume-weighted absolute change is 0.002. Cancellation can hide a local profile error in a mean.
+
+</details>
+
+For an unseen case, two solvers agree to 1e−8, a grid refinement changes power by 0.4%, and a matched measurement has 2% uncertainty.
+Explain what each number tests. Decide whether a declared 0.1% spatial criterion passes.
+Do not treat the 0.4% change as a proven bound on the remaining grid error.
+State what further refinement and physical evidence you need before a device claim.
+
 ## Can a field change decrease resistive heating?
 
 The first experiment changed temperature while the drive inputs stayed fixed.
