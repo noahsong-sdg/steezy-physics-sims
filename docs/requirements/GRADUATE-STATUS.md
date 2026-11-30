@@ -163,3 +163,7 @@ The [rotor resonance-column assessment](../reviews/graduate-lithium-column-20261
 Column arithmetic passes; 45 cases fail the optical-depth 0.1 screen and nine meet the heavy-doublet bound.
 At default pressure and temperature, both reference sightlines fail even at heavy-neutral ground-state fraction 1e-6.
 Photon escape, real neutral profiles, state populations, thermodynamic applicability, and quantitative radiation-loss admission remain open.
+
+The [fixed-source slab transport study](../reviews/graduate-lithium-transfer-20261130/README.md) passes 22 final cases after a grazing-ray quadrature correction.
+The initial three failed cases remain preserved, and independent angular and frequency refinements pass unchanged criteria.
+This is first-flight transport only; re-emission, coupled populations, cylindrical geometry, and radiation-loss app admission remain open.

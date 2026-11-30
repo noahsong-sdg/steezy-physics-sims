@@ -1,0 +1,16 @@
+{
+  "sourceURL": "https://www.astro.princeton.edu/~rt3504/ewExternalFiles/course_notes.pdf",
+  "authors": "Tine Colman and Romain Teyssier",
+  "sourceDate": "2021-01-06",
+  "checkedSection": "3.2.3; formal transfer equation and constant-source solution",
+  "versions": {
+    "python": "3.14.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "codeSHA256": {
+    "scientific/electron-applicability/slab_escape.rs": "5f1dc34062ecbacd8d31f744e94e1a64ace82f4cada9562a01558f6c6a302799",
+    "scientific/electron-applicability/check_slab_escape.py": "e080ffc577990348fdf41fc094585e978a3d7bcf2dac7fe7ca91a936f1cda614",
+    "scientific/electron-applicability/test_slab_escape.py": "7785c31ca244b811b0c5e149e29979161a64218aeef7a6e9fb4c9527e535ffae"
+  }
+}
