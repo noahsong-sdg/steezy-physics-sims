@@ -99,3 +99,7 @@ The next useful acquisition is the original energy-resolved excitation data, wit
 A temperature-rate comparison can provide a narrower check if those files remain unavailable.
 Keep both checks separate from complete collision coverage and physical discharge closure.
 No solver, collision table, app result, or acceptance threshold changes in this source record.
+
+The [bounded resonance-rate comparison](RESONANCE-RATE-RESULTS.md) now records a primary consistency failure.
+Interpolation choice changes that narrow decision; all three methods pass the broader independent-method screen.
+Retain the failure and obtain direct data at the comparison temperature before assigning its cause.
