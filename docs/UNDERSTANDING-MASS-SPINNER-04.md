@@ -479,5 +479,30 @@ For full credit, distinguish a rejected scenario, an unresolved parameter, and a
 
 </details>
 
+### Distinguish terminal power from electron power
+
+Predict first: a drive supplies 103 W. Neutral rotation uses 100 W, ion slip uses 2 W, and resistance dissipates 1 W.
+The prescribed ion population requires 4 W of birth energy. Does 103 W of input prove that the discharge can sustain it?
+
+<details>
+<summary>Check the power-port answer</summary>
+
+No. The mechanical accounts already use 102 W.
+Only 1 W remains in this reduced resistive account.
+Even if all 2 W of slip heat returned to electrons, 3 W would remain below the 4 W demand.
+This is a necessary energy test. It does not solve the electron distribution or loss channels.
+
+The [retained port replay](reviews/graduate-separator-port-20261130/README.md) checks 972 finest-grid cases.
+A direct terminal-versus-birth comparison would appear to admit 165 cases.
+The resistive account admits none. A generous slip-return account leaves 45 unresolved.
+Those 45 cases are candidates for further tests, not validated operating points.
+
+Derive J dot E = J dot (E + u cross B) + u dot (J cross B) using the scalar triple product.
+Explain why a change of reference frame cannot create another energy source.
+The [published fluid derivation](https://farside.ph.utexas.edu/teaching/plasma/Plasma/node56.html) supplies context.
+Its MHD assumptions do not establish a lithium discharge closure.
+
+</details>
+
 Complete the [independent study assessment](requirements/studies/MARATHON-ASSESSMENT.md) before reading its answer criteria.
 Record your prediction and derivation first. Automated checks do not supply independent learner evidence.
