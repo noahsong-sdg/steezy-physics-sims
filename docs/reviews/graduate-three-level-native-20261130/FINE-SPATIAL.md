@@ -107,5 +107,5 @@ until the campaign is terminal. A nonzero final exit for failed criteria is a
 retained scientific result, not permission to change those criteria.
 
 The [compatibility summary](fine-compatibility-summary.json) is retained.
-The declared nine-case 64/128-cell acceptance campaign is now active. No finer
-resolution acceptance is claimed until its complete summary is verified.
+The declared nine-case 64/128-cell acceptance campaign is complete and verified.
+[All nine cases retain spatial failures](FINE-RESULT.md); all 36 solves and final-grid quadrature checks pass.
