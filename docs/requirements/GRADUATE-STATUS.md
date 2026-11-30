@@ -10,6 +10,14 @@ The table therefore keeps each common requirement open, including requirements w
 
 ## Current study priority
 
+The [end-loss and drag-heat study](../reviews/graduate-end-loss-20261130/README.md) adds electron escape energy and gas thermal feedback.
+At the reference 1% ion fraction, all six assumed one-second lifetime cases fail the new charge/electron power floor.
+The 144 analytic wall rows pass independent flux-moment checks.
+The 45 thermal rows conserve energy; three initial cooled high-current time comparisons fail.
+The nine-row follow-up passes all six separate spatial and time comparisons without changing acceptance limits.
+The original 30-row thermal campaign remains byte-identical.
+These conditional results do not close the electron distribution, charge/current relation, axial transport, or experimental validation.
+
 The [current-driven study](../reviews/graduate-current-drive-20261130/README.md) now changes torque and neutral product with current.
 Its first 100 runs conserve the declared quantities; 29 of 40 initial refinement comparisons pass.
 Only two high-current no-wall scenarios pass the necessary integrated birth-energy test.
