@@ -123,3 +123,9 @@ It changes reference Ohmic power inversely because current is prescribed.
 This prediction tests the actual dependency path. It does not establish a physically closed discharge.
 Do not use rotation alone to infer conductivity from this model.
 Do not integrate new physical claims into the app from this exploratory screen.
+
+Collection clarification before execution: the radial transport model describes neutral species.
+Report the average neutral-product batch rate from neutral inventory only.
+Keep the prescribed ion inventory in a separate retained compartment with the feed isotope fraction.
+Do not apply the neutral radial distribution to ion extraction.
+Check total species balance across neutral product, neutral tails, and retained ions.
