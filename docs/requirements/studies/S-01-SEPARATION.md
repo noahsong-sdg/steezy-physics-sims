@@ -29,6 +29,12 @@ It is development evidence for any changed model; it cannot become a fresh exper
 The 1979 conference and journal records are not independent experiments.
 Do not transfer argon transport coefficients to lithium isotope separation without an applicability assessment.
 
+The [1980 follow-up paper](https://www.degruyterbrill.com/document/doi/10.1515/zna-1980-0815/pdf) also informed earlier project reviews.
+See the [diagnostic review](../../reviews/benchmark-diagnostics-20261116.md) and [model-readiness review](../../reviews/benchmark-model-readiness-20261116.md).
+Do not classify this paper as an unseen confirmation source.
+A proposed independent condition needs a record of prior use, selected inputs, and reserved observations before fitting.
+Different publication dates alone do not establish independent experiments or unused observations.
+
 Use a separate synthetic isotope scenario for extraction verification.
 Use the current lithium scenario: radius 0.12 m, length 0.8 m, 500 K, and neutral pressure 10 Pa.
 Use light-isotope fraction 0.0759, ion fraction 0.01, magnetic field 0.5 T, and radial diffusivity 0.02 m²/s.
