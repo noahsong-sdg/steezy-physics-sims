@@ -194,3 +194,68 @@ Random-ray iteration errors cannot replace independent continuous-energy detecto
 The [steel sampling study](reviews/graduate-steel-splits-20261129/README.md) gives an actual example.
 The [full-energy follow-up](reviews/graduate-steel-energy-20261129/README.md) retains another failed precision test.
 These failures identify an evidence limit. They do not establish a zero detector response or a physical shielding failure.
+
+### Why is source iteration not physical time?
+
+A stationary transport calculation can need many source iterations.
+Each iteration uses the previous flux estimate to update the scattering source.
+A simplified discrete statement is:
+
+```math-static
+\mathcal T\psi^{(k+1)}=\mathcal S\psi^{(k)}+q.
+```
+
+Here, ψ is the angular neutron flux, q is the fixed external source, and k counts numerical updates.
+The operator T represents streaming and removal. The operator S forms the scattering source from the previous flux.
+The equation contains no physical time step.
+Eighty source iterations do not represent eighty seconds of reactor operation.
+A physical transient calculation needs a time-dependent transport equation, initial conditions, and physical time steps.
+
+A changing detector response during source iteration can indicate an unresolved numerical solution.
+It does not, by itself, show that a physical reactor heats or changes output with time.
+The [forward iteration study](reviews/graduate-steel-iteration-blocks-20261130/README.md) gives an actual example.
+
+### Can a stable cumulative mean hide a changing solution?
+
+Let X_k be the score at active iteration k, and let S_m be the sum through iteration m.
+The mean over a later block comes from a difference of sums:
+
+```math-static
+\begin{aligned}
+S_m&=\sum_{k=1}^{m}X_k,\\
+\bar X_{(a,b]}&=\frac{S_b-S_a}{b-a}\\
+&=\frac{b\bar X_b-a\bar X_a}{b-a}.
+\end{aligned}
+```
+
+Subtracting cumulative means does not give the next block's mean.
+An old cumulative average can also hide a large change in the latest block.
+After 10000 scores with mean 1, another 100 scores with mean 3 give a cumulative mean of about 1.0198.
+The cumulative mean changes by about 2%, but the latest block differs from the earlier mean by 200%.
+
+Compare separate iteration blocks before using the flux to normalize an adjoint source.
+Then check independent seeds, ray count, groups, and mesh resolution separately.
+Agreement between two seeds does not establish an accurate physical model.
+
+A negative intermediate transport difference can be part of a valid flux formula.
+A negative final estimate of a physically nonnegative neutron flux needs investigation.
+A positive cumulative mean can hide those negative iteration estimates.
+Replacing each negative value with zero changes the estimator and can hide its failure.
+The [native stage trace](reviews/graduate-steel-negative-stages-20261130/README.md) distinguishes these two types of signed quantity.
+The [volume-estimator comparison](reviews/graduate-steel-volume-estimators-20261130/README.md) shows why removing negative samples alone does not establish convergence.
+
+**Predict before reading the answers:**
+
+1. The first 10 active iterations have mean 2. The first 30 have mean 3. What is the mean over iterations 11–30?
+2. A cumulative mean changes by 2%. Is that enough to establish source convergence?
+3. Two final flux estimates are 0.6 and −0.2. How does setting the negative value to zero change their mean?
+4. A stationary solve needs 400 iterations. What physical duration does that represent?
+
+<details><summary>Check the iteration answers</summary>
+
+1. The earlier sum is 20 and the later sum is 90. The next block mean is (90−20)/20 = 3.5.
+2. No. Inspect separate blocks and resolution checks. A large earlier sample can conceal current drift.
+3. The mean changes from 0.2 to 0.3. Clipping raises this estimate and removes evidence of its negative sample.
+4. No physical duration is defined by that count. The stationary iteration has no physical time step.
+
+</details>
