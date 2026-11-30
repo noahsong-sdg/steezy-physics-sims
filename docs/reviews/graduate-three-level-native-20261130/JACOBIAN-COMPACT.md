@@ -55,7 +55,7 @@ Neither the original analytic binary nor the active paired benchmark binary is o
 
 ## Paired storage measurement
 
-The declared 28-call original/compact benchmark is active.
+The declared [28-call original/compact benchmark](compact-paired-summary.json) is complete and verified.
 The runner requires both complete 208-call qualification records and their matching executable identities.
 It verifies baseline raw manifests and alternates method order over seven pairs per case.
 It checks executable identities again after the last call.
@@ -69,3 +69,23 @@ Partial observations do not establish the complete memory or speed result.
 
 The runner passes Python byte compilation.
 No final adoption decision or larger-mesh acceptance run has occurred.
+
+## Complete measurement result
+
+All 28 calls pass balance and retained-solution comparison checks.
+Verification checks 85 raw entries, both executable identities, both qualification summaries, baseline summaries, and the runner identity.
+It also checks exact retained input bytes, recomputes solved-state comparisons, and verifies medians from all seven samples.
+
+| tau | Original median seconds | Compact median seconds | Original median RSS bytes | Compact median RSS bytes |
+| --- | --- | --- | --- | --- |
+| 1000 | 4.507759708 | 4.835107584 | 5521408 | 3407872 |
+| 100000 | 5.030838458 | 4.798649375 | 5554176 | 3424256 |
+
+Median peak RSS decreases by about 38% in both cases.
+The compact candidate takes about 7% longer in the first case and about 5% less time in the second.
+Thus, the result supports lower process memory, not a general speed gain.
+The central/analytic benchmark overlaps these measurements and remains active.
+Treat times as local concurrent-work measurements, not isolated hardware performance.
+The compact candidate is the lower-memory analytic option for these tested cases.
+The full central/analytic comparison remains required before adoption for further refinement.
+Spatial convergence, physical validation, and app admission remain open.
