@@ -179,3 +179,20 @@ Test a finite-interval constant cross section at the low-temperature inner-shell
 Reject a positive integral that underflows to a zero final rate.
 Report the below-10-eV valence contribution separately.
 This numerical change does not change the cross sections, physical data limits, or discharge claim boundaries.
+
+## Declared independent lithium rate comparison
+
+Compare the retained Younger 2s Maxwellian rate with OPEN-ADAS `szd02#li_li0.dat`, ISEL 1.
+This transition connects neutral lithium ground state to the lithium-ion ground state.
+Use native data nodes at 0.5, 1, 2, 5, 10, 20, and 50 eV without interpolation.
+Use threshold-scaled quadrature, a 2,000 eV upper energy, and 1,024 intervals per segment.
+Report signed relative differences without an invented physical acceptance threshold.
+This is a comparison of theoretical data families, not experimental validation.
+Do not compare the Younger inner-shell rate with this ground-to-ground transition.
+Do not compare effective recombination coefficients with a ground-state ionization rate.
+
+Keep downloaded OPEN-ADAS data and numerical comparison tables outside the repository.
+The [OPEN-ADAS terms](https://open.adas.ac.uk/terms-and-conditions) restrict redistribution and website incorporation.
+Retain source URLs, download hashes, commands, and local output hashes for personal analysis.
+Use synthetic data for parser tests.
+This comparison does not authorize app integration or establish discharge closure.
