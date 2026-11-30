@@ -43,3 +43,15 @@ test('rare-path evidence and prediction answers fit each viewport',async({page})
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  expect(errors).toEqual([]);
 });
+
+test('point-source support predictions fit and reveal on each viewport',async({page})=>{
+ const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
+ await page.goto('/tutorial-07.html');
+ const heading=page.getByRole('heading',{name:'Does a point input guarantee a point-source calculation?',exact:true});
+ await heading.scrollIntoViewIfNeeded();await expect(heading).toBeVisible();
+ await page.getByText('Check the source-shape answers',{exact:true}).click();
+ await expect(page.getByText('Volume falls by a factor of eight',{exact:false})).toBeVisible();
+ await expect(page.getByRole('link',{name:'local source-mesh study',exact:true})).toHaveAttribute('href',/graduate-steel-source-spatial-20261130/);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ expect(errors).toEqual([]);
+});

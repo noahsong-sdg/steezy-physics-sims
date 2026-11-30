@@ -60,3 +60,19 @@ test('rare-path lesson links source feedback to evidence without claiming conver
  assert.match(doc.body.textContent!,/do not establish physical benchmark agreement/);
  assert.match(doc.body.textContent!,/correlate neighboring iterations/);
 });
+
+test('source-shape lesson separates physical source inputs, numerical support and sampling',t=>{
+ const source=readFileSync('docs/UNDERSTANDING-MASS-SPINNER-07.md','utf8');
+ const dom=new JSDOM(understandingPage(source,'e7fbfcfc44ae88a6fd7adcd5c0093e7a06c66983',numberedTutorials.find(p=>p.number==='07')!));
+ t.after(()=>dom.window.close());const doc=dom.window.document;
+ const answers=[...doc.querySelectorAll('details')].find(d=>d.querySelector('summary')?.textContent==='Check the source-shape answers')!;
+ assert.equal(answers.open,false);
+ assert.match(answers.textContent!,/factor of eight/);
+ assert.match(answers.textContent!,/fewer numerical tracks/);
+ assert.match(answers.textContent!,/physical validation remain separate/);
+ assert.ok(source.indexOf('Predict before reading the source-shape answers')<source.indexOf('Check the source-shape answers'));
+ for(const label of ['native point-source mapping','local source-mesh study','source-coverage protocol']){
+  const link=[...doc.querySelectorAll('a')].find(a=>a.textContent===label)!;
+  assert.ok(link.getAttribute('href')?.includes('github.com/'));
+ }
+});
