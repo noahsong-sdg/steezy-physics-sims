@@ -200,3 +200,9 @@ This verifies prescribed-field rate terms, not self-consistent radiation, escapi
 The [occupation lesson review](../reviews/graduate-occupation-lesson-20261130/README.md) links the prescribed-radiation study to Tutorial 3.
 It adds a rate-balance derivation, limiting cases, prediction questions, and published evidence.
 Both renderer tests and four desktop/phone checks pass. These checks do not establish learner mastery or physical radiation-loss admission.
+
+The [three-level reference study](../reviews/graduate-three-level-reference-20261130/README.md) defines synthetic shared-population coupling across three nonoverlapping lines.
+Its first unrestricted solve passes ten cases and fails six; the original source, manifest, and sixteen outputs are verified and retained.
+A declared bounded follow-up is running. Six analytic/domain/regression controls pass, but complete reference acceptance is not established.
+The separate 2048-cell two-level study remains active; no completed-case result closes its whole campaign.
+Native multilevel agreement, spatial qualification, physical validation, and app admission remain open.
