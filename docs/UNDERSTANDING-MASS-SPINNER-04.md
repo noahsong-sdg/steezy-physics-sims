@@ -43,6 +43,83 @@ Each cut includes all gas inside its radius. Smaller cuts usually give higher pu
 
 The plot probe does not move the 3D collection marker. Inner collection radius / a changes the selected cut and starts a new run. These actions do not calculate extraction flow.
 
+## What changes during continuous collection?
+
+A batch cut partitions atoms already in the vessel. Continuous collection also needs a feed, a product outlet, and a tails outlet.
+Tails are the rejected stream. Each isotope needs its own inventory account.
+
+**Predict first:** Initially, the vessel contains 100 atoms, including 8 light atoms.
+During 10 s, feed adds 1,000 atoms, including 80 light atoms.
+Product contains 200 atoms, including 40 light atoms. Tails contain 700 atoms, including 35 light atoms.
+How many atoms remain? What are product purity, light recovery, and average product rate?
+
+<!-- equation:open-inventory -->
+
+```math
+\frac{dN}{dt}=F-P-W,\qquad N_0+Ft=N(t)+Pt+Wt.
+```
+
+F, P, and W are atom flows per second through feed, product, and tails.
+These symbols do not represent pressure or power in this account.
+Open the plot. Reduce feed while retaining both outlet rates.
+The undefined result after depletion means the assumed outflows cannot continue. It does not mean negative physical inventory.
+Set feed equal to the sum of both outlet rates. Check that vessel inventory stays constant.
+
+<details><summary>Check the continuous-collection account</summary>
+
+A total of 1,100 atoms is available. After product and tails removal, 200 atoms remain.
+There are 88 available light atoms. Product removes 40, tails remove 35, and 13 remain.
+Product purity is 40/200 = 20%. Light recovery is 40/88, approximately 45.45%.
+Dividing by the initial eight light atoms would give 500%, because that denominator omits the incoming light atoms.
+The average product rate over 10 s is 200/10 = 20 atoms/s.
+These accumulated counts do not determine the instantaneous rate at the final time.
+
+</details>
+
+For continuous operation, report purity, recovery, and throughput over the same boundary and time interval.
+An average batch yield divided by run duration is not evidence of sustained continuous production.
+A constant vessel inventory requires balanced total inflow and outflow. Each species must also balance at steady state.
+
+## Why can collection slow rotation?
+
+**Predict first:** Keep applied torque constant. Supply nonrotating feed and collect rotating gas faster.
+If the vessel keeps the same inventory and inertia, must its rotation speed stay unchanged?
+
+<!-- equation:outlet-momentum -->
+
+```math
+\frac{dL}{dt}=\tau_d-\gamma L-\frac{L}{\tau_r},
+\qquad \Omega_{\rm steady}=\frac{\tau_d}{I(\gamma+1/\tau_r)}.
+```
+
+Here L is angular momentum, I is fixed inertia, and Ω is angular speed.
+The symbols τd and τr mean applied torque and residence time. The symbol γ is drag frequency.
+This teaching reference assumes uniform removal and fixed inertia. Nonrotating feed adds particles but no angular momentum.
+
+Open the plot. Reduce residence time to increase removal frequency.
+Compare the speed with outlet removal against the reference without removal.
+Then set drag to zero. The no-outlet driven reference has no finite steady speed.
+
+<details><summary>Check the outlet-momentum prediction</summary>
+
+Collected gas carries angular momentum away. Replacing its atoms with nonrotating feed does not replace that momentum.
+At fixed drive and inertia, faster removal reduces the steady rotation speed in this reference.
+Feed that already rotates would add an input term. A changing radial distribution would also change inertia.
+A real outlet needs its local momentum flux; it need not remove every cell at the same frequency.
+
+</details>
+
+The [open-flow reference](reviews/graduate-continuous-reference-20261129/README.md) tests conditional species accounting.
+The [momentum reference](reviews/graduate-open-momentum-20261129/README.md) and [thermal reference](reviews/graduate-open-thermal-20261129/README.md) test more coupled equations.
+Their numerical checks do not establish device throughput.
+The [phase and transport screen](reviews/graduate-neutral-applicability-20261129/README.md) explains unresolved wall transfer and temperature assumptions.
+These studies remain separate from live app outputs.
+
+**Graduate investigation:** Specify feed, product, and tails measurement procedures for a proposed separator.
+Derive isotope, angular-momentum, and energy balances across the same boundary.
+Identify which outlet or wall measurement would distinguish missing drive from missing particle inventory.
+State why equilibrium composition alone cannot determine delivered product performance.
+
 ## Why use more than one stage?
 
 One stage may not give the required purity. A stage is one separation step. Its product can become the feed for another step, which enriches it again.
