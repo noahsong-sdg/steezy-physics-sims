@@ -1,3 +1,5 @@
+import {equationButton} from './antares-derivations.js';
+import {REACTOR_READING,readingParagraphs} from './antares-reading.js';
 import './machine-navigation.css';
 import {mountMachineNavigation} from './machine-navigation.js';
 import {mountSystemMap} from './antares-system-map.js';
@@ -40,7 +42,7 @@ function format(x:number){return x.toLocaleString('en-US',{maximumSignificantDig
 function draw(){
  const lesson=antaresLesson(selected),x=Number(input.value),y=lessonValue(selected,x),saved=kept.get(selected);
  processLesson.update(x);
- element('lesson-equation').innerHTML=`<h3>Calculate the plotted response</h3><p class="equation">${LESSON_MATH[selected].equation}</p><p>${LESSON_MATH[selected].terms}</p><p class="substitution">${lessonCalculation(selected,x)}</p>`;
+ element('lesson-equation').innerHTML=`<h3>Calculate the plotted response</h3>${equationButton(selected,LESSON_MATH[selected].equation)}<p>${LESSON_MATH[selected].terms}</p><p class="substitution">${lessonCalculation(selected,x)}</p>`;
  element('input-value').textContent=`${format(x)} ${lesson.unit}`;
  element('lesson-result').textContent=format(y);element('result-label').textContent=LESSON_OUTPUT[selected];
  element('comparison').textContent=saved?`Kept: ${format(saved.input)} ${lesson.unit} → ${format(saved.value)}. Current: ${format(y)}.`:'Keep a case, then change the input.';
@@ -53,8 +55,9 @@ function draw(){
 function select(id:AntaresComponentId){
  systemMap.update(id);selected=id;const lesson=antaresLesson(id);scene?.select(id);
  for(const [key,text] of Object.entries({'lesson-title':LESSON_GOALS[id],purpose:lesson.purpose,material:lesson.material,question:lesson.question,'control-label':lesson.control,explanation:lesson.explanation,limit:lesson.limit}))element(key).textContent=text;
+ element('component-reading').innerHTML=readingParagraphs(REACTOR_READING[id]);
  element<HTMLSelectElement>('reactor-component').value=id;
- if(id==='cycle'){element('purpose').innerHTML=CYCLE_PARTS.map(part=>`<button type="button" class="part-word" data-cycle-part="${part.id}" style="--part-color:${part.color}">${part.name}</button>`).join(', ')+' circulate nitrogen. Part of the transferred heat becomes mechanical work.';
+ if(id==='cycle'){element('purpose').innerHTML=CYCLE_PARTS.map(part=>`<button type="button" class="part-word" data-cycle-part="${part.id}" style="--part-color:${part.color}">${part.name}</button>`).map((text,i,items)=>i===items.length-1?'and '+text:text).join(', ')+' circulate nitrogen. Part of the transferred heat becomes mechanical work.';
  for(const button of element('purpose').querySelectorAll<HTMLButtonElement>('[data-cycle-part]')){
  const show=()=>scene?.highlightCycle(button.dataset.cyclePart as typeof CYCLE_PARTS[number]['id']);
  button.addEventListener('pointerenter',show);button.addEventListener('focus',show);button.addEventListener('click',show);

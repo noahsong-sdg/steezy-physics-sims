@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {JSDOM} from 'jsdom';
 import {readFileSync} from 'node:fs';
-import {antaresPage,legacyAntaresDestination,ANTARES_NOTE,mountAntaresWorkspace} from '../src/antares-workspace.js';
+import {antaresPage,legacyAntaresDestination,ANTARES_NOTE,addAntaresHeading,mountAntaresWorkspace} from '../src/antares-workspace.js';
 import {LESSON_MATH,LESSON_GOALS,lessonCalculation,CYCLE_PARTS} from '../src/antares-equations.js';
 import {ANTARES_COMPONENTS} from '../src/antares-lessons.js';
 import {buildAntaresAssembly} from '../src/antares-scene.js';
@@ -30,7 +30,7 @@ test('accelerator teaching hardware has pickable field, vacuum, and magnetic reg
 test('reactor workspace keeps model, calculation and reading together without progress furniture',()=>{
  const dom=new JSDOM(readFileSync('antares.html','utf8'),{url:'https://example.test/antares-reactor.html',pretendToBeVisual:true}),prior=globalThis.document,priorLocation=globalThis.location;
  Object.assign(globalThis,{document:dom.window.document,location:dom.window.location});
- try{const panels=mountAntaresWorkspace('reactor');assert.ok(panels.model.querySelector('#antares-scene'));assert.ok(panels.plots.querySelector('#lesson-equation'));assert.ok(panels.reading.querySelector('#purpose'));assert.equal(dom.window.document.querySelector('.project-note')!.textContent,ANTARES_NOTE);assert.equal(dom.window.document.querySelectorAll('.eyebrow,#onboarding-host,#assembly').length,0);}finally{Object.assign(globalThis,{document:prior,location:priorLocation});dom.window.close();}
+ try{const panels=mountAntaresWorkspace('reactor');assert.ok(panels.model.querySelector('#antares-scene'));assert.ok(panels.plots.querySelector('#lesson-equation'));assert.ok(panels.reading.querySelector('#purpose'));assert.equal(dom.window.document.querySelectorAll('.project-note').length,0);assert.equal(dom.window.document.querySelectorAll('.eyebrow,#onboarding-host,#assembly').length,0);}finally{Object.assign(globalThis,{document:prior,location:priorLocation});dom.window.close();}
 });
 
 test('material plots reserve space for large axis labels without changing data coordinates',()=>{
@@ -38,4 +38,12 @@ test('material plots reserve space for large axis labels without changing data c
  dom.window.document.querySelector('main')!.insertAdjacentHTML('beforeend','<svg id="transport-profile" viewBox="0 0 520 250"></svg><svg id="transport-energy" viewBox="0 0 520 250"></svg>');
  Object.assign(globalThis,{document:dom.window.document,location:dom.window.location});
  try{const panels=mountAntaresWorkspace('materials');for(const id of ['transport-profile','transport-energy'])assert.equal(panels.plots.querySelector(`#${id}`)!.getAttribute('viewBox'),'-12 0 532 250');}finally{Object.assign(globalThis,{document:prior,location:priorLocation});dom.window.close();}
+});
+
+test('the supplied note appears on the overview only',()=>{
+ for(const path of ['/antares.html','/antares-reactor.html','/antares-materials.html','/antares-accelerator.html']){
+  const dom=new JSDOM('<main><div class="intro"><h1></h1></div></main>',{url:'https://example.test'+path}),prior=globalThis.document,priorLocation=globalThis.location;
+  Object.assign(globalThis,{document:dom.window.document,location:dom.window.location});
+  try{addAntaresHeading('Antares');assert.equal(dom.window.document.querySelectorAll('.project-note').length,path==='/antares.html'?1:0);if(path==='/antares.html')assert.equal(dom.window.document.querySelector('.project-note')!.textContent,ANTARES_NOTE);}finally{Object.assign(globalThis,{document:prior,location:priorLocation});dom.window.close();}
+ }
 });
