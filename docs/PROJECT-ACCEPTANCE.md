@@ -27,3 +27,10 @@ The offline beam adapter connects charged current and beam area to target export
 A review package must identify the exact commit, source snapshots, data hashes, commands, findings and unresolved claims. A real independent reviewer must record their identity and assessment. Automated checks cannot stand in for that review.
 
 Users must be able to distinguish live results, recorded references and illustrative animation; find units, assumptions and limits; and operate controls on desktop and phone. Check keyboard access, overflow, console errors and stale recorded-case behavior before release.
+
+## Graduate-level learning and study requirements
+
+The [graduate project requirements](requirements/GRADUATE-PROJECT.md) define learning depth, bounded studies, assessment evidence, and ordered work packages.
+They supplement these physical claim criteria.
+The existing physical evidence checker does not assess those new requirements.
+Graduate-project acceptance remains open until the required study and learner evidence is reviewed.
