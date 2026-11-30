@@ -25,6 +25,7 @@ const plot=(title:string,x:Input,y:string,labels:readonly string[],inputs:readon
 
 export const equationPlots={
  'solid-cell':plot('Heat balance in one solid cell',input('difference','Neighbour minus cell temperature (K)',-100,100,1,0),'Temperature rate (K/s)',['Cell temperature rate'],[input('power','Deposited power (W)',0,1000,10,100),input('conductance','Thermal conductance (W/K)',0,20,.1,2),input('capacity','Cell heat capacity (J/K)',1,100,1,10)],'Instantaneous one-link balance with constant positive heat capacity. This is not a transient solution or a target temperature prediction.',(difference,p)=>[(p.power+p.conductance*difference)/p.capacity]),
+ 'batch-precision':plot('Rare-score sampling error',input('scored','Batches with a nonzero score',0,40,1,1),'Estimated relative standard error (%)',['SE / mean'],[],'Forty independent equal-size batches. Each scored batch has the same positive score. Counts round to integers. Zero scores give an undefined ratio. This example does not prove true precision or apply to correlated iterations.',scored=>{const count=Math.round(scored);return [count===0?null:100*Math.sqrt((40-count)/(39*count))];}),
  'coolant-balance':plot('Combined solid and coolant energy balance',input('flow','Mass flow (kg/s)',0,.2,.001,.1),'Power (W)',['Deposited power','Outlet heat','Storage rate'],[input('power','Deposited power (W)',0,2000,10,1000),input('cp','Coolant specific heat (J/kg/K)',100,5000,10,4180),input('rise','Outlet minus inlet temperature (K)',0,20,.1,2)],'An instantaneous account with specified outlet rise and constant specific heat. Negative storage means cooling. This does not supply a heat-transfer correlation or a zero-flow convection model.',(flow,p)=>[p.power,flow*p.cp*p.rise,p.power-flow*p.cp*p.rise]),
 
  'plant-electricity':plot('Plant electricity balance',input('internal','Internal electric use (MW)',0,1000,10,150),'Power (MW)',['Gross electricity','Net electricity','Conversion heat rejection'],[input('thermal','Recoverable thermal power (MW)',0,2000,10,1000),input('efficiency','Conversion efficiency (%)',0,100,1,40)],'Conditional plant account, not a Marathon prediction. Thermal power includes energy delivered to the converter. Internal use includes all plant electric loads. Conversion heat rejection is not total site heat rejection.',(internal,p)=>{const gross=p.thermal*p.efficiency/100;return [gross,gross-internal,p.thermal-gross];}),
@@ -63,6 +64,7 @@ export const equationPlots={
 
 export type EquationPlotId=keyof typeof equationPlots;
 export const equationGroups={
+ 'batch-precision':['batch-precision'],
  'solid-cell':['solid-cell'],'coolant-balance':['coolant-balance'],
  'plant-electricity':['plant-electricity'],
  'radial-balance':['pressure','density'],speed:['speed'],density:['density'],composition:['composition'],pressure:['pressure','density-gradient'],

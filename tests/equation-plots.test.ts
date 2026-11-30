@@ -27,7 +27,7 @@ test('every displayed tutorial, calculator and summary equation has an explicit 
  }
  const calculator=new JSDOM(equilibriumPage(readFileSync('docs/EQUILIBRIUM-COMPOSITION.md','utf8')));t.after(()=>calculator.window.close());
  assert.equal(calculator.window.document.querySelectorAll('.equation button[data-equation-plot]').length,5);
- assert.equal(count,22);
+ assert.equal(count,23);
  const summary=new JSDOM(withEquationDerivations(readFileSync('web-assets/how-it-works.html','utf8')));t.after(()=>summary.window.close());
  assert.equal(summary.window.document.querySelectorAll('.equation button[data-equation-plot]').length,2);
  assert.equal(summary.window.document.querySelectorAll('template[data-equation-derivation]').length,2);
@@ -176,3 +176,14 @@ test('equation dialog updates curves, preserves undefined results and returns fo
  }
  near(at('coolant-balance',1000/(4180*2))[2]!,0);
  });
+
+test('rare-score plot agrees with explicit batch sample variance',()=>{
+ assert.equal(at('batch-precision',0)[0],null);
+ near(at('batch-precision',1)[0]!,100);
+ for(const count of [2,10,20,39,40]){
+  const scores=Array.from({length:40},(_,i)=>i<count?8:0);
+  const mean=scores.reduce((sum,value)=>sum+value,0)/40;
+  const variance=scores.reduce((sum,value)=>sum+(value-mean)**2,0)/(40*39);
+  near(at('batch-precision',count)[0]!,100*Math.sqrt(variance)/mean);
+ }
+});
