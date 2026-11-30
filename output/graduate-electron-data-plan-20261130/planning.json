@@ -1,0 +1,108 @@
+{
+  "status": "PLANNING_ONLY",
+  "tail_budget_each": 0.0005,
+  "temperature_range_ev": [
+    0.5,
+    20.0
+  ],
+  "proposed_energy_window_ev": [
+    0.001,
+    300.0
+  ],
+  "moments": [
+    {
+      "moment": "number",
+      "lower_over_temperature": 0.007639483621621476,
+      "upper_over_temperature": 8.864998114473078,
+      "proposed_window_fraction": [
+        {
+          "temperature_ev": 0.5,
+          "fraction": 0.9999327971486784
+        },
+        {
+          "temperature_ev": 1.0,
+          "fraction": 0.999976225946348
+        },
+        {
+          "temperature_ev": 2.0,
+          "fraction": 0.9999915920809419
+        },
+        {
+          "temperature_ev": 5.0,
+          "fraction": 0.9999978725631427
+        },
+        {
+          "temperature_ev": 10.0,
+          "fraction": 0.9999992477917676
+        },
+        {
+          "temperature_ev": 20.0,
+          "fraction": 0.9999983539894272
+        }
+      ]
+    },
+    {
+      "moment": "energy",
+      "lower_over_temperature": 0.07906876144482677,
+      "upper_over_temperature": 11.052663389103808,
+      "proposed_window_fraction": [
+        {
+          "temperature_ev": 0.5,
+          "fraction": 0.9999999462500085
+        },
+        {
+          "temperature_ev": 1.0,
+          "fraction": 0.9999999904914654
+        },
+        {
+          "temperature_ev": 2.0,
+          "fraction": 0.9999999983185123
+        },
+        {
+          "temperature_ev": 5.0,
+          "fraction": 0.9999999998298089
+        },
+        {
+          "temperature_ev": 10.0,
+          "fraction": 0.9999999999577575
+        },
+        {
+          "temperature_ev": 20.0,
+          "fraction": 0.9999852514136425
+        }
+      ]
+    },
+    {
+      "moment": "constant_sigma_cooling",
+      "lower_over_temperature": 0.14970384992316446,
+      "upper_over_temperature": 12.051399497491873,
+      "proposed_window_fraction": [
+        {
+          "temperature_ev": 0.5,
+          "fraction": 0.9999999986686651
+        },
+        {
+          "temperature_ev": 1.0,
+          "fraction": 0.9999999998334583
+        },
+        {
+          "temperature_ev": 2.0,
+          "fraction": 0.9999999999791744
+        },
+        {
+          "temperature_ev": 5.0,
+          "fraction": 0.9999999999986668
+        },
+        {
+          "temperature_ev": 10.0,
+          "fraction": 0.9999999999548231
+        },
+        {
+          "temperature_ev": 20.0,
+          "fraction": 0.9999606915517947
+        }
+      ]
+    }
+  ],
+  "scope": "Assumed Maxwellian moment coverage. Not a bound on missing cross-section-weighted rates, conductivity, or cooling."
+}

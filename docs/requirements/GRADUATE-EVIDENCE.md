@@ -291,3 +291,7 @@ The [mixture relaxation study](../reviews/graduate-mixture-relaxation-20261130/R
 ## Electron elastic cooling window — 30 November 2026
 
 The [cold-target cooling study](../reviews/graduate-elastic-cooling-20261130/README.md) records 36 passing quadrature rows. Independent and refinement relative differences remain below 5e-13; the analytic constant-cross-section control passes its 1e-6 budget. Eight imported/new Rust tests and five malformed-output controls pass. The 0.05–15 eV window contains only 30.00% and 8.69% of assumed Maxwellian energy at 10 and 20 eV. These fractions cannot bound missing cooling without cross sections outside the window. This adds partial S-01.03 evidence and identifies a data-coverage limit. Finite-temperature energy exchange, electron distributions, complete rates, discharge coupling, and physical acceptance remain open.
+
+## Electron collision data acquisition review — 30 November 2026
+
+The [source review and acquisition requirements](studies/S-01-ELECTRON-DATA-ACQUISITION.md) distinguish inspected CCC responses from wider literature leads. No wider applicable momentum-transfer table was acquired. Independent gamma-distribution planning identifies 0.001–300 eV as an initial data target for the six assumed Maxwellian temperatures from 0.5 to 20 eV. This target covers over 99.99% of number, energy, and constant-cross-section cooling moments, but does not bound actual missing collision-weighted rates. The planning JSON retains exact values. S-01.03 data completeness and discharge acceptance remain open.
