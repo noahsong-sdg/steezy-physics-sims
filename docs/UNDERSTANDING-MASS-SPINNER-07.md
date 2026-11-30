@@ -195,6 +195,47 @@ The [steel sampling study](reviews/graduate-steel-splits-20261129/README.md) giv
 The [full-energy follow-up](reviews/graduate-steel-energy-20261129/README.md) retains another failed precision test.
 These failures identify an evidence limit. They do not establish a zero detector response or a physical shielding failure.
 
+### Is an integration ray a physical neutron?
+
+A continuous-energy Monte Carlo calculation follows sampled neutron histories through collisions and boundaries.
+A random-ray calculation instead uses tracks to integrate an angular-flux equation over space and direction.
+An integration ray can carry flux estimates for many energy groups together.
+Its starting box covers the calculation domain, including regions without a physical neutron source.
+Changing the number of integration rays does not change the specified physical neutron production rate.
+
+The physical source and the integration source have different roles.
+The physical source specifies where neutrons enter the transport problem, with their energy, direction, and rate.
+The integration source specifies where numerical tracks start and how their directions are sampled.
+For this solver, that integration source must cover the domain uniformly in space and isotropically in direction.
+An isotropic distribution gives no preferred direction.
+A narrow physical beam does not justify starting every integration ray inside that beam.
+
+Randomized Halton sampling distributes integration points more uniformly than ordinary pseudorandom sampling can do at a finite budget.
+It changes the numerical integration rule, not the neutron interaction data or the physical source.
+It can reduce sampling variation, but it cannot correct an omitted reaction or an incorrect boundary condition.
+Check its effect on the required observables, runtime, and memory rather than assuming improvement.
+
+A numerical ray can also remain alive after reaching a physical vacuum boundary.
+The installed solver reflects that integration track and resets its angular flux to zero.
+This imposes zero incoming physical angular flux while permitting further numerical integration.
+It does not represent a neutron reflected by a vacuum wall.
+The [boundary-path assessment](reviews/graduate-steel-ray-start-20261130/README.md) traces that implementation.
+The [OpenMC ray-source and sampling guide](https://docs.openmc.org/en/stable/usersguide/random_ray.html#ray-source) explains the two source roles.
+
+**Predict before reading the sampling answers:**
+
+1. You double the integration-ray count. Does the physical neutron production rate double?
+2. Your physical source is a narrow beam. Should the integration-ray starting box cover only that beam?
+3. A numerical ray reflects at a vacuum boundary. Which quantity must become zero to preserve the physical vacuum condition?
+
+<details><summary>Check the sampling answers</summary>
+
+1. No. The specified physical source rate stays fixed. More integration rays can improve numerical resolution.
+2. No. The integration source must cover the full calculation domain, including scattered-neutron paths outside the beam.
+3. The incoming angular flux must become zero. The reflected integration track is not a reflected physical neutron history.
+
+</details>
+
 ### Why is source iteration not physical time?
 
 A stationary transport calculation can need many source iterations.

@@ -18,3 +18,16 @@ test('source iteration lesson fits and reveals reasoning on each viewport',async
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  expect(errors).toEqual([]);
 });
+
+test('integration-ray prediction answers work on each viewport',async({page})=>{
+ const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
+ await page.goto('/tutorial-07.html');
+ const heading=page.getByRole('heading',{name:'Is an integration ray a physical neutron?',exact:true});
+ await heading.scrollIntoViewIfNeeded();await expect(heading).toBeVisible();
+ await page.getByText('Check the sampling answers',{exact:true}).click();
+ await expect(page.getByText('The specified physical source rate stays fixed.',{exact:false})).toBeVisible();
+ await expect(page.getByText('The incoming angular flux must become zero.',{exact:false})).toBeVisible();
+ await expect(page.getByRole('link',{name:'boundary-path assessment',exact:true})).toHaveAttribute('href',/graduate-steel-ray-start-20261130/);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ expect(errors).toEqual([]);
+});

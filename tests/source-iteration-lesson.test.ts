@@ -24,3 +24,20 @@ test('source iteration lesson connects numerical updates, block means and failur
  }
  assert.match(doc.body.textContent!,/positive cumulative mean can hide/);
 });
+
+test('integration-ray lesson separates physical source, quadrature and vacuum tracks',t=>{
+ const source=readFileSync('docs/UNDERSTANDING-MASS-SPINNER-07.md','utf8');
+ const dom=new JSDOM(understandingPage(source,'14844832ce2bf8ad5dc44b3357d0ed05274d3747',numberedTutorials.find(p=>p.number==='07')!));
+ t.after(()=>dom.window.close());const doc=dom.window.document;
+ const heading=[...doc.querySelectorAll('h3')].find(h=>h.textContent==='Is an integration ray a physical neutron?');
+ assert.ok(heading);
+ const answers=[...doc.querySelectorAll('details')].find(d=>d.querySelector('summary')?.textContent==='Check the sampling answers')!;
+ assert.equal(answers.open,false);
+ assert.match(answers.textContent!,/physical source rate stays fixed/);
+ assert.match(answers.textContent!,/full calculation domain/);
+ assert.match(answers.textContent!,/incoming angular flux must become zero/);
+ assert.ok(source.indexOf('Predict before reading the sampling answers')<source.indexOf('Check the sampling answers'));
+ const guide=[...doc.querySelectorAll('a')].find(a=>a.textContent==='OpenMC ray-source and sampling guide')!;
+ assert.equal(guide.href,'https://docs.openmc.org/en/stable/usersguide/random_ray.html#ray-source');
+ assert.match(doc.body.textContent!,/cannot correct an omitted reaction/);
+});
