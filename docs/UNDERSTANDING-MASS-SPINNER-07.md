@@ -1009,6 +1009,60 @@ None alone establishes shutdown temperature or safe target operation.
 
 </details>
 
+<a id="continuous-activation-response"></a>
+## Remove the energy-group approximation from reaction rates
+
+The [response study](reviews/graduate-activation-response-20261130/README.md) tests the current source for both backing materials.
+The earlier grouped calculation assumes a flux shape inside each energy group.
+Capture cross sections change sharply with neutron energy.
+A flat group assumption can therefore bias capture even when total flux is precise.
+
+For reaction j, define the macroscopic response Sigmaj from isotope number densities nk and evaluated cross sections:
+
+```math-static
+\Sigma_j(E)=\sum_k n_k\sigma_{k,j}(E),\qquad
+r_j=\frac{S}{V}\,\mathbb E_q\left[\sum_{\ell\in V}w_\ell\Sigma_j(E_\ell)\ell\right].
+```
+
+The sum follows neutron track segments inside the selected material and region.
+Segment length ell uses centimetres. Sigma uses inverse centimetres.
+Weight w corrects the sampling distribution q.
+The result has units reactions/(cm³ s).
+The evaluated linear interpolation knots preserve the energy response without a flat within-group spectrum assumption.
+The [OpenMC energy-function filter](https://docs.openmc.org/en/v0.15.1/pythonapi/generated/openmc.EnergyFunctionFilter.html) applies this response to each flux contribution.
+A separate direct reaction tally checks the implementation against the same evaluated data.
+This is a numerical consistency check. It is not an independent nuclear-data validation.
+
+Weight windows split some slowed-neutron tracks and apply roulette to others.
+These rules preserve expected particle weight. They do not create physical neutrons or improve nuclear data.
+The first unbounded pilot exceeded the intended memory budget and was stopped.
+Birth-weight normalization made its proposed moderated bounds too small.
+The corrected bounds use a source-energy midpoint of one and bounded splitting.
+A separate MPI finalization error required a tested network provider before clean run admission.
+The [retained report](reviews/graduate-activation-response-20261130/README.md) records failures, extensions, exact checks, and remaining limits.
+
+Predict first: a direct tally and response fold agree to 0.12%, but use the same nuclear evaluation. Is capture physically validated?
+
+<details>
+<summary>Check the continuous-response answer</summary>
+
+No. Shared data can produce matching answers with a shared physical error.
+Check local precision, independent seeds, source controls, and region mapping separately.
+A depth-mapping check tests tally bookkeeping in continuous geometry. It does not establish thermal-mesh convergence.
+A complete activation calculation also needs product branches, daughter paths, depletion, initial inventory, and deposited decay energy.
+Reaction counts alone do not establish delayed heat or target operating limits.
+Measured source and material evidence remain necessary for device validation.
+
+</details>
+
+Integrate reaction density over material volume to obtain total event rate R.
+For a unit-conversion exercise only, assume two million events/s, one radioactive product per event, and saturated activity.
+If each decay deposits 1 MeV, the power is about 0.320 microW.
+This hypothetical coefficient is not the target decay power or a physical upper bound.
+Initial tritium activity and other product paths can change the account.
+The response study retains separate rates and conservative errors for each material and seed.
+Use their absolute energy significance to select the next investigation.
+
 Complete the target task in the [independent study submission](requirements/studies/MARATHON-SUBMISSION.md).
 Keep predictions, calculations, revised interpretation, and reviewer feedback as separate records.
 No actual learner assessment or independent human review has yet occurred.
