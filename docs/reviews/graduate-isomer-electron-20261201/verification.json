@@ -1,0 +1,34 @@
+{
+  "status": "FINAL_CHECKS_PENDING",
+  "qualified": false,
+  "appIntegrationAllowed": false,
+  "implementationCommits": [
+    "a4937844"
+  ],
+  "checks": [
+    {
+      "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=scientific/reactor-engineering:scripts/salamander /Users/noahs/Developer/salamander-env/envs/moose/bin/python -m unittest test_added_heating test_isomer_electron test_current_inventory test_current_inventory_carbon test_current_decay_photons test_current_delay_thermal -v",
+      "result": "PASS",
+      "exitCode": 0,
+      "tests": 27,
+      "log": "/tmp/isomer-electron-final-python.log",
+      "logSHA256": "c2bd29ae04b9003da26548e51d93f2df03ffaec0b06e3b587b9b6740571cbde7"
+    },
+    {
+      "command": "node --import tsx --test tests/isomer-beta-lesson.test.ts tests/process-studies-lesson.test.ts tests/decision-study-lesson.test.ts",
+      "result": "PASS",
+      "exitCode": 0,
+      "tests": 11,
+      "log": "/tmp/isomer-electron-final-lessons.log",
+      "logSHA256": "b02ee753f496542332def20e5a114cc11e56530e1bbfc820073cca4541cc4da4"
+    },
+    {
+      "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /Users/noahs/Developer/salamander-env/envs/moose/bin/python scientific/reactor-engineering/audit_isomer_electron.py output/isomer-electron-audit-final-20261201",
+      "result": "PASS",
+      "exitCode": 0,
+      "tests": null,
+      "log": "/tmp/isomer-electron-audit-final.log",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

@@ -52,6 +52,7 @@ export const numberedTutorials = [
   {id:'coolant',heading:'How does heat reach the coolant?',actions:[]},
   {id:'limits',heading:'What does this source tell us about a power plant?',actions:[]},
   {id:'operating-study',heading:'Which target uncertainty controls the operating conclusion?',actions:[]},
+  {id:'test-missing-states-and-charged-decay-heat',heading:'Test missing states and charged decay heat',actions:[]},
  ]},
 ] as const satisfies readonly {number:string;title:string;topics:readonly GuideTopic[]}[];
 /** Additional actions for the numbered tutorials. */

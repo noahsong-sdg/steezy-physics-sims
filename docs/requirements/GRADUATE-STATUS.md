@@ -1,6 +1,6 @@
 # Graduate project status and evidence record
 
-**Date:** 30 November 2026, Pacific time.\
+**Date:** 1 December 2026, Pacific time.\
 **Status:** Baseline recorded; graduate-project acceptance remains open.
 
 Use [the requirements](GRADUATE-PROJECT.md) as the acceptance definition.
@@ -9,6 +9,18 @@ No study has received a complete graduate-requirement review.
 The table therefore keeps each common requirement open, including requirements with useful existing evidence.
 
 ## Current study priority
+
+The [isomer and charged-decay study](../reviews/graduate-isomer-electron-20261201/README.md) corrects a missing-evaluation coverage error.
+Empty reaction lists hid missing neutron data. The earlier listed-channel gate is not a complete-state coverage result.
+All eight expanded isomer cases finish. Their known-decay heating sensitivities remain conditional on suppressed missing neutron channels.
+The steel event bound fails the 1e-9 criterion even with an assumed one-barn cap.
+All twelve tritium stopping hypotheses pass quadrature checks for both backings.
+The nominal model deposits about 12.86 µW of 25.02 µW emitted tritium power in the target.
+The result uses the actual low-density scenario film and a LiH stopping proxy, not measured solid LiT properties.
+The fixed-operator concentrated temperature sensitivity changes by about 0.1381% for steel and remains near 1e-5 K.
+This is linear scaling of the retained converged response, not a fresh thermal solve or physical acceptance.
+Tutorial 7 now tests missing-state coverage, deposition, and the difference between numerical and physical evidence.
+Missing neutron data, scattering, non-tritium charged transport, shutdown-dose measurements, and human assessment remain open.
 
 The [process decision follow-up](../reviews/graduate-study-completion-20261130/README.md) connects product to charge-replacement, slip, and boundary-energy accounts.
 All 36 separator rows and twelve final product comparisons pass their declared numerical checks.

@@ -1146,9 +1146,9 @@ Investigate the controls before accepting an operating conclusion:
 <summary>Check the current-target assessment criteria</summary>
 
 A complete answer distinguishes numerical precision, data selection, product-path support, deposited energy, and physical validation.
-It explains why the steel unsupported-path bound of 8.81e-10 passes a 1e-9 criterion but leaves little margin.
+It explains why the earlier listed-channel bound of 8.81e-10 does not cover states with empty reaction lists.
 It does not treat five-standard-error rate allowances as a simultaneous confidence interval.
-It identifies same-isotope inelastic-isomer production, charged ranges, and measured target properties as unresolved limits.
+It distinguishes the new same-isotope inelastic-isomer production sensitivity from complete neutron data and measured target properties.
 It restricts temperature superposition to the same fixed thermal operator.
 Support each conclusion with a result, equation, or published source from the report.
 
@@ -1157,3 +1157,110 @@ Support each conclusion with a result, equation, or published source from the re
 Complete the target task in the [independent study submission](requirements/studies/MARATHON-SUBMISSION.md).
 Keep predictions, calculations, revised interpretation, and reviewer feedback as separate records.
 No actual learner assessment or independent human review has yet occurred.
+
+
+<a id="isomer-beta-evidence"></a>
+## Test missing states and charged decay heat
+
+Read the [isomer and electron report](reviews/graduate-isomer-electron-20261201/README.md).
+The new study corrects the earlier coverage interpretation and follows tritium beta energy across the film boundary.
+It includes both target backings, both neutron seeds, and both product-energy grids.
+It does not establish complete activation or validate target materials.
+
+A metastable state is an excited nucleus with a finite lifetime before decay.
+An empty reaction list does not establish zero neutron reactivity.
+Check whether an evaluated neutron file exists, even when the decay chain lists no reactions.
+The new test adds full total-inelastic production to every retained same-isotope metastable alternative.
+This overcounts competing states. It tests sensitivity without inventing branching fractions.
+
+Predict first: a populated isomer has decay data but no neutron evaluation.
+Does a short half-life alone prove that missing neutron reactions have no effect?
+
+<details>
+<summary>Check the missing-isomer answer</summary>
+
+No. Compare decay and neutron-interaction rates using the local neutron flux.
+Without neutron data, state a cross-section assumption and keep the result conditional.
+The expanded first-entry check reaches one for both backings. That is a bound, not a measured probability.
+The separate missing-interaction test can be much smaller because the state has little time to react.
+A one-barn assumption passes the copper criterion but fails the steel criterion.
+Neither result proves that one barn bounds all missing evaluations.
+
+</details>
+
+For an initially empty state, let Fmax bound its feed rate, lambda be its decay constant, and T be irradiation time.
+Positive production gives these bounds:
+
+```math-static
+N(t)\leq\min\left(\frac{F_{\max}}{\lambda},tF_{\max}\right),\qquad
+\int_0^T N(t)\,dt\leq T\min\left(\frac{F_{\max}}{\lambda},TF_{\max}\right).
+```
+
+The first term bounds steady-state population. The second bounds finite accumulation.
+For a long-lived product, using the steady-state term alone can greatly overestimate its residence during a short irradiation.
+Multiply atom-time by neutron flux and an assumed total cross section to bound the first missing interaction.
+Keep the separate entry bound for states without usable decay data.
+Do not call this calculation a complete activation model.
+
+A beta electron can cross the film before it stops.
+Let S(E) be stopping power in energy per path length. Define continuous-slowing-down range R(E):
+
+```math-static
+R(E)=\int_0^E\frac{dE'}{S(E')},\qquad
+E_{\rm after}=R^{-1}\!\left(\max[0,R(E_{\rm before})-\ell]\right).
+```
+
+Use a separate stopping curve after each material boundary.
+Energy lost along a path enters its layer's deposition account. Remaining energy leaves the layer.
+This straight-path approximation excludes electron scattering and bremsstrahlung relocation.
+The published [NIST method](https://pml.nist.gov/PhysRefData/Star/Text/method.html) defines stopping power and range.
+The report records the pinned Geant4 ESTAR table source and its material assumptions.
+
+```math-static
+P_{\beta,\rm emitted}=P_{\rm film}+P_{\rm backing}+P_{\rm target\ escape}.
+```
+
+The nominal case emits 25.0195 microW from tritium.
+It deposits 0.6949 microW in the film and 12.1623 microW in the backing.
+About 12.1623 microW leaves the target. Both backings stop the transmitted electrons in this model.
+These values do not include non-tritium charged transport.
+The actual film density is 0.0166586 g/cm³. It is not an established solid LiT density.
+The LiH proxy and isotope-mass correction remain physical assumptions.
+
+Calculate first: divide target deposition by emitted power. Then explain why a closed energy account does not validate the stopping model.
+
+<details>
+<summary>Check the beta-deposition answer</summary>
+
+Target deposition is about 12.8572 microW, or 51.39% of tritium emission.
+The film receives about 2.78% of emission; the backing receives about 48.61%.
+Energy conservation checks the calculation. It does not establish the material density, electron scattering, or stopping data.
+The largest final quadrature difference is 0.003722 in an energy fraction, below the declared 0.005 criterion.
+This does not bound systematic material or transport errors.
+The result is a layer-total account, not a resolved recipient-depth heat field.
+
+</details>
+
+Investigate before making an operating claim:
+
+1. Compare the one-barn, 1000-barn, and one-million-barn event bounds for each backing.
+2. Identify the missing steel states with the largest atom-time terms. Explain why tungsten alone is not the full problem.
+3. Compare both sub-1-keV extrapolations and all three stopping scales. Keep assumed sensitivities separate from confidence intervals.
+4. Explain why changing film density requires another deposition calculation.
+5. Check the fixed-operator temperature scaling. Explain why adding tritium beta power again would count energy twice.
+6. State which original data are needed for a shutdown-dose experiment comparison.
+
+<details>
+<summary>Check the isomer and beta assessment criteria</summary>
+
+A complete answer derives the finite-exposure population bound and the range-to-energy conversion with consistent units.
+It distinguishes library membership from a listed reaction channel.
+It retains Hf182_m1, Ta182_m2, and Tc100 among the important missing steel terms.
+It explains why a converged, energy-conserving calculation can still have incorrect material physics.
+It restricts temperature scaling to the same fixed linear operator and source shape.
+It does not add resolved beta deposition to an envelope that already includes full recoverable emission.
+It requires original irradiation history, impurities, geometry, detector response, and measurements before claiming shutdown-dose validation.
+It states that physical qualification and app admission remain false.
+Support each claim with the report's retained evidence or a published primary source.
+
+</details>

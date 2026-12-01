@@ -5,6 +5,14 @@ Scope: both target backings, the retained beam source, ten seconds of irradiatio
 These are numerical scenario results. They do not validate Marathon hardware.
 Physical qualification and live solver admission remain false.
 
+## Coverage correction, 1 December 2026
+
+The [isomer and electron follow-up](../graduate-isomer-electron-20261201/README.md) supersedes the coverage interpretation below.
+The earlier gate checked listed reaction channels. It did not detect missing neutron evaluations for states with empty reaction lists.
+Thus the reported gate pass does not cover every missing neutron state.
+The new library-membership check and expanded same-isotope production test retain this limit explicitly.
+The original numerical results and receipts remain unchanged.
+
 ## Source and reaction controls
 
 The old inventory used a different geometry. Its atom counts and heat cannot transfer to the current disk.

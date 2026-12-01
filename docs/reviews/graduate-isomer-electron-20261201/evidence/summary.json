@@ -1,0 +1,2033 @@
+{
+  "status": "CONDITIONAL_NUMERICAL_STUDY",
+  "qualified": false,
+  "appIntegrationAllowed": false,
+  "isomers": [
+    {
+      "backing": "copper",
+      "seed": 707,
+      "energyRefinement": 1,
+      "qualified": false,
+      "appIntegrationAllowed": false,
+      "firstStateArrivalProbabilityUpper": 1.0,
+      "conditionalDecayOnlyEmissionUpperW": 0.00011766515650746976,
+      "firstMissingInteractionUpperPerBarn": 3.25865781892618e-11,
+      "capForOneBillionthEventBarn": 30.687480996845093,
+      "conditionalEventCaps": [
+        {
+          "totalCrossSectionCapBarn": 1.0,
+          "probabilityUpper": 3.258657925408361e-11
+        },
+        {
+          "totalCrossSectionCapBarn": 1000.0,
+          "probabilityUpper": 3.258657819032662e-08
+        },
+        {
+          "totalCrossSectionCapBarn": 1000000.0,
+          "probabilityUpper": 3.258657818926287e-05
+        }
+      ],
+      "unresolvedDecayEntryUpperAtoms": 1.0648218108946125e-18,
+      "scope": "Overcounted same-isotope production; known decays active. Missing neutron channels use zero only in the named sensitivity. Event bounds require an assumed total cross-section cap. Not complete activation or measured data.",
+      "largestMissingAtomTimeStates": [
+        [
+          "He6",
+          2391.6244690619733
+        ],
+        [
+          "Li8",
+          1.5024572858854994
+        ],
+        [
+          "Co64",
+          6.188089206121702e-08
+        ],
+        [
+          "Fe63",
+          9.325367052504956e-12
+        ],
+        [
+          "Mn60",
+          2.2916068136749038e-12
+        ],
+        [
+          "Mn60_m1",
+          5.248232215953695e-13
+        ],
+        [
+          "Cu60",
+          2.8361301470085273e-19
+        ],
+        [
+          "Zn62",
+          5.728360053480274e-20
+        ],
+        [
+          "Mn61",
+          3.5139716102115835e-23
+        ],
+        [
+          "Ni67",
+          8.195302239259136e-24
+        ],
+        [
+          "Cu68",
+          2.8809433644744783e-24
+        ],
+        [
+          "Cu68_m1",
+          1.5657300893883038e-24
+        ]
+      ],
+      "controlledParents": 194,
+      "controlledMetastableStates": 214
+    },
+    {
+      "backing": "copper",
+      "seed": 707,
+      "energyRefinement": 2,
+      "qualified": false,
+      "appIntegrationAllowed": false,
+      "firstStateArrivalProbabilityUpper": 1.0,
+      "conditionalDecayOnlyEmissionUpperW": 0.00011766515650746976,
+      "firstMissingInteractionUpperPerBarn": 3.2716049826564064e-11,
+      "capForOneBillionthEventBarn": 30.566037285275453,
+      "conditionalEventCaps": [
+        {
+          "totalCrossSectionCapBarn": 1.0,
+          "probabilityUpper": 3.271605100087745e-11
+        },
+        {
+          "totalCrossSectionCapBarn": 1000.0,
+          "probabilityUpper": 3.2716049827738376e-08
+        },
+        {
+          "totalCrossSectionCapBarn": 1000000.0,
+          "probabilityUpper": 3.2716049826565233e-05
+        }
+      ],
+      "unresolvedDecayEntryUpperAtoms": 1.1743133862885936e-18,
+      "scope": "Overcounted same-isotope production; known decays active. Missing neutron channels use zero only in the named sensitivity. Event bounds require an assumed total cross-section cap. Not complete activation or measured data.",
+      "largestMissingAtomTimeStates": [
+        [
+          "He6",
+          2391.6244690619733
+        ],
+        [
+          "Li8",
+          1.5024572858854994
+        ],
+        [
+          "Co64",
+          6.200816438843611e-08
+        ],
+        [
+          "Fe63",
+          9.345535017221348e-12
+        ],
+        [
+          "Mn60",
+          2.296494437727958e-12
+        ],
+        [
+          "Mn60_m1",
+          5.259425840384223e-13
+        ],
+        [
+          "Cu60",
+          2.846892905330645e-19
+        ],
+        [
+          "Zn62",
+          5.749989771882851e-20
+        ],
+        [
+          "Mn61",
+          3.5268171925723374e-23
+        ],
+        [
+          "Ni67",
+          9.283820163242385e-24
+        ],
+        [
+          "Cu68",
+          3.75087792365089e-24
+        ],
+        [
+          "Cu68_m1",
+          2.038520610679832e-24
+        ]
+      ],
+      "controlledParents": 194,
+      "controlledMetastableStates": 214
+    },
+    {
+      "backing": "copper",
+      "seed": 808,
+      "energyRefinement": 1,
+      "qualified": false,
+      "appIntegrationAllowed": false,
+      "firstStateArrivalProbabilityUpper": 1.0,
+      "conditionalDecayOnlyEmissionUpperW": 0.0001173458501284598,
+      "firstMissingInteractionUpperPerBarn": 3.257562825853314e-11,
+      "capForOneBillionthEventBarn": 30.697796248115704,
+      "conditionalEventCaps": [
+        {
+          "totalCrossSectionCapBarn": 1.0,
+          "probabilityUpper": 3.2575629323722686e-11
+        },
+        {
+          "totalCrossSectionCapBarn": 1000.0,
+          "probabilityUpper": 3.257562825959833e-08
+        },
+        {
+          "totalCrossSectionCapBarn": 1000000.0,
+          "probabilityUpper": 3.25756282585342e-05
+        }
+      ],
+      "unresolvedDecayEntryUpperAtoms": 1.0651895459743277e-18,
+      "scope": "Overcounted same-isotope production; known decays active. Missing neutron channels use zero only in the named sensitivity. Event bounds require an assumed total cross-section cap. Not complete activation or measured data.",
+      "largestMissingAtomTimeStates": [
+        [
+          "He6",
+          2393.141619510099
+        ],
+        [
+          "Li8",
+          1.485569496920489
+        ],
+        [
+          "Co64",
+          6.159284014840366e-08
+        ],
+        [
+          "Fe63",
+          9.28556596098505e-12
+        ],
+        [
+          "Mn60",
+          2.2820157204171564e-12
+        ],
+        [
+          "Mn60_m1",
+          5.226266718067608e-13
+        ],
+        [
+          "Cu60",
+          2.814895714479936e-19
+        ],
+        [
+          "Zn62",
+          5.683473372657133e-20
+        ],
+        [
+          "Mn61",
+          3.4866807796576487e-23
+        ],
+        [
+          "Ni67",
+          7.779072566701193e-24
+        ],
+        [
+          "Cu68",
+          2.7778308746083633e-24
+        ],
+        [
+          "Cu68_m1",
+          1.5096906927219365e-24
+        ]
+      ],
+      "controlledParents": 194,
+      "controlledMetastableStates": 214
+    },
+    {
+      "backing": "copper",
+      "seed": 808,
+      "energyRefinement": 2,
+      "qualified": false,
+      "appIntegrationAllowed": false,
+      "firstStateArrivalProbabilityUpper": 1.0,
+      "conditionalDecayOnlyEmissionUpperW": 0.00011734585012845981,
+      "firstMissingInteractionUpperPerBarn": 3.269783632876488e-11,
+      "capForOneBillionthEventBarn": 30.583063318057985,
+      "conditionalEventCaps": [
+        {
+          "totalCrossSectionCapBarn": 1.0,
+          "probabilityUpper": 3.2697837522652034e-11
+        },
+        {
+          "totalCrossSectionCapBarn": 1000.0,
+          "probabilityUpper": 3.2697836329958766e-08
+        },
+        {
+          "totalCrossSectionCapBarn": 1000000.0,
+          "probabilityUpper": 3.269783632876607e-05
+        }
+      ],
+      "unresolvedDecayEntryUpperAtoms": 1.1938871522835558e-18,
+      "scope": "Overcounted same-isotope production; known decays active. Missing neutron channels use zero only in the named sensitivity. Event bounds require an assumed total cross-section cap. Not complete activation or measured data.",
+      "largestMissingAtomTimeStates": [
+        [
+          "He6",
+          2393.141619510099
+        ],
+        [
+          "Li8",
+          1.485569496920489
+        ],
+        [
+          "Co64",
+          6.173625983521851e-08
+        ],
+        [
+          "Fe63",
+          9.308142154043433e-12
+        ],
+        [
+          "Mn60",
+          2.2875045613160088e-12
+        ],
+        [
+          "Mn60_m1",
+          5.238837247820663e-13
+        ],
+        [
+          "Cu60",
+          2.826870768198928e-19
+        ],
+        [
+          "Zn62",
+          5.707514248676461e-20
+        ],
+        [
+          "Mn61",
+          3.501068040150183e-23
+        ],
+        [
+          "Ni67",
+          8.61296052134187e-24
+        ],
+        [
+          "Cu68",
+          3.4804402456167974e-24
+        ],
+        [
+          "Cu68_m1",
+          1.8915436117482594e-24
+        ]
+      ],
+      "controlledParents": 194,
+      "controlledMetastableStates": 214
+    },
+    {
+      "backing": "stainless316",
+      "seed": 707,
+      "energyRefinement": 1,
+      "qualified": false,
+      "appIntegrationAllowed": false,
+      "firstStateArrivalProbabilityUpper": 1.0,
+      "conditionalDecayOnlyEmissionUpperW": 5.997060078362906e-05,
+      "firstMissingInteractionUpperPerBarn": 3.883990360283733e-08,
+      "capForOneBillionthEventBarn": 0.025503945910816048,
+      "conditionalEventCaps": [
+        {
+          "totalCrossSectionCapBarn": 1.0,
+          "probabilityUpper": 3.884933280216926e-08
+        },
+        {
+          "totalCrossSectionCapBarn": 1000.0,
+          "probabilityUpper": 3.883991303203666e-05
+        },
+        {
+          "totalCrossSectionCapBarn": 1000000.0,
+          "probabilityUpper": 0.038839903612266524
+        }
+      ],
+      "unresolvedDecayEntryUpperAtoms": 9.42919933192764e-12,
+      "scope": "Overcounted same-isotope production; known decays active. Missing neutron channels use zero only in the named sensitivity. Event bounds require an assumed total cross-section cap. Not complete activation or measured data.",
+      "largestMissingAtomTimeStates": [
+        [
+          "Hf182_m1",
+          4357431.155451106
+        ],
+        [
+          "Ta182_m2",
+          3478467.0353299575
+        ],
+        [
+          "Tc100",
+          2688277.8341986467
+        ],
+        [
+          "Zr90_m1",
+          49597.07788285917
+        ],
+        [
+          "Co64",
+          9282.292216575137
+        ],
+        [
+          "Sc45_m1",
+          2762.423670059309
+        ],
+        [
+          "He6",
+          2388.346485706803
+        ],
+        [
+          "W186_m1",
+          1433.4469310088473
+        ],
+        [
+          "B12",
+          432.59977713199163
+        ],
+        [
+          "Lu176_m1",
+          214.94464977996842
+        ],
+        [
+          "Lu178_m1",
+          190.13072293815296
+        ],
+        [
+          "Sc50_m1",
+          136.66634679912383
+        ]
+      ],
+      "controlledParents": 194,
+      "controlledMetastableStates": 214
+    },
+    {
+      "backing": "stainless316",
+      "seed": 707,
+      "energyRefinement": 2,
+      "qualified": false,
+      "appIntegrationAllowed": false,
+      "firstStateArrivalProbabilityUpper": 1.0,
+      "conditionalDecayOnlyEmissionUpperW": 5.997907503998911e-05,
+      "firstMissingInteractionUpperPerBarn": 4.0229425621264013e-08,
+      "capForOneBillionthEventBarn": 0.024622129448475315,
+      "conditionalEventCaps": [
+        {
+          "totalCrossSectionCapBarn": 1.0,
+          "probabilityUpper": 4.023889149597944e-08
+        },
+        {
+          "totalCrossSectionCapBarn": 1000.0,
+          "probabilityUpper": 4.0229435087138725e-05
+        },
+        {
+          "totalCrossSectionCapBarn": 1000000.0,
+          "probabilityUpper": 0.040229425630729884
+        }
+      ],
+      "unresolvedDecayEntryUpperAtoms": 9.465874715428084e-12,
+      "scope": "Overcounted same-isotope production; known decays active. Missing neutron channels use zero only in the named sensitivity. Event bounds require an assumed total cross-section cap. Not complete activation or measured data.",
+      "largestMissingAtomTimeStates": [
+        [
+          "Hf182_m1",
+          4546936.792802908
+        ],
+        [
+          "Ta182_m2",
+          3638455.7675163266
+        ],
+        [
+          "Tc100",
+          2700004.4140583267
+        ],
+        [
+          "Zr90_m1",
+          49597.077882873054
+        ],
+        [
+          "Co64",
+          9282.292216575137
+        ],
+        [
+          "Sc45_m1",
+          2762.4236700601286
+        ],
+        [
+          "He6",
+          2388.346485706803
+        ],
+        [
+          "W186_m1",
+          1506.6126557776502
+        ],
+        [
+          "B12",
+          435.45010295174984
+        ],
+        [
+          "Lu176_m1",
+          215.799910858506
+        ],
+        [
+          "Lu178_m1",
+          190.88299442766984
+        ],
+        [
+          "Sc50_m1",
+          136.66634679912588
+        ]
+      ],
+      "controlledParents": 194,
+      "controlledMetastableStates": 214
+    },
+    {
+      "backing": "stainless316",
+      "seed": 808,
+      "energyRefinement": 1,
+      "qualified": false,
+      "appIntegrationAllowed": false,
+      "firstStateArrivalProbabilityUpper": 1.0,
+      "conditionalDecayOnlyEmissionUpperW": 6.00512335602395e-05,
+      "firstMissingInteractionUpperPerBarn": 3.891098793009829e-08,
+      "capForOneBillionthEventBarn": 0.025456909887761153,
+      "conditionalEventCaps": [
+        {
+          "totalCrossSectionCapBarn": 1.0,
+          "probabilityUpper": 3.8920434416718015e-08
+        },
+        {
+          "totalCrossSectionCapBarn": 1000.0,
+          "probabilityUpper": 3.891099737658491e-05
+        },
+        {
+          "totalCrossSectionCapBarn": 1000000.0,
+          "probabilityUpper": 0.038910987939544776
+        }
+      ],
+      "unresolvedDecayEntryUpperAtoms": 9.446486619726168e-12,
+      "scope": "Overcounted same-isotope production; known decays active. Missing neutron channels use zero only in the named sensitivity. Event bounds require an assumed total cross-section cap. Not complete activation or measured data.",
+      "largestMissingAtomTimeStates": [
+        [
+          "Hf182_m1",
+          4394365.227466097
+        ],
+        [
+          "Ta182_m2",
+          3507343.478043959
+        ],
+        [
+          "Tc100",
+          2694822.052424543
+        ],
+        [
+          "Zr90_m1",
+          49703.3562351806
+        ],
+        [
+          "Co64",
+          9298.909054476495
+        ],
+        [
+          "Sc45_m1",
+          2767.2287090482896
+        ],
+        [
+          "He6",
+          2394.239772977179
+        ],
+        [
+          "W186_m1",
+          1448.785830734571
+        ],
+        [
+          "B12",
+          433.110689035945
+        ],
+        [
+          "Lu176_m1",
+          215.40448171359702
+        ],
+        [
+          "Lu178_m1",
+          190.47696891220662
+        ],
+        [
+          "Sc50_m1",
+          136.92625740170539
+        ]
+      ],
+      "controlledParents": 194,
+      "controlledMetastableStates": 214
+    },
+    {
+      "backing": "stainless316",
+      "seed": 808,
+      "energyRefinement": 2,
+      "qualified": false,
+      "appIntegrationAllowed": false,
+      "firstStateArrivalProbabilityUpper": 1.0,
+      "conditionalDecayOnlyEmissionUpperW": 6.005972461083632e-05,
+      "firstMissingInteractionUpperPerBarn": 4.028989294533568e-08,
+      "capForOneBillionthEventBarn": 0.024584712917626664,
+      "conditionalEventCaps": [
+        {
+          "totalCrossSectionCapBarn": 1.0,
+          "probabilityUpper": 4.0299377493792686e-08
+        },
+        {
+          "totalCrossSectionCapBarn": 1000.0,
+          "probabilityUpper": 4.028990242988413e-05
+        },
+        {
+          "totalCrossSectionCapBarn": 1000000.0,
+          "probabilityUpper": 0.040289892954820224
+        }
+      ],
+      "unresolvedDecayEntryUpperAtoms": 9.48454845701074e-12,
+      "scope": "Overcounted same-isotope production; known decays active. Missing neutron channels use zero only in the named sensitivity. Event bounds require an assumed total cross-section cap. Not complete activation or measured data.",
+      "largestMissingAtomTimeStates": [
+        [
+          "Hf182_m1",
+          4583840.316634173
+        ],
+        [
+          "Ta182_m2",
+          3667759.119649849
+        ],
+        [
+          "Tc100",
+          2706717.9226611643
+        ],
+        [
+          "Zr90_m1",
+          49703.356235194944
+        ],
+        [
+          "Co64",
+          9298.909054476495
+        ],
+        [
+          "Sc45_m1",
+          2767.228709049129
+        ],
+        [
+          "He6",
+          2394.239772977179
+        ],
+        [
+          "W186_m1",
+          1521.8922273929086
+        ],
+        [
+          "B12",
+          436.1214824131326
+        ],
+        [
+          "Lu176_m1",
+          216.2806258267515
+        ],
+        [
+          "Lu178_m1",
+          191.25877121653076
+        ],
+        [
+          "Sc50_m1",
+          136.92625740170755
+        ]
+      ],
+      "controlledParents": 194,
+      "controlledMetastableStates": 214
+    }
+  ],
+  "betas": [
+    {
+      "backing": "copper",
+      "endpointEV": 18590.0,
+      "evaluatedMeanEV": 5690.0,
+      "shapeMeanEV": 5695.602872318856,
+      "relativeMeanDifference": 0.0009846875780061826,
+      "subKeVEnergyFraction": 0.0075633156705059,
+      "targetRadiusCM": 7.000000000000001,
+      "stoppingSource": {
+        "url": "https://raw.githubusercontent.com/Geant4/geant4/f3d5293d384757b8a228a099898b2b87cfa4023c/source/processes/electromagnetic/standard/src/G4ESTARStopping.cc",
+        "revision": "f3d5293d384757b8a228a099898b2b87cfa4023c",
+        "sha256": "e57876c89033123ffacafbef7ede41eaf9e7e16565fe17fce8a38f2ee06ac5bd"
+      },
+      "scope": "Straight-path isotropic electron CSDA in two planar layers. LiH-to-LiT proxy. No multiple scattering, backscatter, bremsstrahlung relocation, radial-edge transport, or non-tritium charged transport. Not measured device validation.",
+      "cases": [
+        {
+          "lowEnergy": "sqrt",
+          "stoppingScale": 0.5,
+          "materials": {
+            "film": {
+              "proxy": "LiH electronic structure; explicit isotope-mass correction",
+              "massCorrection": 0.792354289332543,
+              "densityGCM3": 0.016658615458168068
+            },
+            "backing": {
+              "elementalMassFractions": {
+                "Cu": 0.9999999999999999
+              },
+              "densityGCM3": 8.96
+            }
+          },
+          "maximumRangeCM": 0.11158795425244021,
+          "outerEdgeSourceFractionUpper": 0.03162815281632492,
+          "maximumFractionRefinementDifference": 0.0015816031810344505,
+          "results": [
+            {
+              "seed": 707,
+              "energyRefinement": 1,
+              "timeS": 10.0,
+              "tritiumEmissionW": 2.501954562230729e-05,
+              "filmW": 3.67826644051456e-07,
+              "backingW": 1.2325859489131999e-05,
+              "targetEscapeW": 1.2325859489123852e-05,
+              "remainingRecoverableEmissionW": 8.296784056957946e-07
+            },
+            {
+              "seed": 707,
+              "energyRefinement": 1,
+              "timeS": 15.0,
+              "tritiumEmissionW": 2.5019545399278958e-05,
+              "filmW": 3.6782664077258894e-07,
+              "backingW": 1.2325859379257265e-05,
+              "targetEscapeW": 1.2325859379249122e-05,
+              "remainingRecoverableEmissionW": 8.235153990054145e-07
+            },
+            {
+              "seed": 707,
+              "energyRefinement": 2,
+              "timeS": 10.0,
+              "tritiumEmissionW": 2.501954562230729e-05,
+              "filmW": 3.67826644051456e-07,
+              "backingW": 1.2325859489131999e-05,
+              "targetEscapeW": 1.2325859489123852e-05,
+              "remainingRecoverableEmissionW": 8.296784056957946e-07
+            },
+            {
+              "seed": 707,
+              "energyRefinement": 2,
+              "timeS": 15.0,
+              "tritiumEmissionW": 2.5019545399278958e-05,
+              "filmW": 3.6782664077258894e-07,
+              "backingW": 1.2325859379257265e-05,
+              "targetEscapeW": 1.2325859379249122e-05,
+              "remainingRecoverableEmissionW": 8.235153990054145e-07
+            },
+            {
+              "seed": 808,
+              "energyRefinement": 1,
+              "timeS": 10.0,
+              "tritiumEmissionW": 2.501954562230729e-05,
+              "filmW": 3.67826644051456e-07,
+              "backingW": 1.2325859489131999e-05,
+              "targetEscapeW": 1.2325859489123852e-05,
+              "remainingRecoverableEmissionW": 8.270632049759421e-07
+            },
+            {
+              "seed": 808,
+              "energyRefinement": 1,
+              "timeS": 15.0,
+              "tritiumEmissionW": 2.5019545399278954e-05,
+              "filmW": 3.6782664077258894e-07,
+              "backingW": 1.2325859379257265e-05,
+              "targetEscapeW": 1.232585937924912e-05,
+              "remainingRecoverableEmissionW": 8.209197444866218e-07
+            },
+            {
+              "seed": 808,
+              "energyRefinement": 2,
+              "timeS": 10.0,
+              "tritiumEmissionW": 2.501954562230729e-05,
+              "filmW": 3.67826644051456e-07,
+              "backingW": 1.2325859489131999e-05,
+              "targetEscapeW": 1.2325859489123852e-05,
+              "remainingRecoverableEmissionW": 8.270632049759421e-07
+            },
+            {
+              "seed": 808,
+              "energyRefinement": 2,
+              "timeS": 15.0,
+              "tritiumEmissionW": 2.5019545399278954e-05,
+              "filmW": 3.6782664077258894e-07,
+              "backingW": 1.2325859379257265e-05,
+              "targetEscapeW": 1.232585937924912e-05,
+              "remainingRecoverableEmissionW": 8.209197444866218e-07
+            }
+          ]
+        },
+        {
+          "lowEnergy": "sqrt",
+          "stoppingScale": 1.0,
+          "materials": {
+            "film": {
+              "proxy": "LiH electronic structure; explicit isotope-mass correction",
+              "massCorrection": 0.792354289332543,
+              "densityGCM3": 0.016658615458168068
+            },
+            "backing": {
+              "elementalMassFractions": {
+                "Cu": 0.9999999999999999
+              },
+              "densityGCM3": 8.96
+            }
+          },
+          "maximumRangeCM": 0.055793977126220105,
+          "outerEdgeSourceFractionUpper": 0.01587760636496982,
+          "maximumFractionRefinementDifference": 0.0025574680292294455,
+          "results": [
+            {
+              "seed": 707,
+              "energyRefinement": 1,
+              "timeS": 10.0,
+              "tritiumEmissionW": 2.501954562230729e-05,
+              "filmW": 6.948898894496837e-07,
+              "backingW": 1.2162327866436274e-05,
+              "targetEscapeW": 1.2162327866421348e-05,
+              "remainingRecoverableEmissionW": 8.296784056957946e-07
+            },
+            {
+              "seed": 707,
+              "energyRefinement": 1,
+              "timeS": 15.0,
+              "tritiumEmissionW": 2.5019545399278958e-05,
+              "filmW": 6.948898832553213e-07,
+              "backingW": 1.2162327758019291e-05,
+              "targetEscapeW": 1.2162327758004361e-05,
+              "remainingRecoverableEmissionW": 8.235153990054145e-07
+            },
+            {
+              "seed": 707,
+              "energyRefinement": 2,
+              "timeS": 10.0,
+              "tritiumEmissionW": 2.501954562230729e-05,
+              "filmW": 6.948898894496837e-07,
+              "backingW": 1.2162327866436274e-05,
+              "targetEscapeW": 1.2162327866421348e-05,
+              "remainingRecoverableEmissionW": 8.296784056957946e-07
+            },
+            {
+              "seed": 707,
+              "energyRefinement": 2,
+              "timeS": 15.0,
+              "tritiumEmissionW": 2.5019545399278958e-05,
+              "filmW": 6.948898832553213e-07,
+              "backingW": 1.2162327758019291e-05,
+              "targetEscapeW": 1.2162327758004361e-05,
+              "remainingRecoverableEmissionW": 8.235153990054145e-07
+            },
+            {
+              "seed": 808,
+              "energyRefinement": 1,
+              "timeS": 10.0,
+              "tritiumEmissionW": 2.501954562230729e-05,
+              "filmW": 6.948898894496837e-07,
+              "backingW": 1.2162327866436274e-05,
+              "targetEscapeW": 1.2162327866421348e-05,
+              "remainingRecoverableEmissionW": 8.270632049759421e-07
+            },
+            {
+              "seed": 808,
+              "energyRefinement": 1,
+              "timeS": 15.0,
+              "tritiumEmissionW": 2.5019545399278954e-05,
+              "filmW": 6.948898832553213e-07,
+              "backingW": 1.2162327758019291e-05,
+              "targetEscapeW": 1.2162327758004361e-05,
+              "remainingRecoverableEmissionW": 8.209197444866218e-07
+            },
+            {
+              "seed": 808,
+              "energyRefinement": 2,
+              "timeS": 10.0,
+              "tritiumEmissionW": 2.501954562230729e-05,
+              "filmW": 6.948898894496837e-07,
+              "backingW": 1.2162327866436274e-05,
+              "targetEscapeW": 1.2162327866421348e-05,
+              "remainingRecoverableEmissionW": 8.270632049759421e-07
+            },
+            {
+              "seed": 808,
+              "energyRefinement": 2,
+              "timeS": 15.0,
+              "tritiumEmissionW": 2.5019545399278954e-05,
+              "filmW": 6.948898832553213e-07,
+              "backingW": 1.2162327758019291e-05,
+              "targetEscapeW": 1.2162327758004361e-05,
+              "remainingRecoverableEmissionW": 8.209197444866218e-07
+            }
+          ]
+        },
+        {
+          "lowEnergy": "sqrt",
+          "stoppingScale": 2.0,
+          "materials": {
+            "film": {
+              "proxy": "LiH electronic structure; explicit isotope-mass correction",
+              "massCorrection": 0.792354289332543,
+              "densityGCM3": 0.016658615458168068
+            },
+            "backing": {
+              "elementalMassFractions": {
+                "Cu": 0.9999999999999999
+              },
+              "densityGCM3": 8.96
+            }
+          },
+          "maximumRangeCM": 0.027896988563110053,
+          "outerEdgeSourceFractionUpper": 0.007954685671686779,
+          "maximumFractionRefinementDifference": 0.0037210253786135114,
+          "results": [
+            {
+              "seed": 707,
+              "energyRefinement": 1,
+              "timeS": 10.0,
+              "tritiumEmissionW": 2.501954562230729e-05,
+              "filmW": 1.2721609045562615e-06,
+              "backingW": 1.1873692358888677e-05,
+              "targetEscapeW": 1.1873692358862368e-05,
+              "remainingRecoverableEmissionW": 8.296784056957946e-07
+            },
+            {
+              "seed": 707,
+              "energyRefinement": 1,
+              "timeS": 15.0,
+              "tritiumEmissionW": 2.5019545399278958e-05,
+              "filmW": 1.2721608932160103e-06,
+              "backingW": 1.1873692253044636e-05,
+              "targetEscapeW": 1.1873692253018329e-05,
+              "remainingRecoverableEmissionW": 8.235153990054145e-07
+            },
+            {
+              "seed": 707,
+              "energyRefinement": 2,
+              "timeS": 10.0,
+              "tritiumEmissionW": 2.501954562230729e-05,
+              "filmW": 1.2721609045562615e-06,
+              "backingW": 1.1873692358888677e-05,
+              "targetEscapeW": 1.1873692358862368e-05,
+              "remainingRecoverableEmissionW": 8.296784056957946e-07
+            },
+            {
+              "seed": 707,
+              "energyRefinement": 2,
+              "timeS": 15.0,
+              "tritiumEmissionW": 2.5019545399278958e-05,
+              "filmW": 1.2721608932160103e-06,
+              "backingW": 1.1873692253044636e-05,
+              "targetEscapeW": 1.1873692253018329e-05,
+              "remainingRecoverableEmissionW": 8.235153990054145e-07
+            },
+            {
+              "seed": 808,
+              "energyRefinement": 1,
+              "timeS": 10.0,
+              "tritiumEmissionW": 2.501954562230729e-05,
+              "filmW": 1.2721609045562615e-06,
+              "backingW": 1.1873692358888677e-05,
+              "targetEscapeW": 1.1873692358862368e-05,
+              "remainingRecoverableEmissionW": 8.270632049759421e-07
+            },
+            {
+              "seed": 808,
+              "energyRefinement": 1,
+              "timeS": 15.0,
+              "tritiumEmissionW": 2.5019545399278954e-05,
+              "filmW": 1.2721608932160103e-06,
+              "backingW": 1.1873692253044633e-05,
+              "targetEscapeW": 1.1873692253018327e-05,
+              "remainingRecoverableEmissionW": 8.209197444866218e-07
+            },
+            {
+              "seed": 808,
+              "energyRefinement": 2,
+              "timeS": 10.0,
+              "tritiumEmissionW": 2.501954562230729e-05,
+              "filmW": 1.2721609045562615e-06,
+              "backingW": 1.1873692358888677e-05,
+              "targetEscapeW": 1.1873692358862368e-05,
+              "remainingRecoverableEmissionW": 8.270632049759421e-07
+            },
+            {
+              "seed": 808,
+              "energyRefinement": 2,
+              "timeS": 15.0,
+              "tritiumEmissionW": 2.5019545399278954e-05,
+              "filmW": 1.2721608932160103e-06,
+              "backingW": 1.1873692253044633e-05,
+              "targetEscapeW": 1.1873692253018327e-05,
+              "remainingRecoverableEmissionW": 8.209197444866218e-07
+            }
+          ]
+        },
+        {
+          "lowEnergy": "constant",
+          "stoppingScale": 0.5,
+          "materials": {
+            "film": {
+              "proxy": "LiH electronic structure; explicit isotope-mass correction",
+              "massCorrection": 0.792354289332543,
+              "densityGCM3": 0.016658615458168068
+            },
+            "backing": {
+              "elementalMassFractions": {
+                "Cu": 0.9999999999999999
+              },
+              "densityGCM3": 8.96
+            }
+          },
+          "maximumRangeCM": 0.11048277118005106,
+          "outerEdgeSourceFractionUpper": 0.03131739497536923,
+          "maximumFractionRefinementDifference": 0.001565453594504192,
+          "results": [
+            {
+              "seed": 707,
+              "energyRefinement": 1,
+              "timeS": 10.0,
+              "tritiumEmissionW": 2.501954562230729e-05,
+              "filmW": 3.83508330705647e-07,
+              "backingW": 1.2318018645805036e-05,
+              "targetEscapeW": 1.2318018645796627e-05,
+              "remainingRecoverableEmissionW": 8.296784056957946e-07
+            },
+            {
+              "seed": 707,
+              "energyRefinement": 1,
+              "timeS": 15.0,
+              "tritiumEmissionW": 2.5019545399278958e-05,
+              "filmW": 3.8350832728699085e-07,
+              "backingW": 1.2318018536000196e-05,
+              "targetEscapeW": 1.2318018535991784e-05,
+              "remainingRecoverableEmissionW": 8.235153990054145e-07
+            },
+            {
+              "seed": 707,
+              "energyRefinement": 2,
+              "timeS": 10.0,
+              "tritiumEmissionW": 2.501954562230729e-05,
+              "filmW": 3.83508330705647e-07,
+              "backingW": 1.2318018645805036e-05,
+              "targetEscapeW": 1.2318018645796627e-05,
+              "remainingRecoverableEmissionW": 8.296784056957946e-07
+            },
+            {
+              "seed": 707,
+              "energyRefinement": 2,
+              "timeS": 15.0,
+              "tritiumEmissionW": 2.5019545399278958e-05,
+              "filmW": 3.8350832728699085e-07,
+              "backingW": 1.2318018536000196e-05,
+              "targetEscapeW": 1.2318018535991784e-05,
+              "remainingRecoverableEmissionW": 8.235153990054145e-07
+            },
+            {
+              "seed": 808,
+              "energyRefinement": 1,
+              "timeS": 10.0,
+              "tritiumEmissionW": 2.501954562230729e-05,
+              "filmW": 3.8350833070564695e-07,
+              "backingW": 1.2318018645805035e-05,
+              "targetEscapeW": 1.2318018645796627e-05,
+              "remainingRecoverableEmissionW": 8.270632049759421e-07
+            },
+            {
+              "seed": 808,
+              "energyRefinement": 1,
+              "timeS": 15.0,
+              "tritiumEmissionW": 2.5019545399278954e-05,
+              "filmW": 3.8350832728699085e-07,
+              "backingW": 1.2318018536000196e-05,
+              "targetEscapeW": 1.2318018535991784e-05,
+              "remainingRecoverableEmissionW": 8.209197444866218e-07
+            },
+            {
+              "seed": 808,
+              "energyRefinement": 2,
+              "timeS": 10.0,
+              "tritiumEmissionW": 2.501954562230729e-05,
+              "filmW": 3.8350833070564695e-07,
+              "backingW": 1.2318018645805035e-05,
+              "targetEscapeW": 1.2318018645796627e-05,
+              "remainingRecoverableEmissionW": 8.270632049759421e-07
+            },
+            {
+              "seed": 808,
+              "energyRefinement": 2,
+              "timeS": 15.0,
+              "tritiumEmissionW": 2.5019545399278954e-05,
+              "filmW": 3.8350832728699085e-07,
+              "backingW": 1.2318018536000196e-05,
+              "targetEscapeW": 1.2318018535991784e-05,
+              "remainingRecoverableEmissionW": 8.209197444866218e-07
+            }
+          ]
+        },
+        {
+          "lowEnergy": "constant",
+          "stoppingScale": 1.0,
+          "materials": {
+            "film": {
+              "proxy": "LiH electronic structure; explicit isotope-mass correction",
+              "massCorrection": 0.792354289332543,
+              "densityGCM3": 0.016658615458168068
+            },
+            "backing": {
+              "elementalMassFractions": {
+                "Cu": 0.9999999999999999
+              },
+              "densityGCM3": 8.96
+            }
+          },
+          "maximumRangeCM": 0.05524138559002553,
+          "outerEdgeSourceFractionUpper": 0.01572097525670313,
+          "maximumFractionRefinementDifference": 0.0025526370301910163,
+          "results": [
+            {
+              "seed": 707,
+              "energyRefinement": 1,
+              "timeS": 10.0,
+              "tritiumEmissionW": 2.501954562230729e-05,
+              "filmW": 7.186309598900046e-07,
+              "backingW": 1.2150457331216302e-05,
+              "targetEscapeW": 1.2150457331201003e-05,
+              "remainingRecoverableEmissionW": 8.296784056957946e-07
+            },
+            {
+              "seed": 707,
+              "energyRefinement": 1,
+              "timeS": 15.0,
+              "tritiumEmissionW": 2.5019545399278958e-05,
+              "filmW": 7.1863095348401e-07,
+              "backingW": 1.2150457222905132e-05,
+              "targetEscapeW": 1.2150457222889833e-05,
+              "remainingRecoverableEmissionW": 8.235153990054145e-07
+            },
+            {
+              "seed": 707,
+              "energyRefinement": 2,
+              "timeS": 10.0,
+              "tritiumEmissionW": 2.501954562230729e-05,
+              "filmW": 7.186309598900046e-07,
+              "backingW": 1.2150457331216302e-05,
+              "targetEscapeW": 1.2150457331201003e-05,
+              "remainingRecoverableEmissionW": 8.296784056957946e-07
+            },
+            {
+              "seed": 707,
+              "energyRefinement": 2,
+              "timeS": 15.0,
+              "tritiumEmissionW": 2.5019545399278958e-05,
+              "filmW": 7.1863095348401e-07,
+              "backingW": 1.2150457222905132e-05,
+              "targetEscapeW": 1.2150457222889833e-05,
+              "remainingRecoverableEmissionW": 8.235153990054145e-07
+            },
+            {
+              "seed": 808,
+              "energyRefinement": 1,
+              "timeS": 10.0,
+              "tritiumEmissionW": 2.501954562230729e-05,
+              "filmW": 7.186309598900045e-07,
+              "backingW": 1.2150457331216302e-05,
+              "targetEscapeW": 1.2150457331201005e-05,
+              "remainingRecoverableEmissionW": 8.270632049759421e-07
+            },
+            {
+              "seed": 808,
+              "energyRefinement": 1,
+              "timeS": 15.0,
+              "tritiumEmissionW": 2.5019545399278954e-05,
+              "filmW": 7.186309534840099e-07,
+              "backingW": 1.2150457222905132e-05,
+              "targetEscapeW": 1.2150457222889833e-05,
+              "remainingRecoverableEmissionW": 8.209197444866218e-07
+            },
+            {
+              "seed": 808,
+              "energyRefinement": 2,
+              "timeS": 10.0,
+              "tritiumEmissionW": 2.501954562230729e-05,
+              "filmW": 7.186309598900045e-07,
+              "backingW": 1.2150457331216302e-05,
+              "targetEscapeW": 1.2150457331201005e-05,
+              "remainingRecoverableEmissionW": 8.270632049759421e-07
+            },
+            {
+              "seed": 808,
+              "energyRefinement": 2,
+              "timeS": 15.0,
+              "tritiumEmissionW": 2.5019545399278954e-05,
+              "filmW": 7.186309534840099e-07,
+              "backingW": 1.2150457222905132e-05,
+              "targetEscapeW": 1.2150457222889833e-05,
+              "remainingRecoverableEmissionW": 8.209197444866218e-07
+            }
+          ]
+        },
+        {
+          "lowEnergy": "constant",
+          "stoppingScale": 2.0,
+          "materials": {
+            "film": {
+              "proxy": "LiH electronic structure; explicit isotope-mass correction",
+              "massCorrection": 0.792354289332543,
+              "densityGCM3": 0.016658615458168068
+            },
+            "backing": {
+              "elementalMassFractions": {
+                "Cu": 0.9999999999999999
+              },
+              "densityGCM3": 8.96
+            }
+          },
+          "maximumRangeCM": 0.027620692795012766,
+          "outerEdgeSourceFractionUpper": 0.007876057070606124,
+          "maximumFractionRefinementDifference": 0.003714936301150537,
+          "results": [
+            {
+              "seed": 707,
+              "energyRefinement": 1,
+              "timeS": 10.0,
+              "tritiumEmissionW": 2.501954562230729e-05,
+              "filmW": 1.305371333900456e-06,
+              "backingW": 1.1857087144216805e-05,
+              "targetEscapeW": 1.185708714419005e-05,
+              "remainingRecoverableEmissionW": 8.296784056957946e-07
+            },
+            {
+              "seed": 707,
+              "energyRefinement": 1,
+              "timeS": 15.0,
+              "tritiumEmissionW": 2.5019545399278958e-05,
+              "filmW": 1.3053713222641616e-06,
+              "backingW": 1.1857087038520781e-05,
+              "targetEscapeW": 1.185708703849403e-05,
+              "remainingRecoverableEmissionW": 8.235153990054145e-07
+            },
+            {
+              "seed": 707,
+              "energyRefinement": 2,
+              "timeS": 10.0,
+              "tritiumEmissionW": 2.501954562230729e-05,
+              "filmW": 1.305371333900456e-06,
+              "backingW": 1.1857087144216805e-05,
+              "targetEscapeW": 1.185708714419005e-05,
+              "remainingRecoverableEmissionW": 8.296784056957946e-07
+            },
+            {
+              "seed": 707,
+              "energyRefinement": 2,
+              "timeS": 15.0,
+              "tritiumEmissionW": 2.5019545399278958e-05,
+              "filmW": 1.3053713222641616e-06,
+              "backingW": 1.1857087038520781e-05,
+              "targetEscapeW": 1.185708703849403e-05,
+              "remainingRecoverableEmissionW": 8.235153990054145e-07
+            },
+            {
+              "seed": 808,
+              "energyRefinement": 1,
+              "timeS": 10.0,
+              "tritiumEmissionW": 2.501954562230729e-05,
+              "filmW": 1.3053713339004559e-06,
+              "backingW": 1.1857087144216803e-05,
+              "targetEscapeW": 1.185708714419005e-05,
+              "remainingRecoverableEmissionW": 8.270632049759421e-07
+            },
+            {
+              "seed": 808,
+              "energyRefinement": 1,
+              "timeS": 15.0,
+              "tritiumEmissionW": 2.5019545399278954e-05,
+              "filmW": 1.3053713222641616e-06,
+              "backingW": 1.1857087038520781e-05,
+              "targetEscapeW": 1.1857087038494029e-05,
+              "remainingRecoverableEmissionW": 8.209197444866218e-07
+            },
+            {
+              "seed": 808,
+              "energyRefinement": 2,
+              "timeS": 10.0,
+              "tritiumEmissionW": 2.501954562230729e-05,
+              "filmW": 1.3053713339004559e-06,
+              "backingW": 1.1857087144216803e-05,
+              "targetEscapeW": 1.185708714419005e-05,
+              "remainingRecoverableEmissionW": 8.270632049759421e-07
+            },
+            {
+              "seed": 808,
+              "energyRefinement": 2,
+              "timeS": 15.0,
+              "tritiumEmissionW": 2.5019545399278954e-05,
+              "filmW": 1.3053713222641616e-06,
+              "backingW": 1.1857087038520781e-05,
+              "targetEscapeW": 1.1857087038494029e-05,
+              "remainingRecoverableEmissionW": 8.209197444866218e-07
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "backing": "stainless316",
+      "endpointEV": 18590.0,
+      "evaluatedMeanEV": 5690.0,
+      "shapeMeanEV": 5695.602872318856,
+      "relativeMeanDifference": 0.0009846875780061826,
+      "subKeVEnergyFraction": 0.0075633156705059,
+      "targetRadiusCM": 7.000000000000001,
+      "stoppingSource": {
+        "url": "https://raw.githubusercontent.com/Geant4/geant4/f3d5293d384757b8a228a099898b2b87cfa4023c/source/processes/electromagnetic/standard/src/G4ESTARStopping.cc",
+        "revision": "f3d5293d384757b8a228a099898b2b87cfa4023c",
+        "sha256": "e57876c89033123ffacafbef7ede41eaf9e7e16565fe17fce8a38f2ee06ac5bd"
+      },
+      "scope": "Straight-path isotropic electron CSDA in two planar layers. LiH-to-LiT proxy. No multiple scattering, backscatter, bremsstrahlung relocation, radial-edge transport, or non-tritium charged transport. Not measured device validation.",
+      "cases": [
+        {
+          "lowEnergy": "sqrt",
+          "stoppingScale": 0.5,
+          "materials": {
+            "film": {
+              "proxy": "LiH electronic structure; explicit isotope-mass correction",
+              "massCorrection": 0.792354289332543,
+              "densityGCM3": 0.016658615458168068
+            },
+            "backing": {
+              "elementalMassFractions": {
+                "C": 0.00026007099938283153,
+                "Co": 0.002250614417736042,
+                "Cr": 0.1780786154620212,
+                "Cu": 0.002431663844229475,
+                "Fe": 0.6472767065408858,
+                "Mn": 0.01593435007757118,
+                "Mo": 0.021885974871139822,
+                "Nb": 8.202239211304685e-05,
+                "Ni": 0.1247440551270497,
+                "P": 0.0002710740032028744,
+                "Si": 0.0052114227184021245,
+                "Ti": 3.9010649907424726e-05,
+                "V": 0.0007251979790482801,
+                "W": 0.0008092209173104258
+              },
+              "densityGCM3": 8.000000000000004
+            }
+          },
+          "maximumRangeCM": 0.11158795425244021,
+          "outerEdgeSourceFractionUpper": 0.03162815281632492,
+          "maximumFractionRefinementDifference": 0.0015816031810344505,
+          "results": [
+            {
+              "seed": 707,
+              "energyRefinement": 1,
+              "timeS": 10.0,
+              "tritiumEmissionW": 2.5019545622307242e-05,
+              "filmW": 3.6782664405145596e-07,
+              "backingW": 1.2325859489131935e-05,
+              "targetEscapeW": 1.2325859489123852e-05,
+              "remainingRecoverableEmissionW": 2.0212920244214356e-07
+            },
+            {
+              "seed": 707,
+              "energyRefinement": 1,
+              "timeS": 15.0,
+              "tritiumEmissionW": 2.501954539927891e-05,
+              "filmW": 3.6782664077258894e-07,
+              "backingW": 1.2325859379257201e-05,
+              "targetEscapeW": 1.2325859379249122e-05,
+              "remainingRecoverableEmissionW": 1.8693897005602316e-07
+            },
+            {
+              "seed": 707,
+              "energyRefinement": 2,
+              "timeS": 10.0,
+              "tritiumEmissionW": 2.5019545622307242e-05,
+              "filmW": 3.6782664405145596e-07,
+              "backingW": 1.2325859489131935e-05,
+              "targetEscapeW": 1.2325859489123852e-05,
+              "remainingRecoverableEmissionW": 2.0213631844243746e-07
+            },
+            {
+              "seed": 707,
+              "energyRefinement": 2,
+              "timeS": 15.0,
+              "tritiumEmissionW": 2.501954539927891e-05,
+              "filmW": 3.6782664077258894e-07,
+              "backingW": 1.2325859379257201e-05,
+              "targetEscapeW": 1.2325859379249122e-05,
+              "remainingRecoverableEmissionW": 1.8693919587136127e-07
+            },
+            {
+              "seed": 808,
+              "energyRefinement": 1,
+              "timeS": 10.0,
+              "tritiumEmissionW": 2.5019545622307242e-05,
+              "filmW": 3.67826644051456e-07,
+              "backingW": 1.2325859489131935e-05,
+              "targetEscapeW": 1.2325859489123852e-05,
+              "remainingRecoverableEmissionW": 2.026227148709595e-07
+            },
+            {
+              "seed": 808,
+              "energyRefinement": 1,
+              "timeS": 15.0,
+              "tritiumEmissionW": 2.501954539927891e-05,
+              "filmW": 3.6782664077258894e-07,
+              "backingW": 1.2325859379257201e-05,
+              "targetEscapeW": 1.2325859379249122e-05,
+              "remainingRecoverableEmissionW": 1.8739594459077393e-07
+            },
+            {
+              "seed": 808,
+              "energyRefinement": 2,
+              "timeS": 10.0,
+              "tritiumEmissionW": 2.5019545622307242e-05,
+              "filmW": 3.67826644051456e-07,
+              "backingW": 1.2325859489131935e-05,
+              "targetEscapeW": 1.2325859489123852e-05,
+              "remainingRecoverableEmissionW": 2.026302672548148e-07
+            },
+            {
+              "seed": 808,
+              "energyRefinement": 2,
+              "timeS": 15.0,
+              "tritiumEmissionW": 2.501954539927891e-05,
+              "filmW": 3.6782664077258894e-07,
+              "backingW": 1.2325859379257201e-05,
+              "targetEscapeW": 1.2325859379249122e-05,
+              "remainingRecoverableEmissionW": 1.8739634441261894e-07
+            }
+          ]
+        },
+        {
+          "lowEnergy": "sqrt",
+          "stoppingScale": 1.0,
+          "materials": {
+            "film": {
+              "proxy": "LiH electronic structure; explicit isotope-mass correction",
+              "massCorrection": 0.792354289332543,
+              "densityGCM3": 0.016658615458168068
+            },
+            "backing": {
+              "elementalMassFractions": {
+                "C": 0.00026007099938283153,
+                "Co": 0.002250614417736042,
+                "Cr": 0.1780786154620212,
+                "Cu": 0.002431663844229475,
+                "Fe": 0.6472767065408858,
+                "Mn": 0.01593435007757118,
+                "Mo": 0.021885974871139822,
+                "Nb": 8.202239211304685e-05,
+                "Ni": 0.1247440551270497,
+                "P": 0.0002710740032028744,
+                "Si": 0.0052114227184021245,
+                "Ti": 3.9010649907424726e-05,
+                "V": 0.0007251979790482801,
+                "W": 0.0008092209173104258
+              },
+              "densityGCM3": 8.000000000000004
+            }
+          },
+          "maximumRangeCM": 0.055793977126220105,
+          "outerEdgeSourceFractionUpper": 0.01587760636496982,
+          "maximumFractionRefinementDifference": 0.0025574680292294455,
+          "results": [
+            {
+              "seed": 707,
+              "energyRefinement": 1,
+              "timeS": 10.0,
+              "tritiumEmissionW": 2.5019545622307242e-05,
+              "filmW": 6.948898894496837e-07,
+              "backingW": 1.216232786643621e-05,
+              "targetEscapeW": 1.2162327866421348e-05,
+              "remainingRecoverableEmissionW": 2.0212920244214356e-07
+            },
+            {
+              "seed": 707,
+              "energyRefinement": 1,
+              "timeS": 15.0,
+              "tritiumEmissionW": 2.501954539927891e-05,
+              "filmW": 6.948898832553213e-07,
+              "backingW": 1.2162327758019226e-05,
+              "targetEscapeW": 1.2162327758004361e-05,
+              "remainingRecoverableEmissionW": 1.8693897005602316e-07
+            },
+            {
+              "seed": 707,
+              "energyRefinement": 2,
+              "timeS": 10.0,
+              "tritiumEmissionW": 2.5019545622307242e-05,
+              "filmW": 6.948898894496837e-07,
+              "backingW": 1.216232786643621e-05,
+              "targetEscapeW": 1.2162327866421348e-05,
+              "remainingRecoverableEmissionW": 2.0213631844243746e-07
+            },
+            {
+              "seed": 707,
+              "energyRefinement": 2,
+              "timeS": 15.0,
+              "tritiumEmissionW": 2.501954539927891e-05,
+              "filmW": 6.948898832553213e-07,
+              "backingW": 1.2162327758019226e-05,
+              "targetEscapeW": 1.2162327758004361e-05,
+              "remainingRecoverableEmissionW": 1.8693919587136127e-07
+            },
+            {
+              "seed": 808,
+              "energyRefinement": 1,
+              "timeS": 10.0,
+              "tritiumEmissionW": 2.5019545622307242e-05,
+              "filmW": 6.948898894496837e-07,
+              "backingW": 1.216232786643621e-05,
+              "targetEscapeW": 1.2162327866421348e-05,
+              "remainingRecoverableEmissionW": 2.026227148709595e-07
+            },
+            {
+              "seed": 808,
+              "energyRefinement": 1,
+              "timeS": 15.0,
+              "tritiumEmissionW": 2.501954539927891e-05,
+              "filmW": 6.948898832553213e-07,
+              "backingW": 1.2162327758019226e-05,
+              "targetEscapeW": 1.2162327758004361e-05,
+              "remainingRecoverableEmissionW": 1.8739594459077393e-07
+            },
+            {
+              "seed": 808,
+              "energyRefinement": 2,
+              "timeS": 10.0,
+              "tritiumEmissionW": 2.5019545622307242e-05,
+              "filmW": 6.948898894496837e-07,
+              "backingW": 1.216232786643621e-05,
+              "targetEscapeW": 1.2162327866421348e-05,
+              "remainingRecoverableEmissionW": 2.026302672548148e-07
+            },
+            {
+              "seed": 808,
+              "energyRefinement": 2,
+              "timeS": 15.0,
+              "tritiumEmissionW": 2.501954539927891e-05,
+              "filmW": 6.948898832553213e-07,
+              "backingW": 1.2162327758019226e-05,
+              "targetEscapeW": 1.2162327758004361e-05,
+              "remainingRecoverableEmissionW": 1.8739634441261894e-07
+            }
+          ]
+        },
+        {
+          "lowEnergy": "sqrt",
+          "stoppingScale": 2.0,
+          "materials": {
+            "film": {
+              "proxy": "LiH electronic structure; explicit isotope-mass correction",
+              "massCorrection": 0.792354289332543,
+              "densityGCM3": 0.016658615458168068
+            },
+            "backing": {
+              "elementalMassFractions": {
+                "C": 0.00026007099938283153,
+                "Co": 0.002250614417736042,
+                "Cr": 0.1780786154620212,
+                "Cu": 0.002431663844229475,
+                "Fe": 0.6472767065408858,
+                "Mn": 0.01593435007757118,
+                "Mo": 0.021885974871139822,
+                "Nb": 8.202239211304685e-05,
+                "Ni": 0.1247440551270497,
+                "P": 0.0002710740032028744,
+                "Si": 0.0052114227184021245,
+                "Ti": 3.9010649907424726e-05,
+                "V": 0.0007251979790482801,
+                "W": 0.0008092209173104258
+              },
+              "densityGCM3": 8.000000000000004
+            }
+          },
+          "maximumRangeCM": 0.027896988563110053,
+          "outerEdgeSourceFractionUpper": 0.007954685671686779,
+          "maximumFractionRefinementDifference": 0.0037210253786135114,
+          "results": [
+            {
+              "seed": 707,
+              "energyRefinement": 1,
+              "timeS": 10.0,
+              "tritiumEmissionW": 2.5019545622307242e-05,
+              "filmW": 1.2721609045562615e-06,
+              "backingW": 1.1873692358888613e-05,
+              "targetEscapeW": 1.1873692358862368e-05,
+              "remainingRecoverableEmissionW": 2.0212920244214356e-07
+            },
+            {
+              "seed": 707,
+              "energyRefinement": 1,
+              "timeS": 15.0,
+              "tritiumEmissionW": 2.501954539927891e-05,
+              "filmW": 1.2721608932160103e-06,
+              "backingW": 1.187369225304457e-05,
+              "targetEscapeW": 1.1873692253018327e-05,
+              "remainingRecoverableEmissionW": 1.8693897005602316e-07
+            },
+            {
+              "seed": 707,
+              "energyRefinement": 2,
+              "timeS": 10.0,
+              "tritiumEmissionW": 2.5019545622307242e-05,
+              "filmW": 1.2721609045562615e-06,
+              "backingW": 1.1873692358888613e-05,
+              "targetEscapeW": 1.1873692358862368e-05,
+              "remainingRecoverableEmissionW": 2.0213631844243746e-07
+            },
+            {
+              "seed": 707,
+              "energyRefinement": 2,
+              "timeS": 15.0,
+              "tritiumEmissionW": 2.501954539927891e-05,
+              "filmW": 1.2721608932160103e-06,
+              "backingW": 1.187369225304457e-05,
+              "targetEscapeW": 1.1873692253018327e-05,
+              "remainingRecoverableEmissionW": 1.8693919587136127e-07
+            },
+            {
+              "seed": 808,
+              "energyRefinement": 1,
+              "timeS": 10.0,
+              "tritiumEmissionW": 2.5019545622307242e-05,
+              "filmW": 1.2721609045562615e-06,
+              "backingW": 1.1873692358888613e-05,
+              "targetEscapeW": 1.1873692358862368e-05,
+              "remainingRecoverableEmissionW": 2.026227148709595e-07
+            },
+            {
+              "seed": 808,
+              "energyRefinement": 1,
+              "timeS": 15.0,
+              "tritiumEmissionW": 2.501954539927891e-05,
+              "filmW": 1.2721608932160103e-06,
+              "backingW": 1.187369225304457e-05,
+              "targetEscapeW": 1.1873692253018327e-05,
+              "remainingRecoverableEmissionW": 1.8739594459077393e-07
+            },
+            {
+              "seed": 808,
+              "energyRefinement": 2,
+              "timeS": 10.0,
+              "tritiumEmissionW": 2.5019545622307242e-05,
+              "filmW": 1.2721609045562615e-06,
+              "backingW": 1.1873692358888613e-05,
+              "targetEscapeW": 1.1873692358862368e-05,
+              "remainingRecoverableEmissionW": 2.026302672548148e-07
+            },
+            {
+              "seed": 808,
+              "energyRefinement": 2,
+              "timeS": 15.0,
+              "tritiumEmissionW": 2.501954539927891e-05,
+              "filmW": 1.2721608932160103e-06,
+              "backingW": 1.187369225304457e-05,
+              "targetEscapeW": 1.1873692253018327e-05,
+              "remainingRecoverableEmissionW": 1.8739634441261894e-07
+            }
+          ]
+        },
+        {
+          "lowEnergy": "constant",
+          "stoppingScale": 0.5,
+          "materials": {
+            "film": {
+              "proxy": "LiH electronic structure; explicit isotope-mass correction",
+              "massCorrection": 0.792354289332543,
+              "densityGCM3": 0.016658615458168068
+            },
+            "backing": {
+              "elementalMassFractions": {
+                "C": 0.00026007099938283153,
+                "Co": 0.002250614417736042,
+                "Cr": 0.1780786154620212,
+                "Cu": 0.002431663844229475,
+                "Fe": 0.6472767065408858,
+                "Mn": 0.01593435007757118,
+                "Mo": 0.021885974871139822,
+                "Nb": 8.202239211304685e-05,
+                "Ni": 0.1247440551270497,
+                "P": 0.0002710740032028744,
+                "Si": 0.0052114227184021245,
+                "Ti": 3.9010649907424726e-05,
+                "V": 0.0007251979790482801,
+                "W": 0.0008092209173104258
+              },
+              "densityGCM3": 8.000000000000004
+            }
+          },
+          "maximumRangeCM": 0.11048277118005106,
+          "outerEdgeSourceFractionUpper": 0.03131739497536923,
+          "maximumFractionRefinementDifference": 0.001565453594504192,
+          "results": [
+            {
+              "seed": 707,
+              "energyRefinement": 1,
+              "timeS": 10.0,
+              "tritiumEmissionW": 2.5019545622307242e-05,
+              "filmW": 3.83508330705647e-07,
+              "backingW": 1.231801864580497e-05,
+              "targetEscapeW": 1.2318018645796627e-05,
+              "remainingRecoverableEmissionW": 2.0212920244214356e-07
+            },
+            {
+              "seed": 707,
+              "energyRefinement": 1,
+              "timeS": 15.0,
+              "tritiumEmissionW": 2.501954539927891e-05,
+              "filmW": 3.8350832728699085e-07,
+              "backingW": 1.2318018536000132e-05,
+              "targetEscapeW": 1.2318018535991784e-05,
+              "remainingRecoverableEmissionW": 1.8693897005602316e-07
+            },
+            {
+              "seed": 707,
+              "energyRefinement": 2,
+              "timeS": 10.0,
+              "tritiumEmissionW": 2.5019545622307242e-05,
+              "filmW": 3.83508330705647e-07,
+              "backingW": 1.231801864580497e-05,
+              "targetEscapeW": 1.2318018645796627e-05,
+              "remainingRecoverableEmissionW": 2.0213631844243746e-07
+            },
+            {
+              "seed": 707,
+              "energyRefinement": 2,
+              "timeS": 15.0,
+              "tritiumEmissionW": 2.501954539927891e-05,
+              "filmW": 3.8350832728699085e-07,
+              "backingW": 1.2318018536000132e-05,
+              "targetEscapeW": 1.2318018535991784e-05,
+              "remainingRecoverableEmissionW": 1.8693919587136127e-07
+            },
+            {
+              "seed": 808,
+              "energyRefinement": 1,
+              "timeS": 10.0,
+              "tritiumEmissionW": 2.5019545622307242e-05,
+              "filmW": 3.83508330705647e-07,
+              "backingW": 1.231801864580497e-05,
+              "targetEscapeW": 1.2318018645796627e-05,
+              "remainingRecoverableEmissionW": 2.026227148709595e-07
+            },
+            {
+              "seed": 808,
+              "energyRefinement": 1,
+              "timeS": 15.0,
+              "tritiumEmissionW": 2.501954539927891e-05,
+              "filmW": 3.8350832728699085e-07,
+              "backingW": 1.2318018536000132e-05,
+              "targetEscapeW": 1.2318018535991784e-05,
+              "remainingRecoverableEmissionW": 1.8739594459077393e-07
+            },
+            {
+              "seed": 808,
+              "energyRefinement": 2,
+              "timeS": 10.0,
+              "tritiumEmissionW": 2.5019545622307242e-05,
+              "filmW": 3.83508330705647e-07,
+              "backingW": 1.231801864580497e-05,
+              "targetEscapeW": 1.2318018645796627e-05,
+              "remainingRecoverableEmissionW": 2.026302672548148e-07
+            },
+            {
+              "seed": 808,
+              "energyRefinement": 2,
+              "timeS": 15.0,
+              "tritiumEmissionW": 2.501954539927891e-05,
+              "filmW": 3.8350832728699085e-07,
+              "backingW": 1.2318018536000132e-05,
+              "targetEscapeW": 1.2318018535991784e-05,
+              "remainingRecoverableEmissionW": 1.8739634441261894e-07
+            }
+          ]
+        },
+        {
+          "lowEnergy": "constant",
+          "stoppingScale": 1.0,
+          "materials": {
+            "film": {
+              "proxy": "LiH electronic structure; explicit isotope-mass correction",
+              "massCorrection": 0.792354289332543,
+              "densityGCM3": 0.016658615458168068
+            },
+            "backing": {
+              "elementalMassFractions": {
+                "C": 0.00026007099938283153,
+                "Co": 0.002250614417736042,
+                "Cr": 0.1780786154620212,
+                "Cu": 0.002431663844229475,
+                "Fe": 0.6472767065408858,
+                "Mn": 0.01593435007757118,
+                "Mo": 0.021885974871139822,
+                "Nb": 8.202239211304685e-05,
+                "Ni": 0.1247440551270497,
+                "P": 0.0002710740032028744,
+                "Si": 0.0052114227184021245,
+                "Ti": 3.9010649907424726e-05,
+                "V": 0.0007251979790482801,
+                "W": 0.0008092209173104258
+              },
+              "densityGCM3": 8.000000000000004
+            }
+          },
+          "maximumRangeCM": 0.05524138559002553,
+          "outerEdgeSourceFractionUpper": 0.01572097525670313,
+          "maximumFractionRefinementDifference": 0.0025526370301910163,
+          "results": [
+            {
+              "seed": 707,
+              "energyRefinement": 1,
+              "timeS": 10.0,
+              "tritiumEmissionW": 2.5019545622307242e-05,
+              "filmW": 7.186309598900046e-07,
+              "backingW": 1.2150457331216236e-05,
+              "targetEscapeW": 1.2150457331201003e-05,
+              "remainingRecoverableEmissionW": 2.0212920244214356e-07
+            },
+            {
+              "seed": 707,
+              "energyRefinement": 1,
+              "timeS": 15.0,
+              "tritiumEmissionW": 2.501954539927891e-05,
+              "filmW": 7.186309534840099e-07,
+              "backingW": 1.2150457222905067e-05,
+              "targetEscapeW": 1.2150457222889833e-05,
+              "remainingRecoverableEmissionW": 1.8693897005602316e-07
+            },
+            {
+              "seed": 707,
+              "energyRefinement": 2,
+              "timeS": 10.0,
+              "tritiumEmissionW": 2.5019545622307242e-05,
+              "filmW": 7.186309598900046e-07,
+              "backingW": 1.2150457331216236e-05,
+              "targetEscapeW": 1.2150457331201003e-05,
+              "remainingRecoverableEmissionW": 2.0213631844243746e-07
+            },
+            {
+              "seed": 707,
+              "energyRefinement": 2,
+              "timeS": 15.0,
+              "tritiumEmissionW": 2.501954539927891e-05,
+              "filmW": 7.186309534840099e-07,
+              "backingW": 1.2150457222905067e-05,
+              "targetEscapeW": 1.2150457222889833e-05,
+              "remainingRecoverableEmissionW": 1.8693919587136127e-07
+            },
+            {
+              "seed": 808,
+              "energyRefinement": 1,
+              "timeS": 10.0,
+              "tritiumEmissionW": 2.5019545622307242e-05,
+              "filmW": 7.186309598900046e-07,
+              "backingW": 1.2150457331216238e-05,
+              "targetEscapeW": 1.2150457331201005e-05,
+              "remainingRecoverableEmissionW": 2.026227148709595e-07
+            },
+            {
+              "seed": 808,
+              "energyRefinement": 1,
+              "timeS": 15.0,
+              "tritiumEmissionW": 2.501954539927891e-05,
+              "filmW": 7.186309534840099e-07,
+              "backingW": 1.2150457222905067e-05,
+              "targetEscapeW": 1.2150457222889833e-05,
+              "remainingRecoverableEmissionW": 1.8739594459077393e-07
+            },
+            {
+              "seed": 808,
+              "energyRefinement": 2,
+              "timeS": 10.0,
+              "tritiumEmissionW": 2.5019545622307242e-05,
+              "filmW": 7.186309598900046e-07,
+              "backingW": 1.2150457331216238e-05,
+              "targetEscapeW": 1.2150457331201005e-05,
+              "remainingRecoverableEmissionW": 2.026302672548148e-07
+            },
+            {
+              "seed": 808,
+              "energyRefinement": 2,
+              "timeS": 15.0,
+              "tritiumEmissionW": 2.501954539927891e-05,
+              "filmW": 7.186309534840099e-07,
+              "backingW": 1.2150457222905067e-05,
+              "targetEscapeW": 1.2150457222889833e-05,
+              "remainingRecoverableEmissionW": 1.8739634441261894e-07
+            }
+          ]
+        },
+        {
+          "lowEnergy": "constant",
+          "stoppingScale": 2.0,
+          "materials": {
+            "film": {
+              "proxy": "LiH electronic structure; explicit isotope-mass correction",
+              "massCorrection": 0.792354289332543,
+              "densityGCM3": 0.016658615458168068
+            },
+            "backing": {
+              "elementalMassFractions": {
+                "C": 0.00026007099938283153,
+                "Co": 0.002250614417736042,
+                "Cr": 0.1780786154620212,
+                "Cu": 0.002431663844229475,
+                "Fe": 0.6472767065408858,
+                "Mn": 0.01593435007757118,
+                "Mo": 0.021885974871139822,
+                "Nb": 8.202239211304685e-05,
+                "Ni": 0.1247440551270497,
+                "P": 0.0002710740032028744,
+                "Si": 0.0052114227184021245,
+                "Ti": 3.9010649907424726e-05,
+                "V": 0.0007251979790482801,
+                "W": 0.0008092209173104258
+              },
+              "densityGCM3": 8.000000000000004
+            }
+          },
+          "maximumRangeCM": 0.027620692795012766,
+          "outerEdgeSourceFractionUpper": 0.007876057070606124,
+          "maximumFractionRefinementDifference": 0.003714936301150537,
+          "results": [
+            {
+              "seed": 707,
+              "energyRefinement": 1,
+              "timeS": 10.0,
+              "tritiumEmissionW": 2.5019545622307242e-05,
+              "filmW": 1.3053713339004559e-06,
+              "backingW": 1.1857087144216739e-05,
+              "targetEscapeW": 1.185708714419005e-05,
+              "remainingRecoverableEmissionW": 2.0212920244214356e-07
+            },
+            {
+              "seed": 707,
+              "energyRefinement": 1,
+              "timeS": 15.0,
+              "tritiumEmissionW": 2.501954539927891e-05,
+              "filmW": 1.3053713222641616e-06,
+              "backingW": 1.1857087038520717e-05,
+              "targetEscapeW": 1.1857087038494029e-05,
+              "remainingRecoverableEmissionW": 1.8693897005602316e-07
+            },
+            {
+              "seed": 707,
+              "energyRefinement": 2,
+              "timeS": 10.0,
+              "tritiumEmissionW": 2.5019545622307242e-05,
+              "filmW": 1.3053713339004559e-06,
+              "backingW": 1.1857087144216739e-05,
+              "targetEscapeW": 1.185708714419005e-05,
+              "remainingRecoverableEmissionW": 2.0213631844243746e-07
+            },
+            {
+              "seed": 707,
+              "energyRefinement": 2,
+              "timeS": 15.0,
+              "tritiumEmissionW": 2.501954539927891e-05,
+              "filmW": 1.3053713222641616e-06,
+              "backingW": 1.1857087038520717e-05,
+              "targetEscapeW": 1.1857087038494029e-05,
+              "remainingRecoverableEmissionW": 1.8693919587136127e-07
+            },
+            {
+              "seed": 808,
+              "energyRefinement": 1,
+              "timeS": 10.0,
+              "tritiumEmissionW": 2.5019545622307242e-05,
+              "filmW": 1.3053713339004559e-06,
+              "backingW": 1.1857087144216739e-05,
+              "targetEscapeW": 1.185708714419005e-05,
+              "remainingRecoverableEmissionW": 2.026227148709595e-07
+            },
+            {
+              "seed": 808,
+              "energyRefinement": 1,
+              "timeS": 15.0,
+              "tritiumEmissionW": 2.501954539927891e-05,
+              "filmW": 1.3053713222641616e-06,
+              "backingW": 1.1857087038520717e-05,
+              "targetEscapeW": 1.1857087038494029e-05,
+              "remainingRecoverableEmissionW": 1.8739594459077393e-07
+            },
+            {
+              "seed": 808,
+              "energyRefinement": 2,
+              "timeS": 10.0,
+              "tritiumEmissionW": 2.5019545622307242e-05,
+              "filmW": 1.3053713339004559e-06,
+              "backingW": 1.1857087144216739e-05,
+              "targetEscapeW": 1.185708714419005e-05,
+              "remainingRecoverableEmissionW": 2.026302672548148e-07
+            },
+            {
+              "seed": 808,
+              "energyRefinement": 2,
+              "timeS": 15.0,
+              "tritiumEmissionW": 2.501954539927891e-05,
+              "filmW": 1.3053713222641616e-06,
+              "backingW": 1.1857087038520717e-05,
+              "targetEscapeW": 1.1857087038494029e-05,
+              "remainingRecoverableEmissionW": 1.8739634441261894e-07
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "conditionalThermalScaling": [
+    {
+      "backing": "copper",
+      "filmCapacityJm3K": 50000.0,
+      "powerW": 0.00011768174197241232,
+      "sourceRatio": 1.0000000001458245,
+      "linearScalingOnly": true,
+      "differenceK": 9.503764887562095e-09,
+      "maximumRiseK": 1.238173581622071e-05,
+      "scope": "Same fixed thermal operator and whole-emission footprint-film shape. No new thermal solve or resolved beta depth field."
+    },
+    {
+      "backing": "copper",
+      "filmCapacityJm3K": 100000.0,
+      "powerW": 0.00011768174197241232,
+      "sourceRatio": 1.0000000001458245,
+      "linearScalingOnly": true,
+      "differenceK": 9.503708044143226e-09,
+      "maximumRiseK": 1.238173581622071e-05,
+      "scope": "Same fixed thermal operator and whole-emission footprint-film shape. No new thermal solve or resolved beta depth field."
+    },
+    {
+      "backing": "stainless316",
+      "filmCapacityJm3K": 50000.0,
+      "powerW": 6.0107849195358115e-05,
+      "sourceRatio": 1.0013807618621946,
+      "linearScalingOnly": true,
+      "differenceK": 2.3041418364425553e-09,
+      "maximumRiseK": 1.0741896832519667e-05,
+      "scope": "Same fixed thermal operator and whole-emission footprint-film shape. No new thermal solve or resolved beta depth field."
+    },
+    {
+      "backing": "stainless316",
+      "filmCapacityJm3K": 100000.0,
+      "powerW": 6.0107849195358115e-05,
+      "sourceRatio": 1.0013807618621946,
+      "linearScalingOnly": true,
+      "differenceK": 2.304198758348641e-09,
+      "maximumRiseK": 1.0741896832519667e-05,
+      "scope": "Same fixed thermal operator and whole-emission footprint-film shape. No new thermal solve or resolved beta depth field."
+    }
+  ],
+  "inputSHA256": {
+    "/Users/noahs/Developer/mass-spinner/output/isomer-controls-20261201/copper-s707-e1/result.json": "0a8cca93b4a482cc994c2f01c14975515bdef8002a733465f9bfe1f8efaf66df",
+    "/Users/noahs/Developer/mass-spinner/output/isomer-controls-20261201/copper-s707-e2/result.json": "905d7cdb6f82f243db36cf55092b0c41d3acd6978688e9f4d1b2d9bfbb4092f2",
+    "/Users/noahs/Developer/mass-spinner/output/isomer-controls-20261201/copper-s808-e1/result.json": "094879ee80156ceea79068a305c76f05832fc5ac32d7ca4cabfa759ef9029c59",
+    "/Users/noahs/Developer/mass-spinner/output/isomer-controls-20261201/copper-s808-e2/result.json": "d3c8ac9f782c36be6688effd2006dc15da3fcceb3ebe81c486f80b534fcb5d4a",
+    "/Users/noahs/Developer/mass-spinner/output/tritium-beta-copper-v3-20261201/result.json": "3fb479550dfe8257bbe0c6966e3471cab78b3154ada3671fd05d066acc944d90",
+    "/Users/noahs/Developer/mass-spinner/output/isomer-controls-20261201/stainless316-s707-e1/result.json": "ea15ed85e98c7da92024cfd88df4f5039d0983936a3649fd4101edd1264450ae",
+    "/Users/noahs/Developer/mass-spinner/output/isomer-controls-20261201/stainless316-s707-e2/result.json": "ca8e29fda9539a26fef7456cf217e878d378b1eccece0c19d03063839b1068fb",
+    "/Users/noahs/Developer/mass-spinner/output/isomer-controls-20261201/stainless316-s808-e1/result.json": "2aab665b5aa5dae01b9409b3575c1b3385a9287d57177a4180e19d038aa1c39c",
+    "/Users/noahs/Developer/mass-spinner/output/isomer-controls-20261201/stainless316-s808-e2/result.json": "e8635e88eb3746756605fb48c06ea77ef540873ee3145f4582330da154906aa3",
+    "/Users/noahs/Developer/mass-spinner/output/tritium-beta-stainless316-v3-20261201/result.json": "075fece8e379f944df13ca16b21a88e514d276aca35b47fa18f38c17ce3f2bd5",
+    "/Users/noahs/Developer/mass-spinner/docs/reviews/graduate-current-inventory-20261130/evidence/summary.json": "b919b3b71bb1cde010e3beb943527159229991de07a7bd888b273b76342e9205"
+  },
+  "auditorSHA256": "1bd97e832a89a3b0eb57b6f7592a558a7d953df27f6001f5baff5c515f625cef"
+}
