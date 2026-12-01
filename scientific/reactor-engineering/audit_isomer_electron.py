@@ -19,7 +19,7 @@ def verify_inputs(identities,original_root=None):
         verify(identities);return
     original_root=Path(original_root).resolve()
     for name,digest in identities.items():
-        path=Path(name)
+        path=Path(name).resolve()
         if path.is_relative_to(original_root):
             relative=path.relative_to(original_root)
             if path.suffix=='.py' and relative.parts[0] in ('scientific','scripts'):
