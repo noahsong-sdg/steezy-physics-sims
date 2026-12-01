@@ -635,9 +635,11 @@ The current calculation retains a ground-state rate model and assumed end loss.
 It does not establish the complete lithium discharge.
 
 ```math-static
-P_e=A g,\qquad P_s=\frac{B}{g},\qquad
-A=eN_n\lambda\epsilon,\qquad
+\begin{aligned}
+P_e&=A g,\qquad P_s=\frac{B}{g},\\
+A&=eN_n\lambda\epsilon,\qquad
 B=\frac{\mathcal T^2}{N_n m_iR^2\nu_{in}/2}.
+\end{aligned}
 ```
 
 Pe is the declared electron-channel requirement. Ps is ion–neutral slip heat under the constant-collision model.
@@ -645,9 +647,11 @@ Q is resistive power. Pn is work delivered to the neutral gas.
 If Q supplies the electron channel, count only its remaining deficit as separate external heating.
 
 ```math-static
-P_{\rm extra}=\max(0,P_e-Q),\quad
-P_{\rm unused}=\max(0,Q-P_e),\quad
-P_{\rm input}=P_n+P_s+\max(Q,P_e).
+\begin{aligned}
+P_{\rm extra}&=\max(0,P_e-Q),\\
+P_{\rm unused}&=\max(0,Q-P_e),\\
+P_{\rm input}&=P_n+P_s+\max(Q,P_e).
+\end{aligned}
 ```
 
 The unused supply requires an export channel. It cannot disappear from the account.

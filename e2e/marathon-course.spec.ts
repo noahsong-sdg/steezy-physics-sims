@@ -33,7 +33,7 @@ test('practice opens inside the existing app reader',async({page})=>{
  await reader.getByRole('link',{name:'Tutorial 1 · Fusion and its fuel supply',exact:true}).click();
  await reader.getByRole('link',{name:'Practice and evidence',exact:true}).click();
  await expect(reader.getByRole('heading',{name:'Practice and evidence',exact:true})).toBeVisible();
- await expect(page.getByRole('button',{name:'Reactor',exact:true})).toBeVisible();
+ await expect(page.getByRole('combobox',{name:'Select a machine',exact:true})).toBeVisible();
 });
 
 test('old course links reach the matching tutorial without losing saved answers',async({page})=>{

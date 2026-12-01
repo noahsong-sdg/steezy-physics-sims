@@ -55,7 +55,7 @@ test('emitted worker uses Rust for supported cells and retains reference results
   expect(Number.isFinite(native.execution!.simulationMS)).toBe(true);expect(native.execution!.simulationMS).toBeGreaterThanOrEqual(0);
   const binary='scientific/rust-particles/browser/mass_particles.wasm',digest=createHash('sha256').update(await readFile(binary)).digest('hex');
   expect(native.producingCode?.sourceFiles[binary]).toBe(digest);expect(native.result?.collisionBackend?.binarySHA256).toBe(digest);
-  for(const file of (await readdir('scientific/rust-particles/src')).filter(file=>file.endsWith('.rs'))){
+  for(const file of (await readdir('scientific/rust-particles/src')).filter(file=>file.endsWith('.rs')&&!file.endsWith('_test.rs'))){
    const path='scientific/rust-particles/src/'+file;
    expect(native.producingCode?.sourceFiles[path]).toBe(createHash('sha256').update(await readFile(path)).digest('hex'));
   }

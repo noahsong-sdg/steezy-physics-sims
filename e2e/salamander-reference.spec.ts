@@ -5,7 +5,7 @@ test('live fixed-source worker adds both radiation cases and rejects a changed s
  test.setTimeout(240000);
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  await page.goto('/?level=2');
- await page.getByRole('button',{name:'Reactor',exact:true}).click();
+ await page.getByRole('combobox',{name:'Select a machine',exact:true}).selectOption('source');
  await page.getByRole('button',{name:'Target',exact:true}).click();
  await page.getByRole('button',{name:'Use material model',exact:true}).click();
  await expect(page.locator('.coupled-target')).toHaveAttribute('data-status','accepted',{timeout:30000});
@@ -33,7 +33,7 @@ test('live fixed-source worker adds both radiation cases and rejects a changed s
 test('SALAMANDER reference shows both recorded backing cases and their combined-heating curves',async({page},info)=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  await page.goto('/?level=2');
- await page.getByRole('button',{name:'Reactor',exact:true}).click();
+ await page.getByRole('combobox',{name:'Select a machine',exact:true}).selectOption('source');
  await page.getByRole('button',{name:'Target',exact:true}).click();
  await page.locator('.target-references > summary').click();
  const reference=page.locator('#salamander-reference');
