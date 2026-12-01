@@ -91,12 +91,12 @@ These increments are conditional on the two deposition hypotheses. They do not c
 | Problem and technical cause | Simple explanation | Fix and reason for this choice |
 |---|---|---|
 | Old volumes and source regions gave different initial atom counts. | The earlier calculation described a different target. | Construct atoms from actual material densities and cylindrical volumes. This avoids a fitted scale factor. |
-| Native film rates could overwrite rates for products generated in the backing. | A film measurement did not apply to another material. | Replace rates only within the matching original material. Keep generated-product rates elsewhere. |
+| Native film rates could overwrite rates for products generated in the backing. | A film measurement did not apply to another material. | Replace rates only within the matching original material. This preserves valid backing rates that a global replacement would erase. |
 | A branch envelope discarded coefficients above one. | The proposed upper estimate lost product multiplicity. | Preserve the total original coefficient before adding alternative residual states. Do not relax the dominance check. |
 | The original archive had natural carbon but no separate C12/C13 MT5 records. | The requested isotope data were in another retained library. | Read isotope product yields from those explicit TENDL files. Do not invent products or silently omit the channel. |
 | Missing Fe53_m1 reactivity stopped the wider steel path bound. | A populated product lacked neutron data. | Add a separate, identity-checked evaluation. Preserve the previous failure instead of weakening its criterion. |
-| A NumPy Boolean could not enter a JSON receipt. | The calculation finished but its result could not save. | Convert the predicate to a native Boolean. A regression test checks the written receipt. |
-| Two Python files used the module name `thermal`. | Import order selected the wrong solver. | Load the 2D solver before importing the legacy transport path. Test the command in a fresh process. |
+| A NumPy Boolean could not enter a JSON receipt. | The calculation finished but its result could not save. | Convert the predicate to a native Boolean. This avoids a custom serializer and preserves standard JSON. Test the written receipt. |
+| Two Python files used the module name `thermal`. | Import order selected the wrong solver. | Load the 2D solver before importing the legacy transport path. This preserves frozen historical modules instead of renaming them. Test the command in a fresh process. |
 
 ## Requirements that remain open
 
