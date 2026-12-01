@@ -1,0 +1,123 @@
+{
+  "qualified": false,
+  "appIntegrationAllowed": false,
+  "posthoc": true,
+  "cases": [
+    {
+      "backing": "copper",
+      "regions": [
+        {
+          "region": "film",
+          "score": "absorption",
+          "ratePerS": 204.01380828167487,
+          "conservativeSEPerS": 0.3183388667459882,
+          "highRelativeErrorRegions": 0,
+          "highRelativeErrorRatePerS": 0.0
+        },
+        {
+          "region": "film",
+          "score": "(n,gamma)",
+          "ratePerS": 0.11931387506164601,
+          "conservativeSEPerS": 0.005590557394729818,
+          "highRelativeErrorRegions": 16,
+          "highRelativeErrorRatePerS": 0.044691829819438283
+        },
+        {
+          "region": "film",
+          "score": "(n,2n)",
+          "ratePerS": 1614.9638782852467,
+          "conservativeSEPerS": 2.5406672256580363,
+          "highRelativeErrorRegions": 0,
+          "highRelativeErrorRatePerS": 0.0
+        },
+        {
+          "region": "backing",
+          "score": "absorption",
+          "ratePerS": 49316737.703508,
+          "conservativeSEPerS": 180469.63044300672,
+          "highRelativeErrorRegions": 0,
+          "highRelativeErrorRatePerS": 0.0
+        },
+        {
+          "region": "backing",
+          "score": "(n,gamma)",
+          "ratePerS": 2298453.227070741,
+          "conservativeSEPerS": 80219.83251426084,
+          "highRelativeErrorRegions": 0,
+          "highRelativeErrorRatePerS": 0.0
+        },
+        {
+          "region": "backing",
+          "score": "(n,2n)",
+          "ratePerS": 337556460.3053874,
+          "conservativeSEPerS": 1050886.388774215,
+          "highRelativeErrorRegions": 0,
+          "highRelativeErrorRatePerS": 0.0
+        }
+      ]
+    },
+    {
+      "backing": "stainless316",
+      "regions": [
+        {
+          "region": "film",
+          "score": "absorption",
+          "ratePerS": 203.69543840294227,
+          "conservativeSEPerS": 0.32053359866295283,
+          "highRelativeErrorRegions": 0,
+          "highRelativeErrorRatePerS": 0.0
+        },
+        {
+          "region": "film",
+          "score": "(n,gamma)",
+          "ratePerS": 0.11336247420120138,
+          "conservativeSEPerS": 0.004062963879108896,
+          "highRelativeErrorRegions": 0,
+          "highRelativeErrorRatePerS": 0.0
+        },
+        {
+          "region": "film",
+          "score": "(n,2n)",
+          "ratePerS": 1612.4940293571442,
+          "conservativeSEPerS": 2.556738668122501,
+          "highRelativeErrorRegions": 0,
+          "highRelativeErrorRatePerS": 0.0
+        },
+        {
+          "region": "backing",
+          "score": "absorption",
+          "ratePerS": 115062728.36007845,
+          "conservativeSEPerS": 342224.97033473244,
+          "highRelativeErrorRegions": 0,
+          "highRelativeErrorRatePerS": 0.0
+        },
+        {
+          "region": "backing",
+          "score": "(n,gamma)",
+          "ratePerS": 880887.5950402298,
+          "conservativeSEPerS": 42862.659383040496,
+          "highRelativeErrorRegions": 0,
+          "highRelativeErrorRatePerS": 0.0
+        },
+        {
+          "region": "backing",
+          "score": "(n,2n)",
+          "ratePerS": 220119573.18173653,
+          "conservativeSEPerS": 641572.5510191196,
+          "highRelativeErrorRegions": 0,
+          "highRelativeErrorRatePerS": 0.0
+        }
+      ]
+    }
+  ],
+  "scope": "Initial-material direct reaction totals only; no complete product, daughter, decay energy, or deposited-heat account.",
+  "sha256": {
+    "/Users/noahs/Developer/mass-spinner/scientific/reactor-engineering/activation_reaction_budget.py": "8c11a0e8e832e217bbe99f22a8644ec01514798c2cc57de2ce584e82a6efdd8c",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-stratified-activation-spectra-20261130/campaign.json": "25e967e91ea98fcd214c8b05a13784cb4ebe9bcfbfc3c7ffca2b2484aebf214e",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-stratified-activation-spectra-20261130/audit.json": "77becac448165cf4df2b09076f0aac3b375515e2c3f5237018374f6311049bdc",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-stratified-activation-spectra-20261130/copper-d16-e2-s101/spectrum.json": "ac72ebb77b5329561d471379110916dcca072e029ebe2c900590bbd54dc221f4",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-stratified-activation-spectra-20261130/copper-d16-e2-s202/spectrum.json": "3ddc52a16f0e7c0dc69df9a40f460bdaaacb8bd5db6112870f489826b9454ed1",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-stratified-activation-spectra-20261130/stainless316-d16-e2-s101/spectrum.json": "d0b41f2553c7bbfb4fcf6c97f6527b1f06f23badee2989ae87eaa4f737cf0170",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-stratified-activation-spectra-20261130/stainless316-d16-e2-s202/spectrum.json": "049427e48db2ee932d3531648fd653ac42c542960a2f7764b33bcba56a16a1dd"
+  }
+}
