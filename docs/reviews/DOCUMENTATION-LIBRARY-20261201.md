@@ -49,3 +49,10 @@ Existing simulator controls also select supporting models programmatically. Thei
 The production URL and Worker name remain unchanged. A new URL requires a chosen Worker name or custom domain. The release verifier also fixes the current origin in scripts/release-download.ts. Update that origin with a future URL migration, then verify redirects and served files.
 
 Release checks: 63 focused unit tests passed. All typechecks, lint, and the production build passed. Desktop and phone browser checks must pass before qualification.
+
+
+## Dependency qualification fix
+
+CI rejected GHSA-ghv9-86vm-4v8m in cross-spawn 7.0.6. The locked ESLint tool dependency admitted command injection when untrusted arguments reached Windows batch files. In plain terms, the developer tool could treat input as a command on Windows. The lock now selects patched cross-spawn 7.1.2 within its parent's existing semver range. This removes the affected version without an exception or unrelated upgrades. Fresh npm audit reports zero vulnerabilities, and the dependency-review regression test passes.
+
+The final local browser checks passed: 14 library/navigation checks and two embedded-reader brand checks across desktop and phone. Full isolated CI qualification is required for the new lockfile before publication.
