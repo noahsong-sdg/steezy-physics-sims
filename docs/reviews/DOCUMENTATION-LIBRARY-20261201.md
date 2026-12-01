@@ -56,3 +56,10 @@ Release checks: 63 focused unit tests passed. All typechecks, lint, and the prod
 CI rejected GHSA-ghv9-86vm-4v8m in cross-spawn 7.0.6. The locked ESLint tool dependency admitted command injection when untrusted arguments reached Windows batch files. In plain terms, the developer tool could treat input as a command on Windows. The lock now selects patched cross-spawn 7.1.2 within its parent's existing semver range. This removes the affected version without an exception or unrelated upgrades. Fresh npm audit reports zero vulnerabilities, and the dependency-review regression test passes.
 
 The final local browser checks passed: 14 library/navigation checks and two embedded-reader brand checks across desktop and phone. Full isolated CI qualification is required for the new lockfile before publication.
+
+
+## Embedded reader regression
+
+Browser qualification exposed tutorial links that navigated the top-level window. The library reused the model-card target for reading links. In an attached reader, this replaced the running simulator. Reading links now use their current browsing context; model links retain top-level navigation. This preserves simulator state without special-case routing code. A unit regression checks both link boundaries. Browser coverage follows the supporting-studies link to retained specialist tutorials and exercises the attached tutorial controls.
+
+The full offline suite passed on the previous candidate. Legacy layout assertions were updated to check the requested library structure and retained supporting content. The corrected reader candidate requires fresh full qualification.

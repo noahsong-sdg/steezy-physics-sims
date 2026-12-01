@@ -27,8 +27,8 @@ test('main-page Docs & tutorials keeps the reader and controls in one workspace'
  await button.focus();await button.press('Enter');const reader=await readerFrame(page);
  expect(page.context().pages()).toHaveLength(pages);
  await expect(reader.locator('h1')).toHaveText('Docs & tutorials');
- const catalog=reader.locator('section:has(> #tutorials), section:has(> #documentation)');
- for(const href of ['/guide.html','/tutorial-03.html','/tutorial-04.html','/tutorial-05.html','/tutorial-06.html','/tutorial-07.html','/how-it-works.html','/equilibrium.html','/qualification.html'])await expect(catalog.locator(`a[href="${href}"]`)).toBeVisible();
+ const catalog=reader.locator('main');
+ for(const href of ['/guide.html','/tutorial-03.html','/tutorial-04.html','/tutorial-07.html','/how-it-works.html','/qualification.html'])await expect(catalog.locator(`a[href="${href}"]`)).toBeVisible();
  expect(await reader.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);
  const current=await page.locator('#fuel-currentA').inputValue();
  await reader.locator('main a[href="/tutorial-03.html"]').click();await reader.locator('[data-guide-action="heatExperiment"]').click();
@@ -133,7 +133,9 @@ test('documentation index omits investigations and loads local typography withou
 test('reader navigation keeps its simulator connection and tutorial plot actions preserve accepted inputs',async({page})=>{
  await page.goto('/?level=2');await expect(page.locator('#fuel-export')).toBeEnabled({timeout:30_000});
  const reader=await openReader(page);
- await reader.locator('section:has(> #tutorials) a[href="/tutorial-06.html"]').click();
+ await reader.locator('footer a[href="/studies.html"]').click();
+ await expect(reader.locator('h1')).toHaveText('Supporting studies and research');
+ await reader.locator('#tutorials').locator('..').locator('a[href="/tutorial-06.html"]').click();
  await reader.locator('[data-guide-action="separationPlot"]').click();
  await expect(page.locator('#fuel-plot')).toHaveValue('separation');
  await expect(page.locator('#window-plots')).toBeVisible();
