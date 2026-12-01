@@ -8,9 +8,9 @@ import time
 import numpy as np
 import openmc
 
-STACK = Path('/Users/noahs/Developer/SALAMANDER')
-CONDA = '/Users/noahs/Developer/salamander-env/bin/conda'
-XS = STACK / 'cross_sections/endfb-vii.1-hdf5/cross_sections.xml'
+STACK = Path(os.environ.get('SALAMANDER_ROOT', '/Users/noahs/Developer/SALAMANDER'))
+CONDA = os.environ.get('SALAMANDER_CONDA', '/Users/noahs/Developer/salamander-env/bin/conda')
+XS = Path(os.environ.get('OPENMC_CROSS_SECTIONS', str(STACK / 'cross_sections/endfb-vii.1-hdf5/cross_sections.xml')))
 
 
 def model(snapshot, directory, backing, particles, seed, sectors=64, depth=8, low_variance=False):

@@ -1,13 +1,15 @@
 """Resolve neutron film heating and bound residual heating for thermal use."""
 import json
+import os
 from pathlib import Path
 import numpy as np
 import openmc
 from beam_target import model, run, results
 from convergence import verify_snapshot
 
-OUTPUT = Path('/Users/noahs/Developer/fusion-framework-benchmark/film-thermal')
-SOURCE = Path('/Users/noahs/Developer/fusion-framework-benchmark/film-thermal-source.json')
+_BENCH = Path(os.environ.get('FUSION_BENCHMARK_DIR', '/Users/noahs/Developer/fusion-framework-benchmark'))
+OUTPUT = Path(os.environ.get('FILM_THERMAL_OUTPUT', str(_BENCH / 'film-thermal')))
+SOURCE = Path(os.environ.get('FILM_THERMAL_SOURCE', str(_BENCH / 'film-thermal-source.json')))
 SEEDS = [101, 202, 303]
 
 

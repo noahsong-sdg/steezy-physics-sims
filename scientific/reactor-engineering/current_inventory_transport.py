@@ -12,7 +12,7 @@ from activation_rates import read_cross_sections
 from activation_spectrum import energy_edges
 from audit_stratified_activation import source_check
 
-DATA = Path('/Users/noahs/Developer/fusion-framework-benchmark/activation-data')
+DATA = Path(os.environ.get('MASS_SPINNER_ACTIVATION_DATA', '/Users/noahs/Developer/fusion-framework-benchmark/activation-data'))
 EDGES = np.r_[-np.array([1., .2, .02, .002, .0002, .00002, .000002]), 0.,
     np.array([.000002, .00002, .0002, .002, .02, .2, 1.])]
 
@@ -107,7 +107,7 @@ def run(backing, seed, particles, batches, output):
     folder = Path(output).resolve()
     meta = setup(backing, seed, particles, batches, folder)
     environment = dict(os.environ, OPENMC_CROSS_SECTIONS=str(XS), OMP_NUM_THREADS='1', OPENBLAS_NUM_THREADS='1',
-        FI_PROVIDER='tcp;ofi_rxm', FI_TCP_IFACE='en0')
+        FI_PROVIDER=os.environ.get('FI_PROVIDER', 'tcp;ofi_rxm'), FI_TCP_IFACE=os.environ.get('FI_TCP_IFACE', 'en0'))
     with (folder/'native.log').open('w') as log:
         subprocess.run([str(STACK/'cardinal/install/bin/openmc')], cwd=folder, env=environment, stdout=log, stderr=subprocess.STDOUT, check=True)
     summarize(folder, meta); extract(folder, meta)

@@ -28,12 +28,32 @@ def block_estimates(steps, profiles, energy, lengths, timestep_fs, frames_per_bl
         blocks.append({'start_step': first, 'end_step': last, 'result': result})
     ks = [b['result']['conductivity_W_per_mK'] for b in blocks]
     valid = all(k is not None and np.isfinite(k) and k > 0 for k in ks)
+    # Ratio-of-means jackknife avoids Jensen's-inequality upward bias of mean(J_b / |g_b|) on noisy gradients.
+    fluxes = np.array([b['result']['one_path_flux_eV_per_ps_A2'] for b in blocks], dtype=float)
+    slopes = np.array([
+        np.mean([abs(br['slope_K_per_A']) for br in b['result']['branches']])
+        for b in blocks
+    ], dtype=float)
+    rom_valid = bool(np.isfinite(fluxes).all() and np.isfinite(slopes).all() and slopes.mean() > 1e-12)
+    if rom_valid:
+        conv = 1602.176634
+        rom_k = float(fluxes.mean() * conv / slopes.mean())
+        n_b = len(blocks)
+        jk = np.array([
+            ((fluxes.sum() - fluxes[i]) / (n_b - 1)) * conv / ((slopes.sum() - slopes[i]) / (n_b - 1))
+            for i in range(n_b)
+        ])
+        jk_se = float(np.sqrt((n_b - 1) / n_b * np.sum((jk - jk.mean()) ** 2)))
+    else:
+        rom_k, jk_se = None, None
     return {'frames_per_block': frames_per_block,
             'block_duration_ps': frames_per_block * 10000 * timestep_fs / 1000,
             'blocks': blocks,
             'mean_block_conductivity_W_per_mK': float(np.mean(ks)) if valid else None,
             'block_standard_error_W_per_mK': float(np.std(ks, ddof=1) / np.sqrt(len(ks))) if valid else None,
-            'scope': 'Conditional block error only; stationarity and block independence remain unverified.'}
+            'ratio_of_means_conductivity_W_per_mK': rom_k,
+            'jackknife_standard_error_W_per_mK': jk_se,
+            'scope': 'Conditional block error only; ratio_of_means_conductivity_W_per_mK removes Jensen bias on noisy gradients; stationarity and block independence remain unverified.'}
 
 
 def main():

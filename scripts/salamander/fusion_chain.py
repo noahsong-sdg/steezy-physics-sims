@@ -6,6 +6,7 @@ actual transport evaluation, rather than substituting zero production rates.
 import argparse
 import io
 import json
+import os
 from pathlib import Path
 import zipfile
 import openmc.data
@@ -13,7 +14,7 @@ import openmc.deplete
 from reaction_energy import ARCHIVE, evaluations, reaction_q
 from radiation_accounting import sha
 
-DATA = Path('/Users/noahs/Developer/fusion-framework-benchmark/activation-data')
+DATA = Path(os.environ.get('MASS_SPINNER_ACTIVATION_DATA', '/Users/noahs/Developer/fusion-framework-benchmark/activation-data'))
 FNS = DATA/'chain_tendl_2025_endf80_fns.xml'
 
 
