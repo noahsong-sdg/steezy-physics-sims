@@ -2,5 +2,5 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "atom-planetarium",
   "compatibility_date": "2026-11-06",
-  "assets": { "directory": "./release" }
+  "pages_build_output_dir": "./release"
 }
