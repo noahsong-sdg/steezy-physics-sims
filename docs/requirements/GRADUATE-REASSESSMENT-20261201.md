@@ -76,7 +76,10 @@ Do not attach charge demand to a neutral trajectory from different operating ass
 Start with the smallest global discharge and radial transport model that can test this compatibility.
 Use applicable collision data and justify the electron distribution.
 Assess charge exchange, neutral return, and surface losses where they can change product or power.
-A three-dimensional kinetic model is justified only if this reduced model fails a declared observable budget.
+Assess timescales, collisionality, magnetization, and axial transport across the declared range.
+Estimate whether an instability can grow during residence or operation.
+Justify axisymmetry, rigid rotation, and temperature assumptions before interpreting their predictions.
+A three-dimensional kinetic model is justified only if these tests identify a decision-relevant omitted process.
 
 Completion evidence: one reproducible operating study with consistent mass, charge, momentum, and energy accounts.
 Report purity, recovery, throughput, terminal power, and specific energy together.
@@ -122,6 +125,7 @@ Neither outcome establishes component survival.
 Temperature convergence is valuable, but it is not an operating limit.
 Define channel dimensions, flow, inlet state, pressure loss, contact area, and a physically meaningful mount.
 Assess thermal expansion, stress redistribution, repeated pulses, and the relevant failure mechanism.
+Assess film loss, tritium release, and target-composition changes where they affect yield or pulse life.
 Use applicable strength and fatigue data before claiming a margin or life.
 Keep boiling or other correlation limits explicit.
 
