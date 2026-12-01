@@ -2,7 +2,7 @@ import {test,expect} from '@playwright/test';
 test('library previews lead to a machine and supporting studies stay separate',async({page},info)=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  await page.goto('/learn.html');
- await expect(page.locator('.study-header').getByRole('link',{name:'physics menagerie',exact:true})).toBeVisible();
+ await expect(page.locator('.study-header').getByRole('link',{name:'atom planetarium',exact:true})).toBeVisible();
  await expect(page.locator('main>section>h2')).toHaveText(['General documentation','Models and tutorials']);
  await expect(page.locator('.model-preview')).toHaveCount(3);
  expect(await page.locator('.machine-selector option').evaluateAll(nodes=>nodes.filter(node=>!(node as HTMLOptionElement).hidden).map(node=>(node as HTMLOptionElement).value))).toEqual(['','centrifuge','source','antares']);

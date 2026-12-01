@@ -103,7 +103,7 @@ test('real navigation drives the workspace from an initial deep link through all
 test('playground navigation lives beside the brand and stays available in every playground',t=>{
  const f=fixture(t,true),header=f.document.querySelector('.world-top .masthead')!;
  const brand=header.querySelector('.brand')!,navigation=header.querySelector('.level-navigation')!;
- assert.equal(brand.textContent,'physics menagerie');assert.equal(brand.nextElementSibling,navigation);
+ assert.equal(brand.textContent,'atom planetarium');assert.equal(brand.nextElementSibling,navigation);
  assert.equal(f.document.querySelectorAll('.level-navigation').length,1);
  assert.equal(navigation.querySelectorAll('button[data-level]').length,0);
  const styles=['style','component-inspector','apparatus','marathon-layout','target-exposure','target-loading','minimal','workspace','coupled-target'];
