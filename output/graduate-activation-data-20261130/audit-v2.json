@@ -1,0 +1,101 @@
+{
+  "appIntegrationAllowed": false,
+  "channels": [
+    {
+      "independentIntegrationRelative": 3.721338812543787e-11,
+      "integrationPassed": true,
+      "mt": 16,
+      "originalProductionClosurePassed": true,
+      "originalProductionClosureRelative": 1.3549510828266037e-06,
+      "parent": "W180",
+      "processedVsOriginalRelative": 2.0283812201671541e-13,
+      "productionMF": 10
+    },
+    {
+      "independentIntegrationRelative": 4.852329547434759e-09,
+      "integrationPassed": true,
+      "mt": 102,
+      "originalProductionClosurePassed": true,
+      "originalProductionClosureRelative": 5.204192194432103e-07,
+      "parent": "W182",
+      "processedVsOriginalRelative": 0.009357912952135831,
+      "productionMF": 9
+    },
+    {
+      "independentIntegrationRelative": 7.023180602774668e-11,
+      "integrationPassed": true,
+      "mt": 16,
+      "originalProductionClosurePassed": false,
+      "originalProductionClosureRelative": 0.002611493892376014,
+      "parent": "W184",
+      "processedVsOriginalRelative": 2.894246695269263e-10,
+      "productionMF": 10
+    },
+    {
+      "independentIntegrationRelative": 1.4258590179397033e-09,
+      "integrationPassed": true,
+      "mt": 102,
+      "originalProductionClosurePassed": true,
+      "originalProductionClosureRelative": 6.533824169564214e-07,
+      "parent": "W184",
+      "processedVsOriginalRelative": 0.005254795218020741,
+      "productionMF": 9
+    },
+    {
+      "independentIntegrationRelative": 6.604530805849961e-11,
+      "integrationPassed": true,
+      "mt": 16,
+      "originalProductionClosurePassed": false,
+      "originalProductionClosureRelative": 0.0019298258722746811,
+      "parent": "W186",
+      "processedVsOriginalRelative": 9.839426873260809e-11,
+      "productionMF": 10
+    }
+  ],
+  "integrationPassed": true,
+  "materialChecks": [
+    {
+      "identical": true,
+      "name": "stainless316"
+    },
+    {
+      "identical": true,
+      "name": "Li7-H3 scenario inventory"
+    }
+  ],
+  "productionClosurePassed": false,
+  "qualified": false,
+  "sha256": {
+    "/Users/noahs/Developer/SALAMANDER/cross_sections/endfb-vii.1-hdf5/neutron/W180.h5": "066267a50893cee2f9372741eab496b4be2d91f095ce58a10372909febd065df",
+    "/Users/noahs/Developer/SALAMANDER/cross_sections/endfb-vii.1-hdf5/neutron/W182.h5": "eccbd23580e5cc9317de6fa2f20d16d4d07d67b3bf8fd7261e03c68bf5d79df9",
+    "/Users/noahs/Developer/SALAMANDER/cross_sections/endfb-vii.1-hdf5/neutron/W184.h5": "030b85dd31bdff1f178fd860a37b35251d5abae7a55612791cb4af02ba0bbcc7",
+    "/Users/noahs/Developer/SALAMANDER/cross_sections/endfb-vii.1-hdf5/neutron/W186.h5": "163b2bbb1c3c2aea7768c330b29113c90a17b6590741f0b840df48a3f7cb4c10",
+    "/Users/noahs/Developer/fusion-framework-benchmark/activation-data/ENDF-B-VII.1-neutrons.zip": "ed106bfddb537cf46ac944536baec3b03b08d92a8efd97ff4e782531a82f99f3",
+    "/Users/noahs/Developer/fusion-framework-benchmark/activation-data/activation-library-v3.xml": "b53ad0469ee8ec017548fa61aab339e0a76514c528e4375a2502c7bfbcbe3471",
+    "/Users/noahs/Developer/fusion-framework-benchmark/activation-spectrum-steel-n16-r2-202/geometry.xml": "4284c5e47575ec99fe7e82467d93ecfa906e029dd50e5ac0c226de5fd4684cb2",
+    "/Users/noahs/Developer/fusion-framework-benchmark/activation-spectrum-steel-n16-r2-202/materials.xml": "b4b630285731d3faed9b429031045955022b425428b9933c894a6f08f10f2215",
+    "/Users/noahs/Developer/fusion-framework-benchmark/activation-spectrum-steel-n16-r2-202/source.json": "4da4702b34cf23e0e97d62c28b70e75493444b44d5945b08429194b065a1ea45",
+    "/Users/noahs/Developer/fusion-framework-benchmark/activation-spectrum-steel-n16-r2-202/spectrum-results.json": "d0c43795b93900d99136c2b5142af2a2c2029aea39180dd488fc2b8635e291ca",
+    "/Users/noahs/Developer/mass-spinner/docs/requirements/studies/S-02-ACTIVATION-DATA-CLOSURE.md": "9eaf8c1bf5e564c5ff9ee69afefc837bde2ce4e136d28fcff9e573d84a6ab919",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-study-losses-20261130/transport-v2/stainless316-r4-z16-s202/geometry.xml": "4b4f08e377ca62742e9d7714dfdce3f7acc2c7c5a6ad797d836a4b1fa178c55f",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-study-losses-20261130/transport-v2/stainless316-r4-z16-s202/materials.xml": "615ea258825097c752231e99a804b79db853f1644f4246fb9261a928e10b3720",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-study-losses-20261130/transport-v2/stainless316-source.json": "c824327ecb8f3ea7d72443b68eb7b97f6ed0f507e139e05b03feb091a78f9737",
+    "/Users/noahs/Developer/mass-spinner/scripts/salamander/activation_rates.py": "353c73b54e8b23485720996b206714a0e3f89be51aa0d270960b1fd22f190a57",
+    "/Users/noahs/Developer/mass-spinner/scripts/salamander/audit_production_data.py": "37fdc13bc7d4ad25f836054fed20f3d26502dbb227b686b5f7ace847fe4cadd7",
+    "/Users/noahs/Developer/mass-spinner/scripts/salamander/branch_sensitivity.py": "d147a462b4ef51fe1f7ec6556005a9b45ae0120fe9c477e12377013142cc94eb",
+    "/Users/noahs/Developer/mass-spinner/scripts/salamander/lumped_products.py": "95186630f4479a23bbe8fdb8c91ce9a81ca6ff9f0e502b2375544b33fcdbfc31",
+    "/Users/noahs/Developer/mass-spinner/scripts/salamander/radiation_accounting.py": "07200df914bf612c2e52abfe8889e96c4810c0fdd22ebf801b88ee5a23ba5451",
+    "/Users/noahs/Developer/mass-spinner/scripts/salamander/reaction_energy.py": "0272c11ec12970bd31a58dcde8026b33d169ccce061097f416063c34ea86779c"
+  },
+  "sourceChecks": {
+    "beam": false,
+    "bins": false,
+    "currentBeamAreaM2": 0.0012701949817624137,
+    "currentNeutronRateS": 30980794404.862915,
+    "formulaDensityPerM3": true,
+    "geometryByteIdentical": false,
+    "oldBeamAreaM2": 0.01,
+    "oldNeutronRateS": 31003766551.898796,
+    "radiusM": false
+  }
+}

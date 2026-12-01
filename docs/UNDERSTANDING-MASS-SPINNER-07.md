@@ -477,6 +477,58 @@ Completing the written exercise does not establish independent mastery until som
 
 </details>
 
+<a id="activation-data-closure"></a>
+
+### Check the activation data before shutdown heat
+
+An isomer is a long-lived excited nuclear state.
+Its decay can differ from the ground-state decay.
+An activation calculation must therefore distinguish these products.
+The [ENDF manual, Section 10.3.1](https://www.nndc.bnl.gov/endfdocs/ENDF-102-2023.pdf#page=213) defines final-state production data and the total reaction cross section.
+
+For energy group g, define the group-integrated neutron flux as Phi_g.
+Assume constant flux density within each group for this calculation.
+The production rate per parent atom is:
+
+\[
+r_j = \sum_g \Phi_g\,\frac{1}{E_{g+1}-E_g}
+\int_{E_g}^{E_{g+1}}\sigma_j(E)\,dE.
+\]
+
+Use flux in neutrons per square centimetre per second and cross sections in square centimetres.
+Convert barns to square centimetres before calculating rates.
+For the reviewed (n,2n) residual products, compare the sum of ground-state and isomer production with the total reaction rate.
+Define the relative closure difference as abs(sum_j r_j / r_total - 1).
+
+The [source-data audit](reviews/graduate-activation-data-20261130/README.md) checks five tungsten channels in the retained steel spectrum.
+Independent integration passes for all five channels.
+The original W184 and W186 (n,2n) data retain differences of about 0.261% and 0.193%.
+Both exceed the unchanged 0.1% production-closure criterion.
+The corresponding processed total cross sections agree with the original totals to below 3e-10 relative in this spectrum.
+The two closure failures therefore exist before the HDF file conversion.
+
+Predict before opening the answer:
+
+1. Can division of both partial rates by their sum identify which original data are correct?
+2. Does the same steel composition permit reuse of an old activation spectrum after the beam area and assembly geometry change?
+3. Does a 0.261% production difference bound shutdown temperature error to 0.261%?
+
+<details>
+<summary>Check the activation data answer</summary>
+
+Normalization can enforce an algebraic sum. It cannot establish physical accuracy.
+Retain any normalized branch calculation as a conditional sensitivity case.
+The old and current steel and film compositions match, but their beam areas and geometries differ.
+Recompute or justify the reaction rates for the current source and geometry before transfer.
+Product half-lives, daughter production, irradiation history, and decay radiation transport determine the heat response.
+A production closure percentage alone does not bound that response.
+Unreported branches and missing descendant reaction data remain separate limits.
+
+For full credit, identify a data check, a numerical check, and an applicability check.
+State which failure blocks a shutdown-temperature claim.
+
+</details>
+
 ### How does prompt nuclear heat change the delivered-target result?
 
 Use the same delivered beam for the charged and nuclear sources.
