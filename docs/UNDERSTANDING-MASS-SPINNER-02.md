@@ -39,7 +39,7 @@ Current gives torque. Torque changes rotation. Rotation changes the atom distrib
 Heating can weaken that redistribution, and the collection radius determines which atoms we keep.
 Thus, a fast gas does not necessarily give a useful product.
 
-Use Coupled run. [The menu table](#views) explains the other options.
+Use the live run. [The view table](#views) explains its equilibrium reference.
 [Tutorial 1](https://fieldwork-plasma-lab.fieldwork-plasma-lab.workers.dev/start.html) explains the fusion plant and its fuel supply.
 The [first guide](UNDERSTANDING-MASS-SPINNER.md) explains ions and neutral atoms.
 
@@ -518,29 +518,28 @@ It does not show accuracy for Marathon equipment or lithium gas.
 
 ## What do the menu options mean?
 
-Use the two coupled views to answer different questions about one run. Use the reference views to examine separate assumptions.
+Use the live run to follow physical changes. Add the equilibrium reference to compare the distribution with an ideal limit.
 
 <details>
 <summary>Controls & plot reference</summary>
 
-Start with Coupled run and one plot related to your question. The equilibrium reference gives an ideal comparison. It does not calculate the time needed to reach equilibrium.
-Gas view changes the display, not the physics. Use Controls to set optional models to on.
+Start with the live run and one plot related to your question. Select Show equilibrium reference to add a comparison.
+This display control does not change physical inputs, selected time, or playback.
 
-<!-- diagram:views -->
+| Display | Meaning and limit |
+| --- | --- |
+| Live run | Rotation and radial transport evolve together. The gas field and particle positions use the selected physical time. |
+| Equilibrium reference | Dashed curves and rings use the live rotation speed, the same species inventories, and a uniform mean gas temperature. |
 
-| Gas view | Meaning and limit |
-|---|---|
-| Equilibrium reference | Ideal equilibrium at the bulk reference's last speed. This is not the coupled model's last state. |
-| Coupled run | Rotation and radial transport evolve together. Density shading and gas-shell displacement during the run. Open rings show ions. Filled dots show neutral gas. |
+Each dashed ring encloses 1/7 to 6/7 of one species at ideal equilibrium. These rings are distribution markers, not particle paths.
+The reference does not calculate settling time. Spatial temperature differences and continuing transport can prevent agreement with this isothermal reference.
 
-Both coupled views show rotation at a lower display rate so you can see it. This display scale does not change the calculated speed.
-A change of Gas view returns playback to time zero. For a comparison, select the same physical time again.
 
 The time slider selects physical seconds. The label “1 s screen = …” gives the playback scale.
 Read the speed in m/s. Do not count displayed turns.
 
 Play/Pause and Rewind select positions in the calculated history. New run starts again with the current settings.
-Cut power adds a current step at the selected time. Reference views do not compare time-dependent runs with controlled inputs.
+Cut power adds a current step at the selected time. The equilibrium overlay does not change the drive history.
 
 Time plots add data as physical time increases. Radial profiles show values at the selected time.
 Parameter scans compare calculated values for different settings.
@@ -562,7 +561,7 @@ This distinction explains why Play changes some plots but leaves a reference sca
 | Gas pressure profile | Local nkT with Spatial mixture. This does not calculate local force balance. [Open heat experiment](/?level=2&try=spatialHeatExperiment). |
 | Angular momentum | Drive impulse minus wall impulse. Collision torques move angular momentum between populations without changing the total. [§2](#momentum) |
 | Gas inertia | Resistance to changes in rotation, against time. Mass movement changes this inertia. [§2](#momentum) |
-| Species density | Each isotope's density divided by its own volume mean. 1× is the mean. Coupled views change with time. Reference views show equilibrium. [§3](#composition) |
+| Species density | Each isotope's density divided by its own volume mean. 1× is the mean. The live profile changes with time. Dashed curves show instantaneous isothermal equilibrium. [§3](#composition) |
 | Purity & recovery | Fractions of atoms in a sample, against collection radius. No outlet flow. [§6](#collection) |
 | Countercurrent stages | Ideal routing between stages, with recovery and circulation. Equal turnover times are specified. Plant flow changes are not calculated. [Open stages experiment](/?level=2&try=stageExperiment). |
 | Differential pumping | Reference pressures and gas load for pump and inlet settings. Select that application. No flow-induced changes in rotor motion. [Open pumping experiment](/?level=2&try=pumpingExperiment). |

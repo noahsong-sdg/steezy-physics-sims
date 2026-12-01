@@ -80,7 +80,7 @@ test('native range serialization preserves exact log defaults without masking ge
 
 test('mode selection reveals its diagnostic geometry without rerunning physics or replacing the user camera',async t=>{
  const f=fixture(t);await f.start();const result=f.ui.latest.result,requests=f.requests.length,v=f.viewers[0],pose=clone(v.pose);
- for(const [mode,representation,reading]of [['equilibrium','both','Ideal equilibrium'],['spin','tracers','Coupled run calculates'],['flow','both','Ideal equilibrium'],['transport','both','slower display clock']] as const){
+ for(const [mode,representation,reading]of [['equilibrium','both','Gas radii and plots'],['spin','both','Gas radii and plots'],['flow','both','Gas radii and plots'],['transport','both','Gas radii and plots']] as const){
   f.change('fuel-motion-mode',mode,'change');
   assert.equal(f.node('fuel-view-representation').value,representation);assert.equal(v.built.motion.group.visible,true);
   assert.equal(v.built.tools.group.getObjectByName('Axially uniform gas field').visible,representation==='both');
@@ -90,6 +90,21 @@ test('mode selection reveals its diagnostic geometry without rerunning physics o
   f.change('fuel-view-representation',representation,'change');assert.equal(f.node('fuel-mode-reading').hidden,false);
   assert.equal(f.requests.length,requests);assert.equal(f.ui.latest.result,result);assert.deepEqual(v.pose,pose);
  }
+});
+
+test('the equilibrium overlay preserves physical time, accepted history, camera and play state',async t=>{
+ const f=fixture(t);await f.start();f.change('fuel-motion-time',.4);f.change('fuel-plot','composition','change');
+ const v=f.viewers[0],pose=clone(v.pose),result=f.ui.latest.result,count=f.requests.length;
+ const reference=f.node('fuel-equilibrium-reference'),label=()=>f.ui.nodes.plots.textContent;
+ assert.match(label(),/instantaneous equilibrium/);
+ reference.checked=false;reference.dispatchEvent(new f.window.Event('change',{bubbles:true}));
+ assert.doesNotMatch(label(),/instantaneous equilibrium/);
+ assert.equal(v.built.scene.getObjectByName('Instantaneous equilibrium reference').visible,false);
+ reference.checked=true;reference.dispatchEvent(new f.window.Event('change',{bubbles:true}));
+ assert.match(label(),/instantaneous equilibrium/);
+ assert.equal(v.built.scene.getObjectByName('Instantaneous equilibrium reference').visible,true);
+ assert.equal(Number(f.node('fuel-motion-time').value),.4);assert.equal(f.node('fuel-motion-play').textContent,'Play');
+ assert.equal(f.ui.latest.result,result);assert.equal(f.requests.length,count);assert.deepEqual(v.pose,pose);
 });
 
 test('guided equilibrium calculator changes no worker input, accepted timeline or 3D geometry, including pending work',async t=>{
@@ -142,7 +157,7 @@ test('guided experiments use the real accepted plots, timeline and probes withou
  const before=JSON.stringify(f.ui.read()),requests=f.requests.length;
  const action=(key:string)=>guide.launch(key);
  guide.launch('spin');assert.equal(f.node('fuel-plot').value,'spin');assert.equal(f.node('fuel-motion-play').getAttribute('aria-pressed'),'true');
- assert.equal(f.node('fuel-motion-mode').value,'spin','use the same accepted run with resolved slow-motion rotation');
+ assert.equal(f.node('fuel-motion-mode').value,'transport','use the same accepted run with resolved slow-motion rotation');
  action('endSpin');assert.equal(f.node('fuel-plot').value,'spin');assert.equal(f.node('fuel-motion-play').getAttribute('aria-pressed'),'false');
  assert.equal(f.node('fuel-view-representation').value,'tracers');assert.equal(f.node('fuel-view-drive').value,'off');
  assert.equal(f.node('fuel-motion-time').value,f.node('fuel-motion-time').max);
@@ -382,7 +397,7 @@ test('keyboard time-plot endpoints synchronize physical seek time, gas mode and 
  const f=fixture(t);await f.start();const r=f.ui.latest.result,v=f.viewers[0],count=f.requests.length;
  const endpoint=(topic:string,key='End')=>{f.change('fuel-plot',topic,'change');f.ui.nodes.plots.querySelector('svg')!.dispatchEvent(new f.window.KeyboardEvent('keydown',{key,bubbles:true,cancelable:true}));};
  for(const topic of ['spin','heat']){
-  endpoint(topic);assert.equal(f.node('fuel-motion-mode').value,topic==='spin'?'spin':'transport');close(Number(f.node('fuel-motion-time').value),r.config.durationS);
+  endpoint(topic);assert.equal(f.node('fuel-motion-mode').value,'transport');close(Number(f.node('fuel-motion-time').value),r.config.durationS);
   const expected=r.transport.snapshots.at(-1).neutralRadS;
   close(v.built.tools.sampleAt(r.config.radiusM*.5).speedMS,expected*r.config.radiusM*.5);
  }
@@ -571,7 +586,7 @@ test('Play at the end restarts each finite coupled run without rerunning the sol
  assert.equal(f.requests.length,requests);assert.equal(f.ui.latest.result,result);
 });
 
-test('an exceeded load limit stops the shared timeline and bursts actual assembly parts; reference and reset restore them',async t=>{
+test('an exceeded load limit stops the timeline; a reference action cannot bypass the stop',async t=>{
  const f=fixture(t);await f.start();
  f.change('fuel-failure-pressurePa',1);await f.ui.run();
  const built=f.builds.at(-1),panel=f.node('fuel-failure');
@@ -581,7 +596,7 @@ test('an exceeded load limit stops the shared timeline and bursts actual assembl
  assert.equal(built.burst.group.visible,true);assert.equal(built.burst.group.userData.elapsedS,1.6,'Reduced motion shows the final state without animation.');
  assert.equal(built.scene.getObjectByName('construction').visible,false);
  assert.equal(f.viewers[0].options.pickFilter({object:new THREE.Object3D()}),false);
- f.change('fuel-motion-mode','equilibrium','change');assert.equal(panel.hidden,true);assert.equal(built.burst.group.visible,false);assert.equal(built.scene.getObjectByName('construction').visible,true);
+ f.change('fuel-motion-mode','equilibrium','change');assert.equal(panel.hidden,false);assert.equal(built.burst.group.visible,true);assert.equal(built.scene.getObjectByName('construction').visible,false);
  f.change('fuel-motion-mode','transport','change');assert.equal(panel.hidden,false);
  f.change('fuel-failure-pressurePa',1000);await f.ui.run();assert.equal(panel.hidden,true);assert.equal(f.builds.at(-1).burst.group.visible,false);
  const count=f.requests.length;f.change('fuel-failure-pressurePa','');await f.ui.run();

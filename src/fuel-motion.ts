@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {fuelEquilibriumParameters} from './fuel-learning.js';
 import {rotorResponse,rotorPhase} from './fuel-centrifuge.js';
 import {sampleFuelTransport} from './fuel-transport.js';
 import type {FuelRenderResult} from './fuel-field.js';
@@ -68,6 +69,12 @@ export function createFuelMotion(result: FuelRenderResult){
  }
  const {config:c}=result,R=c.radiusM,L=c.lengthM,group=new THREE.Group(),clouds: FuelCloud[]=[];
  group.name='Gas motion';group.userData.nonPickable=true;
+ const equilibriumRings=new THREE.Group();equilibriumRings.name='Instantaneous equilibrium reference';equilibriumRings.visible=false;group.add(equilibriumRings);
+ const referenceRings=[0,1].flatMap(species=>Array.from({length:6},(_,i)=>{
+  const positions=Array.from({length:65},(_,j)=>new THREE.Vector3(Math.cos(j*Math.PI/32),Math.sin(j*Math.PI/32),0));
+  const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(positions),new THREE.LineDashedMaterial({color:species?0xe5ab70:0x94d9cd,dashSize:.12,gapSize:.08,transparent:true,opacity:.8}));
+  line.computeLineDistances();line.position.z=L*.67;line.userData={species,quantile:(i+1)/7};equilibriumRings.add(line);return {line,species,quantile:(i+1)/7};
+ }));
  const sprites=new Map<boolean, THREE.DataTexture>();
  function sprite(ion: boolean){
   if(sprites.has(ion))return sprites.get(ion)!;
@@ -125,6 +132,11 @@ export function createFuelMotion(result: FuelRenderResult){
   // current state when shown; previousMode records the last displayed state.
   if(!group.visible)return state;
   const coupled=current.sample;
+  if(equilibriumRings.visible){
+   const {beta,temperatureK}=fuelEquilibriumParameters(result,coupled??{neutralRadS:state.speeds.neutral});
+   equilibriumRings.userData={timeS,neutralRadS:state.speeds.neutral,temperatureK,beta};
+   for(const {line,species,quantile} of referenceRings){const radius=R*Math.sqrt(radialQuantile(beta[species],quantile));line.scale.set(radius,radius,1);}
+  }
   const quantile=(species:number,p:number)=>populationQuantile(coupled?.[species?'heavyCDF':'lightCDF'],state.beta[species],p);
   // A trailing arc integrates the accepted phase history, rather than using
   // endpoint speed × exposure during acceleration. Never invent pre-run motion.
@@ -168,7 +180,7 @@ export function createFuelMotion(result: FuelRenderResult){
   }
   previousMode=mode;return state;
  }
- update(0);return {group,update,clock(mode:FuelMotionMode='equilibrium'){
+ update(0);return {group,update,setReference(value:boolean){equilibriumRings.visible=value;},clock(mode:FuelMotionMode='equilibrium'){
   const {secondsPerScreenSecond,rotationSecondsPerScreenSecond}=motionClock(result,mode,speedBound);
   return {secondsPerScreenSecond,rotationSecondsPerScreenSecond};
  },setSpecies(value: FuelSpecies){glyphs.setSpecies(value);for(const cloud of clouds){const selected=value==='all'||cloud.species===(value==='light'?0:1);cloud.points.material.opacity=selected?(cloud.ion?1:.85):.08;cloud.lines.material.opacity=selected?.35:.02;}}};

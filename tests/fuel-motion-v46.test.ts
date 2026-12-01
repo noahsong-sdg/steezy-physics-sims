@@ -136,3 +136,16 @@ test('Blender bulk markers use native shaded geometry, logarithmic depth and dis
  assert.notDeepEqual((clouds[0].children[0] as THREE.Mesh).geometry.getAttribute('position').array,(clouds[2].children[0] as THREE.Mesh).geometry.getAttribute('position').array);
  dispose(motion.group);
 });
+
+test('equilibrium rings follow the live speed and enclose the stated species inventory',()=>{
+ const r=result(),motion=createFuelMotion(r);motion.setReference(true);
+ const before=JSON.stringify(r);const state=motion.update(.4,'transport');
+ const reference=motion.group.getObjectByName('Instantaneous equilibrium reference')!;
+ assert.equal(reference.visible,true);assert.equal(reference.children.length,12);
+ close(reference.userData.neutralRadS,state.speeds.neutral);
+ for(const ring of reference.children){
+  const beta=r.pair.masses[ring.userData.species]*1.66053906892e-27*(state.speeds.neutral*r.config.radiusM)**2/(2*1.380649e-23*r.config.gasK);
+  close(radialCDF(beta,(ring.scale.x/r.config.radiusM)**2),ring.userData.quantile);
+ }
+ motion.setReference(false);assert.equal(reference.visible,false);assert.equal(JSON.stringify(r),before);dispose(motion.group);
+});

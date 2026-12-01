@@ -123,17 +123,16 @@ test('sharing refuses pending or invalid edits; rejected restoration retains acc
  assert.equal(readScenario(new URL(link).search).invalid,false);
 });
 
-test('reference animation beyond the run shares its view without serializing a physical time',async t=>{
+test('legacy view actions preserve physical time and share the unified live run',async t=>{
  const f=fixture(t);await accepted(f,null);
- for(const mode of ['equilibrium','flow']){
-  f.node('fuel-motion-mode').value=mode;
-  const EventType=f.node('fuel-motion-mode').ownerDocument.defaultView.Event;
-  f.node('fuel-motion-mode').dispatchEvent(new EventType('change',{bubbles:true}));
-  f.node('fuel-motion-play').click();f.advance(10000);
-  const shared=f.ui.capture();assert.equal(shared.fuelRun.mode,'equilibrium');assert.equal(shared.fuelRun.timeS,0);
+ for(const mode of ['equilibrium','flow','spin']){
+  const node=f.node('fuel-motion-mode'),EventType=node.ownerDocument.defaultView.Event;
+  f.node('fuel-motion-time').value='.3';f.node('fuel-motion-time').dispatchEvent(new EventType('input',{bubbles:true}));
+  node.value=mode;node.dispatchEvent(new EventType('change',{bubbles:true}));
+  const shared=f.ui.capture();assert.equal(shared.fuelRun.mode,'transport');assert.equal(shared.fuelRun.timeS,.3);
   const restored=readScenario(new URL(scenarioLink('https://example.org/',shared)).search).scenario;
   const previous=f.fuel.latest;assert.equal(f.ui.restore(restored),true);await accepted(f,previous);
-  assert.equal(f.node('fuel-motion-mode').value,'equilibrium');assert.equal(f.node('fuel-motion-time').hidden,true);
+  assert.equal(node.value,'transport');assert.equal(f.node('fuel-motion-time').hidden,false);
  }
 });
 
@@ -149,10 +148,12 @@ test('reference animation beyond the run shares its view without serializing a p
  assert.equal(doc.activeElement,f.node('share-playground'));assert.equal(f.node('share-status').textContent,'');
  });
 
-test('an old flow-reference link restores as equilibrium without discarding its run',async t=>{
+test('old reference links restore as the live view without discarding their run',async t=>{
  const f=fixture(t);await accepted(f,null);const saved=f.ui.capture();
- const previous=f.fuel.latest;assert.equal(f.ui.restore({...saved,fuelRun:{...saved.fuelRun,mode:'flow',timeS:0}}),true);
- await accepted(f,previous);assert.equal(f.node('fuel-motion-mode').value,'equilibrium');
- assert.deepEqual(f.ui.capture().fuelRun.events,saved.fuelRun.events);
- assert.equal(f.ui.capture().fuelRun.timeS,0);
+ for(const mode of ['flow','equilibrium','spin'] as const){
+  const previous=f.fuel.latest;assert.equal(f.ui.restore({...saved,fuelRun:{...saved.fuelRun,mode,timeS:.3}}),true);
+  await accepted(f,previous);assert.equal(f.node('fuel-motion-mode').value,'transport');
+  assert.deepEqual(f.ui.capture().fuelRun.events,saved.fuelRun.events);
+  assert.equal(f.ui.capture().fuelRun.timeS,.3);assert.equal(f.node('fuel-equilibrium-reference').checked,true);
+ }
 });

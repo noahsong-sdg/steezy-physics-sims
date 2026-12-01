@@ -131,8 +131,8 @@ test('component selection separates the assembly and Assemble restores the live 
 test('current and legacy gas views reveal geometry and explain their physical scope',async({page},info)=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  await page.goto('/?level=2');await expect(page.locator('#fuel-render canvas')).toBeVisible({timeout:30_000});
- for(const [mode,representation,reading]of [['equilibrium','both','Ideal equilibrium'],['spin','tracers','Coupled run calculates'],['flow','both','Ideal equilibrium'],['transport','both','slower display clock']] as const){
-  await page.locator('#fuel-motion-mode').selectOption(mode);
+ for(const [mode,representation,reading]of [['equilibrium','both','Gas radii and plots'],['spin','both','Gas radii and plots'],['flow','both','Gas radii and plots'],['transport','both','Gas radii and plots']] as const){
+  await page.locator('#fuel-motion-mode').evaluate((node,value)=>{(node as HTMLSelectElement).value=value;node.dispatchEvent(new Event('change',{bubbles:true}));},mode);
   if(mode==='spin'||mode==='transport')await page.locator('#fuel-motion-time').press('End');
   await expect(page.locator('#fuel-mode-reading')).toContainText(reading);
   await page.getByRole('button',{name:'View',exact:true}).click();
@@ -147,7 +147,7 @@ test('current and legacy gas views reveal geometry and explain their physical sc
 test('Play restarts completed coupled runs and advances their physical time',async({page})=>{
  await page.goto('/?level=2');await expect(page.locator('#fuel-render canvas')).toBeVisible({timeout:30_000});
  for(const mode of ['transport','spin']){
-  await page.locator('#fuel-motion-mode').selectOption(mode);
+  await page.locator('#fuel-motion-mode').evaluate((node,value)=>{(node as HTMLSelectElement).value=value;node.dispatchEvent(new Event('change',{bubbles:true}));},mode);
   await page.locator('#fuel-motion-time').press('End');
   const end=Number(await page.locator('#fuel-motion-time').inputValue());expect(end).toBeGreaterThan(0);
   await page.locator('#fuel-motion-play').click();

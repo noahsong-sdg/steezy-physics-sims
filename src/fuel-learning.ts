@@ -38,6 +38,22 @@ export function fuelDensityCurves(result:FuelFieldResult,state:FuelFieldState={}
   xLabel:'Radius (cm)',yLabel:'Density / species volume mean'}));
 }
 
+/** Ideal isothermal reference at the sampled speed, with the same species inventories. */
+export function fuelEquilibriumParameters(result:FuelFieldResult,state:FuelFieldState={}){
+ const neutralRadS=state.neutralRadS??result.samples.at(-1)!.neutralRadS,temperatureK=state.thermal?.gasK??result.config.gasK;
+ const beta=result.pair.masses.map(mass=>mass*1.66053906892e-27*(neutralRadS*result.config.radiusM)**2/(2*1.380649e-23*temperatureK));
+ return {neutralRadS,temperatureK,beta};
+}
+export function fuelInstantEquilibrium(result:FuelFieldResult,state:FuelFieldState={}):FuelFieldState{
+ const {neutralRadS,beta}=fuelEquilibriumParameters(result,state),x=result.config.lightFraction;
+ const profiles=Array.from({length:81},(_,i)=>{
+  const y=(i/80)**2,light=radialPDF(beta[0],y),heavy=radialPDF(beta[1],y),total=x*light+(1-x)*heavy;
+  return {radiusM:result.config.radiusM*(i/80),lightFraction:total>0?x*light/total:null,lightDensityRatio:light,heavyDensityRatio:heavy};
+ });
+ return {profiles,neutralRadS,timeS:state.timeS,thermal:state.thermal?{...state.thermal,gas:undefined}:undefined,
+  scope:'Instantaneous isothermal equilibrium reference · not the calculated gas distribution'};
+}
+
 /** Conditional isothermal equilibrium comparisons; never change or rerun the accepted drive. */
 export function fuelLearningComparison(result: FuelFieldResult, state: FuelFieldState, kind: FuelLearningKind){
  if(!['temperature','rotation','collection'].includes(kind))throw new RangeError('Unsupported equilibrium comparison.');

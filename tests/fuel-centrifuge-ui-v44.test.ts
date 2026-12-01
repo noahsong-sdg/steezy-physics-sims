@@ -58,7 +58,7 @@ test('coupled gas views keep the same accepted state, time and pause state',asyn
   f.change('fuel-motion-mode',mode,'change');
   assert.equal(Number(f.node('fuel-motion-time').value),.3);assert.equal(f.animation,null);
   assert.equal(f.ui.latest,accepted);assert.equal(f.requests.length,count);
-  assert.match(f.node('fuel-mode-reading').textContent,/Coupled run calculates/);
+  assert.match(f.node('fuel-mode-reading').textContent,/Gas radii and plots/);
  }
  assert.match(f.node('fuel-mode-help').textContent,/calculates chamber flow/);
 });
@@ -105,8 +105,8 @@ test('gas playback pauses, seeks exact physical time, respects reduced motion an
  assert.ok(f.motionCalls.at(-1).time>0);assert.equal(f.motionCalls.at(-1).mode,'transport');assert.match(f.node('fuel-motion-clock').textContent,/ms.*ions.*gas.*m\/s/);
  const before=f.motionCalls.at(-1).time;f.node('fuel-motion-play').click();assert.equal(f.animation,null);assert.equal(f.motionCalls.at(-1).time,before);
  f.change('fuel-motion-mode','spin','change');assert.equal(f.node('fuel-motion-time').hidden,false);
- f.change('fuel-motion-time',.3);assert.equal(f.motionCalls.at(-1).time,.3);assert.equal(f.motionCalls.at(-1).mode,'spin');assert.equal(f.animation,null);assert.equal(f.node('fuel-motion-time-label').textContent,'0.3 s');
- f.change('fuel-motion-mode','flow','change');assert.equal(f.node('fuel-motion-time').hidden,true);assert.equal(f.motionCalls.at(-1).mode,'equilibrium');assert.equal(f.node('fuel-motion-time-label').textContent,'Reference');
+ f.change('fuel-motion-time',.3);assert.equal(f.motionCalls.at(-1).time,.3);assert.equal(f.motionCalls.at(-1).mode,'transport');assert.equal(f.animation,null);assert.equal(f.node('fuel-motion-time-label').textContent,'0.3 s');
+ f.change('fuel-motion-mode','flow','change');assert.equal(f.node('fuel-motion-time').hidden,false);assert.equal(f.motionCalls.at(-1).mode,'transport');assert.equal(f.node('fuel-motion-time-label').textContent,'0.3 s');
  f.node('fuel-motion-restart').click();assert.equal(f.motionCalls.at(-1).time,0);
  f.node('fuel-motion-play').click();f.reduce();assert.equal(f.animation,null);assert.equal(f.requests.length,1);
 });
@@ -121,11 +121,11 @@ test('pending, failed and inactive states stop gas playback and accepted results
  f.ui.setActive(false);assert.equal(f.animation,null);
 });
 
-test('only two gas views are offered and legacy flow selection uses equilibrium',async t=>{
+test('one live view is offered and legacy flow selection keeps the live model',async t=>{
  const f=fixture(t,{motion:true});f.ui.setActive(true);await flush();
- assert.deepEqual([...f.node('fuel-motion-mode').options].filter(o=>!o.hidden).map(o=>o.value),['transport','equilibrium']);
- f.change('fuel-motion-mode','flow','change');assert.equal(f.node('fuel-motion-mode').value,'equilibrium');
- assert.equal(f.motionCalls.at(-1).mode,'equilibrium');
+ assert.equal(f.node('fuel-motion-mode').parentElement.hidden,true);assert.equal(f.node('fuel-equilibrium-reference').checked,true);
+ f.change('fuel-motion-mode','flow','change');assert.equal(f.node('fuel-motion-mode').value,'transport');
+ assert.equal(f.motionCalls.at(-1).mode,'transport');
 });
 
 test('centrifuge stays idle until activated and physical logarithmic coordinates reach the worker',async t=>{
@@ -173,7 +173,7 @@ test('plot topics render finite SVG paths and disclose conditional equilibrium a
   assert.doesNotMatch(f.ui.nodes.plots.querySelector('.fuel-metrics')!.textContent!,/NaN|Infinity/,topic);
  }
  f.change('fuel-plot','profile','change');assert.match(f.ui.nodes.plots.textContent!,/Closed-wall transport/);
- f.change('fuel-motion-mode','equilibrium','change');assert.match(f.ui.nodes.plots.textContent!,/not finite-time separation/);
+ f.change('fuel-motion-mode','equilibrium','change');assert.match(f.ui.nodes.plots.textContent!,/Closed-wall transport/);
  f.change('fuel-plot','heat','change');assert.match(f.ui.nodes.plots.textContent!,/does not give a thermal solution/);
  f.change('fuel-plot','field','change');assert.match(f.ui.nodes.plots.textContent!,/same torque/);
  f.change('fuel-plot','inventory','change');assert.match(f.ui.nodes.plots.textContent!,/does not predict the burn fraction/);
@@ -233,7 +233,7 @@ test('tutorial plot focus selects the matching scene field without changing phys
  }
  f.change('fuel-motion-mode','equilibrium','change');f.change('fuel-plot','spin','change');
  f.node('fuel-plot').dispatchEvent(new f.window.Event('mass-spinner:focus-plot',{bubbles:true}));
- assert.equal(f.node('fuel-motion-mode').value,'equilibrium');assert.equal(Number(f.node('fuel-motion-time').value),0);
+ assert.equal(f.node('fuel-motion-mode').value,'transport');assert.equal(Number(f.node('fuel-motion-time').value),.3);
  assert.equal(f.requests.length,count);
 });
 
@@ -291,16 +291,16 @@ test('application reference changes select a coherent plot without discarding th
  assert.equal(f.node('fuel-export').disabled,false);
 });
 
-test('scene and plot identify their actual model and time, including mismatched reference views and pending inputs',async t=>{
+test('scene and plot identify their actual model and time, including reference actions and pending inputs',async t=>{
  const f=fixture(t,{motion:true,reducedMotion:true});f.ui.setActive(true);await flush();
  assert.equal(f.node('fuel-scene-state').parentElement,f.ui.nodes.render.querySelector('.fuel-motion'),'Keep state identity inside playback so tutorial overlays cannot cover it.');
  f.change('fuel-motion-time',.3);
  assert.match(f.node('fuel-scene-state').textContent,/Coupled run · 0.3 s/);
  assert.match(f.node('fuel-plot-state').textContent,/Coupled run · 0.3 s/);
  f.change('fuel-motion-mode','equilibrium','change');
- assert.match(f.node('fuel-scene-state').textContent,/Equilibrium reference · 1 s rotor endpoint/);
- assert.match(f.node('fuel-plot-state').textContent,/Coupled run · 1 s endpoint/,'A history plot keeps its coupled source when the scene is an equilibrium reference.');
- f.change('fuel-plot','composition','change');assert.match(f.node('fuel-plot-state').textContent,/Equilibrium reference/);
+ assert.match(f.node('fuel-scene-state').textContent,/Coupled run · 0.3 s/);
+ assert.match(f.node('fuel-plot-state').textContent,/Coupled run · 0.3 s/,'A legacy reference action keeps the scene and plot on the same live state.');
+ f.change('fuel-plot','composition','change');assert.match(f.node('fuel-plot-state').textContent,/Coupled run · 0.3 s/);
  f.change('fuel-plot','pump','change');assert.equal(f.node('fuel-plot-state').textContent,'Separate reference calculation');assert.equal(f.node('fuel-plot-state').dataset.timeS,undefined);
  f.change('fuel-motion-mode','transport','change');f.change('fuel-motion-time',.3);f.change('fuel-plot','composition','change');
  f.change('fuel-gasK',600);
@@ -396,9 +396,9 @@ test('disposing the playground prevents pending completion and further requests 
 test('the beginner guide explains every actual gas-view and plot menu option without launching a run',t=>{
  const f=fixture(t),guide=readFileSync('docs/UNDERSTANDING-MASS-SPINNER-02.md','utf8');
  const reference=guide.split('## What do the menu options mean?')[1].split('## What comes next?')[0];
- for(const id of ['fuel-motion-mode','fuel-plot'])for(const option of f.node(id).options)
+ for(const id of ['fuel-plot'])for(const option of f.node(id).options)
   assert.ok(reference.includes(`| ${option.textContent} |`),`missing explanation for ${id}: ${option.textContent}`);
- assert.match(reference,/Coupled run \| Rotation and radial transport evolve together/);
+ assert.match(reference,/Live run \| Rotation and radial transport evolve together/);
  assert.match(reference,/does not calculate inlet\/outlet fluid motion/i);
  assert.match(reference,/This differs from constant-current operation/);
  assert.match(reference,/The two species have the same local temperature/);

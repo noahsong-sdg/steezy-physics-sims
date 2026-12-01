@@ -23,12 +23,13 @@ test('gas-view examples use the existing coupled solver and a separate final bul
  }
 });
 
-test('the two views preserve coupled data, distinguish references, and reveal plots only up to selected time',t=>{
+test('the reference overlay preserves coupled data and reveals curves only up to selected time',t=>{
  const dom=new JSDOM(viewsDiagram(data));t.after(()=>dom.window.close());
  const doc=dom.window.document,figure=doc.querySelector<HTMLElement>('figure')!;
  setupViewsDiagram(figure);
- const time=figure.querySelector<HTMLInputElement>('input')!,play=figure.querySelector<HTMLButtonElement>('[data-view-play]')!;
- const select=(mode:string)=>figure.querySelector<HTMLButtonElement>(`[data-view-mode="${mode}"]`)!.click();
+ const time=figure.querySelector<HTMLInputElement>('input[type=range]')!,play=figure.querySelector<HTMLButtonElement>('[data-view-play]')!;
+ const reference=figure.querySelector<HTMLInputElement>('[data-view-reference]')!;
+ const toggle=()=>reference.click();
  const line=()=>figure.querySelector('[data-view-line="0"]')!.getAttribute('d');
  assert.equal(figure.dataset.motion,'paused','no automatic motion, including with reduced motion');
  assert.match(figure.querySelector('[data-view-reading]')!.textContent!,/total gas density, not isotope percentage/);
@@ -50,15 +51,15 @@ test('the two views preserve coupled data, distinguish references, and reveal pl
 
  assert.equal(figure.querySelectorAll('[data-view-arrows] path').length,12);
  assert.ok(path!.includes('L174 '));assert.ok(!path!.includes('L300 '),'no future speed curve');
- assert.equal(figure.querySelectorAll('[data-view-mode]').length,2);
- select('equilibrium');assert.equal(time.disabled,true);assert.notEqual(figure.querySelector('[data-view-speeds]')!.textContent,speed);
- assert.match(figure.querySelector('[data-view-reading]')!.textContent!,/does not show the coupled run/);
- assert.equal(figure.querySelectorAll('[aria-pressed=true]').length,1);
- select('transport');assert.equal(time.disabled,false);assert.equal(line(),path);
+ assert.equal(figure.querySelectorAll('[data-view-mode]').length,0);
+ assert.equal(figure.querySelectorAll('[data-view-equilibrium] circle').length,12);
+ toggle();assert.equal(time.disabled,false);assert.equal(line(),path);
+ assert.equal(figure.querySelector('[data-view-gas]')!.innerHTML,snapshot);
+ assert.equal(figure.querySelector('[data-view-speeds]')!.textContent,speed);
+ assert.equal(figure.querySelectorAll('[data-view-equilibrium] circle').length,0);
+ toggle();assert.equal(figure.querySelectorAll('[data-view-equilibrium] circle').length,12);
  time.value='1';time.dispatchEvent(new dom.window.Event('input'));
- assert.equal(play.textContent,'Replay example','seeking to the end must update the action label');
- select('equilibrium');
- assert.equal(play.textContent,'Play example','reference mode must not inherit the coupled replay label');
+ assert.equal(play.textContent,'Replay example');
  const ids=[...doc.querySelectorAll('[id]')].map(n=>n.id);assert.equal(ids.length,new Set(ids).size);
 });
 
@@ -69,17 +70,17 @@ test('play advances the same time, phases, and curves; pause and page exit stop 
  Object.defineProperty(win,'requestAnimationFrame',{value:(fn:FrameRequestCallback)=>{callback=fn;return 1;}});
  Object.defineProperty(win,'cancelAnimationFrame',{value:()=>{callback=null;cancelled++;}});
  setupViewsDiagram(figure);
- const play=figure.querySelector<HTMLButtonElement>('[data-view-play]')!,time=figure.querySelector<HTMLInputElement>('input')!;
+ const play=figure.querySelector<HTMLButtonElement>('[data-view-play]')!,time=figure.querySelector<HTMLInputElement>('input[type=range]')!;
  const before=figure.querySelector('[data-view-gas]')!.innerHTML;
  play.click();assert.equal(figure.dataset.motion,'running');
  for(let i=0;i<=30;i++){const next=callback!;callback=null;next(i*100);}
  assert.ok(time.valueAsNumber>.24&&time.valueAsNumber<.26);
  assert.notEqual(figure.querySelector('[data-view-gas]')!.innerHTML,before);
  play.click();assert.equal(callback,null);assert.equal(figure.dataset.motion,'paused');
- figure.querySelector<HTMLButtonElement>('[data-view-mode="equilibrium"]')!.click();
+ figure.querySelector<HTMLInputElement>('[data-view-reference]')!.click();
  const selected=time.value,markers=figure.querySelector('[data-view-gas]')!.innerHTML;
  play.click();for(let i=0;i<=10;i++){const next=callback!;callback=null;next(i*100);}
- assert.equal(time.value,selected,'reference playback must not change the coupled time');
+ assert.ok(Number(time.value)>Number(selected),'the reference uses the same physical clock');
  assert.notEqual(figure.querySelector('[data-view-gas]')!.innerHTML,markers);
  win.dispatchEvent(new win.Event('pagehide'));assert.equal(callback,null);assert.equal(cancelled,2);
 });

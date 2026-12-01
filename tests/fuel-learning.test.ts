@@ -211,3 +211,17 @@ test('composition includes the accepted inventory feed and reference comparisons
  const collection=fuelLearningComparison(r,state,'collection');
  assert.deepEqual(collection.curves[0].yDomain,[0,100]);assert.doesNotMatch(collection.scope,/Expanded/);
 });
+
+test('instantaneous equilibrium uses sampled speed and mean temperature without changing accepted state',async()=>{
+ const {fuelInstantEquilibrium,fuelEquilibriumParameters}=await import('../src/fuel-learning.js');
+ const r=rotor({radiusM:.22}),state={neutralRadS:3000,timeS:.4,thermal:{gasK:900,gas:{temperatureK:[700,1100]}}} as any;
+ const before=JSON.stringify({r,state}),ideal=fuelInstantEquilibrium(r,state),p=fuelEquilibriumParameters(r,state);
+ assert.equal(ideal.timeS,.4);assert.equal(ideal.neutralRadS,3000);assert.equal(ideal.thermal!.gasK,900);assert.equal(ideal.thermal!.gas,undefined);
+ assert.equal(ideal.profiles!.at(-1)!.radiusM,.22);
+ for(const [i,m]of r.pair.masses.entries()){
+  const beta=m*U*(3000*.22)**2/(2*K*900);close(p.beta[i],beta);
+  for(const profile of ideal.profiles!){const expected=Math.exp(beta*(profile.radiusM/.22)**2)/integral(beta);close(i?profile.heavyDensityRatio:profile.lightDensityRatio,expected,1e-7);}
+ }
+ assert.equal(JSON.stringify({r,state}),before);
+ const rest=fuelInstantEquilibrium(r,{neutralRadS:0});assert.ok(rest.profiles!.every(p=>p.lightDensityRatio===1&&p.heavyDensityRatio===1));
+});
