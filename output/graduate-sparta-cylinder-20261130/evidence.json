@@ -1,0 +1,260 @@
+{
+  "initial_dense_geometry_planning": {
+    "basis": "Initial bulk viscosity mean-free-path convention; uniform cell-side target lambda/3; 20 particles/cell is a planning choice.",
+    "lambda_over_radius": 0.005393522925280147,
+    "cell_side_over_radius_target": 0.0017978409750933823,
+    "axisymmetric_uniform_cells": 2065913,
+    "three_dimensional_volume_cell_estimate": 3604166043.3652635,
+    "axisymmetric_particle_phase_payload_bytes": 1983276480,
+    "three_dimensional_particle_phase_payload_bytes": 3459999401630.653,
+    "scope": "Six double coordinates per particle only. No IDs, weights, grid, allocation overhead, or solver workspace. Not measured peak memory."
+  },
+  "status": "COLLISIONLESS_REFERENCE_PASS",
+  "runs": 16,
+  "groups": [
+    {
+      "particles": 16384,
+      "steps": 40,
+      "checks": {
+        "survival": {
+          "mean": 0.2879180908203125,
+          "target": 0.2872739294937372,
+          "standard_error": 0.001113334063342468,
+          "budget": 0.011680004380054808,
+          "pass": true
+        },
+        "energy": {
+          "mean": 0.2324318194550809,
+          "target": 0.22835573167923912,
+          "standard_error": 0.0010421000353228282,
+          "budget": 0.01125260021193697,
+          "pass": true
+        },
+        "initial_energy": {
+          "mean": 1.501771194121326,
+          "target": 1.5,
+          "standard_error": 0.006195839024716273,
+          "budget": 0.04217503414829764,
+          "pass": true
+        }
+      }
+    },
+    {
+      "particles": 16384,
+      "steps": 80,
+      "checks": {
+        "survival": {
+          "mean": 0.2879180908203125,
+          "target": 0.2872739294937372,
+          "standard_error": 0.001113334063342468,
+          "budget": 0.011680004380054808,
+          "pass": true
+        },
+        "energy": {
+          "mean": 0.23243181945508123,
+          "target": 0.22835573167923912,
+          "standard_error": 0.001042100035322554,
+          "budget": 0.011252600211935325,
+          "pass": true
+        },
+        "initial_energy": {
+          "mean": 1.501771194121326,
+          "target": 1.5,
+          "standard_error": 0.006195839024716273,
+          "budget": 0.04217503414829764,
+          "pass": true
+        }
+      }
+    },
+    {
+      "particles": 65536,
+      "steps": 40,
+      "checks": {
+        "survival": {
+          "mean": 0.2867279052734375,
+          "target": 0.2872739294937372,
+          "standard_error": 0.0009285530025569649,
+          "budget": 0.01057131801534179,
+          "pass": true
+        },
+        "energy": {
+          "mean": 0.22908735465918761,
+          "target": 0.22835573167923912,
+          "standard_error": 0.0013775856487347525,
+          "budget": 0.013265513892408515,
+          "pass": true
+        },
+        "initial_energy": {
+          "mean": 1.503699378258678,
+          "target": 1.5,
+          "standard_error": 0.0013487341751262617,
+          "budget": 0.01309240505075757,
+          "pass": true
+        }
+      }
+    },
+    {
+      "particles": 65536,
+      "steps": 80,
+      "checks": {
+        "survival": {
+          "mean": 0.2867279052734375,
+          "target": 0.2872739294937372,
+          "standard_error": 0.0009285530025569649,
+          "budget": 0.01057131801534179,
+          "pass": true
+        },
+        "energy": {
+          "mean": 0.2290873546591874,
+          "target": 0.22835573167923912,
+          "standard_error": 0.0013775856487349219,
+          "budget": 0.013265513892409531,
+          "pass": true
+        },
+        "initial_energy": {
+          "mean": 1.503699378258678,
+          "target": 1.5,
+          "standard_error": 0.0013487341751262617,
+          "budget": 0.01309240505075757,
+          "pass": true
+        }
+      }
+    }
+  ],
+  "time_refinement": [
+    {
+      "particles": 16384,
+      "checks": {
+        "survival": {
+          "mean": 0.0,
+          "target": 0.0,
+          "standard_error": 0.0,
+          "budget": 0.005,
+          "pass": true
+        },
+        "energy": {
+          "mean": 3.122502256758253e-16,
+          "target": 0.0,
+          "standard_error": 2.8449465006019636e-16,
+          "budget": 0.005000000000001707,
+          "pass": true
+        }
+      }
+    },
+    {
+      "particles": 65536,
+      "checks": {
+        "survival": {
+          "mean": 0.0,
+          "target": 0.0,
+          "standard_error": 0.0,
+          "budget": 0.005,
+          "pass": true
+        },
+        "energy": {
+          "mean": -2.42861286636753e-16,
+          "target": 0.0,
+          "standard_error": 2.968625007843181e-16,
+          "budget": 0.005000000000001782,
+          "pass": true
+        }
+      }
+    }
+  ],
+  "rust_comparison": {
+    "survival": {
+      "sparta_minus_rust": 0.000946044921875,
+      "pooled_standard_error": 0.0016904920349435533,
+      "budget": 0.01514295220966132,
+      "within_diagnostic_screen": true
+    },
+    "energy": {
+      "sparta_minus_rust": 0.003361784918261751,
+      "pooled_standard_error": 0.00217104789010101,
+      "budget": 0.01802628734060606,
+      "within_diagnostic_screen": true
+    }
+  },
+  "peak_rss_bytes_range": [
+    5619712,
+    11960320
+  ],
+  "elapsed_seconds_range": [
+    0.01,
+    0.07
+  ],
+  "rejected_log_controls": 4,
+  "sha256": {
+    "output/graduate-sparta-cylinder-20261130/n16384-s40-k1/in.cylinder": "ae00f866b92893adaefcb3b4ad24baf0c2869e95dda982957bab077762f89511",
+    "output/graduate-sparta-cylinder-20261130/n16384-s40-k1/screen.log": "0c4b9abb924256967419041d5026be1b48339617be785219ccd8e7496907548f",
+    "output/graduate-sparta-cylinder-20261130/n16384-s40-k1/solver.log": "9a0115f32b2bb2398e9b2d65e44f1f2a6888334aafaeabce18cbfd11a686b0da",
+    "output/graduate-sparta-cylinder-20261130/n16384-s40-k1/performance.log": "eb58b4179598e0e37867ef280b4830b68b69b94d28f622c481ab68bdfead4338",
+    "output/graduate-sparta-cylinder-20261130/n16384-s40-k2/in.cylinder": "7c311c351be8148d1f968b24232b5b1f7b5ef97792fdfaa005e01b2808877182",
+    "output/graduate-sparta-cylinder-20261130/n16384-s40-k2/screen.log": "4d6c6f0da0d5bfab606fad863b10599f53882d5aa2717c33299aeff9db69cfc9",
+    "output/graduate-sparta-cylinder-20261130/n16384-s40-k2/solver.log": "f6969d6cdd54da2ad521d565ec20fd461cf22a777459da94b418868a7fe7a629",
+    "output/graduate-sparta-cylinder-20261130/n16384-s40-k2/performance.log": "ec638cd56bf2200155c14418647b73f3d80062cbfebdaf548b253765072160a0",
+    "output/graduate-sparta-cylinder-20261130/n16384-s40-k3/in.cylinder": "6228d6b92a1b652762027a1bce5575631bd721a69d2d0d7c843dccd989e0a750",
+    "output/graduate-sparta-cylinder-20261130/n16384-s40-k3/screen.log": "a0a35c5b075fe55e38b25009c9246f7e24a613b65f24461dc6d41161cb61d544",
+    "output/graduate-sparta-cylinder-20261130/n16384-s40-k3/solver.log": "897951408f81912f6604f91d0b8090feea74c53cbb3616ffeb3141381ee5cda5",
+    "output/graduate-sparta-cylinder-20261130/n16384-s40-k3/performance.log": "83385fc7fc64f596aa4d4627e1ffc7783aa7030cd10159b99c96ccacf413ee45",
+    "output/graduate-sparta-cylinder-20261130/n16384-s40-k4/in.cylinder": "b6f98fd798d617f94e2035b8daa910e20e5aee05fab7c400a25312dd560e095a",
+    "output/graduate-sparta-cylinder-20261130/n16384-s40-k4/screen.log": "bb1a2c350a638beb88b911588722eb630a7c6214ec6a55bc88e794fafea3b4b3",
+    "output/graduate-sparta-cylinder-20261130/n16384-s40-k4/solver.log": "91427570c35d2fe3005b9416a7b19cab2cfa7c11fe6a9bd7d780e0f7137a87dc",
+    "output/graduate-sparta-cylinder-20261130/n16384-s40-k4/performance.log": "ce59a916bdc067b92821aa1891c17557d361d464f49554a078567d16c19ae8a1",
+    "output/graduate-sparta-cylinder-20261130/n16384-s80-k1/in.cylinder": "7805fa6321c4416f5848cf49cecfae59d77aa6e54a8d2bbcdb690fdc34d3dcd6",
+    "output/graduate-sparta-cylinder-20261130/n16384-s80-k1/screen.log": "2b716ef23e65fc0f256c0dbc65276fe13e5675daa7aa13bb1917e3cb24d6d077",
+    "output/graduate-sparta-cylinder-20261130/n16384-s80-k1/solver.log": "d0699112e303c7fe68f1baf6fab2d634778b7700cd282b6401e9230450f07066",
+    "output/graduate-sparta-cylinder-20261130/n16384-s80-k1/performance.log": "ea6ebc9b096ee9243326c68213c3bb92e2a4a6a5f9eca1b611d8271b5fb2de06",
+    "output/graduate-sparta-cylinder-20261130/n16384-s80-k2/in.cylinder": "4f306cfb4a69bb4f05d45c9b5f0ed42023d793e92c7129797da76828bdd12b6c",
+    "output/graduate-sparta-cylinder-20261130/n16384-s80-k2/screen.log": "773584923ecd5cd6419973bb8d8a8dab74f8b3f298d212a8b811c582a17e7088",
+    "output/graduate-sparta-cylinder-20261130/n16384-s80-k2/solver.log": "a252d670c71e9ae3d38bb6ce512d1966736e2a520549e6edf9ad9dfd56e2f621",
+    "output/graduate-sparta-cylinder-20261130/n16384-s80-k2/performance.log": "fa0c59195ebc32d5b90435405da49547ba50e6a3d6c92f59c0e9627bc31e2a9f",
+    "output/graduate-sparta-cylinder-20261130/n16384-s80-k3/in.cylinder": "04a6200f1a6a4c8ae1bb9eb4f2239b293e3e9f106055ec15ba5f3604b0a72d9f",
+    "output/graduate-sparta-cylinder-20261130/n16384-s80-k3/screen.log": "a65215e699dd1ba083494f948daaf5aac03bc0ba284ba36ded7d1003836ced5e",
+    "output/graduate-sparta-cylinder-20261130/n16384-s80-k3/solver.log": "7352d2fe9683066602f6941c02b7c32543fc34689090f28c19bba66d120d7426",
+    "output/graduate-sparta-cylinder-20261130/n16384-s80-k3/performance.log": "21a135e16dcfa52fa6304e188dd299deafd1946ba2e1a1d1791d2b41cb4fb24b",
+    "output/graduate-sparta-cylinder-20261130/n16384-s80-k4/in.cylinder": "ebf45ed704bb7f93654643381e15f8d44e3b1bbd0094aeb157ab12671a41f4e1",
+    "output/graduate-sparta-cylinder-20261130/n16384-s80-k4/screen.log": "d95d646f0b2a2f577795732884f6177d9bcb6b2491f6eca082136e75f249c794",
+    "output/graduate-sparta-cylinder-20261130/n16384-s80-k4/solver.log": "b8b107fe92b5ece2ac745a4f8356cb7f78e200c0049d5e0b4c12b32eb2227337",
+    "output/graduate-sparta-cylinder-20261130/n16384-s80-k4/performance.log": "ce0323be51f179180c6cec990fce69b3f332181855162dc9bd43e504d01b284c",
+    "output/graduate-sparta-cylinder-20261130/n65536-s40-k1/in.cylinder": "4e4c5518cd748e8f560bd48cfd79422230c0f3a8df43b54eb47eba0708c36a41",
+    "output/graduate-sparta-cylinder-20261130/n65536-s40-k1/screen.log": "3171c9b4ad655850eb36e6c69e4e3c07c6ca54cb8b14cf9f88593dc00f2e863d",
+    "output/graduate-sparta-cylinder-20261130/n65536-s40-k1/solver.log": "05456e5a685a8f0674cf2926994a78565172d9baa81ee50bbb50f38cc2f92d93",
+    "output/graduate-sparta-cylinder-20261130/n65536-s40-k1/performance.log": "494e5c4dc623a2dc2e1a5ab76b1f097371dc63cc12606eb332e4ada8a7919dc5",
+    "output/graduate-sparta-cylinder-20261130/n65536-s40-k2/in.cylinder": "38a0f895f751f7a1ae8ff6b1552174cf9c213ff0a8a3c41dc22661c3c88db800",
+    "output/graduate-sparta-cylinder-20261130/n65536-s40-k2/screen.log": "285809ba0d2476eb7e2e229bd931084e2a40c3ee4ceb5422720e50c8d5956481",
+    "output/graduate-sparta-cylinder-20261130/n65536-s40-k2/solver.log": "ed10b01b8cbefe8d5bab6f6bb345b238e08dc9866e81f28392b83e2ce48fcf29",
+    "output/graduate-sparta-cylinder-20261130/n65536-s40-k2/performance.log": "63dd68d38a30983237c7d0a0031813814e29b73e2072c72f70a5dc6736b3a025",
+    "output/graduate-sparta-cylinder-20261130/n65536-s40-k3/in.cylinder": "59e8e32495a5c075e9f510e3320c1d35686153b7d2a9e016fd1f42603884d3d9",
+    "output/graduate-sparta-cylinder-20261130/n65536-s40-k3/screen.log": "5fc1aab0f588ae035c3921c109268cb37d3a0ed5d6fb18f8d2117db17b30a36c",
+    "output/graduate-sparta-cylinder-20261130/n65536-s40-k3/solver.log": "352dc48b4e5183d756efd0743f317a7544abd6118db3cc784d1553f330ab975d",
+    "output/graduate-sparta-cylinder-20261130/n65536-s40-k3/performance.log": "d3689fdde1ae567dcfe839dfb07f3678c1a3af018d162a2dd25fc731dba93061",
+    "output/graduate-sparta-cylinder-20261130/n65536-s40-k4/in.cylinder": "62e951448207f41bf3775b6ec2174912cda7e6be63d4b0b3cba49da03bd48a97",
+    "output/graduate-sparta-cylinder-20261130/n65536-s40-k4/screen.log": "1751b9667c632d1348670b128c6069880cfd2f69e8553ad5ee21b1a33d6414d3",
+    "output/graduate-sparta-cylinder-20261130/n65536-s40-k4/solver.log": "caa506a32ab702bf126963a9d456eb90ae6008a56dad1c813e669b059023e13d",
+    "output/graduate-sparta-cylinder-20261130/n65536-s40-k4/performance.log": "0082b197dd542302bea6825904b84e5297fc01c1bd6ee4ef188161b9f4c62d7b",
+    "output/graduate-sparta-cylinder-20261130/n65536-s80-k1/in.cylinder": "a3c8da1b41ede0eb03fc369fe6140da5a311fc6bd3c03a5a72246f831b0c00a3",
+    "output/graduate-sparta-cylinder-20261130/n65536-s80-k1/screen.log": "d434917788438cad1997980117c356f89232a0ae75cac6d6dd671fb927b5af46",
+    "output/graduate-sparta-cylinder-20261130/n65536-s80-k1/solver.log": "b842ec7986a7e692c7ee352afaeee8c967bfb69eb8d09a86d65e1dc3fb867955",
+    "output/graduate-sparta-cylinder-20261130/n65536-s80-k1/performance.log": "036f19fc677a9c6f4772de82747c05c5377fbd7338a4d08437ce2a7507ae9430",
+    "output/graduate-sparta-cylinder-20261130/n65536-s80-k2/in.cylinder": "9100b9905a540f29d7d097fd76f25fe7f2553c85c1a2ddb96f8dae32a65d0791",
+    "output/graduate-sparta-cylinder-20261130/n65536-s80-k2/screen.log": "02e9a2bbd4074f79ec4655fd46153a7c8d2bd79a1863b86defc0287c99f7e4f2",
+    "output/graduate-sparta-cylinder-20261130/n65536-s80-k2/solver.log": "1cefe93cd78cc4a0080f7c3dd54d6d768e5113db18c0337c1b64984ff0f7d4f1",
+    "output/graduate-sparta-cylinder-20261130/n65536-s80-k2/performance.log": "4e3f41bf1dc75b0a62c42bfd23bcca1b400f7e8452bb2d44deac51d1d32fd92b",
+    "output/graduate-sparta-cylinder-20261130/n65536-s80-k3/in.cylinder": "ac3d3e40451212e510d302339fd6faec97d990863f4317660dfbd9e616a951af",
+    "output/graduate-sparta-cylinder-20261130/n65536-s80-k3/screen.log": "2ce1ab7df3f7088240edfac682fbafb1c60469b6039bb1922695afb1e4c72597",
+    "output/graduate-sparta-cylinder-20261130/n65536-s80-k3/solver.log": "4a2f6d7ee740e1b7bde980fd621008c1ed6d2898a959b76a72e728f8c2ff376d",
+    "output/graduate-sparta-cylinder-20261130/n65536-s80-k3/performance.log": "c95c75652a65de8ba5b72736755fb4887409fd3b59ef491bc1c8890bddb36b41",
+    "output/graduate-sparta-cylinder-20261130/n65536-s80-k4/in.cylinder": "60e84bfeea1f9f772e4b09fe7b168704d2008692e846529c15b2135a58040a20",
+    "output/graduate-sparta-cylinder-20261130/n65536-s80-k4/screen.log": "bb2fe20cd8c9d66508016c40506445078fdbff82fac8da009508bb4ceeaefe35",
+    "output/graduate-sparta-cylinder-20261130/n65536-s80-k4/solver.log": "005a1bd8fde3ac0b159ea5999aa35c707d6bb3be1e0d7c95fe35a2b63a483571",
+    "output/graduate-sparta-cylinder-20261130/n65536-s80-k4/performance.log": "0cc52e5f1099527687e823e975e0b2b6b7e8145d7861ccc3ae084cd2aeebacff",
+    "scientific/continuous-extraction/audit_sparta_cylinder.py": "9edad90918a0e0619927a27a27aa50bb5f006cd93095a89e59596384ad53b039",
+    "scientific/continuous-extraction/benchmark_sparta_cylinder.py": "211be57bc6afaf821c340c20963b61af7a6dabfc00df3d2af6ee6dc7181ca7b2",
+    "scientific/continuous-extraction/audit_ballistic_wall.py": "7b3cffc88359a94ca22571842b4d4497f8c17428dce30b85f63d54b0da215456",
+    "output/graduate-neutral-cylinder-20261130/results.csv": "519b806e9f2f41b7eb86fe7b99f033c4c62d6d6d7cf726217d4492f14e9ff54e",
+    "docs/requirements/studies/S-01-SPARTA-CYLINDER.md": "6ebf247bd97d1b5cd4c488b0f6ee0cbf502408813b4e7b9e47c988cf4ec86eaa",
+    "output/graduate-sparta-cylinder-20261130/run-manifest.json": "9c85f803fd96494a5e28a8738813157fd8454d9e3c6f2e59f7661001377d9e88",
+    "output/graduate-sparta-cylinder-20261130/li.species": "46f48e00758a3198a4e397f906042183aa7bd18cc3bbc01618e5eab22c2f715d"
+  }
+}

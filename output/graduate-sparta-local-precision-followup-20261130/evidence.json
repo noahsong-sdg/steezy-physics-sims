@@ -1,0 +1,688 @@
+{
+  "status": "FOLLOWUP_PRECISION_PASS",
+  "new_runs": 24,
+  "combined_independent_runs": 32,
+  "original_status": "LOCAL_PRECISION_FAIL",
+  "precision_checks": [
+    {
+      "eta": 1.0,
+      "q": 0.0,
+      "annulus": 0,
+      "checks": {
+        "inventory": {
+          "mean": 0.062499999999999785,
+          "standard_error": 0.0,
+          "six_se_relative": 0.0,
+          "budget_relative": 0.05,
+          "pass": true
+        },
+        "axial_energy": {
+          "mean": 0.031241562717590904,
+          "standard_error": 2.883042494084743e-05,
+          "six_se_relative": 0.0055369365229507184,
+          "budget_relative": 0.05,
+          "pass": true
+        },
+        "transverse_energy": {
+          "mean": 0.062476388189760826,
+          "standard_error": 4.3404224976707016e-05,
+          "six_se_relative": 0.004168380365863129,
+          "budget_relative": 0.05,
+          "pass": true
+        }
+      }
+    },
+    {
+      "eta": 1.0,
+      "q": 0.0,
+      "annulus": 1,
+      "checks": {
+        "inventory": {
+          "mean": 0.18749999999999514,
+          "standard_error": 0.0,
+          "six_se_relative": 0.0,
+          "budget_relative": 0.05,
+          "pass": true
+        },
+        "axial_energy": {
+          "mean": 0.09382210363352464,
+          "standard_error": 7.336584814307983e-05,
+          "six_se_relative": 0.004691805787876066,
+          "budget_relative": 0.05,
+          "pass": true
+        },
+        "transverse_energy": {
+          "mean": 0.1874156576476388,
+          "standard_error": 0.00010443571138488761,
+          "six_se_relative": 0.0033434467331829158,
+          "budget_relative": 0.05,
+          "pass": true
+        }
+      }
+    },
+    {
+      "eta": 1.0,
+      "q": 0.0,
+      "annulus": 2,
+      "checks": {
+        "inventory": {
+          "mean": 0.3124999999999967,
+          "standard_error": 0.0,
+          "six_se_relative": 0.0,
+          "budget_relative": 0.05,
+          "pass": true
+        },
+        "axial_energy": {
+          "mean": 0.15632045952734183,
+          "standard_error": 0.00011001724423551399,
+          "six_se_relative": 0.004222757964050292,
+          "budget_relative": 0.05,
+          "pass": true
+        },
+        "transverse_energy": {
+          "mean": 0.3123458589983994,
+          "standard_error": 0.0001833126718078007,
+          "six_se_relative": 0.003521340204009045,
+          "budget_relative": 0.05,
+          "pass": true
+        }
+      }
+    },
+    {
+      "eta": 1.0,
+      "q": 0.0,
+      "annulus": 3,
+      "checks": {
+        "inventory": {
+          "mean": 0.43749999999999817,
+          "standard_error": 0.0,
+          "six_se_relative": 0.0,
+          "budget_relative": 0.05,
+          "pass": true
+        },
+        "axial_energy": {
+          "mean": 0.21912265975412773,
+          "standard_error": 0.00014997053322357389,
+          "six_se_relative": 0.004106481731972008,
+          "budget_relative": 0.05,
+          "pass": true
+        },
+        "transverse_energy": {
+          "mean": 0.43758959822974464,
+          "standard_error": 0.00023642362091454017,
+          "six_se_relative": 0.0032417171962631384,
+          "budget_relative": 0.05,
+          "pass": true
+        }
+      }
+    },
+    {
+      "eta": 1.0,
+      "q": 0.25,
+      "annulus": 0,
+      "checks": {
+        "inventory": {
+          "mean": 0.06060573789808483,
+          "standard_error": 5.285488742744484e-05,
+          "six_se_relative": 0.005232661717574608,
+          "budget_relative": 0.05,
+          "pass": true
+        },
+        "axial_energy": {
+          "mean": 0.029487210639115746,
+          "standard_error": 6.229015508743882e-05,
+          "six_se_relative": 0.012674679036234556,
+          "budget_relative": 0.05,
+          "pass": true
+        },
+        "transverse_energy": {
+          "mean": 0.06002009762083203,
+          "standard_error": 0.00012068272314818201,
+          "six_se_relative": 0.012064231275721378,
+          "budget_relative": 0.05,
+          "pass": true
+        }
+      }
+    },
+    {
+      "eta": 1.0,
+      "q": 0.25,
+      "annulus": 1,
+      "checks": {
+        "inventory": {
+          "mean": 0.17918673223919288,
+          "standard_error": 7.996256000751075e-05,
+          "six_se_relative": 0.002677516097590427,
+          "budget_relative": 0.05,
+          "pass": true
+        },
+        "axial_energy": {
+          "mean": 0.08696892764205283,
+          "standard_error": 8.59206181567044e-05,
+          "six_se_relative": 0.005927676963685486,
+          "budget_relative": 0.05,
+          "pass": true
+        },
+        "transverse_energy": {
+          "mean": 0.17132752905414125,
+          "standard_error": 0.00019185225681288452,
+          "six_se_relative": 0.0067187891358285075,
+          "budget_relative": 0.05,
+          "pass": true
+        }
+      }
+    },
+    {
+      "eta": 1.0,
+      "q": 0.25,
+      "annulus": 2,
+      "checks": {
+        "inventory": {
+          "mean": 0.2720035884115428,
+          "standard_error": 0.00011259646190498914,
+          "six_se_relative": 0.0024837127163476265,
+          "budget_relative": 0.05,
+          "pass": true
+        },
+        "axial_energy": {
+          "mean": 0.1312487982005361,
+          "standard_error": 0.00012357150036620761,
+          "six_se_relative": 0.005649034599649517,
+          "budget_relative": 0.05,
+          "pass": true
+        },
+        "transverse_energy": {
+          "mean": 0.23231636729942218,
+          "standard_error": 0.0001835185563537264,
+          "six_se_relative": 0.0047397062502410135,
+          "budget_relative": 0.05,
+          "pass": true
+        }
+      }
+    },
+    {
+      "eta": 1.0,
+      "q": 0.25,
+      "annulus": 3,
+      "checks": {
+        "inventory": {
+          "mean": 0.26588345766067556,
+          "standard_error": 0.00016547893412097005,
+          "six_se_relative": 0.003734243617340573,
+          "budget_relative": 0.05,
+          "pass": true
+        },
+        "axial_energy": {
+          "mean": 0.12747463214787524,
+          "standard_error": 0.00011636828645176558,
+          "six_se_relative": 0.0054772444285279024,
+          "budget_relative": 0.05,
+          "pass": true
+        },
+        "transverse_energy": {
+          "mean": 0.22137229678618006,
+          "standard_error": 0.00020876186558268185,
+          "six_se_relative": 0.00565821112975997,
+          "budget_relative": 0.05,
+          "pass": true
+        }
+      }
+    },
+    {
+      "eta": 1.0,
+      "q": 0.5,
+      "annulus": 0,
+      "checks": {
+        "inventory": {
+          "mean": 0.05012491544087728,
+          "standard_error": 7.537142654360128e-05,
+          "six_se_relative": 0.009022031364721498,
+          "budget_relative": 0.05,
+          "pass": true
+        },
+        "axial_energy": {
+          "mean": 0.023149814942168036,
+          "standard_error": 5.619911257157125e-05,
+          "six_se_relative": 0.014565761163611633,
+          "budget_relative": 0.05,
+          "pass": true
+        },
+        "transverse_energy": {
+          "mean": 0.03518256058514077,
+          "standard_error": 8.107887681478222e-05,
+          "six_se_relative": 0.013827113569844986,
+          "budget_relative": 0.05,
+          "pass": true
+        }
+      }
+    },
+    {
+      "eta": 1.0,
+      "q": 0.5,
+      "annulus": 1,
+      "checks": {
+        "inventory": {
+          "mean": 0.13820923169453936,
+          "standard_error": 0.0001372644833379207,
+          "six_se_relative": 0.005958986168505443,
+          "budget_relative": 0.05,
+          "pass": true
+        },
+        "axial_energy": {
+          "mean": 0.06367586027585856,
+          "standard_error": 8.041160479077559e-05,
+          "six_se_relative": 0.007576962865589621,
+          "budget_relative": 0.05,
+          "pass": true
+        },
+        "transverse_energy": {
+          "mean": 0.09476398362734743,
+          "standard_error": 0.00016945523297732357,
+          "six_se_relative": 0.010729090936723014,
+          "budget_relative": 0.05,
+          "pass": true
+        }
+      }
+    },
+    {
+      "eta": 1.0,
+      "q": 0.5,
+      "annulus": 2,
+      "checks": {
+        "inventory": {
+          "mean": 0.19147634241316075,
+          "standard_error": 0.00014720592997759517,
+          "six_se_relative": 0.004612766092845858,
+          "budget_relative": 0.05,
+          "pass": true
+        },
+        "axial_energy": {
+          "mean": 0.08733776879985868,
+          "standard_error": 0.00013250767716429203,
+          "six_se_relative": 0.009103118546658347,
+          "budget_relative": 0.05,
+          "pass": true
+        },
+        "transverse_energy": {
+          "mean": 0.13265427787405454,
+          "standard_error": 0.00013753616809463997,
+          "six_se_relative": 0.006220809624785132,
+          "budget_relative": 0.05,
+          "pass": true
+        }
+      }
+    },
+    {
+      "eta": 1.0,
+      "q": 0.5,
+      "annulus": 3,
+      "checks": {
+        "inventory": {
+          "mean": 0.19727019601398055,
+          "standard_error": 0.00014895469102621755,
+          "six_se_relative": 0.004530477305826608,
+          "budget_relative": 0.05,
+          "pass": true
+        },
+        "axial_energy": {
+          "mean": 0.08976869166508103,
+          "standard_error": 0.0001069654612717093,
+          "six_se_relative": 0.007149405385395693,
+          "budget_relative": 0.05,
+          "pass": true
+        },
+        "transverse_energy": {
+          "mean": 0.15354766538785666,
+          "standard_error": 0.00021799203404936855,
+          "six_se_relative": 0.00851821615777983,
+          "budget_relative": 0.05,
+          "pass": true
+        }
+      }
+    },
+    {
+      "eta": 1.0,
+      "q": 0.75,
+      "annulus": 0,
+      "checks": {
+        "inventory": {
+          "mean": 0.03322563038931951,
+          "standard_error": 7.88655887575707e-05,
+          "six_se_relative": 0.014241822562907153,
+          "budget_relative": 0.05,
+          "pass": true
+        },
+        "axial_energy": {
+          "mean": 0.014197784530230063,
+          "standard_error": 5.123269590008672e-05,
+          "six_se_relative": 0.021650995952643835,
+          "budget_relative": 0.05,
+          "pass": true
+        },
+        "transverse_energy": {
+          "mean": 0.013774320470277268,
+          "standard_error": 4.794311262584789e-05,
+          "six_se_relative": 0.02088369269292142,
+          "budget_relative": 0.05,
+          "pass": true
+        }
+      }
+    },
+    {
+      "eta": 1.0,
+      "q": 0.75,
+      "annulus": 1,
+      "checks": {
+        "inventory": {
+          "mean": 0.09264639483557806,
+          "standard_error": 0.00010684624146718118,
+          "six_se_relative": 0.006919615705941108,
+          "budget_relative": 0.05,
+          "pass": true
+        },
+        "axial_energy": {
+          "mean": 0.03971163991096438,
+          "standard_error": 5.936894021185803e-05,
+          "six_se_relative": 0.00897000582372821,
+          "budget_relative": 0.05,
+          "pass": true
+        },
+        "transverse_energy": {
+          "mean": 0.041546227367754845,
+          "standard_error": 8.4583970553442e-05,
+          "six_se_relative": 0.012215400903393204,
+          "budget_relative": 0.05,
+          "pass": true
+        }
+      }
+    },
+    {
+      "eta": 1.0,
+      "q": 0.75,
+      "annulus": 2,
+      "checks": {
+        "inventory": {
+          "mean": 0.13352816502253195,
+          "standard_error": 0.00012599776648409937,
+          "six_se_relative": 0.005661626509860513,
+          "budget_relative": 0.05,
+          "pass": true
+        },
+        "axial_energy": {
+          "mean": 0.05712188216664854,
+          "standard_error": 8.08107804955854e-05,
+          "six_se_relative": 0.00848824766591126,
+          "budget_relative": 0.05,
+          "pass": true
+        },
+        "transverse_energy": {
+          "mean": 0.06941358914472032,
+          "standard_error": 0.00011073640510734757,
+          "six_se_relative": 0.009571878342997654,
+          "budget_relative": 0.05,
+          "pass": true
+        }
+      }
+    },
+    {
+      "eta": 1.0,
+      "q": 0.75,
+      "annulus": 3,
+      "checks": {
+        "inventory": {
+          "mean": 0.15022918780644773,
+          "standard_error": 0.00012371733409346721,
+          "six_se_relative": 0.004941143697835689,
+          "budget_relative": 0.05,
+          "pass": true
+        },
+        "axial_energy": {
+          "mean": 0.0643890199889699,
+          "standard_error": 0.00010292898052852693,
+          "six_se_relative": 0.009591291858098703,
+          "budget_relative": 0.05,
+          "pass": true
+        },
+        "transverse_energy": {
+          "mean": 0.09606006480533372,
+          "standard_error": 0.00013689967750522844,
+          "six_se_relative": 0.00855087977190041,
+          "budget_relative": 0.05,
+          "pass": true
+        }
+      }
+    },
+    {
+      "eta": 1.0,
+      "q": 1.0,
+      "annulus": 0,
+      "checks": {
+        "inventory": {
+          "mean": 0.02152400679058499,
+          "standard_error": 5.777414844947582e-05,
+          "six_se_relative": 0.01610503537141068,
+          "budget_relative": 0.05,
+          "pass": true
+        },
+        "axial_energy": {
+          "mean": 0.008558619951452125,
+          "standard_error": 3.7602842615898344e-05,
+          "six_se_relative": 0.026361382673279005,
+          "budget_relative": 0.05,
+          "pass": true
+        },
+        "transverse_energy": {
+          "mean": 0.005674473023137081,
+          "standard_error": 2.325392397698299e-05,
+          "six_se_relative": 0.024587929714883657,
+          "budget_relative": 0.05,
+          "pass": true
+        }
+      }
+    },
+    {
+      "eta": 1.0,
+      "q": 1.0,
+      "annulus": 1,
+      "checks": {
+        "inventory": {
+          "mean": 0.0611111627684697,
+          "standard_error": 6.752284744440092e-05,
+          "six_se_relative": 0.006629510326964944,
+          "budget_relative": 0.05,
+          "pass": true
+        },
+        "axial_energy": {
+          "mean": 0.024377048625353254,
+          "standard_error": 5.937586820174096e-05,
+          "six_se_relative": 0.014614370044777444,
+          "budget_relative": 0.05,
+          "pass": true
+        },
+        "transverse_energy": {
+          "mean": 0.018190633543670908,
+          "standard_error": 3.7544492394273235e-05,
+          "six_se_relative": 0.012383678326806646,
+          "budget_relative": 0.05,
+          "pass": true
+        }
+      }
+    },
+    {
+      "eta": 1.0,
+      "q": 1.0,
+      "annulus": 2,
+      "checks": {
+        "inventory": {
+          "mean": 0.09218923913108018,
+          "standard_error": 0.00010427448627456967,
+          "six_se_relative": 0.006786550399421735,
+          "budget_relative": 0.05,
+          "pass": true
+        },
+        "axial_energy": {
+          "mean": 0.036845445556099504,
+          "standard_error": 7.707241493239232e-05,
+          "six_se_relative": 0.012550655382637953,
+          "budget_relative": 0.05,
+          "pass": true
+        },
+        "transverse_energy": {
+          "mean": 0.03410162788113182,
+          "standard_error": 5.0807978755221066e-05,
+          "six_se_relative": 0.0089393935560477,
+          "budget_relative": 0.05,
+          "pass": true
+        }
+      }
+    },
+    {
+      "eta": 1.0,
+      "q": 1.0,
+      "annulus": 3,
+      "checks": {
+        "inventory": {
+          "mean": 0.11117369333903046,
+          "standard_error": 0.00014255245128040633,
+          "six_se_relative": 0.007693499082324336,
+          "budget_relative": 0.05,
+          "pass": true
+        },
+        "axial_energy": {
+          "mean": 0.04466798709669986,
+          "standard_error": 0.00010867059396535042,
+          "six_se_relative": 0.01459711095511342,
+          "budget_relative": 0.05,
+          "pass": true
+        },
+        "transverse_energy": {
+          "mean": 0.05315204814343266,
+          "standard_error": 0.00010342899962706774,
+          "six_se_relative": 0.011675448443449738,
+          "budget_relative": 0.05,
+          "pass": true
+        }
+      }
+    }
+  ],
+  "failed_groups": [],
+  "rejected_manifest_controls": 5,
+  "sample_controls": "PASS",
+  "peak_rss_bytes_range": [
+    55410688,
+    56393728
+  ],
+  "elapsed_seconds_range": [
+    3.01,
+    3.7
+  ],
+  "scope": "Fixed-size sampling follow-up after a selected failure. Original agreement and refinement evidence remains separate.",
+  "sha256": {
+    "output/graduate-sparta-local-precision-followup-20261130/li.species": "46f48e00758a3198a4e397f906042183aa7bd18cc3bbc01618e5eab22c2f715d",
+    "output/graduate-sparta-local-precision-followup-20261130/run-manifest.json": "ad13f8f1baff94acc81a7c8d05617d31d712b2b97be054618d0327a9afd87b4a",
+    "output/graduate-sparta-local-precision-followup-20261130/li-a1.0.vss": "aefefaaabb009a06d668b5c0a0fecb0ae3f9cd1a89a32fbfdb01136329d602e9",
+    "output/graduate-sparta-local-precision-followup-20261130/k32/in.cylinder": "9b0e2960aa7e73bb9997445ebb8228c2fb83f3824ee10a6aaf3b679f559f8c03",
+    "output/graduate-sparta-local-precision-followup-20261130/k32/performance.log": "d26adf732eaa1232f917091e601cdb731e8545363be8e336853c853ed15164d9",
+    "output/graduate-sparta-local-precision-followup-20261130/k32/screen.log": "69b4625fad6d31791475d9c401e2fd7856081e3645c06764d5d588b597e48009",
+    "output/graduate-sparta-local-precision-followup-20261130/k32/solver.log": "1289a03bd1341d397d52b44e76a0b139e6ba24039265303125ffcc863f23b4a8",
+    "output/graduate-sparta-local-precision-followup-20261130/k17/in.cylinder": "84b9f1fe6259940c1919ea1456a1c89ae9e48556e6388c495e559b81fb49a0b9",
+    "output/graduate-sparta-local-precision-followup-20261130/k17/performance.log": "a4ea564cb910ac3c0934b962d87ad206029f47dbaf839257bcd73458283dbb5e",
+    "output/graduate-sparta-local-precision-followup-20261130/k17/screen.log": "c03f637fb946ec5f9f946568101787fe149f3c8b583616639e923944511e4894",
+    "output/graduate-sparta-local-precision-followup-20261130/k17/solver.log": "d5d98283c5b9f331682541bca989325490c0f1db01b3030d81adae8ea252399c",
+    "output/graduate-sparta-local-precision-followup-20261130/k28/in.cylinder": "7a0c3f9134b0777f10aaebe3c44f2d2781805207e44d79586a851bff0056d7f8",
+    "output/graduate-sparta-local-precision-followup-20261130/k28/performance.log": "f2a89e294282e22075d9c6b1d186ee7b187e32d67a3d1e1df04d1bf9b89bd6e6",
+    "output/graduate-sparta-local-precision-followup-20261130/k28/screen.log": "48af76e5c07f5c3e31d95be563a792f3c649ef2d3b5f0f658bd79702c0492fde",
+    "output/graduate-sparta-local-precision-followup-20261130/k28/solver.log": "4e74619d9637af5bd52f245d51d2f1d9999ba054b352d82dbcc48afe81f74fda",
+    "output/graduate-sparta-local-precision-followup-20261130/k10/in.cylinder": "67ddfff0f637d723fe5c9b1925d3ca1907f6193ba99752fd030b9e4e9b9946f4",
+    "output/graduate-sparta-local-precision-followup-20261130/k10/performance.log": "4125288222b1ef95967fa55ebcd3cb284d9ce3c5ffabfe455e7030bf6da4c3fb",
+    "output/graduate-sparta-local-precision-followup-20261130/k10/screen.log": "6b78977f51be83eb48dd834a7e2d3cd0bd9dda3b279ecc1ab3ed5e0dbf0fc8c7",
+    "output/graduate-sparta-local-precision-followup-20261130/k10/solver.log": "6eabef45e51d4d1459526f60feed3795598a194ba68ca4c2b2e99e6fac475ea2",
+    "output/graduate-sparta-local-precision-followup-20261130/k26/in.cylinder": "be018b575f7f2e5284e979f2851b66d5c456722fa97e056de1ee19994ad9f419",
+    "output/graduate-sparta-local-precision-followup-20261130/k26/performance.log": "528c0f7a967b72c8d58dd5a7c2455f7f3a8bcb0c998c8c29b057c392592092e7",
+    "output/graduate-sparta-local-precision-followup-20261130/k26/screen.log": "69542d05b2b4da0b615e1de961ef6a7c35de08ea4eca7de24d46ca66c275e803",
+    "output/graduate-sparta-local-precision-followup-20261130/k26/solver.log": "3aca6838519d7432ca08a0453bd66e7c226da4529be6dfa33748ee3c2dcb2d7c",
+    "output/graduate-sparta-local-precision-followup-20261130/k19/in.cylinder": "bc0a73ed5caf6bf2e92485f89f851379114a5a60b963de91664bdb13aed4ef1b",
+    "output/graduate-sparta-local-precision-followup-20261130/k19/performance.log": "794cc0c85326efc31950d4ef1888857123148724653d91004b71f85cb275ecb0",
+    "output/graduate-sparta-local-precision-followup-20261130/k19/screen.log": "f18105428ef16d979f028abdf80da70ebf0cd15a8c25be1db0a96d322613556f",
+    "output/graduate-sparta-local-precision-followup-20261130/k19/solver.log": "8a2307263257d3b92da4e58622324048737776762a6ec852ef5b14d0f729f66d",
+    "output/graduate-sparta-local-precision-followup-20261130/k21/in.cylinder": "50870a818f3853861c5392039009187641960190f2ee2f5258e79179cdae8622",
+    "output/graduate-sparta-local-precision-followup-20261130/k21/performance.log": "62813c271eaeb818601c9d966e5c50e267c0cde97aed96d893a780d4f0e92a50",
+    "output/graduate-sparta-local-precision-followup-20261130/k21/screen.log": "3568a56c4b9c33d5c66407de3855b58839969557205472d4ef046906c16df312",
+    "output/graduate-sparta-local-precision-followup-20261130/k21/solver.log": "85eb59fa6bf33460d35d8ad7ab3103b08c4be53efb4f0095407b7151907b96b4",
+    "output/graduate-sparta-local-precision-followup-20261130/k20/in.cylinder": "21fd22b88400394d592a590dd69387375eb6dca4073cb89675240a02659a94e9",
+    "output/graduate-sparta-local-precision-followup-20261130/k20/performance.log": "d620c38ef6b230aa0c156c656155f190638d5ef62b26f8735f7fff6a67f00ded",
+    "output/graduate-sparta-local-precision-followup-20261130/k20/screen.log": "1741272050e2f3bcdc410489ca1054d1ab10eec112ab4985740337b47efc9ec5",
+    "output/graduate-sparta-local-precision-followup-20261130/k20/solver.log": "e93f159cad1ec678fadc1879f75f869d3d8a11e1f3854f97608e2702df79e50e",
+    "output/graduate-sparta-local-precision-followup-20261130/k27/in.cylinder": "27d2dbc605205ffc3c58e1ae3539db8775d78bf089cd5befad2dc533057b0f8d",
+    "output/graduate-sparta-local-precision-followup-20261130/k27/performance.log": "49e60119361bac3e3f9ccd49e9b87da3cf169ac07096955c3a24bce2b4a9798c",
+    "output/graduate-sparta-local-precision-followup-20261130/k27/screen.log": "219631a3be575df9ff940e9f5321cce36794367a437de2c65a7d20e91f9d01f6",
+    "output/graduate-sparta-local-precision-followup-20261130/k27/solver.log": "aaf6aed0034f6cfc138ebbaa65d1ee7220e512747f5c60b239c4e4f319b1f9b7",
+    "output/graduate-sparta-local-precision-followup-20261130/k18/in.cylinder": "09c0a749bda0f14a31f40448ee315c0c3903dc4ceadbb6aa0360d58a0512168e",
+    "output/graduate-sparta-local-precision-followup-20261130/k18/performance.log": "9fb9725b8bbb250d6208012767c7a6c886596bd1e4f1bdfbcf62e47f7fb42065",
+    "output/graduate-sparta-local-precision-followup-20261130/k18/screen.log": "8663380430307553a9cea3512ba6b2d7576b20abcae122eda666832fd4f3f111",
+    "output/graduate-sparta-local-precision-followup-20261130/k18/solver.log": "104789ccf9186cda74b74a9efd6300b76bb6c4b814ae046e00e3d8ce7316ad88",
+    "output/graduate-sparta-local-precision-followup-20261130/k11/in.cylinder": "0c52e90be72cbb2e9e90d637ecea2e13bab5d84bd205ea74e44040885629d11e",
+    "output/graduate-sparta-local-precision-followup-20261130/k11/performance.log": "ce63087e0ed58b5e988f0e17da12810444c6c3fe4c3f70b1cf697884d3310a76",
+    "output/graduate-sparta-local-precision-followup-20261130/k11/screen.log": "0bcd7891b630885edbca79296645f6c749e326475240f8966a7dee714ed8c369",
+    "output/graduate-sparta-local-precision-followup-20261130/k11/solver.log": "30982a1f0bd13e66e1bd0f19ea8e8663de22ddb99320f94b662d0e8d23c92d96",
+    "output/graduate-sparta-local-precision-followup-20261130/k16/in.cylinder": "de7bb5022825f853dbfe5c2a3c289754f19c2eeed69fd86e7e1f42441a178a46",
+    "output/graduate-sparta-local-precision-followup-20261130/k16/performance.log": "6efc4ce45b5fba561e9ed3a5a508bc07935d9dcc01bb3e006193d29cffc045d2",
+    "output/graduate-sparta-local-precision-followup-20261130/k16/screen.log": "b5b6869406c93cb3a71b03f5d98e1557aededeccc9591ad4816d3aeb6ae9c631",
+    "output/graduate-sparta-local-precision-followup-20261130/k16/solver.log": "5804a4dcea3eccc58540d528be7444b694484625d4466edaa36f868c6a418651",
+    "output/graduate-sparta-local-precision-followup-20261130/k29/in.cylinder": "295ff7ade284c1c2cd9542cd40cbb15bdf163542b7166df1cf97ce48d1cfe830",
+    "output/graduate-sparta-local-precision-followup-20261130/k29/performance.log": "350cdc7a54ecba85e38cad1d6695b0273ccd8919228e665ad7a47aec9cdd37a5",
+    "output/graduate-sparta-local-precision-followup-20261130/k29/screen.log": "04f119bf7e2befdf6494bddbe777afab727541a8b4a5a4936cba0a19185ae34d",
+    "output/graduate-sparta-local-precision-followup-20261130/k29/solver.log": "17f3683ba86b94467e2163a6bd9fc7bcfa83f8373d5c853f36a02f828f6735b9",
+    "output/graduate-sparta-local-precision-followup-20261130/k9/in.cylinder": "e5d302f0ef8b47f13ef766aef41ec5bc19bff88d41e09a6414fe6faa9d9e3543",
+    "output/graduate-sparta-local-precision-followup-20261130/k9/performance.log": "43dfd23f72f93260b15117e33d10d7a5149bdfd9f040852f8320e6b9df42c3d9",
+    "output/graduate-sparta-local-precision-followup-20261130/k9/screen.log": "a65a2d58b9e883d90ad7a6309485a4a74659d2e1535fdc9354c2d69d5b2fe676",
+    "output/graduate-sparta-local-precision-followup-20261130/k9/solver.log": "e72250630e44f6a5749a75df6172be3334cec74f17dc4d056ea87a163bac9d02",
+    "output/graduate-sparta-local-precision-followup-20261130/k30/in.cylinder": "eb1b6fe137e16a22c9f1f76b3207de152e0080f40ee9ad3e1d58343fae743ec3",
+    "output/graduate-sparta-local-precision-followup-20261130/k30/performance.log": "26ff264eaa15424dc2356f9589ba71c5718fa83d0ed239c638bde7f6e83eb11c",
+    "output/graduate-sparta-local-precision-followup-20261130/k30/screen.log": "45778e7a79e075e3fe20362f31e82821db081bcb3610b361231b02b7312bd6b0",
+    "output/graduate-sparta-local-precision-followup-20261130/k30/solver.log": "cc690cf18e676f6a06b1056c822b7d7d8f018050d4192a92a1115454e743f3e0",
+    "output/graduate-sparta-local-precision-followup-20261130/k31/in.cylinder": "187a8845f908e35b4e3b7844465db49981982401f50cebabd34b4a4a9597e6bd",
+    "output/graduate-sparta-local-precision-followup-20261130/k31/performance.log": "920305eae23db60484b48914d77cab03e10760e71094f1e00b96970db6c2db1c",
+    "output/graduate-sparta-local-precision-followup-20261130/k31/screen.log": "8276cd5bb60104af3d6371f34bddbf1091b4c7ed8ca1577137a3f5fe6301248f",
+    "output/graduate-sparta-local-precision-followup-20261130/k31/solver.log": "cbceb956b8c6426492e5d508ee132eeae9164a7e315324569e8aca7d3c1ae5bb",
+    "output/graduate-sparta-local-precision-followup-20261130/k13/in.cylinder": "3a5db898c7fb0867308a2d720517bc9fcea1ea31cd4204fa70ffcc7067072c79",
+    "output/graduate-sparta-local-precision-followup-20261130/k13/performance.log": "6a079758df16c782f72956510d7564134f5ec7c0aa1f2466f9130c59deaed423",
+    "output/graduate-sparta-local-precision-followup-20261130/k13/screen.log": "ab199a2f3982ad613190247898bfbb35c1da227019da8db2d9d38761504a15a1",
+    "output/graduate-sparta-local-precision-followup-20261130/k13/solver.log": "add0ace3c31f3957a46ba20c8dcd097b4dd7a7210096099c3cd5b60e7604f70d",
+    "output/graduate-sparta-local-precision-followup-20261130/k14/in.cylinder": "1ccf73d95f6c4c970ff32c8fbc1f0c26b45fa3702f3a4c6cd29aeb3e9899807e",
+    "output/graduate-sparta-local-precision-followup-20261130/k14/performance.log": "a7135360afc8dfc9fb08eccc7cafe6392f31a702a29f5ff1082e422cfe3a0d8a",
+    "output/graduate-sparta-local-precision-followup-20261130/k14/screen.log": "9e6d643bb4c91264c86bf1675a378aef76ef249453634d52277a6609dfbd3a02",
+    "output/graduate-sparta-local-precision-followup-20261130/k14/solver.log": "04e23483868050f183377518db8627f53fe418b80fd114e28120d5c510e71b36",
+    "output/graduate-sparta-local-precision-followup-20261130/k22/in.cylinder": "e4a4f9c3ed31e18489d66a03aa7d3434d10ffcd677cb600b23517b4871457975",
+    "output/graduate-sparta-local-precision-followup-20261130/k22/performance.log": "488417794e90f5572948ebec7d348a234ef272161ed859e53d1d6f9b47907517",
+    "output/graduate-sparta-local-precision-followup-20261130/k22/screen.log": "d8f476cfbcbad700f70cdcd910e9e473a52d2bfebe2f92763094ea81edada1ea",
+    "output/graduate-sparta-local-precision-followup-20261130/k22/solver.log": "67f42579d2fc91c8b728398fa14e0a083d52fdbb71d9331ae8197367a783b8f4",
+    "output/graduate-sparta-local-precision-followup-20261130/k25/in.cylinder": "6b950c7a7f79e69134f86811232f799beb98d553b441e5e93ce9b295a8f07c75",
+    "output/graduate-sparta-local-precision-followup-20261130/k25/performance.log": "3308fcd40f89ee641c699811206e4605a3893617b7fa0df67582e740cc9f4dc8",
+    "output/graduate-sparta-local-precision-followup-20261130/k25/screen.log": "864a75fae292ef66e85c76394ddb52c18748a73536f528331a8e5fb6028be1f8",
+    "output/graduate-sparta-local-precision-followup-20261130/k25/solver.log": "f032586c3e90607dc1672ce53ce611e17ffea30fd074e58a6eea3f8645a003b5",
+    "output/graduate-sparta-local-precision-followup-20261130/k24/in.cylinder": "5fe85c6d1f1197bab42b1907abb0b031787f2c26c5d1e7bb1855ae22fd2e8fd3",
+    "output/graduate-sparta-local-precision-followup-20261130/k24/performance.log": "f96703067e7175b843855d93151bc39bf719674039b5c7df4ee5fa85d49eedaa",
+    "output/graduate-sparta-local-precision-followup-20261130/k24/screen.log": "3365784d4b18fb116cd7f1853db2190483d0274397175fd68d422c783179c615",
+    "output/graduate-sparta-local-precision-followup-20261130/k24/solver.log": "500fbdc4aeac022385a95459fe695fdce94e739f4832c281c4fd67073b0fd191",
+    "output/graduate-sparta-local-precision-followup-20261130/k23/in.cylinder": "9063c42724f70c359a6791e911c755120443b892fd1859b8ac0ef6090d8ded34",
+    "output/graduate-sparta-local-precision-followup-20261130/k23/performance.log": "da857eb77241e12a631ffc9deb108a2d371eb08d83aaa075d09446f62d69d0c5",
+    "output/graduate-sparta-local-precision-followup-20261130/k23/screen.log": "e880dc48ac03f55f373432110b9616a868a60b4469be6a9fe8bcad8e6194b7b5",
+    "output/graduate-sparta-local-precision-followup-20261130/k23/solver.log": "7a59989ea3afa93ac5b788df1d53f220e9090d15ffbf20b637ffdd1fa228ad5d",
+    "output/graduate-sparta-local-precision-followup-20261130/k15/in.cylinder": "28a9bfbdb3e8b2277fe93cbeafa941b5f105b513c33eb4c3cf0a9bbc5d7428f1",
+    "output/graduate-sparta-local-precision-followup-20261130/k15/performance.log": "665f0dfdfcda8ed101ed95989caf2db448c03046e7681c81dd6fefc5a58ff6f0",
+    "output/graduate-sparta-local-precision-followup-20261130/k15/screen.log": "0cb1f1b9e26b00b9787edc0da068ae974906758baeb1f967c295a4cc5e9fa6cd",
+    "output/graduate-sparta-local-precision-followup-20261130/k15/solver.log": "8220b5362b0768b99254b9b464ea7b32c1b2c64e583fcdcd7b65ac28eab0aed2",
+    "output/graduate-sparta-local-precision-followup-20261130/k12/in.cylinder": "ac31069ec3f295081da468dac5ce39b0613d994c6a4f80c75b4b68f91721fb2b",
+    "output/graduate-sparta-local-precision-followup-20261130/k12/performance.log": "b074d4ff4bab4fdfb79c947b462766838dfcbcc0e5fbfd642d4c4e2d423dd9d8",
+    "output/graduate-sparta-local-precision-followup-20261130/k12/screen.log": "ae182b9b9b8fe2150ec164a7a93ec72cea85a55e35b513889039f77adda94182",
+    "output/graduate-sparta-local-precision-followup-20261130/k12/solver.log": "f90a1b559f22c18c72362f2aaec59287c48a28c2182d1582b39b501088f972f3",
+    "scientific/continuous-extraction/audit_sparta_local_precision_followup.py": "11263e03177fcad1efd4fcf4cfc50d0a93a8c555d986a0f1a2057459293003a1",
+    "scientific/continuous-extraction/benchmark_sparta_local_precision_followup.py": "b63f5daa264f59f5dd60a7ea4c4562652bfdaa504d29269acad05feb8aeb7f14",
+    "scientific/continuous-extraction/audit_sparta_local_precision.py": "5c2fd2d91c5b15862f775c59d6a50f7336e2d2bd9f36b001213f5c934fd6e464",
+    "scientific/continuous-extraction/audit_sparta_local.py": "9a986e3a60675c2b1c40f10d05b4f33e4da82493912829a23f09f931e69ce85b",
+    "docs/requirements/studies/S-01-SPARTA-LOCAL-PRECISION-FOLLOWUP.md": "f3f95282c0799aa1478d1b82a11f60a1ba288bbc12ee0917918fcabd8429939d",
+    "output/graduate-sparta-local-precision-20261130/evidence.json": "73f846bc4aa641d7f652aaefc3ab64f4ef16ae59fe69ddee1c806d2d75db00ed",
+    "output/graduate-sparta-local-precision-20261130/run-manifest.json": "28ff6c06ccb456ebd1d67b3d218dbdc2c49aa397c5828aab9e18ae4ddb217158"
+  }
+}

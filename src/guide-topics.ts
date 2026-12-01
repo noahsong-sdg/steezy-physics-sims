@@ -19,10 +19,13 @@ export const numberedTutorials = [
  {number:'03',title:'Heating and cooling',topics:[
   {id:'budget',heading:'Why add a temperature model?',diagram:'energy',actions:[['work','Show drive work'],['thermal','Open thermal controls'],['thermalPlot','Show temperature']]},
   {id:'flow',heading:'Where does the heat go?',diagram:'heat-flow',actions:[['thermalProfile','Show temperature profile'],['gasEnergy','Show species energy']]},
+  {id:'electron-energy',heading:'Does constant electron energy mean constant temperature?',actions:[]},
   {id:'limits',heading:'Can a field change decrease resistive heating?',diagram:'magnetic',actions:[['magneticLeverage','Show magnetic leverage'],['lithiumSurfaces','Show lithium surfaces']]},
  ]},
  {number:'04',title:'Purity and recovery',topics:[
   {id:'sample',heading:'How much light isotope did you keep?',diagram:'inventory-cut',actions:[['collection','Show end-of-run cuts'],['cut','Probe collection curve']]},
+  {id:'continuous',heading:'What changes during continuous collection?',actions:[]},
+  {id:'process-study',heading:'Can a separator deliver useful product at acceptable power?',actions:[]},
   {id:'stages',heading:'Why use more than one stage?',diagram:'stages',actions:[['cascade','Show stages reference'],['stageControls','Adjust stages']]},
   {id:'pumping',heading:'How much gas can enter a process?',diagram:'pumping',actions:[['pumping','Show pumping reference'],['pumpControls','Adjust pump speed']]},
  ]},
@@ -38,6 +41,7 @@ export const numberedTutorials = [
  {number:'06',title:'Model accuracy',topics:[
   {id:'questions',heading:'What does a test show?',actions:[['modelInfo','Open qualification and evidence']]},
   {id:'sensitivity',heading:'Which input can change the result?',actions:[['pin','Pin accepted run A'],['diffusion','Adjust diffusivity'],['newRun','New run'],['separationPlot','Show separation over time']]},
+  {id:'data-window',heading:'Can a partial rate pass every numerical check?',actions:[]},
   {id:'prediction',heading:'Which predictions have sufficient evidence?',diagram:'diagnostic',actions:[['modelInfo','Open measured-reference assessment']]},
  ]},
  {number:'07',title:'Beam-driven neutron source',topics:[
@@ -45,7 +49,11 @@ export const numberedTutorials = [
   {id:'stopping',heading:'Why do most ions heat the target?',actions:[]},
   {id:'current',heading:'What changes when beam current increases?',actions:[['beamSource','Open the source example']]},
   {id:'loading',heading:'Why does output change during a pulse?',actions:[['beamTarget','Open the target example']]},
+  {id:'coolant',heading:'How does heat reach the coolant?',actions:[]},
   {id:'limits',heading:'What does this source tell us about a power plant?',actions:[]},
+  {id:'operating-study',heading:'Which target uncertainty controls the operating conclusion?',actions:[]},
+  {id:'test-missing-states-and-charged-decay-heat',heading:'Test missing states and charged decay heat',actions:[]},
+  {id:'check-product-data-and-scattered-beta-heat',heading:'Check product data and scattered beta heat',actions:[]},
  ]},
 ] as const satisfies readonly {number:string;title:string;topics:readonly GuideTopic[]}[];
 /** Additional actions for the numbered tutorials. */

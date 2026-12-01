@@ -1,0 +1,69 @@
+SPARTA (27 Aug 2026)
+Running on 1 MPI task(s)
+Created orthogonal box = (0 0 -0.5) to (0.8 0.12 0.5)
+Created 7680 child grid cells
+  CPU time = 0.000497103 secs
+  create/ghost percent = 28.9688 71.0312
+Creating particles ...
+Created 65536 particles
+  CPU time = 0.0040381 secs
+Memory usage per proc in Mbytes:
+  particles (ave,min,max) = 6.25 6.25 6.25
+  grid      (ave,min,max) = 1.51379 1.51379 1.51379
+  surf      (ave,min,max) = 0 0 0
+  modify    (ave,min,max) = 0 0 0
+  total     (ave,min,max) = 7.76379 7.76379 7.76379
+Step Np c_energy
+       0    65536 6.789632213006359e-16
+     160    18570 1.0052046523557123e-16
+Loop time of 0.199015 on 1 procs for 160 steps with 18570 particles
+Performance: 803.959 timesteps/s, 14.930 Mparticle-step/s
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Move    | 0.15204    | 0.15204    | 0.15204    |   0.0 | 76.40
+Coll    | 0.037287   | 0.037287   | 0.037287   |   0.0 | 18.74
+Sort    | 0.0095026  | 0.0095026  | 0.0095026  |   0.0 |  4.77
+Comm    | 0.00014734 | 0.00014734 | 0.00014734 |   0.0 |  0.07
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 2.408e-05  | 2.408e-05  | 2.408e-05  |   0.0 |  0.01
+MPI Sync| 5.722e-06  | 5.722e-06  | 5.722e-06  |   0.0 |  0.00
+Other   |            | 5.96e-06   |            |       |  0.00
+
+Particle moves    = 6290989 (6.29M)
+Cells touched     = 8360033 (8.36M)
+Particle comms    = 0 (0K)
+Boundary collides = 0 (0K)
+Boundary exits    = 46966 (47K)
+SurfColl checks   = 0 (0K)
+SurfColl occurs   = 0 (0K)
+Surf reactions    = 0 (0K)
+Collide attempts  = 211858 (0.212M)
+Collide occurs    = 163720 (0.164M)
+Gas reactions     = 0 (0K)
+Particles stuck   = 0
+Axisymm bad moves = 0
+
+Particle-moves/CPUsec/proc: 3.16106e+07
+Particle-moves/step: 39318.7
+Cell-touches/particle/step: 1.32889
+Particle comm iterations/step: 1
+Particle fraction communicated: 0
+Particle fraction colliding with boundary: 0
+Particle fraction exiting boundary: 0.0074656
+Surface-checks/particle/step: 0
+Surface-collisions/particle/step: 0
+Surface-reactions/particle/step: 0
+Collision-attempts/particle/step: 0.0336764
+Collisions/particle/step: 0.0260245
+Gas-reactions/particle/step: 0
+
+Particles: 18570 ave 18570 max 18570 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Cells:     7680 ave 7680 max 7680 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+GhostCell: 0 ave 0 max 0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+EmptyCell: 0 ave 0 max 0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0

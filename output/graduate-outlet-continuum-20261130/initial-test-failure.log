@@ -1,0 +1,33 @@
+.F..
+======================================================================
+FAIL: test_symmetric_zero_rotation_has_half_recovery (__main__.OutletContinuumControls.test_symmetric_zero_rotation_has_half_recovery)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/noahs/Developer/mass-spinner/scientific/continuous-extraction/test_outlet_continuum.py", line 12, in test_symmetric_zero_rotation_has_half_recovery
+    np.testing.assert_allclose(values[:3],[.0759,.5,.5/tau],rtol=1e-9,atol=1e-12)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/noahs/Developer/salamander-env/envs/moose/lib/python3.14/site-packages/numpy/testing/_private/utils.py", line 1780, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         verbose=verbose, header=header, equal_nan=equal_nan,
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         strict=strict)
+                         ^^^^^^^^^^^^^^
+  File "/Users/noahs/Developer/salamander-env/envs/moose/lib/python3.14/site-packages/numpy/testing/_private/utils.py", line 988, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError:
+Not equal to tolerance rtol=1e-09, atol=1e-12
+
+Mismatched elements: 2 / 3 (66.7%)
+Mismatch at indices:
+ [1]: 0.3986964847935347 (ACTUAL), 0.5 (DESIRED)
+ [2]: 7.973929695879155 (ACTUAL), 10.0 (DESIRED)
+Max absolute difference among violations: 2.0260703
+Max relative difference among violations: 0.20260703
+ ACTUAL: array([0.0759  , 0.398696, 7.97393 ])
+ DESIRED: array([ 0.0759,  0.5   , 10.    ])
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.104s
+
+FAILED (failures=1)

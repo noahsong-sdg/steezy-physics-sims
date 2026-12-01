@@ -1,0 +1,6 @@
+{
+  "executedSource": "scientific/reactor-engineering/steel_iteration_blocks.py",
+  "snapshot": "output/graduate-steel-iteration-blocks-20261130/steel_iteration_blocks.executed.py",
+  "snapshotSHA256": "8ef7ab30e3aea8c4595a1b3d21e3b4869d26accfd62e0468fba602069c2a7aa9",
+  "reason": "Unsigned decreasing count checks were corrected after launch. Native counts are signed integers; persisted arrays are recomputed with the corrected helper."
+}

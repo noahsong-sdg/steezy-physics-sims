@@ -1,0 +1,65 @@
+{
+  "mg25": {
+    "center": 2.1700507614213196,
+    "suppliedBar": [
+      1.5609137055837563,
+      2.7411167512690353
+    ],
+    "extractionExpanded": [
+      1.5355329949238579,
+      2.766497461928934
+    ]
+  },
+  "mg26": {
+    "center": 5.11166253101737,
+    "suppliedBar": [
+      3.970223325062035,
+      6.327543424317618
+    ],
+    "extractionExpanded": [
+      3.9205955334987594,
+      6.377171215880893
+    ]
+  },
+  "massScalingPrediction": [
+    2.3578615784998327,
+    7.653508206859233
+  ],
+  "intervalOverlap": true,
+  "qualified": false,
+  "heldOut": false,
+  "appIntegrationAllowed": false,
+  "scope": "Conditional exponent mass scaling only; no fitted absolute temperature, product rate, confidence level, or physical admission.",
+  "pixelInputs": {
+    "mg25": {
+      "zeroPixel": 577,
+      "topPixel": 183,
+      "maximum": 5,
+      "centerPixel": 406,
+      "barPixels": [
+        361,
+        454
+      ]
+    },
+    "mg26": {
+      "zeroPixel": 1198,
+      "topPixel": 795,
+      "maximum": 10,
+      "centerPixel": 992,
+      "barPixels": [
+        943,
+        1038
+      ]
+    }
+  },
+  "sourceURL": "https://www.osti.gov/servlets/purl/345051",
+  "pdfPage": 41,
+  "suppliedErrorMeaning": "Unestablished; no Gaussian or confidence interpretation.",
+  "radiusMatching": "Plotted radius bars overlap near 2.7 cm; exact common sampling support is unresolved.",
+  "sha256": {
+    "scientific/continuous-extraction/srl_mass_scaling.py": "beb107fa6c86e62ca0041e2268bea4afdcc9e6d78c874d7b386c273aba3dad2a",
+    "output/graduate-study-completion-20261130/sources/srl.pdf": "71563379db763b9e55ed76e7f6181d1d8a299f215689cea322c2221ef55aa833",
+    "docs/requirements/studies/S-01-SRL-COMPARISON.md": "4b6d3a594ddf82a82eada40f981f5162fba1ad16920faf1aa0174eee4f583501",
+    "output/graduate-study-completion-20261130/sources/srl-page-41.png": "c4b78f6320b09060e0ce53808b7308e9ed512b7b27be647eb7dbc99bd1124d8c"
+  }
+}

@@ -1,0 +1,17 @@
+
+running 13 tests
+test coupled::reference::tests::invalid_domain_is_rejected ... ok
+test coupled::tests::invalid_open_configuration_is_rejected ... ok
+test coupled::tests::closed_drag_free_inventory_conserves_momentum_and_energy_ledger ... ok
+test coupled::tests::rotating_feed_carries_momentum_and_energy ... ok
+test tests::current_and_resistance_follow_the_declared_geometry ... ok
+test coupled::reference::tests::closed_and_feed_only_inventories_are_conserved ... ok
+test tests::invalid_diffusion_is_rejected ... ok
+test tests::integrated_product_definitions_close_the_inventory ... ok
+test coupled::reference::tests::no_separation_preserves_outlet_composition ... ok
+test coupled::reference::tests::reversing_rotation_preserves_radial_extraction ... ok
+test coupled::reference::tests::uniform_sink_matches_implicit_total_inventory ... ok
+test coupled::tests::zero_drive_and_equal_masses_preserve_composition ... ok
+test coupled::tests::reversed_torque_reverses_rotation_only ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s

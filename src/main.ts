@@ -1,3 +1,4 @@
+import './machine-navigation.css';
 import './style.css';
 import './component-inspector.css';
 import './apparatus.css';
@@ -81,6 +82,7 @@ type RunMetadata={producingCode:ProducingCodeIdentity|null;diagnostics?:unknown;
 type AcceptedRun={ [K in ModelMode]:RunMetadata&{kind:K;settings:SettingsByMode[K];result:ResultsByMode[K]} }[ModelMode];
 const errorMessage=(error:unknown)=>error instanceof Error?error.message:String(error);
 const guideQuery=new URL(location.href).searchParams;
+const initialGuideAnchor=location.hash;
 const guideOnLoad=guideQuery.get('guide'),guideTopic=guideQuery.get('topic'),guideAction=guideQuery.get('try');
 const inputs = ['field','voltage','energy','parallel','source-radius','distribution','axial-temperature','particles','resolution','mass-a','mass-b','charge-a','charge-b','neutral-density','neutral-cross-section','neutral-mass','rf-amplitude','rf-frequency','rf-handedness','rotation','ion-temperature','electron-temperature','axis-fraction','radial-cut','radial-resolution','random-seed','centrifuge-closure','magnetic-boundary','composition-boundary','gaussian-field','gaussian-width','gaussian-density'];
 const ions = () => (['a','b'] as const).map(k=>({massU:+$(`mass-${k}`).value,chargeState:+$(`charge-${k}`).value}));
@@ -426,6 +428,7 @@ $('replay-retry').addEventListener('click',()=>{void showResearch();});
 const guideDefaults=captureGuideDefaults(document);
 workspace=setupWorkspace({examples:{defaults:guideDefaults,capture:()=>experience!.capture({requireAccepted:false}),restore:scenario=>experience!.restore(scenario)},onContextChange:({level,marathon:apparatus})=>{fuelCentrifuge.setActive(level==='2'&&apparatus==='centrifuge');marathon.setActive(level==='2'&&apparatus==='source');}});
 experience=setupExperience({fuelCentrifuge,selectMode,invalidate,showView,showResearch:()=>{void showResearch();},onLevelChange:level=>{workspace.setLevel(level);sceneVisibility();void legacyScene.ensure();}});
+if(initialGuideAnchor==='#method-guide'&&document.body.dataset.level==='3')workspace.focusRelated('info','#method-guide');
 const lesson=guideQuery.get('lesson');if(lesson)workspace.openTutorial(lesson);
 if(guideAction)workspace.launchTutorialAction(guideAction);
 else if(guideOnLoad==='start'||guideOnLoad==='physics'){

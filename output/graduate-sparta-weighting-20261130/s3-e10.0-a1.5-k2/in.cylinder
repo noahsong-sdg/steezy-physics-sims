@@ -1,0 +1,24 @@
+seed 2
+units si
+dimension 2
+global gridcut 0.0
+boundary o ao p
+create_box 0 0.8 0 0.12 -0.5 0.5
+create_grid 160 48 1
+global weight cell radius/only
+global nrho 4.39717991676964209e+19 fnum 2.15846064422438844e+14
+species ../li.species Li
+mixture gas Li vstream 0 0 0 temp 500.0
+create_particles gas n 122880
+collide vss gas ../li-a1.5.vss
+collide_modify scheme mcf partners random
+compute gasprops grid all gas nrho kerho
+compute geometry property/grid all vol
+variable atoms grid c_gasprops[1]*c_geometry
+variable energy grid c_gasprops[2]*c_geometry
+compute inventory reduce sum v_atoms v_energy
+stats 160
+stats_style step np c_inventory[1] c_inventory[2]
+stats_modify format float %.17g
+timestep 9.73213643366221362e-07
+run 160

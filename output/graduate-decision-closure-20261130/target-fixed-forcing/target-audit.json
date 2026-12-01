@@ -1,0 +1,36 @@
+{
+  "verified": true,
+  "admittedCases": 18,
+  "excludedCases": 8,
+  "backings": [
+    {
+      "backing": "copper",
+      "peakRangeK": [
+        393.28201174738444,
+        436.1996122664758
+      ],
+      "numericalExpandedRangeK": [
+        393.09334225330963,
+        436.4309881694317
+      ],
+      "maximumFinalDifferenceK": 0.2313759029559037,
+      "singlePhaseFlaggedCases": 0,
+      "baselinePeakK": 398.1728321583576
+    },
+    {
+      "backing": "stainless316",
+      "peakRangeK": [
+        462.9242469424371,
+        579.4319784646607
+      ],
+      "numericalExpandedRangeK": [
+        462.7819241716927,
+        579.6184098899749
+      ],
+      "maximumFinalDifferenceK": 0.18643142531425383,
+      "singlePhaseFlaggedCases": 0,
+      "baselinePeakK": 471.6709585758001
+    }
+  ],
+  "jointSHA256": "aa8fe22630f61101731ef2e4999c718427a8c1d3cbb812348121ee4ccd107505"
+}

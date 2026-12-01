@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "forwardScreenPassed": false,
+  "qualified": false,
+  "appIntegrationAllowed": false,
+  "maximumIndependentSummationDifference": 2.6429132827378766e-16,
+  "inputSHA256": {
+    "/Users/noahs/Developer/mass-spinner/output/graduate-steel-forward-response-20261130/audit-evidence.py": "1d7a166a1d979b9f174fc5ee39cef9bcacf7a98bdf124ab10186c81801276350",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-steel-forward-response-20261130/campaign.json": "8811dda2e9a6a6a6c9f55c753e6cd799ed25407435986864c6cf5017518b4f1c",
+    "/Users/noahs/Developer/mass-spinner/scientific/reactor-engineering/steel_forward_response.py": "9a9c3ec1ef07c598fc1cc0e61c257efdd98727cd4fe36e0d571125f827452fca"
+  }
+}

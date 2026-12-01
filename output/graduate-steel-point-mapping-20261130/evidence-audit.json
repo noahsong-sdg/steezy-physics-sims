@@ -1,0 +1,69 @@
+{
+  "status": "passed",
+  "qualified": false,
+  "appIntegrationAllowed": false,
+  "sourceComponents": 36,
+  "regions": [
+    {
+      "cell": 10,
+      "baseRegion": 9,
+      "meshBin": 1104,
+      "material": "void",
+      "cellRegion": "(-1 12 -7)",
+      "meshBoxLowerCm": [
+        -12.700000000000003,
+        -1.8288888888888888,
+        -8.700000000000003
+      ],
+      "meshBoxUpperCm": [
+        -3.552713678800501e-15,
+        4.306666666666667,
+        3.9999999999999964
+      ],
+      "supportBoundingBoxLowerCm": [
+        -1.5,
+        -1.8288888888888888,
+        -1.5
+      ],
+      "supportBoundingBoxUpperCm": [
+        -3.552713678800501e-15,
+        0.0,
+        1.5
+      ],
+      "boundingBoxIsNotExactVolume": true
+    }
+  ],
+  "nearBoundaryProbes": [
+    {
+      "probePositionCm": [
+        0,
+        -1e-08,
+        0
+      ],
+      "pythonCellPath": [
+        10
+      ],
+      "probeIsNotChangedPhysicalSource": true
+    },
+    {
+      "probePositionCm": [
+        0,
+        1e-08,
+        0
+      ],
+      "pythonCellPath": [
+        1
+      ],
+      "probeIsNotChangedPhysicalSource": true
+    }
+  ],
+  "exactControlTallySums": true,
+  "exactControlTallySumSquares": true,
+  "inputSHA256": {
+    "/Users/noahs/Developer/mass-spinner/output/graduate-steel-point-mapping-20261130/audit-evidence.py": "0fda1980f0280b29db574a642d0ab7367a919d03576deab1162fc64ce60d1875",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-steel-point-mapping-20261130/campaign.json": "c70fa41f04ea6c2e434b31932fbfdd2aec0a0f30ecd6f9c94d4509226f46b43e",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-steel-point-mapping-20261130/build.json": "f599a003370ef4acf9862161d57a81fea92676332db88cc1ed6983fe295f9fa9",
+    "/Users/noahs/Developer/SALAMANDER/cardinal/contrib/openmc/src/random_ray/flat_source_domain.cpp": "cd799de9d6de363927aaa63afc73c778d52c4fbe000bea779e51349e43a59dfd",
+    "/Users/noahs/Developer/SALAMANDER/cardinal/contrib/openmc/src/mesh.cpp": "c0526c636fca28faf973d573d2df891f17f20c042e1bf87eab102ef649cc9023"
+  }
+}

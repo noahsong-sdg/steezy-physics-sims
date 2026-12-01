@@ -27,7 +27,7 @@ test('every displayed tutorial, calculator and summary equation has an explicit 
  }
  const calculator=new JSDOM(equilibriumPage(readFileSync('docs/EQUILIBRIUM-COMPOSITION.md','utf8')));t.after(()=>calculator.window.close());
  assert.equal(calculator.window.document.querySelectorAll('.equation button[data-equation-plot]').length,5);
- assert.equal(count,20);
+ assert.equal(count,30);
  const summary=new JSDOM(withEquationDerivations(readFileSync('web-assets/how-it-works.html','utf8')));t.after(()=>summary.window.close());
  assert.equal(summary.window.document.querySelectorAll('.equation button[data-equation-plot]').length,2);
  assert.equal(summary.window.document.querySelectorAll('template[data-equation-derivation]').length,2);
@@ -164,4 +164,80 @@ test('equation dialog updates curves, preserves undefined results and returns fo
  assert.equal(dialog.querySelector('#equation-derivation-panel h3')!.textContent,equationDerivations.speed.title,'a new equation must replace the previous derivation');
  assert.equal(dialog.querySelectorAll('#equation-derivation-panel li').length,3);
  assert.equal(doc.querySelectorAll('template')[0].content.querySelectorAll('li').length,4,'opening a derivation must not consume its template');
+});
+
+ test('thermal plots preserve heat signs, equilibrium and the combined power ledger',()=>{
+ near(at('solid-cell',-50)[0]!,0);
+ near(at('solid-cell',0)[0]!,10);
+ near(at('solid-cell',50)[0]!,20);
+ for(const flow of [0,.05,.1,.2]){
+  const [deposited,outlet,storage]=at('coolant-balance',flow);
+  near(deposited!,outlet!+storage!);near(outlet!,flow*4180*2);
+ }
+ near(at('coolant-balance',1000/(4180*2))[2]!,0);
+ });
+
+test('rare-score plot agrees with explicit batch sample variance',()=>{
+ assert.equal(at('batch-precision',0)[0],null);
+ near(at('batch-precision',1)[0]!,100);
+ for(const count of [2,10,20,39,40]){
+  const scores:number[]=Array.from({length:40},(_,i)=>i<count?8:0);
+  const mean=scores.reduce((sum,value)=>sum+value,0)/40;
+  const variance=scores.reduce((sum,value)=>sum+(value-mean)**2,0)/(40*39);
+  near(at('batch-precision',count)[0]!,100*Math.sqrt(variance)/mean);
+ }
+});
+
+
+test('open inventory preserves available atoms and stops at depletion',()=>{
+ const values=at('open-inventory',10);
+ assert.deepEqual(values,[200,200,700]);
+ near(values.reduce<number>((sum,n)=>sum+n!,0),100+100*10);
+ assert.deepEqual(at('open-inventory',10,{feed:90}),[100,200,700]);
+ assert.deepEqual(at('open-inventory',10,{feed:0}),[null,null,null]);
+ assert.deepEqual(at('open-inventory',10,{initial:100,feed:0,product:10,tails:0}),[0,100,0]);
+ assert.deepEqual(at('open-inventory',0,{initial:0,feed:0,product:0,tails:0}),[0,0,0]);
+});
+
+test('outlet momentum satisfies its stationary balance and drag-free limit',()=>{
+ for(const tau of [.01,.5,5]){
+  const [withOutlet,withoutOutlet]=at('outlet-momentum',tau);
+  near(10,withOutlet!*(1+1/tau));
+  near(withoutOutlet!,10);
+  assert.ok(withOutlet!<withoutOutlet!);
+  const [noDrag,undefinedReference]=at('outlet-momentum',tau,{drag:0});
+  near(noDrag!,10*tau);assert.equal(undefinedReference,null);
+ }
+ near(at('outlet-momentum',.5,{torque:0})[0]!,0);
+});
+
+test('process plots preserve analytic composition, thermal, and decay limits',()=>{
+ near(at('process-product',0)[0]!,0);near(at('process-product',1)[0]!,100);
+ near(at('process-product',.5)[0]!,100*6/13);
+ assert.deepEqual(at('target-forcing-screen',0),[293.15,293.15]);
+ near(at('target-forcing-screen',1)[0]!,398.220185529089);
+ near(at('target-forcing-screen',1.2)[1]!,507.35400461376406);
+ near(at('activation-operating-study',0,{irradiation:1})[0]!,.5);
+ near(at('activation-operating-study',1,{irradiation:1})[0]!,.25);
+ near(at('activation-operating-study',3,{irradiation:0})[0]!,0);
+});
+
+test('ion replacement demand follows stationary particle balance without adding supply twice',()=>{
+ const inventory=10*Math.PI*.12**2*.8/(1.380649e-23*500);
+ const supply=.000121491210642584;
+ const demand=inventory*(.01/.99)*5.391719*1.602176634e-19;
+ near(at('ion-loss-floor',1)[0]!,demand/supply);
+ near(at('ion-loss-floor',.1)[0]!,10*demand/supply);
+ near(at('ion-loss-floor',.01)[0]!,100*demand/supply);
+});
+
+
+test('stationary charge plot distinguishes source, loss, and net growth',()=>{
+ const te=.6,rate=4,n0=10/(1.380649e-23*500);
+ const cs=Math.sqrt(1.602176634e-19*te/(7*1.66053906892e-27));
+ const balanced=.8*n0*rate*1e-18/(2*cs);
+ const values=at('stationary-charge',balanced,{electron:te,rate});
+ near(values[0]!,n0*rate*1e-18);near(values[1]!,values[0]!);near(values[2]!,0);
+ assert.ok(at('stationary-charge',balanced/2,{electron:te,rate})[2]!>0);
+ assert.ok(at('stationary-charge',1,{electron:te,rate})[2]!<0);
 });

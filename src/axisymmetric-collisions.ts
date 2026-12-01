@@ -80,12 +80,12 @@ export function axisymmetricCollisionCells<T extends {position:Vec}>(ions:T[],s:
  * NOT zero. The observer receives original ions and cylindrical impulse on A.
  */
 export function collideAxisymmetricCell<T extends RingIon>(ions:T[],densityM3:number,coulombLog:number,dt:number,random:()=>number,
- onPair?:(a:T,b:T,deltaMomentumA:Vec)=>void,method:CoulombScatteringMethod='takizuka-abe'){
+ onPair?:(a:T,b:T,deltaMomentumA:Vec)=>void,method:CoulombScatteringMethod='takizuka-abe',kernel?:import('./rust-coulomb.js').CoulombBatchKernel){
  const local=ions.map(original=>({original,massU:original.massU,chargeState:original.chargeState,
   velocity:cylindricalVelocity(original.position,original.velocity)}));
  const diagnostics=collideCoulombCell(local,densityM3,coulombLog,dt,random,(a,b,impulse)=>{
   onPair?.((a as typeof local[number]).original,(b as typeof local[number]).original,impulse);
- },method);
+ },method,kernel);
  for(const ion of local){
   const [cos,sin]=basis(ion.original.position),[vr,vt,vz]=ion.velocity;
   ion.original.velocity=[cos*vr-sin*vt,sin*vr+cos*vt,vz];

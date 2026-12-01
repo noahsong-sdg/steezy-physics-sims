@@ -1,0 +1,44 @@
+{
+  "passed": true,
+  "scope": "Conditional cold-source joint thermal screen; no physical or app admission.",
+  "checks": {
+    "engineeringTests": 146,
+    "tutorialTests": 28,
+    "browserTests": 2,
+    "admittedCases": 18,
+    "thermalLevels": 36,
+    "excludedCases": 8
+  },
+  "commands": [
+    "python scientific/reactor-engineering/audit_joint_nuclear.py",
+    "python -m unittest discover -s scientific/reactor-engineering -p 'test_*.py'",
+    "npx tsx --test tests/decision-study-lesson.test.ts tests/process-studies-lesson.test.ts tests/equation-plots.test.ts tests/numbered-tutorials.test.ts",
+    "npx playwright test e2e/process-studies.spec.ts",
+    "npm run typecheck",
+    "npm run typecheck:infrastructure",
+    "npm run build",
+    "npm run check:site",
+    "git diff --check",
+    "git diff --cached --check"
+  ],
+  "sourceSHA256": {
+    "scientific/reactor-engineering/joint_nuclear.py": "00712c2527a75350d978ef190d478741f2fc47dfd78b07d87fbd7769e356579a",
+    "scientific/reactor-engineering/audit_joint_nuclear.py": "d111bb3f76d0c7732cb7b9ddb7bbafa7100b90ff4e561c3d8453611c75bdf67e",
+    "scientific/reactor-engineering/test_joint_nuclear.py": "0b5c4af3e479a1cde77a9096269dd0513f71389cd542b2264042c068ee80893b",
+    "scientific/reactor-engineering/test_joint_nuclear_results.py": "6f0b038d3639ad8fd1e27d9d6069fcd0ba6a9559c8f603cd90dc26f275f36871",
+    "scientific/reactor-engineering/thermal.py": "9953da2e09fb4d7c7ccb2304e89e3fdff56c1a1bb3d0eee8f9ce9df8f1a3fc93",
+    "scientific/reactor-engineering/combined_delivered.py": "f6351f179ee567eb2cd4486bb35776afd5dd7fbc3bb77f5190d0d5325882ff8b",
+    "scientific/reactor-engineering/joint_operating.py": "796b95fd724b37371599817477380767a9a19c917ffb8d0756d2d69a55dfa7bc"
+  },
+  "localLogSHA256": {
+    "run.log": "9a168f953f339eface42c321511c3c0ddb7dd2bb069e53928dedc1702abb5ac6",
+    "audit.log": "ed225de825ba13fdab1599f27ced3f8e63bcfbad2e35a4816a677065fc89016a",
+    "engineering-tests.log": "7d03fb7cb4d7643c574bf2bb3f0358db8c7b68c45b11ef28b69c87d736f189e8",
+    "tutorial-tests.log": "3a13e8122d98037430df238765f7835c7966ab84eb3b682e4822819285f6a099",
+    "browser.log": "02577f9438d093fa066540380b0445c69b840a8caf90cdce7994eb9ab5e4a43f",
+    "typecheck.log": "5201e8ffe3524be0a967c182296a003c25658f154571cade4af37128e17f217a",
+    "typecheck-infrastructure.log": "a5b39c40cbffcca627928b6c631ae4fec6417e36f2bb9e3623e0e93c3367c358",
+    "build.log": "289ce0ebb128cc84c3bb9f00417a2e162e389e1ed53b0b7c3b0414fc5414e8d2",
+    "site.log": "96472b54a03d1daec401b59e23742b598cddf88e8db93d63f9551009efda5cc8"
+  }
+}

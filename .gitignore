@@ -6,7 +6,17 @@ release-before-*/
 downloads/
 tools/
 public/
-scientific/
+scientific/*
+!scientific/rust-engineering/
+!scientific/rust-particles/
+!scientific/reactor-engineering/
+scientific/reactor-engineering/*
+!scientific/reactor-engineering/*.py
+!scientific/reactor-engineering/*.json
+!scientific/reactor-engineering/geant4-electrons/
+scientific/reactor-engineering/geant4-electrons/*
+!scientific/reactor-engineering/geant4-electrons/main.cc
+!scientific/reactor-engineering/geant4-electrons/CMakeLists.txt
 assets/*
 !assets/separator.blend
 !assets/separator.glb
@@ -25,3 +35,11 @@ __pycache__/
 playwright-report/
 test-results/
 .science-venv/
+
+# Keep local simulation runs and native solver logs outside source history.
+/output/
+/run.log
+
+# Rebuild the native numerical library from its retained sources.
+/scientific/rust-engineering/target/
+/scientific/rust-particles/target/

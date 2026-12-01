@@ -1,0 +1,166 @@
+{
+  "status": "PASS",
+  "rows": 36,
+  "checks": [
+    {
+      "tau_s": 0.05,
+      "width": 0.125,
+      "max_refinement_relative_error": 0.00016726177746551052
+    },
+    {
+      "tau_s": 0.05,
+      "width": 0.25,
+      "max_refinement_relative_error": 5.253574273345052e-05
+    },
+    {
+      "tau_s": 0.05,
+      "width": 0.5,
+      "max_refinement_relative_error": 2.3692185990853432e-07,
+      "uniform_continuum_relative_error": 7.897461817840679e-08
+    },
+    {
+      "tau_s": 0.5,
+      "width": 0.125,
+      "max_refinement_relative_error": 2.1317122790853738e-05
+    },
+    {
+      "tau_s": 0.5,
+      "width": 0.25,
+      "max_refinement_relative_error": 5.229854726840344e-06
+    },
+    {
+      "tau_s": 0.5,
+      "width": 0.5,
+      "max_refinement_relative_error": 1.9464782563538563e-08,
+      "uniform_continuum_relative_error": 6.488418580197219e-09
+    },
+    {
+      "tau_s": 5.0,
+      "width": 0.125,
+      "max_refinement_relative_error": 2.3442790149097448e-06
+    },
+    {
+      "tau_s": 5.0,
+      "width": 0.25,
+      "max_refinement_relative_error": 5.221937433574908e-07
+    },
+    {
+      "tau_s": 5.0,
+      "width": 0.5,
+      "max_refinement_relative_error": 3.933906977948709e-09,
+      "uniform_continuum_relative_error": 1.3115113439710058e-09
+    }
+  ],
+  "finest": [
+    {
+      "tau_s": 0.05,
+      "width": 0.125,
+      "purity": 0.07835551987922826,
+      "recovery": 0.32409563132915453,
+      "product_rate": 6.278781241142371,
+      "inventory": 1.3615380883194033,
+      "balance": 2.886579864025407e-14,
+      "steady_error": 4.8405723873656825e-14,
+      "actual_mean_residence_s": 0.06807690441597017
+    },
+    {
+      "tau_s": 0.05,
+      "width": 0.25,
+      "purity": 0.07782185108074961,
+      "recovery": 0.38744280301895195,
+      "product_rate": 7.557494030468439,
+      "inventory": 1.128670918692242,
+      "balance": 1.163513729807164e-13,
+      "steady_error": 4.951594689828198e-14,
+      "actual_mean_residence_s": 0.0564335459346121
+    },
+    {
+      "tau_s": 0.05,
+      "width": 0.5,
+      "purity": 0.07718164676432959,
+      "recovery": 0.45039202291635494,
+      "product_rate": 8.858259954917216,
+      "inventory": 0.9999999999999873,
+      "balance": 6.550315845288424e-14,
+      "steady_error": 1.2101430968414206e-14,
+      "actual_mean_residence_s": 0.04999999999999937
+    },
+    {
+      "tau_s": 0.5,
+      "width": 0.125,
+      "purity": 0.08044893426635676,
+      "recovery": 0.3350760152635381,
+      "product_rate": 0.6322587064807932,
+      "inventory": 1.0034553664129797,
+      "balance": 1.199040866595169e-13,
+      "steady_error": 9.114931032172535e-14,
+      "actual_mean_residence_s": 0.5017276832064899
+    },
+    {
+      "tau_s": 0.5,
+      "width": 0.25,
+      "purity": 0.07968138037159085,
+      "recovery": 0.3673534467289412,
+      "product_rate": 0.6998404514756015,
+      "inventory": 0.9927245414295015,
+      "balance": 9.103828801926284e-14,
+      "steady_error": 8.049116928532385e-14,
+      "actual_mean_residence_s": 0.49636227071475075
+    },
+    {
+      "tau_s": 0.5,
+      "width": 0.5,
+      "purity": 0.07830797340068198,
+      "recovery": 0.41484567104330283,
+      "product_rate": 0.8041782992155042,
+      "inventory": 0.9999999999999722,
+      "balance": 8.948397578478762e-14,
+      "steady_error": 2.986499936241671e-14,
+      "actual_mean_residence_s": 0.4999999999999861
+    },
+    {
+      "tau_s": 5.0,
+      "width": 0.125,
+      "purity": 0.08112202223729256,
+      "recovery": 0.3406277210889046,
+      "product_rate": 0.06374013693845687,
+      "inventory": 0.9654261071929297,
+      "balance": 1.3944401189291966e-13,
+      "steady_error": 2.078337502098293e-13,
+      "actual_mean_residence_s": 4.827130535964648
+    },
+    {
+      "tau_s": 5.0,
+      "width": 0.25,
+      "purity": 0.08020695584502759,
+      "recovery": 0.36333511297328724,
+      "product_rate": 0.06876494634195031,
+      "inventory": 0.9789981602483266,
+      "balance": 1.9273471707492718e-13,
+      "steady_error": 1.8074430840897548e-13,
+      "actual_mean_residence_s": 4.894990801241633
+    },
+    {
+      "tau_s": 5.0,
+      "width": 0.5,
+      "purity": 0.07854691490484167,
+      "recovery": 0.4080627455895239,
+      "product_rate": 0.07886232687246061,
+      "inventory": 1.0000000000000306,
+      "balance": 1.9706458687096529e-13,
+      "steady_error": 3.3306690738754696e-14,
+      "actual_mean_residence_s": 5.000000000000153
+    }
+  ],
+  "failed_checks": [],
+  "rejected_persisted_controls": 5,
+  "sha256": {
+    "scientific/continuous-extraction/audit_outlet_regions.py": "69a3404cea25be6bd75ad72943f24038adc58b74a514f07443229c978e0b2e5f",
+    "scientific/continuous-extraction/outlet_regions.rs": "3238ce755d71d5c92138a228c3bac99d6a9bc8a0412d62420fdecebfaa19facf",
+    "scientific/continuous-extraction/reference.rs": "d9d39b018e60800e078b8aa8db32b88bc51c55ff8e52f7856bbcc0caa83917d0",
+    "scientific/continuous-extraction/audit_steady.py": "bc846e1b7b4d504a5a9bd42f9143fa73c632b3baf2aae50f67ef9e196f22a2c7",
+    "docs/requirements/studies/S-01-OUTLET-REGIONS.md": "3f791084a86416c6e173d1cc6845387185233a537d31720fafb91465aa477a3b",
+    "output/graduate-outlet-regions-20261130/results.csv": "263eea11315f1f684b502fdbdad9dda53ff31021e01cdeecf727958bbb9dbf5d"
+  },
+  "scope": "Conditional finite radial removal regions. No physical outlet or device validation."
+}

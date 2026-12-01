@@ -101,6 +101,10 @@ test('target preserves all film/backing cell averages and film-only occupancy',(
  const film=s.fields.find(f=>f.id==='temperature-film')!,back=s.fields.find(f=>f.id==='temperature-backing')!;
  assert.deepEqual([...film.values,...back.values],selected.temperatureK);assert.deepEqual(film.domain,back.domain);
  assert.equal(film.boundsM!.at(-1),c.filmThicknessM);assert.equal(back.boundsM![0],c.filmThicknessM);
+ assert.deepEqual(back.boundsM,[c.filmThicknessM,c.filmThicknessM+c.backingThicknessM/4,c.filmThicknessM+c.backingThicknessM]);
+ const legacy=structuredClone(r);
+ legacy.final.thermalDepthM=legacy.final.thermalDepthM.map((v,i)=>i<c.depthCells?v:c.filmThicknessM+(i-c.depthCells+.5)*c.backingThicknessM/c.backingCells);
+ assert.equal(surfaceState(request('beam-target',c,legacy,{source,acceptedSource:source,selectedState:legacy.final})).status,'invalid');
  assert.equal(sampleSurfaceField(film,c.filmThicknessM+1e-12),null);
  const occupancy=s.fields.filter(f=>f.unit==='fraction');assert.equal(occupancy.length,3);assert.ok(occupancy.every(f=>f.region==='film'&&f.values.length===4));
  assert.equal(s.scalars.find(v=>v.id==='assembly-heat')!.value,selected.assemblyHeatW);

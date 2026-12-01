@@ -1,0 +1,18 @@
+seed 1
+units si
+dimension 2
+global gridcut 0.0
+boundary o ao p
+create_box 0 0.8 0 0.12 -0.5 0.5
+create_grid 80 24 1
+global nrho 1 fnum 5.52233083638830795e-07
+species ../li.species Li
+mixture gas Li vstream 0 0 0 temp 500.0
+create_particles gas n 65536
+collide none
+compute energy reduce sum ke
+stats 40
+stats_style step np c_energy
+stats_modify format float %.17g
+timestep 3.89285457346488545e-06
+run 40

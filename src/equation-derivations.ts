@@ -20,6 +20,84 @@ const radial:Derivation={
 };
 
 export const equationDerivations={
+ 'stationary-charge':{
+  title:'Require charge production to match loss',why:'A stationary charge fraction must have a source that replaces the lost pairs.',
+  symbols:'Ni is ion count; ne is electron density; n0 is neutral density; V is volume; k is the ionization rate coefficient. h is end/core density ratio; cs is Bohm speed; L is length.',
+  assumptions:'Uniform quasineutral singly charged plasma, ground-state impact ionization, cold-ion absorbing end faces, and no recombination or other charge source/loss. Temperature and rate are independent plot inputs, not a solved electron distribution.',
+  steps:[
+   step('Use quasineutrality and integrate the uniform ionization source over the volume.',math`n_e=N_i/V,\qquad S=n_e n_0 k V=N_i n_0 k`),
+   step('Divide the two end-face Bohm losses by the ion population.',math`c_s=\sqrt{eT_e/m_i},\qquad L_i=N_i\lambda,\qquad\lambda=2hc_s/L`),
+   step('Subtract loss from source. For a nonzero stationary population, divide by the population.',math`\dot N_i=N_i(n_0 k-\lambda),\qquad \dot N_i=0,\ N_i>0\ \Longrightarrow\ n_0 k=\lambda`),
+   step('This equation sets compatibility only. It does not determine the charge population or establish stability.',math`h_{\rm required}=\frac{L n_0 k}{2c_s}`),
+  ],
+ },
+ 'ion-loss-floor':{
+  title:'Test the ion replacement energy channel',why:'A prescribed conductivity does not prove that the electron-energy budget can maintain the assumed charge inventory.',
+  symbols:'Ni is ion count. Tau_i is ion-loss time. Chi is the ground-state ionization energy. I is current and Re is resistance.',
+  assumptions:'Stationary singly charged lithium, replacement from ground-state atoms, no recovered ionization energy, and no other electron heat source. Stored electron energy is excluded from this stationary test.',
+  steps:[step('Balance ion production against the prescribed loss rate.',math`\dot N_{\rm birth}=N_i/\tau_i`),step('Multiply the birth rate by energy required for each ground-state ion.',math`P_{\rm ion}=N_i\chi/\tau_i`),step('Compare this demand with resistive electrical power available to the electron channel.',math`P_{\rm ion}\le I^2R_e`),step('Do not add a use of electrical energy to that same supply as a separate source.',math`I^2R_e=P_{\rm ion}+P_{\rm other}\quad\text{only if the stationary channel closes}`)],
+ },
+
+ 'process-product':{
+  title:'Define the delivered product',why:'Use one collection window before comparing purity, recovery, and mass rate.',
+  symbols:'C6 and C7 are collected atom counts. N60 is initial light inventory. F6 is supplied light atoms. The isotope masses are m6 and m7.',
+  assumptions:'Both product counts cover the same physical window. Available-light recovery includes initial inventory. The plot uses integer masses 6 u and 7 u.',
+  steps:[step('Divide collected light atoms by total collected atoms.',math`x_P=C_6/(C_6+C_7)`),step('Divide collected light atoms by initial plus supplied light atoms.',math`\mathcal R=C_6/(N_{60}+F_6)`),step('Multiply counts by their separate isotope masses before dividing by collection duration.',math`\overline{\dot m}_P=(m_6C_6+m_7C_7)/(t_f-t_0)`),step('Convert the atom fraction to a mass fraction.',math`w_6=m_6x_P/[m_6x_P+m_7(1-x_P)]`)],
+ },
+ 'target-forcing-screen':{
+  title:'Scale a fixed thermal forcing',why:'Compare source sensitivity with the retained numerical refinement difference.',
+  symbols:'C and K are the fixed capacity and heat-transfer matrices. Theta is temperature minus inlet temperature. P is the forcing history.',
+  assumptions:'Constant coefficients, fixed source shape and boundaries, and zero initial temperature rise. The screen is not a material allowance.',
+  steps:[step('Subtract the constant inlet temperature from the linear thermal system.',math`C\dot\theta+K\theta=P(t),\quad\theta(0)=0`),step('Multiply the equation by a positive source scale s.',math`C\,d(s\theta)/dt+K(s\theta)=sP(t)`),step('Uniqueness gives the scaled temperature rise. Positive scaling also preserves the peak location.',math`T_{\rm peak}(s)=T_{\rm in}+s[T_{\rm peak}(1)-T_{\rm in}]`),step('Solve for current only when forcing scales with current and every other assumption remains fixed.',math`I_{\rm screen}=I_0(T_{\rm screen}-T_{\rm in})/[T_{\rm peak}(1)-T_{\rm in}]`)],
+ },
+ 'activation-operating-study':{
+  title:'Build up and decay one activation product',why:'Beam shutdown removes production but does not instantly remove radioactive inventory.',
+  symbols:'q is production rate, lambda is decay constant, N is product inventory, and epsilon_dep is locally deposited energy per decay.',
+  assumptions:'Constant production during irradiation, zero initial inventory, no parents or competing removal, and fixed deposited decay energy. This is not a complete activation network.',
+  steps:[step('Balance constant production against radioactive decay.',math`\dot N=q-\lambda N`),step('Integrate from zero initial inventory to irradiation time t_irr.',math`N_{\rm end}=q(1-e^{-\lambda t_{\rm irr}})/\lambda`),step('Set production to zero after shutdown and integrate decay.',math`N(t)=N_{\rm end}e^{-\lambda t}`),step('Multiply decay rate by deposited energy per decay.',math`P(t)=q\epsilon_{\rm dep}(1-e^{-\lambda t_{\rm irr}})e^{-\lambda t}`)],
+ },
+
+ 'open-inventory':{
+  title:'Conserve atoms during collection',why:'A product count must agree with feed, tails, and the atoms still in the vessel.',
+  symbols:'N is vessel atom count. F, P, and W are feed, product, and tails number rates in atoms/s. Subscript zero marks the initial count.',
+  assumptions:'Use constant specified number flows and no other source or loss. Apply the account to each isotope separately. It does not determine the flows.',
+  steps:[
+   step('Atoms enter through feed and leave through product and tails.',math`\frac{dN}{dt}=F-P-W`),
+   step('Integrate constant flows over the same time interval.',math`N(t)=N_0+(F-P-W)t`),
+   step('Move collected counts to the other side. Available atoms equal vessel atoms plus both collected inventories.',math`N_0+Ft=N(t)+Pt+Wt`),
+   step('Require a nonnegative inventory. If specified removal depletes the vessel, the account cannot continue with unchanged flows.',math`N(t)\geq0;\qquad P+W>F:\ t\leq\frac{N_0}{P+W-F}`),
+  ],
+ },
+ 'outlet-momentum':{
+  title:'Include angular momentum in collected gas',why:'Collecting rotating atoms removes angular momentum, even when feed maintains the total atom count.',
+  symbols:'L is angular momentum; I is fixed inertia; Ω is speed. τd is drive torque; γ is drag frequency; τr is residence time.',
+  assumptions:'Use rigid neutral rotation, fixed inertia, zero-rotation feed, uniform removal, and a stationary state. No discharge or heat equation is solved.',
+  steps:[
+   step('Uniform removal at frequency one over residence time removes the same fraction of every cell and its angular momentum.',math`\dot L_{\rm outlet}=L/\tau_r`),
+   step('Subtract outlet momentum and drag from applied drive. The nonrotating feed adds no angular momentum.',math`\frac{dL}{dt}=\tau_d-\gamma L-\frac{L}{\tau_r}`),
+   step('Set the derivative to zero and use L equals inertia times angular speed.',math`\Omega_{\rm steady}=\frac{\tau_d}{I(\gamma+1/\tau_r)}`),
+   step('Without outlet removal, the reference steady speed requires positive drag. With zero drag and nonzero torque, speed continues to change.',math`\Omega_{\rm no\ outlet}=\frac{\tau_d}{I\gamma},\quad\gamma>0;\qquad\gamma=0:\ \frac{dL}{dt}=\tau_d`),
+  ],
+ },
+ 'solid-cell':{
+  title:'Conserve energy in a solid cell',why:'Heat input changes stored energy. Internal heat transfer must leave one cell and enter its neighbour.',
+  symbols:'Cᵢ is cell heat capacity in J/K; Tᵢ is temperature; Pᵢ is deposited power in W. Gᵢⱼ is conductance in W/K.',
+  assumptions:'Use fixed cell volume and constant material properties. The plot shows one neighbour at a specified temperature difference.',
+  steps:[step('Differentiate stored thermal energy at constant heat capacity.',math`\frac{dU_i}{dt}=C_i\frac{dT_i}{dt}`),step('Write heat entering through each conducting link. Positive conductance transfers heat from hotter to colder cells.',math`Q_{j\to i}=G_{ij}(T_j-T_i)`),step('Add deposited power and all entering link powers. Divide by heat capacity for the plotted temperature rate.',math`\frac{dT_i}{dt}=\frac{P_i+\sum_jG_{ij}(T_j-T_i)}{C_i}`)],
+ },
+ 'batch-precision':{
+  title:'Estimate uncertainty from independent batches',why:'One rare contribution can set both the mean and its estimated error.',
+  symbols:'B is the batch count. Xb is a batch score; X̄ is the mean. SE is estimated standard error. k batches have equal positive score A.',
+  assumptions:'Use independent equal-size batches with finite variance. The plot uses B = 40. Correlated descendants are not independent source histories.',
+  steps:[step('Average the batch scores.',math`\bar X=\frac{1}{B}\sum_b X_b`),step('Divide the sample variance by the batch count to estimate the variance of the mean.',math`\operatorname{SE}^2(\bar X)=\frac{\sum_b(X_b-\bar X)^2}{B(B-1)}`),step('For k equal positive scores and B minus k zero scores, substitute the mean kA/B.',math`\frac{\operatorname{SE}(\bar X)}{\bar X}=\sqrt{\frac{B-k}{k(B-1)}},\quad k>0`),step('One scored batch gives 100% estimated relative error. With no scores the ratio is undefined.',math`k=1:\ \operatorname{SE}(\bar X)/\bar X=1;\qquad k=0:\ 0/0`)],
+ },
+ 'coolant-balance':{
+  title:'Sum solid and coolant energy',why:'The complete assembly can store energy while the coolant carries some energy away.',
+  symbols:'U is combined stored thermal energy; P is deposited power. ṁ is coolant mass flow; cₚ is specific heat; Tin and Tout are inlet and outlet temperatures.',
+  assumptions:'Use constant coolant specific heat, one inlet and outlet, and no other external heat loss. Pump electricity is recorded separately.',
+  steps:[step('Sum the solid and coolant cell equations. Every internal wall or conduction link cancels.',math`\sum_{i,j}Q_{i\to j}=0`),step('Subtract inlet enthalpy flow from outlet enthalpy flow.',math`P_{\rm outlet}=\dot m c_p(T_{\rm out}-T_{\rm in})`),step('Subtract outlet heat from deposited power to obtain the storage rate. At steady state this rate is zero.',math`\frac{dU}{dt}=P_{\rm deposited}-P_{\rm outlet},\qquad\left.\frac{dU}{dt}\right|_{\rm steady}=0`)],
+ },
+
  'plant-electricity':{
   title:'From recoverable heat to net electricity',why:'Fusion energy release does not give electric output directly. Conversion losses and internal electric use reduce the power available to the grid.',
   symbols:'Pth is recoverable thermal power delivered to the converter. η is conversion efficiency. Pgross is generated electricity. Pplant is internal electric use. Pnet is net electric output.',

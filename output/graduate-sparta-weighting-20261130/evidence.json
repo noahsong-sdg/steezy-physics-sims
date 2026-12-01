@@ -1,0 +1,2139 @@
+{
+  "status": "WEIGHTING_CHECK_PASS",
+  "runs": 160,
+  "refinements": [
+    {
+      "coarse": 0,
+      "fine": 1,
+      "eta": 0.0,
+      "alpha": 1.0,
+      "checks": {
+        "survival": {
+          "mean": 0.002650282118055694,
+          "target": 0.0,
+          "standard_error": 0.0008979385022239763,
+          "budget": 0.010387631013343859,
+          "pass": true
+        },
+        "energy": {
+          "mean": 0.0034118487008047566,
+          "target": 0.0,
+          "standard_error": 0.0013909608686147824,
+          "budget": 0.013345765211688693,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 0,
+      "fine": 1,
+      "eta": 0.1,
+      "alpha": 1.0,
+      "checks": {
+        "survival": {
+          "mean": 1.8988715277876156e-05,
+          "target": 0.0,
+          "standard_error": 0.001836565262919328,
+          "budget": 0.01601939157751597,
+          "pass": true
+        },
+        "energy": {
+          "mean": 0.0008795961332124791,
+          "target": 0.0,
+          "standard_error": 0.0023003273351937395,
+          "budget": 0.018801964011162436,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 0,
+      "fine": 1,
+      "eta": 0.1,
+      "alpha": 1.5,
+      "checks": {
+        "survival": {
+          "mean": -0.0005872938368054054,
+          "target": 0.0,
+          "standard_error": 0.0015724376304246314,
+          "budget": 0.01443462578254779,
+          "pass": true
+        },
+        "energy": {
+          "mean": 0.001614920711700163,
+          "target": 0.0,
+          "standard_error": 0.0016371497631681767,
+          "budget": 0.01482289857900906,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 0,
+      "fine": 1,
+      "eta": 0.1,
+      "alpha": 2.0,
+      "checks": {
+        "survival": {
+          "mean": -0.0017781575520834508,
+          "target": 0.0,
+          "standard_error": 0.0012305903388693652,
+          "budget": 0.012383542033216191,
+          "pass": true
+        },
+        "energy": {
+          "mean": -0.0017898571358058862,
+          "target": 0.0,
+          "standard_error": 0.0016483476414381171,
+          "budget": 0.014890085848628703,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 0,
+      "fine": 1,
+      "eta": 1.0,
+      "alpha": 1.0,
+      "checks": {
+        "survival": {
+          "mean": -0.0029408772786458093,
+          "target": 0.0,
+          "standard_error": 0.0017622295550655546,
+          "budget": 0.015573377330393327,
+          "pass": true
+        },
+        "energy": {
+          "mean": -8.219560834356321e-05,
+          "target": 0.0,
+          "standard_error": 0.0010549001697370652,
+          "budget": 0.011329401018422391,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 0,
+      "fine": 1,
+      "eta": 1.0,
+      "alpha": 1.5,
+      "checks": {
+        "survival": {
+          "mean": 0.002246432834201381,
+          "target": 0.0,
+          "standard_error": 0.0018347268767917179,
+          "budget": 0.01600836126075031,
+          "pass": true
+        },
+        "energy": {
+          "mean": -0.0009109911832109324,
+          "target": 0.0,
+          "standard_error": 0.0026587673301333987,
+          "budget": 0.020952603980800392,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 0,
+      "fine": 1,
+      "eta": 1.0,
+      "alpha": 2.0,
+      "checks": {
+        "survival": {
+          "mean": 0.0024129231770833037,
+          "target": 0.0,
+          "standard_error": 0.002119316586711281,
+          "budget": 0.017715899520267687,
+          "pass": true
+        },
+        "energy": {
+          "mean": 0.003429515497549128,
+          "target": 0.0,
+          "standard_error": 0.0012493136724349779,
+          "budget": 0.012495882034609867,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 0,
+      "fine": 1,
+      "eta": 10.0,
+      "alpha": 1.0,
+      "checks": {
+        "survival": {
+          "mean": 0.003249104817708459,
+          "target": 0.0,
+          "standard_error": 0.002047646773586112,
+          "budget": 0.017285880641516673,
+          "pass": true
+        },
+        "energy": {
+          "mean": -0.00040738273107043116,
+          "target": 0.0,
+          "standard_error": 0.0026131073603336556,
+          "budget": 0.020678644162001936,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 0,
+      "fine": 1,
+      "eta": 10.0,
+      "alpha": 1.5,
+      "checks": {
+        "survival": {
+          "mean": 0.0054663764105903345,
+          "target": 0.0,
+          "standard_error": 0.002896944139716894,
+          "budget": 0.022381664838301365,
+          "pass": true
+        },
+        "energy": {
+          "mean": 0.005004029144505609,
+          "target": 0.0,
+          "standard_error": 0.0018138663744949606,
+          "budget": 0.015883198246969765,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 0,
+      "fine": 1,
+      "eta": 10.0,
+      "alpha": 2.0,
+      "checks": {
+        "survival": {
+          "mean": 0.00340542263454853,
+          "target": 0.0,
+          "standard_error": 0.000660709692193528,
+          "budget": 0.008964258153161167,
+          "pass": true
+        },
+        "energy": {
+          "mean": 0.004948380121294081,
+          "target": 0.0,
+          "standard_error": 0.0026280153875597,
+          "budget": 0.0207680923253582,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 1,
+      "fine": 2,
+      "eta": 0.0,
+      "alpha": 1.0,
+      "checks": {
+        "survival": {
+          "mean": -0.0013781229654946658,
+          "target": 0.0,
+          "standard_error": 0.0018675955711287683,
+          "budget": 0.01620557342677261,
+          "pass": true
+        },
+        "energy": {
+          "mean": -0.0017292012487670622,
+          "target": 0.0,
+          "standard_error": 0.0011177042987960105,
+          "budget": 0.011706225792776064,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 1,
+      "fine": 2,
+      "eta": 0.1,
+      "alpha": 1.0,
+      "checks": {
+        "survival": {
+          "mean": -0.0013963487413188869,
+          "target": 0.0,
+          "standard_error": 0.0021580316917567226,
+          "budget": 0.017948190150540336,
+          "pass": true
+        },
+        "energy": {
+          "mean": -0.001969243945554998,
+          "target": 0.0,
+          "standard_error": 0.0011837107555519545,
+          "budget": 0.012102264533311726,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 1,
+      "fine": 2,
+      "eta": 0.1,
+      "alpha": 1.5,
+      "checks": {
+        "survival": {
+          "mean": 0.0004354688856337968,
+          "target": 0.0,
+          "standard_error": 0.001208768146921856,
+          "budget": 0.012252608881531136,
+          "pass": true
+        },
+        "energy": {
+          "mean": -0.002057158711149143,
+          "target": 0.0,
+          "standard_error": 0.0010188973994399793,
+          "budget": 0.011113384396639876,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 1,
+      "fine": 2,
+      "eta": 0.1,
+      "alpha": 2.0,
+      "checks": {
+        "survival": {
+          "mean": 0.00023964775933199567,
+          "target": 0.0,
+          "standard_error": 0.0010865757462950056,
+          "budget": 0.011519454477770034,
+          "pass": true
+        },
+        "energy": {
+          "mean": -0.003760950665057987,
+          "target": 0.0,
+          "standard_error": 0.001537970212648504,
+          "budget": 0.014227821275891023,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 1,
+      "fine": 2,
+      "eta": 1.0,
+      "alpha": 1.0,
+      "checks": {
+        "survival": {
+          "mean": 0.0006095038519969842,
+          "target": 0.0,
+          "standard_error": 0.001484095863031158,
+          "budget": 0.013904575178186947,
+          "pass": true
+        },
+        "energy": {
+          "mean": -3.6381464758351856e-05,
+          "target": 0.0,
+          "standard_error": 0.0012665097363861516,
+          "budget": 0.012599058418316909,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 1,
+      "fine": 2,
+      "eta": 1.0,
+      "alpha": 1.5,
+      "checks": {
+        "survival": {
+          "mean": -0.0006652832031246031,
+          "target": 0.0,
+          "standard_error": 0.0011062454865456534,
+          "budget": 0.01163747291927392,
+          "pass": true
+        },
+        "energy": {
+          "mean": 0.0011490491578922055,
+          "target": 0.0,
+          "standard_error": 0.0013204886348368676,
+          "budget": 0.012922931809021206,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 1,
+      "fine": 2,
+      "eta": 1.0,
+      "alpha": 2.0,
+      "checks": {
+        "survival": {
+          "mean": -0.00027660793728265243,
+          "target": 0.0,
+          "standard_error": 0.0004276036953079668,
+          "budget": 0.007565622171847801,
+          "pass": true
+        },
+        "energy": {
+          "mean": -0.0026416521422024802,
+          "target": 0.0,
+          "standard_error": 0.0010292010302890497,
+          "budget": 0.011175206181734298,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 1,
+      "fine": 2,
+      "eta": 10.0,
+      "alpha": 1.0,
+      "checks": {
+        "survival": {
+          "mean": -0.0006078084309895926,
+          "target": 0.0,
+          "standard_error": 0.0013991140414358443,
+          "budget": 0.013394684248615066,
+          "pass": true
+        },
+        "energy": {
+          "mean": 0.0019333887225525953,
+          "target": 0.0,
+          "standard_error": 0.002219754137756151,
+          "budget": 0.018318524826536908,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 1,
+      "fine": 2,
+      "eta": 10.0,
+      "alpha": 1.5,
+      "checks": {
+        "survival": {
+          "mean": -0.003298187255859078,
+          "target": 0.0,
+          "standard_error": 0.0021828971405976143,
+          "budget": 0.018097382843585686,
+          "pass": true
+        },
+        "energy": {
+          "mean": -0.0005269257231571498,
+          "target": 0.0,
+          "standard_error": 0.0015309944926017306,
+          "budget": 0.014185966955610384,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 1,
+      "fine": 2,
+      "eta": 10.0,
+      "alpha": 2.0,
+      "checks": {
+        "survival": {
+          "mean": -0.00012783474392355498,
+          "target": 0.0,
+          "standard_error": 0.0011555808664044812,
+          "budget": 0.011933485198426887,
+          "pass": true
+        },
+        "energy": {
+          "mean": 0.0014809844589499799,
+          "target": 0.0,
+          "standard_error": 0.0012674365061818328,
+          "budget": 0.012604619037090998,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 2,
+      "fine": 3,
+      "eta": 0.0,
+      "alpha": 1.0,
+      "checks": {
+        "survival": {
+          "mean": -0.00102250840929205,
+          "target": 0.0,
+          "standard_error": 0.0007086399400739946,
+          "budget": 0.009251839640443967,
+          "pass": true
+        },
+        "energy": {
+          "mean": -0.002502155064632014,
+          "target": 0.0,
+          "standard_error": 0.0013423411440584634,
+          "budget": 0.013054046864350782,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 2,
+      "fine": 3,
+      "eta": 0.1,
+      "alpha": 1.0,
+      "checks": {
+        "survival": {
+          "mean": -0.0003071255154072222,
+          "target": 0.0,
+          "standard_error": 0.0020992073043426328,
+          "budget": 0.017595243826055797,
+          "pass": true
+        },
+        "energy": {
+          "mean": 0.00030633930680942084,
+          "target": 0.0,
+          "standard_error": 0.0024343096484833924,
+          "budget": 0.019605857890900354,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 2,
+      "fine": 3,
+      "eta": 0.1,
+      "alpha": 1.5,
+      "checks": {
+        "survival": {
+          "mean": -0.0008001963297517567,
+          "target": 0.0,
+          "standard_error": 0.001437668726859686,
+          "budget": 0.013626012361158117,
+          "pass": true
+        },
+        "energy": {
+          "mean": -0.0006264711190142463,
+          "target": 0.0,
+          "standard_error": 0.0023092863522901465,
+          "budget": 0.01885571811374088,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 2,
+      "fine": 3,
+      "eta": 0.1,
+      "alpha": 2.0,
+      "checks": {
+        "survival": {
+          "mean": 0.000403806898329806,
+          "target": 0.0,
+          "standard_error": 0.001879924230916956,
+          "budget": 0.016279545385501738,
+          "pass": true
+        },
+        "energy": {
+          "mean": 0.0013001867475434456,
+          "target": 0.0,
+          "standard_error": 0.002171568114266546,
+          "budget": 0.018029408685599276,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 2,
+      "fine": 3,
+      "eta": 1.0,
+      "alpha": 1.0,
+      "checks": {
+        "survival": {
+          "mean": 0.0014597151014497933,
+          "target": 0.0,
+          "standard_error": 0.00178208552770656,
+          "budget": 0.01569251316623936,
+          "pass": true
+        },
+        "energy": {
+          "mean": 0.00222941448026677,
+          "target": 0.0,
+          "standard_error": 0.0014929424090738958,
+          "budget": 0.013957654454443375,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 2,
+      "fine": 3,
+      "eta": 1.0,
+      "alpha": 1.5,
+      "checks": {
+        "survival": {
+          "mean": -0.00018179151747434175,
+          "target": 0.0,
+          "standard_error": 0.0013989906034498855,
+          "budget": 0.013393943620699313,
+          "pass": true
+        },
+        "energy": {
+          "mean": 0.00044787033687868766,
+          "target": 0.0,
+          "standard_error": 0.0016528873172366552,
+          "budget": 0.014917323903419932,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 2,
+      "fine": 3,
+      "eta": 1.0,
+      "alpha": 2.0,
+      "checks": {
+        "survival": {
+          "mean": -0.0007010565863754814,
+          "target": 0.0,
+          "standard_error": 0.0010189220975027945,
+          "budget": 0.011113532585016767,
+          "pass": true
+        },
+        "energy": {
+          "mean": 0.0008115344790685375,
+          "target": 0.0,
+          "standard_error": 0.0012824000152337307,
+          "budget": 0.012694400091402384,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 2,
+      "fine": 3,
+      "eta": 10.0,
+      "alpha": 1.0,
+      "checks": {
+        "survival": {
+          "mean": 0.0003123389350049993,
+          "target": 0.0,
+          "standard_error": 0.0011975564455512253,
+          "budget": 0.012185338673307351,
+          "pass": true
+        },
+        "energy": {
+          "mean": 0.0017441568473155825,
+          "target": 0.0,
+          "standard_error": 0.0017100400339104124,
+          "budget": 0.015260240203462474,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 2,
+      "fine": 3,
+      "eta": 10.0,
+      "alpha": 1.5,
+      "checks": {
+        "survival": {
+          "mean": -0.0013473086886933022,
+          "target": 0.0,
+          "standard_error": 0.0012098890013279684,
+          "budget": 0.01225933400796781,
+          "pass": true
+        },
+        "energy": {
+          "mean": -0.0022475481293702734,
+          "target": 0.0,
+          "standard_error": 0.001148056688128022,
+          "budget": 0.011888340128768132,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 2,
+      "fine": 3,
+      "eta": 10.0,
+      "alpha": 2.0,
+      "checks": {
+        "survival": {
+          "mean": -9.786817762509614e-05,
+          "target": 0.0,
+          "standard_error": 0.001351692003813433,
+          "budget": 0.013110152022880597,
+          "pass": true
+        },
+        "energy": {
+          "mean": -0.0014654676322767984,
+          "target": 0.0,
+          "standard_error": 0.0010607487951158079,
+          "budget": 0.011364492770694849,
+          "pass": true
+        }
+      }
+    }
+  ],
+  "analytic": [
+    {
+      "setting": 0,
+      "checks": {
+        "survival": {
+          "mean": 0.28629150390624913,
+          "target": 0.2872739294937372,
+          "standard_error": 0.001140658690511207,
+          "budget": 0.011843952143067242,
+          "pass": true
+        },
+        "energy": {
+          "mean": 0.22835460448366177,
+          "target": 0.22835573167923912,
+          "standard_error": 0.0016630656272244122,
+          "budget": 0.014978393763346472,
+          "pass": true
+        }
+      }
+    },
+    {
+      "setting": 1,
+      "checks": {
+        "survival": {
+          "mean": 0.2889417860243048,
+          "target": 0.2872739294937372,
+          "standard_error": 0.0015593358367741587,
+          "budget": 0.01435601502064495,
+          "pass": true
+        },
+        "energy": {
+          "mean": 0.23176645318446654,
+          "target": 0.22835573167923912,
+          "standard_error": 0.001799612684502022,
+          "budget": 0.015797676107012132,
+          "pass": true
+        }
+      }
+    },
+    {
+      "setting": 2,
+      "checks": {
+        "survival": {
+          "mean": 0.28756366305881015,
+          "target": 0.2872739294937372,
+          "standard_error": 0.0008802918161686222,
+          "budget": 0.010281750897011733,
+          "pass": true
+        },
+        "energy": {
+          "mean": 0.2300372519356995,
+          "target": 0.22835573167923912,
+          "standard_error": 0.0014260591410329654,
+          "budget": 0.013556354846197792,
+          "pass": true
+        }
+      }
+    },
+    {
+      "setting": 3,
+      "checks": {
+        "survival": {
+          "mean": 0.2865411546495181,
+          "target": 0.2872739294937372,
+          "standard_error": 0.0012117279074656741,
+          "budget": 0.012270367444794046,
+          "pass": true
+        },
+        "energy": {
+          "mean": 0.22753509687106743,
+          "target": 0.22835573167923912,
+          "standard_error": 0.0014236169014728416,
+          "budget": 0.01354170140883705,
+          "pass": true
+        }
+      }
+    }
+  ],
+  "initial_energy": [
+    {
+      "setting": 0,
+      "eta": 0.0,
+      "alpha": 1.0,
+      "checks": {
+        "initial_energy": {
+          "mean": 1.5006367507106528,
+          "target": 1.5,
+          "standard_error": 0.0050812674925942046,
+          "budget": 0.03548760495556522,
+          "pass": true
+        }
+      }
+    },
+    {
+      "setting": 0,
+      "eta": 0.1,
+      "alpha": 1.0,
+      "checks": {
+        "initial_energy": {
+          "mean": 1.500636750710653,
+          "target": 1.5,
+          "standard_error": 0.005081267492593998,
+          "budget": 0.03548760495556399,
+          "pass": true
+        }
+      }
+    },
+    {
+      "setting": 0,
+      "eta": 0.1,
+      "alpha": 1.5,
+      "checks": {
+        "initial_energy": {
+          "mean": 1.500636750710653,
+          "target": 1.5,
+          "standard_error": 0.005081267492593998,
+          "budget": 0.03548760495556399,
+          "pass": true
+        }
+      }
+    },
+    {
+      "setting": 0,
+      "eta": 0.1,
+      "alpha": 2.0,
+      "checks": {
+        "initial_energy": {
+          "mean": 1.500636750710653,
+          "target": 1.5,
+          "standard_error": 0.005081267492593998,
+          "budget": 0.03548760495556399,
+          "pass": true
+        }
+      }
+    },
+    {
+      "setting": 0,
+      "eta": 1.0,
+      "alpha": 1.0,
+      "checks": {
+        "initial_energy": {
+          "mean": 1.5006367507106528,
+          "target": 1.5,
+          "standard_error": 0.0050812674925942046,
+          "budget": 0.03548760495556522,
+          "pass": true
+        }
+      }
+    },
+    {
+      "setting": 0,
+      "eta": 1.0,
+      "alpha": 1.5,
+      "checks": {
+        "initial_energy": {
+          "mean": 1.5006367507106528,
+          "target": 1.5,
+          "standard_error": 0.0050812674925942046,
+          "budget": 0.03548760495556522,
+          "pass": true
+        }
+      }
+    },
+    {
+      "setting": 0,
+      "eta": 1.0,
+      "alpha": 2.0,
+      "checks": {
+        "initial_energy": {
+          "mean": 1.5006367507106528,
+          "target": 1.5,
+          "standard_error": 0.0050812674925942046,
+          "budget": 0.03548760495556522,
+          "pass": true
+        }
+      }
+    },
+    {
+      "setting": 0,
+      "eta": 10.0,
+      "alpha": 1.0,
+      "checks": {
+        "initial_energy": {
+          "mean": 1.5006367507106522,
+          "target": 1.5,
+          "standard_error": 0.005081267492593416,
+          "budget": 0.0354876049555605,
+          "pass": true
+        }
+      }
+    },
+    {
+      "setting": 0,
+      "eta": 10.0,
+      "alpha": 1.5,
+      "checks": {
+        "initial_energy": {
+          "mean": 1.5006367507106522,
+          "target": 1.5,
+          "standard_error": 0.005081267492593416,
+          "budget": 0.0354876049555605,
+          "pass": true
+        }
+      }
+    },
+    {
+      "setting": 0,
+      "eta": 10.0,
+      "alpha": 2.0,
+      "checks": {
+        "initial_energy": {
+          "mean": 1.5006367507106522,
+          "target": 1.5,
+          "standard_error": 0.005081267492593416,
+          "budget": 0.0354876049555605,
+          "pass": true
+        }
+      }
+    },
+    {
+      "setting": 1,
+      "eta": 0.0,
+      "alpha": 1.0,
+      "checks": {
+        "initial_energy": {
+          "mean": 1.5006367507106528,
+          "target": 1.5,
+          "standard_error": 0.0050812674925942046,
+          "budget": 0.03548760495556522,
+          "pass": true
+        }
+      }
+    },
+    {
+      "setting": 1,
+      "eta": 0.1,
+      "alpha": 1.0,
+      "checks": {
+        "initial_energy": {
+          "mean": 1.500636750710653,
+          "target": 1.5,
+          "standard_error": 0.005081267492593998,
+          "budget": 0.03548760495556399,
+          "pass": true
+        }
+      }
+    },
+    {
+      "setting": 1,
+      "eta": 0.1,
+      "alpha": 1.5,
+      "checks": {
+        "initial_energy": {
+          "mean": 1.500636750710653,
+          "target": 1.5,
+          "standard_error": 0.005081267492593998,
+          "budget": 0.03548760495556399,
+          "pass": true
+        }
+      }
+    },
+    {
+      "setting": 1,
+      "eta": 0.1,
+      "alpha": 2.0,
+      "checks": {
+        "initial_energy": {
+          "mean": 1.500636750710653,
+          "target": 1.5,
+          "standard_error": 0.005081267492593998,
+          "budget": 0.03548760495556399,
+          "pass": true
+        }
+      }
+    },
+    {
+      "setting": 1,
+      "eta": 1.0,
+      "alpha": 1.0,
+      "checks": {
+        "initial_energy": {
+          "mean": 1.5006367507106528,
+          "target": 1.5,
+          "standard_error": 0.0050812674925942046,
+          "budget": 0.03548760495556522,
+          "pass": true
+        }
+      }
+    },
+    {
+      "setting": 1,
+      "eta": 1.0,
+      "alpha": 1.5,
+      "checks": {
+        "initial_energy": {
+          "mean": 1.5006367507106528,
+          "target": 1.5,
+          "standard_error": 0.0050812674925942046,
+          "budget": 0.03548760495556522,
+          "pass": true
+        }
+      }
+    },
+    {
+      "setting": 1,
+      "eta": 1.0,
+      "alpha": 2.0,
+      "checks": {
+        "initial_energy": {
+          "mean": 1.5006367507106528,
+          "target": 1.5,
+          "standard_error": 0.0050812674925942046,
+          "budget": 0.03548760495556522,
+          "pass": true
+        }
+      }
+    },
+    {
+      "setting": 1,
+      "eta": 10.0,
+      "alpha": 1.0,
+      "checks": {
+        "initial_energy": {
+          "mean": 1.5006367507106522,
+          "target": 1.5,
+          "standard_error": 0.005081267492593416,
+          "budget": 0.0354876049555605,
+          "pass": true
+        }
+      }
+    },
+    {
+      "setting": 1,
+      "eta": 10.0,
+      "alpha": 1.5,
+      "checks": {
+        "initial_energy": {
+          "mean": 1.5006367507106522,
+          "target": 1.5,
+          "standard_error": 0.005081267492593416,
+          "budget": 0.0354876049555605,
+          "pass": true
+        }
+      }
+    },
+    {
+      "setting": 1,
+      "eta": 10.0,
+      "alpha": 2.0,
+      "checks": {
+        "initial_energy": {
+          "mean": 1.5006367507106522,
+          "target": 1.5,
+          "standard_error": 0.005081267492593416,
+          "budget": 0.0354876049555605,
+          "pass": true
+        }
+      }
+    },
+    {
+      "setting": 2,
+      "eta": 0.0,
+      "alpha": 1.0,
+      "checks": {
+        "initial_energy": {
+          "mean": 1.5003751070037898,
+          "target": 1.5,
+          "standard_error": 0.004636931986318929,
+          "budget": 0.03282159191791357,
+          "pass": true
+        }
+      }
+    },
+    {
+      "setting": 2,
+      "eta": 0.1,
+      "alpha": 1.0,
+      "checks": {
+        "initial_energy": {
+          "mean": 1.5003751070037898,
+          "target": 1.5,
+          "standard_error": 0.004636931986319936,
+          "budget": 0.03282159191791961,
+          "pass": true
+        }
+      }
+    },
+    {
+      "setting": 2,
+      "eta": 0.1,
+      "alpha": 1.5,
+      "checks": {
+        "initial_energy": {
+          "mean": 1.5003751070037898,
+          "target": 1.5,
+          "standard_error": 0.004636931986319936,
+          "budget": 0.03282159191791961,
+          "pass": true
+        }
+      }
+    },
+    {
+      "setting": 2,
+      "eta": 0.1,
+      "alpha": 2.0,
+      "checks": {
+        "initial_energy": {
+          "mean": 1.5003751070037898,
+          "target": 1.5,
+          "standard_error": 0.004636931986319936,
+          "budget": 0.03282159191791961,
+          "pass": true
+        }
+      }
+    },
+    {
+      "setting": 2,
+      "eta": 1.0,
+      "alpha": 1.0,
+      "checks": {
+        "initial_energy": {
+          "mean": 1.5003751070037898,
+          "target": 1.5,
+          "standard_error": 0.004636931986318929,
+          "budget": 0.03282159191791357,
+          "pass": true
+        }
+      }
+    },
+    {
+      "setting": 2,
+      "eta": 1.0,
+      "alpha": 1.5,
+      "checks": {
+        "initial_energy": {
+          "mean": 1.5003751070037898,
+          "target": 1.5,
+          "standard_error": 0.004636931986318929,
+          "budget": 0.03282159191791357,
+          "pass": true
+        }
+      }
+    },
+    {
+      "setting": 2,
+      "eta": 1.0,
+      "alpha": 2.0,
+      "checks": {
+        "initial_energy": {
+          "mean": 1.5003751070037898,
+          "target": 1.5,
+          "standard_error": 0.004636931986318929,
+          "budget": 0.03282159191791357,
+          "pass": true
+        }
+      }
+    },
+    {
+      "setting": 2,
+      "eta": 10.0,
+      "alpha": 1.0,
+      "checks": {
+        "initial_energy": {
+          "mean": 1.5003751070037907,
+          "target": 1.5,
+          "standard_error": 0.004636931986318555,
+          "budget": 0.03282159191791133,
+          "pass": true
+        }
+      }
+    },
+    {
+      "setting": 2,
+      "eta": 10.0,
+      "alpha": 1.5,
+      "checks": {
+        "initial_energy": {
+          "mean": 1.5003751070037907,
+          "target": 1.5,
+          "standard_error": 0.004636931986318555,
+          "budget": 0.03282159191791133,
+          "pass": true
+        }
+      }
+    },
+    {
+      "setting": 2,
+      "eta": 10.0,
+      "alpha": 2.0,
+      "checks": {
+        "initial_energy": {
+          "mean": 1.5003751070037907,
+          "target": 1.5,
+          "standard_error": 0.004636931986318555,
+          "budget": 0.03282159191791133,
+          "pass": true
+        }
+      }
+    },
+    {
+      "setting": 3,
+      "eta": 0.0,
+      "alpha": 1.0,
+      "checks": {
+        "initial_energy": {
+          "mean": 1.500593463887003,
+          "target": 1.5,
+          "standard_error": 0.0006175634958413654,
+          "budget": 0.008705380975048192,
+          "pass": true
+        }
+      }
+    },
+    {
+      "setting": 3,
+      "eta": 0.1,
+      "alpha": 1.0,
+      "checks": {
+        "initial_energy": {
+          "mean": 1.5005934638870038,
+          "target": 1.5,
+          "standard_error": 0.000617563495842364,
+          "budget": 0.008705380975054185,
+          "pass": true
+        }
+      }
+    },
+    {
+      "setting": 3,
+      "eta": 0.1,
+      "alpha": 1.5,
+      "checks": {
+        "initial_energy": {
+          "mean": 1.5005934638870038,
+          "target": 1.5,
+          "standard_error": 0.000617563495842364,
+          "budget": 0.008705380975054185,
+          "pass": true
+        }
+      }
+    },
+    {
+      "setting": 3,
+      "eta": 0.1,
+      "alpha": 2.0,
+      "checks": {
+        "initial_energy": {
+          "mean": 1.5005934638870038,
+          "target": 1.5,
+          "standard_error": 0.000617563495842364,
+          "budget": 0.008705380975054185,
+          "pass": true
+        }
+      }
+    },
+    {
+      "setting": 3,
+      "eta": 1.0,
+      "alpha": 1.0,
+      "checks": {
+        "initial_energy": {
+          "mean": 1.500593463887003,
+          "target": 1.5,
+          "standard_error": 0.0006175634958413654,
+          "budget": 0.008705380975048192,
+          "pass": true
+        }
+      }
+    },
+    {
+      "setting": 3,
+      "eta": 1.0,
+      "alpha": 1.5,
+      "checks": {
+        "initial_energy": {
+          "mean": 1.500593463887003,
+          "target": 1.5,
+          "standard_error": 0.0006175634958413654,
+          "budget": 0.008705380975048192,
+          "pass": true
+        }
+      }
+    },
+    {
+      "setting": 3,
+      "eta": 1.0,
+      "alpha": 2.0,
+      "checks": {
+        "initial_energy": {
+          "mean": 1.500593463887003,
+          "target": 1.5,
+          "standard_error": 0.0006175634958413654,
+          "budget": 0.008705380975048192,
+          "pass": true
+        }
+      }
+    },
+    {
+      "setting": 3,
+      "eta": 10.0,
+      "alpha": 1.0,
+      "checks": {
+        "initial_energy": {
+          "mean": 1.5005934638870004,
+          "target": 1.5,
+          "standard_error": 0.0006175634958406625,
+          "budget": 0.008705380975043975,
+          "pass": true
+        }
+      }
+    },
+    {
+      "setting": 3,
+      "eta": 10.0,
+      "alpha": 1.5,
+      "checks": {
+        "initial_energy": {
+          "mean": 1.5005934638870004,
+          "target": 1.5,
+          "standard_error": 0.0006175634958406625,
+          "budget": 0.008705380975043975,
+          "pass": true
+        }
+      }
+    },
+    {
+      "setting": 3,
+      "eta": 10.0,
+      "alpha": 2.0,
+      "checks": {
+        "initial_energy": {
+          "mean": 1.5005934638870004,
+          "target": 1.5,
+          "standard_error": 0.0006175634958406625,
+          "budget": 0.008705380975043975,
+          "pass": true
+        }
+      }
+    }
+  ],
+  "unweighted_comparisons": [
+    {
+      "eta": 0.1,
+      "alpha": 1.0,
+      "checks": {
+        "survival": {
+          "weighted_minus_unweighted": -0.0019845750596780842,
+          "pooled_standard_error": 0.0021063062004099114,
+          "budget": 0.01763783720245947,
+          "pass": true
+        },
+        "energy": {
+          "weighted_minus_unweighted": -0.00030529843846724414,
+          "pooled_standard_error": 0.0023448686285135138,
+          "budget": 0.019069211771081084,
+          "pass": true
+        }
+      }
+    },
+    {
+      "eta": 0.1,
+      "alpha": 1.5,
+      "checks": {
+        "survival": {
+          "weighted_minus_unweighted": -0.001897218492295627,
+          "pooled_standard_error": 0.0018827280677411098,
+          "budget": 0.01629636840644666,
+          "pass": true
+        },
+        "energy": {
+          "weighted_minus_unweighted": -0.0017731764375969739,
+          "pooled_standard_error": 0.0022877022645637567,
+          "budget": 0.01872621358738254,
+          "pass": true
+        }
+      }
+    },
+    {
+      "eta": 0.1,
+      "alpha": 2.0,
+      "checks": {
+        "survival": {
+          "weighted_minus_unweighted": -0.0020365820990662087,
+          "pooled_standard_error": 0.0021945437017753854,
+          "budget": 0.01816726221065231,
+          "pass": true
+        },
+        "energy": {
+          "weighted_minus_unweighted": -0.0010011558540549692,
+          "pooled_standard_error": 0.0027739806659254984,
+          "budget": 0.021643883995552993,
+          "pass": true
+        }
+      }
+    },
+    {
+      "eta": 1.0,
+      "alpha": 1.0,
+      "checks": {
+        "survival": {
+          "weighted_minus_unweighted": -0.0013717227511982344,
+          "pooled_standard_error": 0.0015468305640851387,
+          "budget": 0.014280983384510833,
+          "pass": true
+        },
+        "energy": {
+          "weighted_minus_unweighted": 1.7821253913363755e-05,
+          "pooled_standard_error": 0.001533708163058698,
+          "budget": 0.014202248978352188,
+          "pass": true
+        }
+      }
+    },
+    {
+      "eta": 1.0,
+      "alpha": 1.5,
+      "checks": {
+        "survival": {
+          "weighted_minus_unweighted": -0.0010189056396536222,
+          "pooled_standard_error": 0.0019099024523873062,
+          "budget": 0.016459414714323838,
+          "pass": true
+        },
+        "energy": {
+          "weighted_minus_unweighted": 3.194223980662603e-05,
+          "pooled_standard_error": 0.0019344366485352885,
+          "budget": 0.016606619891211732,
+          "pass": true
+        }
+      }
+    },
+    {
+      "eta": 1.0,
+      "alpha": 2.0,
+      "checks": {
+        "survival": {
+          "weighted_minus_unweighted": -0.0017450968424524427,
+          "pooled_standard_error": 0.0016679714520014134,
+          "budget": 0.01500782871200848,
+          "pass": true
+        },
+        "energy": {
+          "weighted_minus_unweighted": -0.0005869178862090152,
+          "pooled_standard_error": 0.0018465713095018016,
+          "budget": 0.01607942785701081,
+          "pass": true
+        }
+      }
+    },
+    {
+      "eta": 10.0,
+      "alpha": 1.0,
+      "checks": {
+        "survival": {
+          "weighted_minus_unweighted": -0.0013384924994567782,
+          "pooled_standard_error": 0.0010628948826202126,
+          "budget": 0.011377369295721276,
+          "pass": true
+        },
+        "energy": {
+          "weighted_minus_unweighted": 0.00025779104668971486,
+          "pooled_standard_error": 0.0013944205805022911,
+          "budget": 0.013366523483013749,
+          "pass": true
+        }
+      }
+    },
+    {
+      "eta": 10.0,
+      "alpha": 1.5,
+      "checks": {
+        "survival": {
+          "weighted_minus_unweighted": -0.0031770070393875582,
+          "pooled_standard_error": 0.00191270546753284,
+          "budget": 0.01647623280519704,
+          "pass": true
+        },
+        "energy": {
+          "weighted_minus_unweighted": -0.002302148835839235,
+          "pooled_standard_error": 0.0016928312772108989,
+          "budget": 0.015156987663265394,
+          "pass": true
+        }
+      }
+    },
+    {
+      "eta": 10.0,
+      "alpha": 2.0,
+      "checks": {
+        "survival": {
+          "weighted_minus_unweighted": -0.0012051476372606507,
+          "pooled_standard_error": 0.0023231104516875617,
+          "budget": 0.01893866271012537,
+          "pass": true
+        },
+        "energy": {
+          "weighted_minus_unweighted": 4.667384472450964e-05,
+          "pooled_standard_error": 0.002331926931021067,
+          "budget": 0.0189915615861264,
+          "pass": true
+        }
+      }
+    }
+  ],
+  "initial_particles_per_cell": [
+    16.0,
+    16.0,
+    64.0,
+    16.0
+  ],
+  "peak_rss_bytes_range": [
+    8994816,
+    19152896
+  ],
+  "elapsed_seconds_range": [
+    0.05,
+    0.53
+  ],
+  "rejected_manifest_controls": 4,
+  "rejected_log_controls": 4,
+  "scope": "Global conditional-model checks; local distribution and full-density qualification remain open.",
+  "sha256": {
+    "output/graduate-sparta-weighting-20261130/li.species": "46f48e00758a3198a4e397f906042183aa7bd18cc3bbc01618e5eab22c2f715d",
+    "output/graduate-sparta-weighting-20261130/li-a2.0.vss": "27cfd14d0dd82791a67f7c0142729e728bef2dd352504d33b9ebbd33f8cad9ba",
+    "output/graduate-sparta-weighting-20261130/li-a1.5.vss": "bbd53fee7833a695ffcabcf135d4ccc97e1694b593fdd99e6d545dcca8ed2fb2",
+    "output/graduate-sparta-weighting-20261130/run-manifest.json": "56314a80008a60254c511c5077a90355568b483e52a81b9776167780d2075712",
+    "output/graduate-sparta-weighting-20261130/li-a1.0.vss": "aefefaaabb009a06d668b5c0a0fecb0ae3f9cd1a89a32fbfdb01136329d602e9",
+    "output/graduate-sparta-weighting-20261130/s2-e0.1-a1.5-k4/in.cylinder": "65a14992a2a952e89d448b683100d287f50969fbfea7ff437302bf2387f2fec3",
+    "output/graduate-sparta-weighting-20261130/s2-e0.1-a1.5-k4/performance.log": "eb1d8dff75499585bd9be2675cda4749d51e13d7bd5f8f41d88a6255dccef2fc",
+    "output/graduate-sparta-weighting-20261130/s2-e0.1-a1.5-k4/screen.log": "5891d8d2c61464b85dd418355fe05168b049ec1df4e73e8e489f7be7c3833c3e",
+    "output/graduate-sparta-weighting-20261130/s2-e0.1-a1.5-k4/solver.log": "d783f7aaf9d5ba556b5e51d56320421c36916750f7f1f38f62f042d14311f19c",
+    "output/graduate-sparta-weighting-20261130/s2-e0.1-a1.5-k3/in.cylinder": "c840c556417c6c2562a889d561d82a1537143a480bcde998289d8595f9a6e83c",
+    "output/graduate-sparta-weighting-20261130/s2-e0.1-a1.5-k3/performance.log": "1e618a9cbc9b2037b9a228ec4a85ef5129df2720f07817c125ed8e93f8196d7e",
+    "output/graduate-sparta-weighting-20261130/s2-e0.1-a1.5-k3/screen.log": "fd2a17e1679eb34fa2b2f7bfd17f3ddf7a538e0f70821461ea393e3a7d41784a",
+    "output/graduate-sparta-weighting-20261130/s2-e0.1-a1.5-k3/solver.log": "6b117ea1dd02137a08630c5fd7ad28b9bf4d69a53cccfca3a3f0b283f5392b2d",
+    "output/graduate-sparta-weighting-20261130/s1-e10.0-a1.0-k2/in.cylinder": "e6292c2718cd9b2f51fb22653a3cb40500bf74883b2ccc2b489d69e4761fb47d",
+    "output/graduate-sparta-weighting-20261130/s1-e10.0-a1.0-k2/performance.log": "31668d09fe73ab2fb0b53fbca139011abfdd0f5e2d8e7d66060c246b9720ddd0",
+    "output/graduate-sparta-weighting-20261130/s1-e10.0-a1.0-k2/screen.log": "baf8635a13fc141356335071ab1d0cc38cd1d3b17978a184ff6da5e30a898c54",
+    "output/graduate-sparta-weighting-20261130/s1-e10.0-a1.0-k2/solver.log": "0bb90dbdf2eee596b7eac8d89124fd7cf040e86c98e0f249ed7df85fcff4a06d",
+    "output/graduate-sparta-weighting-20261130/s2-e10.0-a1.5-k3/in.cylinder": "adc48d183cbe185ff132dfc03aa0b75e2763ebe753b327000e0eba9f86215d5e",
+    "output/graduate-sparta-weighting-20261130/s2-e10.0-a1.5-k3/performance.log": "296095aab026a2cdf59f92648c3f25661dd29931ce87f4e2539e78a936e0edd2",
+    "output/graduate-sparta-weighting-20261130/s2-e10.0-a1.5-k3/screen.log": "f6995b6a685b39789059bcdd06316791c8c0870e02e0f7ff114c27a457eacb7a",
+    "output/graduate-sparta-weighting-20261130/s2-e10.0-a1.5-k3/solver.log": "ed5c2713513c4c379db5cc13febae7b3d5d50f6a941bd4e7266ecc58dee6ded0",
+    "output/graduate-sparta-weighting-20261130/s2-e0.0-a1.0-k2/in.cylinder": "7193b64543227f23d339502f81329b82ae7d4c7a0c891cb03e457df2a790101f",
+    "output/graduate-sparta-weighting-20261130/s2-e0.0-a1.0-k2/performance.log": "96ff9b0f2ac2de4dfc0e7048f3126c0ffbd6f2e353aede6c274d960b9728e5c6",
+    "output/graduate-sparta-weighting-20261130/s2-e0.0-a1.0-k2/screen.log": "d4d5ed88edac6809bd5db26486cb415c42a9a58fa547dc8fcddde243b44abc56",
+    "output/graduate-sparta-weighting-20261130/s2-e0.0-a1.0-k2/solver.log": "8ffe070b6202b737c82a5a97df3b1a6e0450ffe2ed153e719c0b1223ebc644d1",
+    "output/graduate-sparta-weighting-20261130/s1-e1.0-a1.0-k1/in.cylinder": "aeccf780125b5d6697867be5ab36aada7e2e2556eaaa3e092b1b5d01ede67b4d",
+    "output/graduate-sparta-weighting-20261130/s1-e1.0-a1.0-k1/performance.log": "d4b605db3cd7d199d5c040341aad26164c86c97c7f925b8aad38ef7f4c80435c",
+    "output/graduate-sparta-weighting-20261130/s1-e1.0-a1.0-k1/screen.log": "cb4ab83563753458e5d560db46d08885d6fdbf32360b04ef5ae53d0f092d5e21",
+    "output/graduate-sparta-weighting-20261130/s1-e1.0-a1.0-k1/solver.log": "85bc216ca210e27d0ed98371d6dc028b9998cd5e85c0516445fd7650f603addb",
+    "output/graduate-sparta-weighting-20261130/s2-e10.0-a1.5-k4/in.cylinder": "d68b53b34cb663aa9fbba2af9862c92519fadef5fe5c37781c50d449abcb3b2a",
+    "output/graduate-sparta-weighting-20261130/s2-e10.0-a1.5-k4/performance.log": "968e6e5511be18d248bd4e02ede4cf969b750546694aa27aac53cf2fce919a9c",
+    "output/graduate-sparta-weighting-20261130/s2-e10.0-a1.5-k4/screen.log": "671c3d0281a4313293467d6e286638efe49c43a7eff3dde91b3a19671d824937",
+    "output/graduate-sparta-weighting-20261130/s2-e10.0-a1.5-k4/solver.log": "cfdae518debbb3a315e3d058967f1acedfc2511e7d1d57236d78135036cc37ea",
+    "output/graduate-sparta-weighting-20261130/s3-e0.1-a1.0-k4/in.cylinder": "f29b8a57d84a46d49bfaced14c3e85b2ae9c8d015e586b906e7ad1e475b0edb3",
+    "output/graduate-sparta-weighting-20261130/s3-e0.1-a1.0-k4/performance.log": "bcfdf01141c991c44d9735babde0c45d066e2fcf4fcca3cbee998046bf5002a8",
+    "output/graduate-sparta-weighting-20261130/s3-e0.1-a1.0-k4/screen.log": "f90ecd882b5edc35b0b9ff61216c24a49b08c12c22a381143d700299a33257c1",
+    "output/graduate-sparta-weighting-20261130/s3-e0.1-a1.0-k4/solver.log": "538f49c6589a8d6075b20b8cc7f7821b46462d46d09f6208624cd886fc4746af",
+    "output/graduate-sparta-weighting-20261130/s0-e10.0-a2.0-k4/in.cylinder": "08cafa1adcf7b57f34e8543fd8ebdfeed4457446959effeae9eddda22849bac4",
+    "output/graduate-sparta-weighting-20261130/s0-e10.0-a2.0-k4/performance.log": "3ed3727c2dc27af39d733bb49490cfc6898b81f18a6b49d73be1f6de45c8abc6",
+    "output/graduate-sparta-weighting-20261130/s0-e10.0-a2.0-k4/screen.log": "b52bf53838272cccd99351d624fce3ae322627264e1cc1f169ba32470cf0fb2f",
+    "output/graduate-sparta-weighting-20261130/s0-e10.0-a2.0-k4/solver.log": "af17df5ceabb4f00b1bd743515a4272fc4556072170c420ca9fb75aada619fb9",
+    "output/graduate-sparta-weighting-20261130/s1-e0.1-a2.0-k2/in.cylinder": "d7af7ecdeb2bfbed8455fcf7ed1d2d5f26f25389e7cd229d58ca048b78c95f0a",
+    "output/graduate-sparta-weighting-20261130/s1-e0.1-a2.0-k2/performance.log": "b22941a86a8b7c473f5eed8174deb519d39a29dbdb10aefd5ec8d6c346423297",
+    "output/graduate-sparta-weighting-20261130/s1-e0.1-a2.0-k2/screen.log": "4b1d7131d6bc092302a0307974a38d8c6fdd8cfd13bfd7e4f0b53c766176ec01",
+    "output/graduate-sparta-weighting-20261130/s1-e0.1-a2.0-k2/solver.log": "f24cc643f99b177476f44770a279f58bc411f62dab1961c9ee2d21ab2bdb20a1",
+    "output/graduate-sparta-weighting-20261130/s0-e10.0-a2.0-k3/in.cylinder": "4e2f5a6a41c009936c03fd1df9131bdc44a72a70508a6251461c83eb9fddf4ac",
+    "output/graduate-sparta-weighting-20261130/s0-e10.0-a2.0-k3/performance.log": "351004f1b6478ddd3d2f2dfd436ec63fdd275cf4f74b8a8f5970a607872bcbda",
+    "output/graduate-sparta-weighting-20261130/s0-e10.0-a2.0-k3/screen.log": "a556d69e29b499068156ef808fbfca27ae941c786dac5d53c99d110bbac78cc4",
+    "output/graduate-sparta-weighting-20261130/s0-e10.0-a2.0-k3/solver.log": "db32a45a1577d88700c0b0016944bd1e655cad7ff442e9f26970e7f5abb3888c",
+    "output/graduate-sparta-weighting-20261130/s3-e0.1-a1.0-k3/in.cylinder": "502bc435feb51308991d5db076d121ff728f0fb6b1cf07625a1e6467ca5e2bc0",
+    "output/graduate-sparta-weighting-20261130/s3-e0.1-a1.0-k3/performance.log": "8b9c06210f192745d61acaf853570e4405f120344397b1eeebdec6026fff9f99",
+    "output/graduate-sparta-weighting-20261130/s3-e0.1-a1.0-k3/screen.log": "925ed500aed0b3dc6bf5d9ccd50b777b8001d46622c0b299eb3105c9ca43b4e0",
+    "output/graduate-sparta-weighting-20261130/s3-e0.1-a1.0-k3/solver.log": "39adc71f249d9e531eebae71ad1dc5b123c7dd29446169d3b98c553dc4483c74",
+    "output/graduate-sparta-weighting-20261130/s0-e1.0-a1.5-k1/in.cylinder": "54a821fe501a83167423d3e7061e8c1b5ad583d28e0c2c0556673e8242a72723",
+    "output/graduate-sparta-weighting-20261130/s0-e1.0-a1.5-k1/performance.log": "35fea2afafb8a3b4dedf99f1de42b6ff7b4df7c698d6d218c1a254dff01bdadb",
+    "output/graduate-sparta-weighting-20261130/s0-e1.0-a1.5-k1/screen.log": "40765adeb35af99d5126cad44509533639d01a51fca83e61bad495c8c1d08916",
+    "output/graduate-sparta-weighting-20261130/s0-e1.0-a1.5-k1/solver.log": "9d91f74cfd8366b019e1d4f17bae63de5eac7873be5a79a1a2e8e8135ffd11b7",
+    "output/graduate-sparta-weighting-20261130/s2-e0.0-a1.0-k4/in.cylinder": "bcc0d3c2713644af13d2ce817fb9f65de9effcb41363640fc10536a926c98e29",
+    "output/graduate-sparta-weighting-20261130/s2-e0.0-a1.0-k4/performance.log": "cfcaf01561d93e6322d05096f0d569a59bb6859ef92cdeaf0f157951df960452",
+    "output/graduate-sparta-weighting-20261130/s2-e0.0-a1.0-k4/screen.log": "6602acf61809a9a86722b52543271e1408530d9c6d646df6f11a7e086e68b25b",
+    "output/graduate-sparta-weighting-20261130/s2-e0.0-a1.0-k4/solver.log": "5b8d4b3a88a41e063b8adf530c9d084d7e8cb1ad62de6b3b5c6128ac3dd50b5a",
+    "output/graduate-sparta-weighting-20261130/s3-e1.0-a2.0-k1/in.cylinder": "b8f7a3396586ba0bdbf5d5a1ea7162cc7c7cdd8fdc43d37e5ea36cfe4b91263b",
+    "output/graduate-sparta-weighting-20261130/s3-e1.0-a2.0-k1/performance.log": "3e8d8ec46e1960093c610c685e2c8032c687ad69b39ae63af6bfb473a86b30d8",
+    "output/graduate-sparta-weighting-20261130/s3-e1.0-a2.0-k1/screen.log": "25fe250adc562ed9802e5bbf4032c536e6c184eec5e94308355ce54fcef91fb3",
+    "output/graduate-sparta-weighting-20261130/s3-e1.0-a2.0-k1/solver.log": "016aaedbcc9e6b579c4e8d7ec15e78ca524e916cf2b1451640201995001954d2",
+    "output/graduate-sparta-weighting-20261130/s2-e0.0-a1.0-k3/in.cylinder": "7f2f461be80e265fe073b8a53de8a1ec2c9d4e206ac8bdf160251e7337fea245",
+    "output/graduate-sparta-weighting-20261130/s2-e0.0-a1.0-k3/performance.log": "5e7274c0da468427c9166af5b956bb9720073442c4b5a70de601fd65835f131a",
+    "output/graduate-sparta-weighting-20261130/s2-e0.0-a1.0-k3/screen.log": "bd111742db199dfb052695651c5adef84612bedaed37ce3c7a575c279a9c2a47",
+    "output/graduate-sparta-weighting-20261130/s2-e0.0-a1.0-k3/solver.log": "02b41fe17440de9a2cf5be558fe8bbf80649ec9f1d945bca7dc7b4c5555b88a9",
+    "output/graduate-sparta-weighting-20261130/s2-e10.0-a1.5-k2/in.cylinder": "7c6d6190b96ed672729dd6a2be2e8fb53fcee2f5815970bcbb3656e15e296fbd",
+    "output/graduate-sparta-weighting-20261130/s2-e10.0-a1.5-k2/performance.log": "cbd04cbc9bb4d2d95a0e862534c8ede21da1e4b81281129faac73843df87429e",
+    "output/graduate-sparta-weighting-20261130/s2-e10.0-a1.5-k2/screen.log": "8fc92384a97e0689dba5d93ad848a458215ea154828efdcbfc418e76d057c16f",
+    "output/graduate-sparta-weighting-20261130/s2-e10.0-a1.5-k2/solver.log": "15a46d28ff2452cc70a30a691e89c92f9082db25536e437c9b6cebfadd68b243",
+    "output/graduate-sparta-weighting-20261130/s2-e0.1-a1.5-k2/in.cylinder": "d5a9c8ec22bed87d4f343922cae8a043d8f1c9ea02044c03853a24d1aa61eab6",
+    "output/graduate-sparta-weighting-20261130/s2-e0.1-a1.5-k2/performance.log": "22509df1672d2fa86364ef336696b94c86c21a9e5dca2fff2a15dfb4a407cac1",
+    "output/graduate-sparta-weighting-20261130/s2-e0.1-a1.5-k2/screen.log": "50d87b3c7d0dd760f643eec411f3b05fb6cd144dae79b77f2e920649cf3f7ca2",
+    "output/graduate-sparta-weighting-20261130/s2-e0.1-a1.5-k2/solver.log": "3a9b8d854571a2f7a9a936cf70b25c0a26df950e6d5ee50e6fbf520949a67547",
+    "output/graduate-sparta-weighting-20261130/s1-e10.0-a1.0-k3/in.cylinder": "34bdd640833c36ddab90ae5623aacdd34442b9ad0d51cc739041bfa3fcb4a941",
+    "output/graduate-sparta-weighting-20261130/s1-e10.0-a1.0-k3/performance.log": "3824456b33f73d1b17c12d30a1600286cfea28ff078173cf9a06ece15931904c",
+    "output/graduate-sparta-weighting-20261130/s1-e10.0-a1.0-k3/screen.log": "6ef3c05eed49cc1058fc6fb757502ae0a97b34605a7b7a1763f4ce507519acf5",
+    "output/graduate-sparta-weighting-20261130/s1-e10.0-a1.0-k3/solver.log": "7989d708930e33492dd005df4f1b4030ed17e5b3ab3af8e33424a68006e1905a",
+    "output/graduate-sparta-weighting-20261130/s1-e10.0-a1.0-k4/in.cylinder": "b86258c61c68676160eba8f84447f7bba9df1bb50efd47d2e6058157e8dc954a",
+    "output/graduate-sparta-weighting-20261130/s1-e10.0-a1.0-k4/performance.log": "36f7b7700b44e105745324a0eb62820c30b792b10729232e2a6b5515db0a4dae",
+    "output/graduate-sparta-weighting-20261130/s1-e10.0-a1.0-k4/screen.log": "ac8cbbfa493c2c310a17f56e7d98cc27c161f95033bc3fb66f29c2350e997db1",
+    "output/graduate-sparta-weighting-20261130/s1-e10.0-a1.0-k4/solver.log": "f839d059efb1cecbc436034571dcca251d76e6a128e47454ba21cf9546427dcb",
+    "output/graduate-sparta-weighting-20261130/s1-e0.1-a2.0-k3/in.cylinder": "658f18cbc513f96095364daeb73c2ac2c0fec734cee38c0a812bb727b98f2737",
+    "output/graduate-sparta-weighting-20261130/s1-e0.1-a2.0-k3/performance.log": "5cf401002be8d8669be258918ea06c456aba0fbe6fbe2877bf50d7f9c3812e8e",
+    "output/graduate-sparta-weighting-20261130/s1-e0.1-a2.0-k3/screen.log": "671b377288eeb02d160b48c1a9ee6ef4e7cda37c671946115ffcffa454cc8718",
+    "output/graduate-sparta-weighting-20261130/s1-e0.1-a2.0-k3/solver.log": "64d4ef33b7681a2295a56ad61bbf9a780a06afc020700d6b6adbd30de748972c",
+    "output/graduate-sparta-weighting-20261130/s3-e0.1-a1.0-k2/in.cylinder": "45477d61761513cb8eeb5c08f5c337c1f5393e60be7a84079c6041738f416347",
+    "output/graduate-sparta-weighting-20261130/s3-e0.1-a1.0-k2/performance.log": "9d3a0d5a9964d94d0813495667e9469d18e59bec0bb102d7a2b2b81f05a211f4",
+    "output/graduate-sparta-weighting-20261130/s3-e0.1-a1.0-k2/screen.log": "808381b5b2bacf9090e39c78d45aa85359687235d935b253d635d5823807c756",
+    "output/graduate-sparta-weighting-20261130/s3-e0.1-a1.0-k2/solver.log": "82d4df208a7a4e24ec021d951bed94c1d0ed97d723ff0567a157b50402fa1afb",
+    "output/graduate-sparta-weighting-20261130/s0-e10.0-a2.0-k2/in.cylinder": "c01027ce693ec572b77d56bfb8caf13898c3634b7e039f238185d3cc1b00e891",
+    "output/graduate-sparta-weighting-20261130/s0-e10.0-a2.0-k2/performance.log": "fe9e0d1f62a68fc783806d75733ab8690bf8f29720d7106b5ed796a1c84b38a0",
+    "output/graduate-sparta-weighting-20261130/s0-e10.0-a2.0-k2/screen.log": "f4f43fab315dccb430eaadc332685f2d3dd8e9d3ce4d72ceec7b0a6f6d57c3fa",
+    "output/graduate-sparta-weighting-20261130/s0-e10.0-a2.0-k2/solver.log": "ee641f4df376b38a0be386b83009d946dd06ef787ba9fbc654c20c39abb4a97e",
+    "output/graduate-sparta-weighting-20261130/s1-e0.1-a2.0-k4/in.cylinder": "230a30c5bd4bac4f54694ce0c14e974382baf1b0f7ecc61f34565a61bd32582d",
+    "output/graduate-sparta-weighting-20261130/s1-e0.1-a2.0-k4/performance.log": "4977eae6f66c33756c7f9c9e6b12cca74ebf8411c6094f208a7e75fcf14c1c12",
+    "output/graduate-sparta-weighting-20261130/s1-e0.1-a2.0-k4/screen.log": "c4ac3eb4fe5992ee1d40dbdc96b90320b0329c60331b19785e51b3c0e00f1b23",
+    "output/graduate-sparta-weighting-20261130/s1-e0.1-a2.0-k4/solver.log": "1a0b037e29d34b228254f88adfdb7136e7fb4022619667fa66c86f0f873c5427",
+    "output/graduate-sparta-weighting-20261130/s2-e0.1-a1.0-k3/in.cylinder": "029a6d43e38cfcf5662485d03c03045be9c9baa4fed7df1400cfc41bdc58e0ec",
+    "output/graduate-sparta-weighting-20261130/s2-e0.1-a1.0-k3/performance.log": "7d431fb512c4b2d7bf381e2e60387e093f464166bcb82d7b0fa4b60c1295c922",
+    "output/graduate-sparta-weighting-20261130/s2-e0.1-a1.0-k3/screen.log": "e850e80f2e703d62109f6b408b603324993e8fc1f578c4115b900553fc820c53",
+    "output/graduate-sparta-weighting-20261130/s2-e0.1-a1.0-k3/solver.log": "c9091eef99b6c2963ddc5b21b23b8cd39b1b9412c8eca28f9f3883e65586048b",
+    "output/graduate-sparta-weighting-20261130/s1-e10.0-a1.5-k2/in.cylinder": "57e617387e96aeddc11e40bff5dc8d865298f8e955ceb7c08070380349024b7c",
+    "output/graduate-sparta-weighting-20261130/s1-e10.0-a1.5-k2/performance.log": "4e6d200798d3f2c39b66717cb5111a91484ccc9a681ebb4de13bb054aae51130",
+    "output/graduate-sparta-weighting-20261130/s1-e10.0-a1.5-k2/screen.log": "9b2988aa66a0695974dc7e39cfa67aff6827ba8366e10722248027d2271e92b5",
+    "output/graduate-sparta-weighting-20261130/s1-e10.0-a1.5-k2/solver.log": "0792c57287679eb5ea7c455a9131eb3df23d7706afec3954c6467c255f457c82",
+    "output/graduate-sparta-weighting-20261130/s0-e0.1-a2.0-k2/in.cylinder": "f27b23cb354ca148c631098c2385fa9036369c8426ab0c3fd4eb7859bd3ed35b",
+    "output/graduate-sparta-weighting-20261130/s0-e0.1-a2.0-k2/performance.log": "f06a22f7850dc152c8e1e17bbe5f22c08b42ac6144a86c1f5623130be7e72aae",
+    "output/graduate-sparta-weighting-20261130/s0-e0.1-a2.0-k2/screen.log": "e3e0c6bf25bc15ccd9d59d1b2bd07ee46b7a558539dc5e9a5c3df645ad4bf8ab",
+    "output/graduate-sparta-weighting-20261130/s0-e0.1-a2.0-k2/solver.log": "8cdb6ea3be0505b911eb2538fee16ff977c5e98e92c4a3d037e4434a3d018cd9",
+    "output/graduate-sparta-weighting-20261130/s2-e0.1-a1.0-k4/in.cylinder": "1fcc81063c1e37d850939312a26e97b4b09af7ac39dcbdd5868a7f3a2d97027f",
+    "output/graduate-sparta-weighting-20261130/s2-e0.1-a1.0-k4/performance.log": "88d5be93b947ccb009c313b13a96c2fb2b8dc1e419473f69d4fe98af7ee3fc33",
+    "output/graduate-sparta-weighting-20261130/s2-e0.1-a1.0-k4/screen.log": "332b76148c493512021ff01ea54f4e72eb7b1c95a3fceed51627dfe4c1fbe886",
+    "output/graduate-sparta-weighting-20261130/s2-e0.1-a1.0-k4/solver.log": "d823e95e3490c9ed9928d64b14b07bbae28a280a961155a28bf40c90466ecec7",
+    "output/graduate-sparta-weighting-20261130/s2-e10.0-a1.0-k4/in.cylinder": "2ca0758fa78069527fd25575defeffd39a93ddf8907302396836c754f314ce03",
+    "output/graduate-sparta-weighting-20261130/s2-e10.0-a1.0-k4/performance.log": "22af8aca8ceb2f5cffb90fb52edb525858d2528c5fc4a41b04bfcd322307b688",
+    "output/graduate-sparta-weighting-20261130/s2-e10.0-a1.0-k4/screen.log": "0e2a5920f0ab9bd112316000e823dc359e1e7f74a88deed6b05004f6c415870f",
+    "output/graduate-sparta-weighting-20261130/s2-e10.0-a1.0-k4/solver.log": "e115ee9bfd470a712a866d4032e56714db86f3f7ba94425546d250657f10c2cf",
+    "output/graduate-sparta-weighting-20261130/s1-e1.0-a1.5-k1/in.cylinder": "25a00ad06f80ffcdcdf35d60840ba52ffa7d6e62eb02bc91f2c454b82efb6253",
+    "output/graduate-sparta-weighting-20261130/s1-e1.0-a1.5-k1/performance.log": "01b91e369b5be0a56cb2d32dffbc2fd9b461b17649f3cbdb07089653d7c12bca",
+    "output/graduate-sparta-weighting-20261130/s1-e1.0-a1.5-k1/screen.log": "d68b48b9b6c8c8cabb179b5defaec78f89600207186082b4673dceb3b634980d",
+    "output/graduate-sparta-weighting-20261130/s1-e1.0-a1.5-k1/solver.log": "cbe457ff1cf478663d2ace15ebac4ef8828dd1c07eb6a21617acf15309943315",
+    "output/graduate-sparta-weighting-20261130/s2-e10.0-a1.0-k3/in.cylinder": "e1b54863f1115116f4ca6056e1ff42ba279eae55d923ef049a8d1234fba7fc78",
+    "output/graduate-sparta-weighting-20261130/s2-e10.0-a1.0-k3/performance.log": "761fa0758cfa60464f73d96090690d1fe7a2429a0a1962166e9f94a5e9a05015",
+    "output/graduate-sparta-weighting-20261130/s2-e10.0-a1.0-k3/screen.log": "a60102b0595fa285cf940f4f8932803cc14ce96a4acf86a20d6d1ca19ea8295d",
+    "output/graduate-sparta-weighting-20261130/s2-e10.0-a1.0-k3/solver.log": "e60038e1d2fc0aae093dd3618274ff0e9acf958d87c736621be05ff6ecfa9b04",
+    "output/graduate-sparta-weighting-20261130/s3-e0.1-a1.5-k3/in.cylinder": "29fc71696ad950fff620c6ff869a430ca336dcb7c54932e61ee541d1487b7acc",
+    "output/graduate-sparta-weighting-20261130/s3-e0.1-a1.5-k3/performance.log": "9ce048d8c2f17df6cb2d70b7e99b928ef0de226677e52a7acf21698d86b4c138",
+    "output/graduate-sparta-weighting-20261130/s3-e0.1-a1.5-k3/screen.log": "c00faaa67409bcaca0fe2cf390adaacdabaff1d23f02bc982d9759cc7eca3216",
+    "output/graduate-sparta-weighting-20261130/s3-e0.1-a1.5-k3/solver.log": "b2fc268b1193e0aa7a24bc46575bdfc928218fc56d12e31c4f3a032d983ce82d",
+    "output/graduate-sparta-weighting-20261130/s3-e0.1-a1.5-k4/in.cylinder": "fd618b55968e8886b45d4c17d079f955b9c8605e759203d7de1f94cf5237bc84",
+    "output/graduate-sparta-weighting-20261130/s3-e0.1-a1.5-k4/performance.log": "759a7cb1ad52037dcc07dfee83d722d09ca8f1631c33fc6283e5cbb798ee2313",
+    "output/graduate-sparta-weighting-20261130/s3-e0.1-a1.5-k4/screen.log": "72ef2b5cba52cd0c3db42328fc9869b408457068b2dbbf09ca45ca69620afd99",
+    "output/graduate-sparta-weighting-20261130/s3-e0.1-a1.5-k4/solver.log": "ce1e0fb51901e2cb2e963ee36e73af226e6234c2391eec69b8a42d4b94023232",
+    "output/graduate-sparta-weighting-20261130/s0-e1.0-a1.0-k1/in.cylinder": "e649d36916f63ba937be707917dc45d8ea957f35110dc0b3274a14e26c0707b3",
+    "output/graduate-sparta-weighting-20261130/s0-e1.0-a1.0-k1/performance.log": "10a479e3c71b9e722f9c94b89806b2a5a50624ef0ac5c5e027247228a1d3b015",
+    "output/graduate-sparta-weighting-20261130/s0-e1.0-a1.0-k1/screen.log": "6d3d612192536b598bbfb80a4e8a288024890622fa3574af2216f6f9c678d4e0",
+    "output/graduate-sparta-weighting-20261130/s0-e1.0-a1.0-k1/solver.log": "cc728c2ff1b07eebf5369d4318d4ad96c42289d265894d10849d30857a72c27f",
+    "output/graduate-sparta-weighting-20261130/s3-e10.0-a2.0-k2/in.cylinder": "dd3e0660964db568f7ccf0f67fe52eceb11fc16c4ff76a46ec0a2c59cb327c94",
+    "output/graduate-sparta-weighting-20261130/s3-e10.0-a2.0-k2/performance.log": "cf2c0a123dfcda56ebc0c54d5039223c8e19746a5aa30edb26611ddb38282064",
+    "output/graduate-sparta-weighting-20261130/s3-e10.0-a2.0-k2/screen.log": "af3c047275d3514c3498e5c5163204c70555b06be8e9ecd32683342f12c2182c",
+    "output/graduate-sparta-weighting-20261130/s3-e10.0-a2.0-k2/solver.log": "c31c33e20eaec4b5980df30446d41ae093a5750942db423ceb59bc04cfe514e1",
+    "output/graduate-sparta-weighting-20261130/s3-e0.0-a1.0-k2/in.cylinder": "06ee45ab9e6800c11b4898ee9437f37c483c354233d05a39fe13033db2135d2a",
+    "output/graduate-sparta-weighting-20261130/s3-e0.0-a1.0-k2/performance.log": "7d927d5cf491865de8a467c28790237090b436296e245bc7a0ea9cf40bc41630",
+    "output/graduate-sparta-weighting-20261130/s3-e0.0-a1.0-k2/screen.log": "eb8601ae26ad251170eb0071b1216e4091941dd843704dd9c5a3196e9b26bfbc",
+    "output/graduate-sparta-weighting-20261130/s3-e0.0-a1.0-k2/solver.log": "1f005416b50e595597b2fd2b38e072ce6d55c3503bd8d074e12d8541b649b4d5",
+    "output/graduate-sparta-weighting-20261130/s2-e10.0-a1.0-k2/in.cylinder": "16e0a87500036dd0a293e30f8c86c25ffc15c669a7f7e1fbfb7f9c1d5685a787",
+    "output/graduate-sparta-weighting-20261130/s2-e10.0-a1.0-k2/performance.log": "44d6c2fc9b09b4db02c14abdb1f479130eaacfb4ba4ba660b293898397ee041e",
+    "output/graduate-sparta-weighting-20261130/s2-e10.0-a1.0-k2/screen.log": "20dc41b4ad5b0072e969da34563e9c7c82e2c9e0f31676f3932740b485551ea2",
+    "output/graduate-sparta-weighting-20261130/s2-e10.0-a1.0-k2/solver.log": "6c46988f8adce161bc640eb28763b067c8dc95eb0a25aac228e52700260ae8de",
+    "output/graduate-sparta-weighting-20261130/s1-e10.0-a1.5-k4/in.cylinder": "8e3a5b6cc05f4c78f31bd904e345afa8ff35c155014a606cb65b6f36de2411d2",
+    "output/graduate-sparta-weighting-20261130/s1-e10.0-a1.5-k4/performance.log": "820acd5097d96c7a3593712ff0abbb8993e0943615d1341a8b98507e2577c670",
+    "output/graduate-sparta-weighting-20261130/s1-e10.0-a1.5-k4/screen.log": "caa5af9d0a22ba92ced30530adb5f2daaa0d0deceb6b95b28e835307d723c8e8",
+    "output/graduate-sparta-weighting-20261130/s1-e10.0-a1.5-k4/solver.log": "ff247fcc058b6562cf52f051eff2753455cd2806cbcb971418a06e2a15b6cee4",
+    "output/graduate-sparta-weighting-20261130/s0-e0.1-a2.0-k4/in.cylinder": "aa30eeeffe4594e6cfb183e511b335bc3d4f9042c8409d499f6eec596d7289b3",
+    "output/graduate-sparta-weighting-20261130/s0-e0.1-a2.0-k4/performance.log": "36558cd477d1d0345c99ca24fd62a543e9999f21f72c0cb16de2fde4aeddc3be",
+    "output/graduate-sparta-weighting-20261130/s0-e0.1-a2.0-k4/screen.log": "8de835fbb06862d994ba5bf7c3a70fa32cc3706d4df6f4fd529dad1fcd3fd614",
+    "output/graduate-sparta-weighting-20261130/s0-e0.1-a2.0-k4/solver.log": "aac9a03c6d0c84bfafbd17094d54003970200e3dcad109445e1d134e4a8fd170",
+    "output/graduate-sparta-weighting-20261130/s2-e0.1-a1.0-k2/in.cylinder": "0bb2da30828eefe88fe61d15f26fca49173bb0c092c460680726fbd56c96fc56",
+    "output/graduate-sparta-weighting-20261130/s2-e0.1-a1.0-k2/performance.log": "8a39b8e110e70596d690a5ebd83946c8371200bc9f5cbaa376c7ac33f44fbee0",
+    "output/graduate-sparta-weighting-20261130/s2-e0.1-a1.0-k2/screen.log": "11272668b3af68f02e199aa4490409d0c34e49fc0b0369a41513473764ce339c",
+    "output/graduate-sparta-weighting-20261130/s2-e0.1-a1.0-k2/solver.log": "ace2e7866358f135e97fe0acf275099249fc3259be90b85e70a4d963f524da77",
+    "output/graduate-sparta-weighting-20261130/s0-e0.1-a2.0-k3/in.cylinder": "324868ffdb455b724b4ad7c4617c9c6580e687744f3c442b6f8de90de7d4ed57",
+    "output/graduate-sparta-weighting-20261130/s0-e0.1-a2.0-k3/performance.log": "076c6a94aad069514519cc05a20153203b39d809f89a520cc37d0717243c5c01",
+    "output/graduate-sparta-weighting-20261130/s0-e0.1-a2.0-k3/screen.log": "27a091e9ea9b949e16baea09f6677affc33c4d51fe8187964838e447d6437aeb",
+    "output/graduate-sparta-weighting-20261130/s0-e0.1-a2.0-k3/solver.log": "37c54b59ccf1eb1207ffc5e61deaacfe01ac78da635b5f901d6c7b910c72219a",
+    "output/graduate-sparta-weighting-20261130/s1-e10.0-a1.5-k3/in.cylinder": "f57be408cb22c29255d244698c9edae4ee133f92f2948c9fcbe9f2b158f40242",
+    "output/graduate-sparta-weighting-20261130/s1-e10.0-a1.5-k3/performance.log": "7c9570790c22528420f56d1f760b0901c5090339444b033fc57e6f25350e8508",
+    "output/graduate-sparta-weighting-20261130/s1-e10.0-a1.5-k3/screen.log": "79d3d95f06eeb553990c42ae0a7b1c5137802de0341856143308e2a47073ed57",
+    "output/graduate-sparta-weighting-20261130/s1-e10.0-a1.5-k3/solver.log": "a630fc86c44c15fb05396c9fb2210a2c0a9ca411543ae85661cd1683ba2ca30b",
+    "output/graduate-sparta-weighting-20261130/s3-e10.0-a2.0-k3/in.cylinder": "557335ed4ab55204430be9fe7891f8b3467be18ba8e35015fd07ea8df4181425",
+    "output/graduate-sparta-weighting-20261130/s3-e10.0-a2.0-k3/performance.log": "ba96fc32d1b1a6ce461b35a092f46854aedad9bdd480176c8130ca945dba6677",
+    "output/graduate-sparta-weighting-20261130/s3-e10.0-a2.0-k3/screen.log": "05793836ef2fb2296e1f8cf4642553b2051babca3c3a6d66de373d5ed351c4fe",
+    "output/graduate-sparta-weighting-20261130/s3-e10.0-a2.0-k3/solver.log": "cdd978c19f4303a3a0c5534535239de512310792771a21fb7b277f506e2305ac",
+    "output/graduate-sparta-weighting-20261130/s3-e0.0-a1.0-k3/in.cylinder": "25b1053e23fa29226c3238d6491af24906d125abb0a0e9502a07489f1736a273",
+    "output/graduate-sparta-weighting-20261130/s3-e0.0-a1.0-k3/performance.log": "719b037863f887396f0f434c4065fc4f1d10de5dedd24324c3e97f7c838fad68",
+    "output/graduate-sparta-weighting-20261130/s3-e0.0-a1.0-k3/screen.log": "74c385f70026668dbf02cf3ed4953e028357aae35d868e61ff186eb9708b6053",
+    "output/graduate-sparta-weighting-20261130/s3-e0.0-a1.0-k3/solver.log": "38610bf5f83b94b67593ec93051929843ab7b210a2102e5b6334ecce972beb50",
+    "output/graduate-sparta-weighting-20261130/s3-e10.0-a2.0-k4/in.cylinder": "3fd4980e8acaeac8bc6aac7eaa5430d965e6c487056a83454c1068b67de31268",
+    "output/graduate-sparta-weighting-20261130/s3-e10.0-a2.0-k4/performance.log": "070c61f7aa3bc1f14b617d999f7b549ae1b4cdb302852182b58f79b35c610347",
+    "output/graduate-sparta-weighting-20261130/s3-e10.0-a2.0-k4/screen.log": "5a298a83dd5a160e0ffd19c7a51f3a032098bf3145eb4cff539026e79d947333",
+    "output/graduate-sparta-weighting-20261130/s3-e10.0-a2.0-k4/solver.log": "e559ae972f67474c203df07f00345577b90e3f2ab2695cc16f228e4f1ce80f8c",
+    "output/graduate-sparta-weighting-20261130/s2-e1.0-a2.0-k1/in.cylinder": "ba5c1670b0b9a79d4d2b6501bdac0331bc9e02d83cb55b62a8b6044e3e541244",
+    "output/graduate-sparta-weighting-20261130/s2-e1.0-a2.0-k1/performance.log": "eb7af88f302ba007d6f236da55a2bfd5f85bde4eb866f76b145ae23da24388f6",
+    "output/graduate-sparta-weighting-20261130/s2-e1.0-a2.0-k1/screen.log": "244e8715fc59f5fc18f0be8636f0e48fa08d125ccff5e653de84e9da1fe79205",
+    "output/graduate-sparta-weighting-20261130/s2-e1.0-a2.0-k1/solver.log": "c401c11c5f765ed818fb0362bf2574a8122b4d9ac79c26951b711d4fd23569b0",
+    "output/graduate-sparta-weighting-20261130/s3-e0.0-a1.0-k4/in.cylinder": "dfae2f9f94fb94c32cbcdde62236599d6d5976ed86b06b6f771413e53dcc64f9",
+    "output/graduate-sparta-weighting-20261130/s3-e0.0-a1.0-k4/performance.log": "81aa8d6c8b88408d23590418462227c6fac7e12854273d1d9030aa363355114a",
+    "output/graduate-sparta-weighting-20261130/s3-e0.0-a1.0-k4/screen.log": "3ce654535fae53be9b9f2714626aa81d0c52878e95f89ee09cec6bbbaebf1ec1",
+    "output/graduate-sparta-weighting-20261130/s3-e0.0-a1.0-k4/solver.log": "4fc513e32a62415febdd840d4edceb4f64a4005d797a1eb33459a6d92c4485af",
+    "output/graduate-sparta-weighting-20261130/s3-e0.1-a1.5-k2/in.cylinder": "bceb5e9533d082b0adeb6b26acbe99d4ea402810e0e8cda4deaf8b7789e87bde",
+    "output/graduate-sparta-weighting-20261130/s3-e0.1-a1.5-k2/performance.log": "ec8c99a3e96dfb5b7677f724e864143f44bd9c55e7d9901c69e0ea62f2b92dc2",
+    "output/graduate-sparta-weighting-20261130/s3-e0.1-a1.5-k2/screen.log": "a146996ab0a60db46afe74b84dbf8dd56ba62dcdb5859c0f242993d4f8f7c5a0",
+    "output/graduate-sparta-weighting-20261130/s3-e0.1-a1.5-k2/solver.log": "7b90db2b82e43888fa62b30c15274524ce8d09ead41b6b84007720a3452bb2ce",
+    "output/graduate-sparta-weighting-20261130/s2-e1.0-a1.0-k2/in.cylinder": "ae4665e2389f9a160386bcb83d2422282c462783478ad1e00f751c3839823f32",
+    "output/graduate-sparta-weighting-20261130/s2-e1.0-a1.0-k2/performance.log": "9fc3d453eff592e1b7fa2cc70430f0b6349179a04622598a3ec8465a9613c486",
+    "output/graduate-sparta-weighting-20261130/s2-e1.0-a1.0-k2/screen.log": "a10d80baa4f9a9510a81eaced5e651fc41009f5299219456bc211485cf4c0e7f",
+    "output/graduate-sparta-weighting-20261130/s2-e1.0-a1.0-k2/solver.log": "24f5fa1612a903cca43ca64395b1a423ac7b5e0b4b98e44ade67737eb1022014",
+    "output/graduate-sparta-weighting-20261130/s0-e1.0-a2.0-k3/in.cylinder": "e53ad2895b86c890510115a532f9371b4dad83ac53862e017ef5f89c8c514f6b",
+    "output/graduate-sparta-weighting-20261130/s0-e1.0-a2.0-k3/performance.log": "c55df60ff8e70ad395152c87e9d69775a2415649777e90f366abcff54dabe201",
+    "output/graduate-sparta-weighting-20261130/s0-e1.0-a2.0-k3/screen.log": "bf1e6da0d55a109a45e8ffa61cb1adc602a8a8bd4694b6c225fa66ac545a290d",
+    "output/graduate-sparta-weighting-20261130/s0-e1.0-a2.0-k3/solver.log": "6f7e0ffee5a3c0d66e33a47df49f500915f3d4b4fc9b845fad4aeb378d2e7c18",
+    "output/graduate-sparta-weighting-20261130/s1-e0.0-a1.0-k1/in.cylinder": "25d0fd0b13d63fba1622991a120522d150b7c5f24ffdfaa44a527abd65e40592",
+    "output/graduate-sparta-weighting-20261130/s1-e0.0-a1.0-k1/performance.log": "d82aa9a5beb0e72265d638beae2722b9825e08f348e530b362ea90a7a785ffb8",
+    "output/graduate-sparta-weighting-20261130/s1-e0.0-a1.0-k1/screen.log": "fb2e7fb39c1ebe4d0ba41b64b1cb51c57144d28f2776eb945441b16befc2d842",
+    "output/graduate-sparta-weighting-20261130/s1-e0.0-a1.0-k1/solver.log": "adba26041ad52ec0884b328192f29a2118cfad75836ffe0c1f56d625434aa642",
+    "output/graduate-sparta-weighting-20261130/s0-e1.0-a2.0-k4/in.cylinder": "8014ec3b8008bb2677fb2981fbe15870e2c5ca71929345cac9dd2c1818da8955",
+    "output/graduate-sparta-weighting-20261130/s0-e1.0-a2.0-k4/performance.log": "18a467e2b12a30197af376feaeecfa7fa8d19125329b1c266e2e2ef698b083e3",
+    "output/graduate-sparta-weighting-20261130/s0-e1.0-a2.0-k4/screen.log": "f37238f02cadfd0f7d35ca3d2ff1f84fbcccf1b8a9608bf5efefbbe8dcabb8b2",
+    "output/graduate-sparta-weighting-20261130/s0-e1.0-a2.0-k4/solver.log": "2bce77efd6d6fbf56d783fc1e1bcdb6bc9d86e6a409a3f920d09843387639c08",
+    "output/graduate-sparta-weighting-20261130/s0-e10.0-a1.5-k1/in.cylinder": "95df7068c82f284c18c287d9dd6ff8533eca4a203cd6b9651f7739dafd74fe63",
+    "output/graduate-sparta-weighting-20261130/s0-e10.0-a1.5-k1/performance.log": "ead649d4a6fc30bf1e237ea5492ec38662e38ca5be39db98aa333ae1ebb70ee0",
+    "output/graduate-sparta-weighting-20261130/s0-e10.0-a1.5-k1/screen.log": "166cd9d261defe2cb9425a1693135c31d8330a6cae30534a0874db37f1ffa120",
+    "output/graduate-sparta-weighting-20261130/s0-e10.0-a1.5-k1/solver.log": "712886b932248bae19127dffe00497fb62627002748f5a15ab043fd710a077cf",
+    "output/graduate-sparta-weighting-20261130/s3-e1.0-a1.5-k2/in.cylinder": "70917df45317b3acb971156d3e6f6072c8b59e863b2276f4001ee20cdca375d8",
+    "output/graduate-sparta-weighting-20261130/s3-e1.0-a1.5-k2/performance.log": "55e0d268033995d75ad73280c526684e77c3244d52f319ee3cca5b232c24ed48",
+    "output/graduate-sparta-weighting-20261130/s3-e1.0-a1.5-k2/screen.log": "eb3a9ac1fac2e3f2861d06d9679181facb6627d3b21a9283d9acf918688c2ecd",
+    "output/graduate-sparta-weighting-20261130/s3-e1.0-a1.5-k2/solver.log": "b09e41d9722061e21490b6a8922fc1cf97150bf9fddfe443574b1d9cd90709ca",
+    "output/graduate-sparta-weighting-20261130/s2-e10.0-a2.0-k1/in.cylinder": "40bd3916d30240d983909bc0ca01b9528a266d470910224da593ab6a7f1462ea",
+    "output/graduate-sparta-weighting-20261130/s2-e10.0-a2.0-k1/performance.log": "39695b04228b827a253640d051385a300b71775fc51da7006775465dbda88865",
+    "output/graduate-sparta-weighting-20261130/s2-e10.0-a2.0-k1/screen.log": "dd6d9f3528f358cab25a809a08bebf5ef50f4fe28ea2fe135046025169430c0c",
+    "output/graduate-sparta-weighting-20261130/s2-e10.0-a2.0-k1/solver.log": "ccf52b012b9bc52bea6a9bf59d4738ea3d88db2b04274e27e37b126567515fe5",
+    "output/graduate-sparta-weighting-20261130/s2-e0.1-a2.0-k1/in.cylinder": "7805626241c92d78960bad1e565ffe478d1f06c2d63a4103cb4d7b289163080c",
+    "output/graduate-sparta-weighting-20261130/s2-e0.1-a2.0-k1/performance.log": "72e7d7c15b6121dc1b59a18f1ee7856c076fd47e74b94423f6625423c655aa5b",
+    "output/graduate-sparta-weighting-20261130/s2-e0.1-a2.0-k1/screen.log": "434b28efe996561ad62f4d0b04ff5b675e148334fe8f6074e1cce14d38aa5664",
+    "output/graduate-sparta-weighting-20261130/s2-e0.1-a2.0-k1/solver.log": "204473f371606557348d08beeb9f85cc070681a630e4e7829ce20125923a4bf2",
+    "output/graduate-sparta-weighting-20261130/s1-e0.1-a1.5-k1/in.cylinder": "7cfd2a115d3e0e79442cd0a063d4f2222ff35bb55f49b4e40beae0ee7d1ba02c",
+    "output/graduate-sparta-weighting-20261130/s1-e0.1-a1.5-k1/performance.log": "cce140e691489d4785e1f7c273665a309158851256a8dd69e131906ef6fb871a",
+    "output/graduate-sparta-weighting-20261130/s1-e0.1-a1.5-k1/screen.log": "3af78a8d9ed953ccc33424bc6be2cd56069e625967be19743882fb89753a40b0",
+    "output/graduate-sparta-weighting-20261130/s1-e0.1-a1.5-k1/solver.log": "ee290060165df0f4864f9bb84569ba5df9b5fd9d4c047b8bff148390ec37a7c8",
+    "output/graduate-sparta-weighting-20261130/s2-e1.0-a1.0-k4/in.cylinder": "327500655fd85108769e7f2909f8a4130846d9ff6689c9eaf6228b51e03d950f",
+    "output/graduate-sparta-weighting-20261130/s2-e1.0-a1.0-k4/performance.log": "c4aa37bf99106b2996df8b8802329813710d960e4289f685062b6a5194eb5df4",
+    "output/graduate-sparta-weighting-20261130/s2-e1.0-a1.0-k4/screen.log": "01c6e40ae800a5a63f3856de881981f52f9da587f702639508ab24743d2537e2",
+    "output/graduate-sparta-weighting-20261130/s2-e1.0-a1.0-k4/solver.log": "1aff683ed1c67f661b02b80c85ffb25e3429a0cbebe4c01881d014859730e824",
+    "output/graduate-sparta-weighting-20261130/s3-e10.0-a1.0-k1/in.cylinder": "737a5ba67ea015c215eb7c1b5ebbbc369c3d1bb7e9eb5a614423b3b9e606a028",
+    "output/graduate-sparta-weighting-20261130/s3-e10.0-a1.0-k1/performance.log": "7feebf2bd64e8d5175d98c2681012a4bca603dbfd300eddc311c36d83fb8586d",
+    "output/graduate-sparta-weighting-20261130/s3-e10.0-a1.0-k1/screen.log": "6cb41db0a5b1bca52ebde277bbe87b31eff98ec3951c80be559e448df73bb1cc",
+    "output/graduate-sparta-weighting-20261130/s3-e10.0-a1.0-k1/solver.log": "02e4e89a464f7492adc30342922e3b1a03fbd28ded1163765714d6498137e63e",
+    "output/graduate-sparta-weighting-20261130/s2-e1.0-a1.0-k3/in.cylinder": "06920e938d0328d339e05a5ebab7c8707b6350615874e46587586961f99fae5b",
+    "output/graduate-sparta-weighting-20261130/s2-e1.0-a1.0-k3/performance.log": "af59ffc1535572052e250ce3baa106f6f88b357e77489a4438c91134a50b2305",
+    "output/graduate-sparta-weighting-20261130/s2-e1.0-a1.0-k3/screen.log": "4b105a73e6ddc87ecaaa670489d951a5411cddce66ad119abd9ade86e9e27dad",
+    "output/graduate-sparta-weighting-20261130/s2-e1.0-a1.0-k3/solver.log": "f98c540b0413c7340fbc937d839e3a516988c15262c6644cecec13bbba748469",
+    "output/graduate-sparta-weighting-20261130/s0-e1.0-a2.0-k2/in.cylinder": "a6173541587f4cc478bad2dffedf6f9a4ffb4474c19c492b26a553deb1f3a60f",
+    "output/graduate-sparta-weighting-20261130/s0-e1.0-a2.0-k2/performance.log": "4da73a17fa35c34c05bf853e6f8f4d7b917e5b12948aaba42527f4518c63856b",
+    "output/graduate-sparta-weighting-20261130/s0-e1.0-a2.0-k2/screen.log": "0d826eb24571d79509b36e6ac99e27c8577408d2656bfe6239db0c80e0c41eba",
+    "output/graduate-sparta-weighting-20261130/s0-e1.0-a2.0-k2/solver.log": "92d2c32403309b9ccb51934ef13ec9ba6e24a4b0e9ee8a9f24021032d012faf5",
+    "output/graduate-sparta-weighting-20261130/s0-e0.1-a1.0-k1/in.cylinder": "6cf2e72d01036d25642cb25397751cebceb1f1627b1d40b2b066048d8c2e6055",
+    "output/graduate-sparta-weighting-20261130/s0-e0.1-a1.0-k1/performance.log": "cbf9d45c66134c50b016adac3390a2e91c32f6410c0f61ddbeb3a38b2dc2d570",
+    "output/graduate-sparta-weighting-20261130/s0-e0.1-a1.0-k1/screen.log": "6741144ea399e18c6843a88b03c32453bb7b0a42da82a1cd77525eb813b5c78b",
+    "output/graduate-sparta-weighting-20261130/s0-e0.1-a1.0-k1/solver.log": "e578761a7ca1235eb3ff45d2da0e202131f50c7d50eec6f3e1278daddd915dd2",
+    "output/graduate-sparta-weighting-20261130/s3-e1.0-a1.5-k4/in.cylinder": "2bc04a98a81e45a7ba3a473b3c26e5a9546cbf3b71a69ce14edd2013c1912f12",
+    "output/graduate-sparta-weighting-20261130/s3-e1.0-a1.5-k4/performance.log": "9004f0180761788a3cdafbc6e81b8985575969392c3de9dfa62b1311dd1d1d9c",
+    "output/graduate-sparta-weighting-20261130/s3-e1.0-a1.5-k4/screen.log": "b5f06bdbfa7644351620841f2c4d2ce85c347d46008da1a21cf7c34f46033c48",
+    "output/graduate-sparta-weighting-20261130/s3-e1.0-a1.5-k4/solver.log": "fb82849cdaf10c9129601e701d88742069506bd39173cb6b9d879fc2ba293679",
+    "output/graduate-sparta-weighting-20261130/s3-e1.0-a1.5-k3/in.cylinder": "f3cea65babdb73f8462e69198496db02b22f0de85ca5d89d20e48541e1aaddcd",
+    "output/graduate-sparta-weighting-20261130/s3-e1.0-a1.5-k3/performance.log": "b1046dafb65930f47711367a8ca8318b6aef4b59f2bd8f656f859bb45cd58b87",
+    "output/graduate-sparta-weighting-20261130/s3-e1.0-a1.5-k3/screen.log": "da0c5b3350b0698485403b155ce782c8efaea6b6314cb1f22a94f80f793c8a99",
+    "output/graduate-sparta-weighting-20261130/s3-e1.0-a1.5-k3/solver.log": "561dcab581eb0d84331595f7154603bb0d4a5e7afc8354db390aa777a5af7afa",
+    "output/graduate-sparta-weighting-20261130/s2-e1.0-a1.5-k2/in.cylinder": "38bdb1c937f1dc1f2ec790b3f25ad832871881a1b92c19dc47c872f245f100f3",
+    "output/graduate-sparta-weighting-20261130/s2-e1.0-a1.5-k2/performance.log": "fc733b388503ce9fa978545c8e9370882d37059e47ff0951e12666b568a3064c",
+    "output/graduate-sparta-weighting-20261130/s2-e1.0-a1.5-k2/screen.log": "6590167593bea8d6619fdf82dc87f2a3b13f7ed8d7273dfa86587f8048db84f2",
+    "output/graduate-sparta-weighting-20261130/s2-e1.0-a1.5-k2/solver.log": "524c83a380dd41e621d9eb05b9f31e1a831a0612ecee7c836da938c27c6faa56",
+    "output/graduate-sparta-weighting-20261130/s0-e10.0-a1.0-k1/in.cylinder": "612f54e008340d3e4681e1aece8549c13fe084493016f0ca4b17b3b52dc65808",
+    "output/graduate-sparta-weighting-20261130/s0-e10.0-a1.0-k1/performance.log": "42d6d5528c74341c611aabf3062fa6e8c25599a1a8fa49a3dcc9db8f0a0a5025",
+    "output/graduate-sparta-weighting-20261130/s0-e10.0-a1.0-k1/screen.log": "aa940af83063c8ef877b5020c63198218f400f74f3d4cda281207bcd0de91cf8",
+    "output/graduate-sparta-weighting-20261130/s0-e10.0-a1.0-k1/solver.log": "f0dd2839687fe8b5d09e2545f4cd464fff70fa7e6577f26fb28f15f8210134f6",
+    "output/graduate-sparta-weighting-20261130/s3-e0.1-a2.0-k1/in.cylinder": "72e38889d87635b12490ffc39d7954eaf275bdc44b71d296a3e38f7cabd50fcc",
+    "output/graduate-sparta-weighting-20261130/s3-e0.1-a2.0-k1/performance.log": "f318068d232f2499d8b6bd879372c14ea930c5db007bbeace2f9a8c53b3dc239",
+    "output/graduate-sparta-weighting-20261130/s3-e0.1-a2.0-k1/screen.log": "e4fe78fcec3414cf6bdbd4a8c742fb133c36bb98a916335f86f2ed390376192f",
+    "output/graduate-sparta-weighting-20261130/s3-e0.1-a2.0-k1/solver.log": "0d76e6506d6c71486729046f0e59850f22f82009def170a00678fadb5c7369cf",
+    "output/graduate-sparta-weighting-20261130/s1-e1.0-a2.0-k4/in.cylinder": "f6903794ed8ebe097a68c0b30525ecd9e0e54c781fdbc782524a560aa294d951",
+    "output/graduate-sparta-weighting-20261130/s1-e1.0-a2.0-k4/performance.log": "37fa035e1b2f088ba773c617c213611b7793e06d58987e436838e5840ee49464",
+    "output/graduate-sparta-weighting-20261130/s1-e1.0-a2.0-k4/screen.log": "414676e49996c64bfb06bee0920fabcaa57c824f9862027f5c984b2470f21adb",
+    "output/graduate-sparta-weighting-20261130/s1-e1.0-a2.0-k4/solver.log": "bd9f56206873134f863d5cb2100d1569e999ff6d26a3a321230bf17d145c7489",
+    "output/graduate-sparta-weighting-20261130/s0-e0.0-a1.0-k1/in.cylinder": "5008ec4b100e812c863a89002ac1e355691fca102e0c8d7fcfaee60b08f60b99",
+    "output/graduate-sparta-weighting-20261130/s0-e0.0-a1.0-k1/performance.log": "55efb53c599cf427e5835b14500a449566e7e5e87c01895a622a291387c7f645",
+    "output/graduate-sparta-weighting-20261130/s0-e0.0-a1.0-k1/screen.log": "0cb4ecebb2e5daf8707758bc1563d8d6736764bbf9a173845648dbdffe00efbc",
+    "output/graduate-sparta-weighting-20261130/s0-e0.0-a1.0-k1/solver.log": "8544a5258bda61fce704eff1ab3b101848155e5375fe6c009c29530b9cdb66ec",
+    "output/graduate-sparta-weighting-20261130/s1-e1.0-a2.0-k3/in.cylinder": "e488a2d91f21f6e428b6a93283081e6bf115dbb39887e3cef3cf623a981a8271",
+    "output/graduate-sparta-weighting-20261130/s1-e1.0-a2.0-k3/performance.log": "caf4419619427e59d2eb1502613b02219eb08fa07c681000cbec9384f7fbb5f5",
+    "output/graduate-sparta-weighting-20261130/s1-e1.0-a2.0-k3/screen.log": "1c0a746ec05581dadc6c1d272b7d4f9139bacab31210262e3318d4256caa3c66",
+    "output/graduate-sparta-weighting-20261130/s1-e1.0-a2.0-k3/solver.log": "283415664433959b30bbed140d978032da5fd2406864d634b9b083210f32f34b",
+    "output/graduate-sparta-weighting-20261130/s3-e1.0-a1.0-k2/in.cylinder": "7ad3f5343899f937c7b548c3650f440d6e70b10a591806b74563bdae6fa47ab0",
+    "output/graduate-sparta-weighting-20261130/s3-e1.0-a1.0-k2/performance.log": "8be8fa05583a532109ad5de5c6d27b921647e77dbb588b6d41aa99f54dd287d7",
+    "output/graduate-sparta-weighting-20261130/s3-e1.0-a1.0-k2/screen.log": "13a1dfa5937773b5faa9c5c3fc575119d4efb8c7f5261dac83ae03839b65b7c5",
+    "output/graduate-sparta-weighting-20261130/s3-e1.0-a1.0-k2/solver.log": "3fac40e8333f704439d62e811910f61d296308174b8825a2058d623dcdf3f317",
+    "output/graduate-sparta-weighting-20261130/s1-e0.1-a1.0-k1/in.cylinder": "27d251539c8144fb16b4d9d939cc06e5c4e0703a554db41927af0b4a83cdb200",
+    "output/graduate-sparta-weighting-20261130/s1-e0.1-a1.0-k1/performance.log": "187423cbae878152217e1e31b902df3824c0bb04ba438776eca438af16463652",
+    "output/graduate-sparta-weighting-20261130/s1-e0.1-a1.0-k1/screen.log": "26046aca38ec52c4c2aa4c3e0ea13b1d28cdf17662df26ca74b9afe47bf866bd",
+    "output/graduate-sparta-weighting-20261130/s1-e0.1-a1.0-k1/solver.log": "8d69b610e798389a790522966ff86c69ec6cece095d0404243b8d90616c27409",
+    "output/graduate-sparta-weighting-20261130/s2-e1.0-a1.5-k3/in.cylinder": "09db1f44cc49ccc7e19507da7cb9b21609ac48e48805bf1d020a5696dec98d4c",
+    "output/graduate-sparta-weighting-20261130/s2-e1.0-a1.5-k3/performance.log": "7cccdc39bd2f7585bf543a4fc70636f02f77dd8e7c7aa2a980b1db75ffa122e0",
+    "output/graduate-sparta-weighting-20261130/s2-e1.0-a1.5-k3/screen.log": "50ce75fd916b7430cfed76cdfa2e48fe90b205baca0f3db801d84719f3efbac1",
+    "output/graduate-sparta-weighting-20261130/s2-e1.0-a1.5-k3/solver.log": "b90f7ba20220620c166c6f1fa534d0fd38ff60912fc996c559db7112f4ed3a06",
+    "output/graduate-sparta-weighting-20261130/s3-e10.0-a1.5-k1/in.cylinder": "0ba0e098f1c5209d2f43c1a05d16bcaf1f0b4522fd3bcc44afefdb220cf8c062",
+    "output/graduate-sparta-weighting-20261130/s3-e10.0-a1.5-k1/performance.log": "71b94300129eb315773f1b86e14e186f8cdd3cf693c8890091167a124fdaff70",
+    "output/graduate-sparta-weighting-20261130/s3-e10.0-a1.5-k1/screen.log": "bc27ed3a4d60724ec0e8b9c36fc5ad4c7551c6f7a1c41a6d4e7df88bf051063a",
+    "output/graduate-sparta-weighting-20261130/s3-e10.0-a1.5-k1/solver.log": "e2d1a7b0d629a71d814e37af0ccbabce3c7f832ef99bac658f80c05d85c09c8d",
+    "output/graduate-sparta-weighting-20261130/s2-e1.0-a1.5-k4/in.cylinder": "8a2919f9f98c0ab76efce469240f50e2fe2df123d9ea3e95f128615e76442d90",
+    "output/graduate-sparta-weighting-20261130/s2-e1.0-a1.5-k4/performance.log": "945f4208316aefb57588e23e0593ea4687b7b572a1d14759cc555bba020012e1",
+    "output/graduate-sparta-weighting-20261130/s2-e1.0-a1.5-k4/screen.log": "c72e6403cc1edbe2380426f76c9be3c8ce0ed295ff57eac6c956bdb2b7c4273d",
+    "output/graduate-sparta-weighting-20261130/s2-e1.0-a1.5-k4/solver.log": "ab2ef6c9f9661c6d15802692c123d5f801c51d3688d1ee0adc4c355898cefcb8",
+    "output/graduate-sparta-weighting-20261130/s1-e10.0-a2.0-k1/in.cylinder": "ef740a07a0b9bc1efe9617c4283d8262eb333b0ce749de9745676816701af41d",
+    "output/graduate-sparta-weighting-20261130/s1-e10.0-a2.0-k1/performance.log": "605ef512121aae43c40e65c5ff10b1dd21d0b54e2246b890c9233b1c116cbe6a",
+    "output/graduate-sparta-weighting-20261130/s1-e10.0-a2.0-k1/screen.log": "cd122c62deafead40e886cb762eb916680441f1e4877ead06b0f589985c51dc7",
+    "output/graduate-sparta-weighting-20261130/s1-e10.0-a2.0-k1/solver.log": "708ecf1da7b907a536c75c63845f5a9646a1e25d56a20d0b5931ef36773b1632",
+    "output/graduate-sparta-weighting-20261130/s0-e0.1-a1.5-k1/in.cylinder": "5d9f5af94dc89b33ad98af8295f684da123172b3c8f300b3760c851b66ad3186",
+    "output/graduate-sparta-weighting-20261130/s0-e0.1-a1.5-k1/performance.log": "4934d0120a3512a95821cc71b39230495bf8bf8b4b8684f88e014cd360a96dc4",
+    "output/graduate-sparta-weighting-20261130/s0-e0.1-a1.5-k1/screen.log": "9fba5c5643cd71463d82f27225043532dd6edc80d3b3e1c419e583c1e15439a7",
+    "output/graduate-sparta-weighting-20261130/s0-e0.1-a1.5-k1/solver.log": "67d2d9f4d202790beb56f03aa4aa8d2290b472b45c5d4594511ef8cf3dc946b3",
+    "output/graduate-sparta-weighting-20261130/s1-e1.0-a2.0-k2/in.cylinder": "a7cd822086c5fc34ff43b255b9a48192de231628c9ba512d3eaf92d8e8689135",
+    "output/graduate-sparta-weighting-20261130/s1-e1.0-a2.0-k2/performance.log": "ac2e881b29a255fab7e4a3501d34dd9adc025d3fecfec0949167b2e98bd68774",
+    "output/graduate-sparta-weighting-20261130/s1-e1.0-a2.0-k2/screen.log": "b3a0abcacac696803b75e42896a99936063190ecb56b6cd461ac44d378dad14f",
+    "output/graduate-sparta-weighting-20261130/s1-e1.0-a2.0-k2/solver.log": "6f57d7a66adffc26535b3f1d73210d03e84afd3fe9ca63a76b1f3e1555c8b9cf",
+    "output/graduate-sparta-weighting-20261130/s3-e1.0-a1.0-k3/in.cylinder": "822a29d2ac1f367c0559c85eb9ef5f48d2ed07f88b576e277a4c4e48da3690e0",
+    "output/graduate-sparta-weighting-20261130/s3-e1.0-a1.0-k3/performance.log": "81978890eca7d1ee06308ef86a6fda3973c39a2329427dfbc1ae1cded32509b6",
+    "output/graduate-sparta-weighting-20261130/s3-e1.0-a1.0-k3/screen.log": "55223ec8e299ca670728323e314ed3e4986571639f03fd3ad00c6dd85fb1ff0f",
+    "output/graduate-sparta-weighting-20261130/s3-e1.0-a1.0-k3/solver.log": "d7b13813064b595f4cb8e64ae3e3a5327da8ec18a829fb119f0e35c645e7372a",
+    "output/graduate-sparta-weighting-20261130/s3-e1.0-a1.0-k4/in.cylinder": "218e3f7f420dd8790bff0b18beef3121cd29b2160103aee317e3a9ca85c5c3ad",
+    "output/graduate-sparta-weighting-20261130/s3-e1.0-a1.0-k4/performance.log": "44557d51ffc4ec83c5a53af392ff1799c51ca422d00bef3d2d920438902a01d8",
+    "output/graduate-sparta-weighting-20261130/s3-e1.0-a1.0-k4/screen.log": "3de4b28494357c268afe3b7ce5c2fbbd1475e34fb3af4a47ea07d078523a0949",
+    "output/graduate-sparta-weighting-20261130/s3-e1.0-a1.0-k4/solver.log": "fe7ab7937adea2a56d1d1f57f26ed92f36224157e1a616bebdd292f68069b291",
+    "output/graduate-sparta-weighting-20261130/s1-e0.1-a2.0-k1/in.cylinder": "9b881102ffcfd5157cbfa9e182ddc13580341dd206670daf671bbda20d13e7a1",
+    "output/graduate-sparta-weighting-20261130/s1-e0.1-a2.0-k1/performance.log": "8ca34950338b1f6d70ca362c16d599300edd4a481e0bc5807c53df69a1d8f29b",
+    "output/graduate-sparta-weighting-20261130/s1-e0.1-a2.0-k1/screen.log": "bf5d938127bd02da3e5ceed36ea25a67e9a4ba5239b0e16f2ff173a53f189a8a",
+    "output/graduate-sparta-weighting-20261130/s1-e0.1-a2.0-k1/solver.log": "25aef323fb2283df8133eca8cfc6d6cd3356356364e213d4bdfc0adc6833d928",
+    "output/graduate-sparta-weighting-20261130/s0-e1.0-a1.5-k2/in.cylinder": "f380f0202c90dfc7190e8e2fa4f1ccad525a14fc2cbac25a8bdd64f70067a1ab",
+    "output/graduate-sparta-weighting-20261130/s0-e1.0-a1.5-k2/performance.log": "7c774c572fe08b20d1595c8299b1c54d58c5d14aee2ececac38fbb79cffa2357",
+    "output/graduate-sparta-weighting-20261130/s0-e1.0-a1.5-k2/screen.log": "7a13d81b774bded4bd89e85588dc2c11518b963357e9bb17139f6609b07563a3",
+    "output/graduate-sparta-weighting-20261130/s0-e1.0-a1.5-k2/solver.log": "628e82e26fa940f8dac1ee2d0dee85e7b2e96e3ec71431a297f1a8b1e8961fc8",
+    "output/graduate-sparta-weighting-20261130/s1-e10.0-a1.0-k1/in.cylinder": "d9de9eca1b6e65154581689937da465d4a05ddd8eaa21e884c2f10f0ef1cba89",
+    "output/graduate-sparta-weighting-20261130/s1-e10.0-a1.0-k1/performance.log": "f4438ffbe461f85f2196d2ddb7ebc6e242731e4e4392b97217d1a7a72a16fd90",
+    "output/graduate-sparta-weighting-20261130/s1-e10.0-a1.0-k1/screen.log": "cbcb0bd7de078c8ef1830bedbd4b9ba48035a0514b5b81f3900bf28969998931",
+    "output/graduate-sparta-weighting-20261130/s1-e10.0-a1.0-k1/solver.log": "79655a1b0a392e57a3414c1723837994d28aa2109ef31c11436b31ec2c778195",
+    "output/graduate-sparta-weighting-20261130/s1-e1.0-a1.0-k2/in.cylinder": "343ac21fe9b7c2da2bda4fd9daafe6c578fb8c6d3c8a39f7c45a4b44451f215d",
+    "output/graduate-sparta-weighting-20261130/s1-e1.0-a1.0-k2/performance.log": "f9b919ebce1c676965911a6a84722e08eef5c0e1215230c67b7d02f9f3a32989",
+    "output/graduate-sparta-weighting-20261130/s1-e1.0-a1.0-k2/screen.log": "22fdf9b93dfc199ccac3e87d87fb3309288f79d202452338da0f80f86e042174",
+    "output/graduate-sparta-weighting-20261130/s1-e1.0-a1.0-k2/solver.log": "8df3352161dee2965987aa46a3bb54d68e95c33d326e7f230ad6a8cbad5394ba",
+    "output/graduate-sparta-weighting-20261130/s3-e1.0-a2.0-k3/in.cylinder": "77a00ac5b5e5dd1e5faaba5c09993a108ee1e5d726fbf5717efca0ce6b44285e",
+    "output/graduate-sparta-weighting-20261130/s3-e1.0-a2.0-k3/performance.log": "ec6c15e01ba95ec0cef09051cb1c4d222580998f6db663661e51d9de54f12a73",
+    "output/graduate-sparta-weighting-20261130/s3-e1.0-a2.0-k3/screen.log": "0be9e4c935a588e3741282e755edc6e95e247a2127163a2b1270790da83988df",
+    "output/graduate-sparta-weighting-20261130/s3-e1.0-a2.0-k3/solver.log": "7ba942ffcb87b477f016eea288a74aaa9f40055d5cea3c405009659ab7a75d6d",
+    "output/graduate-sparta-weighting-20261130/s2-e0.0-a1.0-k1/in.cylinder": "a3b9c5393e123781ecb7fca55405e248c5a3e4190b8b0c87ecea32ebe3a34924",
+    "output/graduate-sparta-weighting-20261130/s2-e0.0-a1.0-k1/performance.log": "2631bf97712232057f8c29a5fa2c57d3cc25d990ea88c895db1729418095df40",
+    "output/graduate-sparta-weighting-20261130/s2-e0.0-a1.0-k1/screen.log": "b7acbc62847392c341d5135c36f55ca496f946fa66acf8d07e788bb8ec75c95e",
+    "output/graduate-sparta-weighting-20261130/s2-e0.0-a1.0-k1/solver.log": "df5e3e0fad86a788460b58b4fcea5f637be99a9342f68bb2357dc79c8cf60278",
+    "output/graduate-sparta-weighting-20261130/s3-e1.0-a2.0-k4/in.cylinder": "a1760cd3c0103a52238e2c9a8ecc886c59d94f08af6542b0e2035ebd2d7cc6bc",
+    "output/graduate-sparta-weighting-20261130/s3-e1.0-a2.0-k4/performance.log": "5ec42af2a73542dad37c84caa95a12cf21b7b6e1fffaa523d811878f75fda86f",
+    "output/graduate-sparta-weighting-20261130/s3-e1.0-a2.0-k4/screen.log": "bb62607a466986754ff5436fde7fbce7c9d9b9b46c14f5cfc730ac495a01780b",
+    "output/graduate-sparta-weighting-20261130/s3-e1.0-a2.0-k4/solver.log": "9eb7badfbd6332326e99fee774eb081944ad0724cffe723033b5cc58fc2118c9",
+    "output/graduate-sparta-weighting-20261130/s0-e1.0-a1.5-k4/in.cylinder": "4fc8c6f605a9db18f8c81dd7218411d350adbde987c318bb0517c72d7819dab9",
+    "output/graduate-sparta-weighting-20261130/s0-e1.0-a1.5-k4/performance.log": "99a1cf5e276278c081c8d37808e418bec20f18a1def68571ee7164518e2c07b7",
+    "output/graduate-sparta-weighting-20261130/s0-e1.0-a1.5-k4/screen.log": "e4746763bc355eae3353da1b295c1caaf32d8d4e0198717d042aeddf0c06a482",
+    "output/graduate-sparta-weighting-20261130/s0-e1.0-a1.5-k4/solver.log": "c526b17fc16377c7bd67c93c101066948ca0074772882bd94814f3f507705867",
+    "output/graduate-sparta-weighting-20261130/s0-e1.0-a1.5-k3/in.cylinder": "d66901050fd9328a6ba33e9ecc75c31163f818dd2c856d6a4c2c28ad87104ad0",
+    "output/graduate-sparta-weighting-20261130/s0-e1.0-a1.5-k3/performance.log": "6aa6776dbd2005f40a03eb83f408a0b44a9b0e251fb4412aef1a0a86175db6c9",
+    "output/graduate-sparta-weighting-20261130/s0-e1.0-a1.5-k3/screen.log": "fb7e3067e9f3924c8458e760899d6f8f44101ced1d20616b6d6475f6d0d9c580",
+    "output/graduate-sparta-weighting-20261130/s0-e1.0-a1.5-k3/solver.log": "5c08f8006ab852bb379be026b1acaf7f47eda7715f7ff7eef136e70159262da5",
+    "output/graduate-sparta-weighting-20261130/s3-e0.1-a1.0-k1/in.cylinder": "e2e2cfb54634591c8b70ae0b5e87c5a85458c448c58807c45f081432a6618196",
+    "output/graduate-sparta-weighting-20261130/s3-e0.1-a1.0-k1/performance.log": "50ec659642631efe6270885d99eddfcca6cf2742a6074db82a0dfa7d27b4d64b",
+    "output/graduate-sparta-weighting-20261130/s3-e0.1-a1.0-k1/screen.log": "e78236751d5e91c18430a5d1d4d77f31def2c82bd1b9889f814bf9783ebfdee4",
+    "output/graduate-sparta-weighting-20261130/s3-e0.1-a1.0-k1/solver.log": "90c8745c9aa4ba4b9409e206a658fb8de5edddd88947112a04d4eedbf28a7791",
+    "output/graduate-sparta-weighting-20261130/s0-e10.0-a2.0-k1/in.cylinder": "bb7c16b5415b26f6549a0df1e40296e29db1bb4a339855a2f16b37f5188a0102",
+    "output/graduate-sparta-weighting-20261130/s0-e10.0-a2.0-k1/performance.log": "35a250d0244d8eaa45f6b68dfe04b8ba844533fcdd99ea613e45e99a60fb1adf",
+    "output/graduate-sparta-weighting-20261130/s0-e10.0-a2.0-k1/screen.log": "9b17d8866569b510ca699db3f83bac12071d475713a55f309e29de968c622957",
+    "output/graduate-sparta-weighting-20261130/s0-e10.0-a2.0-k1/solver.log": "78eef09641aa03c58c570ef55b3789443ed5e79bc2599ee1015e6fdcf9eab053",
+    "output/graduate-sparta-weighting-20261130/s1-e1.0-a1.0-k4/in.cylinder": "03b87f61b19d8c32859805a0e36d93ec2d361f3da4431639234e8da35792c931",
+    "output/graduate-sparta-weighting-20261130/s1-e1.0-a1.0-k4/performance.log": "e2f327dcac8bb216b61ad77aba415600598c6a24210f73eca3b7aceb8d1200b5",
+    "output/graduate-sparta-weighting-20261130/s1-e1.0-a1.0-k4/screen.log": "ef7b432f6e29e9562a9cac7d709ba69c503f99cf021438826738f2000d3621a8",
+    "output/graduate-sparta-weighting-20261130/s1-e1.0-a1.0-k4/solver.log": "db368216a7b087f3ee98da34193301bb2525198dd47237e951f3e8ac906e8423",
+    "output/graduate-sparta-weighting-20261130/s2-e10.0-a1.5-k1/in.cylinder": "a4cb8ac76903c93765aec1aaab9543228bb45dfc16d861a256b60999c849dc84",
+    "output/graduate-sparta-weighting-20261130/s2-e10.0-a1.5-k1/performance.log": "757330d5e2b6eac208ebc052705f67ab52cf2d3bc0305ff95a59795ae05e8435",
+    "output/graduate-sparta-weighting-20261130/s2-e10.0-a1.5-k1/screen.log": "0fb3b839d5b98b28439de85e8e37db12eac268dee2097c906b8934ab20a09f1e",
+    "output/graduate-sparta-weighting-20261130/s2-e10.0-a1.5-k1/solver.log": "41137f8217adde9f462b8b976516de9eb38d8b91685848e8fd47b3af1a470de8",
+    "output/graduate-sparta-weighting-20261130/s1-e1.0-a1.0-k3/in.cylinder": "a94c9b6d0ea5ddd165dd8b53ce1a2d39fee555e1ce80319e4c6992c6c5e340ef",
+    "output/graduate-sparta-weighting-20261130/s1-e1.0-a1.0-k3/performance.log": "86888da7daf4acd6645d9d8197210ae36c9cd91b85d7698727ee148c4e9b171c",
+    "output/graduate-sparta-weighting-20261130/s1-e1.0-a1.0-k3/screen.log": "7df25522e008d6156c37e05bfd16d53c9f4592e508197c745044690a62d3e4e3",
+    "output/graduate-sparta-weighting-20261130/s1-e1.0-a1.0-k3/solver.log": "f82ef1c4e7308ab9cd7f17d05e2f577f8aec9e4008fdcc0be0536b4d7efe6279",
+    "output/graduate-sparta-weighting-20261130/s3-e1.0-a2.0-k2/in.cylinder": "71f7dccf64a188536ebacc917394ecdc31fcfe18edb320ff56f2a0f4cefda4ff",
+    "output/graduate-sparta-weighting-20261130/s3-e1.0-a2.0-k2/performance.log": "61824e39e46eaf2f773296b9b0ca327f94a0feb783318b9acc1687d274028b4b",
+    "output/graduate-sparta-weighting-20261130/s3-e1.0-a2.0-k2/screen.log": "75a3a793adcc86600cddef0867aec17fb213784da9930210d11a3ec93897039c",
+    "output/graduate-sparta-weighting-20261130/s3-e1.0-a2.0-k2/solver.log": "544c0670959ec57f8ca11eacfa74043e1bc4c44d4b040e41b300d660f06f2e28",
+    "output/graduate-sparta-weighting-20261130/s2-e0.1-a1.5-k1/in.cylinder": "4e37f0e409b5dc23ed5c673c0cfda6f8b127a0b5ef9df6c63de618498d8bb78f",
+    "output/graduate-sparta-weighting-20261130/s2-e0.1-a1.5-k1/performance.log": "7b1b596c0e9842eec7512a49876c53a6b23e0a1afafea8d972d3f0ee8ee31c8e",
+    "output/graduate-sparta-weighting-20261130/s2-e0.1-a1.5-k1/screen.log": "41f0dab618e9fe7bafeb7de5d727b766b59a7ea91fb88712e459a68f3c90d158",
+    "output/graduate-sparta-weighting-20261130/s2-e0.1-a1.5-k1/solver.log": "ff44e620b887147f21ea2b986107fe5d0a74424ecb5176f16e5419b3ed86468c",
+    "output/graduate-sparta-weighting-20261130/s3-e10.0-a2.0-k1/in.cylinder": "e6c533a742e6ffd9bad1bc001f1bea12f1400a4085a8b4ae7411697840ddd364",
+    "output/graduate-sparta-weighting-20261130/s3-e10.0-a2.0-k1/performance.log": "d04f7507524ff69ad1d3fafd78a16a0403ff3d9b53d75e1b7ea2e7646096005b",
+    "output/graduate-sparta-weighting-20261130/s3-e10.0-a2.0-k1/screen.log": "0bb5e422d0b61622f974cd200f37887c2ceb9b00cecc0257b8e9d49155731c60",
+    "output/graduate-sparta-weighting-20261130/s3-e10.0-a2.0-k1/solver.log": "9864fa96430039a0f0b05d845a3dfb0f134f2f100cf5b9832cb5083ff8be05cf",
+    "output/graduate-sparta-weighting-20261130/s2-e1.0-a2.0-k4/in.cylinder": "e568461c2744551425ff533f198d1f3a6c862f67be7b1e8a5fb286a36318f379",
+    "output/graduate-sparta-weighting-20261130/s2-e1.0-a2.0-k4/performance.log": "9fbc48258566d9d2fb68fe43ffa1fa63f45f186cc7dbd6ab5c3f45075ef13f06",
+    "output/graduate-sparta-weighting-20261130/s2-e1.0-a2.0-k4/screen.log": "d82b96736475876af4ac056d6c85016bae7281572088f6e1b3e216194e8774ea",
+    "output/graduate-sparta-weighting-20261130/s2-e1.0-a2.0-k4/solver.log": "fb36344a96e69b0131ce893bf8ec9414cc18f903a01590a3ef32a3f35f3a1a21",
+    "output/graduate-sparta-weighting-20261130/s3-e0.0-a1.0-k1/in.cylinder": "de2def457d224b07109fb1b64bd9705bccdf639722f67957c45367469491d106",
+    "output/graduate-sparta-weighting-20261130/s3-e0.0-a1.0-k1/performance.log": "592701ec0e59c8706f7bb01db929d48078bfb09981f0bc90d822b392b3d9f9a2",
+    "output/graduate-sparta-weighting-20261130/s3-e0.0-a1.0-k1/screen.log": "b021aaf537b30653494a8d80141f491bf883663416f4bf62b9d6c12f059fe121",
+    "output/graduate-sparta-weighting-20261130/s3-e0.0-a1.0-k1/solver.log": "65a1af0c6b8186624359ae0407408a6d9122a22d58c67d87ae01385d61420512",
+    "output/graduate-sparta-weighting-20261130/s2-e1.0-a2.0-k3/in.cylinder": "cd649cbe6cabfcfa423d1da1482e4eb151ab2db788f5a460c846217357e627e6",
+    "output/graduate-sparta-weighting-20261130/s2-e1.0-a2.0-k3/performance.log": "9314ff07246b3dea6d8866691d22dc5bb34598145b96df4e24afc4272b0d5eba",
+    "output/graduate-sparta-weighting-20261130/s2-e1.0-a2.0-k3/screen.log": "450a31bfd038f5ff302136657430882f3921062020cf5bdae68187ee9d0ff5c0",
+    "output/graduate-sparta-weighting-20261130/s2-e1.0-a2.0-k3/solver.log": "3929d8a31d7be6ee7a5bbd5f564cc62399748a2659d4e15e7fc7584eaff8e6c8",
+    "output/graduate-sparta-weighting-20261130/s0-e1.0-a1.0-k2/in.cylinder": "cd19050e252ab73000c8f08c2dd428ba2ed5e493c60cfed9bcd91b76b3c1d5c9",
+    "output/graduate-sparta-weighting-20261130/s0-e1.0-a1.0-k2/performance.log": "f78a093540c5a2b65148de9a69d3f3d98a1388315cce666fc27076219bd944fe",
+    "output/graduate-sparta-weighting-20261130/s0-e1.0-a1.0-k2/screen.log": "1497fe824672e3b8bc7b82c7ee8caff0347f4fe9e4e3cd9478419796fd31f3c9",
+    "output/graduate-sparta-weighting-20261130/s0-e1.0-a1.0-k2/solver.log": "da5d3675d85cdfcbb940198313f0e156f27597c4f6e20fb85d3422755fe66217",
+    "output/graduate-sparta-weighting-20261130/s1-e10.0-a1.5-k1/in.cylinder": "b1da6be66fc6a5f155d398da2dd7917fa8b0fb78956d47a625d7c9bfac51a4e5",
+    "output/graduate-sparta-weighting-20261130/s1-e10.0-a1.5-k1/performance.log": "e4927f7434746b297d57259df9be188c1bba61b61db863431fe5caefe0db6da6",
+    "output/graduate-sparta-weighting-20261130/s1-e10.0-a1.5-k1/screen.log": "dd3cd21991ecf2d79e42a7b846b92d96d105a5acf7273596812821c59adc1a82",
+    "output/graduate-sparta-weighting-20261130/s1-e10.0-a1.5-k1/solver.log": "05334b10e19e3af9be2e2a061b5875cbe7f6a19d8946105b53c59c2c338c9a79",
+    "output/graduate-sparta-weighting-20261130/s0-e0.1-a2.0-k1/in.cylinder": "fd5b0fbc09c2cce4463ee798efadd388f0c1e675374453fb151345855db1165b",
+    "output/graduate-sparta-weighting-20261130/s0-e0.1-a2.0-k1/performance.log": "ef1d7e55ebdb73e04dd4d3db76b2d1744cb909ecaaf79df35fcbf131ba4c3132",
+    "output/graduate-sparta-weighting-20261130/s0-e0.1-a2.0-k1/screen.log": "0976c40aaa62e3fb573f5f3b69843e45e0eab99ed5b3e1ab0241321e67b025cb",
+    "output/graduate-sparta-weighting-20261130/s0-e0.1-a2.0-k1/solver.log": "1cd2e3abd972cd0e93f7a822683150720435998809a34ab0d3e53f32e4f25c0e",
+    "output/graduate-sparta-weighting-20261130/s1-e1.0-a1.5-k2/in.cylinder": "4aad590b359b0e77e56c10099eb27da1050c201d26ef4bfcd34e7495976e3e5a",
+    "output/graduate-sparta-weighting-20261130/s1-e1.0-a1.5-k2/performance.log": "ab0b57a10e91266eb8611d75411e12989612f65e1975da85bc3ed0dddf09bd57",
+    "output/graduate-sparta-weighting-20261130/s1-e1.0-a1.5-k2/screen.log": "0cf49e8a4e87e1c052b97ff5391bcac467b2e4b12564a13faa1dd66a92e451dd",
+    "output/graduate-sparta-weighting-20261130/s1-e1.0-a1.5-k2/solver.log": "ecf94bd07fd500b9449192eacd4244d720ac8b9db9ebff17b2056dcfee096053",
+    "output/graduate-sparta-weighting-20261130/s2-e1.0-a2.0-k2/in.cylinder": "d11a369c90707f5e345ee80d327fafd87facda62cc1a1c7582cf7d8adf951f2b",
+    "output/graduate-sparta-weighting-20261130/s2-e1.0-a2.0-k2/performance.log": "c95b955af3fc434d7cb347b8c5b36ce69fbf4dc6b443783c3ade3c90ae3b356b",
+    "output/graduate-sparta-weighting-20261130/s2-e1.0-a2.0-k2/screen.log": "de72a855cc672996e2e40aebe9238ded7c96cf4544fae86686d3828f50786411",
+    "output/graduate-sparta-weighting-20261130/s2-e1.0-a2.0-k2/solver.log": "270763e247103b458d0710cf4c7f9639274f45211500516b85e5db933cb4a0ef",
+    "output/graduate-sparta-weighting-20261130/s0-e1.0-a1.0-k3/in.cylinder": "f8274a6ef2016047373b6b61a516ac2941abdbbc39dc1f7ebdc9e07a404d7f52",
+    "output/graduate-sparta-weighting-20261130/s0-e1.0-a1.0-k3/performance.log": "0f755b94cbbaf1905c7b60d4f58281113d56d14fe7ca313e9d18d8842bf77187",
+    "output/graduate-sparta-weighting-20261130/s0-e1.0-a1.0-k3/screen.log": "4968d9b694d27d05fea3527a98841d6686c1b07b09d6670a0a60e95f38edee4b",
+    "output/graduate-sparta-weighting-20261130/s0-e1.0-a1.0-k3/solver.log": "41765705547f42791af9630c065bd3d438a99f01bb3b4cf477be156a8c1f5507",
+    "output/graduate-sparta-weighting-20261130/s0-e1.0-a1.0-k4/in.cylinder": "ce614dd19ce9b35d4089c893f346bd71014b9cd696aa1ce0b2cda7ea3a0ceea2",
+    "output/graduate-sparta-weighting-20261130/s0-e1.0-a1.0-k4/performance.log": "6fcce8c5ccd6fd1820b281daaccd0d2a3170ed4a40fa554c06e48b90b0bd35fa",
+    "output/graduate-sparta-weighting-20261130/s0-e1.0-a1.0-k4/screen.log": "748304d6632051ade7ee87f13c5ad5a04c68d02e5ad477579e0b4a212c9d0ab8",
+    "output/graduate-sparta-weighting-20261130/s0-e1.0-a1.0-k4/solver.log": "1ba1807840b7d12c2846878a39ca4f4176e02061cac59f43ca61641d2e82b554",
+    "output/graduate-sparta-weighting-20261130/s3-e0.1-a1.5-k1/in.cylinder": "baa2d4446e5b855c3e7be73e79b69403af267ec8837edb9d2e0125c2a6df49a8",
+    "output/graduate-sparta-weighting-20261130/s3-e0.1-a1.5-k1/performance.log": "2cab59a22ab3b489defd5cfd4ee48211dc026cfbd9e09a9912ee162d8089f39c",
+    "output/graduate-sparta-weighting-20261130/s3-e0.1-a1.5-k1/screen.log": "699b35dafd7335dae18364442e7c1ef881ef1974a4af85ac177e4ab84fe052bf",
+    "output/graduate-sparta-weighting-20261130/s3-e0.1-a1.5-k1/solver.log": "7d9c3877840edc44b411c0a31864aecead20a0706185afc7fe1ac0fe6dbac520",
+    "output/graduate-sparta-weighting-20261130/s1-e1.0-a1.5-k3/in.cylinder": "f097061e0a05ddafea24803c26ac13d2601eb2089fe1624581fed60744ba7c10",
+    "output/graduate-sparta-weighting-20261130/s1-e1.0-a1.5-k3/performance.log": "b15b5f57dfda727c5161d96950ef050a92eebe7d802c1aa6c572d66ebe4269ed",
+    "output/graduate-sparta-weighting-20261130/s1-e1.0-a1.5-k3/screen.log": "49732009ec28fc9ba65b1d21dbf395a6c7d61fab9d9277aba2bcf756872f8b5f",
+    "output/graduate-sparta-weighting-20261130/s1-e1.0-a1.5-k3/solver.log": "5664501a3481b68f356e604daaa4725070e1af589cdf965ff4bcc84b9e4a042f",
+    "output/graduate-sparta-weighting-20261130/s2-e10.0-a1.0-k1/in.cylinder": "427eaecdf10539bdef97f422836a05751f384c2ce1b865a6882bc762b16c51e4",
+    "output/graduate-sparta-weighting-20261130/s2-e10.0-a1.0-k1/performance.log": "b72a739acc6168d010b613a47444cb5f8060e62cf909197dcd282c87c025c5f3",
+    "output/graduate-sparta-weighting-20261130/s2-e10.0-a1.0-k1/screen.log": "0fc360070284fe3e6e7b120c3bbde13bebbe30ea30085b5a6fa79b23f97cae5e",
+    "output/graduate-sparta-weighting-20261130/s2-e10.0-a1.0-k1/solver.log": "9e20e55ccbe73c7ef3745f776f89af4db27c099c8b880e291f13cdefdf248037",
+    "output/graduate-sparta-weighting-20261130/s1-e1.0-a1.5-k4/in.cylinder": "bebfdac99235baf2ce69e93db60fdc5df80988732654dc60bb7be2c549ff0d71",
+    "output/graduate-sparta-weighting-20261130/s1-e1.0-a1.5-k4/performance.log": "4f259d74aaa309001d3626e50929e2f61bd0280a5995698325e266793baf4dd9",
+    "output/graduate-sparta-weighting-20261130/s1-e1.0-a1.5-k4/screen.log": "385a5ef8df08fb2dacdbdb1fbc8f24f0b0aa266b25c153f02e559d2dc2016f26",
+    "output/graduate-sparta-weighting-20261130/s1-e1.0-a1.5-k4/solver.log": "21951602cf25400742f0102853b0843331726c47929f13dc8665aecada502d4e",
+    "output/graduate-sparta-weighting-20261130/s2-e0.1-a1.0-k1/in.cylinder": "f7dea7e617d125cc28693c029b99ee672f58bb70eaffd1fabb589bc4bf51cb7b",
+    "output/graduate-sparta-weighting-20261130/s2-e0.1-a1.0-k1/performance.log": "9085b8459cc5b7fa3fd84aae80d80102142d6370c0f5a318904b8ff64166ea12",
+    "output/graduate-sparta-weighting-20261130/s2-e0.1-a1.0-k1/screen.log": "408f2567cf7cf495b2875e83c1d81f13684b910ec888dbd4d3f19beb2cd0220f",
+    "output/graduate-sparta-weighting-20261130/s2-e0.1-a1.0-k1/solver.log": "d4bef333b274362db90f1f31bf9960e64ee491db2ee2b993afd5f48e4b6b33a5",
+    "output/graduate-sparta-weighting-20261130/s2-e10.0-a2.0-k2/in.cylinder": "d30d3d7680a8287280414dcd5e4b3a328ebaf5a807463b84cdda08878ca05d81",
+    "output/graduate-sparta-weighting-20261130/s2-e10.0-a2.0-k2/performance.log": "77114561b9c2def53d6e807a4eba8b56d3d19c916a231d80ca5d790c1bf18379",
+    "output/graduate-sparta-weighting-20261130/s2-e10.0-a2.0-k2/screen.log": "b8a9bd4d5501bbb85d3a332df3500e89c5986421aac1900cdf1dc05bba6b1eaf",
+    "output/graduate-sparta-weighting-20261130/s2-e10.0-a2.0-k2/solver.log": "df2ce3d63922da45e5ea71631c02a97f6e1044a464be50a6567311735849184c",
+    "output/graduate-sparta-weighting-20261130/s3-e1.0-a1.5-k1/in.cylinder": "b49fa708f92865906321004f46e5581017f6250e066aa73b221ecb308792bac5",
+    "output/graduate-sparta-weighting-20261130/s3-e1.0-a1.5-k1/performance.log": "9742e3d3806cf4e851b662f0f970fe4fced404504e394fd044a2cc3440c47262",
+    "output/graduate-sparta-weighting-20261130/s3-e1.0-a1.5-k1/screen.log": "4f4da80b2e07632a211b96787a492015c088a856eb8df79d4a7eab9d9965179c",
+    "output/graduate-sparta-weighting-20261130/s3-e1.0-a1.5-k1/solver.log": "ecce175db14f98c82cabba848dcdef5ad1e505c0f9d5bc5d8f707cc87d6f5e40",
+    "output/graduate-sparta-weighting-20261130/s0-e0.1-a1.0-k4/in.cylinder": "caaf0d36087bdc6ac4d26e4a52e390da6aace0374d657a6980794e459d39ed9b",
+    "output/graduate-sparta-weighting-20261130/s0-e0.1-a1.0-k4/performance.log": "ebbe5321fd0dcdf5dfd90b6622eaa23725690b24afc11f716f4b0070b28c1894",
+    "output/graduate-sparta-weighting-20261130/s0-e0.1-a1.0-k4/screen.log": "4573a687056ef8aa759f30b8030fbd291e0d8621ee9012af989d946135fee981",
+    "output/graduate-sparta-weighting-20261130/s0-e0.1-a1.0-k4/solver.log": "bec98cc0a512737f9dd480eec04232dce96e5427050ee11684ec8eb7fd8dde5b",
+    "output/graduate-sparta-weighting-20261130/s2-e0.1-a2.0-k2/in.cylinder": "0d7804eb171577dae02fd485baa4d61f88cc944ade5cdeabd0616da74432bcbb",
+    "output/graduate-sparta-weighting-20261130/s2-e0.1-a2.0-k2/performance.log": "962d627eb8a3caf9d404082483a2da2e390bd10dbd7aaa673293f246b5e2c55d",
+    "output/graduate-sparta-weighting-20261130/s2-e0.1-a2.0-k2/screen.log": "c8820bf3f7f5671cf26b468f7ec6404582107ceb5d19f5d325ef722974bb284e",
+    "output/graduate-sparta-weighting-20261130/s2-e0.1-a2.0-k2/solver.log": "7b8fdda379cee3e550096f1adbdad6fb6c4ce5116573a286b61a2bbf578e316f",
+    "output/graduate-sparta-weighting-20261130/s0-e0.1-a1.0-k3/in.cylinder": "d55afd2ed076417c219e44d99a495a994e58ea83b74ed24275261de21b509002",
+    "output/graduate-sparta-weighting-20261130/s0-e0.1-a1.0-k3/performance.log": "471fcafe8b27c9cbc564bb3661549b407ac6f76db7ef3f67f95f48f571d631a5",
+    "output/graduate-sparta-weighting-20261130/s0-e0.1-a1.0-k3/screen.log": "a0b3c2211f6289e49dafdef0fbe0d40df6acef98b39baed9738ee10ec9b286cf",
+    "output/graduate-sparta-weighting-20261130/s0-e0.1-a1.0-k3/solver.log": "64aa21d0de5abdcec0ff41dd145c55cb1fcb37f74c98d432cfc48cb627553b5a",
+    "output/graduate-sparta-weighting-20261130/s3-e10.0-a1.0-k3/in.cylinder": "98c39b9156e79d1d02a463e1e945c17a012b4e47f4a3023e92778048fd91cfd1",
+    "output/graduate-sparta-weighting-20261130/s3-e10.0-a1.0-k3/performance.log": "8ee94808021f71a9c509912b52068cf35072b7157834db1e1dfdff09bdba8282",
+    "output/graduate-sparta-weighting-20261130/s3-e10.0-a1.0-k3/screen.log": "472d0784ca0cd7d6a023f7577e04c9686f90cf4ddf550a67acdbdcfdcf47ec18",
+    "output/graduate-sparta-weighting-20261130/s3-e10.0-a1.0-k3/solver.log": "387bbd8d7ee2b821b85078cb058ad1ddea34473129d7f57282ec573674dfb038",
+    "output/graduate-sparta-weighting-20261130/s1-e0.0-a1.0-k2/in.cylinder": "2a2b457257c47dd6d6a7602e5ece6f337f2c4a8dbff17cca84bbced48abddffe",
+    "output/graduate-sparta-weighting-20261130/s1-e0.0-a1.0-k2/performance.log": "5da369efb634b963b7db16ce1f6edec804da5813388f7130e51bda34c29fd853",
+    "output/graduate-sparta-weighting-20261130/s1-e0.0-a1.0-k2/screen.log": "9a6cd78e6a343fd299cffa1689cc74e5f016ef06b87905adc5db160efde6bef6",
+    "output/graduate-sparta-weighting-20261130/s1-e0.0-a1.0-k2/solver.log": "650f86985159b3bf7697c430dc774c3faee8bafc13eecd05d1ea867fac47cb0d",
+    "output/graduate-sparta-weighting-20261130/s2-e1.0-a1.0-k1/in.cylinder": "9d950020eb97c3d95fa1435a05eb5220c17b8d71265612a0cf3d8003eab00965",
+    "output/graduate-sparta-weighting-20261130/s2-e1.0-a1.0-k1/performance.log": "a47c940c1eff8217429b1d1a9885302686795d6fefbe857e5f73d52805591194",
+    "output/graduate-sparta-weighting-20261130/s2-e1.0-a1.0-k1/screen.log": "a933f2d1749eca14e39c3d3ea1301cfa347ad067b1b2dc50f3a4eaacd72f0927",
+    "output/graduate-sparta-weighting-20261130/s2-e1.0-a1.0-k1/solver.log": "07d1022828be3f499bbbe2559ece7d3092eaf7d0e4d19bf699948f5dd9f16857",
+    "output/graduate-sparta-weighting-20261130/s3-e10.0-a1.0-k4/in.cylinder": "b09b65bffd2a4c216cb7b609cdac2ddecf8ff669cb835ae5143cf7455350a7b2",
+    "output/graduate-sparta-weighting-20261130/s3-e10.0-a1.0-k4/performance.log": "43cb7e15be8af739a808ef9e953408fcdbacba393365e82ba5237e890b91f81e",
+    "output/graduate-sparta-weighting-20261130/s3-e10.0-a1.0-k4/screen.log": "9401f0fbb13b62fd0bb26fd4934800a2f91391c543b09147a5759d10b5f47cfd",
+    "output/graduate-sparta-weighting-20261130/s3-e10.0-a1.0-k4/solver.log": "a2716ed483b10c9e4e31e8a372643fed578712d63bcdf2850a1582700ed067d2",
+    "output/graduate-sparta-weighting-20261130/s1-e0.1-a1.5-k4/in.cylinder": "91be9101592fd06e0d4b41a7b76a22fb399beb910e0b1ec7e2f3e168987be421",
+    "output/graduate-sparta-weighting-20261130/s1-e0.1-a1.5-k4/performance.log": "094a37fd333b8b0bf387c3cb3713fb9fc6d7eab15c030f98c067bc40fb96ba09",
+    "output/graduate-sparta-weighting-20261130/s1-e0.1-a1.5-k4/screen.log": "248e6a5c66574a33dc6226d17c42e178be11f613a42b06f44ae10d6293adfb6a",
+    "output/graduate-sparta-weighting-20261130/s1-e0.1-a1.5-k4/solver.log": "806c0e96bb218c480f0768acae5ed8d8ac01e6eff79e0334e38f9456e877d077",
+    "output/graduate-sparta-weighting-20261130/s1-e0.1-a1.5-k3/in.cylinder": "33c623fef479ee390123979289e5132d3858bb0654c44adfa3b7edab9891ec2d",
+    "output/graduate-sparta-weighting-20261130/s1-e0.1-a1.5-k3/performance.log": "f2c874538c8e3ec259ac87f7d64020ee92da57edb53165fb2444f95f9600ab9f",
+    "output/graduate-sparta-weighting-20261130/s1-e0.1-a1.5-k3/screen.log": "2793d6b90c75226168167445d286170c303a28fdbc45ba9febc3616d0796b85c",
+    "output/graduate-sparta-weighting-20261130/s1-e0.1-a1.5-k3/solver.log": "4ed247408927c3e38011f3781ead8105f2d8f68e5401aee4fced5b21b8f5e16c",
+    "output/graduate-sparta-weighting-20261130/s0-e10.0-a1.5-k2/in.cylinder": "2bd82be3b86001334bb2e5e0ed0e7c9ba9cb602b6c8572f979bd26f32ab9f7bf",
+    "output/graduate-sparta-weighting-20261130/s0-e10.0-a1.5-k2/performance.log": "93dc65acac165bf1c91527eb6f1dcf737fb60211af3e4e2c92a4bd4c96debb1f",
+    "output/graduate-sparta-weighting-20261130/s0-e10.0-a1.5-k2/screen.log": "6799f9d5f51826aafd416b65472a50305ac8d2f2608c79412796080cf641b32c",
+    "output/graduate-sparta-weighting-20261130/s0-e10.0-a1.5-k2/solver.log": "f5ad297a20032713dc74d2b177abc9fcbd1c6c8d30f1d82ca2e7457f8f710d1b",
+    "output/graduate-sparta-weighting-20261130/s2-e0.1-a2.0-k3/in.cylinder": "195ea16ada42546eb6690f35732b9d10f4682aae7815192a85cdedf24ee0fcc9",
+    "output/graduate-sparta-weighting-20261130/s2-e0.1-a2.0-k3/performance.log": "1baad451729a66e12269c4ff7d019f64313c37dc30c45f7d70cf35e8b4a8eb5c",
+    "output/graduate-sparta-weighting-20261130/s2-e0.1-a2.0-k3/screen.log": "bb18cdbb06c83e16418b8396f75b969f0c50f0cfb9be828451b201fec950d4a3",
+    "output/graduate-sparta-weighting-20261130/s2-e0.1-a2.0-k3/solver.log": "0057ce3b479157c20eebd1db6aea3c8aad8ba3d571ebc96e81b2f21cc256dbb2",
+    "output/graduate-sparta-weighting-20261130/s0-e0.1-a1.0-k2/in.cylinder": "605b75128c600c6e1ce7aff1cc84f59240a58b1aca127403fbb1be3859a86fa6",
+    "output/graduate-sparta-weighting-20261130/s0-e0.1-a1.0-k2/performance.log": "2edfa57af9b7b59f56f7d561f43b934a805bd5397ca898f59854913e892e4df0",
+    "output/graduate-sparta-weighting-20261130/s0-e0.1-a1.0-k2/screen.log": "75fa32b93ea7302cb4e94fd02775c7acafb9670f3f23f448ad4db35670e3f4f2",
+    "output/graduate-sparta-weighting-20261130/s0-e0.1-a1.0-k2/solver.log": "fccc737d947d40247021b55d86b404bc9818630608fc3afd73fefc7f5f71a123",
+    "output/graduate-sparta-weighting-20261130/s2-e0.1-a2.0-k4/in.cylinder": "581b2082f9e20bda8a001cd8bfb7d71f76520ecedff0219809f1ede1e1f68706",
+    "output/graduate-sparta-weighting-20261130/s2-e0.1-a2.0-k4/performance.log": "b0b574ea184c29a8bd3ea505e712d7590a0339862a1a828145cbe686dd9f19a0",
+    "output/graduate-sparta-weighting-20261130/s2-e0.1-a2.0-k4/screen.log": "2b6f821ca5479fdd2b362eb169245b50a463348226051feb5371e5ae05b78eeb",
+    "output/graduate-sparta-weighting-20261130/s2-e0.1-a2.0-k4/solver.log": "1c15184850a3ff5357c7a61e1f12dcfa135eaaa6d34a93261c626cd0bd1614fc",
+    "output/graduate-sparta-weighting-20261130/s2-e10.0-a2.0-k4/in.cylinder": "3da2a2735e74ebeb2314cb5b8525b654eb6713e45cb70681ff67d5ccfbc23a6f",
+    "output/graduate-sparta-weighting-20261130/s2-e10.0-a2.0-k4/performance.log": "2add9bb7203c4ce382e5dc17b63c24a0ec38ed1703fc93ef1ebdeadf1b89e9a8",
+    "output/graduate-sparta-weighting-20261130/s2-e10.0-a2.0-k4/screen.log": "8b994153f3f696a6149b666d01d29911552689948035027790d088e3a4113fbb",
+    "output/graduate-sparta-weighting-20261130/s2-e10.0-a2.0-k4/solver.log": "87fbbe2c7f600b6b755577bd074b19480306e041ea401e22736c07867db1b6df",
+    "output/graduate-sparta-weighting-20261130/s2-e10.0-a2.0-k3/in.cylinder": "0cb4fc06f2b7e932c140932baf4837f2079e2169e6967ace6662c90b35fb6954",
+    "output/graduate-sparta-weighting-20261130/s2-e10.0-a2.0-k3/performance.log": "8c64dbf65713d01846b4480f2b71f8f958eaf3df9035cf929978897fc4a56b5b",
+    "output/graduate-sparta-weighting-20261130/s2-e10.0-a2.0-k3/screen.log": "f6b599131b31fed4de6cfda7452412585e1b91f05d137da79b80343f40d8d653",
+    "output/graduate-sparta-weighting-20261130/s2-e10.0-a2.0-k3/solver.log": "b7c21a431d4475fad746416dceaa36537e9424033cae8a8226a13a2eaa3edbae",
+    "output/graduate-sparta-weighting-20261130/s1-e0.1-a1.5-k2/in.cylinder": "7993d2510912bad3301da7759de1f0f597e1f7157c8ab9304f9a76dab79a4606",
+    "output/graduate-sparta-weighting-20261130/s1-e0.1-a1.5-k2/performance.log": "3baaf001993a74066015662e2007466d7307f15d30b2530ba1c1a7fa030b8672",
+    "output/graduate-sparta-weighting-20261130/s1-e0.1-a1.5-k2/screen.log": "e96865fabd3db73e42115f93c9e65499006afe17f3b9d2f94212e2c3bdd40007",
+    "output/graduate-sparta-weighting-20261130/s1-e0.1-a1.5-k2/solver.log": "c442097c442a5556b487e264373bedf5d73d92a6e2c50fdfa8bd2b056eb556c9",
+    "output/graduate-sparta-weighting-20261130/s0-e10.0-a1.5-k3/in.cylinder": "60a9d73dbb401f4b57dbca30a65a6842de2b0d0053d83cdbdca081e02edeb3ac",
+    "output/graduate-sparta-weighting-20261130/s0-e10.0-a1.5-k3/performance.log": "305148ef00293e12b233c829f3c523747e8b3e7f1fe179c5ded7d6b994e54aba",
+    "output/graduate-sparta-weighting-20261130/s0-e10.0-a1.5-k3/screen.log": "d485fdaf343d5390d726db1f065f1db7f636022745d4eae827f4a8e94fe9199d",
+    "output/graduate-sparta-weighting-20261130/s0-e10.0-a1.5-k3/solver.log": "39cf800faec18b9ba7e8df73e5e9e5b9a39f3344252e6fc7a6c1602084967451",
+    "output/graduate-sparta-weighting-20261130/s0-e10.0-a1.5-k4/in.cylinder": "37508a9333b3cdabc542bed6964b5b40d2304870118592d83686a5d40f14d97b",
+    "output/graduate-sparta-weighting-20261130/s0-e10.0-a1.5-k4/performance.log": "a74c337ed4934828c735d0ecf3eb6e8c3ac426fb54a79a2aa8f8623691bf9598",
+    "output/graduate-sparta-weighting-20261130/s0-e10.0-a1.5-k4/screen.log": "464ca04fc420b636b6f0289626d923f0781ab2316754e25b90b5ab81f7458168",
+    "output/graduate-sparta-weighting-20261130/s0-e10.0-a1.5-k4/solver.log": "15ffbdc7bca525b238dce9baca80242fab6dc479f14424b9dd81f6d9472da701",
+    "output/graduate-sparta-weighting-20261130/s1-e0.0-a1.0-k4/in.cylinder": "d1d40c707849c0e1892a7c2c18cb9e2b6520ec96ec917b6ae521e7938ebd3cac",
+    "output/graduate-sparta-weighting-20261130/s1-e0.0-a1.0-k4/performance.log": "92cdbace04bdbbb9f03c79b8dfdf6ac7e110d6d3c0d4a697c64ff8e5c89fe82b",
+    "output/graduate-sparta-weighting-20261130/s1-e0.0-a1.0-k4/screen.log": "828bedd6095fdc4e57bf7c0d12b600df74411fa5143d189d0383dc4e4562218f",
+    "output/graduate-sparta-weighting-20261130/s1-e0.0-a1.0-k4/solver.log": "517900816b1a49b91fd8dd413e5aca688b3189c64f2dc45635bb452a06d90953",
+    "output/graduate-sparta-weighting-20261130/s0-e1.0-a2.0-k1/in.cylinder": "8081b12998a51c66705cfb7e84cf32d3db11342d4ffb5a5ac62c8c2f34a506dd",
+    "output/graduate-sparta-weighting-20261130/s0-e1.0-a2.0-k1/performance.log": "0669e6fb53dcb9d84f1bae2ec08facc283bf7ea70661f51e9aa4255e359f12f9",
+    "output/graduate-sparta-weighting-20261130/s0-e1.0-a2.0-k1/screen.log": "f92b7c276e5ea579a743e0b536917b41e1a33c0ae732358dc5397dc8d37c4f65",
+    "output/graduate-sparta-weighting-20261130/s0-e1.0-a2.0-k1/solver.log": "d69062fb5f8f342e84471006056c71b13afe78c499541174de6c290f2cf03cfe",
+    "output/graduate-sparta-weighting-20261130/s1-e0.0-a1.0-k3/in.cylinder": "5359e9eb55bf1fe0d4598e78265c6598f74ebbb3257532ae779555d88bba4afc",
+    "output/graduate-sparta-weighting-20261130/s1-e0.0-a1.0-k3/performance.log": "4733ca9a524075232a10b1c72d9f40a81f629df06a88fde26312d76c91147447",
+    "output/graduate-sparta-weighting-20261130/s1-e0.0-a1.0-k3/screen.log": "5345f587d71de873a8b16d88621256049a03c9e279de24b7bca08704019b070d",
+    "output/graduate-sparta-weighting-20261130/s1-e0.0-a1.0-k3/solver.log": "b1c717803d9c3c7e438a01971daa3aa7de657118b63827ac897a4c61cba9534c",
+    "output/graduate-sparta-weighting-20261130/s3-e10.0-a1.0-k2/in.cylinder": "115675f358e718aafb672d5b21e7b1d25083ea3279f330b401a7e35b063a6c5e",
+    "output/graduate-sparta-weighting-20261130/s3-e10.0-a1.0-k2/performance.log": "86ab39a11afd84a8e8ab02e7b5ac0f85df4a53bb5d4482911b7d54a7a9e353d4",
+    "output/graduate-sparta-weighting-20261130/s3-e10.0-a1.0-k2/screen.log": "7af159ed51af8f800ec293683c4b39b6fc012e85989a7c70ac3a51a98137a8e8",
+    "output/graduate-sparta-weighting-20261130/s3-e10.0-a1.0-k2/solver.log": "497157dfd2636939c96ad7ceb93e71c6b425619d3eaade20db549193e4db9b9c",
+    "output/graduate-sparta-weighting-20261130/s3-e1.0-a1.0-k1/in.cylinder": "016ec10f122d47c2ecd4a3f7e93d77da9d70684f2af298510d1aee8bae00d3be",
+    "output/graduate-sparta-weighting-20261130/s3-e1.0-a1.0-k1/performance.log": "be70c3ad6400207be08c39e262936191cec4303313fbb737492bb5b6c2e4e452",
+    "output/graduate-sparta-weighting-20261130/s3-e1.0-a1.0-k1/screen.log": "0f96e36b08514860ce851c6928e3defe5c0732c915fae51e6db3cd3ca239df5c",
+    "output/graduate-sparta-weighting-20261130/s3-e1.0-a1.0-k1/solver.log": "db5687f06fc290c53295f783537d780efba97f152dd5c28621d2290d11d64b25",
+    "output/graduate-sparta-weighting-20261130/s0-e0.0-a1.0-k2/in.cylinder": "9d5b1ff3fd352417b0169259a4291045559c62254e7e4d5ca948075d47c37b10",
+    "output/graduate-sparta-weighting-20261130/s0-e0.0-a1.0-k2/performance.log": "a11dec0f91d220fdcd47b3abb3e6b8a6f8a4f0668a74f74b6d1f809f64f3af8c",
+    "output/graduate-sparta-weighting-20261130/s0-e0.0-a1.0-k2/screen.log": "3efd0102fd7dfd5d71e378b04b1ee67f51a11503386fd111a513223f8422f8ac",
+    "output/graduate-sparta-weighting-20261130/s0-e0.0-a1.0-k2/solver.log": "78243e27dde94f062f11e19aa20a1b743dc6feb6f0b71eb10f8bef3de1be5701",
+    "output/graduate-sparta-weighting-20261130/s0-e0.1-a1.5-k3/in.cylinder": "db7b89734b20e4fd289705bf7c814d86db796664ab648b794c34a7b93bfd8dfe",
+    "output/graduate-sparta-weighting-20261130/s0-e0.1-a1.5-k3/performance.log": "a5c0e0c03b2e722169a5633bd71c73089528c9feba643fc7d3cbd74625eb4e71",
+    "output/graduate-sparta-weighting-20261130/s0-e0.1-a1.5-k3/screen.log": "18310c3cf1b6f901acff1b05eef6591530eb552233b2ff4fa2840c88126eabf7",
+    "output/graduate-sparta-weighting-20261130/s0-e0.1-a1.5-k3/solver.log": "77f870cb2f759332f701238070feec06494d1b9d636aec4f4c8299d552610b6e",
+    "output/graduate-sparta-weighting-20261130/s1-e10.0-a2.0-k3/in.cylinder": "b9d35e88abf0de29c5a0854e97a99e164e431307a9d2acd4f71b2c71ccfc51a0",
+    "output/graduate-sparta-weighting-20261130/s1-e10.0-a2.0-k3/performance.log": "86d3334e6bca799a2060a78ae1a3110de26e3041effd27d0e7bfb64f41184150",
+    "output/graduate-sparta-weighting-20261130/s1-e10.0-a2.0-k3/screen.log": "445b8fa70d0f0db9cc5c628c505c183cd1b6870bcc19ebb21092b17e6518975b",
+    "output/graduate-sparta-weighting-20261130/s1-e10.0-a2.0-k3/solver.log": "cba9b0062710c616a4015d9dfdc33e1fe9de44c993372216f5c71cf0aaf8411f",
+    "output/graduate-sparta-weighting-20261130/s1-e10.0-a2.0-k4/in.cylinder": "e1543e19ef2fc9a162f6271834834361b694414e576f7b8822489d01f33cfca1",
+    "output/graduate-sparta-weighting-20261130/s1-e10.0-a2.0-k4/performance.log": "02a56df87d67ef1e597a647e8b8e6fab795588c25113a3f1f6677d843e540e7c",
+    "output/graduate-sparta-weighting-20261130/s1-e10.0-a2.0-k4/screen.log": "e7cc520b98188f9d457b96e30869ec124846cb6b65ef24d26e85f90d9e6cf855",
+    "output/graduate-sparta-weighting-20261130/s1-e10.0-a2.0-k4/solver.log": "14cc4d39aa0c9a68636d35ee7c0257b3b23a7a111452536d5b7a4cf266394c80",
+    "output/graduate-sparta-weighting-20261130/s0-e0.1-a1.5-k4/in.cylinder": "02f79d29b0d5d14e50b909b9b55a28bb9219eb8249a7651075601e8fefa28f95",
+    "output/graduate-sparta-weighting-20261130/s0-e0.1-a1.5-k4/performance.log": "c3469f17688337eea9e7d2a26a98d029bc9a237b046a3ec07ac3306df7c67f1f",
+    "output/graduate-sparta-weighting-20261130/s0-e0.1-a1.5-k4/screen.log": "52d456e567cfcb0b288587317f3075c685ba6295f53b78539417ea56c11c6b10",
+    "output/graduate-sparta-weighting-20261130/s0-e0.1-a1.5-k4/solver.log": "f6d9df2f20c50bd6503a57e5d26fcd5c4294d895c54abfbbe30365840825ed08",
+    "output/graduate-sparta-weighting-20261130/s3-e10.0-a1.5-k4/in.cylinder": "863116f04288bd9269647163f8ae966502e0de82f4e3bbf5f38576c5973b38f4",
+    "output/graduate-sparta-weighting-20261130/s3-e10.0-a1.5-k4/performance.log": "f1ca88c68366501a38390bda62755fbd85cde33d7e4f3d1dee89c92e0fc960e6",
+    "output/graduate-sparta-weighting-20261130/s3-e10.0-a1.5-k4/screen.log": "0fc48fc9fbf749eabd0fce030a49a4e1f2c4c82428027e99c2381acf9ac1ca73",
+    "output/graduate-sparta-weighting-20261130/s3-e10.0-a1.5-k4/solver.log": "db189e0c5a3cc773b433bf35b994e5c978d9d271078494f7117ee56f5725047e",
+    "output/graduate-sparta-weighting-20261130/s2-e1.0-a1.5-k1/in.cylinder": "f9c987974a3bed1ddf46a89aae3e323105c9c6b104ec0eddb02ed11aa65a37e1",
+    "output/graduate-sparta-weighting-20261130/s2-e1.0-a1.5-k1/performance.log": "b40088d3da9ddeb5beaee187d264bacdf0e88c4af32d0b77742931ecbdb95e60",
+    "output/graduate-sparta-weighting-20261130/s2-e1.0-a1.5-k1/screen.log": "08a45874c47eb652340e0ba9fc6cc30e422bdc7029e209d8b332b518b0e97bf9",
+    "output/graduate-sparta-weighting-20261130/s2-e1.0-a1.5-k1/solver.log": "df076007698f81ea7fd1103e4ef1b734cc7022cccba22d75742dab56daa4aa1f",
+    "output/graduate-sparta-weighting-20261130/s3-e10.0-a1.5-k3/in.cylinder": "76b830c43b957b990bc20bd45c6891a22795af312dbb4a329f5614891edbd8fc",
+    "output/graduate-sparta-weighting-20261130/s3-e10.0-a1.5-k3/performance.log": "4b8c5c507de2d12512c756f1b52e5c3b4cd518b577cd9a4e2211364f89e23dcd",
+    "output/graduate-sparta-weighting-20261130/s3-e10.0-a1.5-k3/screen.log": "fdd6e6aeaf0a5262c08bdf9511f5db804549dea7ca1f004f59ddb07e7ee859b6",
+    "output/graduate-sparta-weighting-20261130/s3-e10.0-a1.5-k3/solver.log": "6d69743e8f725c3d7a64c46496b20b131d3e7c3ee4886df0c0b905c1259be177",
+    "output/graduate-sparta-weighting-20261130/s1-e0.1-a1.0-k3/in.cylinder": "24e68e2eca993aaf01115e7530f31399dcbe656fb402095a3e0c2ff5275f39d6",
+    "output/graduate-sparta-weighting-20261130/s1-e0.1-a1.0-k3/performance.log": "67ad8b2353f49897057caf102f201aa099d901fb78a001b1a90084d9a539d844",
+    "output/graduate-sparta-weighting-20261130/s1-e0.1-a1.0-k3/screen.log": "7a0b152964d91e1cb831390bb344bdb56232aa6a56985ee25e735a78ceb8b966",
+    "output/graduate-sparta-weighting-20261130/s1-e0.1-a1.0-k3/solver.log": "123d90fbbab3eb225b97b1749acf67157c6839ba6ab76faaf42a07b832476092",
+    "output/graduate-sparta-weighting-20261130/s0-e10.0-a1.0-k2/in.cylinder": "01f5f03ad9baa30851ae81629e490370c84907ec9610d0a9bccfed8c1a6ba726",
+    "output/graduate-sparta-weighting-20261130/s0-e10.0-a1.0-k2/performance.log": "84b112a6992ca9f16c2dc5502567237d312a2381f50e408993971358a6c503e9",
+    "output/graduate-sparta-weighting-20261130/s0-e10.0-a1.0-k2/screen.log": "d2f769311d2a336ea6c585c97c14ca2f4e5f56890839e03d8d235af2e90e0e41",
+    "output/graduate-sparta-weighting-20261130/s0-e10.0-a1.0-k2/solver.log": "b312086209b9b252f44724e72d3660932881937e3e3664df774ee6c1858116f1",
+    "output/graduate-sparta-weighting-20261130/s3-e0.1-a2.0-k2/in.cylinder": "3a41e269deaeb4b15bff48e6ed801e8fa93532f4000e185977453173a03ced18",
+    "output/graduate-sparta-weighting-20261130/s3-e0.1-a2.0-k2/performance.log": "577d710d96de7f727b8b21614aad07f8db24a0e02c80f079768f212b5f78b1a0",
+    "output/graduate-sparta-weighting-20261130/s3-e0.1-a2.0-k2/screen.log": "fe64f677aa21fd347e0c19d2d77a3d7a114abdbd16299ece655e7939913896a4",
+    "output/graduate-sparta-weighting-20261130/s3-e0.1-a2.0-k2/solver.log": "f1dce374ac2fe99a3854d53fa9d2cc1f2fec5a292064853978302eceacb65859",
+    "output/graduate-sparta-weighting-20261130/s1-e0.1-a1.0-k4/in.cylinder": "2642cc52a0a408733dd562b24ebb9ede294024c75197ee71255d1c176a559f41",
+    "output/graduate-sparta-weighting-20261130/s1-e0.1-a1.0-k4/performance.log": "37a5583e3b487bc8d16029ddf8ee8f36a303190761a95bf3b9419f1bdedeb693",
+    "output/graduate-sparta-weighting-20261130/s1-e0.1-a1.0-k4/screen.log": "c4b4bcb4e50b3545bef5035f53e8e1d5b95b07a0363d9945d8ae70916d0cd990",
+    "output/graduate-sparta-weighting-20261130/s1-e0.1-a1.0-k4/solver.log": "41c28c90bb0907fe540cf23ee1476a35343bd4fe5a41b7ac9d2422da8bcb6f3d",
+    "output/graduate-sparta-weighting-20261130/s1-e10.0-a2.0-k2/in.cylinder": "a91aca55f8eb687e42250bfe7a398fff03ee203faf243c89fd0a0bca68c3fd91",
+    "output/graduate-sparta-weighting-20261130/s1-e10.0-a2.0-k2/performance.log": "559ad7ea544639b5643c1847f2085fe32b7e23bd070f49edb384355e196402b8",
+    "output/graduate-sparta-weighting-20261130/s1-e10.0-a2.0-k2/screen.log": "13628e1e27c6dd26016ef775de891e1699335e9b5f6d640bbce90d101aec8330",
+    "output/graduate-sparta-weighting-20261130/s1-e10.0-a2.0-k2/solver.log": "6652c7bc71b6e45b7b058ce1cdf2660c2f8fa0ec8dc15a467c3e29dca8cdd034",
+    "output/graduate-sparta-weighting-20261130/s0-e0.1-a1.5-k2/in.cylinder": "32a3b8fe95671c74e9d57534b40b2b350193ca798f7e7e1864d594a92303f382",
+    "output/graduate-sparta-weighting-20261130/s0-e0.1-a1.5-k2/performance.log": "00366ef27f4eafc8c9298fed45d2cc57d49652d79372a0b1dab0413578f94437",
+    "output/graduate-sparta-weighting-20261130/s0-e0.1-a1.5-k2/screen.log": "45f88846ffad9f58a7e087c72241e9955a85c59ea27470f6c3e1789cfa6f0b28",
+    "output/graduate-sparta-weighting-20261130/s0-e0.1-a1.5-k2/solver.log": "9c37a25805ed81b70779460c9e23ffeb2b899ef606ae3d9fee701f343bf13fc7",
+    "output/graduate-sparta-weighting-20261130/s0-e0.0-a1.0-k3/in.cylinder": "3de982eafaea726dc5d3255f6a74a40223b310aba4a3e55ec1ef978789215047",
+    "output/graduate-sparta-weighting-20261130/s0-e0.0-a1.0-k3/performance.log": "5cf203aac8ef6e213c7af096593f156ab07611f9efa60b4106d6412c691e9b18",
+    "output/graduate-sparta-weighting-20261130/s0-e0.0-a1.0-k3/screen.log": "06c3a76771b5b1f0c984b4089f3364d45e6088ccdade2f956cd9c80527f473c9",
+    "output/graduate-sparta-weighting-20261130/s0-e0.0-a1.0-k3/solver.log": "2865cbe32f696fd653f3254cbb43d52a9b0ea688f29f24104cecddd00e90fd60",
+    "output/graduate-sparta-weighting-20261130/s1-e1.0-a2.0-k1/in.cylinder": "9b5b4330503789e98bb3807b183530f1c674b38bc17312d029557bc5f739161b",
+    "output/graduate-sparta-weighting-20261130/s1-e1.0-a2.0-k1/performance.log": "431116e8a3a7eed267abe477dafdf0a0e3160688452dbecde62dc4cba40d58cc",
+    "output/graduate-sparta-weighting-20261130/s1-e1.0-a2.0-k1/screen.log": "08785e54a15a098f60b090017959a0ef3c7546cd09749ba95e93efb31d812aea",
+    "output/graduate-sparta-weighting-20261130/s1-e1.0-a2.0-k1/solver.log": "efb75d782f3c5d27d2cafe1f2753cce03ad80259c5b11397a2d36a03e542a5e0",
+    "output/graduate-sparta-weighting-20261130/s0-e0.0-a1.0-k4/in.cylinder": "21ebb7b7a96bdae7890cd874d8a010b62aebe2181c1f2640a7ae0cad5f7ef79c",
+    "output/graduate-sparta-weighting-20261130/s0-e0.0-a1.0-k4/performance.log": "72e203553621c16dfb00d73e6f194ddcae5e98753e91b6c49b05045a17c9538e",
+    "output/graduate-sparta-weighting-20261130/s0-e0.0-a1.0-k4/screen.log": "45e1c3655c1486f0c026cf3d8d48010b7df6a61c4a1433483473373ea83de6d6",
+    "output/graduate-sparta-weighting-20261130/s0-e0.0-a1.0-k4/solver.log": "7db6ca804ffea1ebd2b29a587f0ec422eab0ee3f6ff5c8f0902191218b0a96ba",
+    "output/graduate-sparta-weighting-20261130/s0-e10.0-a1.0-k4/in.cylinder": "542d73215c9cccc753d2076b321196e97dc2779e381259bd926f047ce0f62ecf",
+    "output/graduate-sparta-weighting-20261130/s0-e10.0-a1.0-k4/performance.log": "ec4ec2ba8d8464e85f48434c7ab1eddfa387f00a61a10218592b0a03f994d5bf",
+    "output/graduate-sparta-weighting-20261130/s0-e10.0-a1.0-k4/screen.log": "b1d7f0a744aefe0490389e72aea52d07ac100f0c4631d64f18f51d17d133705b",
+    "output/graduate-sparta-weighting-20261130/s0-e10.0-a1.0-k4/solver.log": "3466c33f26569d8c52cf5a6dfb54096799c73b19fe204a6c200a000fa062d9c6",
+    "output/graduate-sparta-weighting-20261130/s3-e0.1-a2.0-k4/in.cylinder": "5f77d64f1273737208568f400d7ad60f0c12e9156f016ffe97cbe21bcab761b1",
+    "output/graduate-sparta-weighting-20261130/s3-e0.1-a2.0-k4/performance.log": "0805cdae5ac132f596adda13a41dc1e3a076d59eb7f1c2415b8c5489d2dab147",
+    "output/graduate-sparta-weighting-20261130/s3-e0.1-a2.0-k4/screen.log": "db9108b49d281ece9f74b7fb25f91768d87338aceeee8f26b059d5e3f747004f",
+    "output/graduate-sparta-weighting-20261130/s3-e0.1-a2.0-k4/solver.log": "7909ab5202158a59a135fb85c9ae6e10eb3898732b16721194b66110af0c6dee",
+    "output/graduate-sparta-weighting-20261130/s1-e0.1-a1.0-k2/in.cylinder": "860a3d2855430b5c841b02b00814e664dfbf4a0d14236e753e5c60ce111bc32f",
+    "output/graduate-sparta-weighting-20261130/s1-e0.1-a1.0-k2/performance.log": "8cfe6d6a9e1b3719ff73ebd9bb1c296366b1afe21149b4aca834f01f8052391f",
+    "output/graduate-sparta-weighting-20261130/s1-e0.1-a1.0-k2/screen.log": "16c50fff9c60901d91753cda0ea4007865d438889ac74344dcad6d5c7c77a2cf",
+    "output/graduate-sparta-weighting-20261130/s1-e0.1-a1.0-k2/solver.log": "dd70727e373da992c0bd7de835bde840b413cd407a1dd822871c281aaaeee772",
+    "output/graduate-sparta-weighting-20261130/s3-e0.1-a2.0-k3/in.cylinder": "5d47ef623a2db3f364e18b3511ddbcb1f7d6f4785a76662477c85203c14bdbda",
+    "output/graduate-sparta-weighting-20261130/s3-e0.1-a2.0-k3/performance.log": "c381601ea5ecb1e608cdbeca5935d6a18368e06692efb0fdb610d8e93b88bc5f",
+    "output/graduate-sparta-weighting-20261130/s3-e0.1-a2.0-k3/screen.log": "25662424f438fee5956f49a0c00f52b9bb580ed4eaff900377669e83886d6152",
+    "output/graduate-sparta-weighting-20261130/s3-e0.1-a2.0-k3/solver.log": "8a9d6c02e8135268b6cdbf5f75f9ecb38d7bf6465e29241b8dedcfe1146a213d",
+    "output/graduate-sparta-weighting-20261130/s0-e10.0-a1.0-k3/in.cylinder": "e50edfe90cd53c81aef9264ed85c973256caa9b5f434acde07018d4259b0541e",
+    "output/graduate-sparta-weighting-20261130/s0-e10.0-a1.0-k3/performance.log": "9cc5c3d0d8df6b9aadb411d6a143318964413e2e42962ab9ea72423ed34559dc",
+    "output/graduate-sparta-weighting-20261130/s0-e10.0-a1.0-k3/screen.log": "1afafb83c6cc20d362c4122fd8d783d795c6fa3c954adebdbf9ca55b15a5d110",
+    "output/graduate-sparta-weighting-20261130/s0-e10.0-a1.0-k3/solver.log": "200d25cf0f37728179d19cbd1885527a66504617904a8bb001d149f1210c026c",
+    "output/graduate-sparta-weighting-20261130/s3-e10.0-a1.5-k2/in.cylinder": "b672ccbeea3defefc5e4018896f67a11336c9a0a784fcdc00e42f1b2a39733aa",
+    "output/graduate-sparta-weighting-20261130/s3-e10.0-a1.5-k2/performance.log": "a24ef9a46ced691116aaef250ccb7288c04406130669146e9d5b6e50bf85ce80",
+    "output/graduate-sparta-weighting-20261130/s3-e10.0-a1.5-k2/screen.log": "b31467d7c9b7527ab7dc56beb7bccf83055ed8c5cf0462ba639ee1d72734e580",
+    "output/graduate-sparta-weighting-20261130/s3-e10.0-a1.5-k2/solver.log": "204e84781775c1c954bff3da683a54222734df25d9e7aa18a4e7ef35eb7b22ae",
+    "scientific/continuous-extraction/audit_sparta_weighting.py": "7c9d8cfb8f3cdc2aa7a74a347f74260eab2b860c52b0d98f925f646562301e1f",
+    "scientific/continuous-extraction/benchmark_sparta_weighting.py": "a340883e1e2cc7eae101e17e663e75c162f4a03984fdf06ec0fc3d616ba99a3f",
+    "docs/requirements/studies/S-01-SPARTA-WEIGHTING.md": "4157fb56ad3c477d42497093ed40f74cf9d42bdd7f0375d79037482b2a8103de",
+    "output/graduate-sparta-collisional-20261130/run-manifest.json": "29520558b42647d477ce2e29acbc9ac83863b8a662826db35db9c6c410c01037",
+    "output/graduate-sparta-collisional-20261130/evidence.json": "087ffa775516c0773a2183cb03c756525789f9b7ca1b07679838a8553bc951ed"
+  }
+}

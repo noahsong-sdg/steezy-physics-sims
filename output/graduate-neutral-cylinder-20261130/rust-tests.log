@@ -1,0 +1,24 @@
+
+running 20 tests
+test cell::law::elastic_tests::common_drift_does_not_change_relative_scattering ... ok
+test cell::law::elastic_tests::zero_relative_speed_preserves_both_velocities ... ok
+test cell::law::elastic_tests::momentum_and_energy_survive_axes_and_generic_directions ... ok
+test cell::law::tests::invalid_inputs_fail ... ok
+test cell::law::tests::isotropic_law_and_endpoints ... ok
+test cell::law::elastic_tests::invalid_samples_fail_even_at_zero_relative_speed ... ok
+test cell::law::tests::rate_has_declared_speed_power ... ok
+test cell::local_cell_tests::empty_single_cold_and_zero_weight_cells_do_not_collide ... ok
+test cell::local_cell_tests::invalid_local_rates_fail_before_empty_cell_return ... ok
+test cell::random::tests::known_answer_and_exhaustion ... ok
+test cell::tests::invalid_inputs_fail ... ok
+test cell::tests::zero_time_preserves_initial_distribution ... ok
+test contact_poly::tests::roots_include_tangencies_and_resolved_close_crossings ... ok
+test tests::cells_partition_volume_and_have_valid_indices ... ok
+test tests::invalid_settings_fail ... ok
+test tests::weight_uses_initial_count_and_exact_cell_volume_ratio ... ok
+test cell::tests::same_key_reproduces_collisions ... ok
+test cell::law::tests::angular_moments_match_midpoint_sampling ... ok
+test contact::ballistic_test::collisionless_contact_is_invariant_under_time_partition ... ok
+test contact::ballistic_test::first_contact_matches_collisionless_survival_and_energy ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.94s

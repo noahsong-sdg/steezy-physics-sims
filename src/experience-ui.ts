@@ -1,10 +1,11 @@
+import {mountMachineNavigation,STUDY_MACHINES,type StudyMachine} from './machine-navigation.js';
 import {PLAY_DEFAULTS,readExperience} from './experience-state.js';
 import {captureScenario,readScenario,restoreScenario,scenarioLink,type Scenario,type ScenarioDraft,type FuelRunState} from './scenario-state.js';
 import type {ExperienceLevel,PlaySettings} from './experience-state.js';
 export type SetupExperienceOptions={selectMode:()=>void;invalidate:()=>void;showView:(view:string)=>void;showResearch?:()=>void;onLevelChange?:(level:ExperienceLevel)=>void;fuelCentrifuge?:{captureRun:(options?:{validate?:boolean})=>FuelRunState;restoreRun:(run?:FuelRunState)=>void}};
 
 type ExperienceElements={
- 'advanced-simulators':HTMLDetailsElement;'marathon-apparatus':HTMLSelectElement;'system':HTMLSelectElement;'replay-case':HTMLSelectElement;
+ 'marathon-apparatus':HTMLSelectElement;'system':HTMLSelectElement;'replay-case':HTMLSelectElement;
  'field':HTMLInputElement;'voltage':HTMLInputElement;'energy':HTMLInputElement;'mass-b':HTMLInputElement;'play-mass-b':HTMLInputElement;'live-update':HTMLInputElement;'share-link':HTMLInputElement;
  'play-mass-b-value':HTMLElement;'share-status':HTMLElement;'level-title':HTMLElement;'share-playground':HTMLButtonElement;'reset-playground':HTMLButtonElement;
 };
@@ -15,9 +16,9 @@ const fixedPlay={parallel:'20','source-radius':'4',distribution:'thermal','axial
  'mass-a':'40','charge-a':'1','charge-b':'1','neutral-density':'0','neutral-cross-section':'1e-19','neutral-mass':'40','random-seed':'42'};
 
 export function setupExperience({selectMode,invalidate,showView,showResearch,onLevelChange,fuelCentrifuge}:SetupExperienceOptions){
- const shared=readScenario(location.search),initial=readExperience(location.search);
- const levelButtons=[...document.querySelectorAll<HTMLButtonElement>('button[data-level]')],navigation=levelButtons[0]?.closest?.('.level-navigation'),view=document.defaultView;
- const advanced=$('advanced-simulators'),apparatus=$('marathon-apparatus'),reactor=document.getElementById('show-reactor') as HTMLButtonElement|null;
+ const shared=readScenario(location.search),initial=readExperience(location.search),requestedMachine=new URLSearchParams(location.search).get('machine');
+ const navigation=document.querySelector<HTMLElement>('.level-navigation'),view=document.defaultView;
+ const apparatus=$('marathon-apparatus');
  let level:ExperienceLevel,savedPlay:PlaySettings=initial.settings,shareRevision=0,hydrating=false,cancelDeferred=()=>{};
  const defaults={
  '2':captureScenario(document,'2'),'3':captureScenario(document,'3'),'4':captureScenario(document,'4'),
@@ -32,24 +33,22 @@ export function setupExperience({selectMode,invalidate,showView,showResearch,onL
   if(level==='1'&&!hydrating)savedPlay=read();
   shareRevision++;$('share-link').hidden=true;$('share-status').textContent='';
  };
- function revealActiveLevel(){
-  if(!navigation)return;
-  const button=level==='2'?(apparatus&&apparatus.value!=='centrifuge'?reactor:levelButtons.find(button=>button.dataset.level===level)):advanced?.querySelector('summary');
-  if(!button)return;
-  const bounds=navigation.getBoundingClientRect(),item=button.getBoundingClientRect();
-  const left=bounds.left+navigation.clientLeft,right=left+navigation.clientWidth;
-  if(item.right-item.left>navigation.clientWidth||item.left<left)navigation.scrollLeft+=item.left-left;
-  else if(item.right>right)navigation.scrollLeft+=item.right-right;
+ const machineNavigation=navigation?mountMachineNavigation(navigation,'centrifuge',chooseMachine):undefined;
+ function chooseMachine(id:StudyMachine){
+  if(id==='antares'||id==='laurelin'||id==='smes'){location.assign(STUDY_MACHINES.find(item=>item.id===id)!.href);return;}
+  if(id==='centrifuge'||id==='source'||id==='blanket'){
+   apparatus.value=id;
+   if(level!=='2')enter('2');
+   apparatus.dispatchEvent(new (view?.Event??Event)('change'));
+  }else enter(id);
  }
  function refresh(notifyLevel=true){
   document.body.dataset.level=level;
   const centrifuge=level==='2'&&(!apparatus||apparatus.value==='centrifuge');
-  for(const button of levelButtons)button.setAttribute('aria-pressed',String(button.dataset.level===level&&(level!=='2'||centrifuge)));
-  reactor?.setAttribute('aria-pressed',String(level==='2'&&!centrifuge));
-  if(advanced)advanced.dataset.active=String(level!=='2');
+  machineNavigation?.select(level==='2'?(apparatus?.value??'centrifuge') as StudyMachine:level);
   $('level-title').textContent=centrifuge?'Marathon centrifuge':level==='2'?(apparatus?.value==='blanket'?'Fusion power reference':'Marathon beam reactor'):copy[level];$('share-playground').hidden=false;
   $('share-playground').title=centrifuge?'Recalculate the run from its inputs and drive history at the selected time. The camera and equilibrium calculator are separate.':'';
-  sync();if(notifyLevel)onLevelChange?.(level);revealActiveLevel();
+  sync();if(notifyLevel)onLevelChange?.(level);
  }
  function enter(next:ExperienceLevel,reset=false,dispatchEvents=true){
   if(level==='1'&&!reset){savedPlay=read();savedMask=mask();}
@@ -67,9 +66,14 @@ export function setupExperience({selectMode,invalidate,showView,showResearch,onL
    restoreScenario(document,savedModels,{validateDomains:false,dispatchEvents});
   }else if(level==='4')showResearch?.();
   refresh();
+  writeLocation();
+ }
+ function writeLocation(){
   const url=new URL(location.href);url.search='';url.hash='';url.searchParams.set('level',level);
+  if(level==='2'&&apparatus&&apparatus.value!=='centrifuge')url.searchParams.set('machine',apparatus.value);
   history.replaceState(null,'',url);
  }
+
  function capture(options:{validate:false;requireAccepted?:boolean}):ScenarioDraft;
  function capture(options?:{validate?:true;requireAccepted?:boolean}):Scenario;
  function capture(options:{validate:boolean;requireAccepted?:boolean}):ScenarioDraft;
@@ -95,30 +99,18 @@ export function setupExperience({selectMode,invalidate,showView,showResearch,onL
    if(level==='2'&&apparatus?.value==='centrifuge')fuelCentrifuge?.restoreRun(scenario.version===3?scenario.fuelRun:undefined);
    if(level==='1'){savedPlay=read();$('system').value='rotating';selectMode();showView('render');}
    if(level==='3')savedModels=capture();
-   refresh();return true;
+   refresh();writeLocation();return true;
   }catch{
    savedModels=previousModels;enter(previous.level,true,false);
    cancelDeferred=restoreScenario(document,previous,{validateDomains:false});
    if(previous.level==='2'&&apparatus?.value==='centrifuge')fuelCentrifuge?.restoreRun(previous.fuelRun);
-   $('share-status').textContent='This scenario format is not supported. The previous settings remain.';return false;
+   writeLocation();$('share-status').textContent='This scenario format is not supported. The previous settings remain.';return false;
   }finally{hydrating=false;}
  }
- for(const button of levelButtons)button.addEventListener('click',()=>{
-  const primary=button.dataset.level==='2'&&apparatus;
-  if(primary)apparatus.value='centrifuge';
-  if(!primary||level!=='2')enter(button.dataset.level as ExperienceLevel);
-  if(primary)apparatus.dispatchEvent(new (view?.Event??Event)('change'));
-  if(advanced){advanced.open=false;if(advanced.contains?.(button))advanced.querySelector('summary')!.focus();}
- });
  apparatus?.addEventListener('change',()=>{
   if(!hydrating&&level!=='2')enter('2');else refresh(false);
-  if(!hydrating&&advanced?.open){advanced.open=false;advanced.querySelector('summary')!.focus();}
+  if(!hydrating)writeLocation();
  });
- reactor?.addEventListener('click',()=>{if(apparatus){apparatus.value='source';apparatus.dispatchEvent(new (view?.Event??Event)('change'));}});
- advanced?.addEventListener('keydown',event=>{
-  if(event.key==='Escape'&&advanced.open){event.preventDefault();advanced.open=false;advanced.querySelector('summary')!.focus();}
- });
- view?.addEventListener('resize',revealActiveLevel);
  $('play-mass-b').addEventListener('input',()=>{
   $('mass-b').value=$('play-mass-b').value;$('mass-b').dispatchEvent(new Event('input'));
  });
@@ -142,7 +134,9 @@ export function setupExperience({selectMode,invalidate,showView,showResearch,onL
   node.addEventListener(node.tagName==='SELECT'||node.type==='checkbox'?'change':'input',sync);
  }
  enter(shared.scenario?.level??initial.level);
+ const machine=requestedMachine;
+ if(!shared.scenario&&(machine==='source'||machine==='blanket'))chooseMachine(machine);
  if(shared.scenario)restore(shared.scenario);
  if(shared.invalid||initial.invalid)$('share-status').textContent='This experiment link is not supported. The default settings are loaded.';
- return {refresh,sync,capture,restore,reset,dispose(){view?.removeEventListener('resize',revealActiveLevel);cancelDeferred();},get level(){return level;}};
+ return {refresh,sync,capture,restore,reset,dispose(){cancelDeferred();},get level(){return level;}};
 }

@@ -18,9 +18,10 @@ test('every reader has ordinary contents links and omits repetitive learning sca
    assert.equal(contents.querySelector('a span')?.textContent,'01',`${name}: contents needs numbered landmarks`);
   }
   for(const link of doc.querySelectorAll<HTMLAnchorElement>('.guide-contents a'))assert.ok(doc.getElementById(link.hash.slice(1)),`${name}: ${link.hash}`);
-  const before=[...doc.querySelectorAll<HTMLDetailsElement>('details')].map(detail=>detail.open);
+  const before=new Map([...doc.querySelectorAll<HTMLDetailsElement>('details')].map(detail=>[detail,detail.open]));
   setupGuideReader(dom.window);
-  assert.deepEqual([...doc.querySelectorAll<HTMLDetailsElement>('details')].map(detail=>detail.open),before,'enhancement preserves native disclosure defaults');
+  for(const [detail,open] of before)assert.equal(detail.open,open,'enhancement preserves existing disclosure defaults');
+  for(const detail of doc.querySelectorAll<HTMLDetailsElement>('details'))if(!before.has(detail))assert.equal(detail.open,false,'new practice explanations start closed');
   for(const step of doc.querySelectorAll('.walkthrough-step')){
    assert.ok(step.querySelector('[data-guide-action]'));
    assert.equal(step.querySelector<HTMLDetailsElement>('[data-learning-explanation]')!.open,false);

@@ -6,6 +6,8 @@ import {DEFAULT_FUEL_CENTRIFUGE} from '../src/fuel-centrifuge.js';
 // dispatch rather than mocking the numerical reply or the worker-client adapter.
 const messages:any[]=[];
 const surface={onmessage:null as null|((event:{data:unknown})=>void),postMessage:(value:any)=>messages.push(value)};
+// Worker globals inherit the standard constructors used by the module loader.
+Object.setPrototypeOf(surface,globalThis);
 (globalThis as unknown as {self:typeof surface}).self=surface;
 await import('../src/worker.js');
 beforeEach(()=>{messages.length=0;});

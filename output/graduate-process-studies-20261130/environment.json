@@ -1,0 +1,11 @@
+{
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "python": "Python 3.14.10",
+  "node": "v26.13.1",
+  "physicalQualified": false,
+  "appIntegrationAllowed": false,
+  "preservedDefaults": {
+    "coupled": "c8de4105c6274efb4024aef9fd4ce74857fdf8b558c22deb3de470de3321d2e4",
+    "thermal": "ca63e21a3b807ecdf18dc04a4116076d8703885b133343c0c5564d57a5ae49b6"
+  }
+}

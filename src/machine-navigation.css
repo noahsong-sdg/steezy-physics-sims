@@ -1,0 +1,7 @@
+nav[aria-label="Select a machine"]{display:flex;align-items:center;min-width:0;gap:1rem}
+nav[aria-label="Select a machine"] label{display:flex;align-items:center;gap:.6rem;font:400 .8rem 'Commissioner',sans-serif;color:#bdc0c5;min-width:0}
+.machine-selector{font:inherit;color:#eeeee7;background:#17191b;border:1px solid #484a4d;border-radius:3px;min-height:44px;max-width:100%;padding:.5rem 2rem .5rem .7rem}
+.machine-selector:focus-visible{outline:2px solid #efbd73;outline-offset:3px}
+@media(max-width:600px){nav[aria-label="Select a machine"]{width:100%}.machine-selector{flex:1;min-width:0}nav[aria-label="Select a machine"] label{width:100%}}
+
+.study-header{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding:1rem max(1rem,4vw)}.study-header>a:last-child{margin-left:auto}.study-header a{color:inherit}.study-header nav{flex:1}

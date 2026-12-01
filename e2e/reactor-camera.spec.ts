@@ -5,7 +5,7 @@ import {test,expect} from '@playwright/test';
 test('reactor recalculation preserves a user-framed hardware view',async({page},info)=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  await page.goto('/?level=2');
- await page.getByRole('button',{name:'Reactor',exact:true}).click();
+ await page.getByRole('combobox',{name:'Select a machine',exact:true}).selectOption('source');
  const reactor=page.locator('#fusion-apparatus'),canvas=reactor.locator('canvas');
  await expect(canvas).toBeVisible({timeout:30_000});
  await page.getByRole('button',{name:'Target',exact:true}).click();

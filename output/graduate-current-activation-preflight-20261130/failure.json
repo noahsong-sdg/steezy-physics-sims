@@ -1,0 +1,6 @@
+{
+  "status": "PREFLIGHT_FAILURE",
+  "transportStarted": false,
+  "error": "ImportError: combined_delivered imported scripts/salamander/thermal.py after the SALAMANDER import path was selected.",
+  "sourceSHA256": "44eee8b1c9712ade76828f9e4af814b6dccc69ee8c6c1e529c037abcde25912e"
+}
