@@ -8,7 +8,8 @@ export function mountSelectMenu(select:HTMLSelectElement){
  if(mounted.has(select)||select.multiple)return;
  mounted.add(select);
  const doc=select.ownerDocument,view=doc.defaultView!,id=`select-menu-${++count}`;
- const label=select.labels?.[0]?.cloneNode(true) as HTMLElement|undefined;
+ const labels=[...select.labels??[]];
+ const label=labels[0]?.cloneNode(true) as HTMLElement|undefined;
  label?.querySelectorAll('select').forEach(node=>node.remove());
  const name=select.getAttribute('aria-label')??label?.textContent?.trim()??'';
  const menu=doc.createElement('span'),button=doc.createElement('button'),value=doc.createElement('span'),list=doc.createElement('span');
@@ -76,6 +77,11 @@ export function mountSelectMenu(select:HTMLSelectElement){
   Object.defineProperty(select,key,{configurable:true,get(){return native.get!.call(select) as unknown;},set(next:unknown){native.set!.call(select,next);show();}});
  }
  select.addEventListener('change',show);select.addEventListener('focus',()=>button.focus());
+ // A label must not activate the hidden select's native popup.
+ for(const label of labels)label.addEventListener('click',event=>{
+  if(menu.contains(event.target as Node))return;
+  event.preventDefault();button.focus();
+ });
  const changes=new view.MutationObserver(build);changes.observe(select,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['disabled','hidden']});
  // Keep focus on the button while the pointer uses the list.
  list.addEventListener('mousedown',event=>event.preventDefault());

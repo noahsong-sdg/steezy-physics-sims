@@ -33,6 +33,11 @@ A styled combobox adds pointer, touch, keyboard, and focus behavior.
 Captions combine the model description with its scale limits.
 Keeping the native value contract preserves existing lesson and machine-selection code.
 The added browser checks cover selection, keyboard cancellation, labels, dynamic values, and subject navigation.
+The first CI browser run exposed native popup activation through the original label.
+The hidden select could consume Space even while the visible button had DOM focus.
+Label clicks now prevent native activation and focus the visible control.
+Clicks inside the replacement menu keep their own behavior. Tests cover separate and wrapping labels.
+This keeps the original value contract and avoids competing native/custom popup states.
 Screen-reader behavior still requires assistive-technology review; browser assertions alone do not prove it.
 
 ### Development snapshot
