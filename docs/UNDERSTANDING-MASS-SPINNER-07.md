@@ -1063,6 +1063,97 @@ Initial tritium activity and other product paths can change the account.
 The response study retains separate rates and conservative errors for each material and seed.
 Use their absolute energy significance to select the next investigation.
 
+<a id="current-target-inventory"></a>
+## Follow the current target from irradiation to delayed heat
+
+Read the [current-target report](reviews/graduate-current-inventory-20261130/README.md).
+It follows both backing materials through neutron reactions, material inventories, decay emission, photon transport, and conditional temperature response.
+The new source and inventory controls pass their declared numerical gates.
+This does not establish complete activation coverage or measured device agreement.
+
+Start with the actual material volume. For isotope i in region k, number density ni gives initial atoms Ni,k:
+
+```math-static
+V_k=\pi(r_{k,1}^2-r_{k,0}^2)(z_{k,1}-z_{k,0}),\qquad N_{i,k}(0)=n_iV_k.
+```
+
+Use centimetres with number densities in atoms/cm³. Multiply atom/(barn cm) by 1e24 before using this equation.
+The target contains tritium outside the beam footprint. This material emits decay energy before neutron irradiation begins.
+Fusion consumption applies only where the beam reaches the film.
+Scaling an old beam-volume inventory cannot recover this spatial distinction.
+
+The full inventory equation couples decay and neutron reactions:
+
+```math-static
+\frac{d\mathbf N_k}{dt}=\mathbf A_k\mathbf N_k,\qquad
+P_{\rm emitted}(t)=\sum_{k,i}\lambda_iN_{i,k}(t)\overline E_{i,\rm recoverable}.
+```
+
+The matrix A contains losses and daughter production. It changes when the neutron source stops.
+Recoverable energy excludes neutrino energy. Emitted charged and photon energies require separate deposition accounts.
+The initial intrinsic emission is about 25.02 microW for this target.
+At 15 seconds, nominal total emission is about 25.84 microW with copper and 25.21 microW with steel.
+These figures apply to the retained source, materials, ten-second irradiation, and five-second cooling interval.
+
+For a unit-normalized photon simulation, let Sgamma be the physical photon rate.
+If h is target energy deposition per source photon in eV, convert the tally to watts once:
+
+```math-static
+P_{\gamma,\rm target}=S_\gamma\langle h\rangle\,(1.602176634\times10^{-19}),\qquad
+P_{\gamma,\rm emitted}=P_{\gamma,\rm assembly}+P_{\gamma,\rm escaped}.
+```
+
+The energy balance uses whole-assembly deposition. Target deposition alone misses energy absorbed by other components.
+At 15 seconds, nominal target photon deposition is about 19.7 nW with copper and 4.55 nW with steel.
+Separate charged emission is about 25 microW. It is not automatically deposited target heat.
+The temperature study tests local uniform deposition and a concentrated film hypothesis.
+Neither hypothesis establishes an arbitrary microscopic hot-spot bound.
+
+Predict first: the copper case emits about 359.6 nW in photons but deposits about 19.7 nW in the target.
+Must the rest escape the assembly?
+
+<details>
+<summary>Check the current-target photon answer</summary>
+
+No. Other assembly components can absorb the photons.
+The nominal fine run deposits about 316.7 nW in the whole assembly and releases about 42.8 nW through its boundary.
+The target contribution is part of the assembly total. Do not add it again.
+Use the Monte Carlo errors when you check the remaining energy-balance difference.
+
+</details>
+
+Calculate first: an assumed source emits one million photons per second, each with mean energy 1 MeV.
+The assembly absorbs one quarter of the photon energy. Calculate deposited power.
+
+<details>
+<summary>Check the photon-power calculation</summary>
+
+Multiply 1e6 photons/s by 1e6 eV/photon, the joule conversion, and 0.25.
+The result is 4.0054e-8 W, or about 40.05 nW.
+This is a unit exercise, not the target source rate or a measured result.
+
+</details>
+
+Investigate the controls before accepting an operating conclusion:
+
+1. Compare the two neutron seeds and angular proposals. Keep source physics separate from sampling rules.
+2. Compare the two generated-product energy grids. Explain why agreement does not remove every within-group approximation.
+3. Compare nominal and residual-branch emission. Identify which part of the wider steel check needed Fe53_m1 data.
+4. Compare all three temperature resolutions for both heat-capacity hypotheses. Use the full time history, not only its final value.
+5. State which physical evidence could change the conclusion despite numerical convergence.
+
+<details>
+<summary>Check the current-target assessment criteria</summary>
+
+A complete answer distinguishes numerical precision, data selection, product-path support, deposited energy, and physical validation.
+It explains why the steel unsupported-path bound of 8.81e-10 passes a 1e-9 criterion but leaves little margin.
+It does not treat five-standard-error rate allowances as a simultaneous confidence interval.
+It identifies same-isotope inelastic-isomer production, charged ranges, and measured target properties as unresolved limits.
+It restricts temperature superposition to the same fixed thermal operator.
+Support each conclusion with a result, equation, or published source from the report.
+
+</details>
+
 Complete the target task in the [independent study submission](requirements/studies/MARATHON-SUBMISSION.md).
 Keep predictions, calculations, revised interpretation, and reviewer feedback as separate records.
 No actual learner assessment or independent human review has yet occurred.

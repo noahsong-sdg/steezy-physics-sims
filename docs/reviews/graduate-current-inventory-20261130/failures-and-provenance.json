@@ -1,0 +1,94 @@
+{
+  "qualified": false,
+  "sourceSnapshots": [
+    {
+      "receipt": "/Users/noahs/Developer/mass-spinner/output/current-decay-copper-s808-e2-t10-p2500-20261130/input.json",
+      "sha256": "8640aae4ba27b2a9221d817358e829a1d95c37a0793d63695c897803f4e5a549",
+      "sourceSnapshot": "/Users/noahs/Developer/mass-spinner/output/current-decay-controls-20261130/source-v1.py",
+      "sourceMatches": true,
+      "protocolSnapshot": "/Users/noahs/Developer/mass-spinner/output/current-decay-controls-20261130/protocol-v1.md",
+      "protocolMatches": true
+    },
+    {
+      "receipt": "/Users/noahs/Developer/mass-spinner/output/current-decay-copper-s808-e2-t10-p2500-v2-20261130/input.json",
+      "sha256": "4acd28c161cffef061fa29a9a24ff0ecd92b002f19824b615532ae3b7d139944",
+      "sourceSnapshot": "/Users/noahs/Developer/mass-spinner/output/current-decay-controls-20261130/source-v2.py",
+      "sourceMatches": true,
+      "protocolSnapshot": "/Users/noahs/Developer/mass-spinner/output/current-decay-controls-20261130/protocol-v1.md",
+      "protocolMatches": true
+    }
+  ],
+  "failures": [
+    {
+      "stage": "inventory branch pilot",
+      "log": "/tmp/current-inventory-history-pilot.log",
+      "sha256": "63c67aec2786c30ad8d2706dc710f834ddafa5429ae68d0d20cdc4386ddb4a0a",
+      "reason": "Wrong envelope multiplicity; rejected source preserved in the pilot folder."
+    },
+    {
+      "stage": "steel carbon archive mismatch",
+      "log": "/tmp/current-inventory-history-stainless316-s707.log",
+      "sha256": "5123ee9bc67d31c16a19180ca1a9251f0ad47e804a2848720b5bafaf26f3abcd",
+      "reason": "Separate isotope yields were absent from the natural-carbon archive."
+    },
+    {
+      "stage": "photon receipt serialization",
+      "log": "/tmp/current-decay-pilot.log",
+      "sha256": "1e28b551a8fe6e55407ae26cfe32dfafe5249b96ccc5d9af65a3336ea2b67ae4",
+      "reason": "Native run finished; NumPy Boolean prevented result serialization."
+    },
+    {
+      "stage": "premature photon campaign",
+      "log": "/tmp/current-decay-controls.log",
+      "sha256": "4fe9a21b245c754845a2740a2260cc0935815539a7037947f1c5511a1ff23113",
+      "reason": "Campaign started before all declared inventory receipts existed. Add complete-input preflight."
+    },
+    {
+      "stage": "thermal import collision",
+      "log": "/tmp/current-delay-thermal.log",
+      "sha256": "e6405224c56bd796ef3ba984e117fde15f6bdaba0423e392b081812b0abe78e9",
+      "reason": "Legacy thermal module shadowed the two-dimensional solver."
+    },
+    {
+      "stage": "carbon test energy selection",
+      "log": "/tmp/current-inventory-carbon-tests.log",
+      "sha256": "1fa1e29721522688fb8e941c33f71b106e096ba0b5db48379c1b6b0c543c32d6",
+      "reason": "Test expected positive MT5 below its evaluated threshold. Test threshold and above-threshold cases separately."
+    },
+    {
+      "stage": "mixed-process test imports",
+      "log": "/tmp/current-study-tests.log",
+      "sha256": "ff2e979272975401274d3c0e55556dccc7ce2d18e731bd9b3cf6901b15eb479c",
+      "reason": "Use isolated command processes for legacy module-path tests."
+    }
+  ],
+  "rejectedSteelBranchInventories": [
+    "/Users/noahs/Developer/mass-spinner/output/current-inventory-history-stainless316-s707-v2-20261130/receipt.json",
+    "/Users/noahs/Developer/mass-spinner/output/current-inventory-history-stainless316-s808-v2-20261130/receipt.json"
+  ],
+  "dataExtension": {
+    "requestSHA256": "07fe29bba2fa8583c0d58945bffc3b4ce574231bdca1b2c59954dc3100d2f5f9",
+    "codeSHA256": "4d7f73e2da0625430468e0a728da55b81657c6688a07c1dc7b70d213993c25a0",
+    "results": [
+      {
+        "nuclide": "Fe53_m1",
+        "status": "processed",
+        "url": "https://tendl.imperial.ac.uk/tendl_2025/neutron_files/Fe/Fe053m/lib/endf/n-Fe053m.tendl",
+        "rawSHA256": "7d3a58320465837055b854a5a61860584f9b0bc8bd2f8d264a659a1ef2aa095b",
+        "sha256": "1592288d071592b2edc331b7d82267ecf0bfa9b5a2d4e1d8421a24920a6e1346",
+        "workDirectory": "/Users/noahs/Developer/fusion-framework-benchmark/activation-data/njoy-products/Fe53_m1-vt426y0d"
+      },
+      {
+        "nuclide": "W180_m1",
+        "status": "failed",
+        "error": "HTTP Error 404: Not Found"
+      },
+      {
+        "nuclide": "W186_m1",
+        "status": "failed",
+        "error": "HTTP Error 404: Not Found"
+      }
+    ],
+    "receiptSHA256": "09c1a882ae960baa90e80cbe1a083c3150a8a08982ee5cda954a61de98021da1"
+  }
+}

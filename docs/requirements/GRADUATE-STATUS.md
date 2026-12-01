@@ -422,3 +422,20 @@ The absolute budget keeps reaction counts separate from actual delayed heating.
 Tutorial 7 and the submission add derivation, prediction, and interpretation tasks.
 Complete products, daughter paths, intrinsic activity, delayed deposition, physical validation, and actual human assessment remain open.
 Physical qualification and live app admission remain false.
+
+## Current-target inventory and delayed response, 30 November 2026
+
+The [current-target study](../reviews/graduate-current-inventory-20261130/README.md) now follows both backings through inventory, emission, and deposition.
+Four independent-proposal neutron cases pass all local precision gates and ten compatibility comparisons.
+Native isotope reactions replace initial-material group folds. Generated-product rates retain two energy-grid controls.
+The current inventory includes intrinsic tritium, spatial fusion consumption, depletion, and daughter production.
+A separate Fe53_m1 evaluation resolves the identified residual-branch coverage failure in steel.
+The largest retained conditional unsupported-path bound is 8.81e-10, below the declared 1e-9 criterion.
+Ten photon runs pass energy balance and six compatibility comparisons.
+Twenty-four thermal solves test both backings, both film capacities, two deposition hypotheses, and three resolutions.
+All eight full-history thermal refinements pass the 0.005 K limit.
+The largest conditional delayed increment is about 1.24e-5 K.
+Tutorial 7 adds the inventory derivation, energy account, prediction, calculation, and assessment criteria.
+Same-isotope inelastic-isomer completeness, charged ranges, independent activation validation, measured properties, and human assessment remain open.
+These results apply to the retained ten-second irradiation and five-second cooling history.
+Physical qualification and live app admission remain false.
