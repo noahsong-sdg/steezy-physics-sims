@@ -10,7 +10,7 @@ import {mkdtemp,mkdir,writeFile,readFile,rm} from 'node:fs/promises';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {createHash} from 'node:crypto';
-import {downloadReleaseFile,inspectReleaseRedirect} from '../scripts/release-download.ts';
+import {downloadReleaseFile,inspectReleaseRedirect,RELEASE_ORIGIN} from '../scripts/release-download.ts';
 import {sealRelease} from '../scripts/release-manifest.ts';
 import {bootstrapRelease} from '../scripts/bootstrap-release.ts';
 import {verifyDeployedRelease} from '../scripts/verify-deployed-release.ts';
@@ -67,4 +67,12 @@ test('release transport handles redirects, deployment controls and proxy CONNECT
  const proxyAddress=proxy.address();if(!proxyAddress||typeof proxyAddress==='string')throw new Error('Missing proxy fixture port');
  process.env.https_proxy=`http://127.0.0.1:${proxyAddress.port}`;process.env.NO_PROXY='';process.env.no_proxy='';
  assert.deepEqual(await inspect('/old'),{status:301,location:'/guide#current'});assert.equal(proxyCalls,1);
+});
+
+test('release tooling and deployment checks use the configured Worker address',async()=>{
+ const config=JSON.parse(await readFile('wrangler.jsonc','utf8'));
+ assert.equal(RELEASE_ORIGIN,`https://${config.name}.fieldwork-plasma-lab.workers.dev/`);
+ const workflow=await readFile('.github/workflows/deploy.yml','utf8');
+ assert.ok(workflow.includes(`${RELEASE_ORIGIN}release-manifest.json`));
+ assert.ok(workflow.includes(`PLAYWRIGHT_BASE_URL: ${RELEASE_ORIGIN.slice(0,-1)}`));
 });

@@ -1,5 +1,7 @@
 # Release deployment
 
+The primary free address is https://atom-planetarium.fieldwork-plasma-lab.workers.dev/. The old fieldwork-plasma-lab Worker remains available for existing links. The new Worker serves the same qualified site artifact.
+
 The workflow uses repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Local Wrangler OAuth does not give credentials to Actions.
 
 Use **Deploy verified artifact** from the trusted revision of `deploy.yml` for this deployment. Select a **Verify** run with `conclusion: success`. The workflow publishes its site without another build. The manifest shows file hashes. Its source revision and lockfile must agree with the selected run.
