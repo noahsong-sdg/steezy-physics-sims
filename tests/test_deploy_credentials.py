@@ -12,7 +12,7 @@ class DeployCredentialGuard(unittest.TestCase):
         workflow = (Path(__file__).resolve().parents[1] / '.github/workflows/deploy.yml').read_text()
         step = workflow.split('      - name: Deploy admitted artifact with project-pinned Wrangler\n', 1)[1].split('\n      - ', 1)[0]
         commands = textwrap.dedent(step.split('        run: |\n', 1)[1]).strip().splitlines()
-        vendor = [line for line in commands if line.startswith('docker run ') and line.endswith('node_modules/.bin/wrangler deploy')]
+        vendor = [line for line in commands if line.startswith('docker run ') and line.endswith('node_modules/.bin/wrangler pages deploy release --project-name atom-planetarium --branch main --force')]
         if len(vendor) != 1:
             raise AssertionError('Expected exactly one isolated Wrangler deployment command')
         cls.guard = '\n'.join('printf deployment-reached' if line == vendor[0] else line for line in commands)
