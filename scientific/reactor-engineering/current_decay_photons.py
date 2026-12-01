@@ -118,7 +118,7 @@ def summarize(folder,meta):
 def run(history,level,time_s,particles,seed,folder):
     folder=Path(folder).resolve();meta=prepare(history,level,time_s,particles,seed,folder)
     env=dict(os.environ,OPENMC_CROSS_SECTIONS=str(XS),OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',
-        FI_PROVIDER='tcp;ofi_rxm',FI_TCP_IFACE='en0')
+        FI_PROVIDER=os.environ.get('FI_PROVIDER','tcp;ofi_rxm'),FI_TCP_IFACE=os.environ.get('FI_TCP_IFACE','en0'))
     with (folder/'native.log').open('w') as stream:
         subprocess.run([str(STACK/'cardinal/install/bin/openmc')],cwd=folder,env=env,stdout=stream,stderr=subprocess.STDOUT,check=True)
     summarize(folder,meta)

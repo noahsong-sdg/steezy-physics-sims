@@ -2,13 +2,14 @@
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 import subprocess
 
 ROOT=Path(__file__).resolve().parents[2]
 OUT=ROOT/'output/graduate-sparta-cylinder-20261130'
-SOURCE=Path('/Users/noahs/Developer/sparta')
-EXE=SOURCE/'build-native/src/spa_serial'
+SOURCE=Path(os.environ.get('SPARTA_ROOT', '/Users/noahs/Developer/sparta'))
+EXE=Path(os.environ.get('SPARTA_EXE', str(SOURCE/'build-native/src/spa_serial')))
 
 def main():
     mass=7*1.66053906660e-27;k=1.380649e-23;t=500.;radius=.12;length=.8

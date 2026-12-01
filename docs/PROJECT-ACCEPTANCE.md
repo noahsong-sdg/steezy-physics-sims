@@ -16,7 +16,7 @@ The machine-readable scope registry is `web-assets/marathon-reference/model-scop
 
 ## Open physical requirements
 
-Deep steel detector precision, the matched-data OKTAVIAN discrepancy, activation completeness, real support/failure qualification, source/material measurements, centrifuge validation and independent human review remain open. Corrected delivered-beam target cases also fail the existing temperature convergence gate. No new full-assembly or delayed result may enter the app on the strength of passing software tests.
+Deep steel detector precision, the matched-data OKTAVIAN discrepancy, activation completeness, real support/failure qualification, source/material measurements, centrifuge validation and independent human review remain open. Delivered-beam target numerical temperature refinement passed in `output/graduate-target-refinement-20261129/campaign.json` (`numericalTemperatureChecksPassed: true`, worst `<0.03 K`), though the frozen `0.01 m²` / `2e6 J/(m³·K)` film baseline remains a numerical check only (24.14× Dulong–Petit vs pure Li7-T at `1e27 m⁻³`). No new full-assembly or delayed result may enter the app on the strength of passing software tests.
 
 Keep numerical error, Monte Carlo sampling, nuclear-data uncertainty, assumed engineering ranges and model discrepancy separate. Assumed ranges are sensitivity studies, not measured probability distributions. Do not rank unconverged cases.
 

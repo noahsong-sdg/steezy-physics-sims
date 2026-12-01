@@ -66,6 +66,13 @@ def estimate(energy, profiles, lengths, timestep_fs):
                          'conductivity_W_per_mK': flux * CONVERSION / abs(slope) if abs(slope) > 1e-12 else None})
     values = [b['conductivity_W_per_mK'] for b in branches]
     k = float(np.mean(values)) if all(v is not None for v in values) else None
+    # Exact parallel-path harmonic-gradient average (P_tot = A * (k0 |g0| + k1 |g1|)):
+    # when a single-branch defect breaks z -> -z symmetry, J_0 != J_1 and the naive P/(2A) per-branch
+    # average over-weights the flatter pristine branch.
+    abs_slopes = [abs(b['slope_K_per_A']) for b in branches]
+    slope_sum = sum(abs_slopes)
+    k_parallel = float(2.0 * flux * CONVERSION / slope_sum) if slope_sum > 1e-12 else None
+    branch_asymmetry = float(abs(abs_slopes[0] - abs_slopes[1]) / (0.5 * slope_sum)) if slope_sum > 1e-12 else None
     conserved_slope, _ = line_fit(t, energy[:, 8])
     return {'hot_reservoir_slope_eV_per_ps': hot, 'cold_reservoir_slope_eV_per_ps': cold,
             'power_imbalance_fraction': abs(abs(hot) - abs(cold)) / power if power > 0 else None,
@@ -74,7 +81,11 @@ def estimate(energy, profiles, lengths, timestep_fs):
             'mean_cold_reservoir_temperature_K': cold_temperature,
             'measured_reservoir_difference_K': bath_difference,
             'reservoir_conductance_W_per_m2K': conductance,
-            'conductivity_W_per_mK': k, 'conserved_energy_slope_eV_per_ps': conserved_slope,
+            'conductivity_W_per_mK': k,
+            'parallel_conductivity_W_per_mK': k_parallel,
+            'branch_slope_asymmetry_fraction': branch_asymmetry,
+            'branch_symmetry_warning': bool(branch_asymmetry is not None and branch_asymmetry > 0.15),
+            'conserved_energy_slope_eV_per_ps': conserved_slope,
             'mean_profile': mean_profile.tolist()}
 
 

@@ -1,13 +1,15 @@
 """Run independent seeds and source, mapping, and tally refinements offline."""
 import csv
 import json
+import os
 from pathlib import Path
 import statistics
 import subprocess
 from beam_target import model, run, results
 
 ROOT = Path(__file__).resolve().parents[2]
-OUTPUT = Path('/Users/noahs/Developer/fusion-framework-benchmark/beam-target-convergence')
+_BENCH = Path(os.environ.get('FUSION_BENCHMARK_DIR', '/Users/noahs/Developer/fusion-framework-benchmark'))
+OUTPUT = Path(os.environ.get('BEAM_TARGET_CONVERGENCE_OUTPUT', str(_BENCH / 'beam-target-convergence')))
 SEEDS = [101, 202, 303]
 
 
