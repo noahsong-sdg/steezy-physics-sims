@@ -1,15 +1,21 @@
-Astra made this simulator for education about plasma mass separation. I read Marathon Fusion papers and [this tutorial](https://w3.pppl.gov/~fisch/fischpapers/2018/Zweben_PMF_POP18.pdf).
+# Atom planetarium
 
-[Open the simulator](https://fieldwork-plasma-lab.fieldwork-plasma-lab.workers.dev)
+Interactive physics models, engineering tutorials, and reproducible scientific studies.
 
-Project status:
+[Open the site](https://atom-planetarium.pages.dev/) · [Documentation](https://atom-planetarium.pages.dev/learn) · [Antares](https://atom-planetarium.pages.dev/antares)
 
-- [Experimental accuracy](docs/LIVE-MODEL-QUALIFICATION.md)
-- [Thermal refinement](docs/LOCAL-THERMAL-REFINEMENT-V69.md)
-- [Optical diagnostic research](docs/DIAGNOSTIC-V71.md).
+## Start here
 
-Project guides:
+- [Project map](docs/PROJECT-MAP.md): directories, entry points, and retained evidence.
+- [Development](docs/DEVELOPMENT.md): isolated setup and required checks.
+- [Deployment](docs/DEPLOYMENT.md): qualified artifacts, publication, and rollback.
+- [Antares status](docs/ANTARES-STATUS.md): scientific scope and historical results.
+- [Accelerator graduate upgrade](docs/reviews/ANTARES-ACCELERATOR-GRADUATE-PLAN-20261201.md): current gaps and acceptance gates.
+- [3D rendering style guidelines](docs/design/3D-RENDERING-STYLE-GUIDELINES.md).
 
-- [3D Rendering Style Guidelines](docs/design/3D-RENDERING-STYLE-GUIDELINES.md)
-- [Learning and Engineering Audit](docs/reviews/LEARNING-ENGINEERING-AUDIT-20261129.md)
-- [Learning and Engineering Implementation](docs/reviews/LEARNING-ENGINEERING-IMPLEMENTATION-20261129.md)
+## Scientific scope
+
+The models have different levels of qualification. Read each study's assumptions and evidence before interpreting its output.
+The Antares pages extrapolate from public information. They do not reproduce the company's design.
+
+The original plasma-separation simulator drew on Marathon Fusion work and the [Zweben et al. review](https://w3.pppl.gov/~fisch/fischpapers/2018/Zweben_PMF_POP18.pdf).

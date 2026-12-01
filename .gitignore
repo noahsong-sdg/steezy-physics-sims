@@ -1,4 +1,4 @@
-node_modules/
+node_modules
 .tools/
 release/
 release-before-*/
@@ -25,3 +25,7 @@ __pycache__/
 playwright-report/
 test-results/
 .science-venv/
+
+# Local generated release evidence. Keep scientific records under version control.
+/output/
+/deployed-manifest.json
