@@ -84,5 +84,59 @@ class AnalysisTest(unittest.TestCase):
             macroscopic(material, library, np.array([1., 2.]), {})
 
 
+class AngularTest(unittest.TestCase):
+    def test_weighted_source_preserves_isotropic_moments_and_original_strengths(self):
+        from stratified_activation_spectra import stratify, EDGES
+        sources = [openmc.IndependentSource(space=openmc.stats.Point(), angle=openmc.stats.Isotropic(), strength=p)
+            for p in (.3, .7)]
+        strata = stratify(sources)
+        physical = np.array([s.strength for s in strata])
+        q = 1/len(strata)
+        weights = physical/q
+        self.assertAlmostEqual(np.sum(q*weights), 1.)
+        np.testing.assert_allclose(physical.reshape(2, -1).sum(axis=1), [.3, .7])
+        first = (EDGES[:-1]+EDGES[1:])/2
+        second = (EDGES[:-1]**2+EDGES[:-1]*EDGES[1:]+EDGES[1:]**2)/3
+        self.assertAlmostEqual(np.sum(physical*np.tile(first, 2)), 0.)
+        self.assertAlmostEqual(np.sum(physical*np.tile(second, 2)), 1/3)
+        for index, source in enumerate(sources):
+            self.assertIs(strata[index*12].space, source.space)
+            self.assertIs(strata[index*12].energy, source.energy)
+
+    def test_nonisotropic_source_cannot_enter_isotropic_control(self):
+        from stratified_activation_spectra import stratify
+        with self.assertRaisesRegex(ValueError, 'isotropic source'):
+            stratify([openmc.IndependentSource(angle=openmc.stats.Monodirectional())])
+
+
+class WeightedAuditTest(unittest.TestCase):
+    def settings(self):
+        from stratified_activation_spectra import stratify
+        parent = openmc.Settings()
+        parent.source = [openmc.IndependentSource(space=openmc.stats.Point(), angle=openmc.stats.Isotropic())]
+        changed = openmc.Settings()
+        changed.source = stratify(parent.source)
+        changed.uniform_source_sampling = True
+        return changed, parent
+
+    def test_independent_source_audit(self):
+        from audit_stratified_activation import source_check
+        from stratified_activation_spectra import EDGES
+        settings, parent = self.settings()
+        np.testing.assert_allclose(source_check(settings, parent, EDGES), [1., 0., 1/3], atol=1e-14)
+
+    def test_old_unweighted_or_changed_source_is_rejected(self):
+        from audit_stratified_activation import source_check
+        from stratified_activation_spectra import EDGES
+        settings, parent = self.settings()
+        settings.uniform_source_sampling = False
+        with self.assertRaisesRegex(ValueError, 'weighted uniform'):
+            source_check(settings, parent, EDGES)
+        settings.uniform_source_sampling = True
+        settings.source[0].strength *= 2
+        with self.assertRaisesRegex(ValueError, 'physical stratum strength'):
+            source_check(settings, parent, EDGES)
+
+
 if __name__ == '__main__':
     unittest.main()
