@@ -1,14 +1,43 @@
+import {mountMachineNavigation} from './machine-navigation.js';
 import {setupViewsDiagram} from './guide-views.js';
 import {setupSampleDiagram} from './guide-sample.js';
 import {setupForceDiagram} from './guide-force.js';
 import {setupDensityScan} from './guide-density.js';
 import {setupEquationPlots} from './equation-dialog.js';
 import {setupPlantGuide} from './guide-plant.js';
+import {mountProjectPractice} from './project-learning.js';
 /** Links in the separate reader work without this script. Embedded readers use application actions. */
 export function setupGuideReader(win:Pick<Window,'document'|'parent'|'opener'|'location'|'matchMedia'|'addEventListener'|'open'>=window){
  const doc=win.document,embedded=win.parent!==win;doc.body.classList.toggle('embedded',embedded);
+ if(!embedded){
+  const header=doc.querySelector('header');
+  if(header){
+   header.classList.add('study-header');
+   const brand=doc.createElement('a'),navigation=doc.createElement('nav'),reading=doc.createElement('a');
+   brand.href='/';brand.textContent='Mass Spinner';navigation.setAttribute('aria-label','Select a machine');
+   reading.href='/learn.html';reading.textContent='Docs & tutorials';header.replaceChildren(brand,navigation,reading);
+   mountMachineNavigation(navigation,'');
+   const style=doc.createElement('link');style.rel='stylesheet';style.href='/machine-navigation.css';doc.head.append(style);
+  }
+ }
  setupEquationPlots(doc);
  setupPlantGuide(doc);
+ const deepToggle=doc.querySelector<HTMLButtonElement>('[data-deep-dive-toggle]');
+ if(deepToggle){
+  const setCoreOnly=(coreOnly:boolean)=>{
+   deepToggle.setAttribute('aria-pressed',String(coreOnly));
+   deepToggle.textContent=coreOnly?'Show graduate deep dives':'Core tutorial only';
+   for(const item of doc.querySelectorAll<HTMLElement>('[data-deep-dive-toc]'))item.classList.toggle('is-muted',coreOnly);
+   for(const heading of doc.querySelectorAll<HTMLElement>('main h2[data-deep-dive="true"]')){
+    const label=doc.querySelector<HTMLElement>(`[data-deep-dive-label="${heading.id}"]`);
+    if(label)label.hidden=coreOnly;
+    heading.hidden=coreOnly;
+    for(let node=heading.nextElementSibling as HTMLElement|null;node&&node.tagName!=='H2'&&!node.hasAttribute('data-deep-dive-label')&&node.id!=='practice';node=node.nextElementSibling as HTMLElement|null)node.hidden=coreOnly;
+   }
+  };
+  deepToggle.addEventListener('click',()=>setCoreOnly(deepToggle.getAttribute('aria-pressed')!=='true'));
+ }
+ const projectPractice=doc.getElementById('project-practice');if(projectPractice)mountProjectPractice(projectPractice);
  for(const figure of doc.querySelectorAll<HTMLElement>('[data-view-example]'))setupViewsDiagram(figure);
  const origin=win.location.origin,status=doc.getElementById('reader-status'),browser=doc.defaultView!;
  if(embedded)for(const link of doc.querySelectorAll<HTMLAnchorElement>('a[href]'))if(['http:','https:'].includes(link.protocol)&&link.origin!==origin){link.target='_blank';link.relList.add('noopener');}

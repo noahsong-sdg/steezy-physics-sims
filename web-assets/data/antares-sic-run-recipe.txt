@@ -1,0 +1,101 @@
+SiC transport: annotated 30 ps reproduction recipe
+
+Purpose
+Follow one complete calculation from preparation to an exported record.
+This finite-cell calculation does not establish bulk conductivity.
+The short measurement can fail local screens. Keep those failures.
+No new simulation was performed to write this recipe.
+
+Source baseline
+c7a2e421de292689d2fb5dc75ab045c64836011a
+Runner: scripts/antares/sic_transport.py
+Analysis: scripts/antares/analyze_transport.py
+Export: scripts/antares/export_transport.py
+Protocol: docs/ANTARES-TRANSPORT-PROTOCOL.md
+
+Environment
+Use Python 3.12 and scripts/antares/requirements.lock.
+The lock specifies LAMMPS 2025.7.22.4.0, MPICH 5.0.2, and NumPy 2.5.5.
+Use a separate environment with the required native runtime libraries.
+Do not replace a package silently if the pinned version is unavailable.
+Example environment creation from the repository root:
+
+python3.12 -m venv scientific/antares/.venv-reproduce
+scientific/antares/.venv-reproduce/bin/python -m pip install -r scripts/antares/requirements.lock
+
+Potential
+Use scientific/antares/sources/SiC_Erhart-Albe.tersoff.
+Source: https://raw.githubusercontent.com/lammps/lammps/stable/potentials/SiC_Erhart-Albe.tersoff
+Required SHA-256:
+f883a88f364bcdfce8733d91d6068b2920e9de05ddc99afb78fb914e0278df53
+The runner rejects a different hash. A source URL alone does not pin a file.
+The potential is not tracked in this repository. Download it and check its hash:
+
+mkdir -p scientific/antares/sources
+curl --fail --location https://raw.githubusercontent.com/lammps/lammps/stable/potentials/SiC_Erhart-Albe.tersoff --output scientific/antares/sources/SiC_Erhart-Albe.tersoff
+scientific/antares/.venv-reproduce/bin/python -c "import hashlib; from pathlib import Path; p = Path('scientific/antares/sources/SiC_Erhart-Albe.tersoff'); assert hashlib.sha256(p.read_bytes()).hexdigest() == 'f883a88f364bcdfce8733d91d6068b2920e9de05ddc99afb78fb914e0278df53', 'Potential hash mismatch: stop and inspect the source'; print('Potential hash verified')"
+Stop if the hash check fails. The upstream stable branch can change.
+
+Execute from the repository root. Use a new output directory:
+
+scientific/antares/.venv-reproduce/bin/python scripts/antares/sic_transport.py --potential scientific/antares/sources/SiC_Erhart-Albe.tersoff --output scientific/antares/runs/reproduce-30ps --transverse 3 --length 12 --seed 829173 --equilibration 160000 --relaxation 80000 --drive 200000 --measurement 400000
+
+Read the generated input.lmp before interpreting the result:
+1. units metal sets length in angstrom, energy in eV, and time in ps.
+2. boundary p p p connects opposite box faces.
+3. The diamond basis assigns silicon and carbon to a 3 x 3 x 12 cell.
+4. pair_style tersoff supplies classical forces. It does not run DFT.
+5. timestep 0.000075 ps equals 0.075 fs.
+6. minimize relaxes positions before thermal motion is assigned.
+7. NPT equilibration samples volume at 1500 K and zero target pressure.
+8. The runner uses the latter half's mean volume, then applies NVT relaxation.
+9. Separate Langevin reservoirs use targets of 1600 and 1400 K.
+10. fix nve integrates motion while the reservoirs modify forces.
+11. The 200000-step drive stage precedes measurement.
+12. The 400000-step measurement lasts 30 ps.
+13. energy.dat samples reservoir tallies and conserved energy.
+14. temperature.profile contains 24 spatial bins, sampled every 10000 steps.
+15. trajectory.lammpstrj records atom identity, position, and velocity.
+
+Analyze the completed record:
+
+scientific/antares/.venv-reproduce/bin/python scripts/antares/analyze_transport.py scientific/antares/runs/reproduce-30ps
+
+A nonzero exit status reports failed screens. Read analysis.json.
+Do not change the thresholds to obtain a pass.
+The export requires complete records and valid atom/bin identity, not every local screen:
+
+scientific/antares/.venv-reproduce/bin/python scripts/antares/export_transport.py scientific/antares/runs/reproduce-30ps scientific/antares/runs/reproduce-30ps/export.json
+
+Interpretation
+Reservoir-energy slopes give power; target temperatures do not prescribe power.
+The periodic box provides two heat paths, each with half the reservoir power.
+Each conductivity estimate uses its fitted interior gradient and the transverse area.
+Examine both branches, energy balance, blocks, and measurement halves.
+Compare source hashes and declared settings before comparing exported observables.
+Bitwise trajectory identity across different machines is not an acceptance requirement.
+A numerically repeatable result can still have finite-size or material-model error.
+
+Official method references
+https://docs.lammps.org/fix_nve.html
+https://docs.lammps.org/compute_temp.html
+https://docs.lammps.org/fix_langevin.html
+
+Graduate extension: timestep and matched block analysis
+The historical baseline above keeps its original commands and source identity.
+The current runner also accepts --timestep-fs, with the same 0.075 fs default.
+For a 0.0375 fs comparison, double every stage count to match physical duration.
+Do not compare equal step counts as equal elapsed times.
+The profile and energy output intervals remain step-based.
+Report their physical intervals when comparing timesteps.
+
+Recompute conductivity within matched time blocks:
+scientific/antares/.venv-reproduce/bin/python scripts/antares/study_transport_blocks.py scientific/antares/runs/reproduce-30ps --frames-per-block 10 --output blocks-10.json
+Repeat with 20 and 40 frames per block for this 400000-step measurement.
+Each setting retains at least four complete blocks and discards no frames.
+Compare the error estimate against physical block duration.
+Each block fits reservoir power and both profile gradients from the same interval.
+The output retains source hashes and every block estimator input.
+The mean of block ratios can differ from the full-record estimator.
+These are conditional sampling diagnostics, not validated bulk confidence intervals.
+Keep stationarity, independent preparations, and physical validation separate.

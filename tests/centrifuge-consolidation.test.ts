@@ -27,46 +27,39 @@ function fixture(t:any,search='',mobile=false){
  const workspace=setupWorkspace({document:doc,matchMedia:()=>({matches:mobile,addEventListener(){}}),onContextChange:value=>contexts.push(value)});
  const ui=setupExperience({selectMode(){},invalidate(){},showView(){},showResearch(){},onLevelChange:level=>workspace.setLevel(level)});
  const node=(id:string)=>doc.getElementById(id)!;
- return {window,doc,ui,node,contexts,workspace,apparatus:node('marathon-apparatus') as HTMLSelectElement,advanced:node('advanced-simulators') as HTMLDetailsElement};
+ return {window,doc,ui,node,contexts,workspace,apparatus:node('marathon-apparatus') as HTMLSelectElement,machine:doc.querySelector<HTMLSelectElement>('.machine-selector')!,choose(value:string){const select=doc.querySelector<HTMLSelectElement>('.machine-selector')!;select.value=value;select.dispatchEvent(new window.Event('change'));}};
 }
 
-for(const mobile of [false,true])test(`centrifuge-first navigation preserves advanced scenes and controls (${mobile?'mobile':'desktop'})`,t=>{
- const f=fixture(t,'',mobile),primary=f.doc.querySelector<HTMLButtonElement>('.level-navigation>button')!;
+for(const mobile of [false,true])test(`one machine selector preserves scenes and controls (${mobile?'mobile':'desktop'})`,t=>{
+ const f=fixture(t,'',mobile);
  assert.equal(f.ui.level,'2');assert.equal(f.contexts.at(-1).marathon,'centrifuge');
- assert.equal(primary.dataset.level,'2');assert.equal(f.advanced.open,false);
- assert.equal(f.node('level-title').textContent,'Marathon centrifuge');
- assert.ok(!f.advanced.contains(f.apparatus));assert.equal(f.apparatus.closest<HTMLElement>('.world-context')!.hidden,true);
- assert.ok(f.doc.querySelector('.level-navigation')!.contains(f.node('show-reactor')));
- for(const level of ['1','3','4'])assert.ok(f.advanced.contains(f.doc.querySelector(`[data-level="${level}"]`)));
- const models=f.doc.querySelector<HTMLButtonElement>('[data-level="3"]')!;
- models.click();const field=f.node('field') as HTMLInputElement;field.value='.17';
- primary.click();
+ assert.equal(f.machine.value,'centrifuge');assert.equal(f.node('level-title').textContent,'Marathon centrifuge');
+ assert.equal(f.apparatus.closest<HTMLElement>('.world-context')!.hidden,true);
+ assert.deepEqual([...f.machine.options].map(option=>option.value),['centrifuge','source','blanket','antares','laurelin','smes','1','3','4']);
+ f.choose('3');const field=f.node('field') as HTMLInputElement;field.value='.17';
+ f.choose('centrifuge');
  for(const scene of ['source','blanket']){
-  f.node('show-reactor').click();f.apparatus.focus();f.apparatus.value=scene;f.apparatus.dispatchEvent(new f.window.Event('change'));
-  assert.equal(f.ui.level,'2');assert.equal(f.contexts.at(-1).marathon,scene);assert.equal(primary.getAttribute('aria-pressed'),'false');
-  assert.equal(f.advanced.open,false);assert.equal(f.doc.activeElement,f.apparatus);
-  primary.click();assert.equal(f.contexts.at(-1).marathon,'centrifuge');assert.equal(f.apparatus.value,'centrifuge');assert.equal(f.advanced.open,false);
+  f.machine.focus();f.choose(scene);
+  assert.equal(f.ui.level,'2');assert.equal(f.contexts.at(-1).marathon,scene);assert.equal(f.machine.value,scene);
+  assert.equal(f.doc.activeElement,f.machine);
+  f.choose('centrifuge');assert.equal(f.contexts.at(-1).marathon,'centrifuge');assert.equal(f.apparatus.value,'centrifuge');
  }
- models.click();
- assert.equal(f.ui.level,'3');assert.equal(f.node('field'),field);assert.equal(Number(field.value),.17);
+ f.choose('3');assert.equal(f.ui.level,'3');assert.equal(f.node('field'),field);assert.equal(Number(field.value),.17);
  f.apparatus.value='source';f.apparatus.dispatchEvent(new f.window.Event('change'));
- assert.equal(f.ui.level,'2','choosing another Marathon system from an advanced playground enters its scene');
- assert.equal(f.contexts.at(-1).marathon,'source');
- f.advanced.open=true;const escape=new f.window.KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true});
- f.advanced.querySelector('summary')!.dispatchEvent(escape);assert.equal(f.advanced.open,false);assert.equal(f.doc.activeElement,f.advanced.querySelector('summary'));
+ assert.equal(f.ui.level,'2');assert.equal(f.contexts.at(-1).marathon,'source');assert.equal(f.machine.value,'source');
 });
 
 test('same-level apparatus changes preserve compatible panels and close unavailable target controls',t=>{
- const f=fixture(t),primary=f.doc.querySelector<HTMLButtonElement>('.level-navigation>button')!;
+ const f=fixture(t);
  f.workspace.open('controls');f.workspace.open('plots');
- const select=(value:string)=>{f.advanced.open=true;f.apparatus.value=value;f.apparatus.dispatchEvent(new f.window.Event('change'));};
+ const select=(value:string)=>f.choose(value);
  select('source');
  for(const id of ['window-controls','window-plots'])assert.equal(f.node(id).hidden,false,id+' remains open');
  f.workspace.open('target');assert.equal(f.node('window-target').hidden,false);
  select('centrifuge');
  for(const id of ['window-controls','window-plots'])assert.equal(f.node(id).hidden,false,id+' remains open');
  assert.equal(f.node('window-target').hidden,true,'target-only panel cannot remain in the centrifuge');
- select('source');f.workspace.open('target');primary.click();
+ select('source');f.workspace.open('target');f.choose('centrifuge');
  for(const id of ['window-controls','window-plots'])assert.equal(f.node(id).hidden,false,id+' remains open through the primary shortcut');
  assert.equal(f.node('window-target').hidden,true);assert.equal(f.apparatus.value,'centrifuge');
 });
@@ -80,11 +73,23 @@ test('legacy beam-target links retain their original apparatus while new centrif
  assert.equal(f.ui.restore({version:2,level:'2',controls:{'marathon-apparatus':'centrifuge'}}),true);
  assert.equal(f.contexts.at(-1).marathon,'centrifuge');
  assert.equal(f.ui.capture().controls['marathon-apparatus'],'centrifuge');
- f.advanced.open=true;const summary=f.advanced.querySelector('summary')!;summary.focus();
+ f.machine.focus();
  assert.equal(f.ui.restore({version:2,level:'2',controls:{'marathon-apparatus':'source'}}),true);
- assert.equal(f.advanced.open,true,'programmatic scenario hydration does not dismiss the disclosure');
- assert.equal(f.doc.activeElement,summary);
+ assert.equal(f.machine.value,'source');assert.equal(f.doc.activeElement,f.machine);
+ assert.equal(new URL(f.window.location.href).searchParams.get('machine'),'source');
  assert.equal(f.ui.restore({version:2,level:'2',controls:{'marathon-apparatus':'centrifuge'}}),true);
  assert.equal(f.ui.restore({version:2,level:'2',controls:{'marathon-apparatus':'obsolete'}}),false);
  assert.equal(f.apparatus.value,'centrifuge');assert.equal(f.contexts.at(-1).marathon,'centrifuge');
+});
+
+for(const machine of ['source','blanket'])test(`direct ${machine} machine links select the matching workspace`,t=>{
+ const f=fixture(t,`?level=2&machine=${machine}`);
+ assert.equal(f.apparatus.value,machine);assert.equal(f.machine.value,machine);
+ assert.equal(new URL(f.window.location.href).searchParams.get('machine'),machine);
+ f.choose('centrifuge');assert.equal(new URL(f.window.location.href).searchParams.has('machine'),false);
+});
+test('a shared scenario takes precedence over a conflicting machine shortcut',t=>{
+ const href=new URL(scenarioLink('https://example.org/',{version:2,level:'2',controls:{'marathon-apparatus':'centrifuge'}}));
+ href.searchParams.set('machine','blanket');const f=fixture(t,href.search);
+ assert.equal(f.apparatus.value,'centrifuge');assert.equal(f.machine.value,'centrifuge');
 });

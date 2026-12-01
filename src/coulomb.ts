@@ -1,4 +1,5 @@
 import {AMU,E_CHARGE,type Vec} from './physics.js';
+import type {CoulombBatchKernel} from './rust-coulomb.js';
 
 /** Equal-weight ion representatives. Density belongs to the entire local cell. */
 export interface CoulombIon {velocity:Vec;massU:number;chargeState:number}
@@ -138,7 +139,8 @@ export function scatterCoulombPair(a:CoulombIon,b:CoulombIon,densityM3:number,co
  * Mutates velocities only; positions/species/weights remain the caller's data.
  */
 export function collideCoulombCell(ions:CoulombIon[],densityM3:number,coulombLog:number,dt:number,random:()=>number,
- onPair?:(a:CoulombIon,b:CoulombIon,deltaMomentumA:Vec)=>void,method:CoulombScatteringMethod='takizuka-abe'){
+ onPair?:(a:CoulombIon,b:CoulombIon,deltaMomentumA:Vec)=>void,method:CoulombScatteringMethod='takizuka-abe',kernel?:CoulombBatchKernel){
+ if(kernel&&method!=='takizuka-abe')throw new Error('The Rust batch kernel requires Takizuka–Abe scattering.');
  if(method!=='takizuka-abe'&&method!=='nanbu')throw new Error('Unknown Coulomb scattering method.');
  checkParameters(densityM3,coulombLog,dt);ions.forEach(checkIon);
  const n=ions.length,order=Array.from({length:n},(_,i)=>i);
@@ -146,15 +148,20 @@ export function collideCoulombCell(ions:CoulombIon[],densityM3:number,coulombLog
  if(n<2||densityM3===0||dt===0)return diagnostics;
  for(let i=n-1;i>0;i--){const j=Math.floor(uniform(random)*(i+1));[order[i],order[j]]=[order[j],order[i]];}
  const effectiveDensity=densityM3*(n%2?1:(n-1)/n);
+ const batch=kernel?.scatter(ions,order,effectiveDensity,coulombLog,dt,random);
  for(let i=0;i+1<n;i+=2){
   const a=ions[order[i]],b=ions[order[i+1]];
-  const result=scatterCoulombPair(a,b,effectiveDensity,coulombLog,dt,random,method);
+  const offset=7*(i/2);
+  const result=batch?{velocityA:[batch[offset],batch[offset+1],batch[offset+2]] as Vec,
+   velocityB:[batch[offset+3],batch[offset+4],batch[offset+5]] as Vec,variance:batch[offset+6]}:
+   scatterCoulombPair(a,b,effectiveDensity,coulombLog,dt,random,method);
   diagnostics.pairs++;diagnostics.maxVariance=Math.max(diagnostics.maxVariance,result.variance);
   diagnostics.meanVariance+=result.variance;if(result.variance>.1)diagnostics.largeAnglePairs++;
   if(a.velocity.every((v,j)=>v===b.velocity[j]))diagnostics.zeroRelativePairs++;
   onPair?.(a,b,result.velocityA.map((v,j)=>(v-a.velocity[j])*a.massU*AMU) as Vec);
-  a.velocity=result.velocityA;b.velocity=result.velocityB;
+  if(!kernel?.commit){a.velocity=result.velocityA;b.velocity=result.velocityB;}
  }
+ kernel?.commit?.();
  diagnostics.meanVariance/=diagnostics.pairs;
  return diagnostics;
 }

@@ -108,12 +108,13 @@ test('Models retains selected mechanism and source across 01; explicit reset res
  Object.assign(globalThis,{document:d,location:dom.window.location,history:dom.window.history});
  try{
   const system=d.getElementById('system') as HTMLSelectElement;
+  const choose=(value:string)=>{const machine=d.querySelector<HTMLSelectElement>('.machine-selector')!;machine.value=value;machine.dispatchEvent(new dom.window.Event('change'));};
   const ui=setupExperience({selectMode(){},invalidate(){},showView(){},showResearch(){}});
   system.value='icr';(d.getElementById('mass-a') as HTMLInputElement).value='190';(d.getElementById('random-seed') as HTMLInputElement).value='987';
-  (d.querySelector('[data-level="1"]') as HTMLButtonElement).click();assert.equal((d.getElementById('mass-a') as HTMLInputElement).value,'40');
-  (d.querySelector('[data-level="3"]') as HTMLButtonElement).click();assert.equal(system.value,'icr');assert.equal((d.getElementById('mass-a') as HTMLInputElement).value,'190');assert.equal((d.getElementById('random-seed') as HTMLInputElement).value,'987');
+  choose('1');assert.equal((d.getElementById('mass-a') as HTMLInputElement).value,'40');
+  choose('3');assert.equal(system.value,'icr');assert.equal((d.getElementById('mass-a') as HTMLInputElement).value,'190');assert.equal((d.getElementById('random-seed') as HTMLInputElement).value,'987');
   assert.equal(ui.restore({version:2,level:'3',controls:{system:'centrifuge',field:9}}),false);assert.equal(system.value,'icr');assert.equal((d.getElementById('mass-a') as HTMLInputElement).value,'190');
-  (d.getElementById('mass-a') as HTMLInputElement).value='';(d.querySelector('[data-level="1"]') as HTMLButtonElement).click();(d.querySelector('[data-level="3"]') as HTMLButtonElement).click();assert.equal((d.getElementById('mass-a') as HTMLInputElement).value,'');assert.throws(()=>ui.capture());
+  (d.getElementById('mass-a') as HTMLInputElement).value='';choose('1');choose('3');assert.equal((d.getElementById('mass-a') as HTMLInputElement).value,'');assert.throws(()=>ui.capture());
   (d.getElementById('mass-a') as HTMLInputElement).value='190';
   assert.equal((d.getElementById('share-playground') as HTMLButtonElement).hidden,false);ui.reset();assert.equal(system.value,'centrifuge');assert.equal((d.getElementById('mass-a') as HTMLInputElement).value,'40');
  }finally{Object.assign(globalThis,saved);dom.window.close();}

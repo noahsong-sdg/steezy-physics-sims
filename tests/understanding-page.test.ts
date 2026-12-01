@@ -334,3 +334,24 @@ test('explicit diagram markers follow definitions and reject unknown or repeated
  for(const text of ['<!-- diagram:unknown -->','<!-- diagram:drive -->\n\n<!-- diagram:drive -->'])
   assert.throws(()=>understandingPage(text,revision),/Invalid or repeated guide diagram/);
 });
+
+test('graduate deep-dive toggle hides optional sections without breaking core tutorial visibility',t=>{
+ const tutorial07=numberedTutorials.find(part=>part.number==='07')!;
+ const source=readFileSync('docs/UNDERSTANDING-MASS-SPINNER-07.md','utf8');
+ const dom=new JSDOM(understandingPage(source,revision,tutorial07),{url:'https://example.org/tutorial-07.html'});
+ t.after(()=>dom.window.close());
+ setupGuideReader(dom.window);
+ const doc=dom.window.document;
+ const toggle=doc.querySelector<HTMLButtonElement>('[data-deep-dive-toggle]')!;
+ const coreHeading=doc.getElementById('source')!;
+ const deepHeading=doc.getElementById('operating-study')!;
+ assert.equal(toggle.getAttribute('aria-pressed'),'false');
+ assert.equal(coreHeading.hidden,false);assert.equal(deepHeading.hidden,false);
+ toggle.click();
+ assert.equal(toggle.getAttribute('aria-pressed'),'true');
+ assert.equal(coreHeading.hidden,false);assert.equal(deepHeading.hidden,true);
+ assert.equal((deepHeading.nextElementSibling as HTMLElement).hidden,true);
+ toggle.click();
+ assert.equal(toggle.getAttribute('aria-pressed'),'false');
+ assert.equal(deepHeading.hidden,false);
+});

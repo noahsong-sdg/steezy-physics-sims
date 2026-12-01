@@ -83,6 +83,10 @@ test('tutorial animations move atoms, conserve inventory and expose pause and re
  expect(await rotor.evaluate(n=>getComputedStyle(n).transform)).not.toBe(a);
  await spinFigure.getByRole('button',{name:'Pause motion',exact:true}).click();
  const spinState=()=>spinFigure.locator('[data-concept-panel="0"] .concept-rotor,.concept-reveal').evaluateAll(nodes=>nodes.map(n=>getComputedStyle(n).transform));
+ await expect(rotor).toHaveCSS('animation-play-state','paused');
+ await spinFigure.locator('[data-concept-panel="0"] .concept-rotor,.concept-reveal').evaluateAll(async nodes=>{
+  await Promise.all(nodes.flatMap(node=>node.getAnimations().map(animation=>animation.ready)));
+ });
  const stoppedSpin=await spinState();await page.waitForTimeout(150);expect(await spinState()).toEqual(stoppedSpin);
  await spinFigure.getByRole('button',{name:'Play motion',exact:true}).click();
  await expect.poll(spinState).not.toEqual(stoppedSpin);

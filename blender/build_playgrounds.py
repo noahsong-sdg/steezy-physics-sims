@@ -1,17 +1,20 @@
 """Conceptual apparatus, not field/density/trajectory or engineering predictions.
 
-Run inside safe-dev's extracted Debian Blender with Cycles CPU. No host process,
-renderer/browser policy change or computed particle overlay is required.
+Render with native Blender and Cycles CPU. Render cases sequentially.
+The lighting and optical finish do not represent computed plasma emission.
 """
 import json
 import math
 import os
+import sys
 from pathlib import Path
 import bpy
 from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from render_manifest import merge_assets
 
-ROOT=Path.cwd(); OUT=ROOT/'web-assets/renders'; EDIT=ROOT/'render-editable'
+ROOT=Path.cwd(); OUT=Path(os.environ.get('RENDER_OUTPUT',str(ROOT/'web-assets/renders'))); EDIT=Path(os.environ.get('RENDER_EDITABLE',str(ROOT/'render-editable')))
 OUT.mkdir(parents=True,exist_ok=True); EDIT.mkdir(exist_ok=True)
 SIZE=int(os.environ.get('RENDER_WIDTH','1600'))
 SAMPLES=int(os.environ.get('RENDER_SAMPLES','192'))
@@ -23,6 +26,18 @@ def material(name,color,metal=.7,rough=.27):
     s=m.node_tree.nodes.get('Principled BSDF')
     s.inputs['Base Color'].default_value=(*color,1)
     s.inputs['Metallic'].default_value=metal;s.inputs['Roughness'].default_value=rough
+    if metal>=.6:
+        nodes=m.node_tree.nodes;links=m.node_tree.links
+        texture=nodes.new('ShaderNodeTexNoise');texture.inputs['Scale'].default_value=1100
+        texture.inputs['Detail'].default_value=2
+        coords=nodes.new('ShaderNodeTexCoord');links.new(coords.outputs['Object'],texture.inputs['Vector'])
+        finish=nodes.new('ShaderNodeMapRange')
+        finish.inputs['From Min'].default_value=0;finish.inputs['From Max'].default_value=1
+        finish.inputs['To Min'].default_value=rough*.75;finish.inputs['To Max'].default_value=rough*1.25
+        links.new(texture.outputs['Fac'],finish.inputs['Value']);links.new(finish.outputs['Result'],s.inputs['Roughness'])
+        bump=nodes.new('ShaderNodeBump');bump.inputs['Strength'].default_value=.12
+        bump.inputs['Distance'].default_value=.00006
+        links.new(texture.outputs['Fac'],bump.inputs['Height']);links.new(bump.outputs['Normal'],s.inputs['Normal'])
     return m
 
 
@@ -76,6 +91,7 @@ def pipe(name,points,mat,radius=.025):
 
 def reset():
     bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
+    bpy.data.orphans_purge(do_recursive=True)
     global steel,copper,dark,ceramic,lit,teal
     steel=material('Illustrative brushed metal - alloy unspecified',(.34,.39,.40),.85,.24)
     copper=material('Illustrative copper coil conductor',(.49,.21,.10),.9,.23)
@@ -87,20 +103,26 @@ def reset():
 
 def studio(scale=7.2,look=(0,0,-.1),camera=(-5.5,-9,4.8),floor=-1.15):
     scene=bpy.context.scene
-    floor_mat=material('Charcoal studio surface',(.014,.019,.021),.15,.37)
-    bpy.ops.mesh.primitive_plane_add(size=200,location=(0,0,floor));bpy.context.object.data.materials.append(floor_mat)
-    scene.world.use_nodes=True;scene.world.node_tree.nodes['Background'].inputs[0].default_value=(.09,.12,.13,1)
-    scene.world.node_tree.nodes['Background'].inputs[1].default_value=.28
-    for loc,energy,size in [((-1,-4,6),1800,5),((3,3,5),2300,4),((-5,2,3),1300,3)]:
+    scene.world.use_nodes=True
+    scene.world.node_tree.nodes['Background'].inputs[0].default_value=(0,0,0,1)
+    scene.world.node_tree.nodes['Background'].inputs[1].default_value=0
+    # Narrow softboxes draw long reflections across the machined edges.
+    for loc,energy,size,height,colour in [
+        ((1,3,5),2400,5,.45,(.82,.90,1)),
+        ((-3,-4,4),400,4,.65,(1,.98,.94)),
+        ((4,-1,.4),850,3,.7,(1,.56,.25)),
+    ]:
         bpy.ops.object.light_add(type='AREA',location=loc);light=bpy.context.object
-        light.data.energy=energy;light.data.shape='RECTANGLE';light.data.size=size;light.data.size_y=size*.55
+        light.data.energy=energy;light.data.shape='RECTANGLE';light.data.size=size;light.data.size_y=height
+        light.data.color=colour
         light.rotation_euler=(Vector(look)-light.location).to_track_quat('-Z','Y').to_euler()
     bpy.ops.object.camera_add(location=camera);cam=bpy.context.object
     cam.rotation_euler=(Vector(look)-cam.location).to_track_quat('-Z','Y').to_euler()
     cam.data.type='ORTHO';cam.data.ortho_scale=scale;scene.camera=cam
     scene.render.engine='CYCLES';scene.cycles.device='CPU';scene.cycles.samples=SAMPLES
-    scene.cycles.use_denoising=False;scene.render.threads_mode='FIXED';scene.render.threads=4
-    scene.view_settings.view_transform='Filmic';scene.view_settings.look='Medium High Contrast';scene.view_settings.exposure=-.3
+    scene.cycles.use_denoising=True;scene.render.use_persistent_data=False
+    scene.render.threads_mode='FIXED';scene.render.threads=2
+    scene.view_settings.view_transform='AgX';scene.view_settings.look='AgX - Medium High Contrast';scene.view_settings.exposure=-.3
     scene.render.resolution_x=SIZE;scene.render.resolution_y=round(SIZE*9/16);scene.render.resolution_percentage=100
     scene.render.image_settings.file_format='PNG';scene.render.film_transparent=False
     bpy.context.view_layer.update()
@@ -110,11 +132,31 @@ def save(mode,title,caption,anchors):
     scene=bpy.context.scene;scene.render.filepath=str(OUT/(mode+'.png'))
     bpy.ops.wm.save_as_mainfile(filepath=str(EDIT/(mode+'.blend')))
     bpy.ops.render.render(write_still=True)
+    scene.render.image_settings.file_format='WEBP';scene.render.image_settings.quality=92
+    bpy.data.images['Render Result'].save_render(str(OUT/(mode+'.webp')),scene=scene)
+    scene.render.image_settings.file_format='PNG'
     hotspots=[]
     for ident,label,point in anchors:
         p=world_to_camera_view(scene,scene.camera,Vector(point))
         hotspots.append({'id':ident,'label':label,'xPct':round(100*p.x,2),'yPct':round(100*(1-p.y),2)})
-    ASSETS[mode]={'image':f'/renders/{mode}.png','png':f'/renders/{mode}.png','title':title,'caption':caption,'hotspots':hotspots}
+    ASSETS[mode]={'image':f'/renders/{mode}.webp','png':f'/renders/{mode}.png','title':title,'caption':caption,'hotspots':hotspots}
+    # A separate detail view keeps the overview's component labels aligned.
+    camera=scene.camera;original_matrix=camera.matrix_world.copy()
+    original_scale=camera.data.ortho_scale
+    focus=Vector(anchors[1][2])
+    backward=camera.rotation_euler.to_quaternion() @ Vector((0,0,1))
+    camera.data.type='PERSP';camera.data.lens=65
+    camera.location=focus+backward*original_scale*.65
+    camera.rotation_euler=(focus-camera.location).to_track_quat('-Z','Y').to_euler()
+    camera.data.dof.use_dof=True;camera.data.dof.focus_distance=(focus-camera.location).length
+    camera.data.dof.aperture_fstop=9
+    scene.render.filepath=str(OUT/(mode+'-detail.png'))
+    bpy.ops.render.render(write_still=True)
+    scene.render.image_settings.file_format='WEBP'
+    bpy.data.images['Render Result'].save_render(str(OUT/(mode+'-detail.webp')),scene=scene)
+    scene.render.image_settings.file_format='PNG'
+    camera.data.type='ORTHO';camera.data.dof.use_dof=False;camera.matrix_world=original_matrix
+
 
 
 def feet(xs):
@@ -281,4 +323,7 @@ for mode in modes:
     elif mode=='blanket':blanket()
     else:axial(mode)
 if 'doublewell' in ASSETS:ASSETS['doublewell-dynamics']={**ASSETS['doublewell'],'title':'Collisional double-well apparatus'}
+previous=ROOT/'web-assets/renders/manifest.json'
+if previous.exists():
+    ASSETS=merge_assets(json.loads(previous.read_text())['assets'],ASSETS)
 (OUT/'manifest.json').write_text(json.dumps({'schemaVersion':'mass-spinner-apparatus-v1','renderEngine':'Blender Cycles CPU','hardwareOnly':True,'assets':ASSETS},indent=2)+'\n')

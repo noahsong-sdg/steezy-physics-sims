@@ -5,7 +5,7 @@ import type {EquilibriumConfig,solveEquilibrium} from './equilibrium-model.js';
 import type {DoublewellConfig,simulateDoublewell} from './doublewell-dynamics.js';
 import type {GeometryConfig,GeometryResult} from './geometries.js';
 import type {TransportConfig,TransportResult} from './transport.js';
-import type {CoupledTargetConfig,simulateCoupledTarget} from './coupled-target.js';
+import {backingCellEdge,type CoupledTargetConfig,type simulateCoupledTarget} from './coupled-target.js';
 import type {FusionBeamConfig} from './fusion-reactor.js';
 type OrbitResult=ReturnType<typeof simulate>;
 type EquilibriumResult=ReturnType<typeof solveEquilibrium>;
@@ -230,7 +230,7 @@ function target(s:SurfaceSnapshot,c:CoupledTargetConfig,r:TargetResult,selected:
  requireValue(selected.depthM?.length===n&&selected.thermalDepthM?.length===n+m&&selected.temperatureK?.length===n+m,'Missing film/backing thermal state.');
  requireValue(selected.depthM.every((v:number,i:number)=>close(v,(i+.5)*c.filmThicknessM/n,c.filmThicknessM)),'Film centers do not match accepted geometry.');
  const thermal=selected.thermalDepthM;
- requireValue(thermal.every((v:number,i:number)=>close(v,i<n?(i+.5)*c.filmThicknessM/n:c.filmThicknessM+(i-n+.5)*c.backingThicknessM/m,c.filmThicknessM+c.backingThicknessM)),'Thermal centers do not match material regions.');
+ requireValue(thermal.every((v:number,i:number)=>close(v,i<n?(i+.5)*c.filmThicknessM/n:(backingCellEdge(c,i-n)+backingCellEdge(c,i-n+1))/2,c.filmThicknessM+c.backingThicknessM)),'Thermal centers do not match material regions.');
  requireValue(selected.temperatureK.every(positive)&&finite(selected.timeS)&&selected.timeS>=0,'Invalid target temperature/time.');
  for(const name of ['tritiumFraction','deuteriumFraction','vacancyFraction'] as const)requireValue(selected[name]?.length===n&&selected[name].every((v)=>finite(v)&&v>=0&&v<=1+1e-12),'Invalid film site fraction.');
  requireValue(selected.tritiumFraction.every((v:number,i:number)=>close(v+selected.deuteriumFraction[i]+selected.vacancyFraction[i],1)),'Target site ledger does not close.');
@@ -240,7 +240,7 @@ function target(s:SurfaceSnapshot,c:CoupledTargetConfig,r:TargetResult,selected:
   const start=region==='film'?0:n,end=region==='film'?n:n+m,offset=region==='film'?0:c.filmThicknessM;
   const width=region==='film'?c.filmThicknessM:c.backingThicknessM,cells=end-start;
   field(s,{id:`temperature-${region}`,label:`${region} temperature`,unit:'K',coordinate:'depth',measure:'cell-average',region,
-   positionsM:thermal.slice(start,end),values:selected.temperatureK.slice(start,end),boundsM:Array.from({length:cells+1},(_,i)=>offset+i*width/cells),
+   positionsM:thermal.slice(start,end),values:selected.temperatureK.slice(start,end),boundsM:Array.from({length:cells+1},(_,i)=>region==='film'?offset+i*width/cells:backingCellEdge(c,i)),
    scope:'This accepted 1D cell average is uniform across the specified illuminated area. The display does not smooth temperature differences across material interfaces or thermal contacts.'},fullThermalDomain);
  }
  for(const name of ['tritiumFraction','deuteriumFraction','vacancyFraction'] as const)field(s,{id:name,label:name.replace('Fraction',' site fraction'),unit:'fraction',coordinate:'depth',measure:'cell-average',region:'film',
