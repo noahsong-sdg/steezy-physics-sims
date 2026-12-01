@@ -11,6 +11,11 @@ from audit_stratified_activation import source_check
 from stratified_activation_spectra import EDGES
 
 
+def verify_statepoint_identity(state, result):
+    if state.n_realizations != result['batches'] or state.current_batch != result['batches'] or state.n_particles != result['particlesPerBatch'] or state.seed != result['seed']:
+        raise ValueError('The raw statepoint does not match its declared history identity.')
+
+
 def verify_history(campaign):
     if 'historicalSources' not in campaign:
         return
@@ -43,6 +48,8 @@ def audit(folder):
         verify(result['inputs']); verify(result['dependencies'])
         if sha(path.parent/f"statepoint.{result['batches']}.h5") != result['rawSHA256']:
             raise ValueError('Changed raw statepoint.')
+        with openmc.StatePoint(path.parent/f"statepoint.{result['batches']}.h5") as state:
+            verify_statepoint_identity(state, result)
         identities[str(path)] = sha(path)
         key = tuple(result[k] for k in ('backing', 'depth', 'seed', 'mode'))
         if key != tuple(row[k] for k in ('backing', 'depth', 'seed', 'mode')):

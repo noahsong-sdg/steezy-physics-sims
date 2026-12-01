@@ -6,7 +6,7 @@ from unittest.mock import patch
 import tempfile
 import json
 from activation_response_closure import sha
-from audit_activation_response_confirmation import verify_history
+from audit_activation_response_confirmation import verify_history, verify_statepoint_identity
 import numpy as np
 import openmc
 from activation_response_closure import response_function, windows, prepare, summarize
@@ -47,7 +47,7 @@ class ResponseTest(unittest.TestCase):
 
     def test_extension_exports_declared_counts_and_retains_default_stage(self):
         with tempfile.TemporaryDirectory() as folder:
-            for batches in (40, 160):
+            for batches in (40, 160, 320, 640):
                 path = Path(folder)/str(batches)
                 meta = prepare('copper', 16, 505, 10000, 'windows', path, batches=batches)
                 settings = openmc.Settings.from_xml(path/'settings.xml')
@@ -61,6 +61,15 @@ class ResponseTest(unittest.TestCase):
                     state.assert_called_once_with(path/f'statepoint.{batches}.h5')
         with self.assertRaisesRegex(ValueError, 'declared batch'):
             prepare('copper', 16, 505, 10000, 'windows', Path('/unused'), batches=0)
+
+    def test_stale_history_receipts_cannot_admit_extended_statepoints(self):
+        for batches in (40, 160, 320, 640):
+            state = SimpleNamespace(n_realizations=batches, current_batch=batches, n_particles=10000, seed=505)
+            receipt = dict(batches=batches, particlesPerBatch=10000, seed=505)
+            verify_statepoint_identity(state, receipt)
+            for key, value in (('batches', 8), ('particlesPerBatch', 5000), ('seed', 606)):
+                with self.assertRaisesRegex(ValueError, 'raw statepoint'):
+                    verify_statepoint_identity(state, dict(receipt, **{key: value}))
 
     def test_historical_mapping_requires_original_bytes(self):
         with tempfile.TemporaryDirectory() as folder:

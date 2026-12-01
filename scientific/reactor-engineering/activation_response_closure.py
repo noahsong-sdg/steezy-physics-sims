@@ -53,7 +53,7 @@ def windows():
 def prepare(backing, depth, seed, particles, mode, directory, batches=40):
     if depth not in (16, 32) or mode not in ('analogue', 'angular', 'windows'):
         raise ValueError('Use a declared mesh and sampling mode.')
-    if batches not in (40, 160) or particles <= 0:
+    if batches not in (40, 160, 320, 640) or particles <= 0:
         raise ValueError('Use a declared batch count and positive particle count.')
     openmc.reset_auto_ids()
     parent = PARENT/f'{backing}-r4-z16-s101'
