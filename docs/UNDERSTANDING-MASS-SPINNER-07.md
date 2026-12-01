@@ -1264,3 +1264,101 @@ It states that physical qualification and app admission remain false.
 Support each claim with the report's retained evidence or a published primary source.
 
 </details>
+
+<a id="scattered-beta-evidence"></a>
+## Check product data and scattered beta heat
+
+The preceding section records the first isomer and straight-path beta studies.
+The [product-data and scattering study](reviews/graduate-activation-scattering-20261201/README.md) extends them.
+Its physical qualification and app admission remain false.
+
+The new library adds Hf182_m1, Ta182_m2, and Tc100 neutron evaluations.
+It checks physical state identifiers before accepting a different published name.
+TENDL calls the 519.6 keV tantalum state Ta182m. The retained decay chain calls it Ta182_m2.
+Equal mass numbers do not establish equal nuclear states.
+The [ENSDF decay dataset](https://www.nndc.bnl.gov/nudat3/getdecaydataset.jsp?dsid=182ta+it+decay+%2815.84+m%29&nucleus=182TA) identifies this 15.84-minute state.
+The new upper sensitivity also permits neutron-driven transitions from metastable parents.
+
+Predict first: if three missing evaluations dominate the old coefficient, must adding them greatly change emitted power?
+
+<details>
+<summary>Check the product-data prediction</summary>
+
+No. Missing-interaction coverage and emitted power measure different effects.
+The worst steel coefficient falls from 4.029e-8 to 3.146e-10 per barn, about 128 times lower.
+The conditional recoverable-emission envelope remains approximately 60.06 microW.
+A one-barn cap now passes the event criterion, but no evidence establishes that cap for every remaining state.
+The largest permitted steel cap is about 3.148 barns. The 1000-barn control fails.
+Remaining important states include Zr90_m1, Co64, Sc45_m1, He6, and W186_m1.
+
+</details>
+
+Electron scattering changes the deposition question.
+An electron can enter the backing, change direction, and return through the film.
+Secondary electrons and photons can also leave the target.
+The native Geant4 study transports these particles through the finite target and scores their recipient depth.
+Each scoring slab is a physical geometry region. A long step cannot place all crossing heat at its midpoint.
+
+```math-static
+f_j=\frac{\sum_k E_{k,j}}{\sum_k E_{k,\rm source}},\qquad
+f_{\rm film}+f_{\rm backing}+f_{\rm escape}=1.
+```
+
+Here, k labels source events. The index j labels a recipient material or depth slab.
+The calculation includes secondary energy in the same event account.
+The backscatter coefficient instead counts returning electrons per source electron.
+It does not weight those electrons by energy. Do not substitute that count for an energy fraction.
+
+Predict first: can a correct straight-path energy balance still overestimate target heating?
+
+<details>
+<summary>Check the scattering prediction</summary>
+
+Yes. A closed balance can use incorrect paths.
+The straight-path model deposits 51.39% of tritium emission in the target.
+The retained option4 and Livermore runs deposit about 31.6–33.1%.
+For 25.0195 microW emitted, target deposition is about 7.92–8.28 microW.
+The difference mainly enters the escape account. It does not create or remove emitted energy.
+The model range is not a confidence interval. Both physics lists share some scattering methods.
+All 72 numerical comparisons are compatible with sampling error; only 24 resolve the stricter half-percent test.
+The complete convergence gate therefore remains open.
+Do not add this beta deposition to the earlier envelope, which already includes full recoverable beta emission.
+
+</details>
+
+The source approximation also needs a check.
+Let p_i be a region's fraction of retained tritium activity.
+Let q_i be its source fraction under a uniform-film hypothesis. Backing regions have q_i=0.
+For the same within-region source rule and energy spectrum, a deposition response K_i satisfies 0 <= K_i <= 1.
+
+```math-static
+\delta_{\rm TV}=\frac12\sum_i|p_i-q_i|,\qquad
+\left|\sum_i(p_i-q_i)K_i\right|\leq\delta_{\rm TV}.
+```
+
+This total variation bounds the change in each deposition fraction from different regional source weights.
+The retained inventory gives a maximum value of 1.8465e-8, including backing births.
+It does not bound unresolved variation within a region or errors in the inventory model.
+
+Investigate before a thermal replay:
+
+1. Derive the total-variation inequality from the positive and negative parts of p_i-q_i.
+2. Calculate the one-barn steel event bound. Include the unresolved-decay term of approximately 9.485e-12.
+3. Explain why a compatible refinement difference can still have insufficient precision to resolve 0.005.
+4. Compare a backscatter electron count of 0.32 with an escaped-energy fraction of about 0.22 for the copper beam screen.
+5. Identify which source, material, transport, and temperature limits the new runs leave unresolved.
+
+<details>
+<summary>Check the scattering assessment criteria</summary>
+
+The positive and negative probability differences have equal total magnitude, each equal to total variation.
+A response between zero and one can select at most the positive part, or its negative counterpart.
+The one-barn steel bound is approximately 3.241e-10, below 1e-9 under the assumed cap.
+A noisy difference can be compatible with zero while still permitting changes larger than 0.005.
+Backscattered electrons can carry less energy than the incident electron; particle counts and energy fractions therefore differ.
+The [published backscatter database](https://doi.org/10.5281/zenodo.7810951) gives a useful screen, but its spread is not measurement uncertainty.
+Reference-specific surface conditions, thresholds, and errors remain necessary for validation.
+LiT material properties, non-tritium charged transport, and a converged recipient-depth thermal replay also remain open.
+No new coupled temperature result, operating limit, or physical qualification follows from this screen.
+
+</details>
