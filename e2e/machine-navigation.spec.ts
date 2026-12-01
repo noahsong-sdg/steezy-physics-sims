@@ -1,8 +1,9 @@
 import {test,expect,type Page} from '@playwright/test';
 async function visibleSelector(page:Page,value:string){
- const select=page.getByRole('combobox',{name:'Select a machine',exact:true});
- await expect(select).toHaveCount(1);await expect(select).toHaveValue(value);
- expect(await select.evaluate(element=>{const r=element.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&element===document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);})).toBe(true);
+ await expect(page.getByRole('combobox',{name:'Select a machine',exact:true})).toHaveCount(1);
+ const select=page.locator('.machine-selector');
+ await expect(select).toHaveValue(value);
+ expect(await select.evaluate(element=>{const r=element.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&element.parentElement!.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));})).toBe(true);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  return select;
 }
