@@ -1362,3 +1362,23 @@ LiT material properties, non-tritium charged transport, and a converged recipien
 No new coupled temperature result, operating limit, or physical qualification follows from this screen.
 
 </details>
+
+### Read the later precision check
+
+The [option4 precision extension](reviews/graduate-activation-scattering-20261201/README.md#option4-precision-extension) uses 4.8 million events across both backings.
+All 12 cut and step comparisons meet the stated 0.005 criterion, including three combined standard errors.
+The largest value is 0.003542. Refined target deposition is 32.587% for copper and 33.058% for stainless steel.
+This result closes one numerical check. Livermore convergence, material validation, and recipient-depth thermal replay remain open.
+
+Before you read the answer, explain why this result cannot validate the LiT material model.
+Then explain why you must not add this deposition to a budget that already includes all emitted beta energy.
+
+<details>
+<summary>Check your answer</summary>
+
+Cut and step checks test numerical sensitivity within the selected transport model.
+They do not compare its material properties with measurements.
+The deposited beta energy replaces the earlier beta deposition estimate in a consistent thermal budget.
+Adding both estimates counts the same source twice.
+
+</details>

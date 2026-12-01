@@ -30,6 +30,11 @@ test('scattering extension keeps new evidence and incomplete convergence visible
   await expect(answer).toContainText(text);
  }
  await expect(page.getByRole('link',{name:'product-data and scattering study',exact:true})).toHaveAttribute('href',/graduate-activation-scattering-20261201\/README\.md$/);
+ await expect(page.getByRole('heading',{name:'Read the later precision check',exact:true})).toBeVisible();
+ await expect(page.locator('body')).toContainText('Livermore convergence, material validation, and recipient-depth thermal replay remain open.');
+ const precision=page.locator('details').filter({has:page.getByText('Check your answer',{exact:true})}).filter({hasText:'Adding both estimates counts the same source twice.'});
+ await expect(precision).not.toHaveAttribute('open');await precision.locator('summary').click();
+ await expect(precision).toContainText('They do not compare its material properties with measurements.');
  await expect(page.locator('.katex-error')).toHaveCount(0);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
 });
