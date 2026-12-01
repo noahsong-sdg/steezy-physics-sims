@@ -1,0 +1,39 @@
+{
+  "implementationRevision": "f9052dd1c6435e958648a9dee643f177594ce2b8",
+  "numericalStatus": "NUMERICAL_PASS",
+  "qualified": false,
+  "appIntegrationAllowed": false,
+  "checks": {
+    "scientificTests": 9,
+    "courseTests": 7,
+    "desktopPhoneTests": 6,
+    "typecheck": "PASS",
+    "infrastructureTypecheck": "PASS",
+    "lint": "PASS",
+    "build": "PASS",
+    "site": "PASS",
+    "auditReproduction": "PASS"
+  },
+  "sha256": {
+    "output/graduate-capacity-nuclear-response-20261130/campaign.json": "44f0bfca21e126a3428d5dead4cd748fac72c1fc5ffc4a4beb04f1883bc1cefa",
+    "output/graduate-capacity-nuclear-response-20261130/audit.json": "58a154c233bf63b9109805b514922e4df7dc9f3b93f7f2411685b391689d8aad",
+    "output/graduate-capacity-nuclear-response-20261130/stainless316-50000-128.json": "7cec0bb904190068f9cefcf3a5a460c4631eb913d60e54a892f3964224e3f038",
+    "output/graduate-capacity-nuclear-response-20261130/stainless316-50000-256.json": "798e710055276a2c258e00e11687b070a588eec2a5d3359416c7b989a0f99a20",
+    "output/graduate-capacity-nuclear-response-20261130/copper-50000-256.json": "fb0c86adb2dd53061811f97abc6fef188399577b33c20810a10161a33f5b9d2b",
+    "output/graduate-capacity-nuclear-response-20261130/copper-50000-128.json": "42d90f0aeef0ab8fdbb40dfa95c9c7826a7e2c37bc90427974869881b436310e",
+    "output/graduate-capacity-nuclear-response-20261130/stainless316-100000-256.json": "8d9d1b8046d42fc638107212d492b8d044aba5eafb7bcfe521b82528c6545661",
+    "output/graduate-capacity-nuclear-response-20261130/stainless316-100000-128.json": "d9b646258b6838cc74f7a549036b5cfe2e06604e22cc9a084afc8ead56bb1c7d",
+    "output/graduate-capacity-nuclear-response-20261130/copper-100000-128.json": "a5e092e487b52e1eaf110c23b483788eedb9201acb9f9cbbe5ed106af36172da",
+    "output/graduate-capacity-nuclear-response-20261130/copper-100000-256.json": "0a84a2e64cbd73e75cedac388e0da6fbc8855e4cf3c6acaa97cd913c63bde6fc",
+    "docs/reviews/graduate-capacity-nuclear-response-20261130/README.md": "1da48899c233c2f6b3677f1b5c886a7602051873a502375e3ec9e23567cfcb76",
+    "e2e/completion-learning.spec.ts": "d4e603e04457e3d14f49ceb4692762c3341664be8e79546f0ae34a22dd2bac8c",
+    "scientific/reactor-engineering/capacity_nuclear_response.py": "f6b946973b3547141c77ab76b71deff1ab245bd39c1fe482965ae3378416822e",
+    "scientific/reactor-engineering/audit_capacity_nuclear_response.py": "69791271f2a55287e02176ffd46775e282dd21f830783d5a8d0ac345891a2e74",
+    "scientific/reactor-engineering/test_capacity_nuclear_response.py": "a9f108025f7e9dcbfd0c0f1eeeda0e538e820d78a19f49e7890d55e10ae1597f",
+    "docs/UNDERSTANDING-MASS-SPINNER-07.md": "9cd1980dc8b88e96bce9beeb8a8a20a112aa98275f0e8c280709895c27987865",
+    "docs/requirements/studies/S-02-CAPACITY-NUCLEAR-RESPONSE.md": "5a651a7040e073fe810d0978b3a08a51134f59c5637e42045df2006ef5c528de",
+    "docs/requirements/studies/MARATHON-SUBMISSION.md": "658a2debe4be95a9a8e567f3b04be5609f1f2c54a3ca6431d81f5a02cde00cd6",
+    "docs/requirements/GRADUATE-STATUS.md": "accc7329c7e720c3a93ad343a79897b6dc446b87c4e40a1b30450458dac3f987",
+    "docs/requirements/GRADUATE-EVIDENCE.md": "1ca0dc7e59d956c1a20696e1a602ec0f2a2e2c63b19a27005a9497597b1111c4"
+  }
+}

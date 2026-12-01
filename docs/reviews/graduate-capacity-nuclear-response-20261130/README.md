@@ -88,3 +88,18 @@ The first command starts four independent single-thread workers.
 Each worker runs the two thermal levels for one backing/capacity case.
 The auditor verifies retained identities, matching primary settings, energy checks, brackets, and refinement verdicts.
 It does not independently validate the physical model or rerun neutron transport.
+
+## Final checks
+
+- Scientific tests: `PYTHONPATH=scientific/reactor-engineering /Users/noahs/Developer/salamander-env/envs/moose/bin/python -m unittest test_capacity_nuclear_response test_film_capacity_study -v` — 9 pass.
+- Course tests: `node_modules/.bin/tsx --test tests/marathon-course.test.ts` — 7 pass.
+- Browser checks: `node_modules/.bin/playwright test e2e/completion-learning.spec.ts --workers=1` — 6 pass on desktop and phone.
+- `npm run typecheck`, `npm run typecheck:infrastructure`, and `npm run lint` — pass.
+- `npm run build` and `npm run check:site` — pass. The existing large-chunk warning remains.
+- Retained audit reproduction and all recorded source/level identities — pass.
+- `git diff --check` — pass.
+
+The largest recorded energy residual is 1.305e-11 J.
+The built tutorial links to implementation revision f9052dd1, which contains the report and retained results.
+The subsequent verification commit preserves this check record without changing the calculation or lesson.
+No deployment or remote push is performed.
