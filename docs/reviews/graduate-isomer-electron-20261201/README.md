@@ -41,6 +41,8 @@ The finite exposure T prevents a long half-life from creating an artificial resi
 Sum these atom-time bounds, multiply by the regional flux upper estimate, and apply an assumed total cross-section cap.
 Add the separate bound for entry into states without usable decay data.
 This bounds the first missing event under the declared assumptions. It does not supply missing nuclear data.
+The audit also writes each case's exact suppressed-channel classes and region assignments.
+Those external records preserve empty lists explicitly; the compact evidence retains their names and hashes.
 
 | Quantity, worst retained case | Copper | Stainless steel |
 |---|---:|---:|
@@ -140,6 +142,7 @@ No criterion can replace missing original measurements.
 | An unknown daughter stopped result writing. | The summary indexed a daughter absent from the decay chain. | A missing state had no record to read. | Classify absent daughters as unresolved. This preserves their count instead of discarding it. |
 | Hard-coded endpoint and radius could differ from the scenario. | The beta path duplicated evaluated and geometry inputs. | Two copies could describe different targets. | Read retained inputs and hash them. This preserves one source of truth. |
 | Non-finite path lengths could produce invalid output. | The stopping inverse checked negativity only. | An invalid distance could pass through the calculation. | Require finite nonnegative paths. This enforces the physical domain. |
+| The audit command initially lacked its helper import path. | A direct helper import preceded the existing environment setup. | The test environment hid the missing setup step. | Import the established setup module first. A fresh-process test now checks the real command environment. |
 | Exact audit equality rejected a correct JSON round trip. | NumPy and Python accumulated floating-point sums differently. | The same sum differed at the last bits. | Use a 2e-15 relative allowance, with zero absolute allowance. Do not weaken physical gates. |
 
 The [verification record](verification.json) gives exact checks and results.

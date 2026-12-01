@@ -2,8 +2,13 @@
 from copy import deepcopy
 import unittest
 import json
+import os
+import subprocess
+import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+from unittest.mock import patch
 import numpy as np
 import openmc
 import openmc.deplete
@@ -11,7 +16,7 @@ from activation_bound import bound
 from isomer_sensitivity import coverage_chain, group_maximum, add_production, missing_reaction_bound, unresolved_decay_bound
 from electron_stopping import StoppingCurve, load_tables, sha
 from tritium_beta_transport import beta_spectrum, fractions
-from audit_isomer_electron import read_checked, thermal_scaling, require_sum
+from audit_isomer_electron import read_checked, thermal_scaling, require_sum, suppression_record
 
 
 class IsomerTest(unittest.TestCase):
@@ -67,6 +72,34 @@ class IsomerTest(unittest.TestCase):
         result=missing_reaction_bound(chain,[node.name],power,3.,exposure=10.)
         self.assertEqual(result['states'][node.name]['atomTimeUpperAtomS'],200.)
         self.assertAlmostEqual(result['firstMissingInteractionUpperPerBarn'],600e-24)
+
+    def test_auditor_imports_in_a_fresh_command(self):
+        subprocess.run([sys.executable,'-c','import audit_isomer_electron'],
+            cwd=Path(__file__).resolve().parent,env={**os.environ,'PYTHONPATH':''},
+            text=True,capture_output=True,check=True)
+
+    def test_suppression_receipt_keeps_empty_lists_and_region_differences(self):
+        chain=openmc.deplete.Chain()
+        for name in ('W180','W180_m1','W181'):
+            node=openmc.deplete.Nuclide(name);chain.nuclide_dict[name]=len(chain.nuclides);chain.nuclides.append(node)
+        chain['W180'].add_reaction('(n,gamma)','W181',0.,1.)
+        library=SimpleNamespace(libraries=[dict(materials=['W180','W181'],path='evaluation')])
+        rates=dict(rates=[{'W180':{'(n,gamma)':.1}},{}],conservativeSE=[{},{}])
+        with TemporaryDirectory() as folder:
+            folder=Path(folder);chain_path=folder/'chain-test.xml';library_path=folder/'activation-library-v3.xml'
+            chain_path.with_suffix('.json').write_text(json.dumps(dict(rawReactionMappings={})))
+            transport=folder/'activation.json';transport.write_text(json.dumps(dict(spectra=[{}],isotopeReactions=[])))
+            record=dict(inputSHA256={str(p):'' for p in (chain_path,library_path,transport)},energyRefinement=1)
+            path=folder/'suppressed.json'
+            with patch('audit_isomer_electron.openmc.deplete.Chain.from_xml',return_value=chain), \
+                 patch('audit_isomer_electron.openmc.data.DataLibrary.from_xml',return_value=library), \
+                 patch('audit_isomer_electron.fold',return_value=rates):
+                result=suppression_record(record,path)
+            receipt=json.loads(path.read_text())
+            self.assertEqual(receipt['regionClasses'],[0,1])
+            self.assertEqual(receipt['channelClasses'][0],{'W180_m1':[]})
+            self.assertEqual(receipt['channelClasses'][1],{'W180':['(n,gamma)'],'W180_m1':[]})
+            self.assertEqual(result['sha256'],sha(path))
 
     def test_sum_audit_accepts_round_off_but_rejects_changed_data(self):
         require_sum(np.nextafter(1e-8,np.inf),1e-8)

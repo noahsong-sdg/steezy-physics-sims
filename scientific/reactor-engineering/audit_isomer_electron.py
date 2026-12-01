@@ -3,7 +3,10 @@ import json
 from pathlib import Path
 import sys
 import numpy as np
+import openmc.deplete
 from current_inventory_transport import ROOT, sha, verify
+from activation_rates import fold
+from current_inventory_history import replace_initial_rates
 
 
 def require_sum(actual,expected):
@@ -48,6 +51,30 @@ def beta_summary(record):
         'subKeVEnergyFraction','targetRadiusCM','stoppingSource','scope')} | dict(cases=cases)
 
 
+def suppression_record(record,path):
+    inputs=[Path(p) for p in record['inputSHA256']]
+    chain_path=next(p for p in inputs if p.name.startswith('chain-') and p.suffix=='.xml')
+    library_path=next(p for p in inputs if p.name=='activation-library-v3.xml')
+    transport_path=next(p for p in inputs if p.name=='activation.json')
+    chain=openmc.deplete.Chain.from_xml(chain_path)
+    library=openmc.data.DataLibrary.from_xml(library_path)
+    paths={n:e['path'] for e in library.libraries for n in e['materials']}
+    transport=json.loads(transport_path.read_text())
+    mappings=json.loads(chain_path.with_suffix('.json').read_text())['rawReactionMappings']
+    rates=fold(chain,library,transport['spectra'][record['energyRefinement']-1],mappings)
+    replace_initial_rates(transport,rates['rates'],rates['conservativeSE'])
+    classes=[];indices=[]
+    for region in rates['rates']:
+        missing={n.name:sorted({r.type for r in n.reactions}) for n in chain.nuclides
+            if n.name not in paths or {r.type for r in n.reactions}-region.get(n.name,{}).keys()}
+        if missing not in classes:classes.append(missing)
+        indices.append(classes.index(missing))
+    path.write_text(json.dumps(dict(channelClasses=classes,regionClasses=indices,
+        scope='All listed channels for each named state are suppressed. An empty list still has unknown neutron reactivity.'),indent=2)+'\n')
+    return dict(path=path.name,sha256=sha(path),classes=len(classes),
+        statesPerClass=[len(c) for c in classes],regionCount=len(indices))
+
+
 def thermal_scaling(cases,regional_powers):
     results=[]
     for case in cases:
@@ -88,6 +115,7 @@ def audit(folder):
                         states[n]=states.get(n,0.)+v['atomTimeUpperAtomS']
                 isomers.append({k:v for k,v in r.items() if k not in ('regions','controls','inputSHA256')}
                     | dict(largestMissingAtomTimeStates=sorted(states.items(),key=lambda x:-x[1])[:12],
+                        suppressedChannels=suppression_record(r,folder/f'{backing}-s{seed}-e{level}-suppressed.json'),
                         controlledParents=len(r['controls']),controlledMetastableStates=sum(len(c['states']) for c in r['controls'].values())))
         path=ROOT/f'output/tritium-beta-{backing}-v3-20261201/result.json'
         betas.append(beta_summary(read_checked(path)));inputs[str(path)]=sha(path)
