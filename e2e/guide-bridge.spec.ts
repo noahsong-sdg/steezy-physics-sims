@@ -199,7 +199,7 @@ test('reference pages use the existing simulator rather than nesting a second ap
  await frame.goto('/how-it-works.html');await expect(frame.locator('.sources a').first()).toHaveAttribute('target','_blank');
  await frame.locator('.brand').click();await expect(page.locator('#window-guide')).toBeHidden();
  await page.getByRole('button',{name:'Docs & tutorials',exact:true}).click();
- await frame.goto('/qualification.html');await frame.getByRole('link',{name:'Mass Spinner'}).click();
+ await frame.goto('/qualification.html');await frame.getByRole('link',{name:'physics menagerie'}).click();
  await expect(page.locator('#window-guide')).toBeHidden();await expect(page.locator('#fuel-currentA')).toHaveValue(current);
  expect(context.pages().length).toBe(pages);await expect(page.locator('.sim-workspace')).toHaveCount(1);
 });
