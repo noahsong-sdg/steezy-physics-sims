@@ -8,7 +8,7 @@ import {setupPlantGuide} from './guide-plant.js';
 import {mountProjectPractice} from './project-learning.js';
 /** Links in the separate reader work without this script. Embedded readers use application actions. */
 export function setupGuideReader(win:Pick<Window,'document'|'parent'|'opener'|'location'|'matchMedia'|'addEventListener'|'open'>=window){
- if(win.location.pathname==='/learn.html'&&['#project-route','#project-practice','#tutorials'].includes(win.location.hash)){win.location.replace(`/studies.html${win.location.hash}`);return;}
+ if(['/learn','/learn.html'].includes(win.location.pathname)&&['#project-route','#project-practice','#tutorials'].includes(win.location.hash)){win.location.replace(`/studies.html${win.location.hash}`);return;}
  const doc=win.document,embedded=win.parent!==win;doc.body.classList.toggle('embedded',embedded);
  if(!embedded){
   const header=doc.querySelector('header');

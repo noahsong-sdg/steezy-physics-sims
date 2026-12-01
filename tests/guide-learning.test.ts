@@ -101,3 +101,12 @@ test('necessary definitions precede diagrams and heating provides a direct pin a
  assert.ok(heat.querySelector('[data-guide-action="compositionPlot"]'));
  assert.match(heat.textContent!,/same physical time.*temperature, speed and composition/s);
 });
+
+for(const pathname of ['/learn','/learn.html'])test(`old library fragments retain their destination at ${pathname}`,()=>{
+ for(const hash of ['#project-route','#project-practice','#tutorials']){
+  const redirects:string[]=[];
+  const win={location:{pathname,hash,replace:(url:string)=>redirects.push(url)}} as unknown as Parameters<typeof setupGuideReader>[0];
+  setupGuideReader(win);
+  assert.deepEqual(redirects,[`/studies.html${hash}`]);
+ }
+});

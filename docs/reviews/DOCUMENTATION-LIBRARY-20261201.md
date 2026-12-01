@@ -63,3 +63,8 @@ The final local browser checks passed: 14 library/navigation checks and two embe
 Browser qualification exposed tutorial links that navigated the top-level window. The library reused the model-card target for reading links. In an attached reader, this replaced the running simulator. Reading links now use their current browsing context; model links retain top-level navigation. This preserves simulator state without special-case routing code. A unit regression checks both link boundaries. Browser coverage follows the supporting-studies link to retained specialist tutorials and exercises the attached tutorial controls.
 
 The full offline suite passed on the previous candidate. Legacy layout assertions were updated to check the requested library structure and retained supporting content. The corrected reader candidate requires fresh full qualification.
+
+
+## Production clean URLs
+
+Cloudflare serves extensionless page addresses. The old library fragment redirect compared only /learn.html, so an old bookmark at /learn could miss the retained study. The redirect now accepts both explicit page addresses. Regression tests cover all three retained fragments at each address. This fixes the URL boundary without changing unrelated reader paths or adding general URL rewriting. Eleven focused tests, the main and test typechecks, and the build passed before fresh CI qualification.
