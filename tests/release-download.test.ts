@@ -69,10 +69,13 @@ test('release transport handles redirects, deployment controls and proxy CONNECT
  assert.deepEqual(await inspect('/old'),{status:301,location:'/guide#current'});assert.equal(proxyCalls,1);
 });
 
-test('release tooling and deployment checks use the configured Worker address',async()=>{
+test('release tooling and deployment checks use the configured Pages address',async()=>{
  const config=JSON.parse(await readFile('wrangler.jsonc','utf8'));
- assert.equal(RELEASE_ORIGIN,`https://${config.name}.fieldwork-plasma-lab.workers.dev/`);
+ assert.equal(RELEASE_ORIGIN,`https://${config.name}.pages.dev/`);
+ assert.equal(config.pages_build_output_dir,'./release');
+ assert.equal(config.assets,undefined);
  const workflow=await readFile('.github/workflows/deploy.yml','utf8');
+ assert.ok(workflow.includes(`wrangler pages deploy release --project-name ${config.name} --branch main --force`));
  assert.ok(workflow.includes(`${RELEASE_ORIGIN}release-manifest.json`));
  assert.ok(workflow.includes(`PLAYWRIGHT_BASE_URL: ${RELEASE_ORIGIN.slice(0,-1)}`));
 });
