@@ -70,7 +70,8 @@ test('saved right-edge playback stays usable when the tutorial opens and the sce
   return elapsed>0&&scene.dataset.model==='Coupled run'&&plot.dataset.model==='Coupled run'
    &&Number(scene.dataset.timeS)===elapsed&&Number(plot.dataset.timeS)===elapsed;
  }),{timeout:30_000}).toBe(true);
- await play.evaluate(button=>{if(button.getAttribute('aria-pressed')==='true')(button as HTMLButtonElement).click();});
+ // Pause in one task so an ended run cannot restart during the test click.
+ await play.evaluate(element=>{const button=element as HTMLButtonElement;if(button.getAttribute('aria-pressed')==='true')button.click();});
  await expect(play).toHaveAttribute('aria-pressed','false');
  const elapsed=await time.inputValue();
  await page.getByRole('button',{name:'Close Tutorials',exact:true}).click();await expect(page.locator('#window-guide')).toBeHidden();await expect.poll(bounded).toBe(true);

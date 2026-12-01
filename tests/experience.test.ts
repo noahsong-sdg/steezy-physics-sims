@@ -33,7 +33,8 @@ test('playground pins its source, cancels old work and clears stale asynchronous
  };
  const buttons=['1','2','3','4'].map(level=>({...node('level-'+level),dataset:{level}}));
  const body=node('body');body.dataset={level:'1'};
- const document={body,getElementById:node,querySelectorAll:(selector:string)=>selector==='button[data-level]'?buttons:[body,...buttons]};
+ const navDom=new JSDOM('<nav></nav>');t.after(()=>navDom.window.close());
+ const document={body,getElementById:node,querySelector:()=>navDom.window.document.querySelector('nav'),querySelectorAll:(selector:string)=>selector==='button[data-level]'?buttons:[body,...buttons]};
  const location={search:'?level=3',href:'https://example.com/?level=3'};
  let copied!:()=>void;
  const globals={document,location,navigator:{clipboard:{writeText:()=>new Promise<void>(resolve=>copied=resolve)}},history:{replaceState(_a:unknown,_b:unknown,url:URL){location.href=url.href;}}};
@@ -46,7 +47,8 @@ test('playground pins its source, cancels old work and clears stale asynchronous
  const ui=setupExperience({invalidate:()=>cancelled++,selectMode:()=>runs++,showView:()=>{}});
  assert.equal(body.events.has('click'),false,'ordinary page clicks must not enter a level');
  node('neutral-density').value='1e18';node('mass-a').value='190';node('charge-b').value='3';
- buttons[0].events.get('click')();
+ const machine=navDom.window.document.querySelector('select')!;
+ machine.value='1';machine.dispatchEvent(new navDom.window.Event('change'));
  assert.equal(ui.level,'1');assert.equal(node('neutral-density').value,'0');
  assert.equal(node('mass-a').value,'40');assert.equal(node('charge-b').value,'1');
  assert.equal(node('resolution').value,'2e-8');assert.equal(node('particles').value,'96');
@@ -55,7 +57,7 @@ test('playground pins its source, cancels old work and clears stale asynchronous
  assert.equal(node('share-link').hidden,false);
  node('field').value='.2';ui.sync();copied();await pending;
  assert.equal(node('share-link').hidden,true);assert.equal(node('share-status').textContent,'');
- const before=runs;buttons[1].events.get('click')();
+ const before=runs;machine.value='centrifuge';machine.dispatchEvent(new navDom.window.Event('change'));
  assert.equal(ui.level,'2');assert.equal(node('live-update').checked,false);assert.equal(runs,before);
  assert.equal(cancelled,3);
 });

@@ -12,7 +12,7 @@ export const ANTARES_COMPONENTS=[
   limit:'One-speed attenuation only. Scattering buildup, streaming, dose, and a real shield design are not calculated.'},
  {id:'drums',name:'Reactivity control drums',material:'Antares names graphite and boron carbide.',
   purpose:'Drum rotation changes the absorber orientation relative to the core. This changes neutron losses.',
-  question:'Can the same multiplication factor produce growth or decay?',control:'Multiplication factor k',unit:'',min:.95,max:1.05,step:.005,value:1,
+  question:'When does neutron multiplication give growth, stability, or decay?',control:'Multiplication factor k',unit:'',min:.95,max:1.05,step:.005,value:1,
   explanation:'Each generation contains k times the previous population: N(g)/N(0) = kᵍ.',
   limit:'Specified k is not a drum-angle calculation. Delayed neutrons, feedback, and physical response time are excluded.'},
  {id:'core',name:'Graphite core and TRISO fuel',material:'Antares names TRISO fuel in prismatic graphite.',
