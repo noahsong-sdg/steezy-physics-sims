@@ -1,3 +1,4 @@
+import {graduateTransportTheory,graduateTransportStudy,mountGraduateStudy} from './antares-graduate-study.js';
 import {equationButton,mountAntaresDerivations} from './antares-derivations.js';
 import {materialsIntroduction,materialsTransportReading,materialsEngineeringReading,REACTOR_CHAPTERS,acceleratorCaption} from './antares-chapters.js';
 export type AntaresPage='reactor'|'materials'|'accelerator';
@@ -47,7 +48,8 @@ export function mountAntaresWorkspace(page:AntaresPage){
   plots.append(Object.assign(document.createElement('div'),{innerHTML:equationButton('temperature','T = 2Ekin/(f kB)')}));
   const temperature=document.createElement('p');temperature.textContent='The atomic temperature plot uses T = 2Ekin/(f kB). Ekin is kinetic energy, f counts independent velocity components, and kB is Boltzmann’s constant. Atomic snapshots are a separate selected record, identified by their own controls.';plots.append(temperature);
   const atomicTitle=document.createElement('h3');atomicTitle.textContent='Temperature of the atomic snapshot record';plots.append(atomicTitle);move('atomic-plot',plots);figure(document.getElementById('atomic-plot')!,4,'Temperature against time for the selected atomic snapshot record. This is separate from the transport selection. The trace tests numerical behavior, rather than spatial heat transport.');
-  const transport=document.createElement('article');transport.className='chapter-reading';transport.innerHTML=materialsTransportReading();reading.append(transport);move('transport-lesson',reading);
+  const transport=document.createElement('article');transport.className='chapter-reading';transport.innerHTML=graduateTransportTheory()+materialsTransportReading();reading.append(transport);move('transport-lesson',reading);
+  const graduate=document.createElement('article');graduate.innerHTML=graduateTransportStudy();reading.append(graduate);mountGraduateStudy(graduate);
   const engineering=document.createElement('article');engineering.className='chapter-reading';engineering.innerHTML=materialsEngineeringReading();reading.append(engineering);move('thermal-host',reading);
   disclosure('material-vacancy-appendix','Additional study: vacancy formation energy',[document.getElementById('vacancy-lesson')!]);
   const h=reading.querySelector('#transport-lesson h2');if(h)h.textContent='Check whether the conductivity estimate is stable';

@@ -81,3 +81,16 @@ test('chapters explain the example before the experiment and keep figures connec
  await page.evaluate(()=>{location.hash='vacancy-lesson';});await expect(page.locator('#material-vacancy-appendix')).toHaveAttribute('open','');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
+test('graduate materials study connects theory, block analysis, and report requirements',async({page})=>{
+ await page.goto('/antares-materials.html#graduate-transport-theory');
+ await expect(page.getByRole('heading',{name:'Establish what this finite cell measures'})).toBeVisible();
+ await page.locator('[data-antares-derivation="graduate-continuity"]').click();
+ await expect(page.getByRole('dialog')).toContainText('Conservation is a balance law');
+ await page.getByRole('button',{name:'Close derivation'}).click();
+ await page.locator('#graduate-block').selectOption('4');
+ await expect(page.locator('#graduate-block-result')).toContainText('4 blocks; mean 2.0000');
+ await page.locator('#graduate-series').fill('');
+ await expect(page.locator('#graduate-block-result')).toContainText('Supply numeric observations');
+ await expect(page.locator('#graduate-transport-study')).toContainText('independent reviewer');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});
