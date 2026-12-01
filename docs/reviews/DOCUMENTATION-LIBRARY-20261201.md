@@ -40,7 +40,7 @@ The change is local. It has not been deployed. Writing follows the project guida
 
 ## Release preparation and navbar name
 
-The navbar brand now reads “physics menagerie” on the simulator, Antares, Laurelin, and document readers. The label existed in separate HTML templates and the reader header renderer. Each owning declaration changed; page titles and scientific text keep their existing names.
+The navbar brand now reads “atom planetarium” on the simulator, Antares, Laurelin, and document readers. The label existed in separate HTML templates and the reader header renderer. Each owning declaration changed; page titles and scientific text keep their existing names.
 
 An isolated release worktree excludes the unrelated Antares scene and custom-selector edits. This keeps the release limited to documentation organization, navigation, and the navbar label.
 
