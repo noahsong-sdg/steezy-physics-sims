@@ -107,3 +107,21 @@ Record reviewer name, date, exact evidence revision, objections, and requested c
 A model-generated answer key is not learner evidence or independent human review.
 
 </details>
+
+## Current-target inventory and energy task
+
+Read the [current-target study](../../reviews/graduate-current-inventory-20261130/README.md).
+Complete these tasks before opening the Tutorial 7 assessment answer.
+
+1. Derive initial atom counts from cylindrical region boundaries and material number densities. Check all volume and density units.
+2. Explain why tritium outside the beam footprint emits decay energy but does not undergo direct beam fusion.
+3. Derive the conversion from energy per sampled photon to physical deposited watts. Show where source normalization enters.
+4. Close a photon-energy account with 359.6 nW emitted, 316.7 nW absorbed by the assembly, and 42.8 nW escaped.
+5. The target absorbs 19.7 nW of that assembly total. Explain why adding both deposition values would double-count energy.
+6. Interpret a conditional unsupported-path bound of 8.81e-10 against a 1e-9 criterion. State which uncertainties the bound excludes.
+7. Explain why a 1.24e-5 K conditional temperature increment does not establish a universal hot-spot bound or component survival.
+8. Propose a shutdown-dose benchmark observable and a reserved comparison before changing any nuclear-data selection.
+9. Explain why a 15-second scenario cannot establish an inventory after months of operation.
+
+Require a separate judgment on conservation, source identity, path coverage, uncertainty, deposition, and physical validation.
+Record the evidence revision and reviewer objections. Keep actual learner performance separate from the model-generated answer key.
