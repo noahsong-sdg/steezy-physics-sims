@@ -1,0 +1,11 @@
+{
+  "sourceSHA256": "04b756057ac58ac69e5493778c6d0d75ef1157edcecfc0458de0d2fc9a40128d",
+  "executableSHA256": "fd78befdfc9c5049873fced6f0bbc17d57956834b09693e202eb9f2fc8e6e0b9",
+  "compilerCommand": "MPICH_CC=/usr/bin/clang /Users/noahs/Developer/salamander-env/envs/moose/bin/mpicc scientific/reactor-engineering/mpi_finalize_probe.c -Wl,-rpath,/Users/noahs/Developer/salamander-env/envs/moose/lib -o /tmp/mass-spinner-response-mpi",
+  "environment": {
+    "FI_PROVIDER": "tcp;ofi_rxm",
+    "FI_TCP_IFACE": "en0"
+  },
+  "exitCode": 0,
+  "stdout": "sum=1 finalize=0"
+}

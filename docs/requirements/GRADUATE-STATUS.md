@@ -407,3 +407,18 @@ Uncertainty-aware group-fold comparisons pass, but a local capture difference re
 The absolute reaction budget prioritizes backing product and decay paths without treating reaction counts as deposited heat.
 Tutorial 7 and the assessment connect normalization, source weighting, rate precision, inventory, and deposited-energy limits.
 Complete activation paths, evaluated-data conflicts, delayed deposition, physical validation, and actual human assessment remain open.
+
+
+## Current-source reaction response, 30 November 2026
+
+The [continuous-response study](../reviews/graduate-activation-response-20261130/README.md) closes the declared initial-material numerical gates for both backings.
+All eight window precision gates, twelve response checks, and twelve seed, mapping, and analogue comparisons pass.
+Worst local reaction errors are below 8.8% for both backings; worst local flux errors stay below 2.5%.
+The old grouped fold, failed precision stages, MPI failures, and rejected restart test remain preserved.
+Fresh transport resolves the two copper failures without changing thresholds or increasing particles per batch.
+The analogue controls remain noisy; their compatibility does not establish a small physical bias.
+Continuous-response consistency uses shared evaluated data and does not provide independent nuclear-data validation.
+The absolute budget keeps reaction counts separate from actual delayed heating.
+Tutorial 7 and the submission add derivation, prediction, and interpretation tasks.
+Complete products, daughter paths, intrinsic activity, delayed deposition, physical validation, and actual human assessment remain open.
+Physical qualification and live app admission remain false.
