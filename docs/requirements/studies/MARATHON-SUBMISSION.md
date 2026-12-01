@@ -102,6 +102,28 @@ These are exercise values. Each response uses its own matching primary thermal o
 
 Derivation, proposed checks, and interpretation: **Not submitted.**
 
+### Current-spectrum and shutdown-heat investigation
+
+Use the current geometry and source record for the selected backing.
+
+1. Derive group-flux normalization from sampled track length, source rate, and cylindrical volume.
+2. Explain why a beam-only tally misses activation in a larger target.
+3. Derive physical probability, sampling probability, and particle weight for angular intervals.
+4. Check weighted source normalization and the first two direction-cosine moments.
+5. Explain why a compatible reaction comparison with large errors can fail a precision requirement.
+6. Identify which current regions and reactions require more sampling. Give an absolute energy-significance test.
+
+For a separate exercise, set initial product inventory to zero and production to 100 atoms/s.
+Use decay constant 0.1/s, irradiation time 10 s, and shutdown time 5 s.
+Assume mean deposited decay energy of 1 MeV per decay for this exercise only.
+
+7. Calculate inventory at shutdown and five seconds later.
+8. Calculate activity and deposited power at the later time.
+9. Explain why the result does not establish actual deposited energy, complete chain coverage, or target temperature.
+10. State how initial tritium activity and delayed daughter production change the required inventory account.
+
+Derivation, retained source identities, calculations, and interpretation: **Not submitted.**
+
 ### One-page decision and oral defense
 
 State one engineering question, the applicable operating range, and a falsifiable conclusion.
@@ -135,6 +157,12 @@ They do not overlap under the declared linear model and positive added source.
 The homogeneous added boundary conditions and zero added initial state must match the primary problem.
 Changed capacity changes the operator; unchanged primary peaks do not justify response transfer.
 Separate thermal and source tests cannot establish unmeasured material properties or complete delayed heating.
+
+For the single-product exercise, N at shutdown is about 632.121 atoms.
+Five seconds later it is about 383.400 atoms, with activity 38.3400 Bq.
+The stated deposited energy gives power about 6.143e-12 W.
+The conversion uses 1 MeV=1.602176634e-13 J.
+An emitted endpoint energy cannot replace the mean deposited energy without another physical account.
 
 Score each category from 0 to 3:
 

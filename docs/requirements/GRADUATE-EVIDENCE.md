@@ -603,3 +603,16 @@ Conditional combined brackets remain separate across the two tested capacity hyp
 This resolves the loose no-conduction-bound obstruction under the retained model; it does not establish measured material properties or safe operation.
 Tutorial 7 and the independent assessment add the derivation, prediction, and interpretation tasks.
 Current-source activation spectra, complete reaction paths, delayed deposition, physical validation, and actual human assessment remain open.
+
+
+## Current-source activation spectra, 30 November 2026
+
+The [current-source study](../reviews/graduate-current-activation-spectra-20261130/README.md) completes sixteen transport runs for both backings.
+All region-to-target integrals pass. Weighted-source strengths, fields, and angular moments pass independent checks.
+Worst local total-flux relative error falls from about 75% to 1.37%.
+Rare capture errors still reach 26.7% for copper and 16.3% for steel; overall diagnostic acceptance remains open.
+Two coarse weighted-versus-analogue controls fail unchanged comparison criteria.
+Uncertainty-aware group-fold comparisons pass, but a local capture difference reaches 29.8%; accurate complete activation rates are not established.
+The absolute reaction budget prioritizes backing product and decay paths without treating reaction counts as deposited heat.
+Tutorial 7 and the assessment connect normalization, source weighting, rate precision, inventory, and deposited-energy limits.
+Complete activation paths, evaluated-data conflicts, delayed deposition, physical validation, and actual human assessment remain open.

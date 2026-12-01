@@ -942,6 +942,73 @@ A response refinement pass does not validate the film, coolant, source spectrum,
 
 </details>
 
+<a id="current-activation-spectra"></a>
+## Connect the current neutron spectrum to delayed heat
+
+The old inventory and current assembly use different source and geometry definitions.
+Equal alloy composition does not make their local neutron spectra interchangeable.
+The [current-source study](reviews/graduate-current-activation-spectra-20261130/README.md) samples both actual target backings.
+It separates the beam footprint and outer annulus, with film and backing depth regions.
+
+For source rate S, region volume V, and sampled group track length Lg per source particle:
+
+```math-static
+\Phi_g=\frac{S L_g}{V},\qquad
+r_j=\sum_g\Phi_g\sum_k n_k\overline{\sigma}_{k,j,g}.
+```
+
+Phi is group-integrated neutron flux in n/(cm² s).
+The number density nk and microscopic cross section must use consistent units.
+The reaction density rj has units reactions/(cm³ s).
+A group-averaged cross section assumes a spectrum shape inside each energy group.
+Compare its folded rate with a direct continuous-energy reaction tally.
+Check local sampling error separately from agreement within that error.
+The [OpenMC tally guide](https://docs.openmc.org/en/stable/usersguide/tallies.html) defines the score normalization used here.
+
+The initial eight runs pass whole-target integral checks but fail local precision limits.
+Rare nearly parallel tracks can dominate a thin-film estimate.
+The follow-up samples twelve angular intervals more often and applies source weights.
+For physical source probability pi and sampling probability qi, the weight is pi/qi.
+The weighted source keeps the original isotropic distribution in expectation.
+The [OpenMC source-sampling rule](https://docs.openmc.org/en/latest/methods/source_sampling.html) defines this correction.
+It does not change the physical beam into a grazing beam.
+
+All sixteen current-source runs pass the region-to-target spectrum integral check.
+Weighted sampling reduces the worst local total-flux relative error from about 75% to 1.37%.
+Rare capture errors still reach 26.7% for copper and 16.3% for steel.
+Two coarse weighted-versus-analogue controls fail and remain visible.
+A local grouped capture rate also differs from its direct tally by up to 29.8%.
+Agreement within large errors does not establish precise activation rates.
+The [retained report](reviews/graduate-current-activation-spectra-20261130/README.md) separates these failures from the source-moment checks.
+
+For one radioactive product with constant production R and decay constant lambda:
+
+```math-static
+\dot N=R-\lambda N,\qquad
+N(t)=N(0)e^{-\lambda t}+\frac{R}{\lambda}(1-e^{-\lambda t}),\qquad
+P_{\rm dep}=\lambda N\overline E_{\rm dep}.
+```
+
+R is production in atoms/s. N is product inventory in atoms.
+After shutdown, set R to zero for this single-path exercise.
+A full chain also includes daughter production and neutron removal.
+The deposited mean energy is not automatically the emitted decay energy.
+Escaping photons and other decay-energy channels require a separate deposition account.
+
+Predict first: if total flux has 2% relative error but capture has 30%, can the spectrum establish precise capture activation?
+
+<details>
+<summary>Check the current-spectrum answer</summary>
+
+No. A precise sum over energy does not guarantee a precise reaction-weighted integral.
+Rare low-energy tracks can contribute little total flux but much capture response.
+Empty sampled groups do not establish zero physical response.
+Compare absolute reaction rates, their energy significance, and unresolved source tails before choosing the next calculation.
+A compatible fold, complete reaction chain, and deposited-energy account establish different parts of the argument.
+None alone establishes shutdown temperature or safe target operation.
+
+</details>
+
 Complete the target task in the [independent study submission](requirements/studies/MARATHON-SUBMISSION.md).
 Keep predictions, calculations, revised interpretation, and reviewer feedback as separate records.
 No actual learner assessment or independent human review has yet occurred.
