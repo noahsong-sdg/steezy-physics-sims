@@ -1,8 +1,12 @@
 # Release deployment
 
-The primary free address is https://atom-planetarium.fieldwork-plasma-lab.workers.dev/. The old fieldwork-plasma-lab Worker remains available for existing links. The new Worker serves the same qualified site artifact.
+The primary free address is https://atom-planetarium.pages.dev/. The older Workers addresses remain available for existing links. Pages serves the same qualified site artifact.
 
-The workflow uses repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Local Wrangler OAuth does not give credentials to Actions.
+Workers URLs include an account namespace. Pages uses the project name alone before pages.dev. The release workflow uses Pages Direct Upload with the production branch main. The Wrangler configuration sets pages_build_output_dir.
+
+For a new account, create the Pages project before deployment. Wrangler 4.164.0 can delegate project creation to Workers. Use wrangler pages project create atom-planetarium --production-branch main --force to create Pages directly. This flag selects the hosting platform; it does not delete a project. The deployment command also uses --force to keep Pages as the target if a project must be created again. Established Pages projects deploy directly.
+
+The workflow uses repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. The token needs Cloudflare Pages Edit permission for the account. Local Wrangler OAuth does not give credentials to Actions.
 
 Use **Deploy verified artifact** from the trusted revision of `deploy.yml` for this deployment. Select a **Verify** run with `conclusion: success`. The workflow publishes its site without another build. The manifest shows file hashes. Its source revision and lockfile must agree with the selected run.
 
