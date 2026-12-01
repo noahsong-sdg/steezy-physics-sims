@@ -4,6 +4,7 @@ export const STUDY_MACHINES=[
  {id:'blanket',name:'Fusion power reference',href:'/?level=2&machine=blanket'},
  {id:'antares',name:'Antares reactor',href:'/antares.html'},
  {id:'laurelin',name:'Laurelin reactor',href:'/laurelin.html'},
+ {id:'smes',name:'SMES storage',href:'/smes.html'},
  {id:'1',name:'Mass filter',href:'/?level=1'},
  {id:'3',name:'Separation models',href:'/?level=3'},
  {id:'4',name:'Research records',href:'/?level=4'},

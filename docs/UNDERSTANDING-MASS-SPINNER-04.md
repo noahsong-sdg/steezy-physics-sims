@@ -712,3 +712,5 @@ The [comparison record](requirements/studies/S-01-SRL-COMPARISON.md) retains the
 </details>
 
 Complete the [independent study submission](requirements/studies/MARATHON-SUBMISSION.md) before reading its reviewer criteria.
+
+[Routing and pumping implementation](../src/fuel-centrifuge.ts) · [Next: 05 · Fusion fuel cycle](UNDERSTANDING-MASS-SPINNER-05.md)
