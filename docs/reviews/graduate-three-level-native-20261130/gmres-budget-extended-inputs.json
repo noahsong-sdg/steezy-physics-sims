@@ -1,0 +1,301 @@
+{
+  "callCount": 18,
+  "balancedComparisons": 17,
+  "failureRegressions": 1,
+  "baselineSummarySHA256": "7d3ccf0c514f4b77272e46e50e6b80a6a58bd16452206014ca6dab0c65e309e2",
+  "budgetSummarySHA256": "316d8d52746254c364a72f2d94d485e0b147aa47060975ed719732bd79aa6126",
+  "calls": [
+    {
+      "index": 0,
+      "parameters": {
+        "tau": 1000.0,
+        "theta": 1.0,
+        "q": 0.001,
+        "cells": 1024,
+        "angles": 64,
+        "frequencies": 128
+      },
+      "inputSHA256": "a62dfe87c16cfbdeca03c293e70cd8a108821ee8a860406bc5550d540f045d89",
+      "originalReturnCode": 0,
+      "referenceKind": "balanced-extended",
+      "referenceSHA256": "9f4f6c6f54263510a395ee5470ec7391d97d8658e418123a795f7959280005c3",
+      "referenceEscapedPower": 0.0009444168187383608
+    },
+    {
+      "index": 1,
+      "parameters": {
+        "tau": 1000.0,
+        "theta": 1.0,
+        "q": 0.001,
+        "cells": 2048,
+        "angles": 64,
+        "frequencies": 128
+      },
+      "inputSHA256": "57a435762552a4d9de6dc609cc2849eed5ee97007f3701f1818b044f5408bbc7",
+      "originalReturnCode": 0,
+      "referenceKind": "balanced-extended",
+      "referenceSHA256": "c6c09aa755db4d4081d12b6533e32aef7b911f29147bbcafe4316a7c88dc0b9a",
+      "referenceEscapedPower": 0.0009443370778475044
+    },
+    {
+      "index": 2,
+      "parameters": {
+        "tau": 1000.0,
+        "theta": 1.0,
+        "q": 0.001,
+        "cells": 2048,
+        "angles": 128,
+        "frequencies": 128
+      },
+      "inputSHA256": "54dd7b0c5f92750ab1be171dfeab063e831d37e47388659854156ee0c33de7e1",
+      "originalReturnCode": 0,
+      "referenceKind": "balanced-extended",
+      "referenceSHA256": "34c40230aae54040f80f24880a4231e9cfdf201dc4da6d17d615d8cfd5ae985f",
+      "referenceEscapedPower": 0.0009443370778473253
+    },
+    {
+      "index": 3,
+      "parameters": {
+        "tau": 1000.0,
+        "theta": 1.0,
+        "q": 0.001,
+        "cells": 2048,
+        "angles": 64,
+        "frequencies": 256
+      },
+      "inputSHA256": "451c6b7f4d7240ca9895bb00c2dfaece5c6ec95d21faab514685a5f9e1c4f5d9",
+      "originalReturnCode": 0,
+      "referenceKind": "balanced-extended",
+      "referenceSHA256": "9a9760004a582752ed11d30f165843e89648d1366ba1ae33d2e626298b50759a",
+      "referenceEscapedPower": 0.0009443370778474812
+    },
+    {
+      "index": 4,
+      "parameters": {
+        "tau": 100000.0,
+        "theta": 1.0,
+        "q": 0.001,
+        "cells": 1024,
+        "angles": 64,
+        "frequencies": 128
+      },
+      "inputSHA256": "8ba0d3095433a524fbba6f9a470ecc0c2718f75ab21d4844688a8ed8bff32680",
+      "originalReturnCode": 0,
+      "referenceKind": "balanced-extended",
+      "referenceSHA256": "b75061dd7132a47a0ae536cc7d0c8198110223f88431fd33c4142aa597bebd15",
+      "referenceEscapedPower": 0.00011216124400083291
+    },
+    {
+      "index": 5,
+      "parameters": {
+        "tau": 100000.0,
+        "theta": 1.0,
+        "q": 0.001,
+        "cells": 2048,
+        "angles": 64,
+        "frequencies": 128
+      },
+      "inputSHA256": "7cb631fbecc348892e46ca1b5f7dd422e2ff66452f18dcff1768a3db89217455",
+      "originalReturnCode": 0,
+      "referenceKind": "balanced-extended",
+      "referenceSHA256": "6fc438a0cb43ede3945a1d4c8d97fb400371db2cfa5dc7c0038e8047694f30ae",
+      "referenceEscapedPower": 0.00011209472971661697
+    },
+    {
+      "index": 6,
+      "parameters": {
+        "tau": 100000.0,
+        "theta": 1.0,
+        "q": 0.001,
+        "cells": 2048,
+        "angles": 128,
+        "frequencies": 128
+      },
+      "inputSHA256": "289f33694c5289ce6520b5fe49b9912e56a2239460bb7cb2f3a75c9b1b567b18",
+      "originalReturnCode": 0,
+      "referenceKind": "balanced-extended",
+      "referenceSHA256": "6ba7543683787bd5b71e17a72a479514e9f46cbad1b21c63388566474ae44420",
+      "referenceEscapedPower": 0.00011209472971654378
+    },
+    {
+      "index": 7,
+      "parameters": {
+        "tau": 100000.0,
+        "theta": 1.0,
+        "q": 0.001,
+        "cells": 2048,
+        "angles": 64,
+        "frequencies": 256
+      },
+      "inputSHA256": "91137ed1a378b9ccdcea2ecab75c6ff764b80d0032587b602853572532afc16a",
+      "originalReturnCode": 0,
+      "referenceKind": "balanced-extended",
+      "referenceSHA256": "167f7fde3544e02d29e1a3b162f4e14a28a4e244cc9ed7f70e89bf8812611f00",
+      "referenceEscapedPower": 0.00011209472971517159
+    },
+    {
+      "index": 8,
+      "parameters": {
+        "tau": 1000.0,
+        "theta": 1.0,
+        "q": 0.1,
+        "cells": 1024,
+        "angles": 64,
+        "frequencies": 128
+      },
+      "inputSHA256": "b73b8c0eb86823d08a57e6710a383fc613876562bb21f7836ee88320a0fa7ccd",
+      "originalReturnCode": 0,
+      "referenceKind": "balanced-extended",
+      "referenceSHA256": "814193d5c0846901e8996c5e3c26103846241b01b554597d88098ae63b189f9c",
+      "referenceEscapedPower": 0.014786018323823695
+    },
+    {
+      "index": 9,
+      "parameters": {
+        "tau": 1000.0,
+        "theta": 1.0,
+        "q": 0.1,
+        "cells": 2048,
+        "angles": 64,
+        "frequencies": 128
+      },
+      "inputSHA256": "36395c11ecfbcd9cb9966e74ef4ce07ede8e0e1ee849d7b6f6822ae72ae16d5e",
+      "originalReturnCode": 0,
+      "referenceKind": "balanced-extended",
+      "referenceSHA256": "4ffc16a7f24bfa66dac09891cfb50742784e62fb637a57648986ecaa1e49c4cd",
+      "referenceEscapedPower": 0.0147859820547924
+    },
+    {
+      "index": 10,
+      "parameters": {
+        "tau": 1000.0,
+        "theta": 1.0,
+        "q": 0.1,
+        "cells": 2048,
+        "angles": 128,
+        "frequencies": 128
+      },
+      "inputSHA256": "24ae571b0c1fcf8bb03be1f710361d980706952142caef8427a211785710e5a9",
+      "originalReturnCode": 0,
+      "referenceKind": "balanced-extended",
+      "referenceSHA256": "67d6ca4103931d0743eb55f33df7d53b6ee7f57b18eea5edf5d7f659505bbf20",
+      "referenceEscapedPower": 0.01478598205479226
+    },
+    {
+      "index": 11,
+      "parameters": {
+        "tau": 1000.0,
+        "theta": 1.0,
+        "q": 0.1,
+        "cells": 2048,
+        "angles": 64,
+        "frequencies": 256
+      },
+      "inputSHA256": "33ae21bfcef649a06824a8b2b9ce54e568ab276c90562d93369a13a6ca86e4cc",
+      "originalReturnCode": 0,
+      "referenceKind": "balanced-extended",
+      "referenceSHA256": "b0a9389c8d41e58592bf7d53495b3c002d9c7f85cbe5cb17aac39c885bb6504a",
+      "referenceEscapedPower": 0.014785982054792347
+    },
+    {
+      "index": 12,
+      "parameters": {
+        "tau": 1000.0,
+        "theta": 5.0,
+        "q": 0.001,
+        "cells": 1024,
+        "angles": 64,
+        "frequencies": 128
+      },
+      "inputSHA256": "b7ef6d3fb55081529676ba36f256da2bf52d8197eed9a9aca3404be137e59ff0",
+      "originalReturnCode": 0,
+      "referenceKind": "balanced-extended",
+      "referenceSHA256": "180f796acb2272d4bd2b4f02397c19555ea81ddb38ab62d8c1f0f1411f767431",
+      "referenceEscapedPower": 7.1653847077904585e-06
+    },
+    {
+      "index": 13,
+      "parameters": {
+        "tau": 1000.0,
+        "theta": 5.0,
+        "q": 0.001,
+        "cells": 2048,
+        "angles": 64,
+        "frequencies": 128
+      },
+      "inputSHA256": "671c87fceeb3acb1a909a02b38d36f064a40a7cfc69e73729412254df2f16ddd",
+      "originalReturnCode": 1,
+      "referenceKind": "successful-budget-regression",
+      "referenceSHA256": "f125b34a7bbf62513cd6ef4fea524fc33dc6563c4d504053f2a1af5b4625dd97",
+      "referenceEscapedPower": 7.162770142943351e-06
+    },
+    {
+      "index": 14,
+      "parameters": {
+        "tau": 100000.0,
+        "theta": 5.0,
+        "q": 0.001,
+        "cells": 1024,
+        "angles": 64,
+        "frequencies": 128
+      },
+      "inputSHA256": "76c812edc4db988f0255a356fffea174d17d843cc165b44d9c1b7237c0f0c5fe",
+      "originalReturnCode": 0,
+      "referenceKind": "balanced-extended",
+      "referenceSHA256": "951d7d7103d97768d07a69aa81626c92ec502b5fe8436d4ccbbe5cacaa4e7833",
+      "referenceEscapedPower": 1.6712289914081694e-07
+    },
+    {
+      "index": 15,
+      "parameters": {
+        "tau": 100000.0,
+        "theta": 5.0,
+        "q": 0.001,
+        "cells": 2048,
+        "angles": 64,
+        "frequencies": 128
+      },
+      "inputSHA256": "af8ba1ee69d2ea3fd188e8d3468254c02443f334cca5087b6becbe0ba30bb94a",
+      "originalReturnCode": 0,
+      "referenceKind": "balanced-extended",
+      "referenceSHA256": "c7f6c412b4bdcb5229969cb973ddeac4fd13937b174cc43c4683ceadc6435412",
+      "referenceEscapedPower": 1.67008752917948e-07
+    },
+    {
+      "index": 16,
+      "parameters": {
+        "tau": 100000.0,
+        "theta": 5.0,
+        "q": 0.001,
+        "cells": 2048,
+        "angles": 128,
+        "frequencies": 128
+      },
+      "inputSHA256": "b535828c9285be2c4b68d686adaad73cd44776fb483c13b0966d69986b36a913",
+      "originalReturnCode": 0,
+      "referenceKind": "balanced-extended",
+      "referenceSHA256": "dfbbed18d7a610408d6faa728bc41e8969172d8331a290c1d0e48dbf35940541",
+      "referenceEscapedPower": 1.6700875291773628e-07
+    },
+    {
+      "index": 17,
+      "parameters": {
+        "tau": 100000.0,
+        "theta": 5.0,
+        "q": 0.001,
+        "cells": 2048,
+        "angles": 64,
+        "frequencies": 256
+      },
+      "inputSHA256": "c49411d23446e2bb9484b74cf99631c984839ca97c7de57ea14d518dd173719a",
+      "originalReturnCode": 0,
+      "referenceKind": "balanced-extended",
+      "referenceSHA256": "f8f113a2498d3caf60574aba82f90ec1dc1d6d8587d76726393f585162f81ad1",
+      "referenceEscapedPower": 1.6700875274658083e-07
+    }
+  ],
+  "populationTolerance": 1e-06,
+  "relativeEscapedPowerTolerance": 1e-05,
+  "physicalValidation": false,
+  "appIntegrationAllowed": false
+}

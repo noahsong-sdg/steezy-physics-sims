@@ -1,0 +1,14 @@
+{
+  "rawFileCount": 112,
+  "rawManifestSHA256": "92d62c8dc0881230b6b08c624869d80e08d511a96dfca9cc77d76f7e10518773",
+  "numericalPassed": true,
+  "resolutionPassed": false,
+  "caseCount": 16,
+  "numericalPassingCases": 16,
+  "resolutionPassingCases": 8,
+  "casesSHA256": "35c47b895bd944442fa6b19bb51f74cdeaa8a4c35777e981c8ffe66097395379",
+  "scriptSHA256": "caff42a12c453dfd6b7f427a980d1b4d0c89ebc0371147de9b458beb88e3e07d",
+  "executableSHA256": "485b6e70bc112c23a2efcbf1f09eeb054317acbf0e12d97fd233edc6c0c7555c",
+  "physicalDeviceValidation": false,
+  "appIntegrationAllowed": false
+}

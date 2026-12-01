@@ -1,3 +1,6 @@
+import {setupTargetEngineeringReference} from './target-engineering-ui.js';
+import {setupModelScope} from './model-scope-ui.js';
+import targetEngineeringReference from '../web-assets/marathon-reference/target-engineering.json' with {type:'json'};
 import {setupFusionLaboratory,type FusionLaboratoryOptions} from './fusion-ui.js';
 import {setupTargetExposure} from './target-exposure-ui.js';
 import {setupTargetLoading} from './target-loading-ui.js';
@@ -7,6 +10,8 @@ import {setupNeutronTransport} from './neutron-transport-ui.js';
 import implantationReference from '../web-assets/marathon-reference/implantation-v35.json' with {type:'json'};
 import finiteFilmReference from '../web-assets/marathon-reference/finite-film-v38.json' with {type:'json'};
 import {setupFiniteFilmReference} from './finite-film-ui.js';
+import {setupBeamTargetReference} from './beam-target-reference-ui.js';
+import beamTargetReference from '../web-assets/marathon-reference/salamander-beam-target.json' with {type:'json'};
 import type {CoupledTargetOptions} from './coupled-target-ui.js';
 
 export interface MarathonModelsOptions {
@@ -32,6 +37,7 @@ export function setupMarathonModels({active=true,coalesceInputs=false,onState=()
  const targetHost=document.createElement('div'),neutronHost=document.createElement('div');
  targetHost.id='coupled-target';neutronHost.id='neutron-transport';
  node('target-exposure').before(targetHost);initial.after(neutronHost);
+ setupModelScope(targetHost);
  const neutrons=setupNeutronTransport(neutronHost,{active,deferWhenClosed:true});
  const target=setupCoupledTarget(targetHost,{
   active,deferReferences:true,
@@ -55,6 +61,8 @@ export function setupMarathonModels({active=true,coalesceInputs=false,onState=()
   exposure.setActive(active&&target.references.open);loading.setActive(active&&target.references.open);
  });
  setupFiniteFilmReference(target.referenceHost,finiteFilmReference);
+ setupBeamTargetReference(target.referenceHost,beamTargetReference);
+ setupTargetEngineeringReference(target.referenceHost,targetEngineeringReference);
  const source=setupFusionLaboratory({active,coalesceInputs,exposureHost:target.durationHost,onUpdate(value){
   currentSource=value;
   onSource(value);

@@ -1,0 +1,35 @@
+{
+  "status": "passed",
+  "qualified": false,
+  "appIntegrationAllowed": false,
+  "sourceSpatialConvergence": "not-tested",
+  "checks": [
+    {
+      "halfWidthCm": 1.0,
+      "sourceVolumeCm3": 4.0,
+      "unchangedOtherCellAssignments": 505,
+      "nativeMappingPassed": true,
+      "finiteExactTallyPair": true
+    },
+    {
+      "halfWidthCm": 0.5,
+      "sourceVolumeCm3": 0.5,
+      "unchangedOtherCellAssignments": 505,
+      "nativeMappingPassed": true,
+      "finiteExactTallyPair": true
+    },
+    {
+      "halfWidthCm": 0.25,
+      "sourceVolumeCm3": 0.0625,
+      "unchangedOtherCellAssignments": 505,
+      "nativeMappingPassed": true,
+      "finiteExactTallyPair": true
+    }
+  ],
+  "inputSHA256": {
+    "/Users/noahs/Developer/mass-spinner/output/graduate-steel-source-spatial-20261130/audit-evidence.py": "40e78aac2928263d0d2df23833b800c6cb760ef59c50ead40a565abb7d1d9fd1",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-steel-source-spatial-20261130/campaign.json": "3d3eedbafe99dbefcc1d8c6337038e26a3cd02ed43e3ccb6e911d693b547d24c",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-steel-point-mapping-20261130/build.json": "f599a003370ef4acf9862161d57a81fea92676332db88cc1ed6983fe295f9fa9",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-steel-point-mapping-20261130/messages.py": "92a5e9349695128b98ec81f5f369054d89ed2705fc4ee0b1edaf5fa6ee19ab90"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "caseCount": 9,
+  "passingCases": 9,
+  "testCount": 31,
+  "maximumMatrixDifference": 0.0,
+  "maximumPerturbationDifference": 3.7834568811234703e-11,
+  "sourceSHA256": {
+    "slab_local.rs": "d1b8592bac3fdc5d66a090f547f5306798a18b9ded6d96b56ea54d16075966f1",
+    "slab_tangent.rs": "358540eb74bf2f24cbe7b65d0cbb874f846c25c40deef7a2a6f82c7d0c091e7b",
+    "slab_direct.rs": "40ff76256693093b5e5eb5a070f2e98817e3ea17e25f82eef8f9b17d45d65a7f",
+    "slab_escape.rs": "e672a50f60fccf803a761ab86f361af678a17b9949bc11acb770915e4148e4b3",
+    "slab_mesh.rs": "2b96a8e7209cf5f651248ef7baf90643b2e0de6f86f0e76e9aab4efee0a8df88",
+    "two_level_transfer.rs": "6d64e497dee44a7814ece734af15f71c5ddecf0f8d96cf83499e77fb5eccc0c2"
+  },
+  "testExecutableSHA256": "af90f1e1f3468a92c9038a051baf4e7fb3ca521e610a4cbb961b49655ca22a30",
+  "rawManifestSHA256": "41d76467a3a845def21b56e09e474d6df43cde4a7382dc48c4818406288bd5c4",
+  "coupledBlocksQualified": false,
+  "physicalValidation": false,
+  "appIntegrationAllowed": false
+}

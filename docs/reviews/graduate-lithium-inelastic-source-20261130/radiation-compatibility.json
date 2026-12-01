@@ -1,0 +1,13 @@
+{
+  "collision_nodes_passed": 5,
+  "collision_outputs_byte_identical": 5,
+  "absolute_cases_passed": 6,
+  "radiation_cases_passed": 25,
+  "code_sha256": {
+    "scientific/electron-applicability/lithium_populations.rs": "fbaa116bd9a76954820a1ed50ce26a46726648657b3a35f25b2b4f0a527d280c",
+    "scientific/electron-applicability/check_lithium_radiation.py": "8aa12ef96ca475240ef8ded67dc87122f0b2d357c83d77f0588036f034713c72",
+    "scientific/electron-applicability/test_lithium_radiation.py": "34ec2b5f85ae55e80862a78ad9b8a0d0c92ef4e51fc406209899bffa5ca348ea"
+  },
+  "physical_validation": false,
+  "app_integration_allowed": false
+}

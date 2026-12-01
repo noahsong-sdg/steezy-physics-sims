@@ -1,0 +1,17 @@
+{
+  "status": "RUN_FAILED",
+  "sha256": {
+    "scientific/continuous-extraction/run_current_drive.py": "8f2a22faf91086486e5b81f2a5d6a06dc30768567a14e9996769016e6c914fc7",
+    "docs/requirements/studies/S-01-CURRENT-DRIVE.md": "a7c8f22e2f76326b9990df06e0fda9c3a35c2c5c921127c620266e96f0b6729f",
+    "scientific/continuous-extraction/current_drive.rs": "537bb10917cec7d5163787fbd2123bf7a1fa17ce60db0daab61a9291891bcdcd",
+    "scientific/continuous-extraction/losses.rs": "c37875251ddd6fd329a1d1ca47393239c060c9a7c1e5e67399bfa8106c72d352",
+    "scientific/continuous-extraction/coupled.rs": "f4bc86aff154f7efc302d071afb5ecda816e799f4d1599a882cd091f50d0b16e",
+    "scientific/continuous-extraction/reference.rs": "d9d39b018e60800e078b8aa8db32b88bc51c55ff8e52f7856bbcc0caa83917d0",
+    "scientific/continuous-extraction/outlet_regions.rs": "07d747a63fd2f94f7bf272252e0b75d4f037f007a29285c2ce0daab3b8ab910a",
+    "output/graduate-current-drive-20261130/current-drive": "fddf8dc7b8ab23680a6b138f478607d2e338aa36f4ee7e04c3bfb1e7e16d2c38",
+    "output/graduate-current-drive-20261130/losses": "9f7fa9aee37f1d94d7cf32ae00657be4f9ce2ce04ff2d8fffd56183654f8b1ca",
+    "output/graduate-study-losses-20261130/separator.csv": "a5dd5a2506790e999763abf634a77b03d2312d8638b73267468443281a560cc3"
+  },
+  "failed_executable": "current-drive",
+  "returncode": 1
+}

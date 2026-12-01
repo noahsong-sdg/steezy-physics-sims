@@ -18,7 +18,7 @@ export type SimulationRequest =
  | {id:number; kind:'centrifuge'; config:EquilibriumConfig}
  | {id:number; kind:'geometry'; model:GeometryMode; config:GeometryConfig}
  | {id:number; kind:'transport'; model:TransportMode; config:TransportConfig}
- | {id:number; kind:'doublewell-dynamics'; config:DoublewellConfig}
+ | {id:number; kind:'doublewell-dynamics'; config:DoublewellConfig; backend?:'typescript-reference'|'rust-resident'}
  | {id:number; kind:'coupled-target'; schemaVersion:1; beam:FusionBeamConfig; config:CoupledTargetConfig}
  | {id:number; kind:'fuel-centrifuge'; schemaVersion:1; config:FuelConfig; includeTransport?:boolean; operation?:FuelOperation; resume?:FuelResume}
  | {id:number; kind:'fuel-operating-map'; schemaVersion:1; config:FuelConfig; options?:Parameters<typeof computeFuelOperatingMap>[1]}

@@ -1,0 +1,28 @@
+{
+  "metadataURL": "https://api.datacite.org/dois/10.17632/vxc5vzp5mn.1",
+  "metadataSHA256": "1191c59892650ae415e050b0e2871713795821bc05e67c9bc6c439db3b6ce99f",
+  "metadataBytes": 7827,
+  "datasetDOI": "10.17632/vxc5vzp5mn.1",
+  "datasetURL": "https://data.mendeley.com/datasets/vxc5vzp5mn/1",
+  "programs": [
+    "ELRAT",
+    "PRORAT"
+  ],
+  "catalogueID": "ADBL_v1_0",
+  "linkedPaperDOI": "10.1016/0010-4655(95)00032-b",
+  "licenseLabel": "Computer Physics Communications Journal Licence",
+  "sourceCodeAcquired": false,
+  "numericCoefficientsVerified": false,
+  "physicalValidation": false,
+  "appIntegrationAllowed": false,
+  "accessAttempts": [
+    {
+      "url": "https://data.mendeley.com/datasets/vxc5vzp5mn/1",
+      "result": "HTTP 403"
+    },
+    {
+      "url": "https://data.mendeley.com/public-api/datasets/vxc5vzp5mn/versions/1",
+      "result": "HTTP 403"
+    }
+  ]
+}

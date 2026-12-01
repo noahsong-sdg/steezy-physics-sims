@@ -1,0 +1,25 @@
+{
+  "purpose": "Preserve source identities without changing historical receipts.",
+  "archives": [
+    {
+      "path": "output/graduate-activation-response-closure-20261130/pilot-copper/source-v1.py",
+      "sha256": "ab9d215bcea56350ecf53dcbc7686f371591c6248c608a5dcb0477eb32f57bbb"
+    },
+    {
+      "path": "output/graduate-activation-response-confirmation-20261130/source-snapshots/activation_response_closure.py",
+      "sha256": "5525d736da60e1e910e8e97b1c361bea0e26c379b5b32949056f36b1004d8c08"
+    },
+    {
+      "path": "output/graduate-activation-response-extension-20261130/source-snapshots/activation_response_closure.py",
+      "sha256": "9662d828a12be4f6b3068b8fa7909f0643e92761d9abefe02e88f4f814dbd0a8"
+    },
+    {
+      "path": "output/graduate-activation-response-confirmation-20261130/source-snapshots/audit_activation_response_confirmation.py",
+      "sha256": "ef0a5880c66f7b79036045aa7a6a9dac61b8d73709403e0c51f2309d07cdddfa"
+    },
+    {
+      "path": "output/graduate-activation-response-extension-20261130/source-snapshots/audit_activation_response_confirmation.py",
+      "sha256": "857c59ee4869b60a79f5d348b23244bb5944e5df0b830f9516e0f0b0087af419"
+    }
+  ]
+}

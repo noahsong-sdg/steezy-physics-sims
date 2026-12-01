@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.20)
+project(target_electrons LANGUAGES CXX)
+find_package(Geant4 11.4 REQUIRED)
+include(${Geant4_USE_FILE})
+add_executable(target-electrons main.cc)
+target_compile_features(target-electrons PRIVATE cxx_std_17)
+target_link_libraries(target-electrons PRIVATE ${Geant4_LIBRARIES})

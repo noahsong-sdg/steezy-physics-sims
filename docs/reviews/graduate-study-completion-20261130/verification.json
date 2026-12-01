@@ -1,0 +1,105 @@
+{
+  "sourceRevisionBeforeCommit": "bf645a2309216ef87b92f96b99092da4def5a22d",
+  "sourceSnapshot": "Use per-file identities for this change; the parent alone does not contain it.",
+  "checks": [
+    {
+      "command": "output/graduate-study-completion-20261130/separator-tests",
+      "tests": 11,
+      "exitCode": 0
+    },
+    {
+      "command": "PYTHONPATH=scientific/continuous-extraction /Users/noahs/Developer/salamander-env/envs/moose/bin/python -m unittest test_completion_accounts test_srl_mass_scaling -v",
+      "tests": 5,
+      "exitCode": 0
+    },
+    {
+      "command": "PYTHONPATH=scientific/reactor-engineering /Users/noahs/Developer/salamander-env/envs/moose/bin/python -m unittest test_film_capacity_study -v",
+      "tests": 4,
+      "exitCode": 0
+    },
+    {
+      "command": "node_modules/.bin/tsx --test tests/marathon-course.test.ts",
+      "tests": 7,
+      "exitCode": 0
+    },
+    {
+      "command": "node_modules/.bin/playwright test e2e/completion-learning.spec.ts --workers=1",
+      "tests": 4,
+      "exitCode": 0
+    },
+    {
+      "command": "npm run typecheck",
+      "tests": null,
+      "exitCode": 0
+    },
+    {
+      "command": "npm run typecheck:infrastructure",
+      "tests": null,
+      "exitCode": 0
+    },
+    {
+      "command": "npm run lint",
+      "tests": null,
+      "exitCode": 0
+    },
+    {
+      "command": "npm run build",
+      "tests": null,
+      "exitCode": 0
+    },
+    {
+      "command": "npm run check:site",
+      "tests": null,
+      "exitCode": 0
+    }
+  ],
+  "sha256": {
+    "output/graduate-study-completion-20261130/separator-audit-v2.json": "32b259373bb319aa27c6497342dc36a3429649b90a6b86ed9c00ad714f3718ae",
+    "output/graduate-study-completion-20261130/separator-audit.json": "11ef1b4a4f95c44074a05b4e674709b3f326e8ad1bb614ff4025f9a99008e3ae",
+    "output/graduate-study-completion-20261130/initial-film-failure.json": "1f2c2afb1f1ca2135065b2989137e29bf19a57e9ad1f2af5c3b8373f3a650f93",
+    "output/graduate-study-completion-20261130/srl-comparison.json": "5a9b0583f2a99ba8bdb6df6f0e2a588d959124b6576b596d5d77a2d58471bdf0",
+    "output/graduate-study-completion-20261130/film-capacity-extension/campaign.json": "efcf68cf79b779f19fe5273442b1f094e5513d75b9e704f50d33b433a65bdaa7",
+    "output/graduate-study-completion-20261130/film-capacity-extension/audit.json": "39967ac84096d43334c2220c2e2f35748d15940b22718d1aad38f6ac35b35ab2",
+    "output/graduate-study-completion-20261130/film-capacity-extension/stainless316-50000-256.json": "5590f7e7a6cd521fc08c0d79d6695188604223732c12eb545050339325ca6515",
+    "output/graduate-study-completion-20261130/film-capacity-extension/copper-50000-256.json": "ef3b5af1d6940d1d41903539dcd56f4783b8dbefb1eba24ba7d8bad71190ac58",
+    "output/graduate-study-completion-20261130/film-capacity-extension/stainless316-100000-256.json": "cd94a04a8bd9c7e26609b8101a398d217e588d189a55b51ce5b6a5129199cc08",
+    "output/graduate-study-completion-20261130/film-capacity-extension/copper-100000-256.json": "413a25efdcafb3eb5f063877d35dc6fe7593032fac3b386abf3d6dcd243082bc",
+    "output/graduate-study-completion-20261130/film-capacity-v2/campaign.json": "4f0fa38d4ba85bb226d15124454e9080980bfee4332b25bcfd2dde8720332a7e",
+    "output/graduate-study-completion-20261130/film-capacity-v2/copper-100000-32.json": "1ac07d598f925635f3399b770016587495403d1c3357571e066a367521afa5a2",
+    "output/graduate-study-completion-20261130/film-capacity-v2/stainless316-50000-64.json": "26318e5857ddce3273d33fc2ed3f4c166cb395aeb5469e1f0c4c2483ca5b9be4",
+    "output/graduate-study-completion-20261130/film-capacity-v2/stainless316-100000-32.json": "a4976094dab35b4f7fa401b961ab2cbf6ec63609097bff4c5b511be8414ab64f",
+    "output/graduate-study-completion-20261130/film-capacity-v2/stainless316-100000-64.json": "da1b6966d67cd691325529a1b6395679328f4fa6581c5c10b4b5f599693f5a47",
+    "output/graduate-study-completion-20261130/film-capacity-v2/stainless316-50000-32.json": "93064911bf97e7a1e2710c6dcf5a776148645a6735f1aba933e44052260f5b40",
+    "output/graduate-study-completion-20261130/film-capacity-v2/copper-100000-64.json": "764fb247c9afe8a9be50931cbdeea6fdd016910b72593d6751cf42176e572fea",
+    "output/graduate-study-completion-20261130/film-capacity-v2/copper-50000-32.json": "4ceb64cb3adb70f7547c371305ab62f1e9dc48b17b22e9346958235b147fc4b4",
+    "output/graduate-study-completion-20261130/film-capacity-v2/copper-50000-64.json": "f09b0b4b894d09f25e0b07708bcbed6537287de3662f3997dedbcbaa0d8bedf2",
+    "output/graduate-study-completion-20261130/film-capacity-v2/stainless316-50000-128.json": "d39a68c4b5f64c82ccb453b281a5af8eee8174e8779b485b8a4671db2d38c33f",
+    "output/graduate-study-completion-20261130/film-capacity-v2/copper-50000-128.json": "a3de16b143cefa66cd0ff6645e852282fc8db5eb7f7e3cdb6bb62d0977ccfc8f",
+    "output/graduate-study-completion-20261130/film-capacity-v2/stainless316-100000-128.json": "00aa4628e2398d1b784514e5070e10ab7d9a90980e3a96d732a080a2d09ed6e4",
+    "output/graduate-study-completion-20261130/film-capacity-v2/copper-100000-128.json": "fd9d527d179c54c8d16c1efe2c93e1652ad149394a7615c7acb0d74647d7442c",
+    "output/graduate-study-completion-20261130/film-capacity/copper-50000-32.json": "4ceb64cb3adb70f7547c371305ab62f1e9dc48b17b22e9346958235b147fc4b4",
+    "output/graduate-study-completion-20261130/film-capacity/copper-50000-64.json": "f09b0b4b894d09f25e0b07708bcbed6537287de3662f3997dedbcbaa0d8bedf2",
+    "output/graduate-study-completion-20261130/film-capacity/copper-50000-128.json": "a3de16b143cefa66cd0ff6645e852282fc8db5eb7f7e3cdb6bb62d0977ccfc8f",
+    "output/graduate-study-completion-20261130/separator.csv": "12d11e28b252bdd1555f9edbbb4e966b958559ba249c4fda9ba083f605d19c2c",
+    "output/graduate-study-completion-20261130/sources/vac.pdf": "601ffb3a4b25252eaa5ebd821b1d70bb64786f8bcf110291bc9be950749f19ab",
+    "output/graduate-study-completion-20261130/sources/srl.pdf": "71563379db763b9e55ed76e7f6181d1d8a299f215689cea322c2221ef55aa833",
+    "output/graduate-study-completion-20261130/sources/srl-page-41.png": "c4b78f6320b09060e0ce53808b7308e9ed512b7b27be647eb7dbc99bd1124d8c",
+    "output/graduate-study-completion-20261130/sources/lih.html": "bb07684cd0d3c8458817c994119c096c90f8f83b8c4265e564034cb4daa25f36",
+    "scientific/continuous-extraction/completion_accounts.rs": "e4b5bdf4411d224a5596680afb2f44ceba32815ee479e5c291dba880dc58b0df",
+    "scientific/continuous-extraction/audit_completion_accounts.py": "44b98d972bb3fc39a6d713658d25068bbc01cb2c1bd633d1734889c5f6b83351",
+    "scientific/continuous-extraction/srl_mass_scaling.py": "beb107fa6c86e62ca0041e2268bea4afdcc9e6d78c874d7b386c273aba3dad2a",
+    "scientific/reactor-engineering/film_capacity_study.py": "b27f110e760f2bde72ce6ef0b3b897e341ffad832b82e618af09fb6db84272aa",
+    "scientific/reactor-engineering/extend_film_capacity.py": "96130b32d68f8bc1efa0243e6e4740ebf2aada011d02ab15fa5b3029177efff6",
+    "scientific/reactor-engineering/audit_film_capacity.py": "b0df1bb88ea6767e59d69482643726b2a2fc6117ec2a97075b7d113c772189d1",
+    "docs/UNDERSTANDING-MASS-SPINNER-04.md": "c4b0f378d5b7857d00a495a52c08120bdfdb31ee9c29b97a4fd5203a7af106d0",
+    "docs/UNDERSTANDING-MASS-SPINNER-07.md": "29a2839297b2a9b0bd063f2008ed28f8fe4a15cebaa21cdc152bbbb43ec605cd",
+    "docs/requirements/studies/MARATHON-SUBMISSION.md": "8baebe832d8c39a79b021ef53f3c24bef899ef321c331f6afbfadecbedf2dfc6",
+    "e2e/completion-learning.spec.ts": "83254bd38d277cf8d149dfdc58868991118beea2249730f912a7f965283151eb"
+  },
+  "historicalSourceSnapshot": {
+    "record": "output/graduate-study-completion-20261130/separator-audit.json",
+    "originalSource": "scientific/continuous-extraction/audit_completion_accounts.py",
+    "retainedSource": "output/graduate-study-completion-20261130/source-snapshots/audit_completion_accounts-v1.py",
+    "reason": "The final audit renames the subluminal flag; numerical values remain unchanged."
+  }
+}

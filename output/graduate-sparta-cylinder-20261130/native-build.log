@@ -1,0 +1,756 @@
+[  0%] Building CXX object src/STUBS/CMakeFiles/pkg_mpi_stubs.dir/mpi.c.o
+[  0%] Built target sparta_serial_GITVERSION
+clang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+[  0%] Built target sparta_serial_PRE_BUILD
+[  1%] Linking CXX static library libpkg_mpi_stubs.a
+[  1%] Built target pkg_mpi_stubs
+[  1%] Building CXX object src/CMakeFiles/sparta_serial.dir/balance_grid.cpp.o
+[  2%] Building CXX object src/CMakeFiles/sparta_serial.dir/adapt_grid.cpp.o
+/Users/noahs/Developer/sparta/src/adapt_grid.cpp:1776:5: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+ 1776 |     sprintf(expandfile,"%s" BIGINT_FORMAT "%s",file,update->ntimestep,ptr+1);
+      |     ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+[  3%] Building CXX object src/CMakeFiles/sparta_serial.dir/collide.cpp.o
+1 warning generated.
+[  3%] Building CXX object src/CMakeFiles/sparta_serial.dir/collide_vss.cpp.o
+[  4%] Building CXX object src/CMakeFiles/sparta_serial.dir/comm.cpp.o
+[  5%] Building CXX object src/CMakeFiles/sparta_serial.dir/compute.cpp.o
+[  5%] Building CXX object src/CMakeFiles/sparta_serial.dir/compute_boundary.cpp.o
+[  6%] Building CXX object src/CMakeFiles/sparta_serial.dir/compute_count.cpp.o
+[  7%] Building CXX object src/CMakeFiles/sparta_serial.dir/compute_distsurf_grid.cpp.o
+[  7%] Building CXX object src/CMakeFiles/sparta_serial.dir/compute_dt_grid.cpp.o
+[  8%] Building CXX object src/CMakeFiles/sparta_serial.dir/compute_eflux_grid.cpp.o
+[  8%] Building CXX object src/CMakeFiles/sparta_serial.dir/compute_gas_collision_grid.cpp.o
+[  9%] Building CXX object src/CMakeFiles/sparta_serial.dir/compute_gas_collision_tally.cpp.o
+[ 10%] Building CXX object src/CMakeFiles/sparta_serial.dir/compute_gas_reaction_grid.cpp.o
+[ 11%] Building CXX object src/CMakeFiles/sparta_serial.dir/compute_gas_reaction_tally.cpp.o
+[ 11%] Building CXX object src/CMakeFiles/sparta_serial.dir/compute_grid.cpp.o
+[ 12%] Building CXX object src/CMakeFiles/sparta_serial.dir/compute_isurf_grid.cpp.o
+[ 12%] Building CXX object src/CMakeFiles/sparta_serial.dir/compute_ke_particle.cpp.o
+[ 13%] Building CXX object src/CMakeFiles/sparta_serial.dir/compute_lambda_grid.cpp.o
+[ 13%] Building CXX object src/CMakeFiles/sparta_serial.dir/compute_pflux_grid.cpp.o
+[ 14%] Building CXX object src/CMakeFiles/sparta_serial.dir/compute_property_grid.cpp.o
+[ 15%] Building CXX object src/CMakeFiles/sparta_serial.dir/compute_property_surf.cpp.o
+[ 15%] Building CXX object src/CMakeFiles/sparta_serial.dir/compute_react_boundary.cpp.o
+[ 16%] Building CXX object src/CMakeFiles/sparta_serial.dir/compute_react_isurf_grid.cpp.o
+[ 17%] Building CXX object src/CMakeFiles/sparta_serial.dir/compute_react_surf.cpp.o
+[ 17%] Building CXX object src/CMakeFiles/sparta_serial.dir/compute_reduce.cpp.o
+[ 18%] Building CXX object src/CMakeFiles/sparta_serial.dir/compute_sonine_grid.cpp.o
+[ 18%] Building CXX object src/CMakeFiles/sparta_serial.dir/compute_surf.cpp.o
+[ 19%] Building CXX object src/CMakeFiles/sparta_serial.dir/compute_surf_collision_tally.cpp.o
+[ 20%] Building CXX object src/CMakeFiles/sparta_serial.dir/compute_surf_reaction_tally.cpp.o
+[ 20%] Building CXX object src/CMakeFiles/sparta_serial.dir/compute_temp.cpp.o
+[ 21%] Building CXX object src/CMakeFiles/sparta_serial.dir/compute_thermal_grid.cpp.o
+[ 21%] Building CXX object src/CMakeFiles/sparta_serial.dir/compute_tvib_grid.cpp.o
+[ 22%] Building CXX object src/CMakeFiles/sparta_serial.dir/create_box.cpp.o
+[ 23%] Building CXX object src/CMakeFiles/sparta_serial.dir/create_grid.cpp.o
+[ 23%] Building CXX object src/CMakeFiles/sparta_serial.dir/create_isurf.cpp.o
+[ 24%] Building CXX object src/CMakeFiles/sparta_serial.dir/create_particles.cpp.o
+[ 25%] Building CXX object src/CMakeFiles/sparta_serial.dir/custom.cpp.o
+[ 25%] Building CXX object src/CMakeFiles/sparta_serial.dir/cut2d.cpp.o
+/Users/noahs/Developer/sparta/src/custom.cpp:595:7: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+  595 |       sprintf(filecurrent,"%s" BIGINT_FORMAT "%s",
+      |       ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+/Users/noahs/Developer/sparta/src/custom.cpp:634:7: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+  634 |       sprintf(filecurrent,"%s" BIGINT_FORMAT "%s",
+      |       ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+/Users/noahs/Developer/sparta/src/custom.cpp:1358:7: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+ 1358 |       sprintf(filewhich,"%s%d%s",fname,iproc+1,ptr+1);
+      |       ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+3 warnings generated.
+[ 26%] Building CXX object src/CMakeFiles/sparta_serial.dir/cut3d.cpp.o
+[ 26%] Building CXX object src/CMakeFiles/sparta_serial.dir/domain.cpp.o
+[ 27%] Building CXX object src/CMakeFiles/sparta_serial.dir/dump.cpp.o
+/Users/noahs/Developer/sparta/src/dump.cpp:124:5: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+  124 |     sprintf(multiname,"%s%d%s",filename,me,ptr+1);
+      |     ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+/Users/noahs/Developer/sparta/src/dump.cpp:412:7: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+  412 |       sprintf(filecurrent,"%s" BIGINT_FORMAT "%s",
+      |       ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+/Users/noahs/Developer/sparta/src/dump.cpp:419:7: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+  419 |       sprintf(filecurrent,pad,filestar,update->ntimestep,ptr+1);
+      |       ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+/Users/noahs/Developer/sparta/src/dump.cpp:430:7: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+  430 |       sprintf(gzip,"gzip -6 > %s",filecurrent);
+      |       ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+/Users/noahs/Developer/sparta/src/dump.cpp:625:7: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+  625 |       sprintf(multiname,"%s%d%s",filename,icluster,ptr+1);
+      |       ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+/Users/noahs/Developer/sparta/src/dump.cpp:683:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+  683 |         sprintf(format_bigint_user,"%s%s%s",format_int_user,&str[1],ptr+1);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+/Users/noahs/Developer/sparta/src/dump.cpp:732:7: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+  732 |       sprintf(multiname,"%s%d%s",filename,icluster,ptr+1);
+      |       ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+7 warnings generated.
+[ 28%] Building CXX object src/CMakeFiles/sparta_serial.dir/dump_grid.cpp.o
+[ 28%] Building CXX object src/CMakeFiles/sparta_serial.dir/dump_image.cpp.o
+[ 29%] Building CXX object src/CMakeFiles/sparta_serial.dir/dump_movie.cpp.o
+[ 30%] Building CXX object src/CMakeFiles/sparta_serial.dir/dump_particle.cpp.o
+[ 30%] Building CXX object src/CMakeFiles/sparta_serial.dir/dump_surf.cpp.o
+[ 31%] Building CXX object src/CMakeFiles/sparta_serial.dir/dump_tally.cpp.o
+[ 31%] Building CXX object src/CMakeFiles/sparta_serial.dir/error.cpp.o
+[ 32%] Building CXX object src/CMakeFiles/sparta_serial.dir/finish.cpp.o
+[ 33%] Building CXX object src/CMakeFiles/sparta_serial.dir/fix.cpp.o
+[ 33%] Building CXX object src/CMakeFiles/sparta_serial.dir/fix_ablate.cpp.o
+[ 34%] Building CXX object src/CMakeFiles/sparta_serial.dir/fix_ablate_multi_inner.cpp.o
+[ 35%] Building CXX object src/CMakeFiles/sparta_serial.dir/fix_adapt.cpp.o
+[ 35%] Building CXX object src/CMakeFiles/sparta_serial.dir/fix_ambipolar.cpp.o
+[ 36%] Building CXX object src/CMakeFiles/sparta_serial.dir/fix_ave_grid.cpp.o
+[ 36%] Building CXX object src/CMakeFiles/sparta_serial.dir/fix_ave_histo.cpp.o
+[ 37%] Building CXX object src/CMakeFiles/sparta_serial.dir/fix_ave_histo_weight.cpp.o
+[ 38%] Building CXX object src/CMakeFiles/sparta_serial.dir/fix_ave_surf.cpp.o
+[ 38%] Building CXX object src/CMakeFiles/sparta_serial.dir/fix_ave_time.cpp.o
+[ 39%] Building CXX object src/CMakeFiles/sparta_serial.dir/fix_balance.cpp.o
+[ 39%] Building CXX object src/CMakeFiles/sparta_serial.dir/fix_controller.cpp.o
+[ 40%] Building CXX object src/CMakeFiles/sparta_serial.dir/fix_custom.cpp.o
+[ 41%] Building CXX object src/CMakeFiles/sparta_serial.dir/fix_dt_reset.cpp.o
+[ 41%] Building CXX object src/CMakeFiles/sparta_serial.dir/fix_emit.cpp.o
+[ 42%] Building CXX object src/CMakeFiles/sparta_serial.dir/fix_emit_face.cpp.o
+[ 43%] Building CXX object src/CMakeFiles/sparta_serial.dir/fix_emit_face_file.cpp.o
+In file included from /Users/noahs/Developer/sparta/src/fix_emit_face_file.cpp:19:
+/Users/noahs/Developer/sparta/src/fix_emit_face_file.h:129:16: warning: 'create_task' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+  129 |   virtual void create_task(int);
+      |                ^
+/Users/noahs/Developer/sparta/src/fix_emit.h:47:16: note: overridden virtual function is here
+   47 |   virtual void create_task(int) = 0;
+      |                ^
+In file included from /Users/noahs/Developer/sparta/src/fix_emit_face_file.cpp:19:
+/Users/noahs/Developer/sparta/src/fix_emit_face_file.h:130:16: warning: 'perform_task' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+  130 |   virtual void perform_task();
+      |                ^
+/Users/noahs/Developer/sparta/src/fix_emit.h:48:16: note: overridden virtual function is here
+   48 |   virtual void perform_task() = 0;
+      |                ^
+In file included from /Users/noahs/Developer/sparta/src/fix_emit_face_file.cpp:19:
+/Users/noahs/Developer/sparta/src/fix_emit_face_file.h:135:7: warning: 'option' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+  135 |   int option(int, char **);
+      |       ^
+/Users/noahs/Developer/sparta/src/fix_emit.h:54:15: note: overridden virtual function is here
+   54 |   virtual int option(int, char **);
+      |               ^
+[ 43%] Building CXX object src/CMakeFiles/sparta_serial.dir/fix_emit_surf.cpp.o
+3 warnings generated.
+[ 44%] Building CXX object src/CMakeFiles/sparta_serial.dir/fix_field_grid.cpp.o
+In file included from /Users/noahs/Developer/sparta/src/fix_emit_surf.cpp:17:
+/Users/noahs/Developer/sparta/src/fix_emit_surf.h:34:8: warning: 'init' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   34 |   void init();
+      |        ^
+/Users/noahs/Developer/sparta/src/fix_emit.h:27:16: note: overridden virtual function is here
+   27 |   virtual void init();
+      |                ^
+In file included from /Users/noahs/Developer/sparta/src/fix_emit_surf.cpp:17:
+/Users/noahs/Developer/sparta/src/fix_emit_surf.h:37:8: warning: 'custom_surf_changed' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   37 |   void custom_surf_changed();
+      |        ^
+/Users/noahs/Developer/sparta/src/fix.h:97:16: note: overridden virtual function is here
+   97 |   virtual void custom_surf_changed() {}
+      |                ^
+In file included from /Users/noahs/Developer/sparta/src/fix_emit_surf.cpp:17:
+/Users/noahs/Developer/sparta/src/fix_emit_surf.h:125:16: warning: 'create_task' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+  125 |   virtual void create_task(int);
+      |                ^
+/Users/noahs/Developer/sparta/src/fix_emit.h:47:16: note: overridden virtual function is here
+   47 |   virtual void create_task(int) = 0;
+      |                ^
+In file included from /Users/noahs/Developer/sparta/src/fix_emit_surf.cpp:17:
+/Users/noahs/Developer/sparta/src/fix_emit_surf.h:126:16: warning: 'perform_task' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+  126 |   virtual void perform_task();
+      |                ^
+/Users/noahs/Developer/sparta/src/fix_emit.h:48:16: note: overridden virtual function is here
+   48 |   virtual void perform_task() = 0;
+      |                ^
+In file included from /Users/noahs/Developer/sparta/src/fix_emit_surf.cpp:17:
+/Users/noahs/Developer/sparta/src/fix_emit_surf.h:138:7: warning: 'option' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+  138 |   int option(int, char **);
+      |       ^
+/Users/noahs/Developer/sparta/src/fix_emit.h:54:15: note: overridden virtual function is here
+   54 |   virtual int option(int, char **);
+      |               ^
+[ 44%] Building CXX object src/CMakeFiles/sparta_serial.dir/fix_field_particle.cpp.o
+5 warnings generated.
+[ 45%] Building CXX object src/CMakeFiles/sparta_serial.dir/fix_grid_check.cpp.o
+[ 46%] Building CXX object src/CMakeFiles/sparta_serial.dir/fix_halt.cpp.o
+[ 46%] Building CXX object src/CMakeFiles/sparta_serial.dir/fix_move_surf.cpp.o
+[ 47%] Building CXX object src/CMakeFiles/sparta_serial.dir/fix_print.cpp.o
+[ 48%] Building CXX object src/CMakeFiles/sparta_serial.dir/fix_surf_temp.cpp.o
+[ 48%] Building CXX object src/CMakeFiles/sparta_serial.dir/fix_temp_global_rescale.cpp.o
+[ 49%] Building CXX object src/CMakeFiles/sparta_serial.dir/fix_temp_rescale.cpp.o
+[ 49%] Building CXX object src/CMakeFiles/sparta_serial.dir/fix_vibmode.cpp.o
+In file included from /Users/noahs/Developer/sparta/src/fix_temp_rescale.cpp:17:
+/Users/noahs/Developer/sparta/src/fix_temp_rescale.h:33:7: warning: 'setmask' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   33 |   int setmask();
+      |       ^
+/Users/noahs/Developer/sparta/src/fix.h:78:15: note: overridden virtual function is here
+   78 |   virtual int setmask() = 0;
+      |               ^
+In file included from /Users/noahs/Developer/sparta/src/fix_temp_rescale.cpp:17:
+/Users/noahs/Developer/sparta/src/fix_temp_rescale.h:34:8: warning: 'init' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   34 |   void init();
+      |        ^
+/Users/noahs/Developer/sparta/src/fix.h:80:16: note: overridden virtual function is here
+   80 |   virtual void init() {}
+      |                ^
+In file included from /Users/noahs/Developer/sparta/src/fix_temp_rescale.cpp:17:
+/Users/noahs/Developer/sparta/src/fix_temp_rescale.h:36:10: warning: 'memory_usage' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   36 |   double memory_usage();
+      |          ^
+/Users/noahs/Developer/sparta/src/fix.h:103:18: note: overridden virtual function is here
+  103 |   virtual double memory_usage() {return 0.0;}
+      |                  ^
+[ 50%] Building CXX object src/CMakeFiles/sparta_serial.dir/geometry.cpp.o
+3 warnings generated.
+[ 51%] Building CXX object src/CMakeFiles/sparta_serial.dir/grid.cpp.o
+[ 51%] Building CXX object src/CMakeFiles/sparta_serial.dir/grid_adapt.cpp.o
+[ 52%] Building CXX object src/CMakeFiles/sparta_serial.dir/grid_collate.cpp.o
+[ 53%] Building CXX object src/CMakeFiles/sparta_serial.dir/grid_comm.cpp.o
+[ 53%] Building CXX object src/CMakeFiles/sparta_serial.dir/grid_custom.cpp.o
+[ 54%] Building CXX object src/CMakeFiles/sparta_serial.dir/grid_id.cpp.o
+[ 54%] Building CXX object src/CMakeFiles/sparta_serial.dir/grid_surf.cpp.o
+[ 55%] Building CXX object src/CMakeFiles/sparta_serial.dir/hashlittle.cpp.o
+[ 56%] Building CXX object src/CMakeFiles/sparta_serial.dir/image.cpp.o
+[ 56%] Building CXX object src/CMakeFiles/sparta_serial.dir/input.cpp.o
+[ 57%] Building CXX object src/CMakeFiles/sparta_serial.dir/irregular.cpp.o
+/Users/noahs/Developer/sparta/src/input.cpp:780:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+  780 |         sprintf(&str[ptr1+1-arg[iarg]],"%d",index);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+1 warning generated.
+[ 58%] Building CXX object src/CMakeFiles/sparta_serial.dir/library.cpp.o
+[ 58%] Building CXX object src/CMakeFiles/sparta_serial.dir/main.cpp.o
+[ 59%] Building CXX object src/CMakeFiles/sparta_serial.dir/marching_cubes.cpp.o
+[ 59%] Building CXX object src/CMakeFiles/sparta_serial.dir/marching_squares.cpp.o
+[ 60%] Building CXX object src/CMakeFiles/sparta_serial.dir/math_eigen.cpp.o
+[ 61%] Building CXX object src/CMakeFiles/sparta_serial.dir/math_extra.cpp.o
+/Users/noahs/Developer/sparta/src/math_extra.cpp:198:19: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+  198 |   if (n < 100000) sprintf(outstr,"(%1.3gK)",1.0e-3*n);
+      |                   ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+/Users/noahs/Developer/sparta/src/math_extra.cpp:199:28: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+  199 |   else if (n < 1000000000) sprintf(outstr,"(%1.3gM)",1.0e-6*n);
+      |                            ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+/Users/noahs/Developer/sparta/src/math_extra.cpp:200:31: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+  200 |   else if (n < 1000000000000) sprintf(outstr,"(%1.3gB)",1.0e-9*n);
+      |                               ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+/Users/noahs/Developer/sparta/src/math_extra.cpp:201:34: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+  201 |   else if (n < 1000000000000000) sprintf(outstr,"(%1.3gT)",1.0e-12*n);
+      |                                  ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+/Users/noahs/Developer/sparta/src/math_extra.cpp:202:37: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+  202 |   else if (n < 1000000000000000000) sprintf(outstr,"(%1.3gP)",1.0e-15*n);
+      |                                     ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+/Users/noahs/Developer/sparta/src/math_extra.cpp:203:8: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+  203 |   else sprintf(outstr,"(%1.3gE)",1.0e-18*n);
+      |        ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+6 warnings generated.
+[ 61%] Building CXX object src/CMakeFiles/sparta_serial.dir/memory.cpp.o
+[ 62%] Building CXX object src/CMakeFiles/sparta_serial.dir/mixture.cpp.o
+[ 62%] Building CXX object src/CMakeFiles/sparta_serial.dir/modify.cpp.o
+In file included from /Users/noahs/Developer/sparta/src/modify.cpp:23:
+In file included from /Users/noahs/Developer/sparta/build-native/src/include/style_fix.h:14:
+/Users/noahs/Developer/sparta/build-native/src/include/fix_emit_face_file.h:129:16: warning: 'create_task' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+  129 |   virtual void create_task(int);
+      |                ^
+/Users/noahs/Developer/sparta/build-native/src/include/fix_emit.h:47:16: note: overridden virtual function is here
+   47 |   virtual void create_task(int) = 0;
+      |                ^
+In file included from /Users/noahs/Developer/sparta/src/modify.cpp:23:
+In file included from /Users/noahs/Developer/sparta/build-native/src/include/style_fix.h:14:
+/Users/noahs/Developer/sparta/build-native/src/include/fix_emit_face_file.h:130:16: warning: 'perform_task' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+  130 |   virtual void perform_task();
+      |                ^
+/Users/noahs/Developer/sparta/build-native/src/include/fix_emit.h:48:16: note: overridden virtual function is here
+   48 |   virtual void perform_task() = 0;
+      |                ^
+In file included from /Users/noahs/Developer/sparta/src/modify.cpp:23:
+In file included from /Users/noahs/Developer/sparta/build-native/src/include/style_fix.h:14:
+/Users/noahs/Developer/sparta/build-native/src/include/fix_emit_face_file.h:135:7: warning: 'option' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+  135 |   int option(int, char **);
+      |       ^
+/Users/noahs/Developer/sparta/build-native/src/include/fix_emit.h:54:15: note: overridden virtual function is here
+   54 |   virtual int option(int, char **);
+      |               ^
+In file included from /Users/noahs/Developer/sparta/src/modify.cpp:23:
+In file included from /Users/noahs/Developer/sparta/build-native/src/include/style_fix.h:15:
+/Users/noahs/Developer/sparta/build-native/src/include/fix_emit_surf.h:34:8: warning: 'init' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   34 |   void init();
+      |        ^
+/Users/noahs/Developer/sparta/build-native/src/include/fix_emit.h:27:16: note: overridden virtual function is here
+   27 |   virtual void init();
+      |                ^
+In file included from /Users/noahs/Developer/sparta/src/modify.cpp:23:
+In file included from /Users/noahs/Developer/sparta/build-native/src/include/style_fix.h:15:
+/Users/noahs/Developer/sparta/build-native/src/include/fix_emit_surf.h:37:8: warning: 'custom_surf_changed' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   37 |   void custom_surf_changed();
+      |        ^
+/Users/noahs/Developer/sparta/src/fix.h:97:16: note: overridden virtual function is here
+   97 |   virtual void custom_surf_changed() {}
+      |                ^
+In file included from /Users/noahs/Developer/sparta/src/modify.cpp:23:
+In file included from /Users/noahs/Developer/sparta/build-native/src/include/style_fix.h:15:
+/Users/noahs/Developer/sparta/build-native/src/include/fix_emit_surf.h:125:16: warning: 'create_task' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+  125 |   virtual void create_task(int);
+      |                ^
+/Users/noahs/Developer/sparta/build-native/src/include/fix_emit.h:47:16: note: overridden virtual function is here
+   47 |   virtual void create_task(int) = 0;
+      |                ^
+In file included from /Users/noahs/Developer/sparta/src/modify.cpp:23:
+In file included from /Users/noahs/Developer/sparta/build-native/src/include/style_fix.h:15:
+/Users/noahs/Developer/sparta/build-native/src/include/fix_emit_surf.h:126:16: warning: 'perform_task' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+  126 |   virtual void perform_task();
+      |                ^
+/Users/noahs/Developer/sparta/build-native/src/include/fix_emit.h:48:16: note: overridden virtual function is here
+   48 |   virtual void perform_task() = 0;
+      |                ^
+In file included from /Users/noahs/Developer/sparta/src/modify.cpp:23:
+In file included from /Users/noahs/Developer/sparta/build-native/src/include/style_fix.h:15:
+/Users/noahs/Developer/sparta/build-native/src/include/fix_emit_surf.h:138:7: warning: 'option' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+  138 |   int option(int, char **);
+      |       ^
+/Users/noahs/Developer/sparta/build-native/src/include/fix_emit.h:54:15: note: overridden virtual function is here
+   54 |   virtual int option(int, char **);
+      |               ^
+In file included from /Users/noahs/Developer/sparta/src/modify.cpp:23:
+In file included from /Users/noahs/Developer/sparta/build-native/src/include/style_fix.h:24:
+/Users/noahs/Developer/sparta/build-native/src/include/fix_temp_rescale.h:33:7: warning: 'setmask' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   33 |   int setmask();
+      |       ^
+/Users/noahs/Developer/sparta/src/fix.h:78:15: note: overridden virtual function is here
+   78 |   virtual int setmask() = 0;
+      |               ^
+In file included from /Users/noahs/Developer/sparta/src/modify.cpp:23:
+In file included from /Users/noahs/Developer/sparta/build-native/src/include/style_fix.h:24:
+/Users/noahs/Developer/sparta/build-native/src/include/fix_temp_rescale.h:34:8: warning: 'init' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   34 |   void init();
+      |        ^
+/Users/noahs/Developer/sparta/src/fix.h:80:16: note: overridden virtual function is here
+   80 |   virtual void init() {}
+      |                ^
+In file included from /Users/noahs/Developer/sparta/src/modify.cpp:23:
+In file included from /Users/noahs/Developer/sparta/build-native/src/include/style_fix.h:24:
+/Users/noahs/Developer/sparta/build-native/src/include/fix_temp_rescale.h:36:10: warning: 'memory_usage' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   36 |   double memory_usage();
+      |          ^
+/Users/noahs/Developer/sparta/src/fix.h:103:18: note: overridden virtual function is here
+  103 |   virtual double memory_usage() {return 0.0;}
+      |                  ^
+[ 63%] Building CXX object src/CMakeFiles/sparta_serial.dir/move_surf.cpp.o
+11 warnings generated.
+[ 64%] Building CXX object src/CMakeFiles/sparta_serial.dir/output.cpp.o
+[ 64%] Building CXX object src/CMakeFiles/sparta_serial.dir/particle.cpp.o
+[ 65%] Building CXX object src/CMakeFiles/sparta_serial.dir/particle_custom.cpp.o
+[ 66%] Building CXX object src/CMakeFiles/sparta_serial.dir/random_knuth.cpp.o
+[ 66%] Building CXX object src/CMakeFiles/sparta_serial.dir/random_mars.cpp.o
+[ 67%] Building CXX object src/CMakeFiles/sparta_serial.dir/rcb.cpp.o
+[ 67%] Building CXX object src/CMakeFiles/sparta_serial.dir/react.cpp.o
+[ 68%] Building CXX object src/CMakeFiles/sparta_serial.dir/react_bird.cpp.o
+[ 69%] Building CXX object src/CMakeFiles/sparta_serial.dir/react_qk.cpp.o
+[ 69%] Building CXX object src/CMakeFiles/sparta_serial.dir/react_tce.cpp.o
+[ 70%] Building CXX object src/CMakeFiles/sparta_serial.dir/react_tce_qk.cpp.o
+[ 70%] Building CXX object src/CMakeFiles/sparta_serial.dir/read_isurf.cpp.o
+[ 71%] Building CXX object src/CMakeFiles/sparta_serial.dir/read_grid.cpp.o
+/Users/noahs/Developer/sparta/src/read_grid.cpp:409:5: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+  409 |     sprintf(gunzip,"gunzip -c %s",file);
+      |     ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+1 warning generated.
+[ 72%] Building CXX object src/CMakeFiles/sparta_serial.dir/read_particles.cpp.o
+[ 72%] Building CXX object src/CMakeFiles/sparta_serial.dir/read_restart.cpp.o
+[ 73%] Building CXX object src/CMakeFiles/sparta_serial.dir/read_surf.cpp.o
+/Users/noahs/Developer/sparta/src/read_restart.cpp:108:7: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+  108 |       sprintf(hfile,"%s%s%s",file,"base",ptr+1);
+      |       ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+/Users/noahs/Developer/sparta/src/read_restart.cpp:427:5: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+  427 |     sprintf(pattern,"%s%s%s",filename,"base",ptr+1);
+      |     ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+/Users/noahs/Developer/sparta/src/read_restart.cpp:934:5: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+  934 |     sprintf(procfile,"%s%d%s",file,iproc,ptr+1);
+      |     ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+/Users/noahs/Developer/sparta/src/read_restart.cpp:1024:5: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+ 1024 |     sprintf(procfile,"%s%d%s",file,icluster,ptr+1);
+      |     ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+/Users/noahs/Developer/sparta/src/read_restart.cpp:1132:5: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+ 1132 |     sprintf(procfile,"%s%d%s",file,iproc,ptr+1);
+      |     ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+/Users/noahs/Developer/sparta/src/read_restart.cpp:1291:5: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+ 1291 |     sprintf(procfile,"%s%d%s",file,icluster,ptr+1);
+      |     ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+/Users/noahs/Developer/sparta/src/read_restart.cpp:1701:5: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+ 1701 |     sprintf(procfile,"%s%d%s",file,iproc,ptr+1);
+      |     ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+/Users/noahs/Developer/sparta/src/read_restart.cpp:1803:5: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+ 1803 |     sprintf(procfile,"%s%d%s",file,icluster,ptr+1);
+      |     ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+/Users/noahs/Developer/sparta/src/read_surf.cpp:573:5: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+  573 |     sprintf(procfile,"%s%d%s",file,icluster,ptr+1);
+      |     ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+/Users/noahs/Developer/sparta/src/read_surf.cpp:598:7: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+  598 |       sprintf(procfile,"%s%d%s",file,iproc,ptr+1);
+      |       ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+/Users/noahs/Developer/sparta/src/read_surf.cpp:698:5: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+  698 |     sprintf(hfile,"%s%s%s",file,"base",ptr+1);
+      |     ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+/Users/noahs/Developer/sparta/src/read_surf.cpp:2295:5: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+ 2295 |     sprintf(gunzip,"gunzip -c %s",file);
+      |     ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+/Users/noahs/Developer/sparta/src/read_surf.cpp:2345:5: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+ 2345 |     sprintf(pattern,"%s%s%s",filename,"base",ptr+1);
+      |     ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+8 warnings generated.
+[ 74%] Building CXX object src/CMakeFiles/sparta_serial.dir/region.cpp.o
+[ 74%] Building CXX object src/CMakeFiles/sparta_serial.dir/region_block.cpp.o
+5 warnings generated.
+[ 75%] Building CXX object src/CMakeFiles/sparta_serial.dir/region_cylinder.cpp.o
+[ 76%] Building CXX object src/CMakeFiles/sparta_serial.dir/region_intersect.cpp.o
+[ 76%] Building CXX object src/CMakeFiles/sparta_serial.dir/region_plane.cpp.o
+[ 77%] Building CXX object src/CMakeFiles/sparta_serial.dir/region_sphere.cpp.o
+[ 77%] Building CXX object src/CMakeFiles/sparta_serial.dir/region_union.cpp.o
+[ 78%] Building CXX object src/CMakeFiles/sparta_serial.dir/remove_surf.cpp.o
+[ 79%] Building CXX object src/CMakeFiles/sparta_serial.dir/run.cpp.o
+[ 79%] Building CXX object src/CMakeFiles/sparta_serial.dir/scale_particles.cpp.o
+[ 80%] Building CXX object src/CMakeFiles/sparta_serial.dir/spapython.cpp.o
+[ 80%] Building CXX object src/CMakeFiles/sparta_serial.dir/sparta.cpp.o
+[ 81%] Building CXX object src/CMakeFiles/sparta_serial.dir/stats.cpp.o
+[ 82%] Building CXX object src/CMakeFiles/sparta_serial.dir/surf.cpp.o
+/Users/noahs/Developer/sparta/src/stats.cpp:107:3: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+  107 |   sprintf(format_bigint_def,"%%8%s",&bigint_format[1]);
+      |   ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+/Users/noahs/Developer/sparta/src/stats.cpp:464:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+  464 |         sprintf(format_bigint_user,"%s%s%s",format_int_user,&str[1],ptr+1);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+2 warnings generated.
+[ 82%] Building CXX object src/CMakeFiles/sparta_serial.dir/surf_collate.cpp.o
+[ 83%] Building CXX object src/CMakeFiles/sparta_serial.dir/surf_collide.cpp.o
+[ 84%] Building CXX object src/CMakeFiles/sparta_serial.dir/surf_collide_adiabatic.cpp.o
+[ 84%] Building CXX object src/CMakeFiles/sparta_serial.dir/surf_collide_cll.cpp.o
+[ 85%] Building CXX object src/CMakeFiles/sparta_serial.dir/surf_collide_diffuse.cpp.o
+[ 85%] Building CXX object src/CMakeFiles/sparta_serial.dir/surf_collide_impulsive.cpp.o
+[ 86%] Building CXX object src/CMakeFiles/sparta_serial.dir/surf_collide_piston.cpp.o
+[ 87%] Building CXX object src/CMakeFiles/sparta_serial.dir/surf_collide_specular.cpp.o
+[ 87%] Building CXX object src/CMakeFiles/sparta_serial.dir/surf_collide_td.cpp.o
+[ 88%] Building CXX object src/CMakeFiles/sparta_serial.dir/surf_collide_transparent.cpp.o
+[ 89%] Building CXX object src/CMakeFiles/sparta_serial.dir/surf_collide_vanish.cpp.o
+[ 89%] Building CXX object src/CMakeFiles/sparta_serial.dir/surf_comm.cpp.o
+[ 90%] Building CXX object src/CMakeFiles/sparta_serial.dir/surf_custom.cpp.o
+[ 90%] Building CXX object src/CMakeFiles/sparta_serial.dir/surf_react.cpp.o
+[ 91%] Building CXX object src/CMakeFiles/sparta_serial.dir/surf_react_adsorb.cpp.o
+[ 92%] Building CXX object src/CMakeFiles/sparta_serial.dir/surf_react_global.cpp.o
+[ 92%] Building CXX object src/CMakeFiles/sparta_serial.dir/surf_react_prob.cpp.o
+[ 93%] Building CXX object src/CMakeFiles/sparta_serial.dir/timer.cpp.o
+[ 94%] Building CXX object src/CMakeFiles/sparta_serial.dir/universe.cpp.o
+[ 94%] Building CXX object src/CMakeFiles/sparta_serial.dir/update.cpp.o
+[ 95%] Building CXX object src/CMakeFiles/sparta_serial.dir/utils.cpp.o
+[ 95%] Building CXX object src/CMakeFiles/sparta_serial.dir/variable.cpp.o
+/Users/noahs/Developer/sparta/src/variable.cpp:768:5: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+  768 |     sprintf(data[ivar][1],"%.15g",answer);
+      |     ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+/Users/noahs/Developer/sparta/src/variable.cpp:790:5: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+  790 |     sprintf(data[ivar][0],"%.15g",dvalue[ivar]);
+      |     ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+[ 96%] Building CXX object src/CMakeFiles/sparta_serial.dir/write_grid.cpp.o
+[ 97%] Building CXX object src/CMakeFiles/sparta_serial.dir/write_isurf.cpp.o
+2 warnings generated.
+[ 97%] Building CXX object src/CMakeFiles/sparta_serial.dir/write_restart.cpp.o
+/Users/noahs/Developer/sparta/src/write_isurf.cpp:71:5: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   71 |     sprintf(file,"%s" BIGINT_FORMAT "%s",arg4_copy,update->ntimestep,ptr+1);
+      |     ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+1 warning generated.
+[ 98%] Building CXX object src/CMakeFiles/sparta_serial.dir/write_surf.cpp.o
+/Users/noahs/Developer/sparta/src/write_restart.cpp:80:5: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |     sprintf(file,"%s" BIGINT_FORMAT "%s",arg[0],update->ntimestep,ptr+1);
+      |     ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+/Users/noahs/Developer/sparta/src/write_restart.cpp:205:7: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+  205 |       sprintf(hfile,"%s%s%s",file,"base",ptr+1);
+      |       ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+/Users/noahs/Developer/sparta/src/write_restart.cpp:257:5: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+  257 |     sprintf(multiname,"%s%d%s",file,icluster,ptr+1);
+      |     ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+/Users/noahs/Developer/sparta/src/write_restart.cpp:390:7: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+  390 |       sprintf(hfile,"%s%s%s",file,"base",ptr+1);
+      |       ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+/Users/noahs/Developer/sparta/src/write_restart.cpp:442:5: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+  442 |     sprintf(multiname,"%s%d%s",file,icluster,ptr+1);
+      |     ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+5 warnings generated.
+/Users/noahs/Developer/sparta/src/write_surf.cpp:62:5: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   62 |     sprintf(file,"%s" BIGINT_FORMAT "%s",arg[0],update->ntimestep,ptr+1);
+      |     ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+/Users/noahs/Developer/sparta/src/write_surf.cpp:944:3: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+  944 |   sprintf(hfile,"%s%s%s",file,"base",ptr+1);
+      |   ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+/Users/noahs/Developer/sparta/src/write_surf.cpp:979:5: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+  979 |     sprintf(onefile,"%s%d%s",file,icluster,ptr+1);
+      |     ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+3 warnings generated.
+[ 99%] Linking CXX static library libsparta_serial.a
+[ 99%] Built target sparta_serial
+[ 99%] Building CXX object src/CMakeFiles/spa_serial.dir/main.cpp.o
+[100%] Linking CXX executable spa_serial
+__TEXT	__DATA	__OBJC	others	dec	hex
+1802240	65536	0	4295311360	4297179136	10021c000
+[100%] Built target spa_serial

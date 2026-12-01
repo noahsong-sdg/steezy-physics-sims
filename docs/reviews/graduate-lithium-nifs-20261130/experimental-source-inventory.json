@@ -1,0 +1,41 @@
+{
+  "records": [
+    {
+      "recordNo": 9821,
+      "url": "https://dbshino.nifs.ac.jp/nifsdb/amdis_exc/information?record_no=9821",
+      "sha256": "55522e85a3a29a252c15677c7341a053326b7870438aa40e18ae72389b5b5ac8",
+      "links": [
+        "/nifsdb/ref/list?ornl_id_no=1974008253&record_no=9821"
+      ],
+      "referenceURL": "https://dbshino.nifs.ac.jp/nifsdb/ref/list?ornl_id_no=1974008253&record_no=9821",
+      "referenceSHA256": "823314567cc03ff29f1e1247196d5aa100db26c6ecfb4ac1600b792567a841df"
+    },
+    {
+      "recordNo": 59923,
+      "url": "https://dbshino.nifs.ac.jp/nifsdb/amdis_exc/information?record_no=59923",
+      "sha256": "48587b9c5be05119325661a97a5730243cefd96b77493e3cfe395809bbd2ec6d",
+      "links": [
+        "/nifsdb/ref/list?ornl_id_no=1982000636&record_no=59923"
+      ],
+      "referenceURL": "https://dbshino.nifs.ac.jp/nifsdb/ref/list?ornl_id_no=1982000636&record_no=59923",
+      "referenceSHA256": "a6d24fb808ff443e5307f4593c5fb50802fb6ee6c6228c7ff0a3c13a9d34f468"
+    },
+    {
+      "recordNo": 9023,
+      "url": "https://dbshino.nifs.ac.jp/nifsdb/amdis_exc/information?record_no=9023",
+      "sha256": "0a4523776aff88f99987043b0144b8896714665b0b814c26bac46a2facd63d1e",
+      "links": [
+        "/nifsdb/ref/list?ornl_id_no=1967016741&record_no=9023"
+      ],
+      "referenceURL": "https://dbshino.nifs.ac.jp/nifsdb/ref/list?ornl_id_no=1967016741&record_no=9023",
+      "referenceSHA256": "9228c5d2fb66f7e093e22a3cc841cd9969406b0425f6457f3eda271b9e40c8a3"
+    }
+  ],
+  "rawManifestSHA256": "e22dadac804a95d5ba172dab37bfcc69b23976a2afae71304bb693c608247e48",
+  "followupManifestSHA256": "780bce7e42ee24a2f1fbdb150239d90daee56e004dc6eedb9aae4b74fd010b98",
+  "groundAcquisitionManifestSHA256": "ec483bb4418a9e095150c67f4ee6c64c74e61911ef18e8c12dabf94d9b7d2372",
+  "numericalComparisonPerformed": false,
+  "uncertaintyQualified": false,
+  "physicalValidation": false,
+  "appIntegrationAllowed": false
+}

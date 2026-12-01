@@ -1,0 +1,29 @@
+{
+  "sourceSHA256": "ab476d2df05c674c1369d25b09901963f16c6fe026b8baa44c1318a12203ec0a",
+  "paperSHA256": "f126b716ac7f50a11bb30e029036ffa3e3b6e421326e016ffa4d65e3c293bf28",
+  "protocolSHA256": "a4969d23f9c72c4c4defd203d52cf84b52992d3cd82b6540686d96364bbeae09",
+  "runnerSHA256": "8120c4369a3600ef004e6f261a5b76d531df94577fcf6159e4e6ab33787049c1",
+  "helperSHA256": "58d84fbe49b5371696dc05301ddb837b64741397a9b4a403c52ada5699b3900b",
+  "privateResultSHA256": "8de2c7282b0442942fa0c5bb89b2bbb6422837b9539ff6eff77f765c75b960b8",
+  "methods": [
+    {
+      "method": "log-log",
+      "consistencyPassed": false,
+      "independentScreenPassed": true
+    },
+    {
+      "method": "linear-linear",
+      "consistencyPassed": false,
+      "independentScreenPassed": true
+    },
+    {
+      "method": "log-linear",
+      "consistencyPassed": true,
+      "independentScreenPassed": true
+    }
+  ],
+  "primaryMethod": "log-log",
+  "experimentalValidation": false,
+  "numericalDataAdmitted": false,
+  "appIntegrationAllowed": false
+}

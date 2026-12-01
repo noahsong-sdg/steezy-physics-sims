@@ -1,0 +1,33 @@
+{
+  "status": "running",
+  "expectedCallCount": 244,
+  "sourceArchive": "/Users/noahs/Developer/plasma-private-data/three-level-gmres-candidate-20261130",
+  "rawDirectory": "/Users/noahs/Developer/plasma-private-data/three-level-gmres-replay-20261130",
+  "sourceSHA256": {
+    "three_level_transfer.rs": "5edc81121af12e118d36bed11863b834254055969cf843e1825a267438dcbd2f",
+    "three_level_jacobian.rs": "6b5b5aba84c0d8d14b465d01ce22cadc808ff72280c2cc59bd10d83b684dec65",
+    "three_level_directional.rs": "aee3351fe74f066e9a25d44ad5e9cbc3c2ee865199eb95f144f6da32aa571c46",
+    "gmres.rs": "07a87ba6df3f29b2e0d17c1e2f4a7c7febd64189ea354846e10fdf84af0d7eaa",
+    "slab_directional.rs": "2a347c77949d2f8953414d478ce658a4da3d4db0659653e6e6fc875404fde6a3",
+    "slab_tangent.rs": "358540eb74bf2f24cbe7b65d0cbb874f846c25c40deef7a2a6f82c7d0c091e7b",
+    "slab_direct.rs": "40ff76256693093b5e5eb5a070f2e98817e3ea17e25f82eef8f9b17d45d65a7f",
+    "two_level_transfer.rs": "6d64e497dee44a7814ece734af15f71c5ddecf0f8d96cf83499e77fb5eccc0c2",
+    "slab_escape.rs": "e672a50f60fccf803a761ab86f361af678a17b9949bc11acb770915e4148e4b3",
+    "slab_mesh.rs": "2b96a8e7209cf5f651248ef7baf90643b2e0de6f86f0e76e9aab4efee0a8df88"
+  },
+  "executableSHA256": "ef9d65bfad4c50a5b0db5ff49fc7959b23fb45c8df14e6455dc188052ff07757",
+  "runnerSHA256": {
+    "check_three_level_gmres.py": "6bcc2dc205ca3c6bac4a111f0d323910b8b33df556e622da868fa3d6831cbcf6",
+    "check_three_level_native.py": "b4df2dbf8d76a50173ed4da7a58c056ccc0082b266c4f506b7f6f975c6646013",
+    "check_three_level_direct_spatial.py": "d652b04dadc184176c1235be67dca96ce8032b04401f10cc2470b7c63a0fdd85"
+  },
+  "baselineSHA256": {
+    "summary.json": "e66b165fe85c488763037e5fb8200ad461b3504030df30bf9fa26829aada9e72",
+    "spatial-summary.json": "860c803cf74b3379d05eb1857ba205effdaf95bcc12ccb4ab8d3c1c95a6e0edf",
+    "fine-spatial-summary.json": "5c975b588bfbe47663bc1135a5738e1efc3d2c407130c20e483197434d2d34d7",
+    "finer-spatial-summary.json": "9de6bded688748c89be5c773a2b9008b769239e816d5f9577ee6fa76ecdb1368"
+  },
+  "nonlinearReplayQualified": false,
+  "physicalValidation": false,
+  "appIntegrationAllowed": false
+}

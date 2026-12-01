@@ -1,0 +1,89 @@
+{
+  "status": "CONDITIONAL_MODEL_ONLY",
+  "maximum_relative_errors": {
+    "viscosity": 6.661338147750939e-16,
+    "angular": 4.440892098500626e-16,
+    "momentum_ratio": 6.661338147750939e-16
+  },
+  "comparisons": [
+    {
+      "temperature_k": 100.0,
+      "alpha": 1.0,
+      "reconstructed_viscosity": 1.6708199340977343e-06,
+      "momentum_transfer_ratio": 1.0
+    },
+    {
+      "temperature_k": 100.0,
+      "alpha": 1.5,
+      "reconstructed_viscosity": 1.6708199340977352e-06,
+      "momentum_transfer_ratio": 0.7777777777777781
+    },
+    {
+      "temperature_k": 100.0,
+      "alpha": 2.0,
+      "reconstructed_viscosity": 1.670819934097734e-06,
+      "momentum_transfer_ratio": 0.6666666666666666
+    },
+    {
+      "temperature_k": 500.0,
+      "alpha": 1.0,
+      "reconstructed_viscosity": 6.701017649649026e-06,
+      "momentum_transfer_ratio": 1.0
+    },
+    {
+      "temperature_k": 500.0,
+      "alpha": 1.5,
+      "reconstructed_viscosity": 6.70101764964903e-06,
+      "momentum_transfer_ratio": 0.777777777777778
+    },
+    {
+      "temperature_k": 500.0,
+      "alpha": 2.0,
+      "reconstructed_viscosity": 6.701017649649025e-06,
+      "momentum_transfer_ratio": 0.6666666666666666
+    },
+    {
+      "temperature_k": 1000.0,
+      "alpha": 1.0,
+      "reconstructed_viscosity": 1.2187921492106354e-05,
+      "momentum_transfer_ratio": 1.0
+    },
+    {
+      "temperature_k": 1000.0,
+      "alpha": 1.5,
+      "reconstructed_viscosity": 1.2187921492106359e-05,
+      "momentum_transfer_ratio": 0.7777777777777781
+    },
+    {
+      "temperature_k": 1000.0,
+      "alpha": 2.0,
+      "reconstructed_viscosity": 1.2187921492106354e-05,
+      "momentum_transfer_ratio": 0.6666666666666666
+    },
+    {
+      "temperature_k": 3000.0,
+      "alpha": 1.0,
+      "reconstructed_viscosity": 3.145468141883827e-05,
+      "momentum_transfer_ratio": 1.0
+    },
+    {
+      "temperature_k": 3000.0,
+      "alpha": 1.5,
+      "reconstructed_viscosity": 3.145468141883828e-05,
+      "momentum_transfer_ratio": 0.7777777777777782
+    },
+    {
+      "temperature_k": 3000.0,
+      "alpha": 2.0,
+      "reconstructed_viscosity": 3.145468141883827e-05,
+      "momentum_transfer_ratio": 0.6666666666666666
+    }
+  ],
+  "rejected_persisted_controls": 4,
+  "sha256": {
+    "scientific/continuous-extraction/audit_neutral_collision_law.py": "4fd9a901f3f9c6395da9cb1a60e78e504c235920cabdd705e68ae347d1460b8d",
+    "scientific/continuous-extraction/neutral_collision_law.rs": "696a92c157fffe141a899cd5b577a2fc6941102d1868411d7ba8d779db2571ca",
+    "docs/requirements/studies/S-01-NEUTRAL-COLLISION-LAW.md": "6c2175e9875feed52208e461c9c6fcd12a95acf419d2da96a7db1d2d157a02ae",
+    "output/graduate-neutral-collision-law-20261130/results.csv": "f91e94438c68323476aedefb261c7a4405e80f9b55cd665a29859460f7ba9508"
+  }
+}

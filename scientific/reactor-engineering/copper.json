@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "radialCells": 16,
+  "coolantCells": 8,
+  "targetRadiusM": 0.07,
+  "maxStepS": 0.00625,
+  "radialRefinement": [
+    8,
+    16,
+    32
+  ],
+  "timeRefinementS": [
+    0.025,
+    0.0125,
+    0.00625
+  ],
+  "temperatureGateK": 0.05,
+  "beamProfile": {
+    "kind": "top-hat",
+    "radiusM": 0.05641895835477563
+  },
+  "coolant": {
+    "densityKgM3": 997,
+    "heatCapacityJKgK": 4180,
+    "viscosityPaS": 0.00089,
+    "conductivityWMK": 0.6,
+    "diameterM": 0.01,
+    "lengthM": 2,
+    "inletK": 293.15,
+    "maximumK": 350,
+    "pumpEfficiency": 0.6,
+    "massFlowKgS": 0.1
+  },
+  "elastic": {
+    "film": {
+      "youngPa": 20000000000.0,
+      "poisson": 0.3,
+      "expansionPerK": 2e-05
+    },
+    "backing": {
+      "youngPa": 110000000000.0,
+      "poisson": 0.3,
+      "expansionPerK": 1.65e-05
+    }
+  },
+  "support": "back-roller",
+  "electrical": {
+    "secondLawEfficiency": 0.5,
+    "auxiliaryPowerW": 0,
+    "coldSinkK": 293.15
+  },
+  "beamline": {
+    "lengthM": 0.3,
+    "radiusM": 0.02,
+    "apertureM": 0.06,
+    "gasK": 293.15,
+    "emittanceMrad": 1e-05,
+    "gasPressurePa": 0.001,
+    "chargeExchangeM2": 1e-20,
+    "magneticT": 0.1,
+    "slopeRad": 0,
+    "neutralization": 0
+  },
+  "calibration": "All coefficients are declared scenario inputs. No measured LiT, channel or support calibration.",
+  "id": "copper",
+  "label": "copper engineering scenario",
+  "targetOverrides": {
+    "backingConductivityWMK": 400,
+    "backingHeatCapacityJm3K": 3450000.0
+  }
+}

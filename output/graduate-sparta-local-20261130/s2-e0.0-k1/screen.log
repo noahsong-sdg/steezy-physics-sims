@@ -1,0 +1,72 @@
+SPARTA (27 Aug 2026)
+Running on 1 MPI task(s)
+Created orthogonal box = (0 0 -0.5) to (0.8 0.12 0.5)
+Created 1920 child grid cells
+  CPU time = 0.000196218 secs
+  create/ghost percent = 51.0328 48.9672
+Creating particles ...
+Created 122880 particles
+  CPU time = 0.00712204 secs
+Memory usage per proc in Mbytes:
+  particles (ave,min,max) = 12.5 12.5 12.5
+  grid      (ave,min,max) = 1.51379 1.51379 1.51379
+  surf      (ave,min,max) = 0 0 0
+  modify    (ave,min,max) = 0.102539 0.102539 0.102539
+  total     (ave,min,max) = 14.1163 14.1163 14.1163
+Step Np c_local[1] c_local[2] c_local[3] c_local[4] c_local[5] c_local[6] c_local[7] c_local[8] c_local[9] c_local[10] c_local[11] c_local[12] c_local[13] c_local[14] c_local[15]
+       0   122880 9946186648585948 3.3759583117128456e-05 6.8634671386975116e-05 29838559945757932 0.00010183838941907295 0.00020321944858006416 49730933242930048 0.00016916969911411078 0.0003418776544146726 69623306540101456 0.00023629400574570056 0.00048070134014005663 0 0 5120
+      40   104271 9386551765054700 3.1725856330932886e-05 6.3266262461708915e-05 28562424051376364 9.2294995557826683e-05 0.00018726833193881396 43443553232368680 0.00014363264336105829 0.00025346196147070027 42442081454964664 0.00014145346200968985 0.00023844262664515488 0 0 4665
+      80    80324 7855123937977497 2.4857567151594954e-05 3.6816275459657682e-05 21943018832217324 6.883203622344767e-05 0.00010153765207742557 30481295564091848 9.7711953531202266e-05 0.0001409359770827073 31994538360241516 0.00010150951555890674 0.00016896974045905075 4 4 4068
+     120    55335 5235076484985720 1.5552406209512631e-05 1.420576519036389e-05 14781678106809662 4.6348797413902125e-05 4.3272641534157132e-05 21548668072517512 6.6220941825271797e-05 7.4166197371216831e-05 24025717507829448 7.4093316399989606e-05 0.00010140493281597654 15 15 2405
+     160    37241 3348150189804764.5 9.43108102410135e-06 5.4849826901942743e-06 9724674624972448 2.961151886031593e-05 1.8234259853621512e-05 14926618739069324 4.4543298200509577e-05 3.5360450878296233e-05 18037014488912780 5.3055640510462417e-05 5.5502286552336972e-05 42 48 1282
+Loop time of 0.287131 on 1 procs for 160 steps with 37241 particles
+Performance: 557.237 timesteps/s, 20.752 Mparticle-step/s
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Move    | 0.25293    | 0.25293    | 0.25293    |   0.0 | 88.09
+Coll    | 0          | 0          | 0          |   0.0 |  0.00
+Sort    | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.029332   | 0.029332   | 0.029332   |   0.0 | 10.22
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0.004864   | 0.004864   | 0.004864   |   0.0 |  1.69
+MPI Sync| 3.8147e-06 | 3.8147e-06 | 3.8147e-06 |   0.0 |  0.00
+Other   |            | 5.96e-06   |            |       |  0.00
+
+Particle moves    = 12876038 (12.9M)
+Cells touched     = 14951979 (15M)
+Particle comms    = 0 (0K)
+Boundary collides = 0 (0K)
+Boundary exits    = 49921 (49.9K)
+SurfColl checks   = 0 (0K)
+SurfColl occurs   = 0 (0K)
+Surf reactions    = 0 (0K)
+Collide attempts  = 0 (0K)
+Collide occurs    = 0 (0K)
+Gas reactions     = 0 (0K)
+Particles stuck   = 0
+Axisymm bad moves = 0
+
+Particle-moves/CPUsec/proc: 4.48438e+07
+Particle-moves/step: 80475.2
+Cell-touches/particle/step: 1.16123
+Particle comm iterations/step: 1
+Particle fraction communicated: 0
+Particle fraction colliding with boundary: 0
+Particle fraction exiting boundary: 0.00387705
+Surface-checks/particle/step: 0
+Surface-collisions/particle/step: 0
+Surface-reactions/particle/step: 0
+Collision-attempts/particle/step: 0
+Collisions/particle/step: 0
+Gas-reactions/particle/step: 0
+
+Particles: 37241 ave 37241 max 37241 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Cells:     1920 ave 1920 max 1920 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+GhostCell: 0 ave 0 max 0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+EmptyCell: 0 ave 0 max 0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0

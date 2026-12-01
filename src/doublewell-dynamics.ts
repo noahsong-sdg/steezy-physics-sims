@@ -2,7 +2,7 @@ import {AMU,E_CHARGE,gaussian,type IonSpecies,type Particle,type Vec} from './ph
 import {collideCoulombCell,type CoulombIon,type CoulombScatteringMethod} from './coulomb.js';
 import {advanceDoublewell,canonicalMomentum,doublewellEnergy,quarticPotential,validateDoublewellOrbitSettings,type DoublewellModel} from './doublewell-orbits.js';
 import type {Curve} from './ensemble.js';
-import {inspectDoublewellRegime} from './doublewell-regime.js';
+import {inspectDoublewellRegime,inspectSampledDoublewellRegime} from './doublewell-regime.js';
 import {adaptiveCollisionCells,circleRectangleArea,collisionDensityDiagnostics} from './collision-locality.js';
 import {axisymmetricGrid,axisymmetricCollisionCells,collideAxisymmetricCell,cylindricalVelocity} from './axisymmetric-collisions.js';
 import {createRandomStream,RANDOM_STREAM_VERSION} from './random-stream.js';
@@ -106,8 +106,11 @@ function equilibriumRadii(c:DoublewellConfig,s:IonSpecies){
  return {sample,peakRatio:bins/lowerIntegral};
 }
 
-export function simulateDoublewell(c:DoublewellConfig,executionMode:DoublewellExecutionMode='interactive'){
+export function simulateDoublewell(c:DoublewellConfig,executionMode:DoublewellExecutionMode='interactive',kernel?:import('./rust-coulomb.js').CoulombBatchKernel,
+ particleObserver?:(time:number,particles:readonly Readonly<Particle&IonSpecies&{active:boolean}>[])=>void){
  validateDoublewell(c,executionMode);
+ if(kernel&&(c.collisionScattering??'takizuka-abe')!=='takizuka-abe')throw new Error('Select Takizuka–Abe scattering for the Rust batch kernel.');
+ if(kernel?.resident&&c.collisions&&c.collisionMethod==='axisymmetric')throw new Error('Resident particles currently require Cartesian collision cells.');
  const tables=c.initialState==='equilibrium'?c.species.map(s=>equilibriumRadii(c,s)):null;
  const peakRatios=tables?.map(t=>t.peakRatio)??[1,1];
  const meanZ=c.species.reduce((sum,s)=>sum+s.chargeState,0)/2;
@@ -121,8 +124,9 @@ export function simulateDoublewell(c:DoublewellConfig,executionMode:DoublewellEx
   throw new Error('Initial state is outside the supported weakly coupled, screened, unmagnetized-encounter Coulomb regime.');
  const legacy=resolveDoublewellRandomSource(c.randomSource)==='mulberry32-v1';
  // Philox key word 1 names separate initialization (0) and collision (1) streams.
- const random=legacy?rng(c.seed):createRandomStream(c.seed,0);
- const collisionRandom=legacy?rng(c.seed^0x9e3779b9):createRandomStream(c.seed,1);
+ const nativeRandom=!legacy?kernel?.resident?.randomStreams(c.seed):undefined;
+ const random=legacy?rng(c.seed):nativeRandom?.source??createRandomStream(c.seed,0);
+ const collisionRandom=legacy?rng(c.seed^0x9e3779b9):nativeRandom?.collision??createRandomStream(c.seed,1);
  const pulseVolume=Math.PI*c.sourceRadius**2*c.length*c.pulseLengthFraction;
  const columnVolume=Math.PI*c.radius**2*c.length;
  const weight=c.densityM3*(c.initialState==='equilibrium'?columnVolume:pulseVolume)/(2*c.particlesPerSpecies);
@@ -138,6 +142,7 @@ export function simulateDoublewell(c:DoublewellConfig,executionMode:DoublewellEx
      sigma*gaussian(random)+Math.sqrt(2*E_CHARGE*c.beamEV/(s.massU*AMU))] as Vec};
   });
  });
+ kernel?.resident?.attach(ions);
  const species=c.species.map(s=>({...s,injected:c.particlesPerSpecies,active:c.particlesPerSpecies,wall:0,end:0,source:0,
   impacts:[] as {destination:'wall'|'end'|'source';time:number;radius:number;energyJ:number;canonicalMomentum:number}[]}));
  const initialH=ions.reduce((sum,p)=>sum+doublewellEnergy(p,p,c),0);
@@ -158,6 +163,7 @@ export function simulateDoublewell(c:DoublewellConfig,executionMode:DoublewellEx
   return circleRectangleArea(-c.radius+x*width,-c.radius+(x+1)*width,-c.radius+y*width,-c.radius+(y+1)*width,c.radius)*dz;
  });
  function collisionCells(){
+  if(kernel?.resident)return kernel.resident.partition(c,weight).map(cell=>({...cell,ions:Array.from(cell.indices,i=>ions[i])}));
   if(c.collisionMethod==='axisymmetric')return axisymmetricCollisionCells(ions.filter(p=>p.active),{...ringSettings,weight});
   if(c.collisionMethod==='adaptive')return adaptiveCollisionCells(ions.filter(p=>p.active),{
    radius:c.radius,length:c.length,weight,target:c.collisionTarget??32,maxDepth:c.collisionMaxDepth??15});
@@ -172,8 +178,22 @@ export function simulateDoublewell(c:DoublewellConfig,executionMode:DoublewellEx
  }
  function collide(dt:number){
   if(!c.collisions)return;
-  for(const {ions:cell,densityM3:density}of collisionCells()){
+  const cells=kernel?.resident?kernel.resident.partition(c,weight):collisionCells();
+  for(const cellData of cells){
+   const density=cellData.densityM3;
    if(!Number.isFinite(density))throw new Error('A collision cell has zero physical volume.');
+   if(kernel?.resident&&'indices' in cellData){
+    const d=kernel.resident.collideIndices(cellData.indices,density,c.coulombLog,dt,c.magneticT,collisionRandom);
+    collisions.pairs+=d[0];collisions.maxVariance=Math.max(collisions.maxVariance,d[1]);
+    collisions.largeAnglePairs+=d[3];collisions.unpairedIonSteps+=d[4];
+    collisionTorque+=d[6];absoluteCellTorque+=Math.abs(d[6]);absolutePairTorque+=d[7];pairTorqueSquares+=d[8];
+    collisions.pairSeparationSquaredSumM2+=d[9];collisions.maxPairSeparationM=Math.max(collisions.maxPairSeparationM,d[10]);
+    collisions.pairRadialSeparationSquaredSumM2+=d[11];collisions.maxPairRadialSeparationM=Math.max(collisions.maxPairRadialSeparationM,d[12]);
+    collisions.activeIonSteps+=cellData.indices.length;collisions.maxCellDensityM3=Math.max(collisions.maxCellDensityM3,density);
+    collisions.maxCellOccupancy=Math.max(collisions.maxCellOccupancy,cellData.indices.length);continue;
+   }
+   if(!('ions' in cellData))throw new Error('Missing collision cell particles.');
+   const cell=cellData.ions;
    const before=cell.reduce((sum,p)=>sum+canonicalMomentum(p,p,c),0);
    const collision=c.collisionMethod==='axisymmetric'?collideAxisymmetricCell<Ion>:collideCoulombCell;
    const d=collision(cell,density,c.coulombLog,dt,collisionRandom,(a,b,impulse)=>{
@@ -187,7 +207,7 @@ export function simulateDoublewell(c:DoublewellConfig,executionMode:DoublewellEx
     const torque=c.collisionMethod==='axisymmetric'?radialGap*impulse[1]
      :(pa.position[0]-pb.position[0])*impulse[1]-(pa.position[1]-pb.position[1])*impulse[0];
     absolutePairTorque+=Math.abs(torque);pairTorqueSquares+=torque*torque;
-   },c.collisionScattering??'takizuka-abe');
+   },c.collisionScattering??'takizuka-abe',kernel);
    const torque=cell.reduce((sum,p)=>sum+canonicalMomentum(p,p,c),0)-before;
    collisionTorque+=torque;absoluteCellTorque+=Math.abs(torque);
    collisions.pairs+=d.pairs;collisions.maxVariance=Math.max(collisions.maxVariance,d.maxVariance);
@@ -200,19 +220,22 @@ export function simulateDoublewell(c:DoublewellConfig,executionMode:DoublewellEx
  const history:Snapshot[]=[];
  const regimeHistory:{time:number;assessment:ReturnType<typeof inspectDoublewellRegime>}[]=[];
  function record(time:number){
-  const cells=collisionCells();
+  const nativeRegime=c.collisionMethod!=='axisymmetric'?kernel?.resident:undefined;
+  const cells=nativeRegime?[]:collisionCells();
   // Ring cells combine azimuths: temperature/drift must use each ion's local
   // cylindrical frame or rigid rotation would be mistaken for thermal spread.
   const regimeCells=c.collisionMethod==='axisymmetric'?cells.map(cell=>({...cell,ions:cell.ions.map(p=>({...p,
    velocity:cylindricalVelocity(p.position,p.velocity)}))})):cells;
-  regimeHistory.push({time,assessment:inspectDoublewellRegime(c,regimeCells,initialPeakDensityM3)});
-  const h=ions.filter(p=>p.active).reduce((sum,p)=>sum+doublewellEnergy(p,p,c),0)+energyOut-initialH;
-  const p=ions.filter(p=>p.active).reduce((sum,p)=>sum+canonicalMomentum(p,p,c),0)+momentumOut-initialP;
+  regimeHistory.push({time,assessment:nativeRegime?inspectSampledDoublewellRegime(c,nativeRegime.regimeSamples(c,weight),initialPeakDensityM3):inspectDoublewellRegime(c,regimeCells,initialPeakDensityM3)});
+  const moments=kernel?.resident?.moments(c);
+  const h=(moments?.energyJ??ions.filter(p=>p.active).reduce((sum,p)=>sum+doublewellEnergy(p,p,c),0))+energyOut-initialH;
+  const p=(moments?.canonicalMomentum??ions.filter(p=>p.active).reduce((sum,p)=>sum+canonicalMomentum(p,p,c),0))+momentumOut-initialP;
   maxEnergyResidual=Math.max(maxEnergyResidual,Math.abs(h)/energyScale);
   maxMomentumResidual=Math.max(maxMomentumResidual,Math.abs(p)/momentumScale);
   maxCorrectedMomentumResidual=Math.max(maxCorrectedMomentumResidual,Math.abs(p-collisionTorque)/momentumScale);
   history.push({time,energyResidual:h/energyScale,momentumResidual:p/momentumScale,collisionTorque:collisionTorque/momentumScale,
    species:species.map((s,i)=>{
+    if(moments){const m=moments.species[i];return {active:m.active,wall:s.wall,end:s.end,source:s.source,meanRadius:m.meanRadius,temperatureEV:m.temperatureEV,rotationRadS:m.rotationRadS,meanCanonicalMomentum:m.meanCanonicalMomentum};}
     const active=ions.filter(p=>p.active&&p.speciesIndex===i),n=active.length;
     if(!n)return {active:0,wall:s.wall,end:s.end,source:s.source,meanRadius:null,temperatureEV:null,rotationRadS:null,meanCanonicalMomentum:null};
     const sumR2=active.reduce((sum,p)=>sum+p.position[0]**2+p.position[1]**2,0);
@@ -224,26 +247,32 @@ export function simulateDoublewell(c:DoublewellConfig,executionMode:DoublewellEx
      temperatureEV:s.massU*AMU*thermal/(3*n*E_CHARGE),rotationRadS:omega,
      meanCanonicalMomentum:active.reduce((sum,p)=>sum+canonicalMomentum(p,p,c),0)/n};
    })});
+  particleObserver?.(time,ions);
  }
  const initialSpatialDensity=collisionDensityDiagnostics(collisionCells(),weight);
  record(0);let time=0,index=0;
  const stride=Math.max(1,Math.ceil(c.duration/c.dt/160));
  while(time<c.duration){
   const dt=Math.min(c.dt,c.duration-time);collide(dt/2);
-  for(const p of ions)if(p.active){
+  const candidates=kernel?.resident?.advance(dt,c,c.boundary==='closed');
+  for(let slot=0;slot<(candidates?.length??ions.length);slot++){
+   const particleIndex=candidates?candidates[slot]:slot;
+   const p=ions[particleIndex];if(!p.active)continue;
    let remaining=dt,elapsed=0,events=0;
    while(remaining>0){
-    const next=advanceDoublewell(p,p,remaining,c,c.boundary==='closed'?'periodic':'absorbing');
-    p.position=next.particle.position;p.velocity=next.particle.velocity;
+    const next=kernel?.resident?kernel.resident.contact(p,p,remaining,c,c.boundary==='closed'):advanceDoublewell(p,p,remaining,c,c.boundary==='closed'?'periodic':'absorbing');
+    if(kernel?.resident)kernel.resident.write(p,next.particle);
+    else {p.position=next.particle.position;p.velocity=next.particle.velocity;}
     elapsed+=next.elapsedS;remaining-=next.elapsedS;
     if(!next.hit)break;
     if(c.boundary==='open'){
      const s=species[p.speciesIndex],energyJ=doublewellEnergy(p,p,c),canonical=canonicalMomentum(p,p,c);
-     s[next.hit.destination]++;s.active--;energyOut+=energyJ;momentumOut+=canonical;p.active=false;
+     s[next.hit.destination]++;s.active--;energyOut+=energyJ;momentumOut+=canonical;p.active=false;kernel?.resident?.deactivate(p);
      s.impacts.push({destination:next.hit.destination,time:time+elapsed,radius:Math.hypot(p.position[0],p.position[1]),energyJ,canonicalMomentum:canonical});break;
     }
     const nx=p.position[0]/c.radius,ny=p.position[1]/c.radius,dot=p.velocity[0]*nx+p.velocity[1]*ny;
-    p.velocity=[p.velocity[0]-2*dot*nx,p.velocity[1]-2*dot*ny,p.velocity[2]];
+    const reflected=[p.velocity[0]-2*dot*nx,p.velocity[1]-2*dot*ny,p.velocity[2]] as Vec;
+    if(kernel?.resident)kernel.resident.write(p,{position:p.position,velocity:reflected});else p.velocity=reflected;
     if(++events>4)throw new Error('The timestep cannot resolve repeated wall reflection. Decrease the timestep.');
    }
    if(c.boundary==='closed')p.position[2]=((p.position[2]%c.length)+c.length)%c.length;
@@ -314,6 +343,7 @@ export function simulateDoublewell(c:DoublewellConfig,executionMode:DoublewellEx
   })),
  ];
  return {config:structuredClone(c),curves,metrics,history,species,conservation:{...conservation,localityQuadraticVariationScale},collisions,regime,regimeHistory,regimeSummary,
+  ...(kernel?{collisionBackend:kernel.provenance}:{}),
   scatteringMethod:c.collisionScattering??'takizuka-abe',
   spatialCollision:{method:c.collisionMethod??'fixed',target:c.collisionTarget??32,maxDepth:c.collisionMaxDepth??15,
    separationCoordinates:c.collisionMethod==='axisymmetric'?'r-z':'x-y-z',

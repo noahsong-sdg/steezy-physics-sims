@@ -1,0 +1,25 @@
+{
+  "records": [
+    {
+      "file": "author-index.html",
+      "url": "https://github.com/barklem/public-data",
+      "status": 200,
+      "bytes": 299296,
+      "sha256": "f4cba6189811b3601c4d0ff1af0bd5b8f407a15a4dc1b63a128d6b357e2e3baf"
+    },
+    {
+      "file": "paper.html",
+      "url": "https://arxiv.org/html/1102.1556v3",
+      "status": 200,
+      "bytes": 288276,
+      "sha256": "f126b716ac7f50a11bb30e029036ffa3e3b6e421326e016ffa4d65e3c293bf28"
+    },
+    {
+      "url": "https://www.astro.uu.se/~yeisson/",
+      "status": 404
+    }
+  ],
+  "rawInventorySHA256": "c187aef9d99f775e1a255e544fb47e11510cc5572e0de93d40d28f7dfa524533",
+  "numericalDataAdmitted": false,
+  "appIntegrationAllowed": false
+}

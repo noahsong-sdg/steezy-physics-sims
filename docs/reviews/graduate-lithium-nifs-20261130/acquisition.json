@@ -1,0 +1,29 @@
+{
+  "sourceURL": "https://dbshino.nifs.ac.jp/nifsdb/amdis_exc/top",
+  "query": {
+    "element": "Li",
+    "atomicNumber": 3,
+    "ionicState": 0,
+    "process": "EXC",
+    "theory": true,
+    "experiment": true,
+    "evaluated": true
+  },
+  "initialTitleCount": 95,
+  "groundRecordCount": 29,
+  "independentParsedPointCount": 955,
+  "rawManifestSHA256": "ec483bb4418a9e095150c67f4ee6c64c74e61911ef18e8c12dabf94d9b7d2372",
+  "files": {
+    "acquire.py": "3c34d0b910fe26a62a9473b32ba987763c5b3ea38ac8be5a18d4269f1503fabe",
+    "data.html": "d37256f0929769f91519e0d47a8bfc7b917edcd91bf5dea620f6a5ed345f06a9",
+    "ground.html": "8668a03444f7e5727e57f00cd4f8f58cf40c66bec176abd845f55c2578f82b5f",
+    "groups.html": "793f6c45efdbb898d868901d1aa5a8e90d7345bb5a6bd403fdb3f02ed0f4633b",
+    "inventory_nifs_excitation.py": "b5d3c89e686640cd7a819a2a132dc67acdc1a5a543a1631e5d141ffa7363f731",
+    "numeric.html": "3337f9f8a2f57537f34ad509c9c21e552a9882c42eab3caf0b739190f77678cd",
+    "parsed.json": "69d35cee63887c8be8320b2901e729344d52e1eac1ebc8b9e03618d9e2af966e",
+    "search.html": "84ec783002a44850af6fbb7f76919394fd224fcffca8c2bb6b8d891e96a95c01",
+    "test_inventory_nifs_excitation.py": "8fbf40f8e33e719b3010fa28796bd3e3443b9ed7a097c97bc7157dbcfd6273d7"
+  },
+  "physicalValidation": false,
+  "appIntegrationAllowed": false
+}

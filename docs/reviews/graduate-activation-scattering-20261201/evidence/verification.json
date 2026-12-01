@@ -1,0 +1,211 @@
+{
+  "qualified": false,
+  "appIntegrationAllowed": false,
+  "checks": [
+    {
+      "command": [
+        "/Users/noahs/Developer/salamander-env/envs/moose/bin/python",
+        "-m",
+        "unittest",
+        "test_activation_gap_library",
+        "test_activation_gap_audit",
+        "test_electron_scattering",
+        "test_electron_scattering_audit",
+        "test_beta_source_audit",
+        "test_isomer_electron",
+        "-v"
+      ],
+      "cwd": "/Users/noahs/Developer/mass-spinner/scientific/reactor-engineering",
+      "exitCode": 0,
+      "elapsedS": 2.7962000416591763,
+      "log": "/Users/noahs/Developer/mass-spinner/output/gap-final-verification-20261201/python.log",
+      "logSHA256": "7fff538bf04c218651b0d9a59c7a240a4a7d005a85256664e639cb79df799241"
+    },
+    {
+      "command": [
+        "npm",
+        "exec",
+        "tsx",
+        "--",
+        "--test",
+        "tests/isomer-beta-lesson.test.ts"
+      ],
+      "cwd": "/Users/noahs/Developer/mass-spinner",
+      "exitCode": 0,
+      "elapsedS": 0.983906792011112,
+      "log": "/Users/noahs/Developer/mass-spinner/output/gap-final-verification-20261201/lesson.log",
+      "logSHA256": "3ebe3e69e5b92c798340751fdc74156f6d5617dc6560839780fdaa5ced26e456"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "cwd": "/Users/noahs/Developer/mass-spinner",
+      "exitCode": 0,
+      "elapsedS": 1.5038127498701215,
+      "log": "/Users/noahs/Developer/mass-spinner/output/gap-final-verification-20261201/typecheck.log",
+      "logSHA256": "5201e8ffe3524be0a967c182296a003c25658f154571cade4af37128e17f217a"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "typecheck:infrastructure"
+      ],
+      "cwd": "/Users/noahs/Developer/mass-spinner",
+      "exitCode": 0,
+      "elapsedS": 1.0374180423095822,
+      "log": "/Users/noahs/Developer/mass-spinner/output/gap-final-verification-20261201/typecheck-infrastructure.log",
+      "logSHA256": "a5b39c40cbffcca627928b6c631ae4fec6417e36f2bb9e3623e0e93c3367c358"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "typecheck:tests"
+      ],
+      "cwd": "/Users/noahs/Developer/mass-spinner",
+      "exitCode": 0,
+      "elapsedS": 1.4260672503151,
+      "log": "/Users/noahs/Developer/mass-spinner/output/gap-final-verification-20261201/typecheck-tests.log",
+      "logSHA256": "3baafbaffed16554e063d4758d442e55a993b0f24a6944c35b78b5d2322d8812"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "typecheck:boundaries"
+      ],
+      "cwd": "/Users/noahs/Developer/mass-spinner",
+      "exitCode": 0,
+      "elapsedS": 0.35596262523904443,
+      "log": "/Users/noahs/Developer/mass-spinner/output/gap-final-verification-20261201/typecheck-boundaries.log",
+      "logSHA256": "6c7dff353d7e1e83adb116403bc4c89c2eff0b9b7b6aab24a2ce3054598938d8"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "lint"
+      ],
+      "cwd": "/Users/noahs/Developer/mass-spinner",
+      "exitCode": 0,
+      "elapsedS": 5.127699125092477,
+      "log": "/Users/noahs/Developer/mass-spinner/output/gap-final-verification-20261201/lint.log",
+      "logSHA256": "3f4babd43e005cf82ecbbaec085b88a0e3e3d18b7f3222dee4ed9c086cb9840b"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "cwd": "/Users/noahs/Developer/mass-spinner",
+      "exitCode": 0,
+      "elapsedS": 1.5011226669885218,
+      "log": "/Users/noahs/Developer/mass-spinner/output/gap-final-verification-20261201/build.log",
+      "logSHA256": "1661071b212c621695f29f38d35643a43baea763d962a13b6d5f52c4f8d8a9ce"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "check:site"
+      ],
+      "cwd": "/Users/noahs/Developer/mass-spinner",
+      "exitCode": 0,
+      "elapsedS": 0.8506711670197546,
+      "log": "/Users/noahs/Developer/mass-spinner/output/gap-final-verification-20261201/check-site.log",
+      "logSHA256": "96472b54a03d1daec401b59e23742b598cddf88e8db93d63f9551009efda5cc8"
+    },
+    {
+      "command": [
+        "npm",
+        "exec",
+        "playwright",
+        "--",
+        "test",
+        "e2e/isomer-beta-learning.spec.ts"
+      ],
+      "cwd": "/Users/noahs/Developer/mass-spinner",
+      "exitCode": 0,
+      "elapsedS": 4.648403041996062,
+      "log": "/Users/noahs/Developer/mass-spinner/output/gap-final-verification-20261201/browser.log",
+      "logSHA256": "7bba730352fb02d04cba2dc553fedd854de85cb564da33b11b77660be7a50547"
+    }
+  ],
+  "nativeCases": 32,
+  "activationCases": 8,
+  "loggingOnlyChangePreservedAll32Results": true,
+  "sourceAndArtifactSHA256": {
+    "/Users/noahs/Developer/mass-spinner/output/activation-gap-library-20261201/extension.json": "e1028c1e6979a4ea06601850ce2fd5605a0661029ce8143ae6073383fd2375e1",
+    "/Users/noahs/Developer/mass-spinner/output/activation-gap-audit-final-20261201/summary.json": "0556827eb686b658c001d2a26feffbc12a21727756c7a5233e6555af09fc95d5",
+    "/Users/noahs/Developer/mass-spinner/output/electron-scattering-v4-20261201/receipt.json": "78518365657df52ef2f3d2d2417371ba88597cd5af0c987ca52d4fe4c8ddb78f",
+    "/Users/noahs/Developer/mass-spinner/output/electron-scattering-audit-final-20261201/summary.json": "fa94debc7deee9711cde72701a384c06dcc73a7db91cae73b18c3ac29b28590f",
+    "/Users/noahs/Developer/mass-spinner/output/beta-source-audit-20261201/summary.json": "d80f16356fec66a66dd553a994854e6c5ede26cd6db5d102218712d3978e4208",
+    "/Users/noahs/Developer/mass-spinner/output/geant4-em-setup-20261201/selection.json": "e0a5c90b4bde18325103bc7d5003343cbc5fce944ea85d0464f99194047234cf",
+    "/Users/noahs/Developer/mass-spinner/output/electron-backscatter-data-20261201/metadata.json": "67c0bd40195e0cc4bdbfe8790fc2e433d4b0197286f18ae41ceed12dcb3fa781",
+    "/Users/noahs/Developer/mass-spinner/output/electron-backscatter-data-20261201/energy.rar": "e35d11553720b6d122e129928993448e7f6456f189a21ad640ec15b1d7846987",
+    "/Users/noahs/Developer/mass-spinner/scientific/reactor-engineering/audit_activation_gap.py": "cb2dc5d771cea8c68301e91cf8edc70f2838e8532b1e57f43543abb87e07f01b",
+    "/Users/noahs/Developer/mass-spinner/scientific/reactor-engineering/test_activation_gap_library.py": "738d6b8969d4ffeb94a2d66a907ca869c419fa030f7ec4deb8f36c4221c4257e",
+    "/Users/noahs/Developer/mass-spinner/scientific/reactor-engineering/test_activation_gap_audit.py": "68d044c7314e38631ac819670aae05d279ad96d9f01d91493c39d4420280c88f",
+    "/Users/noahs/Developer/mass-spinner/scientific/reactor-engineering/run_activation_gap.py": "b08ce9c5d49957359131f97c7ea9e38cd0173e5bca22fc1b2f0c0b1430dee73c",
+    "/Users/noahs/Developer/mass-spinner/scientific/reactor-engineering/activation_gap_library.py": "96a6b143ec48c70e8e5932532711860680c3dbfdce608f03d59dbe10e49b75cb",
+    "/Users/noahs/Developer/mass-spinner/scientific/reactor-engineering/audit_electron_scattering.py": "acb01166b9fc28af294712fcc363cb0ff2895f4ae0fb5bafab2db697599cc144",
+    "/Users/noahs/Developer/mass-spinner/scientific/reactor-engineering/test_electron_scattering_audit.py": "84280d2a4949908ae9d34f09b85cd024fe85039cb4f28b77080fdc394ea42e2d",
+    "/Users/noahs/Developer/mass-spinner/scientific/reactor-engineering/run_electron_scattering.py": "2d8f9e02e5f7bfefc5e6e88a226700438dc2dadb25326de79a07165b1bdf11df",
+    "/Users/noahs/Developer/mass-spinner/scientific/reactor-engineering/test_electron_scattering.py": "a3afa04e07850512504ab6c7bbd1d209e7ce3b04b8be4e3b8db4b93f6d86e0e7",
+    "/Users/noahs/Developer/mass-spinner/scientific/reactor-engineering/test_beta_source_audit.py": "54bc0bbd556a94fd7bb7f93dd273899cd01b62495a488365f9ed8d08b02be4d1",
+    "/Users/noahs/Developer/mass-spinner/scientific/reactor-engineering/audit_beta_source.py": "d1bf837ade93a5a6d5514c6d1ccdf589a5524d51dd46a9be50c3558ab729d349",
+    "/Users/noahs/Developer/mass-spinner/scientific/reactor-engineering/geant4-electrons/main.cc": "01b85026d6153c6bdcd65853ca3906a3f9bcc7186ee1c52f784491a835407557",
+    "/Users/noahs/Developer/mass-spinner/scientific/reactor-engineering/geant4-electrons/CMakeLists.txt": "53f61420380d9e6c9856707db95df9a91e4b2099590964a285ce08da56b06df3",
+    "/Users/noahs/Developer/mass-spinner/docs/requirements/studies/S-02-ELECTRON-SCATTERING.md": "d7e46717f94fcc724ef17a96676b8376d7f55b4daf48a792c6386d046ef2d635",
+    "/Users/noahs/Developer/mass-spinner/output/gap-final-verification-20261201/geant4-electrons-build.log": "ad2e905d66842d6c0c61868bb1f667ba6eb607086f792ba02fa2d4be0a51e280",
+    "/Users/noahs/Developer/mass-spinner/output/gap-final-verification-20261201/geant4-electrons-build-v2.log": "1babf7f49fce6a4a1d032d09c70bd77870ed6392374dba41611cabc2eafbe862",
+    "/Users/noahs/Developer/mass-spinner/output/gap-final-verification-20261201/geant4-electrons-build-v3.log": "1babf7f49fce6a4a1d032d09c70bd77870ed6392374dba41611cabc2eafbe862",
+    "/Users/noahs/Developer/mass-spinner/output/gap-final-verification-20261201/geant4-electrons-build-v4.log": "1babf7f49fce6a4a1d032d09c70bd77870ed6392374dba41611cabc2eafbe862",
+    "/Users/noahs/Developer/mass-spinner/output/gap-final-verification-20261201/geant4-smoke.log": "634cdbb7716c3c299fcdc79eb6388af0d4870777d1ad19639b19352372cae3d4",
+    "/Users/noahs/Developer/mass-spinner/output/gap-final-verification-20261201/geant4-smoke-v2.log": "1be0ff1a70f236a07b9932b257acf163dc7278a71d98c5624bf0663b51ecfc8f",
+    "/Users/noahs/Developer/mass-spinner/output/gap-final-verification-20261201/geant4-single-sample.txt": "b2e3badccb99aa2e01ce20380b5e16a09106e0376027b74d3c0f19f874249f83",
+    "/Users/noahs/Developer/mass-spinner/output/gap-final-verification-20261201/geant4-electrons-build-final.log": "50e887e7331ece4c3667682f0563fd4b187cf233cca3faf36655be11e2f919ce",
+    "/Users/noahs/Developer/mass-spinner/output/gap-final-verification-20261201/activation-gap-library.log": "687a6556fd208d2db7a44bf1fa783c7ca046d569cf308b857dedbf7040f661ea",
+    "/Users/noahs/Developer/mass-spinner/output/gap-final-verification-20261201/activation-gap-audit-final.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/noahs/Developer/mass-spinner/output/gap-final-verification-20261201/electron-scattering-audit-final.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "sourceSnapshotRoot": "/Users/noahs/Developer/mass-spinner/output/activation-gap-source-d3bfe865",
+  "nativeBinary": "/Users/noahs/Developer/mass-spinner/output/geant4-electrons-build-v4-20261201/target-electrons",
+  "nativeEnvironment": "/Users/noahs/Developer/geant4-em-env",
+  "commandsToRecheck": [
+    [
+      "/Users/noahs/Developer/salamander-env/envs/moose/bin/python",
+      "scientific/reactor-engineering/audit_activation_gap.py",
+      "/Users/noahs/Developer/mass-spinner",
+      "output/activation-gap-audit-RECHECK"
+    ],
+    [
+      "/Users/noahs/Developer/salamander-env/envs/moose/bin/python",
+      "scientific/reactor-engineering/audit_electron_scattering.py",
+      "output/electron-scattering-v4-20261201",
+      "output/electron-backscatter-data-20261201/extracted/Energy dependence (csv)/Cu.csv",
+      "output/electron-scattering-audit-RECHECK"
+    ]
+  ],
+  "limits": [
+    "Only 24 of 72 comparisons resolve the strict half-percent criterion.",
+    "External measurements are screening evidence; reference-specific conditions remain unverified.",
+    "Non-tritium charged transport and recipient-depth thermal replay remain open.",
+    "The expanded activation case retains assumed caps for missing neutron data."
+  ],
+  "warnings": [
+    "Existing Vite chunks exceed 500 kB.",
+    "The browser runner reports NO_COLOR/FORCE_COLOR interaction."
+  ],
+  "review": {
+    "correctness": "Traced native source, isotope atom counts, cut installation, physical depth slabs, event energy balance, ratio variance, and retained input identities.",
+    "security": "Native command arrays use no shell interpolation. No server input, credential, or permission surface changed.",
+    "dataCompatibility": "Historical receipts remain unchanged. Tests reject stale files, incomplete old receipts, and duplicate control sets.",
+    "requirements": "The tutorial exposes source, material, data, and convergence limits. No app solver admission or physical qualification is claimed."
+  }
+}

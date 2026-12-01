@@ -1,0 +1,1244 @@
+{
+  "qualified": false,
+  "appIntegrationAllowed": false,
+  "transport": {
+    "status": "PASS",
+    "qualified": false,
+    "appIntegrationAllowed": false,
+    "runs": [
+      {
+        "backing": "copper",
+        "seed": 707,
+        "isotopeRelativeClosure": 1.8886332807771857e-15,
+        "spectrumRelativeClosure": 1.8298014387632006e-15,
+        "moments": [
+          1.0,
+          5.551115123125783e-17,
+          0.33333333333333337
+        ],
+        "precisionPassed": true,
+        "responsePassed": true,
+        "fluxRelativeSE": 0.008552059872168111,
+        "reactionRelativeSE": 0.05940191217823854
+      },
+      {
+        "backing": "copper",
+        "seed": 808,
+        "isotopeRelativeClosure": 1.1231417261249703e-15,
+        "spectrumRelativeClosure": 1.4088156506554577e-15,
+        "moments": [
+          1.0,
+          5.551115123125783e-17,
+          0.33333333333333337
+        ],
+        "precisionPassed": true,
+        "responsePassed": true,
+        "fluxRelativeSE": 0.00697271072180907,
+        "reactionRelativeSE": 0.0264942047139756
+      },
+      {
+        "backing": "stainless316",
+        "seed": 707,
+        "isotopeRelativeClosure": 1.472740150037984e-15,
+        "spectrumRelativeClosure": 1.2912312529466138e-15,
+        "moments": [
+          1.0,
+          5.551115123125783e-17,
+          0.33333333333333337
+        ],
+        "precisionPassed": true,
+        "responsePassed": true,
+        "fluxRelativeSE": 0.007506784253674574,
+        "reactionRelativeSE": 0.029077430899220647
+      },
+      {
+        "backing": "stainless316",
+        "seed": 808,
+        "isotopeRelativeClosure": 1.1090419464982713e-15,
+        "spectrumRelativeClosure": 1.6324133834092172e-15,
+        "moments": [
+          1.0,
+          5.551115123125783e-17,
+          0.33333333333333337
+        ],
+        "precisionPassed": true,
+        "responsePassed": true,
+        "fluxRelativeSE": 0.009754627445235175,
+        "reactionRelativeSE": 0.036274177633197104
+      }
+    ],
+    "comparisons": [
+      {
+        "backing": "copper",
+        "kind": "new independent seeds",
+        "passed": true,
+        "failedCount": 0,
+        "maximumRelativeDifference": 0.1361695452436985
+      },
+      {
+        "backing": "copper",
+        "seed": 707,
+        "referenceSeed": 606,
+        "kind": "independent proposal",
+        "passed": true,
+        "failedCount": 0,
+        "maximumRelativeDifference": 0.18113879649932077
+      },
+      {
+        "backing": "copper",
+        "seed": 707,
+        "referenceSeed": 505,
+        "kind": "independent proposal",
+        "passed": true,
+        "failedCount": 0,
+        "maximumRelativeDifference": 0.0937366037754008
+      },
+      {
+        "backing": "copper",
+        "seed": 808,
+        "referenceSeed": 606,
+        "kind": "independent proposal",
+        "passed": true,
+        "failedCount": 0,
+        "maximumRelativeDifference": 0.10172296423917371
+      },
+      {
+        "backing": "copper",
+        "seed": 808,
+        "referenceSeed": 505,
+        "kind": "independent proposal",
+        "passed": true,
+        "failedCount": 0,
+        "maximumRelativeDifference": 0.07174353448296474
+      },
+      {
+        "backing": "stainless316",
+        "kind": "new independent seeds",
+        "passed": true,
+        "failedCount": 0,
+        "maximumRelativeDifference": 0.06510788809372323
+      },
+      {
+        "backing": "stainless316",
+        "seed": 707,
+        "referenceSeed": 505,
+        "kind": "independent proposal",
+        "passed": true,
+        "failedCount": 0,
+        "maximumRelativeDifference": 0.09643192108395177
+      },
+      {
+        "backing": "stainless316",
+        "seed": 707,
+        "referenceSeed": 606,
+        "kind": "independent proposal",
+        "passed": true,
+        "failedCount": 0,
+        "maximumRelativeDifference": 0.07954777169911299
+      },
+      {
+        "backing": "stainless316",
+        "seed": 808,
+        "referenceSeed": 505,
+        "kind": "independent proposal",
+        "passed": true,
+        "failedCount": 0,
+        "maximumRelativeDifference": 0.11184808366688842
+      },
+      {
+        "backing": "stainless316",
+        "seed": 808,
+        "referenceSeed": 606,
+        "kind": "independent proposal",
+        "passed": true,
+        "failedCount": 0,
+        "maximumRelativeDifference": 0.08891011776222246
+      }
+    ],
+    "sha256": {
+      "/Users/noahs/Developer/mass-spinner/scientific/reactor-engineering/audit_current_inventory_transport.py": "8eae83b32fe4b96fb5fe4b5b957e3859eb87d086b84af410696012472037096f",
+      "/Users/noahs/Developer/mass-spinner/output/current-inventory-transport-20261130/campaign.json": "ee3ddd879224d783095f120afe6677c0e2d92c285b2116e7267299a32706aff0",
+      "/Users/noahs/Developer/mass-spinner/output/current-inventory-transport-20261130/copper-s707/activation.json": "7ec1aff931bb4af7f9e6553ca1eaa7c6a3699a26cfc5007a2691ef8d6d7aea6e",
+      "/Users/noahs/Developer/mass-spinner/output/current-inventory-transport-20261130/copper-s707/result.json": "be27ee66db3ba9d834cc7c1113d5742c07ed85b3ae811d1803405d087d212f54",
+      "/Users/noahs/Developer/mass-spinner/output/current-inventory-transport-20261130/copper-s707-exit.json": "f453ed5e83918f12894e7866bea6b825314d9525649053104ddfb7c64dd0e8d8",
+      "/Users/noahs/Developer/mass-spinner/output/current-inventory-transport-20261130/copper-s808/activation.json": "b8a5c87b33e50f59a96af17ec551955231b1e94e334375b8031cd8dba960c13f",
+      "/Users/noahs/Developer/mass-spinner/output/current-inventory-transport-20261130/copper-s808/result.json": "ee232d61a126bf84b2e20a4d94a7ffd608c541b764fe1ac933f1fca886c24a37",
+      "/Users/noahs/Developer/mass-spinner/output/current-inventory-transport-20261130/copper-s808-exit.json": "3e6ded96715b3c38edba1ed97c5d90d67d543089f71ec5c4490f33712f4c3de8",
+      "/Users/noahs/Developer/mass-spinner/output/current-inventory-transport-20261130/stainless316-s707/activation.json": "aa3a0966820f7236060ad955e3fa6bfe85e2ba9e365b0b70df0adf5d9b98bc18",
+      "/Users/noahs/Developer/mass-spinner/output/current-inventory-transport-20261130/stainless316-s707/result.json": "74d58f99bfdfb223b725c793a78a76fd386626558c25f2dfe7ddba974352aff1",
+      "/Users/noahs/Developer/mass-spinner/output/current-inventory-transport-20261130/stainless316-s707-exit.json": "45b1d51e95d3d430b666f410a2f554c1d90e259efb38beea6b1eb8084d5cd739",
+      "/Users/noahs/Developer/mass-spinner/output/current-inventory-transport-20261130/stainless316-s808/activation.json": "ebc7cce7539a7c8f829fcfa39ea2f01511dd555d03a288424176930762ff4565",
+      "/Users/noahs/Developer/mass-spinner/output/current-inventory-transport-20261130/stainless316-s808/result.json": "4f77c004d14da6acd73f8c76d26ad9744af3711ff035135721b2e012d91b0440",
+      "/Users/noahs/Developer/mass-spinner/output/current-inventory-transport-20261130/stainless316-s808-exit.json": "2f6c265f67ad3d25a3193c3785bb40be884156f2dc746f496f2cc2ff2664d6fd",
+      "/Users/noahs/Developer/mass-spinner/output/graduate-activation-response-fresh-20261130/campaign.json": "fd4f016b388281063da027f4a117b5c4e6c47d665fc570534524f5fe55cc7bd7",
+      "/Users/noahs/Developer/mass-spinner/output/graduate-activation-response-confirmation-20261130/copper-d16-s606-windows/result.json": "08a9fc9bf315ba2d64156360bb6085b8053b37301244ba2c646a77560fbf3a86",
+      "/Users/noahs/Developer/mass-spinner/output/graduate-activation-response-fresh-20261130/copper-d16-s505-windows/result.json": "0dc9d30c503758a1271cea1fe2561e32e4a278163f5cbb1b5f1a60c9ae049d51",
+      "/Users/noahs/Developer/mass-spinner/output/graduate-activation-response-confirmation-20261130/stainless316-d16-s505-windows/result.json": "16aa58bc844d1dd5fece56adc7f21ac0ab14b95737bfa0d2d5cf11085c77ab46",
+      "/Users/noahs/Developer/mass-spinner/output/graduate-activation-response-confirmation-20261130/stainless316-d16-s606-windows/result.json": "b9434be98b8a54ff66bc494d6c8e2f945f9519482f59da1d5f66d48580c20e1f"
+    }
+  },
+  "inventory": [
+    {
+      "backing": "copper",
+      "seed": 707,
+      "levels": [
+        {
+          "energyRefinement": 1,
+          "path": "/Users/noahs/Developer/mass-spinner/output/current-inventory-history-copper-s707-20261130/history-e1.json.gz",
+          "sha256": "8467d2abd5f1cc479d121d0455696fdf8bcec311be859ed289028cf143ab270c",
+          "timeSplitMaximumEmissionErrorW": 9.317362419797304e-21,
+          "conditionalOmissionProbabilityUpper": 6.232731870428959e-13,
+          "branchOmissionProbabilityUpper": 6.325876308097459e-13,
+          "emittedW": [
+            2.501954657189471e-05,
+            2.510309463487541e-05,
+            2.518650120868719e-05,
+            2.5435948691800868e-05,
+            2.5849224028003088e-05,
+            2.5849211280830643e-05,
+            2.584909673662461e-05,
+            2.584859111060786e-05,
+            2.5847965289286544e-05,
+            2.584672694322208e-05,
+            2.5843060798284375e-05
+          ],
+          "timesS": [
+            0.0,
+            1.0,
+            2.0,
+            5.0,
+            10.0,
+            10.01,
+            10.1,
+            10.5,
+            11.0,
+            12.0,
+            15.0
+          ],
+          "emissionUpperW": 0.00010951190413611694,
+          "branchEmissionUpperW": 0.00011766515649031198,
+          "elapsedS": 65.04821620881557
+        },
+        {
+          "energyRefinement": 2,
+          "path": "/Users/noahs/Developer/mass-spinner/output/current-inventory-history-copper-s707-20261130/history-e2.json.gz",
+          "sha256": "0631270cbabcfbb2e15b819b575970fec2f3b7f55241e8370c82e7444f1368c6",
+          "timeSplitMaximumEmissionErrorW": 9.317362419797304e-21,
+          "conditionalOmissionProbabilityUpper": 6.246184529751898e-13,
+          "branchOmissionProbabilityUpper": 6.339527654852924e-13,
+          "emittedW": [
+            2.501954657189471e-05,
+            2.510309463487541e-05,
+            2.518650120868719e-05,
+            2.5435948691800868e-05,
+            2.5849224028003088e-05,
+            2.5849211280830643e-05,
+            2.584909673662461e-05,
+            2.584859111060786e-05,
+            2.5847965289286544e-05,
+            2.584672694322208e-05,
+            2.5843060798284375e-05
+          ],
+          "timesS": [
+            0.0,
+            1.0,
+            2.0,
+            5.0,
+            10.0,
+            10.01,
+            10.1,
+            10.5,
+            11.0,
+            12.0,
+            15.0
+          ],
+          "emissionUpperW": 0.00010951190413611694,
+          "branchEmissionUpperW": 0.00011766515649031198,
+          "elapsedS": 73.16842125030234
+        }
+      ],
+      "path": "/Users/noahs/Developer/mass-spinner/output/current-inventory-history-copper-s707-20261130/receipt.json",
+      "sha256": "a7a82c139c874dba139b6c0a9c766645dab7ea83db6fe2d8974d06303d5276f6"
+    },
+    {
+      "backing": "copper",
+      "seed": 808,
+      "levels": [
+        {
+          "energyRefinement": 1,
+          "path": "/Users/noahs/Developer/mass-spinner/output/current-inventory-history-copper-s808-20261130/history-e1.json.gz",
+          "sha256": "9f6b788155877e6017ab204ce87e56e0bfbf877dd8843dae3ec40838ed33d86f",
+          "timeSplitMaximumEmissionErrorW": 9.317362419797304e-21,
+          "conditionalOmissionProbabilityUpper": 6.206207651145045e-13,
+          "branchOmissionProbabilityUpper": 6.298962246661732e-13,
+          "emittedW": [
+            2.501954657189471e-05,
+            2.5102831349243574e-05,
+            2.518597502568654e-05,
+            2.54346361793062e-05,
+            2.5846608827283228e-05,
+            2.5846596119265054e-05,
+            2.5846481927499727e-05,
+            2.5845977868715825e-05,
+            2.5845354007307383e-05,
+            2.5844119579564172e-05,
+            2.5840465143765573e-05
+          ],
+          "timesS": [
+            0.0,
+            1.0,
+            2.0,
+            5.0,
+            10.0,
+            10.01,
+            10.1,
+            10.5,
+            11.0,
+            12.0,
+            15.0
+          ],
+          "emissionUpperW": 0.00010921943285174467,
+          "branchEmissionUpperW": 0.00011734585011136105,
+          "elapsedS": 74.05744324997067
+        },
+        {
+          "energyRefinement": 2,
+          "path": "/Users/noahs/Developer/mass-spinner/output/current-inventory-history-copper-s808-20261130/history-e2.json.gz",
+          "sha256": "629451eef33bdf5e44155323cb203587e3068b9fd78ec7021299f0d8b622703a",
+          "timeSplitMaximumEmissionErrorW": 9.317362419797304e-21,
+          "conditionalOmissionProbabilityUpper": 6.221273898406653e-13,
+          "branchOmissionProbabilityUpper": 6.314251630181295e-13,
+          "emittedW": [
+            2.501954657189471e-05,
+            2.5102831349243574e-05,
+            2.518597502568654e-05,
+            2.54346361793062e-05,
+            2.5846608827283228e-05,
+            2.5846596119265054e-05,
+            2.5846481927499727e-05,
+            2.5845977868715825e-05,
+            2.5845354007307383e-05,
+            2.5844119579564172e-05,
+            2.5840465143765573e-05
+          ],
+          "timesS": [
+            0.0,
+            1.0,
+            2.0,
+            5.0,
+            10.0,
+            10.01,
+            10.1,
+            10.5,
+            11.0,
+            12.0,
+            15.0
+          ],
+          "emissionUpperW": 0.00010921943285174467,
+          "branchEmissionUpperW": 0.00011734585011136105,
+          "elapsedS": 79.16409508371726
+        }
+      ],
+      "path": "/Users/noahs/Developer/mass-spinner/output/current-inventory-history-copper-s808-20261130/receipt.json",
+      "sha256": "830de67eab01423a9fce8c21ee92c0271443642ed54873e6842aec747f731db8"
+    },
+    {
+      "backing": "stainless316",
+      "seed": 707,
+      "levels": [
+        {
+          "energyRefinement": 1,
+          "path": "/Users/noahs/Developer/mass-spinner/output/current-inventory-history-stainless316-s707-v3-20261130/history-e1.json.gz",
+          "sha256": "2b906ff4285b88a478904c8dda50de026503552363a56cd771a5e940cab4cebb",
+          "timeSplitMaximumEmissionErrorW": 9.317362419797304e-21,
+          "conditionalOmissionProbabilityUpper": 2.211143032679489e-10,
+          "branchOmissionProbabilityUpper": 8.705194851641241e-10,
+          "emittedW": [
+            2.5019546571896018e-05,
+            2.50453832763486e-05,
+            2.5066331992625902e-05,
+            2.5126424646746823e-05,
+            2.5221674824749386e-05,
+            2.52191178869163e-05,
+            2.5217828649064604e-05,
+            2.5216030969996435e-05,
+            2.5214407380024523e-05,
+            2.5211903171384957e-05,
+            2.5206484369334933e-05
+          ],
+          "timesS": [
+            0.0,
+            1.0,
+            2.0,
+            5.0,
+            10.0,
+            10.01,
+            10.1,
+            10.5,
+            11.0,
+            12.0,
+            15.0
+          ],
+          "emissionUpperW": 5.4962982233337065e-05,
+          "branchEmissionUpperW": 5.98919901080449e-05,
+          "elapsedS": 63.33207737514749
+        },
+        {
+          "energyRefinement": 2,
+          "path": "/Users/noahs/Developer/mass-spinner/output/current-inventory-history-stainless316-s707-v3-20261130/history-e2.json.gz",
+          "sha256": "cd0e9b370a07ae41346d45e73053a5bd07362f20ff6902afee2bf552bac96947",
+          "timeSplitMaximumEmissionErrorW": 9.317362419797304e-21,
+          "conditionalOmissionProbabilityUpper": 2.2910526409790774e-10,
+          "branchOmissionProbabilityUpper": 8.805102374462298e-10,
+          "emittedW": [
+            2.5019546571896018e-05,
+            2.504539018627425e-05,
+            2.506633892573243e-05,
+            2.5126431648968257e-05,
+            2.5221681940749673e-05,
+            2.521912302989916e-05,
+            2.5217829101808773e-05,
+            2.5216031198970227e-05,
+            2.521440760864499e-05,
+            2.5211903399300892e-05,
+            2.5206484595150275e-05
+          ],
+          "timesS": [
+            0.0,
+            1.0,
+            2.0,
+            5.0,
+            10.0,
+            10.01,
+            10.1,
+            10.5,
+            11.0,
+            12.0,
+            15.0
+          ],
+          "emissionUpperW": 5.496792975994422e-05,
+          "branchEmissionUpperW": 5.98969575240673e-05,
+          "elapsedS": 72.88640637509525
+        }
+      ],
+      "path": "/Users/noahs/Developer/mass-spinner/output/current-inventory-history-stainless316-s707-v3-20261130/receipt.json",
+      "sha256": "d2e038c060a01b8e52828d6e5298b6dd474be7cb94c52f1112133a98a8bb7b77"
+    },
+    {
+      "backing": "stainless316",
+      "seed": 808,
+      "levels": [
+        {
+          "energyRefinement": 1,
+          "path": "/Users/noahs/Developer/mass-spinner/output/current-inventory-history-stainless316-s808-v3-20261130/history-e1.json.gz",
+          "sha256": "b35ad6cbcba403de083ef55a643392fd631217d770eb264e9b8ae3e3beb26dc7",
+          "timeSplitMaximumEmissionErrorW": 9.317362419797304e-21,
+          "conditionalOmissionProbabilityUpper": 2.1615358067038268e-10,
+          "branchOmissionProbabilityUpper": 8.657997721066892e-10,
+          "emittedW": [
+            2.5019546571896018e-05,
+            2.5045445668227483e-05,
+            2.5066445630987244e-05,
+            2.512668527431901e-05,
+            2.5222168337178198e-05,
+            2.521960529711573e-05,
+            2.5218313496355352e-05,
+            2.5216511460525405e-05,
+            2.5214883890194817e-05,
+            2.5212373516760678e-05,
+            2.5206941343869687e-05
+          ],
+          "timesS": [
+            0.0,
+            1.0,
+            2.0,
+            5.0,
+            10.0,
+            10.01,
+            10.1,
+            10.5,
+            11.0,
+            12.0,
+            15.0
+          ],
+          "emissionUpperW": 5.502845451260295e-05,
+          "branchEmissionUpperW": 5.997191636262498e-05,
+          "elapsedS": 62.8747064168565
+        },
+        {
+          "energyRefinement": 2,
+          "path": "/Users/noahs/Developer/mass-spinner/output/current-inventory-history-stainless316-s808-v3-20261130/history-e2.json.gz",
+          "sha256": "135706a5ba983e57e2835a3624cf95638ffa362bacbda1e2336d0f6c9d70fcb8",
+          "timeSplitMaximumEmissionErrorW": 9.317362419797304e-21,
+          "conditionalOmissionProbabilityUpper": 2.2103154065087525e-10,
+          "branchOmissionProbabilityUpper": 8.726440830423068e-10,
+          "emittedW": [
+            2.5019546571896018e-05,
+            2.5045452855741792e-05,
+            2.506645285954492e-05,
+            2.5126692625249455e-05,
+            2.5222175889562057e-05,
+            2.521961080626589e-05,
+            2.5218314134375394e-05,
+            2.521651186593932e-05,
+            2.5214884294983328e-05,
+            2.521237392030177e-05,
+            2.5206941743691532e-05
+          ],
+          "timesS": [
+            0.0,
+            1.0,
+            2.0,
+            5.0,
+            10.0,
+            10.01,
+            10.1,
+            10.5,
+            11.0,
+            12.0,
+            15.0
+          ],
+          "emissionUpperW": 5.5033421322138574e-05,
+          "branchEmissionUpperW": 5.9976899274502117e-05,
+          "elapsedS": 71.64413695782423
+        }
+      ],
+      "path": "/Users/noahs/Developer/mass-spinner/output/current-inventory-history-stainless316-s808-v3-20261130/receipt.json",
+      "sha256": "256a5f6cf5e58eb913f88c6cc2ffdc26e06aedb1db25b5d7da5dc1145f1b7bab"
+    }
+  ],
+  "photons": [
+    {
+      "backing": "copper",
+      "inventorySeed": 808,
+      "energyRefinement": 2,
+      "timeS": 10,
+      "particles": 2500,
+      "seed": 111,
+      "emittedPhotonW": 3.623118909963453e-07,
+      "chargedEmissionW": 2.5484296936286894e-05,
+      "depositedAssemblyW": 3.1898477945035893e-07,
+      "escapedW": 4.315023623180724e-08,
+      "balanceResidualW": 1.7687531417914342e-10,
+      "balanceConservativeSEW": 1.6957834639849186e-09,
+      "branchOmissionProbabilityUpper": 6.314251630181295e-13,
+      "rawSHA256": "b68ca42c6c9254270c26be986bf8f9bc176ae169a8bd5aa479a9c4521d1902c2",
+      "targetDepositionW": 1.9909545040305505e-08,
+      "targetConservativeSEW": 1.0564481852716768e-09,
+      "path": "/Users/noahs/Developer/mass-spinner/output/current-decay-controls-v3-20261130/copper-s808-e2-t10-p2500/result.json",
+      "sha256": "34d85c4d3aca6edf35a0fe2ac011f7932287f1636c4e33dbe83196833e72fe12"
+    },
+    {
+      "backing": "copper",
+      "inventorySeed": 808,
+      "energyRefinement": 2,
+      "timeS": 10,
+      "particles": 10000,
+      "seed": 222,
+      "emittedPhotonW": 3.623118909963453e-07,
+      "chargedEmissionW": 2.5484296936286894e-05,
+      "depositedAssemblyW": 3.190983614244297e-07,
+      "escapedW": 4.316422861791605e-08,
+      "balanceResidualW": 4.9300953999555696e-11,
+      "balanceConservativeSEW": 9.145771123402252e-10,
+      "branchOmissionProbabilityUpper": 6.314251630181295e-13,
+      "rawSHA256": "bd1826995552f259ede0b61d7e888d37e4b32e6b97a2e64014dc5d615990fcf7",
+      "targetDepositionW": 1.9846646406636972e-08,
+      "targetConservativeSEW": 5.174440259937559e-10,
+      "path": "/Users/noahs/Developer/mass-spinner/output/current-decay-controls-v3-20261130/copper-s808-e2-t10-p10000/result.json",
+      "sha256": "7a7fc72ba004a5720ec62e833c93228f67f3686987848d9f97661370981715b1"
+    },
+    {
+      "backing": "copper",
+      "inventorySeed": 808,
+      "energyRefinement": 2,
+      "timeS": 15,
+      "particles": 2500,
+      "seed": 111,
+      "emittedPhotonW": 3.595780718387399e-07,
+      "chargedEmissionW": 2.5480887071926832e-05,
+      "depositedAssemblyW": 3.1641798245223265e-07,
+      "escapedW": 4.281403016249805e-08,
+      "balanceResidualW": 3.4605922400920276e-10,
+      "balanceConservativeSEW": 1.6808750499283384e-09,
+      "branchOmissionProbabilityUpper": 6.314251630181295e-13,
+      "rawSHA256": "22edf174d6b9dd42eb09f02ea0e3c9d82d0bd60a093f534ff1998f3b0f537db2",
+      "targetDepositionW": 1.9776479829981193e-08,
+      "targetConservativeSEW": 1.0470920426422741e-09,
+      "path": "/Users/noahs/Developer/mass-spinner/output/current-decay-controls-v3-20261130/copper-s808-e2-t15-p2500/result.json",
+      "sha256": "3e1966047ae2a490aef950d7097e3ec99ac8c5af45ac2eaae44b9e5b7392b0d5"
+    },
+    {
+      "backing": "copper",
+      "inventorySeed": 808,
+      "energyRefinement": 2,
+      "timeS": 15,
+      "particles": 10000,
+      "seed": 222,
+      "emittedPhotonW": 3.595780718387399e-07,
+      "chargedEmissionW": 2.5480887071926832e-05,
+      "depositedAssemblyW": 3.167245541767284e-07,
+      "escapedW": 4.280912424943026e-08,
+      "balanceResidualW": 4.4393412581245e-11,
+      "balanceConservativeSEW": 9.219810078483949e-10,
+      "branchOmissionProbabilityUpper": 6.314251630181295e-13,
+      "rawSHA256": "0ea252f43f3f9b2f3e69d35e0d79d72619989018598f7cf89b96da880d679f0c",
+      "targetDepositionW": 1.9701202189943582e-08,
+      "targetConservativeSEW": 5.149381986053493e-10,
+      "path": "/Users/noahs/Developer/mass-spinner/output/current-decay-controls-v3-20261130/copper-s808-e2-t15-p10000/result.json",
+      "sha256": "66a6ea9c1721601d1482e4c1e2e23cc0ddccc5df22fbf1c04766ca9834600642"
+    },
+    {
+      "backing": "copper",
+      "inventorySeed": 707,
+      "energyRefinement": 1,
+      "timeS": 15,
+      "particles": 10000,
+      "seed": 222,
+      "emittedPhotonW": 3.6068910725061563e-07,
+      "chargedEmissionW": 2.5482371691033767e-05,
+      "depositedAssemblyW": 3.17703941905308e-07,
+      "escapedW": 4.2943706101246804e-08,
+      "balanceResidualW": 4.145924406081523e-11,
+      "balanceConservativeSEW": 9.272482972499676e-10,
+      "branchOmissionProbabilityUpper": 6.325876308097459e-13,
+      "rawSHA256": "6d29e7609732b323da03a6116ff08b6aaf91efbfffd187081b3bf6d80dd237d0",
+      "targetDepositionW": 1.977214208374917e-08,
+      "targetConservativeSEW": 5.197979411235266e-10,
+      "path": "/Users/noahs/Developer/mass-spinner/output/current-decay-controls-v3-20261130/copper-s707-e1-t15-p10000/result.json",
+      "sha256": "b90a2532400bff85c567a353715ef254291ec6f2543801f18f46eaf1a1e108da"
+    },
+    {
+      "backing": "stainless316",
+      "inventorySeed": 808,
+      "energyRefinement": 2,
+      "timeS": 10,
+      "particles": 2500,
+      "seed": 111,
+      "emittedPhotonW": 1.0793314174351346e-07,
+      "chargedEmissionW": 2.5114242747818612e-05,
+      "depositedAssemblyW": 8.239084008529402e-08,
+      "escapedW": 2.542125602772126e-08,
+      "balanceResidualW": 1.210456304981818e-10,
+      "balanceConservativeSEW": 5.888922957998755e-10,
+      "branchOmissionProbabilityUpper": 8.726440830423068e-10,
+      "rawSHA256": "1188eeab23b92d5e1a840c0c8f6ff248b1f3309d444b5ca938e5e93c18102f1a",
+      "targetDepositionW": 4.820237871060195e-09,
+      "targetConservativeSEW": 3.5219078155157784e-10,
+      "path": "/Users/noahs/Developer/mass-spinner/output/current-decay-controls-v3-20261130/stainless316-s808-e2-t10-p2500/result.json",
+      "sha256": "b1f42ee0e18461543777ec8a7ff11d7c25eeee5cf0014822c784e1c3870168ae"
+    },
+    {
+      "backing": "stainless316",
+      "inventorySeed": 808,
+      "energyRefinement": 2,
+      "timeS": 10,
+      "particles": 10000,
+      "seed": 222,
+      "emittedPhotonW": 1.0793314174351346e-07,
+      "chargedEmissionW": 2.5114242747818612e-05,
+      "depositedAssemblyW": 8.245625332672467e-08,
+      "escapedW": 2.52768111777321e-08,
+      "balanceResidualW": 2.0007723905669575e-10,
+      "balanceConservativeSEW": 3.2143190162248363e-10,
+      "branchOmissionProbabilityUpper": 8.726440830423068e-10,
+      "rawSHA256": "d754a110f6635f3478b5a184867d1878c1e1d0f27b2639047126e4ef80e76ef2",
+      "targetDepositionW": 4.8710675196772895e-09,
+      "targetConservativeSEW": 1.7470419498277924e-10,
+      "path": "/Users/noahs/Developer/mass-spinner/output/current-decay-controls-v3-20261130/stainless316-s808-e2-t10-p10000/result.json",
+      "sha256": "b956ce067e0cb97186f6381749d23ebbf2382bf5ce4d403a9b9f46664b6e3621"
+    },
+    {
+      "backing": "stainless316",
+      "inventorySeed": 808,
+      "energyRefinement": 2,
+      "timeS": 15,
+      "particles": 2500,
+      "seed": 111,
+      "emittedPhotonW": 1.0321998194588355e-07,
+      "chargedEmissionW": 2.510372176174564e-05,
+      "depositedAssemblyW": 7.881644593588761e-08,
+      "escapedW": 2.426162622662716e-08,
+      "balanceResidualW": 1.41909783368776e-10,
+      "balanceConservativeSEW": 5.571219896333002e-10,
+      "branchOmissionProbabilityUpper": 8.726440830423068e-10,
+      "rawSHA256": "89fa80f16c3388870a9f827888f4adf2bac64423cfbcaefa079923fab8471d4b",
+      "targetDepositionW": 4.500230941904972e-09,
+      "targetConservativeSEW": 3.253603252717862e-10,
+      "path": "/Users/noahs/Developer/mass-spinner/output/current-decay-controls-v3-20261130/stainless316-s808-e2-t15-p2500/result.json",
+      "sha256": "13be817b6bdb37a00df16ea2fc45a8882686e3407a3d89fa8700a84525b27ef8"
+    },
+    {
+      "backing": "stainless316",
+      "inventorySeed": 808,
+      "energyRefinement": 2,
+      "timeS": 15,
+      "particles": 10000,
+      "seed": 222,
+      "emittedPhotonW": 1.0321998194588355e-07,
+      "chargedEmissionW": 2.510372176174564e-05,
+      "depositedAssemblyW": 7.892809810448922e-08,
+      "escapedW": 2.4135588085643253e-08,
+      "balanceResidualW": 1.5629575575107811e-10,
+      "balanceConservativeSEW": 3.059965925386001e-10,
+      "branchOmissionProbabilityUpper": 8.726440830423068e-10,
+      "rawSHA256": "f31fa604057eff3f5cf7cc835f02b2fdcd9d4549a3678de36ea04be1cfb04122",
+      "targetDepositionW": 4.552777994966786e-09,
+      "targetConservativeSEW": 1.619101107347148e-10,
+      "path": "/Users/noahs/Developer/mass-spinner/output/current-decay-controls-v3-20261130/stainless316-s808-e2-t15-p10000/result.json",
+      "sha256": "248ba96950c88fa1f39d56d065bbc400cb31a37160362338199cc975b50c7f62"
+    },
+    {
+      "backing": "stainless316",
+      "inventorySeed": 707,
+      "energyRefinement": 1,
+      "timeS": 15,
+      "particles": 10000,
+      "seed": 222,
+      "emittedPhotonW": 1.0296831970920668e-07,
+      "chargedEmissionW": 2.5103516049625724e-05,
+      "depositedAssemblyW": 7.872934523917942e-08,
+      "escapedW": 2.4083805787905773e-08,
+      "balanceResidualW": 1.5516868212148656e-10,
+      "balanceConservativeSEW": 3.0603860513727026e-10,
+      "branchOmissionProbabilityUpper": 8.705194851641241e-10,
+      "rawSHA256": "78c28ab27820fb9a4b80aa30ce32806804bd2cff6b312114fea37b885f689821",
+      "targetDepositionW": 4.5384389061876914e-09,
+      "targetConservativeSEW": 1.591715882244435e-10,
+      "path": "/Users/noahs/Developer/mass-spinner/output/current-decay-controls-v3-20261130/stainless316-s707-e1-t15-p10000/result.json",
+      "sha256": "d095f8ced71233f81f066cfd1dc0e532342de8b4273d45133bdae564dbe1bf2e"
+    }
+  ],
+  "thermal": {
+    "status": "CONDITIONAL_NUMERICAL_PASS",
+    "cases": [
+      {
+        "backing": "copper",
+        "filmCapacityJm3K": 50000.0,
+        "hypothesis": "local uniform emission",
+        "differenceK": 5.639549272018485e-09,
+        "numericalPassed": true,
+        "levels": [
+          {
+            "radialCells": 32,
+            "filmCells": 8,
+            "backingCells": 16,
+            "coolantCells": 16,
+            "maxStepS": 0.003125,
+            "powerW": 0.00011768174195525143,
+            "energyResidualJ": 1.263176846108549e-15,
+            "energyIntegralDifferenceJ": 4.098284211995207e-17,
+            "numericalBackend": {
+              "backend": "rust-thermal-FV-v1",
+              "sourcesSHA256": "ba899da38e8926ccbc4361d992673368cda6383386cb3d482f6397c21bad37dc",
+              "binarySHA256": "1b594a4079a09a5a4a2f02e8f63fba9770f764ba5283e37b1a6c4641eadc0606"
+            },
+            "maximumRiseK": 7.692766871514323e-06
+          },
+          {
+            "radialCells": 64,
+            "filmCells": 16,
+            "backingCells": 32,
+            "coolantCells": 32,
+            "maxStepS": 0.0015625,
+            "powerW": 0.00011768174195525143,
+            "energyResidualJ": 1.0019600166916165e-14,
+            "energyIntegralDifferenceJ": 5.139118297581291e-17,
+            "numericalBackend": {
+              "backend": "rust-thermal-FV-v1",
+              "sourcesSHA256": "ba899da38e8926ccbc4361d992673368cda6383386cb3d482f6397c21bad37dc",
+              "binarySHA256": "1b594a4079a09a5a4a2f02e8f63fba9770f764ba5283e37b1a6c4641eadc0606"
+            },
+            "maximumRiseK": 7.697712987919658e-06
+          },
+          {
+            "radialCells": 128,
+            "filmCells": 32,
+            "backingCells": 64,
+            "coolantCells": 64,
+            "maxStepS": 0.00078125,
+            "powerW": 0.00011768174195525143,
+            "energyResidualJ": 4.763125115679612e-14,
+            "energyIntegralDifferenceJ": 6.830473686658678e-17,
+            "numericalBackend": {
+              "backend": "rust-thermal-FV-v1",
+              "sourcesSHA256": "ba899da38e8926ccbc4361d992673368cda6383386cb3d482f6397c21bad37dc",
+              "binarySHA256": "1b594a4079a09a5a4a2f02e8f63fba9770f764ba5283e37b1a6c4641eadc0606"
+            },
+            "maximumRiseK": 7.69934104027925e-06
+          }
+        ]
+      },
+      {
+        "backing": "copper",
+        "filmCapacityJm3K": 50000.0,
+        "hypothesis": "whole emission in footprint film",
+        "differenceK": 9.503764886176214e-09,
+        "numericalPassed": true,
+        "levels": [
+          {
+            "radialCells": 32,
+            "filmCells": 8,
+            "backingCells": 16,
+            "coolantCells": 16,
+            "maxStepS": 0.003125,
+            "powerW": 0.00011768174195525143,
+            "energyResidualJ": 4.211230973313884e-15,
+            "energyIntegralDifferenceJ": 4.098284211995207e-17,
+            "numericalBackend": {
+              "backend": "rust-thermal-FV-v1",
+              "sourcesSHA256": "ba899da38e8926ccbc4361d992673368cda6383386cb3d482f6397c21bad37dc",
+              "binarySHA256": "1b594a4079a09a5a4a2f02e8f63fba9770f764ba5283e37b1a6c4641eadc0606"
+            },
+            "maximumRiseK": 1.236571313256718e-05
+          },
+          {
+            "radialCells": 64,
+            "filmCells": 16,
+            "backingCells": 32,
+            "coolantCells": 32,
+            "maxStepS": 0.0015625,
+            "powerW": 0.00011768174195525143,
+            "energyResidualJ": 1.3976775466162383e-14,
+            "energyIntegralDifferenceJ": 5.139118297581291e-17,
+            "numericalBackend": {
+              "backend": "rust-thermal-FV-v1",
+              "sourcesSHA256": "ba899da38e8926ccbc4361d992673368cda6383386cb3d482f6397c21bad37dc",
+              "binarySHA256": "1b594a4079a09a5a4a2f02e8f63fba9770f764ba5283e37b1a6c4641eadc0606"
+            },
+            "maximumRiseK": 1.2377352220482862e-05
+          },
+          {
+            "radialCells": 128,
+            "filmCells": 32,
+            "backingCells": 64,
+            "coolantCells": 64,
+            "maxStepS": 0.00078125,
+            "powerW": 0.00011768174195525143,
+            "energyResidualJ": 2.384716230909023e-14,
+            "energyIntegralDifferenceJ": 6.830473686658678e-17,
+            "numericalBackend": {
+              "backend": "rust-thermal-FV-v1",
+              "sourcesSHA256": "ba899da38e8926ccbc4361d992673368cda6383386cb3d482f6397c21bad37dc",
+              "binarySHA256": "1b594a4079a09a5a4a2f02e8f63fba9770f764ba5283e37b1a6c4641eadc0606"
+            },
+            "maximumRiseK": 1.2381735814415151e-05
+          }
+        ]
+      },
+      {
+        "backing": "copper",
+        "filmCapacityJm3K": 100000.0,
+        "hypothesis": "local uniform emission",
+        "differenceK": 5.639549272018485e-09,
+        "numericalPassed": true,
+        "levels": [
+          {
+            "radialCells": 32,
+            "filmCells": 8,
+            "backingCells": 16,
+            "coolantCells": 16,
+            "maxStepS": 0.003125,
+            "powerW": 0.00011768174195525143,
+            "energyResidualJ": 1.870248747537495e-15,
+            "energyIntegralDifferenceJ": 4.098284211995207e-17,
+            "numericalBackend": {
+              "backend": "rust-thermal-FV-v1",
+              "sourcesSHA256": "ba899da38e8926ccbc4361d992673368cda6383386cb3d482f6397c21bad37dc",
+              "binarySHA256": "1b594a4079a09a5a4a2f02e8f63fba9770f764ba5283e37b1a6c4641eadc0606"
+            },
+            "maximumRiseK": 7.692766871514323e-06
+          },
+          {
+            "radialCells": 64,
+            "filmCells": 16,
+            "backingCells": 32,
+            "coolantCells": 32,
+            "maxStepS": 0.0015625,
+            "powerW": 0.00011768174195525143,
+            "energyResidualJ": 4.268531058129743e-15,
+            "energyIntegralDifferenceJ": 5.139118297581291e-17,
+            "numericalBackend": {
+              "backend": "rust-thermal-FV-v1",
+              "sourcesSHA256": "ba899da38e8926ccbc4361d992673368cda6383386cb3d482f6397c21bad37dc",
+              "binarySHA256": "1b594a4079a09a5a4a2f02e8f63fba9770f764ba5283e37b1a6c4641eadc0606"
+            },
+            "maximumRiseK": 7.697712987919658e-06
+          },
+          {
+            "radialCells": 128,
+            "filmCells": 32,
+            "backingCells": 64,
+            "coolantCells": 64,
+            "maxStepS": 0.00078125,
+            "powerW": 0.00011768174195525143,
+            "energyResidualJ": 3.718442112381204e-14,
+            "energyIntegralDifferenceJ": 6.830473686658678e-17,
+            "numericalBackend": {
+              "backend": "rust-thermal-FV-v1",
+              "sourcesSHA256": "ba899da38e8926ccbc4361d992673368cda6383386cb3d482f6397c21bad37dc",
+              "binarySHA256": "1b594a4079a09a5a4a2f02e8f63fba9770f764ba5283e37b1a6c4641eadc0606"
+            },
+            "maximumRiseK": 7.69934104027925e-06
+          }
+        ]
+      },
+      {
+        "backing": "copper",
+        "filmCapacityJm3K": 100000.0,
+        "hypothesis": "whole emission in footprint film",
+        "differenceK": 9.503708042757353e-09,
+        "numericalPassed": true,
+        "levels": [
+          {
+            "radialCells": 32,
+            "filmCells": 8,
+            "backingCells": 16,
+            "coolantCells": 16,
+            "maxStepS": 0.003125,
+            "powerW": 0.00011768174195525143,
+            "energyResidualJ": 4.457751442282776e-15,
+            "energyIntegralDifferenceJ": 4.098284211995207e-17,
+            "numericalBackend": {
+              "backend": "rust-thermal-FV-v1",
+              "sourcesSHA256": "ba899da38e8926ccbc4361d992673368cda6383386cb3d482f6397c21bad37dc",
+              "binarySHA256": "1b594a4079a09a5a4a2f02e8f63fba9770f764ba5283e37b1a6c4641eadc0606"
+            },
+            "maximumRiseK": 1.236571313256718e-05
+          },
+          {
+            "radialCells": 64,
+            "filmCells": 16,
+            "backingCells": 32,
+            "coolantCells": 32,
+            "maxStepS": 0.0015625,
+            "powerW": 0.00011768174195525143,
+            "energyResidualJ": 6.879913305724017e-15,
+            "energyIntegralDifferenceJ": 5.139118297581291e-17,
+            "numericalBackend": {
+              "backend": "rust-thermal-FV-v1",
+              "sourcesSHA256": "ba899da38e8926ccbc4361d992673368cda6383386cb3d482f6397c21bad37dc",
+              "binarySHA256": "1b594a4079a09a5a4a2f02e8f63fba9770f764ba5283e37b1a6c4641eadc0606"
+            },
+            "maximumRiseK": 1.2377352220482862e-05
+          },
+          {
+            "radialCells": 128,
+            "filmCells": 32,
+            "backingCells": 64,
+            "coolantCells": 64,
+            "maxStepS": 0.00078125,
+            "powerW": 0.00011768174195525143,
+            "energyResidualJ": 2.208487299287798e-14,
+            "energyIntegralDifferenceJ": 6.830473686658678e-17,
+            "numericalBackend": {
+              "backend": "rust-thermal-FV-v1",
+              "sourcesSHA256": "ba899da38e8926ccbc4361d992673368cda6383386cb3d482f6397c21bad37dc",
+              "binarySHA256": "1b594a4079a09a5a4a2f02e8f63fba9770f764ba5283e37b1a6c4641eadc0606"
+            },
+            "maximumRiseK": 1.2381735814415151e-05
+          }
+        ]
+      },
+      {
+        "backing": "stainless316",
+        "filmCapacityJm3K": 50000.0,
+        "hypothesis": "local uniform emission",
+        "differenceK": 1.0115286386280786e-09,
+        "numericalPassed": true,
+        "levels": [
+          {
+            "radialCells": 32,
+            "filmCells": 8,
+            "backingCells": 16,
+            "coolantCells": 16,
+            "maxStepS": 0.003125,
+            "powerW": 6.002496900737332e-05,
+            "energyResidualJ": 9.316142692353258e-16,
+            "energyIntegralDifferenceJ": 7.979727989493313e-17,
+            "numericalBackend": {
+              "backend": "rust-thermal-FV-v1",
+              "sourcesSHA256": "ba899da38e8926ccbc4361d992673368cda6383386cb3d482f6397c21bad37dc",
+              "binarySHA256": "1b594a4079a09a5a4a2f02e8f63fba9770f764ba5283e37b1a6c4641eadc0606"
+            },
+            "maximumRiseK": 4.47578207740662e-06
+          },
+          {
+            "radialCells": 64,
+            "filmCells": 16,
+            "backingCells": 32,
+            "coolantCells": 32,
+            "maxStepS": 0.0015625,
+            "powerW": 6.002496900737332e-05,
+            "energyResidualJ": 5.502190500092374e-15,
+            "energyIntegralDifferenceJ": 9.746977530644685e-17,
+            "numericalBackend": {
+              "backend": "rust-thermal-FV-v1",
+              "sourcesSHA256": "ba899da38e8926ccbc4361d992673368cda6383386cb3d482f6397c21bad37dc",
+              "binarySHA256": "1b594a4079a09a5a4a2f02e8f63fba9770f764ba5283e37b1a6c4641eadc0606"
+            },
+            "maximumRiseK": 4.473962860629399e-06
+          },
+          {
+            "radialCells": 128,
+            "filmCells": 32,
+            "backingCells": 64,
+            "coolantCells": 64,
+            "maxStepS": 0.00078125,
+            "powerW": 6.002496900737332e-05,
+            "energyResidualJ": 3.6738027984345445e-14,
+            "energyIntegralDifferenceJ": 2.1163626406917047e-16,
+            "numericalBackend": {
+              "backend": "rust-thermal-FV-v1",
+              "sourcesSHA256": "ba899da38e8926ccbc4361d992673368cda6383386cb3d482f6397c21bad37dc",
+              "binarySHA256": "1b594a4079a09a5a4a2f02e8f63fba9770f764ba5283e37b1a6c4641eadc0606"
+            },
+            "maximumRiseK": 4.47295138883419e-06
+          }
+        ]
+      },
+      {
+        "backing": "stainless316",
+        "filmCapacityJm3K": 50000.0,
+        "hypothesis": "whole emission in footprint film",
+        "differenceK": 2.3009647520666476e-09,
+        "numericalPassed": true,
+        "levels": [
+          {
+            "radialCells": 32,
+            "filmCells": 8,
+            "backingCells": 16,
+            "coolantCells": 16,
+            "maxStepS": 0.003125,
+            "powerW": 6.002496900737332e-05,
+            "energyResidualJ": 4.994783883369158e-15,
+            "energyIntegralDifferenceJ": 7.979727989493313e-17,
+            "numericalBackend": {
+              "backend": "rust-thermal-FV-v1",
+              "sourcesSHA256": "ba899da38e8926ccbc4361d992673368cda6383386cb3d482f6397c21bad37dc",
+              "binarySHA256": "1b594a4079a09a5a4a2f02e8f63fba9770f764ba5283e37b1a6c4641eadc0606"
+            },
+            "maximumRiseK": 1.073013851282667e-05
+          },
+          {
+            "radialCells": 64,
+            "filmCells": 16,
+            "backingCells": 32,
+            "coolantCells": 32,
+            "maxStepS": 0.0015625,
+            "powerW": 6.002496900737332e-05,
+            "energyResidualJ": 8.684920187532197e-15,
+            "energyIntegralDifferenceJ": 9.746977530644685e-17,
+            "numericalBackend": {
+              "backend": "rust-thermal-FV-v1",
+              "sourcesSHA256": "ba899da38e8926ccbc4361d992673368cda6383386cb3d482f6397c21bad37dc",
+              "binarySHA256": "1b594a4079a09a5a4a2f02e8f63fba9770f764ba5283e37b1a6c4641eadc0606"
+            },
+            "maximumRiseK": 1.0728137567639351e-05
+          },
+          {
+            "radialCells": 128,
+            "filmCells": 32,
+            "backingCells": 64,
+            "coolantCells": 64,
+            "maxStepS": 0.00078125,
+            "powerW": 6.002496900737332e-05,
+            "energyResidualJ": 3.1451254903398784e-14,
+            "energyIntegralDifferenceJ": 2.1163626406917047e-16,
+            "numericalBackend": {
+              "backend": "rust-thermal-FV-v1",
+              "sourcesSHA256": "ba899da38e8926ccbc4361d992673368cda6383386cb3d482f6397c21bad37dc",
+              "binarySHA256": "1b594a4079a09a5a4a2f02e8f63fba9770f764ba5283e37b1a6c4641eadc0606"
+            },
+            "maximumRiseK": 1.07270852822694e-05
+          }
+        ]
+      },
+      {
+        "backing": "stainless316",
+        "filmCapacityJm3K": 100000.0,
+        "hypothesis": "local uniform emission",
+        "differenceK": 1.0115286386280786e-09,
+        "numericalPassed": true,
+        "levels": [
+          {
+            "radialCells": 32,
+            "filmCells": 8,
+            "backingCells": 16,
+            "coolantCells": 16,
+            "maxStepS": 0.003125,
+            "powerW": 6.002496900737332e-05,
+            "energyResidualJ": 5.260413415628107e-16,
+            "energyIntegralDifferenceJ": 7.979727989493313e-17,
+            "numericalBackend": {
+              "backend": "rust-thermal-FV-v1",
+              "sourcesSHA256": "ba899da38e8926ccbc4361d992673368cda6383386cb3d482f6397c21bad37dc",
+              "binarySHA256": "1b594a4079a09a5a4a2f02e8f63fba9770f764ba5283e37b1a6c4641eadc0606"
+            },
+            "maximumRiseK": 4.47578207740662e-06
+          },
+          {
+            "radialCells": 64,
+            "filmCells": 16,
+            "backingCells": 32,
+            "coolantCells": 32,
+            "maxStepS": 0.0015625,
+            "powerW": 6.002496900737332e-05,
+            "energyResidualJ": 5.446625138752492e-16,
+            "energyIntegralDifferenceJ": 9.746977530644685e-17,
+            "numericalBackend": {
+              "backend": "rust-thermal-FV-v1",
+              "sourcesSHA256": "ba899da38e8926ccbc4361d992673368cda6383386cb3d482f6397c21bad37dc",
+              "binarySHA256": "1b594a4079a09a5a4a2f02e8f63fba9770f764ba5283e37b1a6c4641eadc0606"
+            },
+            "maximumRiseK": 4.473962860629399e-06
+          },
+          {
+            "radialCells": 128,
+            "filmCells": 32,
+            "backingCells": 64,
+            "coolantCells": 64,
+            "maxStepS": 0.00078125,
+            "powerW": 6.002496900737332e-05,
+            "energyResidualJ": 2.9174091528000323e-14,
+            "energyIntegralDifferenceJ": 2.1163626406917047e-16,
+            "numericalBackend": {
+              "backend": "rust-thermal-FV-v1",
+              "sourcesSHA256": "ba899da38e8926ccbc4361d992673368cda6383386cb3d482f6397c21bad37dc",
+              "binarySHA256": "1b594a4079a09a5a4a2f02e8f63fba9770f764ba5283e37b1a6c4641eadc0606"
+            },
+            "maximumRiseK": 4.47295138883419e-06
+          }
+        ]
+      },
+      {
+        "backing": "stainless316",
+        "filmCapacityJm3K": 100000.0,
+        "hypothesis": "whole emission in footprint film",
+        "differenceK": 2.3010215954855084e-09,
+        "numericalPassed": true,
+        "levels": [
+          {
+            "radialCells": 32,
+            "filmCells": 8,
+            "backingCells": 16,
+            "coolantCells": 16,
+            "maxStepS": 0.003125,
+            "powerW": 6.002496900737332e-05,
+            "energyResidualJ": 2.1326663308604554e-15,
+            "energyIntegralDifferenceJ": 7.979727989493313e-17,
+            "numericalBackend": {
+              "backend": "rust-thermal-FV-v1",
+              "sourcesSHA256": "ba899da38e8926ccbc4361d992673368cda6383386cb3d482f6397c21bad37dc",
+              "binarySHA256": "1b594a4079a09a5a4a2f02e8f63fba9770f764ba5283e37b1a6c4641eadc0606"
+            },
+            "maximumRiseK": 1.073013851282667e-05
+          },
+          {
+            "radialCells": 64,
+            "filmCells": 16,
+            "backingCells": 32,
+            "coolantCells": 32,
+            "maxStepS": 0.0015625,
+            "powerW": 6.002496900737332e-05,
+            "energyResidualJ": 2.2301903162755266e-15,
+            "energyIntegralDifferenceJ": 9.746977530644685e-17,
+            "numericalBackend": {
+              "backend": "rust-thermal-FV-v1",
+              "sourcesSHA256": "ba899da38e8926ccbc4361d992673368cda6383386cb3d482f6397c21bad37dc",
+              "binarySHA256": "1b594a4079a09a5a4a2f02e8f63fba9770f764ba5283e37b1a6c4641eadc0606"
+            },
+            "maximumRiseK": 1.0728137567639351e-05
+          },
+          {
+            "radialCells": 128,
+            "filmCells": 32,
+            "backingCells": 64,
+            "coolantCells": 64,
+            "maxStepS": 0.00078125,
+            "powerW": 6.002496900737332e-05,
+            "energyResidualJ": 3.309490539688681e-14,
+            "energyIntegralDifferenceJ": 2.1163626406917047e-16,
+            "numericalBackend": {
+              "backend": "rust-thermal-FV-v1",
+              "sourcesSHA256": "ba899da38e8926ccbc4361d992673368cda6383386cb3d482f6397c21bad37dc",
+              "binarySHA256": "1b594a4079a09a5a4a2f02e8f63fba9770f764ba5283e37b1a6c4641eadc0606"
+            },
+            "maximumRiseK": 1.07270852822694e-05
+          }
+        ]
+      }
+    ]
+  },
+  "inputSHA256": {
+    "/Users/noahs/Developer/mass-spinner/output/current-inventory-transport-20261130/audit-v2.json": "ded31fcd1b61b3bec38c3bdfa6065e0681fff2b98e00c9b8a2149bdf1120c6ae",
+    "/Users/noahs/Developer/mass-spinner/scientific/reactor-engineering/audit_current_study.py": "e8b43ad66d6dcbd9579b76f6f09426a44b9ee05153e78781c7995ba2deb32580",
+    "/Users/noahs/Developer/mass-spinner/output/current-inventory-history-copper-s707-20261130/receipt.json": "a7a82c139c874dba139b6c0a9c766645dab7ea83db6fe2d8974d06303d5276f6",
+    "/Users/noahs/Developer/mass-spinner/output/current-inventory-history-copper-s808-20261130/receipt.json": "830de67eab01423a9fce8c21ee92c0271443642ed54873e6842aec747f731db8",
+    "/Users/noahs/Developer/mass-spinner/output/current-inventory-history-stainless316-s707-v3-20261130/receipt.json": "d2e038c060a01b8e52828d6e5298b6dd474be7cb94c52f1112133a98a8bb7b77",
+    "/Users/noahs/Developer/mass-spinner/output/current-inventory-history-stainless316-s808-v3-20261130/receipt.json": "256a5f6cf5e58eb913f88c6cc2ffdc26e06aedb1db25b5d7da5dc1145f1b7bab",
+    "/Users/noahs/Developer/mass-spinner/output/current-decay-controls-v3-20261130/copper-s808-e2-t10-p2500/result.json": "34d85c4d3aca6edf35a0fe2ac011f7932287f1636c4e33dbe83196833e72fe12",
+    "/Users/noahs/Developer/mass-spinner/output/current-decay-controls-v3-20261130/copper-s808-e2-t10-p10000/result.json": "7a7fc72ba004a5720ec62e833c93228f67f3686987848d9f97661370981715b1",
+    "/Users/noahs/Developer/mass-spinner/output/current-decay-controls-v3-20261130/copper-s808-e2-t15-p2500/result.json": "3e1966047ae2a490aef950d7097e3ec99ac8c5af45ac2eaae44b9e5b7392b0d5",
+    "/Users/noahs/Developer/mass-spinner/output/current-decay-controls-v3-20261130/copper-s808-e2-t15-p10000/result.json": "66a6ea9c1721601d1482e4c1e2e23cc0ddccc5df22fbf1c04766ca9834600642",
+    "/Users/noahs/Developer/mass-spinner/output/current-decay-controls-v3-20261130/copper-s707-e1-t15-p10000/result.json": "b90a2532400bff85c567a353715ef254291ec6f2543801f18f46eaf1a1e108da",
+    "/Users/noahs/Developer/mass-spinner/output/current-decay-controls-v3-20261130/stainless316-s808-e2-t10-p2500/result.json": "b1f42ee0e18461543777ec8a7ff11d7c25eeee5cf0014822c784e1c3870168ae",
+    "/Users/noahs/Developer/mass-spinner/output/current-decay-controls-v3-20261130/stainless316-s808-e2-t10-p10000/result.json": "b956ce067e0cb97186f6381749d23ebbf2382bf5ce4d403a9b9f46664b6e3621",
+    "/Users/noahs/Developer/mass-spinner/output/current-decay-controls-v3-20261130/stainless316-s808-e2-t15-p2500/result.json": "13be817b6bdb37a00df16ea2fc45a8882686e3407a3d89fa8700a84525b27ef8",
+    "/Users/noahs/Developer/mass-spinner/output/current-decay-controls-v3-20261130/stainless316-s808-e2-t15-p10000/result.json": "248ba96950c88fa1f39d56d065bbc400cb31a37160362338199cc975b50c7f62",
+    "/Users/noahs/Developer/mass-spinner/output/current-decay-controls-v3-20261130/stainless316-s707-e1-t15-p10000/result.json": "d095f8ced71233f81f066cfd1dc0e532342de8b4273d45133bdae564dbe1bf2e",
+    "/Users/noahs/Developer/mass-spinner/output/current-decay-controls-v3-20261130/campaign.json": "5205bd96e06e49bfbe8daf3bfda898b6f634f02b9c58ef7a210c4d4ef536ada8",
+    "/Users/noahs/Developer/mass-spinner/output/current-delay-thermal-20261130/campaign.json": "75ef7062c20656d29e017e2d8f3070e3db28067d67ed0f789576a9e38619bb53"
+  },
+  "photonComparisons": [
+    {
+      "backing": "copper",
+      "kind": "photon refinement",
+      "timeS": 10,
+      "differenceW": 6.289863366853336e-11,
+      "allowanceW": 8.86493830834244e-09,
+      "passed": true
+    },
+    {
+      "backing": "copper",
+      "kind": "photon refinement",
+      "timeS": 15,
+      "differenceW": 7.527764003761108e-11,
+      "allowanceW": 8.798975197737177e-09,
+      "passed": true
+    },
+    {
+      "backing": "copper",
+      "kind": "neutron seed and energy-grid control",
+      "timeS": 15,
+      "differenceW": 7.093989380558864e-11,
+      "allowanceW": 6.162287802831838e-09,
+      "passed": true
+    },
+    {
+      "backing": "stainless316",
+      "kind": "photon refinement",
+      "timeS": 10,
+      "differenceW": 5.0829648617094855e-11,
+      "allowanceW": 2.8780282586556503e-09,
+      "passed": true
+    },
+    {
+      "backing": "stainless316",
+      "kind": "photon refinement",
+      "timeS": 15,
+      "differenceW": 5.254705306181408e-11,
+      "allowanceW": 2.6639910797808446e-09,
+      "passed": true
+    },
+    {
+      "backing": "stainless316",
+      "kind": "neutron seed and energy-grid control",
+      "timeS": 15,
+      "differenceW": 1.4339088779094706e-11,
+      "allowanceW": 1.833047394544131e-09,
+      "passed": true
+    }
+  ],
+  "status": "CONDITIONAL_NUMERICAL_PASS_PHYSICAL_LIMIT"
+}

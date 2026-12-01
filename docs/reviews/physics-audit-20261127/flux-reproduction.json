@@ -1,0 +1,11 @@
+{
+  "timeS": 1,
+  "backingCells": 64,
+  "interfaceCorrectWM2": 10201.571189410639,
+  "interfaceDisplayedWM2": 1544.5266725346926,
+  "firstBackingFaceCorrectWM2": 99983.63581253219,
+  "firstBackingFaceDisplayedWM2": 3124.4886191416294,
+  "actualFirstBackingEdgeM": 0.000001244140625,
+  "displayFirstBackingEdgeM": 0.000016625,
+  "maxFluxDifferenceWM2": 96859.14719339056
+}

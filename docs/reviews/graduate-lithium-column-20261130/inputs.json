@@ -1,0 +1,12 @@
+{
+  "source": "src/fuel-centrifuge.ts",
+  "sourceSHA256": "d1f98dd7f71bfdd70221c8fc40d8bcc9518a6b220893a645d2c0675d588486da",
+  "radiusM": 0.12,
+  "lengthM": 0.8,
+  "gasK": 500,
+  "pressurePa": 10,
+  "ionFraction": 0.01,
+  "heavyFraction": 0.9241,
+  "heavyMassU": 7.0160034366,
+  "interpretation": "Declared uniform rotor reference; not measured device conditions."
+}

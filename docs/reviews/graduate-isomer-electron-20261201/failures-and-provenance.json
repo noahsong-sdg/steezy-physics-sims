@@ -1,0 +1,78 @@
+{
+  "qualified": false,
+  "appIntegrationAllowed": false,
+  "preservedStages": [
+    {
+      "path": "/Users/noahs/Developer/mass-spinner/output/isomer-sensitivity-pilot-20261201/source-v1.py",
+      "sha256": "b34eec12df6962ae0f6e2016a2dbd6df18b36f511b4bebc8de3048356dc495ce",
+      "status": "Superseded pilot: expected-channel coverage missed empty lists; lifetime-only occupancy overstated long-lived populations."
+    },
+    {
+      "path": "/Users/noahs/Developer/mass-spinner/output/isomer-sensitivity-steel-s808-e2-20261201/source-v2.py",
+      "sha256": "c7c56d6cef63e8da660c570b7eebe48395cc0e5bd0107cb86956d2d708eb8d97",
+      "status": "Failed with KeyError Tm180 while classifying an unresolved daughter. No completed result."
+    },
+    {
+      "path": "/Users/noahs/Developer/mass-spinner/output/isomer-sensitivity-steel-s808-e2-v3-20261201/source-v3.py",
+      "sha256": "e658d370beed186a787955ca1a1268d5aa097208f4e6eef38ca73ced7353b77b",
+      "status": "Completed pilot before helper hashes and the combined cap criterion were added. Superseded by the eight-case campaign."
+    },
+    {
+      "path": "/Users/noahs/Developer/mass-spinner/output/tritium-beta-copper-20261201/source-v1.py",
+      "sha256": "ed21241ebc1de10114222a2ee9a5de23fefcf7df07ccd76a273b5a7ba3b79389",
+      "status": "Completed development result with hard-coded endpoint and radius. Superseded by evaluated-input cases."
+    },
+    {
+      "path": "/Users/noahs/Developer/mass-spinner/output/tritium-beta-copper-v2-20261201/source-v2.py",
+      "sha256": "ca856a53e955a7fcbc3afd754b81803b729c68a540738ba5b984062c75e93c07",
+      "status": "Completed evaluated-input result before finite-distance and stale-source regression fixes. Superseded by v3."
+    },
+    {
+      "path": "/Users/noahs/Developer/mass-spinner/output/tritium-beta-stainless316-v2-20261201/source-v2.py",
+      "sha256": "ca856a53e955a7fcbc3afd754b81803b729c68a540738ba5b984062c75e93c07",
+      "status": "Completed evaluated-input result before finite-distance and stale-source regression fixes. Superseded by v3."
+    },
+    {
+      "path": "/Users/noahs/Developer/mass-spinner/output/electron-stopping-data-20261201/source-v1.py",
+      "sha256": "2c47f5241a453f33feae20572729bd8f53233e0e1fe20fa4da3196e245eaa72c",
+      "status": "Preserved stopping helper before finite-distance and input validation fixes."
+    },
+    {
+      "path": "/Users/noahs/Developer/mass-spinner/output/isomer-electron-audit-20261201/source-v1.py",
+      "sha256": "c68095f741114d8e69b020351d2a3d528fcec91a1346d737ac0595a33b722e58",
+      "status": "Audit rejected an exact floating-point sum comparison after JSON round trip. Physical criteria were unchanged."
+    },
+    {
+      "path": "/Users/noahs/Developer/mass-spinner/output/isomer-electron-audit-complete-20261201/source-v2.py",
+      "sha256": "7c870f63f0acc9eaf5948088fca19a4c7a5a861f9b5f52d1468e161281430399",
+      "status": "Reconstructed source snapshot for the failed standalone helper import; no completed audit.",
+      "log": "/Users/noahs/Developer/mass-spinner/output/isomer-electron-verification-20261201/isomer-electron-audit-complete.log",
+      "logSHA256": "e565e73f7e1b1102c5580e15da7396f93bca05bccf2827b0d41e6dfc0c7589c1"
+    },
+    {
+      "path": "/Users/noahs/Developer/mass-spinner/output/isomer-electron-audit-complete-v2-20261201",
+      "status": "Retained partial audit: live beam_target.py changed during shared work. The strict hash check stopped before the eighth case. No completed result is claimed.",
+      "log": "/Users/noahs/Developer/mass-spinner/output/isomer-electron-verification-20261201/isomer-electron-audit-complete-v2.log",
+      "logSHA256": "83542df48d51db91b2e5787ae5bce8e68bddb674c42003848c65947cc854939f"
+    }
+  ],
+  "verificationDevelopmentFailures": [
+    "One test used nonlinear interpolation without explicit breakpoints; OpenMC selected its default linear interpolation. Corrected the fixture.",
+    "One absent-daughter fixture used an invalid decay chain. Replaced it with an unresolved reaction daughter, matching the real failure.",
+    "A tutorial fixture used a short Git hash. The renderer correctly required an exact revision. Corrected the fixture.",
+    "The tutorial contents test found an unregistered section. Added its topic entry and retained the failing test as regression coverage.",
+    "The macOS /var alias failed the snapshot-root comparison against /private/var. Resolve paths before matching; retain exact byte-hash checks. The corrected regression passes."
+  ],
+  "externalBenchmark": {
+    "status": "ORIGINAL_INPUTS_NOT_AVAILABLE",
+    "url": "https://github.com/JADE-V-V/JADE/issues/451",
+    "checkedDate": "2026-12-01",
+    "scope": "Maintainer states FNG-ITER inputs and measurements require SINBAD access. No shutdown-dose reproduction claimed."
+  },
+  "rawData": {
+    "stoppingTables": "/Users/noahs/Developer/mass-spinner/output/electron-stopping-data-20261201/tables.json",
+    "campaign": "/Users/noahs/Developer/mass-spinner/output/isomer-controls-20261201",
+    "audit": "/Users/noahs/Developer/mass-spinner/output/isomer-electron-audit-final-20261201/summary.json",
+    "finalAudit": "/Users/noahs/Developer/mass-spinner/output/isomer-electron-audit-snapshot-20261201/summary.json"
+  }
+}

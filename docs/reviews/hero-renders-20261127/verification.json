@@ -1,0 +1,66 @@
+{
+  "renderer": "Blender 5.3.0 / Cycles CPU",
+  "width": 1600,
+  "height": 900,
+  "samples": 96,
+  "threads": 2,
+  "images": [
+    {
+      "file": "beam-target.png",
+      "sha256": "bfc74b55fdc729aa3cf548b606bd34c0455dd79850b00a59e9a4a98bdac23882",
+      "bytes": 855987
+    },
+    {
+      "file": "beam-target.webp",
+      "sha256": "88e2979397d8014d429d99dffa39d31171feaa66cc464b89f6fe292b226cbc89",
+      "bytes": 44332
+    },
+    {
+      "file": "beam-target-detail.webp",
+      "sha256": "0f0b43bd28ae7a7c9c6c68c09aaec7fed0894a0e12d97d89ef772a058e73b78a",
+      "bytes": 55704
+    },
+    {
+      "file": "blanket.png",
+      "sha256": "b15105f3b9c814b3a8f7a793dde13356952426a4488a17e8c9adea482da6c34b",
+      "bytes": 1040793
+    },
+    {
+      "file": "blanket.webp",
+      "sha256": "7ff01dbe215355d975a4547a1324e42b1e9bd6eb9a26033e26c50de182c733d6",
+      "bytes": 47646
+    },
+    {
+      "file": "blanket-detail.webp",
+      "sha256": "653d951dc306d07f335ae42990f9fa6fb7f40c78a17c4070bff80c8467a9ea6e",
+      "bytes": 55476
+    },
+    {
+      "file": "centrifuge.png",
+      "sha256": "48c586ee43cc51cf86b3de305e0f245a61bff28cbac91894c05efd6e7f9084ff",
+      "bytes": 735567
+    },
+    {
+      "file": "centrifuge.webp",
+      "sha256": "103a01e5c6916d6c7556239c655eff642594cd0fa6bc31776d71e6c48fe5036e",
+      "bytes": 39156
+    },
+    {
+      "file": "centrifuge-detail.webp",
+      "sha256": "2af95aa8b58f26ba06f72e30908652739127229bed16435146e03e6c14d668b2",
+      "bytes": 74202
+    }
+  ],
+  "geometryChanged": false,
+  "reviewedMetadataPreserved": true,
+  "viewerTestsPassed": 36,
+  "blenderTestsPassed": 5,
+  "typecheckPassed": true,
+  "buildPassed": true,
+  "releaseImageHashesMatched": true,
+  "liveViewsInspected": [
+    "beam reactor",
+    "power reference"
+  ],
+  "browserConsoleErrors": 0
+}

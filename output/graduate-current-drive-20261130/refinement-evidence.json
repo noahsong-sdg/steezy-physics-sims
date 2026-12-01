@@ -1,0 +1,117 @@
+{
+  "status": "CURRENT_REFINEMENT_LIMIT",
+  "rows": 12,
+  "balance_failures": [],
+  "comparisons": [
+    {
+      "tau_s": 0.5,
+      "dimension": "space",
+      "errors": {
+        "purity": 2.850067987895813e-06,
+        "recovery": 4.3369538825704355e-05,
+        "product_kg_s": 4.0485831249541974e-05,
+        "omega_rad_s": 0.0002094576405903697,
+        "neutral_drive_w": 0.00019002708178976003,
+        "slip_w": 0.00017572682273495345
+      },
+      "birth_change_w": 1.4566126083082054e-13,
+      "passed": true
+    },
+    {
+      "tau_s": 0.5,
+      "dimension": "time",
+      "errors": {
+        "purity": 0.00014863988627676015,
+        "recovery": 0.0016218666380371184,
+        "product_kg_s": 0.0017720007820275418,
+        "omega_rad_s": 1.375886552315802e-07,
+        "neutral_drive_w": 4.639908961563568e-07,
+        "slip_w": 3.26221031212531e-05
+      },
+      "birth_change_w": 1.3172796187177482e-13,
+      "passed": true
+    },
+    {
+      "tau_s": 5.0,
+      "dimension": "space",
+      "errors": {
+        "purity": 3.3780705499398374e-06,
+        "recovery": 4.6574656207744804e-05,
+        "product_kg_s": 4.315694842687932e-05,
+        "omega_rad_s": 0.0006022639658782404,
+        "neutral_drive_w": 0.0005941622970087859,
+        "slip_w": 0.0005865272148279686
+      },
+      "birth_change_w": 7.216449660063518e-15,
+      "passed": true
+    },
+    {
+      "tau_s": 5.0,
+      "dimension": "time",
+      "errors": {
+        "purity": 0.0016655725875272664,
+        "recovery": 0.020545568691969107,
+        "product_kg_s": 0.02219338966028919,
+        "omega_rad_s": 4.0423366391828265e-14,
+        "neutral_drive_w": 3.3004922634340544e-08,
+        "slip_w": 3.551495420971035e-05
+      },
+      "birth_change_w": 4.141131881851834e-14,
+      "passed": false
+    }
+  ],
+  "cases": [
+    {
+      "tau_s": 0.5,
+      "purity": 0.08193809290747632,
+      "recovery": 0.007944733457630568,
+      "product_kg_s": 1.063724358198768e-08,
+      "omega_rad_s": 136722.0573156526,
+      "neutral_drive_w": 582.5740526344264,
+      "slip_w": 25.99068710129757,
+      "current_a": 1.441381663883513,
+      "torque_nm": 0.0047219663308823885,
+      "birth_w": 0.45745830230628093,
+      "growth_w": 7.313482656379088e-15,
+      "necessary_lifetime_s": 0.919277660052782,
+      "partial_input_w": 609.062367734516,
+      "equivalent_bulk_voltage_v": 422.5545412403263,
+      "j_per_light_atom": 8.02750071120314e-15,
+      "production_only_possible": true,
+      "supply_not_excluded": true,
+      "endpoint_beta_per_cell": 0.44262257060009436,
+      "numerically_passed": true,
+      "qualified": false
+    },
+    {
+      "tau_s": 5.0,
+      "purity": 0.08148211803453562,
+      "recovery": 0.0006773313509413019,
+      "product_kg_s": 9.120173841299174e-11,
+      "omega_rad_s": 247671.546700779,
+      "neutral_drive_w": 1148.388997639645,
+      "slip_w": 25.51147761808112,
+      "current_a": 1.441381663883513,
+      "torque_nm": 0.0047219663308823885,
+      "birth_w": 0.45745830230615125,
+      "growth_w": 1.170157225020654e-15,
+      "necessary_lifetime_s": 0.9192776600525223,
+      "partial_input_w": 1174.398103256518,
+      "equivalent_bulk_voltage_v": 814.7724733033848,
+      "j_per_light_atom": 1.8155661664900892e-12,
+      "production_only_possible": true,
+      "supply_not_excluded": true,
+      "endpoint_beta_per_cell": 1.4524748431542869,
+      "numerically_passed": false,
+      "qualified": false
+    }
+  ],
+  "qualified": false,
+  "app_integration_allowed": false,
+  "sha256": {
+    "scientific/continuous-extraction/audit_current_refinement.py": "e4e8dc6a0240f6913a0d1ab8699c6e10845299a87f751c1f5a10e9ba2f8b565f",
+    "scientific/continuous-extraction/audit_current_drive.py": "69151e61302c3f6a7f7c269fbc2fa97be55bf8f2a25e619688a8f00f6c96e957",
+    "output/graduate-current-drive-20261130/refinement-run.json": "04fa079fc2e9a808ba4a89aac7cbff806d39e854a85ef2f169796374e28eb1d7",
+    "output/graduate-current-drive-20261130/refinement.csv": "2dc9965878beb5f5dab48eda3d5548a815e9397b9ff350cbb819800f98f8a181"
+  }
+}

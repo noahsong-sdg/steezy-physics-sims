@@ -1,0 +1,21 @@
+diff --git a/src/random_ray/flat_source_domain.cpp b/src/random_ray/flat_source_domain.cpp
+index 83128fd..902002d 100644
+--- a/src/random_ray/flat_source_domain.cpp
++++ b/src/random_ray/flat_source_domain.cpp
+@@ -618,6 +618,16 @@ void FlatSourceDomain::random_ray_tally()
+   double source_normalization_factor =
+     compute_fixed_source_normalization_factor();
+
++  // Observe source normalization without changing transport state.
++  for (int64_t sr = 0; sr < n_source_regions(); sr++) {
++    if (source_regions_.external_source_present(sr)) {
++      write_message(5, "NORM_DIAG,{},{},{},{},{}",
++        simulation::current_batch, source_normalization_factor, sr,
++        source_regions_.volume(sr), source_regions_.n_hits(sr));
++    }
++  }
++
++
+ // We loop over all source regions and energy groups. For each
+ // element, we check if there are any scores needed and apply
+ // them.

@@ -1,0 +1,7 @@
+{
+  "status": "NATIVE_FAILURE_POSTMORTEM",
+  "exitCode": 15,
+  "reason": "MPICH uses OFI. The UCX variable did not fix MPI_Finalize.",
+  "rawSHA256": "5dccca9059e3f561efe01cb69a013d7990df9e7468e7ce8eccc40ecd5c76c486",
+  "admitted": false
+}

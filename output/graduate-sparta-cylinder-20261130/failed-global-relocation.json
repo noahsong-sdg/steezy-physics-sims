@@ -1,0 +1,6 @@
+{
+  "manifest": "failed-global-manifest.json",
+  "original_directory": "output/graduate-sparta-cylinder-20261130/n16384-s40-k1",
+  "retained_failed_directory": "output/graduate-sparta-cylinder-20261130/failed-global-n16384-s40-k1",
+  "reason": "Preserve the unsupported-global input and its failure before running the implemented creation path."
+}

@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "qualified": false,
+  "appIntegrationAllowed": false,
+  "combinedScreenPassed": false,
+  "inputSHA256": {
+    "/Users/noahs/Developer/mass-spinner/output/graduate-steel-long-forward-20261130/audit-evidence.py": "5883c818f4ce3b32399fc9c6ed42492788c94f8668797749c5dfb53808537bdf",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-steel-long-forward-20261130/campaign.json": "744a38f9670a37e9a26c8ae2208fb4e9887ed960fbb621540e4d82d917a8dea8",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-steel-full-energy-20261129/pilot.json": "34e86fc32a2345ce38662e416ae081e850c48c57ca2b2d1689fa0140a96e6377",
+    "/Users/noahs/Developer/mass-spinner/output/physics-validation-continuation/fng-cadis-pilot-v5/mgxs.h5": "2a008a3f190f93b99ab5ee05601e450cc4abf4511278c5c92068114736ac2ecb"
+  }
+}

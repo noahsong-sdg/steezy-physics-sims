@@ -1,8 +1,11 @@
+import {renderedRun} from './rendered-run.js';
+import {runFrameAtTime} from './run-playback.js';
 import type {FusionBeamConfig,simulateFusionBeam} from './fusion-reactor.js';
 import {DEFAULT_COUPLED_TARGET,type CoupledTargetConfig,type simulateCoupledTarget} from './coupled-target.js';
 import {requestSimulationWithIdentity} from './worker-client.js';
 import {producingCode,type ProducingCodeIdentity} from './producing-code.js';
 import {renderPlots,type PlotCurve} from './laboratory.js';
+import radiationReference from '../web-assets/marathon-reference/salamander-beam-target.json' with {type:'json'};
 
 export type CoupledTargetResult = ReturnType<typeof simulateCoupledTarget> & {producingCode?:ProducingCodeIdentity|null};
 export type CoupledTargetSnapshot = {result:CoupledTargetResult;state:CoupledTargetResult['history'][number];source:FusionBeamConfig};
@@ -25,7 +28,7 @@ export interface CoupledTargetOptions {
  onMaterialMode?:()=>void;request?:(record:CoupledTargetRequest,signal:AbortSignal)=>Promise<CoupledTargetResult>;
  implantationReference?:ImplantationReference;
 }
-type TargetNumberKey = Exclude<keyof CoupledTargetConfig,'implantationWeights'>;
+type TargetNumberKey = Exclude<keyof CoupledTargetConfig,'implantationWeights'|'maxAdaptiveAttempts'|'radiationBacking'>;
 type TargetTab = 'dynamics'|'depth'|'settings';
 
 const make=<K extends keyof HTMLElementTagNameMap>(tag:K,text?:string)=>{const node=document.createElement(tag);if(text!==undefined)node.textContent=text;return node;};
@@ -37,6 +40,7 @@ const requestTarget=async(record:CoupledTargetRequest,signal:AbortSignal):Promis
 
 /** One evolving target, with historical observers kept under References. */
 export function setupCoupledTarget(host:HTMLElement,{active:enabled=true,deferReferences=false,onUpdate=()=>{},onStatus=()=>{},onPlot=()=>{},transformPlots=curves=>curves,onMaterialMode=()=>{},request=requestTarget,implantationReference}:CoupledTargetOptions={}){
+ const doc=host.ownerDocument;
  const panel=make('section'),header=make('div'),badge=make('span','Scenario');panel.className='coupled-target';
  header.className='coupled-target-heading';badge.className='scenario-badge';header.append(badge);
  const tabs=make('div'),panels=new Map<TargetTab,HTMLDivElement>(),buttons=new Map<TargetTab,HTMLButtonElement>();tabs.className='target-tabs';tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','Target views');
@@ -57,6 +61,39 @@ export function setupCoupledTarget(host:HTMLElement,{active:enabled=true,deferRe
  const snapshot=make('div'),timeLabel=make('label'),timeOutput=make('output'),time=make('input'),beamState=make('span');snapshot.className='target-snapshot';
  time.id='coupled-time';time.type='range';time.min='0';time.max='0';time.step='1';time.value='0';time.disabled=true;
  timeLabel.htmlFor=time.id;timeLabel.append(make('span','Time'),timeOutput);snapshot.append(timeLabel,time,beamState);
+ const playRun=make('button','Play run'),rewindRun=make('button','Rewind'),speed=make('select');
+ playRun.type=rewindRun.type='button';playRun.disabled=rewindRun.disabled=true;
+ playRun.setAttribute('aria-label','Play calculated run');playRun.setAttribute('aria-pressed','false');
+ rewindRun.setAttribute('aria-label','Rewind calculated run');speed.setAttribute('aria-label','Run playback speed');
+ for(const value of [.25,1,4]){const option=make('option',`${value}× run time`);option.value=String(value);speed.append(option);}speed.value='1';
+ const playbackControls=make('div');playbackControls.className='target-run-controls';
+ playbackControls.append(playRun,rewindRun,speed);snapshot.append(playbackControls);
+ let playbackFrame:number|null=null,lastPlaybackFrame:number|null=null,playbackTimeS=0;
+ const window=doc.defaultView!;
+ function stopPlayback(){
+  if(playbackFrame!==null)window.cancelAnimationFrame(playbackFrame);
+  playbackFrame=null;lastPlaybackFrame=null;playRun.textContent='Play run';playRun.setAttribute('aria-pressed','false');
+ }
+ playRun.addEventListener('click',()=>{
+  if(playbackFrame!==null){stopPlayback();return;}
+  if(!latest||dirty||phase!=='accepted')return;
+  const run=latest,times=run.history.map(sample=>sample.timeS);
+  if(selected===run.history.length-1){selected=0;time.value='0';renderSelected();}
+  playbackTimeS=times[selected];lastPlaybackFrame=null;playRun.textContent='Pause run';playRun.setAttribute('aria-pressed','true');
+  function advance(now:number){
+   if(latest!==run||phase!=='accepted'||!enabled||doc.hidden){stopPlayback();return;}
+   if(lastPlaybackFrame!==null)playbackTimeS+=(now-lastPlaybackFrame)/1000*Number(speed.value);
+   lastPlaybackFrame=now;
+   const index=runFrameAtTime(times,playbackTimeS);
+   if(index!==selected){selected=index;time.value=String(index);renderSelected();}
+   if(playbackTimeS>=times.at(-1)!){stopPlayback();return;}
+   playbackFrame=window.requestAnimationFrame(advance);
+  }
+  playbackFrame=window.requestAnimationFrame(advance);
+ });
+ rewindRun.addEventListener('click',()=>{stopPlayback();if(latest){selected=0;time.value='0';renderSelected();}});
+ doc.addEventListener('visibilitychange',()=>{if(doc.hidden)stopPlayback();});
+
  const metrics=make('div');metrics.className='coupled-target-metrics';
  const dynamics=make('div'),depth=make('div');dynamics.className='live-plots';depth.className='live-plots';
  const plotChoice=make('select'),plotLabel=make('label','Plot');plotChoice.id='coupled-plot';plotLabel.htmlFor=plotChoice.id;
@@ -69,6 +106,18 @@ export function setupCoupledTarget(host:HTMLElement,{active:enabled=true,deferRe
  function section(title:string){const details=make('details'),body=make('div');details.append(make('summary',title),body);body.className='target-settings-grid';settings.append(details);return body;}
  const operating=make('div');operating.className='target-settings-grid';settings.append(operating);
  const thermal=section('Thermal properties · assumptions'),kinetics=section('Material transport · assumptions'),numerics=section('Numerics');
+ const radiationLabel=make('label','Radiation heating'),radiation=make('select'),radiationScope=make('p');
+ radiation.id='coupled-radiation';radiationLabel.htmlFor=radiation.id;
+ for(const [value,title] of [['off','Off'],['copper','SALAMANDER · copper'],['stainless316','SALAMANDER · stainless steel 316']]){
+  const option=make('option',title);option.value=value;radiation.append(option);
+ }
+ radiationScope.textContent='Fixed-source numerical check: 100 keV, 10 mA, 0.01 m², fully loaded 1e21/m² film, 10 s beam and 5 s cooling. Thermal coefficients match the recorded case. Device validation is unavailable. See References for assumptions.';
+ radiationScope.hidden=true;durationHost.after(radiationLabel,radiation,radiationScope);
+ radiation.addEventListener('change',()=>{
+  const locked=radiation.value!=='off';radiationScope.hidden=!locked;
+  for(const node of [operating,thermal.parentElement!,kinetics.parentElement!,numerics.parentElement!])node.hidden=locked;
+  schedule();
+ });
  function field(parent:HTMLElement,key:TargetNumberKey,title:string,unit:string,min:number,max:number,step:number,{log=false,celsius=false}:{log?:boolean;celsius?:boolean}={}){
   const box=make('div'),label=make('label'),output=make('output'),input=make('input');box.className='control';
   Object.assign(input,{id:`coupled-${key}`,type:'range',min:String(min),max:String(max),step:String(step)});
@@ -138,19 +187,25 @@ export function setupCoupledTarget(host:HTMLElement,{active:enabled=true,deferRe
   }
  }
  const exportButton=make('button','Export');exportButton.type='button';exportButton.className='text-button';exportButton.id='coupled-export';exportButton.disabled=true;
- panel.append(header,tabs,prompt,status,snapshot,metrics,...panels.values(),ledger,info,exportButton,references);host.append(panel);
+ const animationExport=make('button','Export animation data');animationExport.type='button';animationExport.className='text-button';animationExport.disabled=true;
+ panel.append(header,tabs,prompt,status,snapshot,metrics,...panels.values(),ledger,info,exportButton,animationExport,references);host.append(panel);
  function selectTab(key:TargetTab){active=key;for(const [name,body]of panels){body.hidden=name!==key;buttons.get(name)!.setAttribute('aria-selected',String(name===key));buttons.get(name)!.tabIndex=name===key?0:-1;}if(latest)renderSelected();}
  const currentSnapshot=()=>latest?{result:latest,state:latest.history[selected],source:acceptedSource!}:null;
  const pendingText=()=>latest?`Calculation in progress. The display shows the last completed case at ${format(latest.history[selected].timeS)} s. Its source uses ${format(acceptedSource!.beamEnergyKeV)} keV and ${format(acceptedSource!.beamCurrentA)} A. Balances contains its inputs.`:'Calculation in progress.';
  function report(){panel.dataset.status=phase;onStatus({phase,revision,snapshot:currentSnapshot()});}
- function cancel(){revision++;controller?.abort();controller=null;clearTimeout(timer??undefined);timer=null;exportButton.disabled=true;}
- function clear(message:string){latest=null;acceptedSource=null;phase='invalid';time.disabled=true;timeOutput.textContent='—';beamState.textContent='';metrics.replaceChildren();renderPlots(dynamics,[]);renderPlots(depth,[]);ledgerText.textContent='';infoList.replaceChildren();status.textContent=message;onUpdate(null);report();}
- function readConfig(){const config={...DEFAULT_COUPLED_TARGET};for(const [key,read]of reads)config[key]=read();config.absoluteTolerance=config.relativeTolerance*.0001;return config;}
+ function cancel(){stopPlayback();playRun.disabled=rewindRun.disabled=true;revision++;controller?.abort();controller=null;clearTimeout(timer??undefined);timer=null;exportButton.disabled=animationExport.disabled=true;}
+ function clear(message:string){latest=null;acceptedSource=null;phase='invalid';time.disabled=true;playRun.disabled=rewindRun.disabled=true;timeOutput.textContent='—';beamState.textContent='';metrics.replaceChildren();renderPlots(dynamics,[]);renderPlots(depth,[]);ledgerText.textContent='';infoList.replaceChildren();status.textContent=message;onUpdate(null);report();}
+ function readConfig():CoupledTargetConfig{
+  if(radiation.value!=='off')return {...radiationReference.thermal,depthCells:8,backingCells:64,
+   relativeTolerance:1e-8,absoluteTolerance:1e-8,maxAdaptiveAttempts:200000,
+   radiationBacking:radiation.value as NonNullable<CoupledTargetConfig['radiationBacking']>};
+  const config={...DEFAULT_COUPLED_TARGET};for(const [key,read]of reads)config[key]=read();config.absoluteTolerance=config.relativeTolerance*.0001;return config;
+ }
  function schedule(){
   cancel();dirty=true;if(!enabled)return;dirty=false;prompt.hidden=!beam||beam.config.stoppingModel==='geant4-bragg';
   if(!beam){clear('The source settings are not correct.');return;}
   if(beam.config.stoppingModel!=='geant4-bragg'){clear('Select material stopping.');return;}
-  if(numericInputs.some(input=>!input.checkValidity()||!Number.isFinite(input.valueAsNumber))){clear('Enter correct material settings.');return;}
+  if(radiation.value==='off'&&numericInputs.some(input=>!input.checkValidity()||!Number.isFinite(input.valueAsNumber))){clear('Enter correct material settings.');return;}
   phase='pending';status.textContent=pendingText();report();timer=setTimeout(calculate,250);
  }
  async function calculate(){
@@ -159,7 +214,7 @@ export function setupCoupledTarget(host:HTMLElement,{active:enabled=true,deferRe
    const result=await request({id,kind:'coupled-target',schemaVersion:1,beam:source,config},current.signal);
    if(id!==revision)return;
    if(result?.model!=='coupled-depth-target-scenario'||!Array.isArray(result.history)||!result.history.length)throw new Error('The coupled-target result has an unsupported format.');
-   latest=result;acceptedSource=source;phase='accepted';selected=0;time.max=String(latest.history.length-1);time.value='0';time.disabled=false;exportButton.disabled=false;
+   latest=result;acceptedSource=source;phase='accepted';selected=0;time.max=String(latest.history.length-1);time.value='0';time.disabled=false;playRun.disabled=rewindRun.disabled=false;exportButton.disabled=animationExport.disabled=false;
    infoList.replaceChildren(...latest.assumptions.map(text=>make('li',text)));status.textContent='';renderSelected();
    if(id===revision)time.dispatchEvent(new time.ownerDocument.defaultView!.Event('coupled-accepted',{bubbles:true}));
   }catch(error){if(id!==revision)return;clear(error instanceof Error?error.message:String(error));}
@@ -168,7 +223,9 @@ export function setupCoupledTarget(host:HTMLElement,{active:enabled=true,deferRe
  function renderSelected(){
   const result=latest!,state=result.history[selected],history=result.history,x=history.map(sample=>sample.timeS);
   timeOutput.textContent=`${format(state.timeS)} s`;time.setAttribute('aria-valuetext',timeOutput.textContent);beamState.textContent=state.beamOn?'Beam on':'Beam off';
-  metrics.replaceChildren(...[['D–T neutrons',format(state.neutronRateS)+' s⁻¹'],['Hottest film cell',format(Math.max(...state.temperatureK.slice(0,result.config.depthCells))-273.15)+' °C']].map(([label,value])=>{const row=make('div');row.append(make('span',label),make('strong',value));return row;}));
+  const values=[['D–T neutrons',format(state.neutronRateS)+' s⁻¹'],['Hottest film cell',format(Math.max(...state.temperatureK.slice(0,result.config.depthCells))-273.15)+' °C']];
+  if(result.radiation)values.push(['Radiation heat',format(state.radiationHeatW*1e6)+' µW']);
+  metrics.replaceChildren(...values.map(([label,value])=>{const row=make('div');row.append(make('span',label),make('strong',value));return row;}));
   const draw=(host:HTMLElement,curves:PlotCurve[],observable:string)=>{renderPlots(host,transformPlots(curves,{host,observable}));onPlot({host,curves,observable});};
   const curve=(label:string,y:number[],yLabel:string)=>({label,x,y,xLabel:'Time (s)',yLabel,selectedX:state.timeS});
   if(active==='dynamics'){
@@ -187,11 +244,17 @@ export function setupCoupledTarget(host:HTMLElement,{active:enabled=true,deferRe
   ledgerText.textContent=JSON.stringify({source:acceptedSource,config:result.config,timeS:state.timeS,energyJ:state.energy,atomResiduals:state.atomResiduals,cumulativeNeutrons:state.cumulativeNeutrons},null,2);
   if(phase==='accepted')onUpdate({...currentSnapshot()!,status:phase});else status.textContent=pendingText();report();
  }
- time.addEventListener('input',()=>{if(!latest)return;selected=Number(time.value);renderSelected();});plotChoice.addEventListener('change',()=>{if(latest)renderSelected();});
+ time.addEventListener('input',()=>{stopPlayback();if(!latest)return;selected=Number(time.value);renderSelected();});plotChoice.addEventListener('change',()=>{if(latest)renderSelected();});
  depthScope.addEventListener('change',()=>{if(latest)renderSelected();});
  exportButton.addEventListener('click',()=>{if(dirty||!latest||phase!=='accepted')return;const payload={schemaVersion:1,source:acceptedSource,selectedTimeS:latest.history[selected].timeS,...latest,producingCode:producingCode(latest.producingCode)},url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'})),a=make('a');a.href=url;a.download='mass-spinner-coupled-target.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+ animationExport.addEventListener('click',()=>{
+  if(dirty||!latest||phase!=='accepted')return;
+  const payload={...renderedRun(acceptedSource!,latest),producingCode:producingCode(latest.producingCode)};
+  const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'})),a=make('a');
+  a.href=url;a.download='mass-spinner-rendered-run.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ });
  selectTab('dynamics');schedule();return {durationHost,referenceHost,references,setActive(value:boolean){
-  if(enabled===value)return;enabled=value;
+  if(enabled===value)return;enabled=value;if(!enabled)stopPlayback();
   if(!enabled&&phase==='pending'){dirty=true;cancel();phase=latest?'accepted':'invalid';report();}
   if(enabled&&dirty)schedule();
   if(enabled)refreshReference();

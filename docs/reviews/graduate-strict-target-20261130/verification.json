@@ -1,0 +1,115 @@
+{
+  "reviewDate": "2026-11-30",
+  "sourceRevisionBeforeCommit": "8bd89fb4d05ef56b2c90cea422d376fa53d7b726",
+  "sourceSnapshot": "Use per-file identities and campaign receipts. The parent revision alone does not include the new work.",
+  "checks": [
+    {
+      "command": "python -m unittest test_strict_joint test_prompt_maximum_bound test_target_scales test_joint_operating test_joint_nuclear -v",
+      "cwd": "scientific/reactor-engineering",
+      "exitCode": 0,
+      "tests": 14
+    },
+    {
+      "command": "python -m unittest test_production_data -v",
+      "cwd": "scripts/salamander",
+      "exitCode": 0,
+      "tests": 3
+    },
+    {
+      "command": "node_modules/.bin/tsx --test tests/marathon-course.test.ts",
+      "exitCode": 0,
+      "tests": 7
+    },
+    {
+      "command": "node_modules/.bin/playwright test e2e/activation-data-learning.spec.ts e2e/marathon-course.spec.ts --workers=1",
+      "exitCode": 0,
+      "tests": 8
+    },
+    {
+      "command": "npm run typecheck",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run typecheck:infrastructure",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run build",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run check:site",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run lint",
+      "exitCode": 0
+    }
+  ],
+  "scientificStatus": "NUMERICAL_PASS",
+  "qualified": false,
+  "appIntegrationAllowed": false,
+  "remotePublicationVerified": false,
+  "sha256": {
+    "output/graduate-strict-joint-continuation-20261130/campaign.json": "40d410d44b6eeb06d90a1e2c6064e3866fb593e333d214f04fb0ba63ffdedd8f",
+    "output/graduate-strict-joint-continuation-20261130/copper-corner-10-256.json": "493f2620f74619770f215e5c85e3f8fd701b552c64dc3109ef3317e8b94e851b",
+    "output/graduate-strict-joint-continuation-20261130/copper-corner-11-256.json": "9c676758d253fa26b46b51c3dbc847a38c53a3b9f6137056efc355b7a4cf4155",
+    "output/graduate-strict-joint-continuation-20261130/copper-corner-11-128.json": "943c50e1fb16457dc63a6343fb6ce1c65b2bc6d2c16eb6377cdd9f1d96987121",
+    "output/graduate-strict-joint-continuation-20261130/copper-corner-10-128.json": "8ee88da397b507aea79d99864ac1c09d090dcdf7841ba17e314273f13ae93950",
+    "output/graduate-strict-joint-continuation-20261130/film-consistency.json": "e07e464f298feca76505885abb2a1ad3de0c0b7e8770b17d60b47ffc5d5a6854",
+    "output/graduate-strict-joint-continuation-20261130/audit.json": "297219cb0edad418b626cdfbad7ea3719f79ce7d3e68a80eed37706e0089a696",
+    "output/graduate-strict-joint-continuation-20261130/copper-corner-4-128.json": "9b3d29ec27de34e17a1079e9acb8b7b140a05576eae8367d6fa873cb8960cd74",
+    "output/graduate-strict-joint-continuation-20261130/copper-corner-5-128.json": "3418327e102c2a699ad94f75b9406bb2ee4f28fdbde006102a53abe686522552",
+    "output/graduate-strict-joint-continuation-20261130/copper-corner-5-256.json": "9ad80dcec69a57038f91faab71472c3e9848ca2dc5b008d9a40622a777b9eb25",
+    "output/graduate-strict-joint-continuation-20261130/copper-corner-4-256.json": "9377d27b4d38f453cb5d700b76c37b8354e70a6c7edcb3c1b177cf763335c56c",
+    "output/graduate-strict-joint-continuation-20261130/copper-baseline-256.json": "cda848a21cd0bfe3ae7e5bbe1e5470bcfd24a7b2047307236c4e757867702c49",
+    "output/graduate-strict-joint-continuation-20261130/copper-corner-9-128.json": "728acbb35955188743d39d3ee71f35292b0e108404a28cad2a9559dfa2624ee7",
+    "output/graduate-strict-joint-continuation-20261130/copper-corner-8-128.json": "20f304a71503f9395caf1b4c0338c2adff958404e76e7fe2ab82a31eddbff087",
+    "output/graduate-strict-joint-continuation-20261130/copper-corner-8-256.json": "fcb185979b2d51ab839978f250379a45f2da254a3b11099f7124885835e26462",
+    "output/graduate-strict-joint-continuation-20261130/copper-corner-9-256.json": "8e51cfafa05a3420d3d5cf825b079c04d32bca55f54568d002c95b1106964584",
+    "output/graduate-strict-joint-continuation-20261130/copper-baseline-128.json": "cbaf4a2ca9fa73a20b7108a28e2b1cd5b497153a84c34f5b515da2ab47c5aaca",
+    "output/graduate-strict-joint-continuation-20261130/copper-corner-2-256.json": "6328ba675f27c99d3859af5937c794cfcdb1f580ba3d0983ad365c2f447c2bcf",
+    "output/graduate-strict-joint-continuation-20261130/copper-corner-3-256.json": "0c0838851618bf13d82c45f1f81ccf3c3039989c342dbb67cb3db32a9561aa04",
+    "output/graduate-strict-joint-continuation-20261130/copper-corner-3-128.json": "72698e669b84e9946daad4f79335515e809439dd00dcb3cc64aa042c115706ff",
+    "output/graduate-strict-joint-continuation-20261130/copper-corner-2-128.json": "9f109bd8b8b66af7f76998af03fd2ec4e37c28e791bdbc805b0ca4b310526b77",
+    "output/graduate-strict-joint-continuation-20261130/memory.json": "632cce2281d98ed49f653b16dfe17cd154b103f7e87170746d0c9f164fadb577",
+    "output/graduate-strict-joint-continuation-20261130/stainless316-corner-4-256.json": "fb9d70f64faf410bc618c5b2043667837ec7ce915e8670e0984e1a24a82233e3",
+    "output/graduate-strict-joint-continuation-20261130/stainless316-corner-5-256.json": "4468c9b9da3b2bb393bffc4b5b3e6885e0abf06f8a1c8c5aca25762c47d1c628",
+    "output/graduate-strict-joint-continuation-20261130/prompt-bound.json": "5290eed5b2e71b9113f3e1b37e77db4a92d39b04df22f1524daf617d73e86ffe",
+    "output/graduate-strict-joint-continuation-20261130/stainless316-corner-5-128.json": "485986ed88d9d932d6bda076c401cb0431b9aa9d6bf8f15c29365d7f6a782f62",
+    "output/graduate-strict-joint-continuation-20261130/stainless316-corner-4-128.json": "6b0cd66ba6776680adf839bf01949272988e1afaaeddf26fd5159c697fc6b5ed",
+    "output/graduate-strict-joint-continuation-20261130/parent-nuclear-audit.json": "ed225de825ba13fdab1599f27ced3f8e63bcfbad2e35a4816a677065fc89016a",
+    "output/graduate-strict-joint-continuation-20261130/stainless316-corner-11-128.json": "979d1c5ebed0a10180ab1159b118716ddb39b145fcf82040911108ad78c50c37",
+    "output/graduate-strict-joint-continuation-20261130/stainless316-corner-10-128.json": "572dd05fac0ab22ffb1e951c9eea9ad2818f23f6c0475de4a6c0b8abed0ae6fb",
+    "output/graduate-strict-joint-continuation-20261130/stainless316-corner-10-256.json": "992ccef41aa51b9cf0b6e26b3d59b83e73c03a9d9cab354b8c3271a65829f763",
+    "output/graduate-strict-joint-continuation-20261130/stainless316-corner-11-256.json": "2a1359b0584afbf89e20e5c2edbf3f324d8684f736ec7603ba51e4425c4443e9",
+    "output/graduate-strict-joint-continuation-20261130/dimensional-check.json": "90596ad9cadd79c8e1aaccdc82cc170e5262290f6b0f68ac2c89c5762b92a1c0",
+    "output/graduate-strict-joint-continuation-20261130/target-scales.json": "a925c362763cc2a85d78e2fbcbe1c6cfaa89377b8e1017ee3e896d78dcd9f984",
+    "output/graduate-strict-joint-continuation-20261130/stainless316-corner-2-128.json": "d125afa3df7b18ed32a9734a4ef546e04e4b8165e921e0ce36a8e66e0e761192",
+    "output/graduate-strict-joint-continuation-20261130/stainless316-corner-3-128.json": "63eb93e5b4763c85b65954949f501a9413ff519b738e9c6484f14cbd790f4b6f",
+    "output/graduate-strict-joint-continuation-20261130/stainless316-corner-3-256.json": "5bbe6d5df348d36ec6a6a04eaa39e2064308f48fcc139a2d116f68779dbd9568",
+    "output/graduate-strict-joint-continuation-20261130/stainless316-corner-2-256.json": "02bcde3f6ff82f5db145a10e789a29ac159b4df171490d9664dc9d3158e3cc9f",
+    "output/graduate-strict-joint-continuation-20261130/stainless316-corner-9-256.json": "92bcc8db82cd32122a42cca5763cc7f4155f5123b8bdcf071784d5b57ab47141",
+    "output/graduate-strict-joint-continuation-20261130/stainless316-corner-8-256.json": "0392ab4c1f62f365b2ea1d16241ae01aabb77077ed219138178fd89f74f2415a",
+    "output/graduate-strict-joint-continuation-20261130/stainless316-baseline-128.json": "4b8d615e95fbcae85ae565cc32c65345dca2466b1e3b2e8ab00bfcf442567a10",
+    "output/graduate-strict-joint-continuation-20261130/stainless316-baseline-256.json": "403e94f93df046d089afbf2d2bb462e3f602264a50bc9926ee31e18c56b171f9",
+    "output/graduate-strict-joint-continuation-20261130/stainless316-corner-8-128.json": "b64fc52996b0086fc466877b0c101de7d6583a4c62bb7bba3f4d33081a71079c",
+    "output/graduate-strict-joint-continuation-20261130/stainless316-corner-9-128.json": "cb43b0f768dbb6ec14887d75eccd8affe0598176a7042f56fb76b0588bc1a6ce",
+    "output/graduate-strict-joint-20261130/campaign.json": "98d3836b7b94a956cde26285c4926499fc0d1c399ee4b882b731586b3d078b6f",
+    "output/graduate-strict-joint-20261130/checkpoint.json": "e24bdba47d191de8f17374766f45e0a6071cad0dced463d244032f814a1fb6be",
+    "output/graduate-strict-joint-20261130/copper-baseline-256.json": "cda848a21cd0bfe3ae7e5bbe1e5470bcfd24a7b2047307236c4e757867702c49",
+    "output/graduate-strict-joint-20261130/copper-baseline-128.json": "cbaf4a2ca9fa73a20b7108a28e2b1cd5b497153a84c34f5b515da2ab47c5aaca",
+    "output/graduate-strict-joint-20261130/copper-corner-2-256.json": "6328ba675f27c99d3859af5937c794cfcdb1f580ba3d0983ad365c2f447c2bcf",
+    "output/graduate-strict-joint-20261130/copper-corner-2-128.json": "9f109bd8b8b66af7f76998af03fd2ec4e37c28e791bdbc805b0ca4b310526b77",
+    "scientific/reactor-engineering/strict_joint.py": "0499953f812b83694ff98251409c1256984137483a6f7217b42b6fba444c740f",
+    "scientific/reactor-engineering/continue_strict_joint.py": "f7d9418b0f21e5bf82f9e2ecfa113494c020cf5b46c3bd7c742207f062945295",
+    "scientific/reactor-engineering/audit_strict_joint.py": "770a7694b214f4f5d8e787f3249f4d0caaac75787c8326f0a906a6ad3788c28a",
+    "scientific/reactor-engineering/prompt_maximum_bound.py": "379dc6d24e5ab0c0dcd222538aba1843faf1e37c8d371102700e65ce4ac59ea1",
+    "scientific/reactor-engineering/target_scales.py": "82a06f06963281fb79c86a29396833a3f47106874fdbe17ced8fc2929c5c71ac",
+    "docs/UNDERSTANDING-MASS-SPINNER-07.md": "5d33f339ca5c0a4c9724fb2398745bdbfa9e9fea2341f43fd30a8c29cd1371d8",
+    "docs/requirements/studies/MARATHON-ASSESSMENT.md": "42cd1ccb6105b28a159b0e29eb6b53e6637397c89a0d3f6becb1516954c89dd2",
+    "e2e/activation-data-learning.spec.ts": "e05f0e2805413e8362b5d6a1f13f5e484bad6979bb5968bffda10fafb6adb09b",
+    "src/marathon-course.ts": "ffa5072beb52082a5923dc2f17e5c136a7539c377735b039522abf0e21b9ef58",
+    "tests/marathon-course.test.ts": "eb578791178f1ae5471bdef743c5179be66452ec0bd628eed2fc52d2598f9e9f"
+  }
+}

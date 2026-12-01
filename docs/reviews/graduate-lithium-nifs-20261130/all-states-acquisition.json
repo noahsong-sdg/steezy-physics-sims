@@ -1,0 +1,28 @@
+{
+  "sourceURL": "https://dbshino.nifs.ac.jp/nifsdb/amdis_exc/top",
+  "recordCount": 95,
+  "rawManifestSHA256": "32b34ca271d3f5c98d9bf7379ce091f3c575db2f2d65882b398e790c30e0c35b",
+  "files": {
+    "acquire.py": "9cb6efe145b46252b60582d97b4903bedbbd1466a56de9404a5a9822552adf18",
+    "all-states.html": "42877709cf442c4c90fb4ba36874091a97d7a647c56d5f23185d911dfa312d6c",
+    "data.html": "7f0d71b27c730da80b5f490c3564d4b3475957ee4ccd1f91b2b7523ce89ff88b",
+    "groups.html": "eefd38db45f6f2c71809f80e5180da4052d0101f8a17684d97c763f1a8271541",
+    "inventory_nifs_all_states.py": "e5c57b3fe0f92b67c10592fd60d9bf7a969f07614645e00ff8f6701eefeca98b",
+    "inventory_nifs_excitation.py": "b5d3c89e686640cd7a819a2a132dc67acdc1a5a543a1631e5d141ffa7363f731",
+    "numeric.html": "69bc0f6dc8d2fc5ac31d3a6fc50aa13c2aca193d346974e00dd40344e85a6f92",
+    "record-inventory.json": "458e763cb0b4eea83b5ca58e223d67468cbf3704fa33ddd05f9434f9acdc688d",
+    "search.html": "41856b025724d2d38c296aaaa4546f68dd1cd0aaeb69d257bff99928b8791e61",
+    "strict-failure.log": "1bcae2cb9e1c16c9df13694c4e22dc8815f40f3ba9bc5a870f2abff4155005d8",
+    "test_inventory_nifs_all_states.py": "79b72aff3f24c2f51d3e62f58d4e72ecc5a7b115602c55b31f6b7f02d4c6943b",
+    "test_inventory_nifs_excitation.py": "8fbf40f8e33e719b3010fa28796bd3e3443b9ed7a097c97bc7157dbcfd6273d7"
+  },
+  "independentHTMLPointCount": 7377,
+  "independentNegativeColumnCounts": [
+    0,
+    2,
+    0,
+    0
+  ],
+  "completeSetAdmitted": false,
+  "appIntegrationAllowed": false
+}

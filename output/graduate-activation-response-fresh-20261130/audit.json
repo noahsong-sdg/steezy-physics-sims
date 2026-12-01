@@ -1,0 +1,297 @@
+{
+  "status": "NUMERICAL_PASS_PHYSICAL_LIMIT",
+  "qualified": false,
+  "appIntegrationAllowed": false,
+  "runs": [
+    {
+      "backing": "copper",
+      "depth": 16,
+      "seed": 606,
+      "mode": "windows",
+      "precisionPassed": true,
+      "maximumFluxRelativeSE": 0.013456045192093287,
+      "maximumReactionRelativeSE": 0.08763933320188175,
+      "responsePassed": true,
+      "maximumResponseRelativeDifference": 1.5867688248099773e-07,
+      "weightedMoments": [
+        1.0000000000000002,
+        0.0,
+        0.33333333333333354
+      ]
+    },
+    {
+      "backing": "copper",
+      "depth": 32,
+      "seed": 606,
+      "mode": "windows",
+      "precisionPassed": true,
+      "maximumFluxRelativeSE": 0.014182298593477322,
+      "maximumReactionRelativeSE": 0.08789621942108057,
+      "responsePassed": true,
+      "maximumResponseRelativeDifference": 1.5870790027768692e-07,
+      "weightedMoments": [
+        1.0000000000000002,
+        0.0,
+        0.33333333333333354
+      ]
+    },
+    {
+      "backing": "stainless316",
+      "depth": 16,
+      "seed": 505,
+      "mode": "windows",
+      "precisionPassed": true,
+      "maximumFluxRelativeSE": 0.01610836033122369,
+      "maximumReactionRelativeSE": 0.07920306315443341,
+      "responsePassed": true,
+      "maximumResponseRelativeDifference": 0.0006569298412205395,
+      "weightedMoments": [
+        1.0000000000000002,
+        0.0,
+        0.33333333333333354
+      ]
+    },
+    {
+      "backing": "stainless316",
+      "depth": 16,
+      "seed": 606,
+      "mode": "windows",
+      "precisionPassed": true,
+      "maximumFluxRelativeSE": 0.019692892051487724,
+      "maximumReactionRelativeSE": 0.047517947049968375,
+      "responsePassed": true,
+      "maximumResponseRelativeDifference": 0.0009601955802448674,
+      "weightedMoments": [
+        1.0000000000000002,
+        0.0,
+        0.33333333333333354
+      ]
+    },
+    {
+      "backing": "stainless316",
+      "depth": 32,
+      "seed": 505,
+      "mode": "windows",
+      "precisionPassed": true,
+      "maximumFluxRelativeSE": 0.020031375238874445,
+      "maximumReactionRelativeSE": 0.08790181348863807,
+      "responsePassed": true,
+      "maximumResponseRelativeDifference": 0.000826594775927402,
+      "weightedMoments": [
+        1.0000000000000002,
+        0.0,
+        0.33333333333333354
+      ]
+    },
+    {
+      "backing": "stainless316",
+      "depth": 32,
+      "seed": 606,
+      "mode": "windows",
+      "precisionPassed": true,
+      "maximumFluxRelativeSE": 0.024037588776316513,
+      "maximumReactionRelativeSE": 0.04822694772260288,
+      "responsePassed": true,
+      "maximumResponseRelativeDifference": 0.0011643463244899936,
+      "weightedMoments": [
+        1.0000000000000002,
+        0.0,
+        0.33333333333333354
+      ]
+    },
+    {
+      "backing": "copper",
+      "depth": 16,
+      "seed": 505,
+      "mode": "analogue",
+      "precisionPassed": false,
+      "maximumFluxRelativeSE": 0.509400098579597,
+      "maximumReactionRelativeSE": 0.6083754343459469,
+      "responsePassed": true,
+      "maximumResponseRelativeDifference": 1.589750253382055e-07,
+      "weightedMoments": null
+    },
+    {
+      "backing": "copper",
+      "depth": 16,
+      "seed": 606,
+      "mode": "analogue",
+      "precisionPassed": false,
+      "maximumFluxRelativeSE": 0.6508530301692831,
+      "maximumReactionRelativeSE": 0.6891858998741581,
+      "responsePassed": true,
+      "maximumResponseRelativeDifference": 1.5897114994066406e-07,
+      "weightedMoments": null
+    },
+    {
+      "backing": "stainless316",
+      "depth": 16,
+      "seed": 505,
+      "mode": "analogue",
+      "precisionPassed": false,
+      "maximumFluxRelativeSE": 0.5297381702246658,
+      "maximumReactionRelativeSE": 0.6229138037415191,
+      "responsePassed": true,
+      "maximumResponseRelativeDifference": 0.0007686288204958766,
+      "weightedMoments": null
+    },
+    {
+      "backing": "stainless316",
+      "depth": 16,
+      "seed": 606,
+      "mode": "analogue",
+      "precisionPassed": false,
+      "maximumFluxRelativeSE": 0.6577923239779426,
+      "maximumReactionRelativeSE": 0.6904562073555338,
+      "responsePassed": true,
+      "maximumResponseRelativeDifference": 0.0022750484076258706,
+      "weightedMoments": null
+    },
+    {
+      "backing": "copper",
+      "depth": 16,
+      "seed": 505,
+      "mode": "windows",
+      "precisionPassed": true,
+      "maximumFluxRelativeSE": 0.006798780607738633,
+      "maximumReactionRelativeSE": 0.0550000857198757,
+      "responsePassed": true,
+      "maximumResponseRelativeDifference": 1.5912350994140624e-07,
+      "weightedMoments": [
+        1.0000000000000002,
+        0.0,
+        0.33333333333333354
+      ]
+    },
+    {
+      "backing": "copper",
+      "depth": 32,
+      "seed": 505,
+      "mode": "windows",
+      "precisionPassed": true,
+      "maximumFluxRelativeSE": 0.009425429757837868,
+      "maximumReactionRelativeSE": 0.05586924944971065,
+      "responsePassed": true,
+      "maximumResponseRelativeDifference": 1.5912672389349423e-07,
+      "weightedMoments": [
+        1.0000000000000002,
+        0.0,
+        0.33333333333333354
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "backing": "copper",
+      "kind": "independent seeds",
+      "depth": 16,
+      "passed": true,
+      "failedCount": 0,
+      "maximumRelativeDifference": 0.11811226307085361
+    },
+    {
+      "backing": "copper",
+      "kind": "independent seeds",
+      "depth": 32,
+      "passed": true,
+      "failedCount": 0,
+      "maximumRelativeDifference": 0.12348694144562865
+    },
+    {
+      "backing": "copper",
+      "kind": "conservative depth mapping",
+      "seed": 505,
+      "passed": true,
+      "failedCount": 0,
+      "maximumRelativeDifference": 1.7737340145483089e-15
+    },
+    {
+      "backing": "copper",
+      "kind": "fresh analogue control",
+      "seed": 505,
+      "passed": true,
+      "failedCount": 0,
+      "maximumRelativeDifference": 0.5849196665472028
+    },
+    {
+      "backing": "copper",
+      "kind": "conservative depth mapping",
+      "seed": 606,
+      "passed": true,
+      "failedCount": 0,
+      "maximumRelativeDifference": 2.0208774821213143e-15
+    },
+    {
+      "backing": "copper",
+      "kind": "fresh analogue control",
+      "seed": 606,
+      "passed": true,
+      "failedCount": 0,
+      "maximumRelativeDifference": 0.7474405071968687
+    },
+    {
+      "backing": "stainless316",
+      "kind": "independent seeds",
+      "depth": 16,
+      "passed": true,
+      "failedCount": 0,
+      "maximumRelativeDifference": 0.14233683308682266
+    },
+    {
+      "backing": "stainless316",
+      "kind": "independent seeds",
+      "depth": 32,
+      "passed": true,
+      "failedCount": 0,
+      "maximumRelativeDifference": 0.1524664130724841
+    },
+    {
+      "backing": "stainless316",
+      "kind": "conservative depth mapping",
+      "seed": 505,
+      "passed": true,
+      "failedCount": 0,
+      "maximumRelativeDifference": 8.094829537004555e-16
+    },
+    {
+      "backing": "stainless316",
+      "kind": "fresh analogue control",
+      "seed": 505,
+      "passed": true,
+      "failedCount": 0,
+      "maximumRelativeDifference": 0.6022764264773525
+    },
+    {
+      "backing": "stainless316",
+      "kind": "conservative depth mapping",
+      "seed": 606,
+      "passed": true,
+      "failedCount": 0,
+      "maximumRelativeDifference": 1.2642130942388645e-15
+    },
+    {
+      "backing": "stainless316",
+      "kind": "fresh analogue control",
+      "seed": 606,
+      "passed": true,
+      "failedCount": 0,
+      "maximumRelativeDifference": 0.7514629811253566
+    }
+  ],
+  "sha256": {
+    "/Users/noahs/Developer/mass-spinner/output/graduate-activation-response-fresh-20261130/campaign.json": "fd4f016b388281063da027f4a117b5c4e6c47d665fc570534524f5fe55cc7bd7",
+    "/Users/noahs/Developer/mass-spinner/scientific/reactor-engineering/audit_activation_response_confirmation.py": "410e47ea192dbcfdb3b504b76ff3fd156a1418d9883a8ae16aa9adef751fbf98",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-activation-response-confirmation-20261130/copper-d16-s606-windows/result.json": "08a9fc9bf315ba2d64156360bb6085b8053b37301244ba2c646a77560fbf3a86",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-activation-response-confirmation-20261130/copper-d32-s606-windows/result.json": "19090484b97468ecb26d624ad6df948c00f644cbc06fe0df93cf6cf3bc1b53be",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-activation-response-confirmation-20261130/stainless316-d16-s505-windows/result.json": "16aa58bc844d1dd5fece56adc7f21ac0ab14b95737bfa0d2d5cf11085c77ab46",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-activation-response-confirmation-20261130/stainless316-d16-s606-windows/result.json": "b9434be98b8a54ff66bc494d6c8e2f945f9519482f59da1d5f66d48580c20e1f",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-activation-response-confirmation-20261130/stainless316-d32-s505-windows/result.json": "ece0f9e4b0c55649100996ef4d0bcd1c47fd457c2e034eeef45bc286d7e91b5c",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-activation-response-confirmation-20261130/stainless316-d32-s606-windows/result.json": "6c077ea016be46751dd33cf59b2966732d7264296ca39ee07ca763e829d91954",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-activation-response-confirmation-20261130/copper-d16-s505-analogue/result.json": "6072e45f58f6fad5d93d70105fc51f0e54cefa415695a2a23f2470e2265f36ab",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-activation-response-confirmation-20261130/copper-d16-s606-analogue/result.json": "e7c4e16d30975f6efa6bbc26e7babc21dffcd61ebf741091afe2a6c60d51f8e7",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-activation-response-confirmation-20261130/stainless316-d16-s505-analogue/result.json": "20007f7abd0df191f14d7c02198adb437937731ce20584358f2601ab238140e9",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-activation-response-confirmation-20261130/stainless316-d16-s606-analogue/result.json": "516c080f4f480e25b17d0e502590c208fba7394c15e293097bbe91c58f207838",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-activation-response-fresh-20261130/copper-d16-s505-windows/result.json": "0dc9d30c503758a1271cea1fe2561e32e4a278163f5cbb1b5f1a60c9ae049d51",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-activation-response-fresh-20261130/copper-d32-s505-windows/result.json": "045081b2bea94e44f2224a400d06bf810e509278af2fb226d7306141e39ac109"
+  }
+}

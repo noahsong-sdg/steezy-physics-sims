@@ -1,0 +1,72 @@
+SPARTA (27 Aug 2026)
+Running on 1 MPI task(s)
+Created orthogonal box = (0 0 -0.5) to (0.8 0.12 0.5)
+Created 1920 child grid cells
+  CPU time = 0.000226021 secs
+  create/ghost percent = 50.5274 49.4726
+Creating particles ...
+Created 122880 particles
+  CPU time = 0.0073061 secs
+Memory usage per proc in Mbytes:
+  particles (ave,min,max) = 12.5 12.5 12.5
+  grid      (ave,min,max) = 1.51379 1.51379 1.51379
+  surf      (ave,min,max) = 0 0 0
+  modify    (ave,min,max) = 0.102539 0.102539 0.102539
+  total     (ave,min,max) = 14.1163 14.1163 14.1163
+Step Np c_local[1] c_local[2] c_local[3] c_local[4] c_local[5] c_local[6] c_local[7] c_local[8] c_local[9] c_local[10] c_local[11] c_local[12] c_local[13] c_local[14] c_local[15]
+       0   122880 9946186648585948 3.4310024468828238e-05 6.8421580767042951e-05 29838559945757932 0.00010489184495410042 0.00020685437903105898 49730933242930048 0.0001735160855682765 0.00034300351583207587 69623306540101456 0.00024109172959993442 0.00047773693561446745 0 0 5120
+      40   104928 9726779124100568 3.262006484886398e-05 6.66998713617793e-05 28797642300080736 9.7231676846287166e-05 0.00019175615063149039 43160039426749832 0.00014532919217430027 0.0002538905765470905 42132935929195592 0.0001399686572103018 0.0002407828144481655 0 0 4566
+      80    81562 8009831604652280 2.6254677411506683e-05 3.882214161339749e-05 22100154767116860 7.1883260534129524e-05 0.00010723179824263633 30625696581190444 9.6821426470594706e-05 0.00014648181584413309 31523616209187860 9.7937360295001849e-05 0.0001690620467697058 1 1 4977
+     120    55016 5027864263140181 1.4781220626275205e-05 1.3952959334546482e-05 14717895594772818 4.4665738961105374e-05 4.656890097408871e-05 21211678404438040 6.2995615561711469e-05 7.7361781696141187e-05 24447804486807544 7.2793913441617517e-05 0.00011111283599751182 2 2 2797
+     160    37174 3297642210729913.5 8.7656570977917432e-06 5.8324851124278904e-06 9472458498694828 2.6247543895315153e-05 1.920328326475759e-05 14765597575010194 4.0475377950266435e-05 3.7777292533100453e-05 17491301676536750 4.9818775751688394e-05 5.8254191905841087e-05 6 10 2077
+Loop time of 0.340087 on 1 procs for 160 steps with 37174 particles
+Performance: 470.468 timesteps/s, 17.489 Mparticle-step/s
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Move    | 0.25779    | 0.25779    | 0.25779    |   0.0 | 75.80
+Coll    | 0.033297   | 0.033297   | 0.033297   |   0.0 |  9.79
+Sort    | 0.014591   | 0.014591   | 0.014591   |   0.0 |  4.29
+Comm    | 0.029814   | 0.029814   | 0.029814   |   0.0 |  8.77
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0.004585   | 0.004585   | 0.004585   |   0.0 |  1.35
+MPI Sync| 3.0994e-06 | 3.0994e-06 | 3.0994e-06 |   0.0 |  0.00
+Other   |            | 7.868e-06  |            |       |  0.00
+
+Particle moves    = 12898486 (12.9M)
+Cells touched     = 14996224 (15M)
+Particle comms    = 0 (0K)
+Boundary collides = 0 (0K)
+Boundary exits    = 50455 (50.5K)
+SurfColl checks   = 0 (0K)
+SurfColl occurs   = 0 (0K)
+Surf reactions    = 0 (0K)
+Collide attempts  = 47953 (48K)
+Collide occurs    = 35857 (35.9K)
+Gas reactions     = 0 (0K)
+Particles stuck   = 0
+Axisymm bad moves = 0
+
+Particle-moves/CPUsec/proc: 3.7927e+07
+Particle-moves/step: 80615.5
+Cell-touches/particle/step: 1.16263
+Particle comm iterations/step: 1
+Particle fraction communicated: 0
+Particle fraction colliding with boundary: 0
+Particle fraction exiting boundary: 0.0039117
+Surface-checks/particle/step: 0
+Surface-collisions/particle/step: 0
+Surface-reactions/particle/step: 0
+Collision-attempts/particle/step: 0.00371772
+Collisions/particle/step: 0.00277994
+Gas-reactions/particle/step: 0
+
+Particles: 37174 ave 37174 max 37174 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Cells:     1920 ave 1920 max 1920 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+GhostCell: 0 ave 0 max 0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+EmptyCell: 0 ave 0 max 0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0

@@ -1,0 +1,17 @@
+{
+  "status": "RUN_COMPLETE",
+  "sha256": {
+    "scientific/continuous-extraction/run_current_refinement.py": "f1519ab6e17dee7b7f1cc82cdbf53b897423972e4c3f8e04839697ca59a48cfe",
+    "docs/requirements/studies/S-01-CURRENT-REFINEMENT.md": "2f5e2d77197f2d0a138c3cb1cf9c9f170a94dc07786b09465b8d2b1297537cd0",
+    "output/graduate-current-drive-20261130/current-refinement": "3c245b854d2988ead4a0b45a5c8629226f3c853cfaced75fa069e1f4bdd2af90",
+    "scientific/continuous-extraction/current_refinement.rs": "3c1a5a09c001049b406dbbeaffa8f9fe06fa5ee3b3dbd0e29a2f90548d1827bb",
+    "scientific/continuous-extraction/losses.rs": "c37875251ddd6fd329a1d1ca47393239c060c9a7c1e5e67399bfa8106c72d352",
+    "scientific/continuous-extraction/coupled.rs": "f4bc86aff154f7efc302d071afb5ecda816e799f4d1599a882cd091f50d0b16e",
+    "scientific/continuous-extraction/reference.rs": "d9d39b018e60800e078b8aa8db32b88bc51c55ff8e52f7856bbcc0caa83917d0",
+    "scientific/continuous-extraction/outlet_regions.rs": "ae20b0a3506bb08a77fa528f2ceae1ef9027324dab527204d497a3a91a709ecf",
+    "output/graduate-current-drive-20261130/refinement.csv": "2dc9965878beb5f5dab48eda3d5548a815e9397b9ff350cbb819800f98f8a181"
+  },
+  "returncode": 0,
+  "elapsed_s": 41.323179916944355,
+  "child_peak_rss_platform_units": 1867776
+}

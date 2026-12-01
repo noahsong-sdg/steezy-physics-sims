@@ -42,6 +42,13 @@
     "scripts/worker-identity-plugin.mjs",
     "vite.config.mjs",
     "scripts/qualify-gltf.ts",
-    "scripts/study-playback-performance.ts"
+    "scripts/study-playback-performance.ts",
+    "scripts/study-drive-closure.ts",
+    "scripts/study-drive-resolution.ts",
+    "scripts/export-engineering-run.ts",
+    "tests/engineering-export.test.ts",
+    "scripts/reference-target-deposition.ts",
+    "scripts/references/deposition.ts",
+    "tests/deposition-reference.test.ts"
   ]
 }

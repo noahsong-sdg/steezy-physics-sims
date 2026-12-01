@@ -180,14 +180,14 @@ test('Docs opens an attached walkthrough while preserving the running simulator'
 test('Marathon reference geometry discloses paper dimensions and unknown hardware size',async({page},info)=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  await page.goto('/?level=2');
- await page.getByRole('button',{name:'Reactor',exact:true}).click();
- await expect(page.locator('#show-reactor')).toHaveAttribute('aria-pressed','true');
+ await page.getByRole('combobox',{name:'Select a machine',exact:true}).selectOption('source');
+ await expect(page.getByRole('combobox',{name:'Select a machine',exact:true})).toHaveValue('source');
  await expect(page.locator('#fusion-apparatus canvas')).toBeVisible();
- await page.locator('#marathon-apparatus').selectOption('blanket');
+ await page.getByRole('combobox',{name:'Select a machine',exact:true}).selectOption('blanket');
  await expect(page.locator('#blanket-render canvas')).toBeVisible();
  const blanket=page.locator('#blanket-render');
  await expect(blanket.locator('.apparatus-scale')).toHaveCount(0);
- await expect(blanket.locator('.apparatus-scale-note')).toHaveText('Power reference · R 4.2 m · a 1.2 m · assumed outer hardware');
+ await expect(blanket.locator('.apparatus-scale-note')).toHaveText('Power reference · R 4.2 m · a 1.2 m · assumed outer hardware Reference hardware and illustrative particle flight.');
  await blanket.getByLabel('Geometry and material fidelity',{exact:true}).click();
  await expect(blanket.locator('.apparatus-provenance')).toContainText('not built Marathon hardware');
  await dimensionLabelsDoNotOverlap(page,'#blanket-render');
@@ -201,11 +201,11 @@ test('Marathon reference geometry discloses paper dimensions and unknown hardwar
  await page.getByRole('button',{name:'Close Examine',exact:true}).click();
  await assemblyControlsDoNotOverlap(page,'#blanket-render');
  await blanket.getByRole('button',{name:'Assemble',exact:true}).click();
- await page.locator('#marathon-apparatus').selectOption('source');
+ await page.getByRole('combobox',{name:'Select a machine',exact:true}).selectOption('source');
  const beam=page.locator('#fusion-apparatus');
  await expect(beam.locator('canvas')).toBeVisible();
  await expect(beam.locator('.apparatus-scale')).toHaveCount(0);
- await expect(beam.locator('.apparatus-scale-note')).toHaveText('Assumed dimensions · not published');
+ await expect(beam.locator('.apparatus-scale-note')).toHaveText('Assumed dimensions · not published Hardware shape and particle flight are illustrative. Calculated fields use the selected target state.');
  await beam.getByLabel('Geometry and material fidelity',{exact:true}).click();
  await expect(beam.locator('.apparatus-provenance')).toContainText('does not publish beamline or target hardware dimensions');
  await dimensionLabelsDoNotOverlap(page,'#fusion-apparatus');
@@ -220,7 +220,7 @@ test('Marathon reference geometry discloses paper dimensions and unknown hardwar
 
 test('reactor internals respond to source controls and distinguish normalized power reference',async({page},info)=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
- await page.goto('/?level=2');await page.getByRole('button',{name:'Reactor',exact:true}).click();
+ await page.goto('/?level=2');await page.getByRole('combobox',{name:'Select a machine',exact:true}).selectOption('source');
  const processes=page.locator('#fusion-apparatus .reactor-processes');
  await expect(processes).toHaveAttribute('data-basis','initial source');
  const initial=Number(await processes.getAttribute('data-beam-count'));expect(initial).toBeGreaterThan(0);
@@ -252,7 +252,7 @@ test('reactor internals respond to source controls and distinguish normalized po
  const heatWidth=await processes.locator('.reactor-heat svg').evaluate(node=>node.getBoundingClientRect().width);expect(heatWidth).toBeGreaterThanOrEqual(240);
  await processes.locator('summary').click();
  await info.attach('beam-live-processes',{body:await page.screenshot(),contentType:'image/png'});
- await page.locator('#marathon-apparatus').selectOption('blanket');
+ await page.getByRole('combobox',{name:'Select a machine',exact:true}).selectOption('blanket');
  const reference=page.locator('#blanket-render .reactor-processes');await expect(reference).toHaveAttribute('data-basis','power-reference');
  await reference.locator('summary').click();await expect(reference).toContainText('does not calculate plasma motion, neutron transport or heat flow');await expect(reference).toHaveAttribute('data-beam-count','0');
  await expect(reference.getByLabel('Show beam',{exact:true})).toBeHidden();

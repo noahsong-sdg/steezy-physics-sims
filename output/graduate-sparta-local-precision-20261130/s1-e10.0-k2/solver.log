@@ -1,0 +1,112 @@
+SPARTA (27 Aug 2026)
+Running on 1 MPI task(s)
+seed 2
+units si
+dimension 2
+global gridcut 0.0
+boundary o ao p
+create_box 0 0.8 0 0.12 -0.5 0.5
+Created orthogonal box = (0 0 -0.5) to (0.8 0.12 0.5)
+create_grid 80 24 1
+Created 1920 child grid cells
+  CPU time = 0.00020504 secs
+  create/ghost percent = 51.1628 48.8372
+global weight cell radius/only
+global nrho 4.39717991676964209e+19 fnum 2.15846064422438844e+14
+species ../li.species Li
+mixture gas Li vstream 0 0 0 temp 500.0
+create_particles gas n 122880
+Created 122880 particles
+  CPU time = 0.00741696 secs
+collide vss gas ../li-a1.0.vss
+collide_modify scheme mcf partners random
+compute props grid all gas n nrho usq vsq wsq
+compute geometry property/grid all vol
+variable mask0 grid "((cylo+cyhi)/2>=0.00000000000000000e+00)&&((cylo+cyhi)/2<2.99999999999999989e-02)"
+variable number0 grid c_props[2]*c_geometry*v_mask0
+variable axial0 grid 5.81188673309999972e-27*c_props[2]*c_props[3]*c_geometry*v_mask0
+variable transverse0 grid 5.81188673309999972e-27*c_props[2]*(c_props[4]+c_props[5])*c_geometry*v_mask0
+variable mask1 grid "((cylo+cyhi)/2>=2.99999999999999989e-02)&&((cylo+cyhi)/2<5.99999999999999978e-02)"
+variable number1 grid c_props[2]*c_geometry*v_mask1
+variable axial1 grid 5.81188673309999972e-27*c_props[2]*c_props[3]*c_geometry*v_mask1
+variable transverse1 grid 5.81188673309999972e-27*c_props[2]*(c_props[4]+c_props[5])*c_geometry*v_mask1
+variable mask2 grid "((cylo+cyhi)/2>=5.99999999999999978e-02)&&((cylo+cyhi)/2<8.99999999999999967e-02)"
+variable number2 grid c_props[2]*c_geometry*v_mask2
+variable axial2 grid 5.81188673309999972e-27*c_props[2]*c_props[3]*c_geometry*v_mask2
+variable transverse2 grid 5.81188673309999972e-27*c_props[2]*(c_props[4]+c_props[5])*c_geometry*v_mask2
+variable mask3 grid "((cylo+cyhi)/2>=8.99999999999999967e-02)&&((cylo+cyhi)/2<1.19999999999999996e-01)"
+variable number3 grid c_props[2]*c_geometry*v_mask3
+variable axial3 grid 5.81188673309999972e-27*c_props[2]*c_props[3]*c_geometry*v_mask3
+variable transverse3 grid 5.81188673309999972e-27*c_props[2]*(c_props[4]+c_props[5])*c_geometry*v_mask3
+variable empty grid c_props[1]==0
+variable low grid c_props[1]<2
+variable axis grid c_props[1]*(cylo==0)
+compute local reduce sum v_number0 v_axial0 v_transverse0 v_number1 v_axial1 v_transverse1 v_number2 v_axial2 v_transverse2 v_number3 v_axial3 v_transverse3 v_empty v_low v_axis
+stats 80
+stats_style step np c_local[1] c_local[2] c_local[3] c_local[4] c_local[5] c_local[6] c_local[7] c_local[8] c_local[9] c_local[10] c_local[11] c_local[12] c_local[13] c_local[14] c_local[15]
+stats_modify format float %.17g
+timestep 4.86606821683110681e-07
+run 320
+Memory usage per proc in Mbytes:
+  particles (ave,min,max) = 12.5 12.5 12.5
+  grid      (ave,min,max) = 1.51379 1.51379 1.51379
+  surf      (ave,min,max) = 0 0 0
+  modify    (ave,min,max) = 0.102539 0.102539 0.102539
+  total     (ave,min,max) = 14.1163 14.1163 14.1163
+Step Np c_local[1] c_local[2] c_local[3] c_local[4] c_local[5] c_local[6] c_local[7] c_local[8] c_local[9] c_local[10] c_local[11] c_local[12] c_local[13] c_local[14] c_local[15]
+       0   122880 99461866485859520 0.00034350346838747691 0.00069294439250601144 2.9838559945757907e+17 0.0010371388037486366 0.0020654421556197955 4.9730933242929619e+17 0.0017249140968014069 0.0034551357077643669 6.9623306540101402e+17 0.0024218929478282011 0.004850311778052176 0 0 5120
+      80   104855 96741126843814960 0.00033379226304471293 0.0006685345541226084 2.8506843689787603e+17 0.00096684899576648269 0.0019217848240850274 4.3216752980176819e+17 0.0014072598616999576 0.002608342603697984 4.1903437601198438e+17 0.001314735896546062 0.0024476233973569029 0 0 5047
+     160    81200 81155422147031712 0.0002539008766466775 0.0004521845743146553 2.250885929010073e+17 0.00068104401079637584 0.0011903228605313042 3.0367328842076832e+17 0.00084425890770067403 0.0015575683130119287 3.0234745397005338e+17 0.00080480204722628188 0.0017123729835890737 0 0 4384
+     240    55687 53737036198610400 0.00013614514031959419 0.00019713911785884832 1.5006535744421734e+17 0.00037706246859690754 0.000586992615710952 2.1488716828124227e+17 0.0005128040387369962 0.00092085338696566016 2.2847359880631245e+17 0.00052407764307452003 0.001160327877550804 0 0 2668
+     320    37212 33703823344402780 7.0411168444170464e-05 8.2935819561275701e-05 96993127124028176 0.00020074907342199815 0.00026418165377479607 1.4571767809158838e+17 0.00029449605585400664 0.00047949647279952256 1.729434214275127e+17 0.000330336805248653 0.00071144699143307552 0 0 1849
+Loop time of 0.649119 on 1 procs for 320 steps with 37212 particles
+Performance: 492.976 timesteps/s, 18.345 Mparticle-step/s
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Move    | 0.47425    | 0.47425    | 0.47425    |   0.0 | 73.06
+Coll    | 0.095831   | 0.095831   | 0.095831   |   0.0 | 14.76
+Sort    | 0.030195   | 0.030195   | 0.030195   |   0.0 |  4.65
+Comm    | 0.044002   | 0.044002   | 0.044002   |   0.0 |  6.78
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0.0048089  | 0.0048089  | 0.0048089  |   0.0 |  0.74
+MPI Sync| 1.7405e-05 | 1.7405e-05 | 1.7405e-05 |   0.0 |  0.00
+Other   |            | 1.264e-05  |            |       |  0.00
+
+Particle moves    = 25785047 (25.8M)
+Cells touched     = 27918114 (27.9M)
+Particle comms    = 0 (0K)
+Boundary collides = 0 (0K)
+Boundary exits    = 50817 (50.8K)
+SurfColl checks   = 0 (0K)
+SurfColl occurs   = 0 (0K)
+Surf reactions    = 0 (0K)
+Collide attempts  = 478292 (0.478M)
+Collide occurs    = 364555 (0.365M)
+Reactions         = 0 (0K)
+Particles stuck   = 0
+Axisymm bad moves = 0
+
+Particle-moves/CPUsec/proc: 3.97231e+07
+Particle-moves/step: 80578.3
+Cell-touches/particle/step: 1.08272
+Particle comm iterations/step: 1
+Particle fraction communicated: 0
+Particle fraction colliding with boundary: 0
+Particle fraction exiting boundary: 0.00197079
+Surface-checks/particle/step: 0
+Surface-collisions/particle/step: 0
+Surf-reactions/particle/step: 0
+Collision-attempts/particle/step: 0.0185492
+Collisions/particle/step: 0.0141382
+Reactions/particle/step: 0
+
+Particles: 37212 ave 37212 max 37212 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Cells:      1920 ave 1920 max 1920 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+GhostCell: 0 ave 0 max 0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+EmptyCell: 0 ave 0 max 0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0

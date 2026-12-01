@@ -1,0 +1,1 @@
+{"status":"failed-before-transport","reason":"The native Python API requires targets=None, rather than an empty list."}

@@ -1,0 +1,1164 @@
+{
+  "status": "passed",
+  "qualified": false,
+  "appIntegrationAllowed": false,
+  "exactActiveTallySums": 300,
+  "segmentCount": 1770,
+  "matchedDetectorSegments": [
+    {
+      "ray": 1366,
+      "active": true,
+      "cellIndex": 303,
+      "materialIndex": 6,
+      "distanceCm": 0.21708607489502116,
+      "incomingFlux": 0.00016583508113399148,
+      "flatSource": 2.021784295536122e-09,
+      "externalSource": 0.0,
+      "externalSourcePresent": 0,
+      "outgoingFlux": 0.0001652805513003841,
+      "fluxIncrease": -5.545298336073756e-07,
+      "delta": 5.545312546928471e-07,
+      "positionCm": [
+        -0.02219731121605079,
+        72.10000000921293,
+        0.2791587647570259
+      ],
+      "direction": [
+        -0.2460627539423601,
+        0.9212934623782446,
+        -0.30111704917092863
+      ],
+      "isFlat": true
+    },
+    {
+      "ray": 3255,
+      "active": true,
+      "cellIndex": 303,
+      "materialIndex": 6,
+      "distanceCm": 0.24491162886299234,
+      "incomingFlux": 0.00013571248564403504,
+      "flatSource": 5.075285192113199e-10,
+      "externalSource": 0.0,
+      "externalSourcePresent": 0,
+      "outgoingFlux": 0.00013520062202587724,
+      "fluxIncrease": -5.11863618157804e-07,
+      "delta": 5.118671992931922e-07,
+      "positionCm": [
+        0.48671834522281754,
+        72.1000000081662,
+        -0.6270040020410075
+      ],
+      "direction": [
+        -0.5322871232820098,
+        0.8166210179405772,
+        0.2231603267739546
+      ],
+      "isFlat": true
+    },
+    {
+      "ray": 3871,
+      "active": true,
+      "cellIndex": 303,
+      "materialIndex": 6,
+      "distanceCm": 0.07148709936070594,
+      "incomingFlux": 2.9348624593694694e-05,
+      "flatSource": 5.075285192113199e-10,
+      "externalSource": 0.0,
+      "externalSourcePresent": 0,
+      "outgoingFlux": 2.9316272048163228e-05,
+      "fluxIncrease": -3.23525455314666e-08,
+      "delta": 3.235329515405283e-08,
+      "positionCm": [
+        0.5345472886642977,
+        72.14011946237305,
+        0.7240574456387248
+      ],
+      "direction": [
+        -0.8006618002705675,
+        -0.5612125421189188,
+        -0.20971686664623468
+      ],
+      "isFlat": true
+    },
+    {
+      "ray": 4442,
+      "active": true,
+      "cellIndex": 303,
+      "materialIndex": 6,
+      "distanceCm": 0.9403027447589796,
+      "incomingFlux": 2.059652251773514e-05,
+      "flatSource": 5.075285192113199e-10,
+      "externalSource": 0.0,
+      "externalSourcePresent": 0,
+      "outgoingFlux": 2.029986535490025e-05,
+      "fluxIncrease": -2.966571628348902e-07,
+      "delta": 2.96656821774377e-07,
+      "positionCm": [
+        0.3387918141559844,
+        72.29999999787302,
+        0.18925410976026039
+      ],
+      "direction": [
+        -0.3263469014425263,
+        -0.2126974496892682,
+        -0.9210089547960667
+      ],
+      "isFlat": true
+    }
+  ],
+  "raySummary": [
+    {
+      "ray": 1366,
+      "segmentCount": 504,
+      "firstIncomingFlux": 1.4147459296509624e-05,
+      "largestIncreases": [
+        {
+          "ray": 1366,
+          "active": true,
+          "cellIndex": 282,
+          "materialIndex": 0,
+          "distanceCm": 2.574882282226984,
+          "incomingFlux": 0.00014750419359188527,
+          "flatSource": 0.0006174029549583793,
+          "externalSource": 0.0,
+          "externalSourcePresent": 0,
+          "outgoingFlux": 0.00036508101038634777,
+          "fluxIncrease": 0.0002175768167944625,
+          "delta": -0.00021757680224254727,
+          "positionCm": [
+            2.3308128324097996,
+            63.29000000921293,
+            3.1586334506489497
+          ],
+          "direction": [
+            -0.2460627539423601,
+            0.9212934623782446,
+            -0.30111704917092863
+          ],
+          "isFlat": true
+        },
+        {
+          "ray": 1366,
+          "active": true,
+          "cellIndex": 270,
+          "materialIndex": 4,
+          "distanceCm": 2.235986757418648,
+          "incomingFlux": 7.332302942586466e-08,
+          "flatSource": 0.0006407693726941943,
+          "externalSource": 0.0,
+          "externalSourcePresent": 0,
+          "outgoingFlux": 0.00014750419359188527,
+          "fluxIncrease": 0.0001474308705624594,
+          "delta": -0.00014743086649104953,
+          "positionCm": [
+            2.881005896640136,
+            61.23000000921293,
+            3.8319271910504678
+          ],
+          "direction": [
+            -0.2460627539423601,
+            0.9212934623782446,
+            -0.30111704917092863
+          ],
+          "isFlat": true
+        },
+        {
+          "ray": 1366,
+          "active": true,
+          "cellIndex": 114,
+          "materialIndex": 0,
+          "distanceCm": 4.496094222047854,
+          "incomingFlux": 2.0399369532242417e-05,
+          "flatSource": 8.396524208365008e-05,
+          "externalSource": 0.0,
+          "externalSourcePresent": 0,
+          "outgoingFlux": 6.250268779695034e-05,
+          "fluxIncrease": 4.210331826470792e-05,
+          "delta": -4.210332190268673e-05,
+          "positionCm": [
+            17.55193066274321,
+            6.300000009212934,
+            21.785337463019083
+          ],
+          "direction": [
+            -0.2460627539423601,
+            0.9212934623782446,
+            -0.30111704917092863
+          ],
+          "isFlat": true
+        },
+        {
+          "ray": 1366,
+          "active": true,
+          "cellIndex": 103,
+          "materialIndex": 2,
+          "distanceCm": 1.0243834508782732,
+          "incomingFlux": 9.873590300912838e-08,
+          "flatSource": 7.933368033263832e-05,
+          "externalSource": 0.0,
+          "externalSourcePresent": 0,
+          "outgoingFlux": 1.923491436173208e-05,
+          "fluxIncrease": 1.9136178458722952e-05,
+          "delta": -1.9136177797918208e-05,
+          "positionCm": [
+            17.819014674505507,
+            5.300000009212935,
+            22.112179084573217
+          ],
+          "direction": [
+            -0.2460627539423601,
+            0.9212934623782446,
+            -0.30111704917092863
+          ],
+          "isFlat": true
+        },
+        {
+          "ray": 1366,
+          "active": true,
+          "cellIndex": 105,
+          "materialIndex": 2,
+          "distanceCm": 1.0854304544750701,
+          "incomingFlux": 5.5402983889507595e-06,
+          "flatSource": 3.239695797674358e-05,
+          "externalSource": 0.0,
+          "externalSourcePresent": 0,
+          "outgoingFlux": 1.2359321772237308e-05,
+          "fluxIncrease": 6.819023383286549e-06,
+          "delta": -6.819023383286549e-06,
+          "positionCm": [
+            28.448958342645,
+            6.299999990787065,
+            35.120475622427776
+          ],
+          "direction": [
+            -0.2460627539423601,
+            -0.9212934623782446,
+            -0.30111704917092863
+          ],
+          "isFlat": true
+        }
+      ],
+      "detectorSegmentIndex": 158,
+      "lastZeroIncomingIndex": 112,
+      "largestUpstreamIncreases": [
+        {
+          "ray": 1366,
+          "active": true,
+          "cellIndex": 282,
+          "materialIndex": 0,
+          "distanceCm": 2.574882282226984,
+          "incomingFlux": 0.00014750419359188527,
+          "flatSource": 0.0006174029549583793,
+          "externalSource": 0.0,
+          "externalSourcePresent": 0,
+          "outgoingFlux": 0.00036508101038634777,
+          "fluxIncrease": 0.0002175768167944625,
+          "delta": -0.00021757680224254727,
+          "positionCm": [
+            2.3308128324097996,
+            63.29000000921293,
+            3.1586334506489497
+          ],
+          "direction": [
+            -0.2460627539423601,
+            0.9212934623782446,
+            -0.30111704917092863
+          ],
+          "isFlat": true
+        },
+        {
+          "ray": 1366,
+          "active": true,
+          "cellIndex": 270,
+          "materialIndex": 4,
+          "distanceCm": 2.235986757418648,
+          "incomingFlux": 7.332302942586466e-08,
+          "flatSource": 0.0006407693726941943,
+          "externalSource": 0.0,
+          "externalSourcePresent": 0,
+          "outgoingFlux": 0.00014750419359188527,
+          "fluxIncrease": 0.0001474308705624594,
+          "delta": -0.00014743086649104953,
+          "positionCm": [
+            2.881005896640136,
+            61.23000000921293,
+            3.8319271910504678
+          ],
+          "direction": [
+            -0.2460627539423601,
+            0.9212934623782446,
+            -0.30111704917092863
+          ],
+          "isFlat": true
+        },
+        {
+          "ray": 1366,
+          "active": true,
+          "cellIndex": 114,
+          "materialIndex": 0,
+          "distanceCm": 4.496094222047854,
+          "incomingFlux": 2.0399369532242417e-05,
+          "flatSource": 8.396524208365008e-05,
+          "externalSource": 0.0,
+          "externalSourcePresent": 0,
+          "outgoingFlux": 6.250268779695034e-05,
+          "fluxIncrease": 4.210331826470792e-05,
+          "delta": -4.210332190268673e-05,
+          "positionCm": [
+            17.55193066274321,
+            6.300000009212934,
+            21.785337463019083
+          ],
+          "direction": [
+            -0.2460627539423601,
+            0.9212934623782446,
+            -0.30111704917092863
+          ],
+          "isFlat": true
+        },
+        {
+          "ray": 1366,
+          "active": true,
+          "cellIndex": 103,
+          "materialIndex": 2,
+          "distanceCm": 1.0243834508782732,
+          "incomingFlux": 9.873590300912838e-08,
+          "flatSource": 7.933368033263832e-05,
+          "externalSource": 0.0,
+          "externalSourcePresent": 0,
+          "outgoingFlux": 1.923491436173208e-05,
+          "fluxIncrease": 1.9136178458722952e-05,
+          "delta": -1.9136177797918208e-05,
+          "positionCm": [
+            17.819014674505507,
+            5.300000009212935,
+            22.112179084573217
+          ],
+          "direction": [
+            -0.2460627539423601,
+            0.9212934623782446,
+            -0.30111704917092863
+          ],
+          "isFlat": true
+        },
+        {
+          "ray": 1366,
+          "active": true,
+          "cellIndex": 102,
+          "materialIndex": 2,
+          "distanceCm": 0.061046983596799005,
+          "incomingFlux": 1.923491436173208e-05,
+          "flatSource": 9.050564403878525e-05,
+          "externalSource": 0.0,
+          "externalSourcePresent": 0,
+          "outgoingFlux": 2.0399369532242417e-05,
+          "fluxIncrease": 1.1644551705103368e-06,
+          "delta": -1.1644556252576876e-06,
+          "positionCm": [
+            17.566952056568166,
+            6.243757803901422,
+            21.803719756602877
+          ],
+          "direction": [
+            -0.2460627539423601,
+            0.9212934623782446,
+            -0.30111704917092863
+          ],
+          "isFlat": true
+        }
+      ]
+    },
+    {
+      "ray": 3255,
+      "segmentCount": 477,
+      "firstIncomingFlux": 1.9201316925343548e-10,
+      "largestIncreases": [
+        {
+          "ray": 3255,
+          "active": true,
+          "cellIndex": 111,
+          "materialIndex": 0,
+          "distanceCm": 5.072392362006813,
+          "incomingFlux": 0.00028400198789313436,
+          "flatSource": 0.0009129552636295557,
+          "externalSource": 0.0,
+          "externalSourcePresent": 0,
+          "outgoingFlux": 0.0007281840080395341,
+          "fluxIncrease": 0.00044418202014639974,
+          "delta": -0.00044418202014639974,
+          "positionCm": [
+            5.336120643037907,
+            6.30000000816621,
+            -9.850894531643847
+          ],
+          "direction": [
+            -0.5322871232820098,
+            0.8166210179405772,
+            -0.2231603267739546
+          ],
+          "isFlat": true
+        },
+        {
+          "ray": 3255,
+          "active": true,
+          "cellIndex": 99,
+          "materialIndex": 2,
+          "distanceCm": 1.224558224314948,
+          "incomingFlux": 1.374152816424612e-06,
+          "flatSource": 0.0010057517793029547,
+          "externalSource": 0.0,
+          "externalSourcePresent": 0,
+          "outgoingFlux": 0.00028400198789313436,
+          "fluxIncrease": 0.00028262783507670974,
+          "delta": -0.0002826278214342892,
+          "positionCm": [
+            5.987937228195579,
+            5.300000008166211,
+            -9.577621713688783
+          ],
+          "direction": [
+            -0.5322871232820098,
+            0.8166210179405772,
+            -0.2231603267739546
+          ],
+          "isFlat": true
+        },
+        {
+          "ray": 3255,
+          "active": true,
+          "cellIndex": 102,
+          "materialIndex": 2,
+          "distanceCm": 1.2245582243149489,
+          "incomingFlux": 0.000292739161523059,
+          "flatSource": 0.0008974954835139215,
+          "externalSource": 0.0,
+          "externalSourcePresent": 0,
+          "outgoingFlux": 0.0004629151662811637,
+          "fluxIncrease": 0.00017017600475810468,
+          "delta": -0.00017017599020618945,
+          "positionCm": [
+            -19.05062433415034,
+            6.29999999183379,
+            -16.323613693692923
+          ],
+          "direction": [
+            0.5322871232820098,
+            -0.8166210179405772,
+            -0.2231603267739546
+          ],
+          "isFlat": true
+        },
+        {
+          "ray": 3255,
+          "active": true,
+          "cellIndex": 114,
+          "materialIndex": 0,
+          "distanceCm": 5.0723923620068145,
+          "incomingFlux": 0.00013893187860958278,
+          "flatSource": 0.0003567200619727373,
+          "externalSource": 0.0,
+          "externalSourcePresent": 0,
+          "outgoingFlux": 0.000292739161523059,
+          "fluxIncrease": 0.00015380728291347623,
+          "delta": -0.00015380728291347623,
+          "positionCm": [
+            -21.750593483326327,
+            10.442222222222222,
+            -15.191656952198569
+          ],
+          "direction": [
+            0.5322871232820098,
+            -0.8166210179405772,
+            -0.2231603267739546
+          ],
+          "isFlat": true
+        },
+        {
+          "ray": 3255,
+          "active": true,
+          "cellIndex": 282,
+          "materialIndex": 0,
+          "distanceCm": 2.7892715464951547,
+          "incomingFlux": 6.011455843690783e-05,
+          "flatSource": 0.00031357299303635955,
+          "externalSource": 0.0,
+          "externalSourcePresent": 0,
+          "outgoingFlux": 0.00018434021330904216,
+          "fluxIncrease": 0.00012422565487213433,
+          "delta": -0.00012422565487213433,
+          "positionCm": [
+            4.682968677660744,
+            65.66222222222223,
+            -2.386273678974432
+          ],
+          "direction": [
+            -0.5322871232820098,
+            0.8166210179405772,
+            0.2231603267739546
+          ],
+          "isFlat": true
+        }
+      ],
+      "detectorSegmentIndex": 269,
+      "lastZeroIncomingIndex": 217,
+      "largestUpstreamIncreases": [
+        {
+          "ray": 3255,
+          "active": true,
+          "cellIndex": 282,
+          "materialIndex": 0,
+          "distanceCm": 2.7892715464951547,
+          "incomingFlux": 6.011455843690783e-05,
+          "flatSource": 0.00031357299303635955,
+          "externalSource": 0.0,
+          "externalSourcePresent": 0,
+          "outgoingFlux": 0.00018434021330904216,
+          "fluxIncrease": 0.00012422565487213433,
+          "delta": -0.00012422565487213433,
+          "positionCm": [
+            4.682968677660744,
+            65.66222222222223,
+            -2.386273678974432
+          ],
+          "direction": [
+            -0.5322871232820098,
+            0.8166210179405772,
+            0.2231603267739546
+          ],
+          "isFlat": true
+        },
+        {
+          "ray": 3255,
+          "active": true,
+          "cellIndex": 282,
+          "materialIndex": 0,
+          "distanceCm": 0.4240377602832476,
+          "incomingFlux": 2.314155445048982e-08,
+          "flatSource": 0.0006174029549583793,
+          "externalSource": 0.0,
+          "externalSourcePresent": 0,
+          "outgoingFlux": 6.011455843690783e-05,
+          "fluxIncrease": 6.009141688245734e-05,
+          "delta": -6.009141725371592e-05,
+          "positionCm": [
+            4.90867851724486,
+            65.31594407477448,
+            -2.4809020841237373
+          ],
+          "direction": [
+            -0.5322871232820098,
+            0.8166210179405772,
+            0.2231603267739546
+          ],
+          "isFlat": true
+        },
+        {
+          "ray": 3255,
+          "active": true,
+          "cellIndex": 293,
+          "materialIndex": 4,
+          "distanceCm": 2.5225899632887976,
+          "incomingFlux": 0.00018434021330904216,
+          "flatSource": 0.00020776811288669705,
+          "externalSource": 0.0,
+          "externalSourcePresent": 0,
+          "outgoingFlux": 0.00019032577984035015,
+          "fluxIncrease": 5.985566531307995e-06,
+          "delta": -5.985571078781504e-06,
+          "positionCm": [
+            3.198275339478733,
+            67.94000000816621,
+            -1.7638189247340728
+          ],
+          "direction": [
+            -0.5322871232820098,
+            0.8166210179405772,
+            0.2231603267739546
+          ],
+          "isFlat": true
+        },
+        {
+          "ray": 3255,
+          "active": true,
+          "cellIndex": 117,
+          "materialIndex": 0,
+          "distanceCm": 5.072392362006813,
+          "incomingFlux": 2.5418796667509014e-07,
+          "flatSource": 4.559996341413353e-06,
+          "externalSource": 0.0,
+          "externalSourcePresent": 0,
+          "outgoingFlux": 3.2950542845355812e-06,
+          "fluxIncrease": 3.040866317860491e-06,
+          "delta": -3.0408662041736534e-06,
+          "positionCm": [
+            43.37624964859769,
+            6.30000000816621,
+            -18.608355423484234
+          ],
+          "direction": [
+            -0.5322871232820098,
+            0.8166210179405772,
+            0.2231603267739546
+          ],
+          "isFlat": true
+        },
+        {
+          "ray": 3255,
+          "active": true,
+          "cellIndex": 139,
+          "materialIndex": 0,
+          "distanceCm": 0.9782821873252058,
+          "incomingFlux": 2.209802005381789e-06,
+          "flatSource": 5.181696451472817e-06,
+          "externalSource": 0.0,
+          "externalSourcePresent": 0,
+          "outgoingFlux": 2.8351309993013274e-06,
+          "fluxIncrease": 6.253289939195383e-07,
+          "delta": -6.253289939195383e-07,
+          "positionCm": [
+            37.197750651049404,
+            15.778891982131132,
+            -16.018031902667197
+          ],
+          "direction": [
+            -0.5322871232820098,
+            0.8166210179405772,
+            0.2231603267739546
+          ],
+          "isFlat": true
+        }
+      ]
+    },
+    {
+      "ray": 3871,
+      "segmentCount": 450,
+      "firstIncomingFlux": 4.926139249121497e-13,
+      "largestIncreases": [
+        {
+          "ray": 3871,
+          "active": true,
+          "cellIndex": 305,
+          "materialIndex": 0,
+          "distanceCm": 4.174391022590163,
+          "incomingFlux": 3.4262830013176426e-06,
+          "flatSource": 5.453248377307318e-05,
+          "externalSource": 0.0,
+          "externalSourcePresent": 0,
+          "outgoingFlux": 3.588283288991079e-05,
+          "fluxIncrease": 3.2456549888593145e-05,
+          "delta": -3.245655170758255e-05,
+          "positionCm": [
+            4.543303038872562,
+            74.94999999438788,
+            1.7740684425411049
+          ],
+          "direction": [
+            -0.8006618002705675,
+            -0.5612125421189188,
+            -0.20971686664623468
+          ],
+          "isFlat": true
+        },
+        {
+          "ray": 3871,
+          "active": true,
+          "cellIndex": 117,
+          "materialIndex": 0,
+          "distanceCm": 5.616839864490887,
+          "incomingFlux": 4.8684023568057455e-06,
+          "flatSource": 3.685711635625921e-05,
+          "externalSource": 0.0,
+          "externalSourcePresent": 0,
+          "outgoingFlux": 2.8617407224373892e-05,
+          "fluxIncrease": 2.3749004867568146e-05,
+          "delta": -2.3749005777062848e-05,
+          "positionCm": [
+            -38.1,
+            9.452240984637939,
+            -22.70148005467038
+          ],
+          "direction": [
+            0.8006618002705675,
+            -0.5612125421189188,
+            -0.20971686664623468
+          ],
+          "isFlat": true
+        },
+        {
+          "ray": 3871,
+          "active": true,
+          "cellIndex": 104,
+          "materialIndex": 2,
+          "distanceCm": 0.4019527038086825,
+          "incomingFlux": 2.5049581381608732e-05,
+          "flatSource": 6.257265340536833e-05,
+          "externalSource": 0.0,
+          "externalSourcePresent": 0,
+          "outgoingFlux": 2.890661016863305e-05,
+          "fluxIncrease": 3.857028787024319e-06,
+          "delta": -3.857028332276968e-06,
+          "positionCm": [
+            -32.49797493284602,
+            5.525580904328169,
+            -24.168815131178572
+          ],
+          "direction": [
+            0.8006618002705675,
+            -0.5612125421189188,
+            -0.20971686664623468
+          ],
+          "isFlat": true
+        },
+        {
+          "ray": 3871,
+          "active": true,
+          "cellIndex": 316,
+          "materialIndex": 4,
+          "distanceCm": 0.7567602695182424,
+          "incomingFlux": 5.343382403211194e-10,
+          "flatSource": 4.0444894693791866e-05,
+          "externalSource": 0.0,
+          "externalSourcePresent": 0,
+          "outgoingFlux": 3.4262830013176426e-06,
+          "fluxIncrease": 3.4257486630773215e-06,
+          "delta": -3.425748673180351e-06,
+          "positionCm": [
+            5.149212094651511,
+            75.37470336024306,
+            1.9327738392611673
+          ],
+          "direction": [
+            -0.8006618002705675,
+            -0.5612125421189188,
+            -0.20971686664623468
+          ],
+          "isFlat": true
+        },
+        {
+          "ray": 3871,
+          "active": true,
+          "cellIndex": 117,
+          "materialIndex": 0,
+          "distanceCm": 1.7640041219437141,
+          "incomingFlux": 2.369210506003583e-06,
+          "flatSource": 9.574021532898769e-06,
+          "externalSource": 0.0,
+          "externalSourcePresent": 0,
+          "outgoingFlux": 4.8684023568057455e-06,
+          "fluxIncrease": 2.4991918508021627e-06,
+          "delta": -2.499192078175838e-06,
+          "positionCm": [
+            -39.51237071596016,
+            10.442222222222222,
+            -22.331538637465304
+          ],
+          "direction": [
+            0.8006618002705675,
+            -0.5612125421189188,
+            -0.20971686664623468
+          ],
+          "isFlat": true
+        }
+      ],
+      "detectorSegmentIndex": 390,
+      "lastZeroIncomingIndex": 357,
+      "largestUpstreamIncreases": [
+        {
+          "ray": 3871,
+          "active": true,
+          "cellIndex": 305,
+          "materialIndex": 0,
+          "distanceCm": 4.174391022590163,
+          "incomingFlux": 3.4262830013176426e-06,
+          "flatSource": 5.453248377307318e-05,
+          "externalSource": 0.0,
+          "externalSourcePresent": 0,
+          "outgoingFlux": 3.588283288991079e-05,
+          "fluxIncrease": 3.2456549888593145e-05,
+          "delta": -3.245655170758255e-05,
+          "positionCm": [
+            4.543303038872562,
+            74.94999999438788,
+            1.7740684425411049
+          ],
+          "direction": [
+            -0.8006618002705675,
+            -0.5612125421189188,
+            -0.20971686664623468
+          ],
+          "isFlat": true
+        },
+        {
+          "ray": 3871,
+          "active": true,
+          "cellIndex": 316,
+          "materialIndex": 4,
+          "distanceCm": 0.7567602695182424,
+          "incomingFlux": 5.343382403211194e-10,
+          "flatSource": 4.0444894693791866e-05,
+          "externalSource": 0.0,
+          "externalSourcePresent": 0,
+          "outgoingFlux": 3.4262830013176426e-06,
+          "fluxIncrease": 3.4257486630773215e-06,
+          "delta": -3.425748673180351e-06,
+          "positionCm": [
+            5.149212094651511,
+            75.37470336024306,
+            1.9327738392611673
+          ],
+          "direction": [
+            -0.8006618002705675,
+            -0.5612125421189188,
+            -0.20971686664623468
+          ],
+          "isFlat": true
+        },
+        {
+          "ray": 3871,
+          "active": true,
+          "cellIndex": 317,
+          "materialIndex": 4,
+          "distanceCm": 2.913863287421064,
+          "incomingFlux": 3.9637179649609777e-10,
+          "flatSource": 8.741101176212851e-10,
+          "externalSource": 0.0,
+          "externalSourcePresent": 0,
+          "outgoingFlux": 5.343382403211194e-10,
+          "fluxIncrease": 1.3796644382502166e-10,
+          "delta": -1.3796642994723385e-10,
+          "positionCm": [
+            7.482231136113612,
+            77.00999999438788,
+            2.5438601219289474
+          ],
+          "direction": [
+            -0.8006618002705675,
+            -0.5612125421189188,
+            -0.20971686664623468
+          ],
+          "isFlat": true
+        },
+        {
+          "ray": 3871,
+          "active": true,
+          "cellIndex": 329,
+          "materialIndex": 0,
+          "distanceCm": 1.3285729664944814,
+          "incomingFlux": 2.994058334593319e-10,
+          "flatSource": 6.527031692904472e-10,
+          "externalSource": 0.0,
+          "externalSourcePresent": 0,
+          "outgoingFlux": 3.9637179649609777e-10,
+          "fluxIncrease": 9.696596303676586e-11,
+          "delta": -9.696596303676586e-11,
+          "positionCm": [
+            8.545968775271124,
+            77.75561181752897,
+            2.8224842857673993
+          ],
+          "direction": [
+            -0.8006618002705675,
+            -0.5612125421189188,
+            -0.20971686664623468
+          ],
+          "isFlat": true
+        },
+        {
+          "ray": 3871,
+          "active": true,
+          "cellIndex": 331,
+          "materialIndex": 0,
+          "distanceCm": 1.5382742736320343,
+          "incomingFlux": 1.3575766899531772e-10,
+          "flatSource": 3.6999323049791144e-10,
+          "externalSource": 0.0,
+          "externalSourcePresent": 0,
+          "outgoingFlux": 2.0843796133540593e-10,
+          "fluxIncrease": 7.268029234008822e-11,
+          "delta": -7.268028540119431e-11,
+          "positionCm": [
+            14.273152370515248,
+            81.76999999438787,
+            4.322602060708619
+          ],
+          "direction": [
+            -0.8006618002705675,
+            -0.5612125421189188,
+            -0.20971686664623468
+          ],
+          "isFlat": true
+        }
+      ]
+    },
+    {
+      "ray": 4442,
+      "segmentCount": 339,
+      "firstIncomingFlux": 1.6934167845761294e-08,
+      "largestIncreases": [
+        {
+          "ray": 4442,
+          "active": true,
+          "cellIndex": 49,
+          "materialIndex": 0,
+          "distanceCm": 2.820908274276897,
+          "incomingFlux": 0.0,
+          "flatSource": 0.0004258371773175895,
+          "externalSource": 0.0,
+          "externalSourcePresent": 0,
+          "outgoingFlux": 0.00021036481484770775,
+          "fluxIncrease": 0.00021036481484770775,
+          "delta": -0.00021036481484770775,
+          "positionCm": [
+            5.226842262917479,
+            -14.099999997873025,
+            0.9345250452427942
+          ],
+          "direction": [
+            0.3263469014425263,
+            0.2126974496892682,
+            0.9210089547960667
+          ],
+          "isFlat": true
+        },
+        {
+          "ray": 4442,
+          "active": true,
+          "cellIndex": 49,
+          "materialIndex": 0,
+          "distanceCm": 2.820908274276897,
+          "incomingFlux": 1.4791373814659892e-06,
+          "flatSource": 0.0004258371773175895,
+          "externalSource": 0.0,
+          "externalSourcePresent": 0,
+          "outgoingFlux": 0.00021111326350364834,
+          "fluxIncrease": 0.00020963412612218235,
+          "delta": -0.00020963411952834576,
+          "positionCm": [
+            4.306247581826692,
+            -13.500000002126974,
+            -1.663556754444726
+          ],
+          "direction": [
+            0.3263469014425263,
+            -0.2126974496892682,
+            0.9210089547960667
+          ],
+          "isFlat": true
+        },
+        {
+          "ray": 4442,
+          "active": true,
+          "cellIndex": 116,
+          "materialIndex": 0,
+          "distanceCm": 10.128428983276672,
+          "incomingFlux": 7.588481821585447e-05,
+          "flatSource": 0.00015600764891132712,
+          "externalSource": 0.0,
+          "externalSourcePresent": 0,
+          "outgoingFlux": 0.0001490653376094997,
+          "fluxIncrease": 7.318051939364523e-05,
+          "delta": -7.318051939364523e-05,
+          "positionCm": [
+            -29.687516350182204,
+            8.655524875594846,
+            -21.400000000000002
+          ],
+          "direction": [
+            0.3263469014425263,
+            -0.2126974496892682,
+            -0.9210089547960667
+          ],
+          "isFlat": true
+        },
+        {
+          "ray": 4442,
+          "active": true,
+          "cellIndex": 116,
+          "materialIndex": 0,
+          "distanceCm": 8.40018227410615,
+          "incomingFlux": 2.631436291267164e-05,
+          "flatSource": 8.339183841599151e-05,
+          "externalSource": 0.0,
+          "externalSourcePresent": 0,
+          "outgoingFlux": 7.588481821585447e-05,
+          "fluxIncrease": 4.9570455303182825e-05,
+          "delta": -4.957045166520402e-05,
+          "positionCm": [
+            -32.42888980688918,
+            10.442222222222222,
+            -13.663356903629051
+          ],
+          "direction": [
+            0.3263469014425263,
+            -0.2126974496892682,
+            -0.9210089547960667
+          ],
+          "isFlat": true
+        },
+        {
+          "ray": 4442,
+          "active": true,
+          "cellIndex": 305,
+          "materialIndex": 0,
+          "distanceCm": 2.923362298318352,
+          "incomingFlux": 1.3904459805758052e-09,
+          "flatSource": 5.453248377307318e-05,
+          "externalSource": 0.0,
+          "externalSourcePresent": 0,
+          "outgoingFlux": 2.7614221835392527e-05,
+          "fluxIncrease": 2.761283138941195e-05,
+          "delta": -2.7612832127488218e-05,
+          "positionCm": [
+            1.68907739714464,
+            73.18005217114133,
+            3.9999999999999964
+          ],
+          "direction": [
+            -0.3263469014425263,
+            -0.2126974496892682,
+            -0.9210089547960667
+          ],
+          "isFlat": true
+        }
+      ],
+      "detectorSegmentIndex": 185,
+      "lastZeroIncomingIndex": 159,
+      "largestUpstreamIncreases": [
+        {
+          "ray": 4442,
+          "active": true,
+          "cellIndex": 305,
+          "materialIndex": 0,
+          "distanceCm": 2.923362298318352,
+          "incomingFlux": 1.3904459805758052e-09,
+          "flatSource": 5.453248377307318e-05,
+          "externalSource": 0.0,
+          "externalSourcePresent": 0,
+          "outgoingFlux": 2.7614221835392527e-05,
+          "fluxIncrease": 2.761283138941195e-05,
+          "delta": -2.7612832127488218e-05,
+          "positionCm": [
+            1.68907739714464,
+            73.18005217114133,
+            3.9999999999999964
+          ],
+          "direction": [
+            -0.3263469014425263,
+            -0.2126974496892682,
+            -0.9210089547960667
+          ],
+          "isFlat": true
+        },
+        {
+          "ray": 4442,
+          "active": true,
+          "cellIndex": 306,
+          "materialIndex": 0,
+          "distanceCm": 3.5843381779955603,
+          "incomingFlux": 1.0006466766299127e-09,
+          "flatSource": 1.7758681192248105e-09,
+          "externalSource": 0.0,
+          "externalSourcePresent": 0,
+          "outgoingFlux": 1.4496510658545958e-09,
+          "fluxIncrease": 4.490043892246831e-10,
+          "delta": -4.4900444473583434e-10,
+          "positionCm": [
+            3.246106186461296,
+            74.19484977184338,
+            8.3942119612509
+          ],
+          "direction": [
+            -0.3263469014425263,
+            -0.2126974496892682,
+            -0.9210089547960667
+          ],
+          "isFlat": true
+        },
+        {
+          "ray": 4442,
+          "active": true,
+          "cellIndex": 307,
+          "materialIndex": 0,
+          "distanceCm": 3.5503492067201443,
+          "incomingFlux": 5.89795323691078e-10,
+          "flatSource": 1.303417263009976e-09,
+          "externalSource": 0.0,
+          "externalSourcePresent": 0,
+          "outgoingFlux": 1.0006466766299127e-09,
+          "fluxIncrease": 4.108513529388347e-10,
+          "delta": -4.1085132518325906e-10,
+          "positionCm": [
+            4.404751655640284,
+            74.94999999787302,
+            11.664115391713443
+          ],
+          "direction": [
+            -0.3263469014425263,
+            -0.2126974496892682,
+            -0.9210089547960667
+          ],
+          "isFlat": true
+        },
+        {
+          "ray": 4442,
+          "active": true,
+          "cellIndex": 319,
+          "materialIndex": 4,
+          "distanceCm": 4.606043938983703,
+          "incomingFlux": 4.163071276597208e-10,
+          "flatSource": 7.92644561098399e-10,
+          "externalSource": 0.0,
+          "externalSourcePresent": 0,
+          "outgoingFlux": 5.73048442031876e-10,
+          "fluxIncrease": 1.5674131437215522e-10,
+          "delta": -1.567413004943674e-10,
+          "positionCm": [
+            6.085605887173038,
+            76.04550115558631,
+            16.407784757365942
+          ],
+          "direction": [
+            -0.3263469014425263,
+            -0.2126974496892682,
+            -0.9210089547960667
+          ],
+          "isFlat": true
+        },
+        {
+          "ray": 4442,
+          "active": true,
+          "cellIndex": 320,
+          "materialIndex": 4,
+          "distanceCm": 4.217327331162932,
+          "incomingFlux": 2.818103805868333e-10,
+          "flatSource": 5.851729101280512e-10,
+          "externalSource": 0.0,
+          "externalSourcePresent": 0,
+          "outgoingFlux": 3.999251207975618e-10,
+          "fluxIncrease": 1.1811474021072854e-10,
+          "delta": -1.1811474021072854e-10,
+          "positionCm": [
+            7.565460060718652,
+            77.00999999787302,
+            20.584196237307253
+          ],
+          "direction": [
+            -0.3263469014425263,
+            -0.2126974496892682,
+            -0.9210089547960667
+          ],
+          "isFlat": true
+        }
+      ]
+    }
+  ],
+  "segmentsSHA256": "692705e44935e23d89a0882f61b5b85f1902782a783629f6fe52c30d3eb4a992",
+  "inputSHA256": {
+    "/Users/noahs/Developer/mass-spinner/output/graduate-steel-upstream-rays-20261130/audit-evidence.py": "11783dcea669f176d548223d070a9adef17273ee838704863f55afbf2bbd7e8f",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-steel-upstream-rays-20261130/messages.py": "685d3b53fb0e4dd09492d0221bec923ee0d8989318314cefdcd5faa1b133c440",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-steel-upstream-rays-20261130/campaign.json": "0483886f2bbed399fa363ca232f28d3e17bf1f8b5a74b4e2e2cec8ad18c35933",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-steel-ray-segments-20261130/evidence-audit.json": "3157cfd7cd2e4badbaef1f936c8d0fa8be9106ee219888a7310b0dd340c57ecb",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-steel-mgxs-generation-20261130/audit.json": "146f935dff9a39a54b64f758f57fd8aceb363b237b01daf665eb2fdffbcf575f",
+    "/Users/noahs/Developer/mass-spinner/scientific/reactor-engineering/steel_native_messages.py": "0fecfea0c4612ce19333c0a4b22ce246926e335b9e9c4ad9a8ea3f6158d9845c"
+  }
+}

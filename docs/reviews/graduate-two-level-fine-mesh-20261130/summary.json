@@ -1,0 +1,12 @@
+{
+  "caseCount": 7,
+  "numericalPassingCases": 7,
+  "resolutionPassingCases": 4,
+  "rawManifestSHA256": "56fd8f0dba994bf1fb5c701442fb963149a99a14db521abf4ee1ee1cab11f69b",
+  "priorCasesSHA256": "f5210c2e76774f5f9d113599fd5fd0cf211735ab82b79662fb733846895f3416",
+  "scriptSHA256": "b20a245d7efa27a230961133e0bdb16985d974884927a38be9ffa25bd9897a51",
+  "executableSHA256": "592d1717a41d90cc9912154d0a8ba0b6e98f00f1a5907b3040ff370c3ca9a853",
+  "sourceSHA256": "d43c86ef0ebfff865a538ec4c602cbf2686dc42002c74efca91955ca1a845c74",
+  "physicalDeviceValidation": false,
+  "appIntegrationAllowed": false
+}

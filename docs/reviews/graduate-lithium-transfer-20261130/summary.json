@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "caseCount": 22,
+  "maximumErrors": {
+    "referenceError": 2.847099223046712e-10,
+    "angularRefinementError": 3.734325626503221e-09,
+    "frequencyRefinementError": 4.4535047812087683e-10
+  },
+  "omittedGaussianSourceMass": 1.3562611692059042e-64,
+  "casesCSV": "summary.csv",
+  "casesSHA256": "a7322cf588cd3421387cf6ba1ed4e138c7f72c1629e496101c323c0f0fb57abc",
+  "executableSHA256": "15b8d3e257289d1cdfb89a31753f1e86d7ff039fc7c89ea876377a2fa399eb8c",
+  "scriptSHA256": "e080ffc577990348fdf41fc094585e978a3d7bcf2dac7fe7ca91a936f1cda614",
+  "physicalDeviceValidation": false,
+  "appIntegrationAllowed": false
+}

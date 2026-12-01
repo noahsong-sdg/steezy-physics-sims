@@ -1,0 +1,16 @@
+{
+  "status": "RUN_FAILED",
+  "sha256": {
+    "scientific/continuous-extraction/run_drag_thermal.py": "a90940726b736dd5ddbbb9bc16d919459fa9a946f6ccad57d795b9d81f7dc3b7",
+    "docs/requirements/studies/S-01-DRAG-THERMAL.md": "a0ea94f6e3d08cfdd9ff896955465d6ed99d83f49b65fd77a822a74bf361b4da",
+    "output/graduate-open-thermal-20261129/results.csv": "ca63e21a3b807ecdf18dc04a4116076d8703885b133343c0c5564d57a5ae49b6",
+    "output/graduate-end-loss-20261130/thermal": "b3454d1c67cf7ad42ad51dc07fecf20edf5186aea25f1a9be74287484837dbca",
+    "output/graduate-end-loss-20261130/drag-thermal": "ba1099e4ac40dd0bd488335a8be0c3c87156bc9292636d4eee7c7ca719605e43",
+    "scientific/continuous-extraction/drag_thermal.rs": "c3c96ed8357eefa61f6662068a2afaa9172dc88f8ad74c43741879b4cb137d99",
+    "scientific/continuous-extraction/thermal.rs": "1ff9159a8451d78671c5f311fc1764da042199cd8ff0872c8b7bd3b28d45715f",
+    "scientific/continuous-extraction/coupled.rs": "f4bc86aff154f7efc302d071afb5ecda816e799f4d1599a882cd091f50d0b16e",
+    "scientific/continuous-extraction/reference.rs": "d9d39b018e60800e078b8aa8db32b88bc51c55ff8e52f7856bbcc0caa83917d0"
+  },
+  "failed_binary": "drag-thermal",
+  "returncode": 1
+}

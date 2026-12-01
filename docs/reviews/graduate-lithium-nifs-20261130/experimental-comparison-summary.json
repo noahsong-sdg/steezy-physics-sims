@@ -1,0 +1,125 @@
+{
+  "pointCount": 73,
+  "diagnosticCount": 292,
+  "coverage": [
+    {
+      "recordNo": 9821,
+      "source": "ccc",
+      "logEnergy": false,
+      "pointCount": 22,
+      "compared": 10,
+      "excluded": 12,
+      "availableIntervals": 0
+    },
+    {
+      "recordNo": 9821,
+      "source": "ccc",
+      "logEnergy": true,
+      "pointCount": 22,
+      "compared": 10,
+      "excluded": 12,
+      "availableIntervals": 0
+    },
+    {
+      "recordNo": 9821,
+      "source": "nifs",
+      "logEnergy": false,
+      "pointCount": 22,
+      "compared": 22,
+      "excluded": 0,
+      "availableIntervals": 0
+    },
+    {
+      "recordNo": 9821,
+      "source": "nifs",
+      "logEnergy": true,
+      "pointCount": 22,
+      "compared": 22,
+      "excluded": 0,
+      "availableIntervals": 0
+    },
+    {
+      "recordNo": 59923,
+      "source": "ccc",
+      "logEnergy": false,
+      "pointCount": 6,
+      "compared": 1,
+      "excluded": 5,
+      "availableIntervals": 1
+    },
+    {
+      "recordNo": 59923,
+      "source": "ccc",
+      "logEnergy": true,
+      "pointCount": 6,
+      "compared": 1,
+      "excluded": 5,
+      "availableIntervals": 1
+    },
+    {
+      "recordNo": 59923,
+      "source": "nifs",
+      "logEnergy": false,
+      "pointCount": 6,
+      "compared": 6,
+      "excluded": 0,
+      "availableIntervals": 6
+    },
+    {
+      "recordNo": 59923,
+      "source": "nifs",
+      "logEnergy": true,
+      "pointCount": 6,
+      "compared": 6,
+      "excluded": 0,
+      "availableIntervals": 6
+    },
+    {
+      "recordNo": 9023,
+      "source": "ccc",
+      "logEnergy": false,
+      "pointCount": 45,
+      "compared": 31,
+      "excluded": 14,
+      "availableIntervals": 0
+    },
+    {
+      "recordNo": 9023,
+      "source": "ccc",
+      "logEnergy": true,
+      "pointCount": 45,
+      "compared": 31,
+      "excluded": 14,
+      "availableIntervals": 0
+    },
+    {
+      "recordNo": 9023,
+      "source": "nifs",
+      "logEnergy": false,
+      "pointCount": 45,
+      "compared": 42,
+      "excluded": 3,
+      "availableIntervals": 0
+    },
+    {
+      "recordNo": 9023,
+      "source": "nifs",
+      "logEnergy": true,
+      "pointCount": 45,
+      "compared": 42,
+      "excluded": 3,
+      "availableIntervals": 0
+    }
+  ],
+  "overlapSHA256": "dff3b8e37d2e158e6fa44414fedc8a75066a1707fe1a5786aafe51af8458ec94",
+  "experimentalInventorySHA256": "1382d0bdb2287fe84b849f679a909528ea183814cf14e9d32ff9ba534db17da5",
+  "protocolSHA256": "8ae3495699a9173b311819fb4f399bba2db9fe75f3a70d1150ddb4438a09d10e",
+  "runnerSHA256": "099515f2cd67cc49d7dfd26cb96a5e7b67b7817f38c563c9153c85f467fc88d6",
+  "privateResultSHA256": "f161a5a67cb0c60754a1afd2faa226e89bb519a55867f68cd7620fa3787483e7",
+  "beamConvolutionApplied": false,
+  "normalizationFitted": false,
+  "uncertaintyQualified": false,
+  "physicalValidation": false,
+  "appIntegrationAllowed": false,
+  "rawManifestSHA256": "0bf42a6518de482c4b69430212a66540e952b17073396c1f14b36a711d967719"
+}

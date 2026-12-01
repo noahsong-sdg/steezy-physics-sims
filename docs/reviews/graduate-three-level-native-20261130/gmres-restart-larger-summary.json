@@ -1,0 +1,67 @@
+{
+  "caseCount": 4,
+  "passingCases": 1,
+  "cases": [
+    {
+      "tau": 1000.0,
+      "theta": 1.0,
+      "q": 0.001,
+      "returnCode": 0,
+      "elapsedSeconds": 14.13318599993363,
+      "peakRSSBytes": 2146304,
+      "passed": true,
+      "iterations": 4.0,
+      "residual": 7.523019672063513e-15,
+      "normalization": 2.220446049250313e-16,
+      "bound_distance": 3.2905875389136043,
+      "collision": 0.0009536112169863017,
+      "radiation": 0.0009536112169857546,
+      "escaped": 0.0009536112169857622,
+      "collision_error": 5.657431366356681e-13,
+      "radiation_error": 7.958605217945491e-15,
+      "cells": 64,
+      "comparisonPassed": true,
+      "populationError": 1.4210854715202004e-13,
+      "escapedPowerError": 1.3300471835009375e-13
+    },
+    {
+      "tau": 1000.0,
+      "theta": 1.0,
+      "q": 0.001,
+      "returnCode": 1,
+      "elapsedSeconds": 8.400016624946147,
+      "peakRSSBytes": 2179072,
+      "passed": false,
+      "cells": 128,
+      "comparisonPassed": false
+    },
+    {
+      "tau": 100000.0,
+      "theta": 1.0,
+      "q": 0.001,
+      "returnCode": 1,
+      "elapsedSeconds": 4.2588009997271,
+      "peakRSSBytes": 2097152,
+      "passed": false,
+      "cells": 64,
+      "comparisonPassed": false
+    },
+    {
+      "tau": 100000.0,
+      "theta": 1.0,
+      "q": 0.001,
+      "returnCode": 1,
+      "elapsedSeconds": 8.231039624661207,
+      "peakRSSBytes": 2179072,
+      "passed": false,
+      "cells": 128,
+      "comparisonPassed": false
+    }
+  ],
+  "executableSHA256": "1fcbd6d87ea4b5d1704e14cbc7c427b9829e3f36143a786313fc21f67c53662a",
+  "baselineSHA256": "5c975b588bfbe47663bc1135a5738e1efc3d2c407130c20e483197434d2d34d7",
+  "rawManifestSHA256": "afe6052e4c87eca9ddd03c38e0bfe82b925e8f2432a040b970a8c0c493be4d07",
+  "runnerSHA256": "0c8a35b87c180a74c4c0f742fac309609750a183c6ac38db69c46963d451fab5",
+  "physicalValidation": false,
+  "appIntegrationAllowed": false
+}

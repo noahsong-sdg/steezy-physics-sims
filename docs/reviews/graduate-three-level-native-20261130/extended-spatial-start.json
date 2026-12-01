@@ -1,0 +1,37 @@
+{
+  "executable": "/tmp/three-level-extended",
+  "executableSHA256": "b453dd46c5564e42df35c7299be8cd2d57b880f563e542a5568b46476d124f25",
+  "sourceSHA256": {
+    "three_level_blocks.rs": "b593aef6deed3e4f8e46aa2c77abe9074d2e31c434cc061ee7e4bdebfc48a69d",
+    "slab_local.rs": "d1b8592bac3fdc5d66a090f547f5306798a18b9ded6d96b56ea54d16075966f1",
+    "slab_tangent.rs": "358540eb74bf2f24cbe7b65d0cbb874f846c25c40deef7a2a6f82c7d0c091e7b",
+    "slab_direct.rs": "40ff76256693093b5e5eb5a070f2e98817e3ea17e25f82eef8f9b17d45d65a7f",
+    "two_level_transfer.rs": "6d64e497dee44a7814ece734af15f71c5ddecf0f8d96cf83499e77fb5eccc0c2",
+    "block_inverse.rs": "c1f4ebd30bb35a232522f6d11119f32bd65667319c12eb765ffa9c12769e2ff3",
+    "three_level_jacobian.rs": "6b5b5aba84c0d8d14b465d01ce22cadc808ff72280c2cc59bd10d83b684dec65",
+    "three_level_directional.rs": "ca16cddd9f94fe5a5d0a41e861180c2e70d49bdd65c689a8bc2c3d8ba7e75c40",
+    "slab_escape.rs": "e672a50f60fccf803a761ab86f361af678a17b9949bc11acb770915e4148e4b3",
+    "gmres.rs": "07a87ba6df3f29b2e0d17c1e2f4a7c7febd64189ea354846e10fdf84af0d7eaa",
+    "slab_directional.rs": "2a347c77949d2f8953414d478ce658a4da3d4db0659653e6e6fc875404fde6a3",
+    "three_level_transfer.rs": "2699d64964332ac6d6feb846a6d2d67001a3366443ffbd5eee188680413fd12a",
+    "slab_mesh.rs": "2b96a8e7209cf5f651248ef7baf90643b2e0de6f86f0e76e9aab4efee0a8df88"
+  },
+  "helperSHA256": {
+    "check_three_level_extended_spatial.py": "ef01840b63c01205a8502806c00e4411eb7c225a6d0acf994b019fa19b977368",
+    "check_three_level_spatial.py": "08b10443588d3e607fdc92232a43527fee0d529d10c8d847d06d5ca2de27384d",
+    "check_three_level_native.py": "b4df2dbf8d76a50173ed4da7a58c056ccc0082b266c4f506b7f6f975c6646013",
+    "verify_three_level_gmres.py": "a082d330c03c4a23b98b8ca9e04bf66462acd6c38319c643f0b9b0cc381b71e4",
+    "verify_three_level_paired.py": "9ac123d4350720241051ad0875ef9ea85a181270edaafe306ffc2155dff41eea",
+    "verify_three_level_extended_spatial.py": "9afe4153577cedb4f77342f80f1f673de52e8418f88078dd08c266acb22f0c12"
+  },
+  "prerequisiteSHA256": {
+    "extended-replay-summary.json": "88a94a9bd15e06a675e57471157a54ca3b662ac895533abedf51745c304389a6",
+    "preconditioned-paired-summary.json": "2493c598e828653c4f5da1b4c2ddde138af318f5bcb21676c7a5dd3ad4b3ac83",
+    "finer-spatial-summary.json": "9de6bded688748c89be5c773a2b9008b769239e816d5f9577ee6fa76ecdb1368"
+  },
+  "rawDirectory": "/Users/noahs/Developer/plasma-private-data/three-level-extended-spatial-20261130",
+  "expectedCalls": 20,
+  "caseCount": 5,
+  "physicalValidation": false,
+  "appIntegrationAllowed": false
+}

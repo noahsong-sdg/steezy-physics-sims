@@ -1,0 +1,10 @@
+{
+  "informationURL": "https://dbshino.nifs.ac.jp/nifsdb/amdis_exc/information?record_no=232053",
+  "referenceURL": "https://dbshino.nifs.ac.jp/nifsdb/ref/list?am_id_no=6453106&record_no=232053",
+  "informationSHA256": "1b03ae377a6279cfa649388c6f4cd2d61113dcfd8193372d619ab77e0838d526",
+  "referenceSHA256": "52549d868925ebab1bd3913044a1d9a81fe89f82c052c2c0b8a0781126afeee8",
+  "rawManifestSHA256": "d203d3e302e12bf42055df50518d187150d8661621bfbb63f3d331dfe7114312",
+  "domainDecisionsRecomputed": 36,
+  "sourceCorrectionEstablished": false,
+  "appIntegrationAllowed": false
+}

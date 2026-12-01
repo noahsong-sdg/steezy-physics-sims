@@ -1,0 +1,1350 @@
+{
+  "numericalChecksPassed": true,
+  "physicalQualified": false,
+  "appIntegrationAllowed": false,
+  "scope": "Conditional neutral process account. Assumed input ranges are sensitivities, not confidence intervals. Target scaling holds forcing and coefficients fixed.",
+  "separator": {
+    "checksPassed": true,
+    "refinement": [
+      {
+        "case": "baseline",
+        "tau": 0.05,
+        "dimension": "space",
+        "errors": {
+          "integrated_purity": 1.35146878272537e-09,
+          "available_light_recovery": 8.792352669049995e-09,
+          "average_product_kg_s": 1.0158636935772046e-08,
+          "endpoint_purity": 1.5183149780408394e-09,
+          "endpoint_product_kg_s": 1.1421170262282136e-08,
+          "average_drive_w": 9.679470690608836e-08,
+          "average_bath_into_gas_w": 8.196606732155793e-08,
+          "account_j_per_collected_light_atom": 8.775101638326791e-08
+        },
+        "passed": true
+      },
+      {
+        "case": "baseline",
+        "tau": 0.05,
+        "dimension": "time",
+        "errors": {
+          "integrated_purity": 1.2699240754314867e-08,
+          "available_light_recovery": 8.241498681283471e-08,
+          "average_product_kg_s": 9.525344557343322e-08,
+          "endpoint_purity": 1.50757360317259e-08,
+          "endpoint_product_kg_s": 1.1304167398564217e-07,
+          "average_drive_w": 6.886503126539868e-06,
+          "average_bath_into_gas_w": 0.00015157607418772993,
+          "account_j_per_collected_light_atom": 6.7862061186227995e-06
+        },
+        "passed": true
+      },
+      {
+        "case": "baseline",
+        "tau": 0.5,
+        "dimension": "space",
+        "errors": {
+          "integrated_purity": 5.337177098696533e-08,
+          "available_light_recovery": 3.2955905300723414e-07,
+          "average_product_kg_s": 3.8351905838262067e-07,
+          "endpoint_purity": 7.10199345536406e-08,
+          "endpoint_product_kg_s": 5.0684371953009e-07,
+          "average_drive_w": 4.724130396882167e-06,
+          "average_bath_into_gas_w": 4.2044965637267226e-06,
+          "account_j_per_collected_light_atom": 5.051601456323376e-06
+        },
+        "passed": true
+      },
+      {
+        "case": "baseline",
+        "tau": 0.5,
+        "dimension": "time",
+        "errors": {
+          "integrated_purity": 7.475279355569622e-07,
+          "available_light_recovery": 4.684626664915638e-06,
+          "average_product_kg_s": 5.440397834874441e-06,
+          "endpoint_purity": 1.7203285544370526e-08,
+          "endpoint_product_kg_s": 1.2446830843481982e-07,
+          "average_drive_w": 7.017201251292123e-06,
+          "average_bath_into_gas_w": 0.00013178667484196367,
+          "account_j_per_collected_light_atom": 2.3294597054067653e-06
+        },
+        "passed": true
+      },
+      {
+        "case": "baseline",
+        "tau": 5.0,
+        "dimension": "space",
+        "errors": {
+          "integrated_purity": 6.66587676423999e-07,
+          "available_light_recovery": 3.852020897046668e-06,
+          "average_product_kg_s": 4.526074022530117e-06,
+          "endpoint_purity": 6.977152311399577e-07,
+          "endpoint_product_kg_s": 4.7198734630963994e-06,
+          "average_drive_w": 1.3752144497800128e-05,
+          "average_bath_into_gas_w": 1.241948850859588e-05,
+          "account_j_per_collected_light_atom": 1.760096213220376e-05
+        },
+        "passed": true
+      },
+      {
+        "case": "baseline",
+        "tau": 5.0,
+        "dimension": "time",
+        "errors": {
+          "integrated_purity": 2.2826641275999684e-06,
+          "available_light_recovery": 1.3269520323315536e-05,
+          "average_product_kg_s": 1.557779547631743e-05,
+          "endpoint_purity": 2.0741605354843522e-14,
+          "endpoint_product_kg_s": 9.902590145322517e-15,
+          "average_drive_w": 1.728715830078657e-05,
+          "average_bath_into_gas_w": 3.521415417071904e-05,
+          "account_j_per_collected_light_atom": 4.01347282632711e-06
+        },
+        "passed": true
+      },
+      {
+        "case": "conductivity-double",
+        "tau": 0.05,
+        "dimension": "space",
+        "errors": {
+          "integrated_purity": 1.35146878272537e-09,
+          "available_light_recovery": 8.792352669049995e-09,
+          "average_product_kg_s": 1.0158636935772046e-08,
+          "endpoint_purity": 1.5183149780408394e-09,
+          "endpoint_product_kg_s": 1.1421170262282136e-08,
+          "average_drive_w": 9.679470690608836e-08,
+          "average_bath_into_gas_w": 8.196606732155793e-08,
+          "account_j_per_collected_light_atom": 8.787652177191331e-08
+        },
+        "passed": true
+      },
+      {
+        "case": "conductivity-double",
+        "tau": 0.05,
+        "dimension": "time",
+        "errors": {
+          "integrated_purity": 1.2699240754314867e-08,
+          "available_light_recovery": 8.241498681283471e-08,
+          "average_product_kg_s": 9.525344557343322e-08,
+          "endpoint_purity": 1.50757360317259e-08,
+          "endpoint_product_kg_s": 1.1304167398564217e-07,
+          "average_drive_w": 6.886503126539868e-06,
+          "average_bath_into_gas_w": 0.00015157607418772993,
+          "account_j_per_collected_light_atom": 6.795135226631853e-06
+        },
+        "passed": true
+      },
+      {
+        "case": "conductivity-double",
+        "tau": 0.5,
+        "dimension": "space",
+        "errors": {
+          "integrated_purity": 5.337177098696533e-08,
+          "available_light_recovery": 3.2955905300723414e-07,
+          "average_product_kg_s": 3.8351905838262067e-07,
+          "endpoint_purity": 7.10199345536406e-08,
+          "endpoint_product_kg_s": 5.0684371953009e-07,
+          "average_drive_w": 4.724130396882167e-06,
+          "average_bath_into_gas_w": 4.2044965637267226e-06,
+          "account_j_per_collected_light_atom": 5.052646054527236e-06
+        },
+        "passed": true
+      },
+      {
+        "case": "conductivity-double",
+        "tau": 0.5,
+        "dimension": "time",
+        "errors": {
+          "integrated_purity": 7.475279355569622e-07,
+          "available_light_recovery": 4.684626664915638e-06,
+          "average_product_kg_s": 5.440397834874441e-06,
+          "endpoint_purity": 1.7203285544370526e-08,
+          "endpoint_product_kg_s": 1.2446830843481982e-07,
+          "average_drive_w": 7.017201251292123e-06,
+          "average_bath_into_gas_w": 0.00013178667484196367,
+          "account_j_per_collected_light_atom": 2.3310113388746674e-06
+        },
+        "passed": true
+      },
+      {
+        "case": "conductivity-double",
+        "tau": 5.0,
+        "dimension": "space",
+        "errors": {
+          "integrated_purity": 6.66587676423999e-07,
+          "available_light_recovery": 3.852020897046668e-06,
+          "average_product_kg_s": 4.526074022530117e-06,
+          "endpoint_purity": 6.977152311399577e-07,
+          "endpoint_product_kg_s": 4.7198734630963994e-06,
+          "average_drive_w": 1.3752144497800128e-05,
+          "average_bath_into_gas_w": 1.241948850859588e-05,
+          "account_j_per_collected_light_atom": 1.7602597475572488e-05
+        },
+        "passed": true
+      },
+      {
+        "case": "conductivity-double",
+        "tau": 5.0,
+        "dimension": "time",
+        "errors": {
+          "integrated_purity": 2.2826641275999684e-06,
+          "available_light_recovery": 1.3269520323315536e-05,
+          "average_product_kg_s": 1.557779547631743e-05,
+          "endpoint_purity": 2.0741605354843522e-14,
+          "endpoint_product_kg_s": 9.902590145322517e-15,
+          "average_drive_w": 1.728715830078657e-05,
+          "average_bath_into_gas_w": 3.521415417071904e-05,
+          "account_j_per_collected_light_atom": 4.015528501930084e-06
+        },
+        "passed": true
+      },
+      {
+        "case": "conductivity-half",
+        "tau": 0.05,
+        "dimension": "space",
+        "errors": {
+          "integrated_purity": 1.35146878272537e-09,
+          "available_light_recovery": 8.792352669049995e-09,
+          "average_product_kg_s": 1.0158636935772046e-08,
+          "endpoint_purity": 1.5183149780408394e-09,
+          "endpoint_product_kg_s": 1.1421170262282136e-08,
+          "average_drive_w": 9.679470690608836e-08,
+          "average_bath_into_gas_w": 8.196606732155793e-08,
+          "account_j_per_collected_light_atom": 8.75009823285918e-08
+        },
+        "passed": true
+      },
+      {
+        "case": "conductivity-half",
+        "tau": 0.05,
+        "dimension": "time",
+        "errors": {
+          "integrated_purity": 1.2699240754314867e-08,
+          "available_light_recovery": 8.241498681283471e-08,
+          "average_product_kg_s": 9.525344557343322e-08,
+          "endpoint_purity": 1.50757360317259e-08,
+          "endpoint_product_kg_s": 1.1304167398564217e-07,
+          "average_drive_w": 6.886503126539868e-06,
+          "average_bath_into_gas_w": 0.00015157607418772993,
+          "account_j_per_collected_light_atom": 6.768417281172834e-06
+        },
+        "passed": true
+      },
+      {
+        "case": "conductivity-half",
+        "tau": 0.5,
+        "dimension": "space",
+        "errors": {
+          "integrated_purity": 5.337177098696533e-08,
+          "available_light_recovery": 3.2955905300723414e-07,
+          "average_product_kg_s": 3.8351905838262067e-07,
+          "endpoint_purity": 7.10199345536406e-08,
+          "endpoint_product_kg_s": 5.0684371953009e-07,
+          "average_drive_w": 4.724130396882167e-06,
+          "average_bath_into_gas_w": 4.2044965637267226e-06,
+          "account_j_per_collected_light_atom": 5.049513645327954e-06
+        },
+        "passed": true
+      },
+      {
+        "case": "conductivity-half",
+        "tau": 0.5,
+        "dimension": "time",
+        "errors": {
+          "integrated_purity": 7.475279355569622e-07,
+          "available_light_recovery": 4.684626664915638e-06,
+          "average_product_kg_s": 5.440397834874441e-06,
+          "endpoint_purity": 1.7203285544370526e-08,
+          "endpoint_product_kg_s": 1.2446830843481982e-07,
+          "average_drive_w": 7.017201251292123e-06,
+          "average_bath_into_gas_w": 0.00013178667484196367,
+          "account_j_per_collected_light_atom": 2.326358496258873e-06
+        },
+        "passed": true
+      },
+      {
+        "case": "conductivity-half",
+        "tau": 5.0,
+        "dimension": "space",
+        "errors": {
+          "integrated_purity": 6.66587676423999e-07,
+          "available_light_recovery": 3.852020897046668e-06,
+          "average_product_kg_s": 4.526074022530117e-06,
+          "endpoint_purity": 6.977152311399577e-07,
+          "endpoint_product_kg_s": 4.7198734630963994e-06,
+          "average_drive_w": 1.3752144497800128e-05,
+          "average_bath_into_gas_w": 1.241948850859588e-05,
+          "account_j_per_collected_light_atom": 1.759769261396961e-05
+        },
+        "passed": true
+      },
+      {
+        "case": "conductivity-half",
+        "tau": 5.0,
+        "dimension": "time",
+        "errors": {
+          "integrated_purity": 2.2826641275999684e-06,
+          "available_light_recovery": 1.3269520323315536e-05,
+          "average_product_kg_s": 1.557779547631743e-05,
+          "endpoint_purity": 2.0741605354843522e-14,
+          "endpoint_product_kg_s": 9.902590145322517e-15,
+          "average_drive_w": 1.728715830078657e-05,
+          "average_bath_into_gas_w": 3.521415417071904e-05,
+          "account_j_per_collected_light_atom": 4.009362942834223e-06
+        },
+        "passed": true
+      },
+      {
+        "case": "diffusion-double",
+        "tau": 0.05,
+        "dimension": "space",
+        "errors": {
+          "integrated_purity": 7.188370413854367e-10,
+          "available_light_recovery": 4.680725300204114e-09,
+          "average_product_kg_s": 5.407442784763626e-09,
+          "endpoint_purity": 7.166728094765273e-10,
+          "endpoint_product_kg_s": 5.400393965469648e-09,
+          "average_drive_w": 1.208260879201602e-07,
+          "average_bath_into_gas_w": 1.033627094676192e-07,
+          "account_j_per_collected_light_atom": 1.1583157587327687e-07
+        },
+        "passed": true
+      },
+      {
+        "case": "diffusion-double",
+        "tau": 0.05,
+        "dimension": "time",
+        "errors": {
+          "integrated_purity": 1.7371736628995765e-08,
+          "available_light_recovery": 1.1270496159865551e-07,
+          "average_product_kg_s": 1.3026714576971123e-07,
+          "endpoint_purity": 1.4995969695011134e-08,
+          "endpoint_product_kg_s": 1.1241466684668349e-07,
+          "average_drive_w": 6.936043963107042e-06,
+          "average_bath_into_gas_w": 0.00015150256667272827,
+          "account_j_per_collected_light_atom": 6.8053252366350676e-06
+        },
+        "passed": true
+      },
+      {
+        "case": "diffusion-double",
+        "tau": 0.5,
+        "dimension": "space",
+        "errors": {
+          "integrated_purity": 5.959725887452069e-08,
+          "available_light_recovery": 3.701813052380502e-07,
+          "average_product_kg_s": 4.304355953793141e-07,
+          "endpoint_purity": 7.719981644319122e-08,
+          "endpoint_product_kg_s": 5.536990802976283e-07,
+          "average_drive_w": 4.920734208057803e-06,
+          "average_bath_into_gas_w": 4.405834553372111e-06,
+          "account_j_per_collected_light_atom": 5.2887380437519195e-06
+        },
+        "passed": true
+      },
+      {
+        "case": "diffusion-double",
+        "tau": 0.5,
+        "dimension": "time",
+        "errors": {
+          "integrated_purity": 7.798229805669495e-07,
+          "available_light_recovery": 4.877450007481808e-06,
+          "average_product_kg_s": 5.665874967292907e-06,
+          "endpoint_purity": 1.6475036225400402e-08,
+          "endpoint_product_kg_s": 1.1895693521582771e-07,
+          "average_drive_w": 7.197538076082021e-06,
+          "average_bath_into_gas_w": 0.00013079978609414038,
+          "account_j_per_collected_light_atom": 2.316888928277517e-06
+        },
+        "passed": true
+      },
+      {
+        "case": "diffusion-double",
+        "tau": 5.0,
+        "dimension": "space",
+        "errors": {
+          "integrated_purity": 6.720104424146198e-07,
+          "available_light_recovery": 3.882963456045236e-06,
+          "average_product_kg_s": 4.562500934429722e-06,
+          "endpoint_purity": 7.022733992143786e-07,
+          "endpoint_product_kg_s": 4.75101998198922e-06,
+          "average_drive_w": 1.379888878717113e-05,
+          "average_bath_into_gas_w": 1.2503662291213591e-05,
+          "account_j_per_collected_light_atom": 1.7678637447055572e-05
+        },
+        "passed": true
+      },
+      {
+        "case": "diffusion-double",
+        "tau": 5.0,
+        "dimension": "time",
+        "errors": {
+          "integrated_purity": 2.3029001116764258e-06,
+          "available_light_recovery": 1.3379916595240226e-05,
+          "average_product_kg_s": 1.570865809473899e-05,
+          "endpoint_purity": 1.1263730491674202e-14,
+          "endpoint_product_kg_s": 1.467056309308627e-14,
+          "average_drive_w": 1.7172251526263834e-05,
+          "average_bath_into_gas_w": 2.880539099421523e-05,
+          "account_j_per_collected_light_atom": 3.788198112492806e-06
+        },
+        "passed": true
+      },
+      {
+        "case": "diffusion-half",
+        "tau": 0.05,
+        "dimension": "space",
+        "errors": {
+          "integrated_purity": 1.7486439308589975e-09,
+          "available_light_recovery": 1.1372648187937942e-08,
+          "average_product_kg_s": 1.3140461264226613e-08,
+          "endpoint_purity": 2.2410225726294805e-09,
+          "endpoint_product_kg_s": 1.6846651466877986e-08,
+          "average_drive_w": 7.419199299888939e-08,
+          "average_bath_into_gas_w": 6.240102839684203e-08,
+          "account_j_per_collected_light_atom": 6.262672808867892e-08
+        },
+        "passed": true
+      },
+      {
+        "case": "diffusion-half",
+        "tau": 0.05,
+        "dimension": "time",
+        "errors": {
+          "integrated_purity": 8.029539556288987e-09,
+          "available_light_recovery": 5.212610941873588e-08,
+          "average_product_kg_s": 6.024367193580624e-08,
+          "endpoint_purity": 1.3572740798709117e-08,
+          "endpoint_product_kg_s": 1.017987289365125e-07,
+          "average_drive_w": 6.8364598225196605e-06,
+          "average_bath_into_gas_w": 0.0001516403420342872,
+          "account_j_per_collected_light_atom": 6.7665845921315634e-06
+        },
+        "passed": true
+      },
+      {
+        "case": "diffusion-half",
+        "tau": 0.5,
+        "dimension": "space",
+        "errors": {
+          "integrated_purity": 4.104517929508862e-08,
+          "available_light_recovery": 2.4902149605451543e-07,
+          "average_product_kg_s": 2.9051883535802954e-07,
+          "endpoint_purity": 5.870913789876111e-08,
+          "endpoint_product_kg_s": 4.1385245712117514e-07,
+          "average_drive_w": 4.388793766014862e-06,
+          "average_bath_into_gas_w": 3.870559711484744e-06,
+          "account_j_per_collected_light_atom": 4.635879474150492e-06
+        },
+        "passed": true
+      },
+      {
+        "case": "diffusion-half",
+        "tau": 0.5,
+        "dimension": "time",
+        "errors": {
+          "integrated_purity": 6.917898133504982e-07,
+          "available_light_recovery": 4.35144693342621e-06,
+          "average_product_kg_s": 5.05086133647995e-06,
+          "endpoint_purity": 1.8909487563393407e-08,
+          "endpoint_product_kg_s": 1.3730831761674646e-07,
+          "average_drive_w": 6.589655980262953e-06,
+          "average_bath_into_gas_w": 0.00013343714903030245,
+          "account_j_per_collected_light_atom": 2.2352910531357058e-06
+        },
+        "passed": true
+      },
+      {
+        "case": "diffusion-half",
+        "tau": 5.0,
+        "dimension": "space",
+        "errors": {
+          "integrated_purity": 6.558862324186854e-07,
+          "available_light_recovery": 3.7906009733221324e-06,
+          "average_product_kg_s": 4.45383116513443e-06,
+          "endpoint_purity": 6.886742216597071e-07,
+          "endpoint_product_kg_s": 4.658019809241773e-06,
+          "average_drive_w": 1.3659570323381008e-05,
+          "average_bath_into_gas_w": 1.2260797440640418e-05,
+          "account_j_per_collected_light_atom": 1.7446990867179125e-05
+        },
+        "passed": true
+      },
+      {
+        "case": "diffusion-half",
+        "tau": 5.0,
+        "dimension": "time",
+        "errors": {
+          "integrated_purity": 2.249604030905511e-06,
+          "available_light_recovery": 1.3095355695764183e-05,
+          "average_product_kg_s": 1.5370193567907444e-05,
+          "endpoint_purity": 2.5753190414463488e-14,
+          "endpoint_product_kg_s": 9.119188174838066e-15,
+          "average_drive_w": 1.7345491655294054e-05,
+          "average_bath_into_gas_w": 4.817289336516024e-05,
+          "account_j_per_collected_light_atom": 4.245957734174526e-06
+        },
+        "passed": true
+      },
+      {
+        "case": "drag-double",
+        "tau": 0.05,
+        "dimension": "space",
+        "errors": {
+          "integrated_purity": 1.16767267276676e-09,
+          "available_light_recovery": 7.594518887568185e-09,
+          "average_product_kg_s": 8.77499208630335e-09,
+          "endpoint_purity": 1.2799768779404354e-09,
+          "endpoint_product_kg_s": 9.624696114823726e-09,
+          "average_drive_w": 8.327566767677899e-08,
+          "average_bath_into_gas_w": 7.074010530262643e-08,
+          "account_j_per_collected_light_atom": 7.544950856510692e-08
+        },
+        "passed": true
+      },
+      {
+        "case": "drag-double",
+        "tau": 0.05,
+        "dimension": "time",
+        "errors": {
+          "integrated_purity": 1.1303488983163e-08,
+          "available_light_recovery": 7.336116026103686e-08,
+          "average_product_kg_s": 8.478856445732463e-08,
+          "endpoint_purity": 1.0097655377202909e-08,
+          "endpoint_product_kg_s": 7.572312088092841e-08,
+          "average_drive_w": 4.512277256143445e-06,
+          "average_bath_into_gas_w": 0.00015202343379151374,
+          "account_j_per_collected_light_atom": 4.4263644158043855e-06
+        },
+        "passed": true
+      },
+      {
+        "case": "drag-double",
+        "tau": 0.5,
+        "dimension": "space",
+        "errors": {
+          "integrated_purity": 1.1812554210626182e-08,
+          "available_light_recovery": 7.410910855870778e-08,
+          "average_product_kg_s": 8.605148574252031e-08,
+          "endpoint_purity": 1.459834069342821e-08,
+          "endpoint_product_kg_s": 1.0613703846500679e-07,
+          "average_drive_w": 2.3456895843365806e-06,
+          "average_bath_into_gas_w": 2.0765451595286946e-06,
+          "account_j_per_collected_light_atom": 2.4183197532192314e-06
+        },
+        "passed": true
+      },
+      {
+        "case": "drag-double",
+        "tau": 0.5,
+        "dimension": "time",
+        "errors": {
+          "integrated_purity": 3.453401756878563e-07,
+          "available_light_recovery": 2.201624509819345e-06,
+          "average_product_kg_s": 2.5507609802365366e-06,
+          "endpoint_purity": 1.373773741063655e-10,
+          "endpoint_product_kg_s": 1.0128042566557667e-09,
+          "average_drive_w": 3.160730269068215e-06,
+          "average_bath_into_gas_w": 0.00012902043016897844,
+          "account_j_per_collected_light_atom": 9.571105933544722e-07
+        },
+        "passed": true
+      },
+      {
+        "case": "drag-double",
+        "tau": 5.0,
+        "dimension": "space",
+        "errors": {
+          "integrated_purity": 6.670094236316361e-08,
+          "available_light_recovery": 4.1461238077026697e-07,
+          "average_product_kg_s": 4.820490987302416e-07,
+          "endpoint_purity": 6.831710002836379e-08,
+          "endpoint_product_kg_s": 4.933830832327342e-07,
+          "average_drive_w": 5.08712953286659e-06,
+          "average_bath_into_gas_w": 4.530252771681594e-06,
+          "account_j_per_collected_light_atom": 5.499592358035859e-06
+        },
+        "passed": true
+      },
+      {
+        "case": "drag-double",
+        "tau": 5.0,
+        "dimension": "time",
+        "errors": {
+          "integrated_purity": 6.937273302493858e-07,
+          "available_light_recovery": 4.316965503196811e-06,
+          "average_product_kg_s": 5.018349167097512e-06,
+          "endpoint_purity": 3.415595470666602e-14,
+          "endpoint_product_kg_s": 4.0270560312060125e-15,
+          "average_drive_w": 5.872132161445217e-06,
+          "average_bath_into_gas_w": 7.524717473123304e-05,
+          "account_j_per_collected_light_atom": 1.552676066803072e-06
+        },
+        "passed": true
+      },
+      {
+        "case": "drag-half",
+        "tau": 0.05,
+        "dimension": "space",
+        "errors": {
+          "integrated_purity": 1.4593871139167546e-09,
+          "available_light_recovery": 9.496025111346576e-09,
+          "average_product_kg_s": 1.0971410877080153e-08,
+          "endpoint_purity": 1.662742003350204e-09,
+          "endpoint_product_kg_s": 1.251040304244172e-08,
+          "average_drive_w": 1.047727773754638e-07,
+          "average_bath_into_gas_w": 8.854498118067144e-08,
+          "account_j_per_collected_light_atom": 9.501433881500864e-08
+        },
+        "passed": true
+      },
+      {
+        "case": "drag-half",
+        "tau": 0.05,
+        "dimension": "time",
+        "errors": {
+          "integrated_purity": 1.34165944651194e-08,
+          "available_light_recovery": 8.706761171140104e-08,
+          "average_product_kg_s": 1.0063128953252879e-07,
+          "endpoint_purity": 1.8462395005273402e-08,
+          "endpoint_product_kg_s": 1.3842644439958083e-07,
+          "average_drive_w": 8.499449797774281e-06,
+          "average_bath_into_gas_w": 0.00015078854506994288,
+          "account_j_per_collected_light_atom": 8.391093869750426e-06
+        },
+        "passed": true
+      },
+      {
+        "case": "drag-half",
+        "tau": 0.5,
+        "dimension": "space",
+        "errors": {
+          "integrated_purity": 1.4222899268396586e-07,
+          "available_light_recovery": 8.635357468862662e-07,
+          "average_product_kg_s": 1.0073377563940753e-06,
+          "endpoint_purity": 2.0701082202265984e-07,
+          "endpoint_product_kg_s": 1.4449586238836481e-06,
+          "average_drive_w": 7.372682216521497e-06,
+          "average_bath_into_gas_w": 6.580977256901497e-06,
+          "account_j_per_collected_light_atom": 8.2336407992773e-06
+        },
+        "passed": true
+      },
+      {
+        "case": "drag-half",
+        "tau": 0.5,
+        "dimension": "time",
+        "errors": {
+          "integrated_purity": 1.2333844652762716e-06,
+          "available_light_recovery": 7.604311582211405e-06,
+          "average_product_kg_s": 8.851349243316249e-06,
+          "endpoint_purity": 1.91366742562299e-07,
+          "endpoint_product_kg_s": 1.3538819033395765e-06,
+          "average_drive_w": 1.2748679660006351e-05,
+          "average_bath_into_gas_w": 0.00013230644041265372,
+          "account_j_per_collected_light_atom": 5.139860322475348e-06
+        },
+        "passed": true
+      },
+      {
+        "case": "drag-half",
+        "tau": 5.0,
+        "dimension": "space",
+        "errors": {
+          "integrated_purity": 4.215844287171133e-06,
+          "available_light_recovery": 2.238613640675776e-05,
+          "average_product_kg_s": 2.665118586013813e-05,
+          "endpoint_purity": 4.65996025240174e-06,
+          "endpoint_product_kg_s": 2.8931441846810687e-05,
+          "average_drive_w": 2.69981050242679e-05,
+          "average_bath_into_gas_w": 2.4754380773751628e-05,
+          "account_j_per_collected_light_atom": 4.938132165629098e-05
+        },
+        "passed": true
+      },
+      {
+        "case": "drag-half",
+        "tau": 5.0,
+        "dimension": "time",
+        "errors": {
+          "integrated_purity": 4.862876355269948e-06,
+          "available_light_recovery": 2.901236053481139e-05,
+          "average_product_kg_s": 3.393229141572474e-05,
+          "endpoint_purity": 2.8339609590904664e-14,
+          "endpoint_product_kg_s": 5.456141057192993e-14,
+          "average_drive_w": 3.5873331208801474e-05,
+          "average_bath_into_gas_w": 7.7079137487126e-06,
+          "account_j_per_collected_light_atom": 6.855423315406841e-06
+        },
+        "passed": true
+      },
+      {
+        "case": "temperature-400",
+        "tau": 0.05,
+        "dimension": "space",
+        "errors": {
+          "integrated_purity": 1.6822685328074523e-09,
+          "available_light_recovery": 1.0950068617149129e-08,
+          "average_product_kg_s": 1.265077969109935e-08,
+          "endpoint_purity": 1.8850311207701276e-09,
+          "endpoint_product_kg_s": 1.4188751024504498e-08,
+          "average_drive_w": 1.2091614219418543e-07,
+          "average_bath_into_gas_w": 1.0240036499060704e-07,
+          "account_j_per_collected_light_atom": 1.0965206506915917e-07
+        },
+        "passed": true
+      },
+      {
+        "case": "temperature-400",
+        "tau": 0.05,
+        "dimension": "time",
+        "errors": {
+          "integrated_purity": 1.5866528922504904e-08,
+          "available_light_recovery": 1.029580992092383e-07,
+          "average_product_kg_s": 1.1899857261499191e-07,
+          "endpoint_purity": 1.8836222985448866e-08,
+          "endpoint_product_kg_s": 1.4121310535387326e-07,
+          "average_drive_w": 6.923229882455177e-06,
+          "average_bath_into_gas_w": 0.00015153582479513478,
+          "account_j_per_collected_light_atom": 6.80229214816604e-06
+        },
+        "passed": true
+      },
+      {
+        "case": "temperature-400",
+        "tau": 0.5,
+        "dimension": "space",
+        "errors": {
+          "integrated_purity": 8.151126886396461e-08,
+          "available_light_recovery": 4.997455820008976e-07,
+          "average_product_kg_s": 5.821564047144705e-07,
+          "endpoint_purity": 1.0824231262888543e-07,
+          "endpoint_product_kg_s": 7.666251197594891e-07,
+          "average_drive_w": 5.720364659348446e-06,
+          "average_bath_into_gas_w": 5.097773694244282e-06,
+          "account_j_per_collected_light_atom": 6.217566991438236e-06
+        },
+        "passed": true
+      },
+      {
+        "case": "temperature-400",
+        "tau": 0.5,
+        "dimension": "time",
+        "errors": {
+          "integrated_purity": 9.185457009007374e-07,
+          "available_light_recovery": 5.7151959580762515e-06,
+          "average_product_kg_s": 6.643885378174271e-06,
+          "endpoint_purity": 2.126138872055097e-08,
+          "endpoint_product_kg_s": 1.5266403215104777e-07,
+          "average_drive_w": 8.513175769845411e-06,
+          "average_bath_into_gas_w": 0.0001294620326199895,
+          "account_j_per_collected_light_atom": 2.794174295782562e-06
+        },
+        "passed": true
+      },
+      {
+        "case": "temperature-400",
+        "tau": 5.0,
+        "dimension": "space",
+        "errors": {
+          "integrated_purity": 9.660442989562861e-07,
+          "available_light_recovery": 5.484881372277649e-06,
+          "average_product_kg_s": 6.46179866689244e-06,
+          "endpoint_purity": 1.0121653453589685e-06,
+          "endpoint_product_kg_s": 6.740125037451403e-06,
+          "average_drive_w": 1.5883014591826415e-05,
+          "average_bath_into_gas_w": 1.4371551071418399e-05,
+          "account_j_per_collected_light_atom": 2.1364167937318556e-05
+        },
+        "passed": true
+      },
+      {
+        "case": "temperature-400",
+        "tau": 5.0,
+        "dimension": "time",
+        "errors": {
+          "integrated_purity": 2.7213527531128425e-06,
+          "available_light_recovery": 1.5609201038024013e-05,
+          "average_product_kg_s": 1.8361251286218348e-05,
+          "endpoint_purity": 4.980384852669424e-14,
+          "endpoint_product_kg_s": 1.6119708699000908e-14,
+          "average_drive_w": 2.0176556373661357e-05,
+          "average_bath_into_gas_w": 1.9038452341773918e-05,
+          "account_j_per_collected_light_atom": 4.562399465894384e-06
+        },
+        "passed": true
+      },
+      {
+        "case": "temperature-600",
+        "tau": 0.05,
+        "dimension": "space",
+        "errors": {
+          "integrated_purity": 1.1293682701217727e-09,
+          "available_light_recovery": 7.344923235643089e-09,
+          "average_product_kg_s": 8.486672274085288e-09,
+          "endpoint_purity": 1.2709859976740756e-09,
+          "endpoint_product_kg_s": 9.556679727361584e-09,
+          "average_drive_w": 8.069662776059097e-08,
+          "average_bath_into_gas_w": 6.833051654664204e-08,
+          "account_j_per_collected_light_atom": 7.314218365970836e-08
+        },
+        "passed": true
+      },
+      {
+        "case": "temperature-600",
+        "tau": 0.05,
+        "dimension": "time",
+        "errors": {
+          "integrated_purity": 1.0586042671404252e-08,
+          "available_light_recovery": 6.870612530555477e-08,
+          "average_product_kg_s": 7.940821798590872e-08,
+          "endpoint_purity": 1.2566872845364592e-08,
+          "endpoint_product_kg_s": 9.424099809209941e-08,
+          "average_drive_w": 6.861994557889122e-06,
+          "average_bath_into_gas_w": 0.00015160293126568789,
+          "account_j_per_collected_light_atom": 6.775471538426952e-06
+        },
+        "passed": true
+      },
+      {
+        "case": "temperature-600",
+        "tau": 0.5,
+        "dimension": "space",
+        "errors": {
+          "integrated_purity": 3.755566835550325e-08,
+          "available_light_recovery": 2.3305892764368161e-07,
+          "average_product_kg_s": 2.7102814728072277e-07,
+          "endpoint_purity": 5.00928639659071e-08,
+          "endpoint_product_kg_s": 3.5940923592202484e-07,
+          "average_drive_w": 4.02417299602693e-06,
+          "average_bath_into_gas_w": 3.578277307791067e-06,
+          "account_j_per_collected_light_atom": 4.255460561378561e-06
+        },
+        "passed": true
+      },
+      {
+        "case": "temperature-600",
+        "tau": 0.5,
+        "dimension": "time",
+        "errors": {
+          "integrated_purity": 6.301468726646347e-07,
+          "available_light_recovery": 3.9693306652313865e-06,
+          "average_product_kg_s": 4.606419624349277e-06,
+          "endpoint_purity": 1.4448493364583205e-08,
+          "endpoint_product_kg_s": 1.0509969934543426e-07,
+          "average_drive_w": 5.974674374639141e-06,
+          "average_bath_into_gas_w": 0.00013339814713891375,
+          "account_j_per_collected_light_atom": 2.002704351975076e-06
+        },
+        "passed": true
+      },
+      {
+        "case": "temperature-600",
+        "tau": 5.0,
+        "dimension": "space",
+        "errors": {
+          "integrated_purity": 4.886395666893722e-07,
+          "available_light_recovery": 2.8622451428277582e-06,
+          "average_product_kg_s": 3.3563387628073987e-06,
+          "endpoint_purity": 5.111278624713044e-07,
+          "endpoint_product_kg_s": 3.499626911672292e-06,
+          "average_drive_w": 1.2142375208122647e-05,
+          "average_bath_into_gas_w": 1.0949924117259747e-05,
+          "account_j_per_collected_light_atom": 1.5001811533388772e-05
+        },
+        "passed": true
+      },
+      {
+        "case": "temperature-600",
+        "tau": 5.0,
+        "dimension": "time",
+        "errors": {
+          "integrated_purity": 1.9633819264931595e-06,
+          "available_light_recovery": 1.1545860182608131e-05,
+          "average_product_kg_s": 1.3531190282557556e-05,
+          "endpoint_purity": 2.0636174553253575e-14,
+          "endpoint_product_kg_s": 6.527127748632238e-15,
+          "average_drive_w": 1.5128343908663854e-05,
+          "average_bath_into_gas_w": 4.688565099474014e-05,
+          "account_j_per_collected_light_atom": 3.578889364580174e-06
+        },
+        "passed": true
+      },
+      {
+        "case": "torque-double",
+        "tau": 0.05,
+        "dimension": "space",
+        "errors": {
+          "integrated_purity": 5.136566628724847e-09,
+          "available_light_recovery": 3.363147322456303e-08,
+          "average_product_kg_s": 3.8824364448271357e-08,
+          "endpoint_purity": 5.583022118588255e-09,
+          "endpoint_product_kg_s": 4.234697027829902e-08,
+          "average_drive_w": 3.842377321191506e-07,
+          "average_bath_into_gas_w": 3.2568318094178103e-07,
+          "account_j_per_collected_light_atom": 3.496071374489475e-07
+        },
+        "passed": true
+      },
+      {
+        "case": "torque-double",
+        "tau": 0.05,
+        "dimension": "time",
+        "errors": {
+          "integrated_purity": 5.0508991968693493e-08,
+          "available_light_recovery": 3.2734528503923613e-07,
+          "average_product_kg_s": 3.784081441753259e-07,
+          "endpoint_purity": 5.998017145934835e-08,
+          "endpoint_product_kg_s": 4.4877890060212836e-07,
+          "average_drive_w": 7.32438787971489e-06,
+          "average_bath_into_gas_w": 0.00015109593042543054,
+          "account_j_per_collected_light_atom": 6.977995138802548e-06
+        },
+        "passed": true
+      },
+      {
+        "case": "torque-double",
+        "tau": 0.5,
+        "dimension": "space",
+        "errors": {
+          "integrated_purity": 6.413341884681577e-07,
+          "available_light_recovery": 3.7253540602170087e-06,
+          "average_product_kg_s": 4.3738625697877904e-06,
+          "endpoint_purity": 8.545277384531182e-07,
+          "endpoint_product_kg_s": 5.700368132272198e-06,
+          "average_drive_w": 1.3809625019365307e-05,
+          "average_bath_into_gas_w": 1.2438507518369761e-05,
+          "account_j_per_collected_light_atom": 1.752852645992277e-05
+        },
+        "passed": true
+      },
+      {
+        "case": "torque-double",
+        "tau": 0.5,
+        "dimension": "time",
+        "errors": {
+          "integrated_purity": 2.4485879119683374e-06,
+          "available_light_recovery": 1.4550829059378191e-05,
+          "average_product_kg_s": 1.7026861140396004e-05,
+          "endpoint_purity": 6.13386153565673e-08,
+          "endpoint_product_kg_s": 4.1556179153688006e-07,
+          "average_drive_w": 2.106363240546833e-05,
+          "average_bath_into_gas_w": 0.00010929129778316777,
+          "account_j_per_collected_light_atom": 6.502767031310045e-06
+        },
+        "passed": true
+      },
+      {
+        "case": "torque-double",
+        "tau": 5.0,
+        "dimension": "space",
+        "errors": {
+          "integrated_purity": 5.6328449125651175e-06,
+          "available_light_recovery": 2.9377663190993733e-05,
+          "average_product_kg_s": 3.507707087940107e-05,
+          "endpoint_purity": 5.978826936639272e-06,
+          "endpoint_product_kg_s": 3.677857855163784e-05,
+          "average_drive_w": 2.9611446262986994e-05,
+          "average_bath_into_gas_w": 2.7083329602105793e-05,
+          "account_j_per_collected_light_atom": 5.898266427737579e-05
+        },
+        "passed": true
+      },
+      {
+        "case": "torque-double",
+        "tau": 5.0,
+        "dimension": "time",
+        "errors": {
+          "integrated_purity": 4.7535653746989424e-06,
+          "available_light_recovery": 3.021773742168587e-05,
+          "average_product_kg_s": 3.502781181765638e-05,
+          "endpoint_purity": 3.2401261969365394e-14,
+          "endpoint_product_kg_s": 2.4485109995413584e-13,
+          "average_drive_w": 3.7705738151952586e-05,
+          "average_bath_into_gas_w": 9.914087859131438e-05,
+          "account_j_per_collected_light_atom": 7.477361388470593e-06
+        },
+        "passed": true
+      },
+      {
+        "case": "torque-half",
+        "tau": 0.05,
+        "dimension": "space",
+        "errors": {
+          "integrated_purity": 3.4211302863282764e-10,
+          "available_light_recovery": 2.222383162560664e-09,
+          "average_product_kg_s": 2.5682460410712525e-09,
+          "endpoint_purity": 3.8731871829538745e-10,
+          "endpoint_product_kg_s": 2.908094751512284e-09,
+          "average_drive_w": 2.4245161950443115e-08,
+          "average_bath_into_gas_w": 2.0525943313702443e-08,
+          "account_j_per_collected_light_atom": 2.1959845114361627e-08
+        },
+        "passed": true
+      },
+      {
+        "case": "torque-half",
+        "tau": 0.05,
+        "dimension": "time",
+        "errors": {
+          "integrated_purity": 3.1793369872955176e-09,
+          "available_light_recovery": 2.0640191608732416e-08,
+          "average_product_kg_s": 2.385437988960794e-08,
+          "endpoint_purity": 3.7740323155971794e-09,
+          "endpoint_product_kg_s": 2.8313978707946274e-08,
+          "average_drive_w": 6.776062573677744e-06,
+          "average_bath_into_gas_w": 0.00015169708355994486,
+          "account_j_per_collected_light_atom": 6.7378337504806284e-06
+        },
+        "passed": true
+      },
+      {
+        "case": "torque-half",
+        "tau": 0.5,
+        "dimension": "space",
+        "errors": {
+          "integrated_purity": 3.2575656273039745e-09,
+          "available_light_recovery": 2.0584135528354844e-08,
+          "average_product_kg_s": 2.3877459390595354e-08,
+          "endpoint_purity": 4.535659411382233e-09,
+          "endpoint_product_kg_s": 3.319941161883167e-08,
+          "average_drive_w": 1.310692186688707e-06,
+          "average_bath_into_gas_w": 1.1614104274659385e-06,
+          "account_j_per_collected_light_atom": 1.3307082287271852e-06
+        },
+        "passed": true
+      },
+      {
+        "case": "torque-half",
+        "tau": 0.5,
+        "dimension": "time",
+        "errors": {
+          "integrated_purity": 1.969390763940635e-07,
+          "available_light_recovery": 1.2660119135160128e-06,
+          "average_product_kg_s": 1.4651130725257006e-06,
+          "endpoint_purity": 4.46245144283971e-09,
+          "endpoint_product_kg_s": 3.314694755103451e-08,
+          "average_drive_w": 2.003359977443717e-06,
+          "average_bath_into_gas_w": 0.0001394761655735782,
+          "account_j_per_collected_light_atom": 7.364787728104944e-07
+        },
+        "passed": true
+      },
+      {
+        "case": "torque-half",
+        "tau": 5.0,
+        "dimension": "space",
+        "errors": {
+          "integrated_purity": 5.4903971813465614e-08,
+          "available_light_recovery": 3.4261956952098954e-07,
+          "average_product_kg_s": 3.9812880688291484e-07,
+          "endpoint_purity": 5.731281301246661e-08,
+          "endpoint_product_kg_s": 4.151217841743682e-07,
+          "average_drive_w": 4.658415273497194e-06,
+          "average_bath_into_gas_w": 4.174434362927552e-06,
+          "account_j_per_collected_light_atom": 4.999997868072883e-06
+        },
+        "passed": true
+      },
+      {
+        "case": "torque-half",
+        "tau": 5.0,
+        "dimension": "time",
+        "errors": {
+          "integrated_purity": 6.597205598335055e-07,
+          "available_light_recovery": 4.121619806411792e-06,
+          "average_product_kg_s": 4.788616632995997e-06,
+          "endpoint_purity": 4.017380899384137e-14,
+          "endpoint_product_kg_s": 6.875705557330195e-16,
+          "average_drive_w": 5.531649468640927e-06,
+          "average_bath_into_gas_w": 9.51144178411111e-05,
+          "account_j_per_collected_light_atom": 1.4087904624177663e-06
+        },
+        "passed": true
+      }
+    ],
+    "sensitivity": [
+      {
+        "tau": 0.05,
+        "ranges": {
+          "integrated_purity": [
+            0.0759015500877404,
+            0.07592475832315011
+          ],
+          "available_light_recovery": [
+            0.4157861377130048,
+            0.4166114239110736
+          ],
+          "average_product_kg_s": [
+            6.013115511760515e-06,
+            6.026913299711331e-06
+          ],
+          "endpoint_purity": [
+            0.07590238444430039,
+            0.07593809148909869
+          ],
+          "endpoint_product_kg_s": [
+            6.005216923329003e-06,
+            6.026416263219938e-06
+          ],
+          "average_drive_w": [
+            0.01167091527579019,
+            0.186406282083198
+          ],
+          "average_bath_into_gas_w": [
+            -0.07541269709003262,
+            -0.004720203093277815
+          ],
+          "account_j_per_collected_light_atom": [
+            2.941036501350276e-22,
+            4.706729038445592e-21
+          ]
+        }
+      },
+      {
+        "tau": 0.5,
+        "ranges": {
+          "integrated_purity": [
+            0.07600439242481793,
+            0.07746984030085133
+          ],
+          "available_light_recovery": [
+            0.3675105169641624,
+            0.4129831859886546
+          ],
+          "average_product_kg_s": [
+            5.207786218536987e-07,
+            5.966252685496354e-07
+          ],
+          "endpoint_purity": [
+            0.07602531740128166,
+            0.07780471935988037
+          ],
+          "endpoint_product_kg_s": [
+            5.059354924325618e-07,
+            5.954058031719288e-07
+          ],
+          "average_drive_w": [
+            0.0700416471030448,
+            1.029135885807235
+          ],
+          "average_bath_into_gas_w": [
+            -0.2453796024309982,
+            -0.01654922024653794
+          ],
+          "account_j_per_collected_light_atom": [
+            1.776683970055739e-20,
+            2.933633771591638e-19
+          ]
+        }
+      },
+      {
+        "tau": 5.0,
+        "ranges": {
+          "integrated_purity": [
+            0.07632987756346592,
+            0.08199446481023226
+          ],
+          "available_light_recovery": [
+            0.2702431675983419,
+            0.4019522215098774
+          ],
+          "average_product_kg_s": [
+            3.615782286469258e-08,
+            5.781857924901714e-08
+          ],
+          "endpoint_purity": [
+            0.07634304992083682,
+            0.08223553951755426
+          ],
+          "endpoint_product_kg_s": [
+            3.556674848750737e-08,
+            5.774632009978402e-08
+          ],
+          "average_drive_w": [
+            0.1361886841464171,
+            1.759138642416306
+          ],
+          "average_bath_into_gas_w": [
+            -0.08099209455144563,
+            -0.006149927086752832
+          ],
+          "account_j_per_collected_light_atom": [
+            3.548635179940901e-19,
+            6.818097721970648e-18
+          ]
+        }
+      }
+    ],
+    "baseline": [
+      {
+        "case": "baseline",
+        "tau_s": 0.05,
+        "cells": 128.0,
+        "steps": 2048.0,
+        "temperature_k": 500.0,
+        "diffusivity_m2_s": 0.02,
+        "drag_hz": 2.0,
+        "torque_nm": 7.378072392003732e-05,
+        "conductivity_s_m": 1.0,
+        "duration_s": 0.25,
+        "omega_rad_s": 769.0600742457298,
+        "integrated_purity": 0.0759061981947319,
+        "available_light_recovery": 0.4164458641766539,
+        "endpoint_purity": 0.0759095347945577,
+        "endpoint_feed_light_recovery": 0.4995925353769385,
+        "average_product_atoms_s": 5.239422196783336e+20,
+        "endpoint_product_atoms_s": 5.237697919719643e+20,
+        "average_product_kg_s": 6.024145273538428e-06,
+        "endpoint_product_kg_s": 6.022159844648545e-06,
+        "current_a": 0.02252158849817989,
+        "ohmic_w": 0.000121491210642584,
+        "average_drive_w": 0.04666716797964114,
+        "average_bath_into_gas_w": -0.01887526276712564,
+        "account_j_per_collected_light_atom": 1.176467581044851e-21,
+        "species_error": 1.596829339326916e-14,
+        "momentum_error": 3.327473262339999e-15,
+        "energy_error": 1.332486876973121e-14,
+        "numerical_fraction": 0.0001488667122372675,
+        "product_light_atoms": 9.942615492372838e+18,
+        "product_heavy_atoms": 1.210429394272105e+20,
+        "remaining_atoms": 5.242628266757796e+19,
+        "drive_angular_impulse": 1.844518098000979e-05,
+        "outlet_angular_impulse": 1.37321080028351e-05,
+        "drag_angular_impulse": 1.373210800283513e-06,
+        "final_angular_momentum": 3.339862176891071e-06,
+        "numerical_loss_j": 1.736796966638366e-06
+      },
+      {
+        "case": "baseline",
+        "tau_s": 0.5,
+        "cells": 128.0,
+        "steps": 2048.0,
+        "temperature_k": 500.0,
+        "diffusivity_m2_s": 0.02,
+        "drag_hz": 2.0,
+        "torque_nm": 7.378072392003732e-05,
+        "conductivity_s_m": 1.0,
+        "duration_s": 2.5,
+        "omega_rad_s": 4121.287479382225,
+        "integrated_purity": 0.07631174662485966,
+        "available_light_recovery": 0.4025430888787366,
+        "endpoint_purity": 0.07639533508778983,
+        "endpoint_feed_light_recovery": 0.4797676396805514,
+        "average_product_atoms_s": 5.037592843845723e+19,
+        "endpoint_product_atoms_s": 4.997869909879365e+19,
+        "average_product_kg_s": 5.791748121626155e-07,
+        "endpoint_product_kg_s": 5.746009075193468e-07,
+        "current_a": 0.02252158849817989,
+        "ohmic_w": 0.000121491210642584,
+        "average_drive_w": 0.2745360337358914,
+        "average_bath_into_gas_w": -0.06501502177939698,
+        "account_j_per_collected_light_atom": 7.144585617096324e-20,
+        "species_error": 1.645587487092623e-14,
+        "momentum_error": 1.813409922023122e-15,
+        "energy_error": 1.042493853998269e-14,
+        "numerical_fraction": 0.0001357876811981967,
+        "product_light_atoms": 9.610687717469026e+18,
+        "product_heavy_atoms": 1.163291333786741e+20,
+        "remaining_atoms": 5.242628266757798e+19,
+        "drive_angular_impulse": 0.0001844518098000948,
+        "outlet_angular_impulse": 8.30037434291251e-05,
+        "drag_angular_impulse": 8.30037434291251e-05,
+        "final_angular_momentum": 1.844432294184393e-05,
+        "numerical_loss_j": 9.319652856586654e-05
+      },
+      {
+        "case": "baseline",
+        "tau_s": 5.0,
+        "cells": 128.0,
+        "steps": 2048.0,
+        "temperature_k": 500.0,
+        "diffusivity_m2_s": 0.02,
+        "drag_hz": 2.0,
+        "torque_nm": 7.378072392003732e-05,
+        "conductivity_s_m": 1.0,
+        "duration_s": 25.0,
+        "omega_rad_s": 7039.363030336831,
+        "integrated_purity": 0.07755950381556287,
+        "available_light_recovery": 0.3652327849403236,
+        "endpoint_purity": 0.07761324922376635,
+        "endpoint_feed_light_recovery": 0.436558376650538,
+        "average_product_atoms_s": 4.497144218960195e+18,
+        "endpoint_product_atoms_s": 4.476383609968053e+18,
+        "average_product_kg_s": 5.169459587863911e-08,
+        "endpoint_product_kg_s": 5.145555353246116e-08,
+        "current_a": 0.02252158849817989,
+        "ohmic_w": 0.000121491210642584,
+        "average_drive_w": 0.5106498865065511,
+        "average_bath_into_gas_w": -0.02320930330257333,
+        "account_j_per_collected_light_atom": 1.464383124145096e-18,
+        "species_error": 2.376959703578234e-14,
+        "momentum_error": 7.080634425720111e-15,
+        "energy_error": 8.288880370993812e-15,
+        "numerical_fraction": 0.0001244092134550549,
+        "product_light_atoms": 8.719906855239492e+18,
+        "product_heavy_atoms": 1.037086986187654e+20,
+        "remaining_atoms": 5.242628266757802e+19,
+        "drive_angular_impulse": 0.001844518098001011,
+        "outlet_angular_impulse": 0.0001646346732100056,
+        "drag_angular_impulse": 0.001646346732100053,
+        "final_angular_momentum": 3.35366926909259e-05,
+        "numerical_loss_j": 0.001588238768279828
+      }
+    ]
+  },
+  "target": [
+    {
+      "backing": "copper",
+      "maximumK": 398.220185529089,
+      "inletK": 293.15,
+      "jointHistoryDifferenceK": 0.02624747971464103,
+      "currentA": 0.009992590530251404,
+      "deliveredChargedPowerW": 999.2590530251404,
+      "unresolvedNeutralPowerW": 0.7409469748595812,
+      "footprintM2": 0.0012701949817624137,
+      "frozenForcingTemperatureK": [
+        377.2061484232712,
+        419.2342226349068
+      ],
+      "columnContactRiseK": 78.66973711694673,
+      "conditional500KScreenCurrentA": 0.019672253748997677,
+      "maximumAuditErrorJ": 1.1431966413510963e-06
+    },
+    {
+      "backing": "stainless316",
+      "maximumK": 471.6533371781367,
+      "inletK": 293.15,
+      "jointHistoryDifferenceK": 0.02601757784429992,
+      "currentA": 0.009992590530251404,
+      "deliveredChargedPowerW": 999.2590530251404,
+      "unresolvedNeutralPowerW": 0.7409469748595812,
+      "footprintM2": 0.0012701949817624137,
+      "frozenForcingTemperatureK": [
+        435.9526697425094,
+        507.35400461376406
+      ],
+      "columnContactRiseK": 78.66973711694673,
+      "conditional500KScreenCurrentA": 0.01157943254091536,
+      "maximumAuditErrorJ": 1.7629226931603625e-06
+    }
+  ],
+  "SHA256": {
+    "/Users/noahs/Developer/mass-spinner/output/graduate-target-joint-20261129/campaign.json": "41213c3557cb02ac9f7d9adc3704ae53e3a42971490dab8db9795170cb08b2f8",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-target-joint-20261129/copper-joint-2/thermal.json": "55e4aa647f160c62ac8314a2cb6b968288738cac9f701175e451fb998086f8b5",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-target-joint-20261129/copper-joint-2/input.json": "54f785b6e5967d8bfab764e820e11c95ab478b1cc80c797f75950b56b2401285",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-target-joint-20261129/copper-joint-2/case.json": "59c9dc7661ccaff197678712930e000bbe6b862ebe7aaf6d98de2bf569e11aad",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-target-joint-20261129/copper-joint-2/frozen.json": "9b85ca69609b24b29e238bdad944311525db63c531ae0ed55432f757b11e6d8b",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-target-joint-20261129/copper-joint-2/energy-audit.json": "04d4cbada8d43fee018637544f8fbd6a5a219bc582b987c27155537845b3d668",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-target-joint-20261129/stainless316-joint-2/thermal.json": "08d047947e71d4db86bfb12ec69b43337e6823dfd665050a602e6d5777aecd15",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-target-joint-20261129/stainless316-joint-2/input.json": "499380adacac1efa18d9969db9d5557ec588225d2c7b3eeeb3efcc054fd07b1f",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-target-joint-20261129/stainless316-joint-2/case.json": "348f1d4cd6e6aa04a74c3d2255e00ca91a1e12381ecf940458b03dd626c6637e",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-target-joint-20261129/stainless316-joint-2/frozen.json": "c58b673338089f3af1e034f1ca1d6e9e922ee7f83bcbdf54197fb60967d98876",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-target-joint-20261129/stainless316-joint-2/energy-audit.json": "660148e67284f94d8eedb93af9208d691480d091ae38253a408f85f2671a2a4d",
+    "/Users/noahs/Developer/mass-spinner/scientific/continuous-extraction/process.rs": "288c88825e50c85b8265c46845823cc858c2360946c88c8529911c81327a4323",
+    "/Users/noahs/Developer/mass-spinner/scientific/continuous-extraction/coupled.rs": "f4bc86aff154f7efc302d071afb5ecda816e799f4d1599a882cd091f50d0b16e",
+    "/Users/noahs/Developer/mass-spinner/scientific/continuous-extraction/reference.rs": "d9d39b018e60800e078b8aa8db32b88bc51c55ff8e52f7856bbcc0caa83917d0",
+    "/Users/noahs/Developer/mass-spinner/scientific/continuous-extraction/audit_process.py": "5049c2bd48e2a48c2c7f38b5b7778bde1795981028f54f38948f577f8943469d",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-process-studies-20261130/separator.csv": "525a9b7514438d2359c1210ccce635653844050dde9e1ae3f20bc14e7d399678"
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "caseCount": 16,
+  "passingCases": 16,
+  "testCount": 76,
+  "cases": [
+    {
+      "tau": 0.01,
+      "theta": 1.0,
+      "q": 0.001,
+      "iterations": 11,
+      "relativeResidual": 5.759116319393919e-11,
+      "relativeStepError": 2.384636933351512e-10
+    },
+    {
+      "tau": 0.01,
+      "theta": 1.0,
+      "q": 0.1,
+      "iterations": 10,
+      "relativeResidual": 5.4466362227362243e-11,
+      "relativeStepError": 1.0545950983971125e-10
+    },
+    {
+      "tau": 0.01,
+      "theta": 5.0,
+      "q": 0.001,
+      "iterations": 8,
+      "relativeResidual": 3.811270913571151e-12,
+      "relativeStepError": 8.202523737810196e-12
+    },
+    {
+      "tau": 0.01,
+      "theta": 5.0,
+      "q": 0.1,
+      "iterations": 8,
+      "relativeResidual": 4.312195149070812e-11,
+      "relativeStepError": 5.4508367177366596e-11
+    },
+    {
+      "tau": 1.0,
+      "theta": 1.0,
+      "q": 0.001,
+      "iterations": 12,
+      "relativeResidual": 5.899370682728339e-11,
+      "relativeStepError": 3.83013234576518e-11
+    },
+    {
+      "tau": 1.0,
+      "theta": 1.0,
+      "q": 0.1,
+      "iterations": 11,
+      "relativeResidual": 7.471713250947657e-11,
+      "relativeStepError": 5.894710702495328e-11
+    },
+    {
+      "tau": 1.0,
+      "theta": 5.0,
+      "q": 0.001,
+      "iterations": 8,
+      "relativeResidual": 2.086235200379155e-11,
+      "relativeStepError": 1.1162318658674108e-11
+    },
+    {
+      "tau": 1.0,
+      "theta": 5.0,
+      "q": 0.1,
+      "iterations": 10,
+      "relativeResidual": 1.856600624270344e-11,
+      "relativeStepError": 1.4983370695104177e-11
+    },
+    {
+      "tau": 1000.0,
+      "theta": 1.0,
+      "q": 0.001,
+      "iterations": 15,
+      "relativeResidual": 5.838026227195831e-11,
+      "relativeStepError": 7.318770562011595e-11
+    },
+    {
+      "tau": 1000.0,
+      "theta": 1.0,
+      "q": 0.1,
+      "iterations": 15,
+      "relativeResidual": 1.720200501484645e-11,
+      "relativeStepError": 2.7246192451766445e-11
+    },
+    {
+      "tau": 1000.0,
+      "theta": 5.0,
+      "q": 0.001,
+      "iterations": 13,
+      "relativeResidual": 1.573892680012628e-11,
+      "relativeStepError": 1.559707531841533e-11
+    },
+    {
+      "tau": 1000.0,
+      "theta": 5.0,
+      "q": 0.1,
+      "iterations": 14,
+      "relativeResidual": 9.55095718597821e-11,
+      "relativeStepError": 7.154094417979919e-11
+    },
+    {
+      "tau": 100000.0,
+      "theta": 1.0,
+      "q": 0.001,
+      "iterations": 15,
+      "relativeResidual": 7.133062392931614e-11,
+      "relativeStepError": 1.6069063333142404e-10
+    },
+    {
+      "tau": 100000.0,
+      "theta": 1.0,
+      "q": 0.1,
+      "iterations": 14,
+      "relativeResidual": 2.857471049060705e-11,
+      "relativeStepError": 7.876144678169433e-11
+    },
+    {
+      "tau": 100000.0,
+      "theta": 5.0,
+      "q": 0.001,
+      "iterations": 13,
+      "relativeResidual": 1.4394736465351432e-11,
+      "relativeStepError": 1.6618012792501103e-11
+    },
+    {
+      "tau": 100000.0,
+      "theta": 5.0,
+      "q": 0.1,
+      "iterations": 14,
+      "relativeResidual": 9.846496162774952e-12,
+      "relativeStepError": 1.4124351794562556e-11
+    }
+  ],
+  "sourceSHA256": {
+    "gmres.rs": "07a87ba6df3f29b2e0d17c1e2f4a7c7febd64189ea354846e10fdf84af0d7eaa",
+    "three_level_directional.rs": "9f13ae8e8d71faf7b736cac9f64e0d52a5c01d88a306f50158cd12fd5b97822c",
+    "three_level_transfer.rs": "17712b155c6df4ab87831fd00e23d49849ee3a46ca3b68060cda7dc58362d8ac",
+    "three_level_jacobian.rs": "6b5b5aba84c0d8d14b465d01ce22cadc808ff72280c2cc59bd10d83b684dec65",
+    "slab_directional.rs": "2a347c77949d2f8953414d478ce658a4da3d4db0659653e6e6fc875404fde6a3",
+    "slab_tangent.rs": "358540eb74bf2f24cbe7b65d0cbb874f846c25c40deef7a2a6f82c7d0c091e7b",
+    "slab_direct.rs": "40ff76256693093b5e5eb5a070f2e98817e3ea17e25f82eef8f9b17d45d65a7f",
+    "slab_mesh.rs": "2b96a8e7209cf5f651248ef7baf90643b2e0de6f86f0e76e9aab4efee0a8df88",
+    "slab_escape.rs": "e672a50f60fccf803a761ab86f361af678a17b9949bc11acb770915e4148e4b3",
+    "two_level_transfer.rs": "6d64e497dee44a7814ece734af15f71c5ddecf0f8d96cf83499e77fb5eccc0c2"
+  },
+  "testExecutableSHA256": "3433c8e62e00c06cb6aaf989ce07d0d203218a11b4f177cb03ae6490fa9e87f2",
+  "rawManifestSHA256": "6ca014f32da0977e1d4060711fd7c8ec020752b84c13996b8969af2ebe73c2b3",
+  "nonlinearSolverQualified": false,
+  "largeGridQualified": false,
+  "physicalValidation": false,
+  "appIntegrationAllowed": false
+}

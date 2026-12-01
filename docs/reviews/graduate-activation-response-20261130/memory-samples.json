@@ -1,0 +1,54 @@
+{
+  "unit": "KiB",
+  "measurement": "Native process RSS samples from ps; not peak memory.",
+  "samples": [
+    {
+      "campaign": "confirmation",
+      "pid": 45190,
+      "elapsed": "01:40",
+      "rss": 765072
+    },
+    {
+      "campaign": "confirmation",
+      "pid": 45193,
+      "elapsed": "01:39",
+      "rss": 767552
+    },
+    {
+      "campaign": "first extension",
+      "pid": 56186,
+      "elapsed": "00:39",
+      "rss": 494080
+    },
+    {
+      "campaign": "first extension",
+      "pid": 56187,
+      "elapsed": "00:39",
+      "rss": 492512
+    },
+    {
+      "campaign": "fresh extension",
+      "pid": 71712,
+      "elapsed": "01:05",
+      "rss": 496928
+    },
+    {
+      "campaign": "fresh extension",
+      "pid": 71713,
+      "elapsed": "01:05",
+      "rss": 496032
+    },
+    {
+      "campaign": "fresh extension",
+      "pid": 71712,
+      "elapsed": "06:25",
+      "rss": 409616
+    },
+    {
+      "campaign": "fresh extension",
+      "pid": 71713,
+      "elapsed": "06:25",
+      "rss": 385200
+    }
+  ]
+}

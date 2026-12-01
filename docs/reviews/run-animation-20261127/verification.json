@@ -1,0 +1,11 @@
+{
+  "frames": 48,
+  "physicalDurationS": 15,
+  "fps": 12,
+  "firstK": 293.15,
+  "maximumK": 314.1505029806274,
+  "finalK": 293.155937775314,
+  "videoSHA256": "fac2480680eea819fa647447522d300b8380ee559680d18555fb400287983aba",
+  "shutdownMarkersVerified": true,
+  "scope": "Calculated app scenario. Weighted markers; illustrative hardware coordinates and slowed flight. No neutron scattering, attenuation or coolant-flow calculation."
+}

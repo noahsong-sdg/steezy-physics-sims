@@ -1,0 +1,33 @@
+{
+  "status": "complete",
+  "qualified": false,
+  "appIntegrationAllowed": false,
+  "inputSHA256": {
+    "/Users/noahs/Developer/mass-spinner/output/graduate-steel-approximate-importance-20261130/run.py": "eca6a85fa54b7873d293b5eb92badafc0448b3e2e97a0b8346626a44accffdfe",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-steel-candidate-forward-20261130/campaign.json": "b9a71d250b27c311bde329bf13f17219e77eec4183ef748db77ebf89101f97c2",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-steel-iteration-blocks-20261130/campaign.json": "fd3491811d541fd81944bfd1313909bcf4a9d7dd9d34ca7b65824ffb102b45bf",
+    "/Users/noahs/Developer/mass-spinner/docs/requirements/studies/S-02-APPROXIMATE-IMPORTANCE.md": "004a31de58fcca34282348d0df6dd91cda41bae88747217e67d8bb658d98811b",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-steel-candidate-forward-20261130/seed-2601/statepoint.400.h5": "9a88c8a9de1b093cd8f7de0568a7a8fda9a4b203bbde91e35cc77de1e2982afc",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-steel-candidate-forward-20261130/seed-2602/statepoint.400.h5": "80936dcb42cb171765e92a62a40024cbd26a45334ded67160f49a77c00c8d2ee",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-steel-full-energy-20261129/model.xml": "5e8d214d6b57a049ecd3481d4db67f3269afdf7238cad6c7dd012ae3f3c44e0b",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-steel-mgxs-generation-20261130/candidate-mgxs.h5": "449379a3579b766efbb4788946604b725a2a95c55ca78d056842769ed6f48b36",
+    "/Users/noahs/Developer/SALAMANDER/cardinal/install/bin/openmc": "7b28df8c85f6c5da68d3626dd75641955b72788ca90cdf031bc88768d16f9974",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-steel-approximate-importance-20261130/pilot/settings.xml": "07bad43f654033b06dfe29658dbb2ea9bbe74ae231e855b6c76327de1f7c1631",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-steel-approximate-importance-20261130/pilot/materials.xml": "923cfd111fc1471e6e0424be039127c62c566fedb205945827796aee26fd5fce",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-steel-approximate-importance-20261130/pilot/geometry.xml": "52bb24d3c0ed82d264e25113c590cb043f86bf3ed6fcc210b9e24601a300958b",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-steel-approximate-importance-20261130/pilot/tallies.xml": "aec3b570e2e37a0691c523d3587deacd9818e971bbed074f79b23c4e0f986bb2",
+    "/Users/noahs/Developer/mass-spinner/scientific/reactor-engineering/steel_forward_response.py": "9a9c3ec1ef07c598fc1cc0e61c257efdd98727cd4fe36e0d571125f827452fca",
+    "/Users/noahs/Developer/mass-spinner/scientific/reactor-engineering/steel_normalized_importance.py": "bffdbc53df200db3635a6ea29409a899c78857527cb7197b0dc99116a2fc7feb",
+    "/Users/noahs/Developer/mass-spinner/scientific/reactor-engineering/steel_fast_importance.py": "3127659557484281b36e5dc00d775071f4dc0ddc0cc67da4414119c1f69b94ed",
+    "/Users/noahs/Developer/mass-spinner/scientific/reactor-engineering/steel_multigroup_balance.py": "beb8d3e7e407a2bd5e4516b825e43915793bd452d02efe84c0ac7889646422bd",
+    "/Users/noahs/Developer/mass-spinner/scientific/reactor-engineering/steel_cadis_pilot.py": "05e4dd7bf377f7fb05e61a50e4ce7d3836be45416f8b748ef4ddab45829fb0fe",
+    "/Users/noahs/Developer/mass-spinner/scientific/reactor-engineering/steel_cadis_transport.py": "ba7d272e5a5c22193a82b0fa1f61ebe5643ab4c70e8a527e1967fda77b988aa4",
+    "/Users/noahs/Developer/mass-spinner/scientific/reactor-engineering/steel_precision.py": "3da159cddc20c7268648e6fa66d9bda592aa9bf44b33deecc4c27f20d66f52c6"
+  },
+  "coverage": {
+    "totalBins": 189000,
+    "positiveBins": 188874,
+    "usable": true
+  },
+  "weightWindowsSHA256": "d2e785136334b4bb242bfdc879fc485af85ac043b3d599e3fd2b20ba87077fbd"
+}

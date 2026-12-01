@@ -1,0 +1,39 @@
+   Compiling mass-particles v0.1.0 (/Users/noahs/Developer/mass-spinner/scientific/rust-particles)
+    Finished `release` profile [optimized] target(s) in 3.25s
+     Running unittests src/lib.rs (scientific/rust-particles/target/release/build/mass-particles/32bc27662e79a513/out/mass_particles-32bc27662e79a513)
+
+running 14 tests
+test cell::tests::invalid_members_cannot_commit_velocities ... ok
+test random::tests::known_answer_and_exhaustion ... ok
+test partition::tests::cut_area_and_invalid_geometry ... ok
+test regime::tests::sampling_boundary ... ok
+test partition::tests::fixed_scan_retains_sparse_order_and_resets_scratch ... ok
+test resident::tests::invalid_step_preserves_state ... ok
+test resident::tests::bound_norm_retains_extreme_values_and_roundoff_margin ... ok
+test contact_poly::tests::roots_include_tangencies_and_resolved_close_crossings ... ok
+test resident::tests::near_wall_steps_remain_deferred ... ok
+test resident::tests::zero_field_drift_and_boundary_deferral ... ok
+test tests::energy_and_momentum ... ok
+test tests::invalid_input ... ok
+test tests::scaled_norm_extremes ... ok
+ell=1 q=0.1 seed=17 n=32768 S=0.845550537 E=1.185359267 seS=0.001996387 seE=0.006483966
+ell=1 q=0.1 seed=193 n=32768 S=0.844604492 E=1.194663036 seS=0.002001371 seE=0.006617218
+ell=1 q=1 seed=17 n=32768 S=0.120941162 E=0.053692044 seS=0.001801265 seE=0.001037894
+ell=1 q=1 seed=193 n=32768 S=0.121063232 E=0.052564286 seS=0.001802049 seE=0.001012423
+ell=1 q=2 seed=17 n=32768 S=0.020019531 E=0.002672913 seS=0.000773780 seE=0.000128539
+ell=1 q=2 seed=193 n=32768 S=0.022949219 E=0.003218036 seS=0.000827226 seE=0.000145172
+ell=6.666666666666667 q=0.1 seed=17 n=32768 S=0.909362793 E=1.311686771 seS=0.001586001 seE=0.006615578
+ell=6.666666666666667 q=0.1 seed=193 n=32768 S=0.908294678 E=1.316925928 seS=0.001594382 seE=0.006726792
+ell=6.666666666666667 q=1 seed=17 n=32768 S=0.286315918 E=0.228276238 seS=0.002497223 seE=0.002885208
+ell=6.666666666666667 q=1 seed=193 n=32768 S=0.287719727 E=0.226150476 seS=0.002500875 seE=0.002885545
+ell=6.666666666666667 q=2 seed=17 n=32768 S=0.081268311 E=0.037097614 seS=0.001509512 seE=0.001042691
+ell=6.666666666666667 q=2 seed=193 n=32768 S=0.084350586 E=0.037779029 seS=0.001535290 seE=0.001043279
+test contact::ballistic_test::first_contact_matches_collisionless_survival_and_energy ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+   Doc-tests mass_particles
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

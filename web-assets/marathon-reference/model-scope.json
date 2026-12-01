@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-11-29",
+  "purpose": "Explore plasma separation and compare conditional beam-target designs. This project does not establish company hardware performance or a complete nuclear power plant.",
+  "objectives": [
+    {
+      "id": "beam",
+      "question": "Can the charged beam reach the target, and what neutron output follows?",
+      "available": "Prescribed-source reactions and an offline charged-beam envelope coupled to target input.",
+      "missing": "Measured beam delivery, neutral products, molecular ions and energy-angle validation."
+    },
+    {
+      "id": "target",
+      "question": "How do the two backings respond to heating and cooling?",
+      "available": "Live one-dimensional conduction and recorded radial solid/coolant scenarios.",
+      "missing": "Measured film properties, real channel and mount geometry, qualified material failure and life."
+    },
+    {
+      "id": "radiation",
+      "question": "What radiation and activation follow from operation and shutdown?",
+      "available": "Restricted prompt neutron/photon heating and offline transport/activation studies.",
+      "missing": "Deep-detector precision, benchmark closure, activation completeness and shutdown validation."
+    }
+  ],
+  "displays": [
+    {
+      "name": "Live target",
+      "meaning": "Recalculates with controls using assumed material and source inputs."
+    },
+    {
+      "name": "Recorded reference",
+      "meaning": "A saved case. Its curves do not follow the current controls."
+    },
+    {
+      "name": "Animation",
+      "meaning": "Selected calculated quantities drive weighted markers and heat colours. Hardware shape and particle flight remain illustrative."
+    }
+  ],
+  "gates": [
+    {
+      "id": "deep-steel",
+      "label": "Deep steel detector precision",
+      "evidence": "output/physics-validation-split-controls/fast-summary.json",
+      "field": "deepPrecisionScreenPassed",
+      "expected": true
+    },
+    {
+      "id": "oktavian",
+      "label": "Matched-data shielding benchmark discrepancy",
+      "evidence": "output/physics-validation-split-controls/validation-summary.json",
+      "field": "oktavianResidualClosed",
+      "expected": true
+    },
+    {
+      "id": "activation",
+      "label": "Activation production and omitted heat",
+      "evidence": "output/physics-validation-split-controls/validation-summary.json",
+      "field": "activationComplete",
+      "expected": true
+    },
+    {
+      "id": "mount",
+      "label": "Physical support and material failure",
+      "evidence": "output/physics-validation-split-controls/validation-summary.json",
+      "field": "physicalClampPeakConverged",
+      "expected": true
+    },
+    {
+      "id": "coupling",
+      "label": "Target radial and time temperature checks",
+      "evidence": "output/graduate-target-refinement-20261129/campaign.json",
+      "field": "numericalTemperatureChecksPassed",
+      "expected": true
+    },
+    {
+      "id": "materials",
+      "label": "Applicable source and material measurements",
+      "evidence": null
+    },
+    {
+      "id": "centrifuge",
+      "label": "Independent centrifuge experimental validation",
+      "evidence": null
+    },
+    {
+      "id": "review",
+      "label": "Independent human physics review",
+      "evidence": null
+    }
+  ],
+  "scope": "Legacy qualified flags apply only to each recorded numerical check. They do not establish experimental device validation. New delayed or full-assembly results remain outside the live app until their own gates pass."
+}

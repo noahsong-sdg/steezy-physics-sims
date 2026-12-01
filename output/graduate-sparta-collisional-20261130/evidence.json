@@ -1,0 +1,2181 @@
+{
+  "status": "MATCHED_COLLISIONAL_PASS",
+  "runs": 192,
+  "refinements": [
+    {
+      "coarse": 0,
+      "fine": 1,
+      "eta": 0.1,
+      "alpha": 1.0,
+      "checks": {
+        "survival": {
+          "mean": -0.00048828125,
+          "target": 0.0,
+          "standard_error": 0.0003239274765643444,
+          "budget": 0.006943564859386067,
+          "pass": true
+        },
+        "energy": {
+          "mean": -0.0008735469279680871,
+          "target": 0.0,
+          "standard_error": 0.0008085138409358248,
+          "budget": 0.00985108304561495,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 0,
+      "fine": 1,
+      "eta": 0.1,
+      "alpha": 1.5,
+      "checks": {
+        "survival": {
+          "mean": 0.0001068115234375,
+          "target": 0.0,
+          "standard_error": 0.0004542747632126176,
+          "budget": 0.007725648579275705,
+          "pass": true
+        },
+        "energy": {
+          "mean": 1.2699889500318584e-05,
+          "target": 0.0,
+          "standard_error": 0.0008290482130366482,
+          "budget": 0.009974289278219889,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 0,
+      "fine": 1,
+      "eta": 0.1,
+      "alpha": 2.0,
+      "checks": {
+        "survival": {
+          "mean": -7.62939453125e-05,
+          "target": 0.0,
+          "standard_error": 0.00046574730237635857,
+          "budget": 0.007794483814258152,
+          "pass": true
+        },
+        "energy": {
+          "mean": 0.001287606301183443,
+          "target": 0.0,
+          "standard_error": 0.0008671030025538268,
+          "budget": 0.010202618015322962,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 0,
+      "fine": 1,
+      "eta": 1.0,
+      "alpha": 1.0,
+      "checks": {
+        "survival": {
+          "mean": -0.0014801025390625,
+          "target": 0.0,
+          "standard_error": 0.0016323101040428356,
+          "budget": 0.014793860624257013,
+          "pass": true
+        },
+        "energy": {
+          "mean": -0.0013279089688939191,
+          "target": 0.0,
+          "standard_error": 0.002542821768999634,
+          "budget": 0.020256930613997807,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 0,
+      "fine": 1,
+      "eta": 1.0,
+      "alpha": 1.5,
+      "checks": {
+        "survival": {
+          "mean": -0.0030364990234375,
+          "target": 0.0,
+          "standard_error": 0.0008754432412749484,
+          "budget": 0.01025265944764969,
+          "pass": true
+        },
+        "energy": {
+          "mean": -0.0038439907566370293,
+          "target": 0.0,
+          "standard_error": 0.001961146403775729,
+          "budget": 0.016766878422654376,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 0,
+      "fine": 1,
+      "eta": 1.0,
+      "alpha": 2.0,
+      "checks": {
+        "survival": {
+          "mean": -0.0006103515625,
+          "target": 0.0,
+          "standard_error": 0.0014747707118685765,
+          "budget": 0.01384862427121146,
+          "pass": true
+        },
+        "energy": {
+          "mean": -0.0025322924069869288,
+          "target": 0.0,
+          "standard_error": 0.001246057761704864,
+          "budget": 0.012476346570229183,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 0,
+      "fine": 1,
+      "eta": 3.0,
+      "alpha": 1.0,
+      "checks": {
+        "survival": {
+          "mean": -0.0016937255859375,
+          "target": 0.0,
+          "standard_error": 0.0024961532114077464,
+          "budget": 0.01997691926844648,
+          "pass": true
+        },
+        "energy": {
+          "mean": 0.00038800642752249287,
+          "target": 0.0,
+          "standard_error": 0.0033134749055212017,
+          "budget": 0.02488084943312721,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 0,
+      "fine": 1,
+      "eta": 3.0,
+      "alpha": 1.5,
+      "checks": {
+        "survival": {
+          "mean": -0.000885009765625,
+          "target": 0.0,
+          "standard_error": 0.0009896670690880233,
+          "budget": 0.01093800241452814,
+          "pass": true
+        },
+        "energy": {
+          "mean": -0.0004878834929783124,
+          "target": 0.0,
+          "standard_error": 0.0005181036374042099,
+          "budget": 0.00810862182442526,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 0,
+      "fine": 1,
+      "eta": 3.0,
+      "alpha": 2.0,
+      "checks": {
+        "survival": {
+          "mean": -0.0001220703125,
+          "target": 0.0,
+          "standard_error": 0.0009825838737828167,
+          "budget": 0.010895503242696902,
+          "pass": true
+        },
+        "energy": {
+          "mean": 8.30942513117966e-05,
+          "target": 0.0,
+          "standard_error": 0.0020339796627005767,
+          "budget": 0.01720387797620346,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 0,
+      "fine": 1,
+      "eta": 10.0,
+      "alpha": 1.0,
+      "checks": {
+        "survival": {
+          "mean": -0.001312255859375,
+          "target": 0.0,
+          "standard_error": 0.0013914810931613766,
+          "budget": 0.013348886558968261,
+          "pass": true
+        },
+        "energy": {
+          "mean": 0.0015954757199613534,
+          "target": 0.0,
+          "standard_error": 0.0020972794445036635,
+          "budget": 0.017583676667021982,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 0,
+      "fine": 1,
+      "eta": 10.0,
+      "alpha": 1.5,
+      "checks": {
+        "survival": {
+          "mean": -0.00177001953125,
+          "target": 0.0,
+          "standard_error": 0.0015031262641631777,
+          "budget": 0.014018757584979065,
+          "pass": true
+        },
+        "energy": {
+          "mean": -0.001418314782842836,
+          "target": 0.0,
+          "standard_error": 0.0012220400422471777,
+          "budget": 0.012332240253483066,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 0,
+      "fine": 1,
+      "eta": 10.0,
+      "alpha": 2.0,
+      "checks": {
+        "survival": {
+          "mean": 0.0004119873046875,
+          "target": 0.0,
+          "standard_error": 0.0022021169441717317,
+          "budget": 0.01821270166503039,
+          "pass": true
+        },
+        "energy": {
+          "mean": 0.0018203119009858812,
+          "target": 0.0,
+          "standard_error": 0.0037421006117454333,
+          "budget": 0.0274526036704726,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 1,
+      "fine": 2,
+      "eta": 0.1,
+      "alpha": 1.0,
+      "checks": {
+        "survival": {
+          "mean": -1.52587890625e-05,
+          "target": 0.0,
+          "standard_error": 0.0020064969174778623,
+          "budget": 0.017038981504867174,
+          "pass": true
+        },
+        "energy": {
+          "mean": -0.003038143383402421,
+          "target": 0.0,
+          "standard_error": 0.002544814173423837,
+          "budget": 0.020268885040543024,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 1,
+      "fine": 2,
+      "eta": 0.1,
+      "alpha": 1.5,
+      "checks": {
+        "survival": {
+          "mean": -0.0001678466796875,
+          "target": 0.0,
+          "standard_error": 0.0024041673670331925,
+          "budget": 0.019425004202199156,
+          "pass": true
+        },
+        "energy": {
+          "mean": -0.001972372507682618,
+          "target": 0.0,
+          "standard_error": 0.0028021919774915967,
+          "budget": 0.02181315186494958,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 1,
+      "fine": 2,
+      "eta": 0.1,
+      "alpha": 2.0,
+      "checks": {
+        "survival": {
+          "mean": -0.000518798828125,
+          "target": 0.0,
+          "standard_error": 0.002564142534245527,
+          "budget": 0.020384855205473163,
+          "pass": true
+        },
+        "energy": {
+          "mean": -0.004143433250897749,
+          "target": 0.0,
+          "standard_error": 0.0024130372580409036,
+          "budget": 0.01947822354824542,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 1,
+      "fine": 2,
+      "eta": 1.0,
+      "alpha": 1.0,
+      "checks": {
+        "survival": {
+          "mean": 3.0517578125e-05,
+          "target": 0.0,
+          "standard_error": 0.0024829508660253958,
+          "budget": 0.019897705196152374,
+          "pass": true
+        },
+        "energy": {
+          "mean": -0.0018508509919750796,
+          "target": 0.0,
+          "standard_error": 0.004059593579140662,
+          "budget": 0.02935756147484397,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 1,
+      "fine": 2,
+      "eta": 1.0,
+      "alpha": 1.5,
+      "checks": {
+        "survival": {
+          "mean": 0.001861572265625,
+          "target": 0.0,
+          "standard_error": 0.002981105574755631,
+          "budget": 0.022886633448533786,
+          "pass": true
+        },
+        "energy": {
+          "mean": 0.0010620694376041462,
+          "target": 0.0,
+          "standard_error": 0.002340546787893359,
+          "budget": 0.019043280727360154,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 1,
+      "fine": 2,
+      "eta": 1.0,
+      "alpha": 2.0,
+      "checks": {
+        "survival": {
+          "mean": -0.0007171630859375,
+          "target": 0.0,
+          "standard_error": 0.0016869302703289625,
+          "budget": 0.015121581621973777,
+          "pass": true
+        },
+        "energy": {
+          "mean": -0.0011188382113290554,
+          "target": 0.0,
+          "standard_error": 0.0019305247269758815,
+          "budget": 0.016583148361855288,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 1,
+      "fine": 2,
+      "eta": 3.0,
+      "alpha": 1.0,
+      "checks": {
+        "survival": {
+          "mean": -0.0004119873046875,
+          "target": 0.0,
+          "standard_error": 0.0024912981491345436,
+          "budget": 0.01994778889480726,
+          "pass": true
+        },
+        "energy": {
+          "mean": -0.00502447934014176,
+          "target": 0.0,
+          "standard_error": 0.003227036903867636,
+          "budget": 0.024362221423205817,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 1,
+      "fine": 2,
+      "eta": 3.0,
+      "alpha": 1.5,
+      "checks": {
+        "survival": {
+          "mean": 0.0002593994140625,
+          "target": 0.0,
+          "standard_error": 0.001079642446528397,
+          "budget": 0.011477854679170382,
+          "pass": true
+        },
+        "energy": {
+          "mean": -0.0003199353575925462,
+          "target": 0.0,
+          "standard_error": 0.0007354165623801311,
+          "budget": 0.009412499374280786,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 1,
+      "fine": 2,
+      "eta": 3.0,
+      "alpha": 2.0,
+      "checks": {
+        "survival": {
+          "mean": 0.0029296875,
+          "target": 0.0,
+          "standard_error": 0.001970689000361687,
+          "budget": 0.016824134002170123,
+          "pass": true
+        },
+        "energy": {
+          "mean": 0.0010966447768752732,
+          "target": 0.0,
+          "standard_error": 0.00275048354232579,
+          "budget": 0.02150290125395474,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 1,
+      "fine": 2,
+      "eta": 10.0,
+      "alpha": 1.0,
+      "checks": {
+        "survival": {
+          "mean": -0.00042724609375,
+          "target": 0.0,
+          "standard_error": 0.0016022939484865656,
+          "budget": 0.014613763690919393,
+          "pass": true
+        },
+        "energy": {
+          "mean": -0.0019058857770906101,
+          "target": 0.0,
+          "standard_error": 0.0013085024523738396,
+          "budget": 0.012851014714243037,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 1,
+      "fine": 2,
+      "eta": 10.0,
+      "alpha": 1.5,
+      "checks": {
+        "survival": {
+          "mean": 0.00146484375,
+          "target": 0.0,
+          "standard_error": 0.0016503963432739632,
+          "budget": 0.01490237805964378,
+          "pass": true
+        },
+        "energy": {
+          "mean": 0.002970487887807738,
+          "target": 0.0,
+          "standard_error": 0.0013817018134208738,
+          "budget": 0.013290210880525243,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 1,
+      "fine": 2,
+      "eta": 10.0,
+      "alpha": 2.0,
+      "checks": {
+        "survival": {
+          "mean": -0.0012054443359375,
+          "target": 0.0,
+          "standard_error": 0.002291106034468176,
+          "budget": 0.018746636206809057,
+          "pass": true
+        },
+        "energy": {
+          "mean": -0.0029067415413830122,
+          "target": 0.0,
+          "standard_error": 0.002091091227530282,
+          "budget": 0.017546547365181693,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 2,
+      "fine": 3,
+      "eta": 0.1,
+      "alpha": 1.0,
+      "checks": {
+        "survival": {
+          "mean": 0.0013427734375,
+          "target": 0.0,
+          "standard_error": 0.0012484418823983272,
+          "budget": 0.012490651294389962,
+          "pass": true
+        },
+        "energy": {
+          "mean": 0.000512953160009752,
+          "target": 0.0,
+          "standard_error": 0.000926252804506079,
+          "budget": 0.010557516827036473,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 2,
+      "fine": 3,
+      "eta": 0.1,
+      "alpha": 1.5,
+      "checks": {
+        "survival": {
+          "mean": 0.00127410888671875,
+          "target": 0.0,
+          "standard_error": 0.0015802058237858884,
+          "budget": 0.014481234942715332,
+          "pass": true
+        },
+        "energy": {
+          "mean": -0.00055865952584256,
+          "target": 0.0,
+          "standard_error": 0.001086518897111176,
+          "budget": 0.011519113382667055,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 2,
+      "fine": 3,
+      "eta": 0.1,
+      "alpha": 2.0,
+      "checks": {
+        "survival": {
+          "mean": 0.001583099365234375,
+          "target": 0.0,
+          "standard_error": 0.001287965557666236,
+          "budget": 0.012727793345997416,
+          "pass": true
+        },
+        "energy": {
+          "mean": 0.00045325281917269616,
+          "target": 0.0,
+          "standard_error": 0.0007785030794085099,
+          "budget": 0.00967101847645106,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 2,
+      "fine": 3,
+      "eta": 1.0,
+      "alpha": 1.0,
+      "checks": {
+        "survival": {
+          "mean": 0.001995086669921875,
+          "target": 0.0,
+          "standard_error": 0.0014799239191771408,
+          "budget": 0.013879543515062844,
+          "pass": true
+        },
+        "energy": {
+          "mean": 0.0014458502832052841,
+          "target": 0.0,
+          "standard_error": 0.0010580260974082337,
+          "budget": 0.011348156584449404,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 2,
+      "fine": 3,
+      "eta": 1.0,
+      "alpha": 1.5,
+      "checks": {
+        "survival": {
+          "mean": 0.000728607177734375,
+          "target": 0.0,
+          "standard_error": 0.0022416781043856733,
+          "budget": 0.01845006862631404,
+          "pass": true
+        },
+        "energy": {
+          "mean": -0.0013136000784616311,
+          "target": 0.0,
+          "standard_error": 0.0015076433089580396,
+          "budget": 0.01404585985374824,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 2,
+      "fine": 3,
+      "eta": 1.0,
+      "alpha": 2.0,
+      "checks": {
+        "survival": {
+          "mean": 0.001911163330078125,
+          "target": 0.0,
+          "standard_error": 0.0009715902384763688,
+          "budget": 0.010829541430858212,
+          "pass": true
+        },
+        "energy": {
+          "mean": 0.000408929590423511,
+          "target": 0.0,
+          "standard_error": 0.000872713244918249,
+          "budget": 0.010236279469509495,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 2,
+      "fine": 3,
+      "eta": 3.0,
+      "alpha": 1.0,
+      "checks": {
+        "survival": {
+          "mean": 0.00281524658203125,
+          "target": 0.0,
+          "standard_error": 0.0008906154025547842,
+          "budget": 0.010343692415328705,
+          "pass": true
+        },
+        "energy": {
+          "mean": 0.004974061783068709,
+          "target": 0.0,
+          "standard_error": 0.0007913693517621917,
+          "budget": 0.009748216110573152,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 2,
+      "fine": 3,
+      "eta": 3.0,
+      "alpha": 1.5,
+      "checks": {
+        "survival": {
+          "mean": 0.000431060791015625,
+          "target": 0.0,
+          "standard_error": 0.0012425904254040688,
+          "budget": 0.012455542552424412,
+          "pass": true
+        },
+        "energy": {
+          "mean": 0.0013703055777208803,
+          "target": 0.0,
+          "standard_error": 0.001061381531563851,
+          "budget": 0.011368289189383107,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 2,
+      "fine": 3,
+      "eta": 3.0,
+      "alpha": 2.0,
+      "checks": {
+        "survival": {
+          "mean": -0.00185394287109375,
+          "target": 0.0,
+          "standard_error": 0.0011822279608013598,
+          "budget": 0.012093367764808158,
+          "pass": true
+        },
+        "energy": {
+          "mean": -0.0035324218906994803,
+          "target": 0.0,
+          "standard_error": 0.00048146145067648466,
+          "budget": 0.007888768704058908,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 2,
+      "fine": 3,
+      "eta": 10.0,
+      "alpha": 1.0,
+      "checks": {
+        "survival": {
+          "mean": 0.002899169921875,
+          "target": 0.0,
+          "standard_error": 0.0011748111552385189,
+          "budget": 0.012048866931431115,
+          "pass": true
+        },
+        "energy": {
+          "mean": 0.0018285847644334968,
+          "target": 0.0,
+          "standard_error": 0.0017219967152079974,
+          "budget": 0.015331980291247986,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 2,
+      "fine": 3,
+      "eta": 10.0,
+      "alpha": 1.5,
+      "checks": {
+        "survival": {
+          "mean": 0.000125885009765625,
+          "target": 0.0,
+          "standard_error": 0.0014249668751310065,
+          "budget": 0.013549801250786038,
+          "pass": true
+        },
+        "energy": {
+          "mean": -0.0004584865529791149,
+          "target": 0.0,
+          "standard_error": 0.0013631550732165457,
+          "budget": 0.013178930439299276,
+          "pass": true
+        }
+      }
+    },
+    {
+      "coarse": 2,
+      "fine": 3,
+      "eta": 10.0,
+      "alpha": 2.0,
+      "checks": {
+        "survival": {
+          "mean": 0.00086212158203125,
+          "target": 0.0,
+          "standard_error": 0.0016275902588567983,
+          "budget": 0.01476554155314079,
+          "pass": true
+        },
+        "energy": {
+          "mean": 0.0007568968154659031,
+          "target": 0.0,
+          "standard_error": 0.0012987734135104538,
+          "budget": 0.012792640481062722,
+          "pass": true
+        }
+      }
+    }
+  ],
+  "rust_comparisons": [
+    {
+      "eta": 0.1,
+      "alpha": 1.0,
+      "checks": {
+        "survival": {
+          "sparta_minus_rust": 0.0013885498046875,
+          "pooled_standard_error": 0.0014580329872405688,
+          "budget": 0.013748197923443412,
+          "pass": true
+        },
+        "energy": {
+          "sparta_minus_rust": -0.0005303360685255942,
+          "pooled_standard_error": 0.0017787217248603209,
+          "budget": 0.015672330349161927,
+          "pass": true
+        }
+      }
+    },
+    {
+      "eta": 0.1,
+      "alpha": 1.5,
+      "checks": {
+        "survival": {
+          "sparta_minus_rust": 0.00199127197265625,
+          "pooled_standard_error": 0.001784261865155322,
+          "budget": 0.01570557119093193,
+          "pass": true
+        },
+        "energy": {
+          "sparta_minus_rust": 0.0002971509705747555,
+          "pooled_standard_error": 0.002721969941223112,
+          "budget": 0.021331819647338674,
+          "pass": true
+        }
+      }
+    },
+    {
+      "eta": 0.1,
+      "alpha": 2.0,
+      "checks": {
+        "survival": {
+          "sparta_minus_rust": 0.001781463623046875,
+          "pooled_standard_error": 0.001429249524755021,
+          "budget": 0.013575497148530125,
+          "pass": true
+        },
+        "energy": {
+          "sparta_minus_rust": -3.95806777169494e-05,
+          "pooled_standard_error": 0.002301882352781476,
+          "budget": 0.018811294116688856,
+          "pass": true
+        }
+      }
+    },
+    {
+      "eta": 1.0,
+      "alpha": 1.0,
+      "checks": {
+        "survival": {
+          "sparta_minus_rust": 0.001323699951171875,
+          "pooled_standard_error": 0.0007992648046091453,
+          "budget": 0.009795588827654873,
+          "pass": true
+        },
+        "energy": {
+          "sparta_minus_rust": -1.1835283666883356e-05,
+          "pooled_standard_error": 0.0031014930708323893,
+          "budget": 0.023608958424994338,
+          "pass": true
+        }
+      }
+    },
+    {
+      "eta": 1.0,
+      "alpha": 1.5,
+      "checks": {
+        "survival": {
+          "sparta_minus_rust": -4.9591064453125e-05,
+          "pooled_standard_error": 0.002365894598432194,
+          "budget": 0.019195367590593163,
+          "pass": true
+        },
+        "energy": {
+          "sparta_minus_rust": -0.0013670017896670883,
+          "pooled_standard_error": 0.002116786710168087,
+          "budget": 0.017700720261008523,
+          "pass": true
+        }
+      }
+    },
+    {
+      "eta": 1.0,
+      "alpha": 2.0,
+      "checks": {
+        "survival": {
+          "sparta_minus_rust": -0.001216888427734375,
+          "pooled_standard_error": 0.0019027285251195976,
+          "budget": 0.016416371150717587,
+          "pass": true
+        },
+        "energy": {
+          "sparta_minus_rust": -0.0013793844689662937,
+          "pooled_standard_error": 0.0023053685516851406,
+          "budget": 0.018832211310110845,
+          "pass": true
+        }
+      }
+    }
+  ],
+  "highest_count_groups": [
+    {
+      "eta": 0.1,
+      "alpha": 1.0,
+      "means": {
+        "survival": 0.288818359375,
+        "energy": 0.2291253185082225,
+        "initial_energy": 1.4965922418095026,
+        "accepted_per_initial": 0.024051666259765625
+      }
+    },
+    {
+      "eta": 0.1,
+      "alpha": 1.5,
+      "means": {
+        "survival": 0.28882598876953125,
+        "energy": 0.2291575513712881,
+        "initial_energy": 1.4965922418095026,
+        "accepted_per_initial": 0.024166107177734375
+      }
+    },
+    {
+      "eta": 0.1,
+      "alpha": 2.0,
+      "means": {
+        "survival": 0.2888603210449219,
+        "energy": 0.2290029773861473,
+        "initial_energy": 1.4965922418095026,
+        "accepted_per_initial": 0.024932861328125
+      }
+    },
+    {
+      "eta": 1.0,
+      "alpha": 1.0,
+      "means": {
+        "survival": 0.2877311706542969,
+        "energy": 0.22663944380184703,
+        "initial_energy": 1.4965922418095026,
+        "accepted_per_initial": 0.24972915649414062
+      }
+    },
+    {
+      "eta": 1.0,
+      "alpha": 1.5,
+      "means": {
+        "survival": 0.2872123718261719,
+        "energy": 0.22586266412969982,
+        "initial_energy": 1.4965922418095026,
+        "accepted_per_initial": 0.24240875244140625
+      }
+    },
+    {
+      "eta": 1.0,
+      "alpha": 2.0,
+      "means": {
+        "survival": 0.2873725891113281,
+        "energy": 0.22623194079635045,
+        "initial_energy": 1.4965922418095026,
+        "accepted_per_initial": 0.24880599975585938
+      }
+    },
+    {
+      "eta": 3.0,
+      "alpha": 1.0,
+      "means": {
+        "survival": 0.28583526611328125,
+        "energy": 0.22272893931602897,
+        "initial_energy": 1.4965922418095026,
+        "accepted_per_initial": 0.7473869323730469
+      }
+    },
+    {
+      "eta": 3.0,
+      "alpha": 1.5,
+      "means": {
+        "survival": 0.2847023010253906,
+        "energy": 0.2232270609919294,
+        "initial_energy": 1.4965922418095026,
+        "accepted_per_initial": 0.72515869140625
+      }
+    },
+    {
+      "eta": 3.0,
+      "alpha": 2.0,
+      "means": {
+        "survival": 0.28487396240234375,
+        "energy": 0.22128173910273632,
+        "initial_energy": 1.4965922418095026,
+        "accepted_per_initial": 0.7469253540039062
+      }
+    },
+    {
+      "eta": 10.0,
+      "alpha": 1.0,
+      "means": {
+        "survival": 0.28350830078125,
+        "energy": 0.22244318647371664,
+        "initial_energy": 1.4965922418095026,
+        "accepted_per_initial": 2.4946975708007812
+      }
+    },
+    {
+      "eta": 10.0,
+      "alpha": 1.5,
+      "means": {
+        "survival": 0.2830696105957031,
+        "energy": 0.22202141075516119,
+        "initial_energy": 1.4965922418095026,
+        "accepted_per_initial": 2.418476104736328
+      }
+    },
+    {
+      "eta": 10.0,
+      "alpha": 2.0,
+      "means": {
+        "survival": 0.28249359130859375,
+        "energy": 0.22087488552133527,
+        "initial_energy": 1.4965922418095026,
+        "accepted_per_initial": 2.490642547607422
+      }
+    }
+  ],
+  "initial_occupancy": [
+    {
+      "setting": 0,
+      "initial_mean_particles_per_cell": 8.533333333333333,
+      "initial_expected_axis_cell_particles": 0.35555555555555557
+    },
+    {
+      "setting": 1,
+      "initial_mean_particles_per_cell": 8.533333333333333,
+      "initial_expected_axis_cell_particles": 0.35555555555555557
+    },
+    {
+      "setting": 2,
+      "initial_mean_particles_per_cell": 2.1333333333333333,
+      "initial_expected_axis_cell_particles": 0.044444444444444446
+    },
+    {
+      "setting": 3,
+      "initial_mean_particles_per_cell": 8.533333333333333,
+      "initial_expected_axis_cell_particles": 0.17777777777777778
+    }
+  ],
+  "initial_regime_diagnostics": [
+    {
+      "setting": 0,
+      "eta": 0.1,
+      "alpha": 1.0,
+      "initial_viscosity_mean_free_path_over_radius": 17.768264326144934,
+      "initial_mean_collision_frequency_times_dt": 0.0015318893589837076
+    },
+    {
+      "setting": 0,
+      "eta": 0.1,
+      "alpha": 1.5,
+      "initial_viscosity_mean_free_path_over_radius": 17.768264326144934,
+      "initial_mean_collision_frequency_times_dt": 0.0014893368767897154
+    },
+    {
+      "setting": 0,
+      "eta": 0.1,
+      "alpha": 2.0,
+      "initial_viscosity_mean_free_path_over_radius": 17.768264326144934,
+      "initial_mean_collision_frequency_times_dt": 0.0015318893589837076
+    },
+    {
+      "setting": 0,
+      "eta": 1.0,
+      "alpha": 1.0,
+      "initial_viscosity_mean_free_path_over_radius": 1.7768264326144931,
+      "initial_mean_collision_frequency_times_dt": 0.015318893589837079
+    },
+    {
+      "setting": 0,
+      "eta": 1.0,
+      "alpha": 1.5,
+      "initial_viscosity_mean_free_path_over_radius": 1.7768264326144931,
+      "initial_mean_collision_frequency_times_dt": 0.014893368767897156
+    },
+    {
+      "setting": 0,
+      "eta": 1.0,
+      "alpha": 2.0,
+      "initial_viscosity_mean_free_path_over_radius": 1.7768264326144931,
+      "initial_mean_collision_frequency_times_dt": 0.015318893589837079
+    },
+    {
+      "setting": 0,
+      "eta": 3.0,
+      "alpha": 1.0,
+      "initial_viscosity_mean_free_path_over_radius": 0.5922754775381643,
+      "initial_mean_collision_frequency_times_dt": 0.04595668076951123
+    },
+    {
+      "setting": 0,
+      "eta": 3.0,
+      "alpha": 1.5,
+      "initial_viscosity_mean_free_path_over_radius": 0.5922754775381643,
+      "initial_mean_collision_frequency_times_dt": 0.044680106303691465
+    },
+    {
+      "setting": 0,
+      "eta": 3.0,
+      "alpha": 2.0,
+      "initial_viscosity_mean_free_path_over_radius": 0.5922754775381643,
+      "initial_mean_collision_frequency_times_dt": 0.04595668076951123
+    },
+    {
+      "setting": 0,
+      "eta": 10.0,
+      "alpha": 1.0,
+      "initial_viscosity_mean_free_path_over_radius": 0.1776826432614493,
+      "initial_mean_collision_frequency_times_dt": 0.15318893589837082
+    },
+    {
+      "setting": 0,
+      "eta": 10.0,
+      "alpha": 1.5,
+      "initial_viscosity_mean_free_path_over_radius": 0.1776826432614493,
+      "initial_mean_collision_frequency_times_dt": 0.14893368767897155
+    },
+    {
+      "setting": 0,
+      "eta": 10.0,
+      "alpha": 2.0,
+      "initial_viscosity_mean_free_path_over_radius": 0.1776826432614493,
+      "initial_mean_collision_frequency_times_dt": 0.15318893589837082
+    },
+    {
+      "setting": 1,
+      "eta": 0.1,
+      "alpha": 1.0,
+      "initial_viscosity_mean_free_path_over_radius": 17.768264326144934,
+      "initial_mean_collision_frequency_times_dt": 0.0007659446794918538
+    },
+    {
+      "setting": 1,
+      "eta": 0.1,
+      "alpha": 1.5,
+      "initial_viscosity_mean_free_path_over_radius": 17.768264326144934,
+      "initial_mean_collision_frequency_times_dt": 0.0007446684383948577
+    },
+    {
+      "setting": 1,
+      "eta": 0.1,
+      "alpha": 2.0,
+      "initial_viscosity_mean_free_path_over_radius": 17.768264326144934,
+      "initial_mean_collision_frequency_times_dt": 0.0007659446794918538
+    },
+    {
+      "setting": 1,
+      "eta": 1.0,
+      "alpha": 1.0,
+      "initial_viscosity_mean_free_path_over_radius": 1.7768264326144931,
+      "initial_mean_collision_frequency_times_dt": 0.007659446794918539
+    },
+    {
+      "setting": 1,
+      "eta": 1.0,
+      "alpha": 1.5,
+      "initial_viscosity_mean_free_path_over_radius": 1.7768264326144931,
+      "initial_mean_collision_frequency_times_dt": 0.007446684383948578
+    },
+    {
+      "setting": 1,
+      "eta": 1.0,
+      "alpha": 2.0,
+      "initial_viscosity_mean_free_path_over_radius": 1.7768264326144931,
+      "initial_mean_collision_frequency_times_dt": 0.007659446794918539
+    },
+    {
+      "setting": 1,
+      "eta": 3.0,
+      "alpha": 1.0,
+      "initial_viscosity_mean_free_path_over_radius": 0.5922754775381643,
+      "initial_mean_collision_frequency_times_dt": 0.022978340384755616
+    },
+    {
+      "setting": 1,
+      "eta": 3.0,
+      "alpha": 1.5,
+      "initial_viscosity_mean_free_path_over_radius": 0.5922754775381643,
+      "initial_mean_collision_frequency_times_dt": 0.022340053151845733
+    },
+    {
+      "setting": 1,
+      "eta": 3.0,
+      "alpha": 2.0,
+      "initial_viscosity_mean_free_path_over_radius": 0.5922754775381643,
+      "initial_mean_collision_frequency_times_dt": 0.022978340384755616
+    },
+    {
+      "setting": 1,
+      "eta": 10.0,
+      "alpha": 1.0,
+      "initial_viscosity_mean_free_path_over_radius": 0.1776826432614493,
+      "initial_mean_collision_frequency_times_dt": 0.07659446794918541
+    },
+    {
+      "setting": 1,
+      "eta": 10.0,
+      "alpha": 1.5,
+      "initial_viscosity_mean_free_path_over_radius": 0.1776826432614493,
+      "initial_mean_collision_frequency_times_dt": 0.07446684383948578
+    },
+    {
+      "setting": 1,
+      "eta": 10.0,
+      "alpha": 2.0,
+      "initial_viscosity_mean_free_path_over_radius": 0.1776826432614493,
+      "initial_mean_collision_frequency_times_dt": 0.07659446794918541
+    },
+    {
+      "setting": 2,
+      "eta": 0.1,
+      "alpha": 1.0,
+      "initial_viscosity_mean_free_path_over_radius": 17.768264326144934,
+      "initial_mean_collision_frequency_times_dt": 0.0007659446794918538
+    },
+    {
+      "setting": 2,
+      "eta": 0.1,
+      "alpha": 1.5,
+      "initial_viscosity_mean_free_path_over_radius": 17.768264326144934,
+      "initial_mean_collision_frequency_times_dt": 0.0007446684383948577
+    },
+    {
+      "setting": 2,
+      "eta": 0.1,
+      "alpha": 2.0,
+      "initial_viscosity_mean_free_path_over_radius": 17.768264326144934,
+      "initial_mean_collision_frequency_times_dt": 0.0007659446794918538
+    },
+    {
+      "setting": 2,
+      "eta": 1.0,
+      "alpha": 1.0,
+      "initial_viscosity_mean_free_path_over_radius": 1.7768264326144931,
+      "initial_mean_collision_frequency_times_dt": 0.007659446794918539
+    },
+    {
+      "setting": 2,
+      "eta": 1.0,
+      "alpha": 1.5,
+      "initial_viscosity_mean_free_path_over_radius": 1.7768264326144931,
+      "initial_mean_collision_frequency_times_dt": 0.007446684383948578
+    },
+    {
+      "setting": 2,
+      "eta": 1.0,
+      "alpha": 2.0,
+      "initial_viscosity_mean_free_path_over_radius": 1.7768264326144931,
+      "initial_mean_collision_frequency_times_dt": 0.007659446794918539
+    },
+    {
+      "setting": 2,
+      "eta": 3.0,
+      "alpha": 1.0,
+      "initial_viscosity_mean_free_path_over_radius": 0.5922754775381643,
+      "initial_mean_collision_frequency_times_dt": 0.022978340384755616
+    },
+    {
+      "setting": 2,
+      "eta": 3.0,
+      "alpha": 1.5,
+      "initial_viscosity_mean_free_path_over_radius": 0.5922754775381643,
+      "initial_mean_collision_frequency_times_dt": 0.022340053151845733
+    },
+    {
+      "setting": 2,
+      "eta": 3.0,
+      "alpha": 2.0,
+      "initial_viscosity_mean_free_path_over_radius": 0.5922754775381643,
+      "initial_mean_collision_frequency_times_dt": 0.022978340384755616
+    },
+    {
+      "setting": 2,
+      "eta": 10.0,
+      "alpha": 1.0,
+      "initial_viscosity_mean_free_path_over_radius": 0.1776826432614493,
+      "initial_mean_collision_frequency_times_dt": 0.07659446794918541
+    },
+    {
+      "setting": 2,
+      "eta": 10.0,
+      "alpha": 1.5,
+      "initial_viscosity_mean_free_path_over_radius": 0.1776826432614493,
+      "initial_mean_collision_frequency_times_dt": 0.07446684383948578
+    },
+    {
+      "setting": 2,
+      "eta": 10.0,
+      "alpha": 2.0,
+      "initial_viscosity_mean_free_path_over_radius": 0.1776826432614493,
+      "initial_mean_collision_frequency_times_dt": 0.07659446794918541
+    },
+    {
+      "setting": 3,
+      "eta": 0.1,
+      "alpha": 1.0,
+      "initial_viscosity_mean_free_path_over_radius": 17.768264326144934,
+      "initial_mean_collision_frequency_times_dt": 0.0007659446794918538
+    },
+    {
+      "setting": 3,
+      "eta": 0.1,
+      "alpha": 1.5,
+      "initial_viscosity_mean_free_path_over_radius": 17.768264326144934,
+      "initial_mean_collision_frequency_times_dt": 0.0007446684383948577
+    },
+    {
+      "setting": 3,
+      "eta": 0.1,
+      "alpha": 2.0,
+      "initial_viscosity_mean_free_path_over_radius": 17.768264326144934,
+      "initial_mean_collision_frequency_times_dt": 0.0007659446794918538
+    },
+    {
+      "setting": 3,
+      "eta": 1.0,
+      "alpha": 1.0,
+      "initial_viscosity_mean_free_path_over_radius": 1.7768264326144931,
+      "initial_mean_collision_frequency_times_dt": 0.007659446794918539
+    },
+    {
+      "setting": 3,
+      "eta": 1.0,
+      "alpha": 1.5,
+      "initial_viscosity_mean_free_path_over_radius": 1.7768264326144931,
+      "initial_mean_collision_frequency_times_dt": 0.007446684383948578
+    },
+    {
+      "setting": 3,
+      "eta": 1.0,
+      "alpha": 2.0,
+      "initial_viscosity_mean_free_path_over_radius": 1.7768264326144931,
+      "initial_mean_collision_frequency_times_dt": 0.007659446794918539
+    },
+    {
+      "setting": 3,
+      "eta": 3.0,
+      "alpha": 1.0,
+      "initial_viscosity_mean_free_path_over_radius": 0.5922754775381643,
+      "initial_mean_collision_frequency_times_dt": 0.022978340384755616
+    },
+    {
+      "setting": 3,
+      "eta": 3.0,
+      "alpha": 1.5,
+      "initial_viscosity_mean_free_path_over_radius": 0.5922754775381643,
+      "initial_mean_collision_frequency_times_dt": 0.022340053151845733
+    },
+    {
+      "setting": 3,
+      "eta": 3.0,
+      "alpha": 2.0,
+      "initial_viscosity_mean_free_path_over_radius": 0.5922754775381643,
+      "initial_mean_collision_frequency_times_dt": 0.022978340384755616
+    },
+    {
+      "setting": 3,
+      "eta": 10.0,
+      "alpha": 1.0,
+      "initial_viscosity_mean_free_path_over_radius": 0.1776826432614493,
+      "initial_mean_collision_frequency_times_dt": 0.07659446794918541
+    },
+    {
+      "setting": 3,
+      "eta": 10.0,
+      "alpha": 1.5,
+      "initial_viscosity_mean_free_path_over_radius": 0.1776826432614493,
+      "initial_mean_collision_frequency_times_dt": 0.07446684383948578
+    },
+    {
+      "setting": 3,
+      "eta": 10.0,
+      "alpha": 2.0,
+      "initial_viscosity_mean_free_path_over_radius": 0.1776826432614493,
+      "initial_mean_collision_frequency_times_dt": 0.07659446794918541
+    }
+  ],
+  "peak_rss_bytes_range": [
+    5849088,
+    12369920
+  ],
+  "elapsed_seconds_range": [
+    0.02,
+    0.21
+  ],
+  "rejected_manifest_controls": 4,
+  "collisionless_default_regression": "PASS; positive collisions rejected; all 16 old runs accepted",
+  "scope": "Conditional single-species elastic VSS model. Not lithium cross-section validation, full-density convergence, or device validation.",
+  "sha256": {
+    "output/graduate-sparta-collisional-20261130/li.species": "46f48e00758a3198a4e397f906042183aa7bd18cc3bbc01618e5eab22c2f715d",
+    "output/graduate-sparta-collisional-20261130/li-a2.0.vss": "27cfd14d0dd82791a67f7c0142729e728bef2dd352504d33b9ebbd33f8cad9ba",
+    "output/graduate-sparta-collisional-20261130/li-a1.5.vss": "bbd53fee7833a695ffcabcf135d4ccc97e1694b593fdd99e6d545dcca8ed2fb2",
+    "output/graduate-sparta-collisional-20261130/run-manifest.json": "29520558b42647d477ce2e29acbc9ac83863b8a662826db35db9c6c410c01037",
+    "output/graduate-sparta-collisional-20261130/li-a1.0.vss": "aefefaaabb009a06d668b5c0a0fecb0ae3f9cd1a89a32fbfdb01136329d602e9",
+    "output/graduate-sparta-collisional-20261130/s2-e0.1-a1.5-k4/in.cylinder": "183896a68da61fc368e0957d45e20abcbe5cd598711fef4c787c4094cf9a892f",
+    "output/graduate-sparta-collisional-20261130/s2-e0.1-a1.5-k4/performance.log": "1ff49954b666cd18c8f560ac14e92a00b99b50126c2449626a1d9995be2adb84",
+    "output/graduate-sparta-collisional-20261130/s2-e0.1-a1.5-k4/screen.log": "dca3cc920d958322b5e3785354af3528a39ff640d1277c1e9d46c672ec5a90e9",
+    "output/graduate-sparta-collisional-20261130/s2-e0.1-a1.5-k4/solver.log": "d66802348323a1d50db50c17f94b98f86f85ab87be269c948f5122fd23a0524b",
+    "output/graduate-sparta-collisional-20261130/s2-e0.1-a1.5-k3/in.cylinder": "72ac65be8e247a24bfa6ceefa026a270a422c59a4ab167fc23ec802f30bfe016",
+    "output/graduate-sparta-collisional-20261130/s2-e0.1-a1.5-k3/performance.log": "59e82518c4282796428f2117d7eed6ee770ccf56bf0181ad90f4ea45a4d183c8",
+    "output/graduate-sparta-collisional-20261130/s2-e0.1-a1.5-k3/screen.log": "e09d4a3573dabdf812333bf203924d2b70a0f7a1e4cbdbecb1dca93b35f91eb7",
+    "output/graduate-sparta-collisional-20261130/s2-e0.1-a1.5-k3/solver.log": "f4992cea16a7618d8b073b2fecf23f53372f0ef59675da776f8b8ff96fab6eb9",
+    "output/graduate-sparta-collisional-20261130/s1-e10.0-a1.0-k2/in.cylinder": "fe1ac075e9b81b0aef8ead026a83b85d244aad802eeba8835767a631d16674f9",
+    "output/graduate-sparta-collisional-20261130/s1-e10.0-a1.0-k2/performance.log": "17a52ab0a2bca4e8b9ea64ef5c11b6ff0c4db4385e6a388b03ad23fe0723f373",
+    "output/graduate-sparta-collisional-20261130/s1-e10.0-a1.0-k2/screen.log": "65d19b774b6f94136243cfec11136ba6400fbce1721223fae311b9fe58634f99",
+    "output/graduate-sparta-collisional-20261130/s1-e10.0-a1.0-k2/solver.log": "3da2f2d956bf2e861ab861082ef6d7d79f7545e24ce077c01f17fc3b44132cb6",
+    "output/graduate-sparta-collisional-20261130/s2-e10.0-a1.5-k3/in.cylinder": "71e1ed51efbba78e08efbc5018f7a3c8d218d1c906bedad18d13757ffe4ed614",
+    "output/graduate-sparta-collisional-20261130/s2-e10.0-a1.5-k3/performance.log": "f2b976c268c305a4055409c8aca25142344d1313e0efc75ba1f2724a9068ed05",
+    "output/graduate-sparta-collisional-20261130/s2-e10.0-a1.5-k3/screen.log": "27cbc82462ba3de1befb8130ad5b065b76fb0c19c0c276c9ad2ff7ac18372dfd",
+    "output/graduate-sparta-collisional-20261130/s2-e10.0-a1.5-k3/solver.log": "e19c536e97432dcd9c09dd009f4caa9af5bd34f17a44e685f4f3797a8466bd7e",
+    "output/graduate-sparta-collisional-20261130/s3-e3.0-a2.0-k3/in.cylinder": "ca0ff7295959316e6a33110a429cc63b71d9ad03975bee54cde4cacf011fdc34",
+    "output/graduate-sparta-collisional-20261130/s3-e3.0-a2.0-k3/performance.log": "01bd1b7ff0e5ce56db9b8ed7db813917017a6df2d21621cc4d55c04097131dd8",
+    "output/graduate-sparta-collisional-20261130/s3-e3.0-a2.0-k3/screen.log": "83108d71fe353ab819d5657fb1609fb4b1dbc7c4cd112c4fb0e013e688713676",
+    "output/graduate-sparta-collisional-20261130/s3-e3.0-a2.0-k3/solver.log": "917a4fd04994a41cd97f5a45a58a0823457eea45955e4da6b6f752ee53be2333",
+    "output/graduate-sparta-collisional-20261130/s1-e3.0-a1.0-k2/in.cylinder": "d3f5432342e71dfcfce19d331bfcb90e791dc3e05f1fcd3c21667e6ca2a07c42",
+    "output/graduate-sparta-collisional-20261130/s1-e3.0-a1.0-k2/performance.log": "808cc5008f90a2d5abaf86a1b0fad14c4bec7e14d47d8c631aa5f4d623da3e74",
+    "output/graduate-sparta-collisional-20261130/s1-e3.0-a1.0-k2/screen.log": "d912328d9b496e5e28fcf346170a17207fc9fc86488c2898f2661874e07e0cfb",
+    "output/graduate-sparta-collisional-20261130/s1-e3.0-a1.0-k2/solver.log": "921030127bca9090f467c3bcace5c4a6b791d44fca5781da23b7f9fb7bb536f5",
+    "output/graduate-sparta-collisional-20261130/s1-e1.0-a1.0-k1/in.cylinder": "8f9db400c17e2d680e5eb96fe8244987e741d790e22d90bd29627fa3b7bb5933",
+    "output/graduate-sparta-collisional-20261130/s1-e1.0-a1.0-k1/performance.log": "fafd9e3bbef2bb60b8138e1321c9529865e3f3d9db6fe83adf16dfac6a26f4b4",
+    "output/graduate-sparta-collisional-20261130/s1-e1.0-a1.0-k1/screen.log": "6fc030e236bb5333351c7254a78297003929e3179d95cd985f551a9c86f2ed45",
+    "output/graduate-sparta-collisional-20261130/s1-e1.0-a1.0-k1/solver.log": "af69c525a2f2e04a9e2af251a6f2c29b712f5b5158bad1ea33c4a13f2970504b",
+    "output/graduate-sparta-collisional-20261130/s3-e3.0-a2.0-k4/in.cylinder": "0b71b73f882c77d4ce3bd2a9c89789d5c65c9e91658cf071dc1271251c508242",
+    "output/graduate-sparta-collisional-20261130/s3-e3.0-a2.0-k4/performance.log": "b00dc85c564b925bd0a13e07db8efdd9e8f466a937fa27efcd5b502d0799ad3f",
+    "output/graduate-sparta-collisional-20261130/s3-e3.0-a2.0-k4/screen.log": "885327259e18653d9b8c1e62235950892b0afb6734cff4b310513f0cda3433a7",
+    "output/graduate-sparta-collisional-20261130/s3-e3.0-a2.0-k4/solver.log": "8799f23ada2f00e56429538299355a6096600456ac0fb1a835f594e70f4aeedd",
+    "output/graduate-sparta-collisional-20261130/s2-e10.0-a1.5-k4/in.cylinder": "bcedaca67be14cb23aea5326f3e606d566d9bf2e1387803bb3ab943a9be5972e",
+    "output/graduate-sparta-collisional-20261130/s2-e10.0-a1.5-k4/performance.log": "62d8d56efffe5517daed5058ed6cf00d8a83c5e0494c3e16658880e96c3a3e7d",
+    "output/graduate-sparta-collisional-20261130/s2-e10.0-a1.5-k4/screen.log": "9a9b9268a1fb8d6c71065ad9ebb4b19bcff5bd351c51c2198e64c43020581652",
+    "output/graduate-sparta-collisional-20261130/s2-e10.0-a1.5-k4/solver.log": "f756a174b390f33adf46f1b5cc12f98f5bd0e09e41e29a542cb3cc08f83bc2cc",
+    "output/graduate-sparta-collisional-20261130/s3-e0.1-a1.0-k4/in.cylinder": "d2526460095d6f9fadafcd1c7a2beb6afc71c333933f49ca8fd48a0c94d197f8",
+    "output/graduate-sparta-collisional-20261130/s3-e0.1-a1.0-k4/performance.log": "07d8adc67a7ca2c55b84bc6b601cbd9faeb49db636dc6d2d388b8f95d06ff824",
+    "output/graduate-sparta-collisional-20261130/s3-e0.1-a1.0-k4/screen.log": "40c2cde5012d43ba4740c16c43acd795e185ee8a7dd1ecba066bafe4ba7648d4",
+    "output/graduate-sparta-collisional-20261130/s3-e0.1-a1.0-k4/solver.log": "7f01cf10ab7aa903d71e2a637fc2a35b3b7d259f1090160108dd1d56b4967d05",
+    "output/graduate-sparta-collisional-20261130/s0-e10.0-a2.0-k4/in.cylinder": "92b242bb9a3a523aa4957e9f7650d264c1dc1b04fc2a9e18a674fdda1c6e1a63",
+    "output/graduate-sparta-collisional-20261130/s0-e10.0-a2.0-k4/performance.log": "8db1880d7f25e25146f3244351571585af101662e047a2ed8880467b2073b6d4",
+    "output/graduate-sparta-collisional-20261130/s0-e10.0-a2.0-k4/screen.log": "1ba52047e8270d62ad5bf5da205875b96679b9102b31844618c37502e568e6f3",
+    "output/graduate-sparta-collisional-20261130/s0-e10.0-a2.0-k4/solver.log": "a8f7d54af91316211d568e42bd88e0c8bd648f7ee65f2f46e38d741c30386cc3",
+    "output/graduate-sparta-collisional-20261130/s1-e0.1-a2.0-k2/in.cylinder": "9d1db07c34f353abe3bad763748e1db311cf05005f2361981fd37cd53316f5e2",
+    "output/graduate-sparta-collisional-20261130/s1-e0.1-a2.0-k2/performance.log": "debab538a2d7e0a5ea1dc113e4a5e5def9fc3e153580348731ed48df924ca089",
+    "output/graduate-sparta-collisional-20261130/s1-e0.1-a2.0-k2/screen.log": "fec8ae3bff67d4f7761f0126324d6c9a5ec112848f7dd58e704fac1f521471f4",
+    "output/graduate-sparta-collisional-20261130/s1-e0.1-a2.0-k2/solver.log": "fd2922cbbe087b3d6b646e0189090d9f8a806233802dac6496f949c25469f11e",
+    "output/graduate-sparta-collisional-20261130/s0-e10.0-a2.0-k3/in.cylinder": "8a516de3f0270ed19fb241e8e9c7680482557ef53aa89fffbc1c789360373f06",
+    "output/graduate-sparta-collisional-20261130/s0-e10.0-a2.0-k3/performance.log": "0dd3b6423dd1a16873eca0838d0453771468dd6650ee28dffde272b47febc5c4",
+    "output/graduate-sparta-collisional-20261130/s0-e10.0-a2.0-k3/screen.log": "830ca722e99c22e2d462d8e3b9ee24d9b7743cc25a3aea8d906fc4ae26b85502",
+    "output/graduate-sparta-collisional-20261130/s0-e10.0-a2.0-k3/solver.log": "36ad6da21ab14b817e654bf77a05422f321c6a6ad3326496be9fec499e0feb9d",
+    "output/graduate-sparta-collisional-20261130/s3-e0.1-a1.0-k3/in.cylinder": "42d32a240df782e6aaee5495954d1f7ef88d1ea36d5344a9b807e58c4a2f5649",
+    "output/graduate-sparta-collisional-20261130/s3-e0.1-a1.0-k3/performance.log": "f8af5e28e13d6c860294acc5ea92eee69a56c2a9b35c708ca6eb12b6496353ab",
+    "output/graduate-sparta-collisional-20261130/s3-e0.1-a1.0-k3/screen.log": "88fadd9b70ad6538ec31b0051ecf27291b3d1d75dc1389020e81f3de8cf3a27d",
+    "output/graduate-sparta-collisional-20261130/s3-e0.1-a1.0-k3/solver.log": "2a1e127bc97023f64f05282671654087872ff5fd4a713c649b156b6729eac90e",
+    "output/graduate-sparta-collisional-20261130/s0-e3.0-a1.5-k2/in.cylinder": "77716f2026b6e00e65e99fd52f51ec5f41117f01eadc50f6abe09f30714f06a2",
+    "output/graduate-sparta-collisional-20261130/s0-e3.0-a1.5-k2/performance.log": "a504df96511002a3abaedd29deb1b488d96f400ebfc9bdfbd4db9aab8274a9e2",
+    "output/graduate-sparta-collisional-20261130/s0-e3.0-a1.5-k2/screen.log": "fdd07e693386aecbd740177f0980838fb701b284b835e8f8d646ac70a502c051",
+    "output/graduate-sparta-collisional-20261130/s0-e3.0-a1.5-k2/solver.log": "a0f769e16e2281dfbf0841f9d09385dd9fd32586758e346d7c7478c601e87102",
+    "output/graduate-sparta-collisional-20261130/s0-e1.0-a1.5-k1/in.cylinder": "c222f383706da4b0f7668d9ee8d5a2875c44248d3b557920c28f2047215f22f6",
+    "output/graduate-sparta-collisional-20261130/s0-e1.0-a1.5-k1/performance.log": "afa6b15a624c6047ce572270a17840ef3f28aaa8b5f00e281c019ba3810268da",
+    "output/graduate-sparta-collisional-20261130/s0-e1.0-a1.5-k1/screen.log": "c20075aa076eea4349ba0ae6c93dc58dcaf5330bf95232d7a6cab231ed3d017a",
+    "output/graduate-sparta-collisional-20261130/s0-e1.0-a1.5-k1/solver.log": "e55a7a70af8c03ad5de3b03ec79160c84dd8c624a66157fd65264858c8021b97",
+    "output/graduate-sparta-collisional-20261130/s1-e3.0-a1.0-k4/in.cylinder": "e29ed0e7567595ae61d245628b10d09b8b7261bddd5fb4a300514bd186086268",
+    "output/graduate-sparta-collisional-20261130/s1-e3.0-a1.0-k4/performance.log": "db5b5e18002d54fa92acca3a29917270d6cc68ba31ea570c0001279993b88951",
+    "output/graduate-sparta-collisional-20261130/s1-e3.0-a1.0-k4/screen.log": "ba417d9b37342087d6b6cbb7b1c8f4fbe2fc95ba81f32491bec2d4e6d59c66e8",
+    "output/graduate-sparta-collisional-20261130/s1-e3.0-a1.0-k4/solver.log": "35e1d5de44d77f2f4a01805471b8e3e982c279068b1b672464b2ceade18ee4da",
+    "output/graduate-sparta-collisional-20261130/s3-e1.0-a2.0-k1/in.cylinder": "69fe9f91ad79c8533448b5befb9a88a0811798aa0b2412f3b3fc9e294c72f982",
+    "output/graduate-sparta-collisional-20261130/s3-e1.0-a2.0-k1/performance.log": "ee7c8c2050c669827c89f5100251bf2ed3e4e3885ce9924ef32cf3fa5c2e9447",
+    "output/graduate-sparta-collisional-20261130/s3-e1.0-a2.0-k1/screen.log": "51dae1a9c61efaf8679d44de1919a69ea8b416f2a7ed8ab95bdf861a592ad6c7",
+    "output/graduate-sparta-collisional-20261130/s3-e1.0-a2.0-k1/solver.log": "1a382e1bbed35a041a851dcf210ecfbb2f9cd0170b8add7c1101dd83a3382c72",
+    "output/graduate-sparta-collisional-20261130/s2-e10.0-a1.5-k2/in.cylinder": "eae7d32195760e90474ce778f9df80f2f92b4e0231a638519185248d98b6c1c4",
+    "output/graduate-sparta-collisional-20261130/s2-e10.0-a1.5-k2/performance.log": "c41b34b1af6258492a386658646329087f319c5372c62d3b6ebd4857a2f010b9",
+    "output/graduate-sparta-collisional-20261130/s2-e10.0-a1.5-k2/screen.log": "b3b82bb5e98d238da25e837c8ca2c5e0ffd01202ef3cb359975a3bf60e8bb732",
+    "output/graduate-sparta-collisional-20261130/s2-e10.0-a1.5-k2/solver.log": "6dfe72d8a144f862a57d4ea8c404875c2742051433750ab791662c183140fe97",
+    "output/graduate-sparta-collisional-20261130/s3-e3.0-a2.0-k2/in.cylinder": "8c8461652f24ff90bcc6080f5580345e16f031eface44283cec19f22f480db60",
+    "output/graduate-sparta-collisional-20261130/s3-e3.0-a2.0-k2/performance.log": "f774e406d7612e003be23d9e3a36935630f722f7694e019cfa58dbb247b70925",
+    "output/graduate-sparta-collisional-20261130/s3-e3.0-a2.0-k2/screen.log": "d3ddf3ee04fcc70c0c2b62690b2f117df3b272bab1df2e6942dcd2fe305cddba",
+    "output/graduate-sparta-collisional-20261130/s3-e3.0-a2.0-k2/solver.log": "c50f0fed8bd157458527fe59157aa076bbc62efea25003b7541119757281f300",
+    "output/graduate-sparta-collisional-20261130/s1-e3.0-a1.0-k3/in.cylinder": "d84a782a95d33176836882364b7704471a27ccca367f934419220418392e79cb",
+    "output/graduate-sparta-collisional-20261130/s1-e3.0-a1.0-k3/performance.log": "9263dcefdc6cc41bf034f73d8eba9d1f6abe8d3c7d4708509dfe21e42d4c831d",
+    "output/graduate-sparta-collisional-20261130/s1-e3.0-a1.0-k3/screen.log": "f549af45cc6440f39d6c818088a6306902cc178b50178281a86e3a2d58bb7fdf",
+    "output/graduate-sparta-collisional-20261130/s1-e3.0-a1.0-k3/solver.log": "adebc1e025fccc8ce9473fda585a2173d201536fbaefbb5cf55d218d9c2c0963",
+    "output/graduate-sparta-collisional-20261130/s2-e0.1-a1.5-k2/in.cylinder": "b6477ed9e31a78c33846a72781face09fed11afa76e29d758597f7ecfec28676",
+    "output/graduate-sparta-collisional-20261130/s2-e0.1-a1.5-k2/performance.log": "7280a34c7f1ca2cd1e3a71a3c62e79cdd859f73475693cc24054bfa83e496489",
+    "output/graduate-sparta-collisional-20261130/s2-e0.1-a1.5-k2/screen.log": "3a2006df60d644609bb0cfbc0b26fa30615890480dfef65038c8d5e098bb8434",
+    "output/graduate-sparta-collisional-20261130/s2-e0.1-a1.5-k2/solver.log": "3964c7dd535aaca189ac8bbf923bf262356f7027314c46cef333b1143d6ae0f5",
+    "output/graduate-sparta-collisional-20261130/s1-e10.0-a1.0-k3/in.cylinder": "3266d0f2e6de85dd61895723ff5617800b48825cd30d90d38a546a25aea7fad8",
+    "output/graduate-sparta-collisional-20261130/s1-e10.0-a1.0-k3/performance.log": "502a3d83f209c9e37dbeed20d5e01904a4b32608d3309891cd53e1e10c8b35e8",
+    "output/graduate-sparta-collisional-20261130/s1-e10.0-a1.0-k3/screen.log": "e332103a2abc874378df7daf28da7d8244f444516ea3c257ab2beb4d6a0a28d9",
+    "output/graduate-sparta-collisional-20261130/s1-e10.0-a1.0-k3/solver.log": "7ec55eb48dca92b89582e1e0c26a207dd3514ba60152f986a45d52a981cd65d7",
+    "output/graduate-sparta-collisional-20261130/s1-e10.0-a1.0-k4/in.cylinder": "aba79c18dbe106c9bdba20839ad24e1c6b989bbffd5b65e8bb07ebb72c024380",
+    "output/graduate-sparta-collisional-20261130/s1-e10.0-a1.0-k4/performance.log": "fde81086f54cd3defb43cdd46ec68eadf308d4c56477602b70388e482eb29be0",
+    "output/graduate-sparta-collisional-20261130/s1-e10.0-a1.0-k4/screen.log": "a9f1f432a684d26a3b32ff5fe959369a1668eb5073029d3f7108be9a87bf85aa",
+    "output/graduate-sparta-collisional-20261130/s1-e10.0-a1.0-k4/solver.log": "93e0abf67bf5960558667c8cb84d4cd990193c5b94af6c04441b60e3e871f3f1",
+    "output/graduate-sparta-collisional-20261130/s0-e3.0-a1.5-k4/in.cylinder": "06dae9a88c14349f4654b6af1dab5360ac2953e95167ea56db532a2c2fe95f28",
+    "output/graduate-sparta-collisional-20261130/s0-e3.0-a1.5-k4/performance.log": "8d6f39f348bb78591a588fc45b57790515022c6ac32ab68f341ce13112b477a7",
+    "output/graduate-sparta-collisional-20261130/s0-e3.0-a1.5-k4/screen.log": "f3fa8120f3ca581e46d1cccc888b47c7785977d6a0ac3d967af8525ab9aeffa9",
+    "output/graduate-sparta-collisional-20261130/s0-e3.0-a1.5-k4/solver.log": "bcb624725251b3495d1bae34c4bc10055897cc6e71c5253dfe592d77bb1eb1d5",
+    "output/graduate-sparta-collisional-20261130/s0-e3.0-a1.5-k3/in.cylinder": "d18888b6503d22c1d6a8559e8aeb62d49156073599c8e7a207fd2f23b26e69b6",
+    "output/graduate-sparta-collisional-20261130/s0-e3.0-a1.5-k3/performance.log": "3a3313669e56fec46b7107532acfda606842dc23c2a3216d0b819f254dcb8867",
+    "output/graduate-sparta-collisional-20261130/s0-e3.0-a1.5-k3/screen.log": "936b08f768968324b18fc69ef53d62f052a5db588599c4d89383c1ecb8d025c3",
+    "output/graduate-sparta-collisional-20261130/s0-e3.0-a1.5-k3/solver.log": "19cabb2189bb43c4386e03d1992879ecb9b6b032e444736c71f6b92e85182e1c",
+    "output/graduate-sparta-collisional-20261130/s1-e0.1-a2.0-k3/in.cylinder": "133a064d2e72b55cb014727547f200fb0767276d1bc2a087ff4a63dd99ba50fe",
+    "output/graduate-sparta-collisional-20261130/s1-e0.1-a2.0-k3/performance.log": "778c37426a71bf1958410c17e88c5aa23e82677e0c33228d21c6d532ba6fa275",
+    "output/graduate-sparta-collisional-20261130/s1-e0.1-a2.0-k3/screen.log": "7b87207b199c705ee1757a04c64e999ed7f4ddf25cd0a09fcbe70c9e450786b1",
+    "output/graduate-sparta-collisional-20261130/s1-e0.1-a2.0-k3/solver.log": "b874469ab5011277171cbf3ac98cc3ce37c2fd1d5fdc49d095b639a2c82e4564",
+    "output/graduate-sparta-collisional-20261130/s3-e0.1-a1.0-k2/in.cylinder": "f402553b131c4e8686dc04b6850984bfe303c63bbd1d071606881eac98580f36",
+    "output/graduate-sparta-collisional-20261130/s3-e0.1-a1.0-k2/performance.log": "c5de53032a50d5ddd20ba76a307fd9f82a7241d3e6e3a1722f2033f789e418eb",
+    "output/graduate-sparta-collisional-20261130/s3-e0.1-a1.0-k2/screen.log": "a28aeb43e9f9ed3a1fb4f406fbd8b3cfe386be0e4cc82855c35845fb2857ee17",
+    "output/graduate-sparta-collisional-20261130/s3-e0.1-a1.0-k2/solver.log": "755964df9afa8ac5d4853e85a74fb8186134bda79212921467c39be6d4a2729a",
+    "output/graduate-sparta-collisional-20261130/s0-e10.0-a2.0-k2/in.cylinder": "36a64a92a93b9f41e3200091969018401cd244c5c3bc896a32e8ae6e9d4a0bd6",
+    "output/graduate-sparta-collisional-20261130/s0-e10.0-a2.0-k2/performance.log": "4e4a703d82dfd4e2831f15f8327329734e1782f6542dbe693628cdb9c081b341",
+    "output/graduate-sparta-collisional-20261130/s0-e10.0-a2.0-k2/screen.log": "72b1ab5916b08d84af3149b87bff6cd22b4aa133d02041a025d255ef428ae248",
+    "output/graduate-sparta-collisional-20261130/s0-e10.0-a2.0-k2/solver.log": "044a6cdd1be5e2540cec3d8bca7636af67553fef6c8bc81fd2b4a4ea631e23d0",
+    "output/graduate-sparta-collisional-20261130/s1-e0.1-a2.0-k4/in.cylinder": "c932824a3605bcfb91a4414d4b0aad36213cf0c8541876ba8d52fd48cd24427e",
+    "output/graduate-sparta-collisional-20261130/s1-e0.1-a2.0-k4/performance.log": "5854345d4b4ec6da0ac1c9b0ffd0c1a8b2a4183ad375337c850a8fa23bfd9a5f",
+    "output/graduate-sparta-collisional-20261130/s1-e0.1-a2.0-k4/screen.log": "2b4ac78709dcbc2f9b575884053774d4b274341383c541a4db2a2bdbc8db605b",
+    "output/graduate-sparta-collisional-20261130/s1-e0.1-a2.0-k4/solver.log": "32170523b0d01aa7e054d5c1d6902ee377163de0f575c3580c69c2f3c2c4749f",
+    "output/graduate-sparta-collisional-20261130/s2-e0.1-a1.0-k3/in.cylinder": "d0303d0264927dbf806599887e051ea24e8cb375bc05190b5a856f7492c1c6de",
+    "output/graduate-sparta-collisional-20261130/s2-e0.1-a1.0-k3/performance.log": "dd2d00e7d8a47340ef1842d07e2fc8ff082aae8205e8a06c9182f0cede92cefb",
+    "output/graduate-sparta-collisional-20261130/s2-e0.1-a1.0-k3/screen.log": "2e0cfc30e58413db7c4db7e42faa5b870c1f583d190fcd0f9325a00e54bcc93c",
+    "output/graduate-sparta-collisional-20261130/s2-e0.1-a1.0-k3/solver.log": "b752b32fbc434289db3e8ca52f34a4207ffda4e3e92a66c8eb26a2a0f54e00b0",
+    "output/graduate-sparta-collisional-20261130/s1-e10.0-a1.5-k2/in.cylinder": "9a781ad23de18b672c9ef1af68c3fcf85643829e8817e7a72822c9aff52acb7b",
+    "output/graduate-sparta-collisional-20261130/s1-e10.0-a1.5-k2/performance.log": "23f68c65f02002bd9a7fe89d21fc176f156f558c5d3d8202b839634ca84aa41d",
+    "output/graduate-sparta-collisional-20261130/s1-e10.0-a1.5-k2/screen.log": "33ff4dbcc173d19c15fea16e63fbff46b1ad1e08fe737911ebf290c6073507ca",
+    "output/graduate-sparta-collisional-20261130/s1-e10.0-a1.5-k2/solver.log": "d9384b59116a5a9c292a211e3279313f5118d82d89010b0b195c90f5eb9eab37",
+    "output/graduate-sparta-collisional-20261130/s0-e0.1-a2.0-k2/in.cylinder": "78b0beb31329800b0ed925e1b6e2e4d0bed6595ad2d082a48cc95c1e84d4bd81",
+    "output/graduate-sparta-collisional-20261130/s0-e0.1-a2.0-k2/performance.log": "9f8a59d5fb056bc58c0c57b4e64aaa3d7424837b92f3520c8bfe53dc7e35cd2e",
+    "output/graduate-sparta-collisional-20261130/s0-e0.1-a2.0-k2/screen.log": "6f811213a547fbc40f1c8ce915a87488be35e38eebbfb7761fcb2fcbcf250815",
+    "output/graduate-sparta-collisional-20261130/s0-e0.1-a2.0-k2/solver.log": "6c74d193be58ce981f88d41e1845eb10f2d39f038bd08c5dfcced84982c639b0",
+    "output/graduate-sparta-collisional-20261130/s2-e0.1-a1.0-k4/in.cylinder": "39dd839e10c063243bfabbe6b09a45e3a03e606084d4c3c110deaadc3f7b63c0",
+    "output/graduate-sparta-collisional-20261130/s2-e0.1-a1.0-k4/performance.log": "310c5157e8a27495afb6fb8a8e6104e431f9a077a35215627c8cae2d0df19abd",
+    "output/graduate-sparta-collisional-20261130/s2-e0.1-a1.0-k4/screen.log": "d4ea986e0f2094ac2a09bb8dfd5cee1021f675ee14d40fca6ef1d8ee6a855d24",
+    "output/graduate-sparta-collisional-20261130/s2-e0.1-a1.0-k4/solver.log": "8a9716ffeff4f66fc152678bad0326f0799702f2c2fe4a0c5911b2c64a4e96f4",
+    "output/graduate-sparta-collisional-20261130/s2-e10.0-a1.0-k4/in.cylinder": "63229a09ff5fe21edabcaeb8f4c84d6a916f254faffe18707da5cc8ac75a7e4e",
+    "output/graduate-sparta-collisional-20261130/s2-e10.0-a1.0-k4/performance.log": "12daf1972a7eb0ba2c209fb1cc308c51060ad7755e72075161e915f8f613539d",
+    "output/graduate-sparta-collisional-20261130/s2-e10.0-a1.0-k4/screen.log": "3ee2b6be0fb5abe3b340e1d6c4e9427f32a3e9ef2d1a33f5461036dd5e29984e",
+    "output/graduate-sparta-collisional-20261130/s2-e10.0-a1.0-k4/solver.log": "bf85a0e280e3fb7b33d179571efe213b100746f5c6b7398fbd4865c0aaecad02",
+    "output/graduate-sparta-collisional-20261130/s1-e1.0-a1.5-k1/in.cylinder": "5f58b4e917a89f6c75c69b883feda01a666fe49e10043104d26c320bb03b9f1a",
+    "output/graduate-sparta-collisional-20261130/s1-e1.0-a1.5-k1/performance.log": "be90317b86728d7472c748f310b6eb79792be2830c45513c91835f68fb1cb549",
+    "output/graduate-sparta-collisional-20261130/s1-e1.0-a1.5-k1/screen.log": "b510816024598137f5ace6231df2b0b20fde81731993d89269a75259b7d9b0c3",
+    "output/graduate-sparta-collisional-20261130/s1-e1.0-a1.5-k1/solver.log": "83f7714ce3fe4f2625cf8f86a4927ce1577dca4213c9a945124a98802a30939c",
+    "output/graduate-sparta-collisional-20261130/s2-e10.0-a1.0-k3/in.cylinder": "ae6396b80e3f6b5a1ef9f78dab9258ecfe4e50559572c31e187c82623cf262af",
+    "output/graduate-sparta-collisional-20261130/s2-e10.0-a1.0-k3/performance.log": "d41b4097f6b197bdc0779432f6134362a5def1ac68add0bd60e83b9017575bde",
+    "output/graduate-sparta-collisional-20261130/s2-e10.0-a1.0-k3/screen.log": "7c7c5d88a613c9368946142be32c08d57382b21195073c57f52fd442efbe4d45",
+    "output/graduate-sparta-collisional-20261130/s2-e10.0-a1.0-k3/solver.log": "f184e0b417f5f723588cc54e1e890303253aa5aa964e8783b553efd18410c0f2",
+    "output/graduate-sparta-collisional-20261130/s1-e3.0-a1.5-k2/in.cylinder": "b476f45d9b6337d7228d1ecbf70a6bd879f9a7b890da40fc99fc7d858bca8127",
+    "output/graduate-sparta-collisional-20261130/s1-e3.0-a1.5-k2/performance.log": "ae6025b906f65ca41813fcfbf578a90093ac6c8df6d7874b03b3f86d1b1fa75d",
+    "output/graduate-sparta-collisional-20261130/s1-e3.0-a1.5-k2/screen.log": "17d988b2bf05dde30bfb539f8be4b21d9d0aa31a285f503945a7629800f4d9e6",
+    "output/graduate-sparta-collisional-20261130/s1-e3.0-a1.5-k2/solver.log": "be332daea11aeba7bfe7cbc6fc88e0c8a9f1e0ea851a22ee57856809a889ba06",
+    "output/graduate-sparta-collisional-20261130/s3-e0.1-a1.5-k3/in.cylinder": "2b9d7c7cda367b2064a4a7c57a6bc1cc3212eeb193999cd4c2cdeecbf321669e",
+    "output/graduate-sparta-collisional-20261130/s3-e0.1-a1.5-k3/performance.log": "793d45fee8ab7a3f8b68b9f7ee7084ca6ae88f8c09b1718c9b51d1a0409f5812",
+    "output/graduate-sparta-collisional-20261130/s3-e0.1-a1.5-k3/screen.log": "90b25fcfaa29cb5a9bd3da7d72fc2bf8ceb1319e25751a67250df2d94fc26b23",
+    "output/graduate-sparta-collisional-20261130/s3-e0.1-a1.5-k3/solver.log": "3b7084c2696140ba28327f17e0adedbab829edc41c51099367699529dd1612a8",
+    "output/graduate-sparta-collisional-20261130/s3-e0.1-a1.5-k4/in.cylinder": "996371b708d0fc9fb54036f025d605f9bde486cfb5679bd19d9174d427d92f78",
+    "output/graduate-sparta-collisional-20261130/s3-e0.1-a1.5-k4/performance.log": "9b2e87465596b90731093459553f07f0ecef61c82600d5e91f410e88b25025b4",
+    "output/graduate-sparta-collisional-20261130/s3-e0.1-a1.5-k4/screen.log": "8d7813ea38eb394a56fe11f99a75ea3e3ef45ef286d81d09ee03da24d94c75ec",
+    "output/graduate-sparta-collisional-20261130/s3-e0.1-a1.5-k4/solver.log": "9cec64ceecb63a94fe843d4594b5699bec8a2735e32c8fc6e06cbf863db7ca51",
+    "output/graduate-sparta-collisional-20261130/s0-e1.0-a1.0-k1/in.cylinder": "a53b165b6e1bff8c10dc2e9be62520af4971f8eb431a2281e022b8f2ee902e6d",
+    "output/graduate-sparta-collisional-20261130/s0-e1.0-a1.0-k1/performance.log": "12b4ab753be8cf8ca1669196f707430661e557cdf5b01e82186ed49cb2ed5d65",
+    "output/graduate-sparta-collisional-20261130/s0-e1.0-a1.0-k1/screen.log": "e36a7a4fc67cbed98dd18acb8e79ca5483385569c574102a149c70c781393057",
+    "output/graduate-sparta-collisional-20261130/s0-e1.0-a1.0-k1/solver.log": "7e845b60f270568b7517e5e1a79392835fd19518decc16dfedb020f8fbe5477f",
+    "output/graduate-sparta-collisional-20261130/s2-e3.0-a2.0-k4/in.cylinder": "c4412b6c4dede2a87ea312c88d9a62669d7a6a5a029b60148d50aff88bd660ec",
+    "output/graduate-sparta-collisional-20261130/s2-e3.0-a2.0-k4/performance.log": "766a584f73b4a9b6b2061976158f3f77afe7f746766d6ca922ee42082ec685b3",
+    "output/graduate-sparta-collisional-20261130/s2-e3.0-a2.0-k4/screen.log": "903c53c80629dce808cd970b205776ce74a3cfb6d0ed540e4404a4e0e6031811",
+    "output/graduate-sparta-collisional-20261130/s2-e3.0-a2.0-k4/solver.log": "c0ec87c3c8a3ff5507b9f825bc82417879d752cfacbbfe4697d3799515678205",
+    "output/graduate-sparta-collisional-20261130/s0-e3.0-a1.0-k2/in.cylinder": "72bf182f1cc07e22bcad0d6280297ece92649226d4581c762c6d3746138d8e38",
+    "output/graduate-sparta-collisional-20261130/s0-e3.0-a1.0-k2/performance.log": "55e6f5719be0c51602b0d4b78c0ab5d118d449617f03e99b9c611340ed246d3b",
+    "output/graduate-sparta-collisional-20261130/s0-e3.0-a1.0-k2/screen.log": "5f69a5d3e6f956ff212a86c8b701a2786214d131eb13ee20c70b79e6414cca82",
+    "output/graduate-sparta-collisional-20261130/s0-e3.0-a1.0-k2/solver.log": "b07989466e81223a118fff526f24082069b6f508759056b2ecddb514b6b527af",
+    "output/graduate-sparta-collisional-20261130/s3-e10.0-a2.0-k2/in.cylinder": "cab5fb97d3bf3ac84fbd66c485f82e9fd43d99421418bfaa50d4a1ff9889d3cb",
+    "output/graduate-sparta-collisional-20261130/s3-e10.0-a2.0-k2/performance.log": "201552d2505d2644077a833e6292c9ca7e6798199bf6a3bd45afc670ac7899a2",
+    "output/graduate-sparta-collisional-20261130/s3-e10.0-a2.0-k2/screen.log": "59398b5aac6a0d91b587c372b0e96dc4489c79bc30444017ba6c690bc6627d7f",
+    "output/graduate-sparta-collisional-20261130/s3-e10.0-a2.0-k2/solver.log": "2f31c8c0dfc5d86ef2f2846f26b2f795fff733b0f028f1e41b6bc2617fa78e85",
+    "output/graduate-sparta-collisional-20261130/s2-e3.0-a2.0-k3/in.cylinder": "626e820406ecff12839033b5eedcb6a50521b0cf2bbf661bc90b7a25f1e3d2df",
+    "output/graduate-sparta-collisional-20261130/s2-e3.0-a2.0-k3/performance.log": "5b721188c47deb5814606d6018ab3e001bf2fe3864b2bd6c0dcb619e7316fa8f",
+    "output/graduate-sparta-collisional-20261130/s2-e3.0-a2.0-k3/screen.log": "f6ecf05e5dc1586f1173cc9ee71a67385f4b0846302fdd1bf1dfd4be543b0c9b",
+    "output/graduate-sparta-collisional-20261130/s2-e3.0-a2.0-k3/solver.log": "61e4a55e571e3c438bd6e96f655a0ef50aa0311a93314c64b5b5b48813b6ee9c",
+    "output/graduate-sparta-collisional-20261130/s2-e10.0-a1.0-k2/in.cylinder": "29b072e607f46cfe10de4ccbf563cff7d561f1dfb2343daa68fe5f8e971cd36b",
+    "output/graduate-sparta-collisional-20261130/s2-e10.0-a1.0-k2/performance.log": "bf92e8ae27af41d6633e61c67aa97edb7bc9838c2152945bdfdf19068a5ef924",
+    "output/graduate-sparta-collisional-20261130/s2-e10.0-a1.0-k2/screen.log": "0ab939389fdb70f2d071d75e1dd44e8344ff3a87c38c7e9e4fa433a8e847c434",
+    "output/graduate-sparta-collisional-20261130/s2-e10.0-a1.0-k2/solver.log": "ef961bf6b03ffa27358f88139a6de6d8de1dcd7caa95344809ced7529619b5a0",
+    "output/graduate-sparta-collisional-20261130/s1-e3.0-a1.5-k3/in.cylinder": "308189cb8fa31c7a23c581dcbb50d40997f2298262b881f929c6d3dd1512ba7c",
+    "output/graduate-sparta-collisional-20261130/s1-e3.0-a1.5-k3/performance.log": "1f47ae919c624f24f4ac01bc3ec299d994b99d1769e7bb18d4b2c375f36dc238",
+    "output/graduate-sparta-collisional-20261130/s1-e3.0-a1.5-k3/screen.log": "b54c8e5d80cf53ed3d2b9f306ca832f4a5aad9249445a50118768837dc4ec036",
+    "output/graduate-sparta-collisional-20261130/s1-e3.0-a1.5-k3/solver.log": "02538f14c0e499e7445239c409ee39dae012fb33a298215a0d5bdef86342d87a",
+    "output/graduate-sparta-collisional-20261130/s1-e3.0-a1.5-k4/in.cylinder": "b2820b0698df2546431605f6a184b16d2e0240146c504331b38d07fb67418709",
+    "output/graduate-sparta-collisional-20261130/s1-e3.0-a1.5-k4/performance.log": "ecee5c759970b5b6c7e1670e6fb26b2dabfd99ecd75015e4448568ba0d7cec82",
+    "output/graduate-sparta-collisional-20261130/s1-e3.0-a1.5-k4/screen.log": "9908d67390d5068b236196dc3d5c93dbf136d0fedbc93ffde1511f5e7c465e8f",
+    "output/graduate-sparta-collisional-20261130/s1-e3.0-a1.5-k4/solver.log": "6c9bf7deead0f90e9b5cf4a54ba84d4bc250e43608a157637efe842118102fb1",
+    "output/graduate-sparta-collisional-20261130/s1-e10.0-a1.5-k4/in.cylinder": "135c329016e04d8d96ff16e88d4235db5cf953abfc0aca8df96fa3f725852e52",
+    "output/graduate-sparta-collisional-20261130/s1-e10.0-a1.5-k4/performance.log": "0932648084cd75b38a8b6488b6a20e0d82261a0d28d721ed0d0463ff75688039",
+    "output/graduate-sparta-collisional-20261130/s1-e10.0-a1.5-k4/screen.log": "bd95d1f3637518157a171df5f8574702a375ca15d46cd20bbdfbdc715d984192",
+    "output/graduate-sparta-collisional-20261130/s1-e10.0-a1.5-k4/solver.log": "637fc3e51b82039f5b370c1d7a09dbf83300b14b80013111cdc41b9d03b78157",
+    "output/graduate-sparta-collisional-20261130/s0-e0.1-a2.0-k4/in.cylinder": "4018fff3a9b749a6593ae74940e16c5d199a8b237a882b8dfce5ddba395a9f6e",
+    "output/graduate-sparta-collisional-20261130/s0-e0.1-a2.0-k4/performance.log": "c20c51e5b3a664e2c9e21c1c507db4a59d2e73629283932fc50e44b79964faf1",
+    "output/graduate-sparta-collisional-20261130/s0-e0.1-a2.0-k4/screen.log": "332a8a113fc16aeb213dcba41e368d4092f81d293a82047f818aba9c985db92b",
+    "output/graduate-sparta-collisional-20261130/s0-e0.1-a2.0-k4/solver.log": "a001ce1d425b049569d5dcb39c0fdd3553155f1e74bc262d90b2773e2c4de7b7",
+    "output/graduate-sparta-collisional-20261130/s2-e0.1-a1.0-k2/in.cylinder": "05accad1f23b24a8ff0986a32dee63016435471a64c85d09317d60a58c16eb52",
+    "output/graduate-sparta-collisional-20261130/s2-e0.1-a1.0-k2/performance.log": "2978e86ced4dd21dbcb3b8f64ee09a24c067cabb6fb515218764888002b3ab01",
+    "output/graduate-sparta-collisional-20261130/s2-e0.1-a1.0-k2/screen.log": "017e5c5eaa4a4c56c63a9be47b36bfdbfe0eb24dea0f48c1fc7476d2090c3709",
+    "output/graduate-sparta-collisional-20261130/s2-e0.1-a1.0-k2/solver.log": "10f139f699e2632ad7fdace68af259db2806d9a28f70a82d11018b52eab03e35",
+    "output/graduate-sparta-collisional-20261130/s0-e0.1-a2.0-k3/in.cylinder": "7efd6ed2a34f5c4919133ce812d46ebfae478d903e78ce4c57c1a5f5fa47a354",
+    "output/graduate-sparta-collisional-20261130/s0-e0.1-a2.0-k3/performance.log": "df3f5075821b4abf3f78adf8de698edadc5bf09a0408b2b5d3c36d5a07c30c9f",
+    "output/graduate-sparta-collisional-20261130/s0-e0.1-a2.0-k3/screen.log": "4f6a81faf5a38b3309643a25c7c8e7a89b30ac194955b8cd2178d967063a5e8b",
+    "output/graduate-sparta-collisional-20261130/s0-e0.1-a2.0-k3/solver.log": "8a12d0a6dcae4520e326f9cc3e90a285e6da74ef37cd814fd308f74e7b4a6c3e",
+    "output/graduate-sparta-collisional-20261130/s1-e10.0-a1.5-k3/in.cylinder": "946efa413ff7e7d1a4089351da8e849f30b8c901ce645c9dabb578a070140557",
+    "output/graduate-sparta-collisional-20261130/s1-e10.0-a1.5-k3/performance.log": "5a34945db9480034acf3bcf3d23f4b3fc1206d9a01b9c3a76cf5c7299ed8d1db",
+    "output/graduate-sparta-collisional-20261130/s1-e10.0-a1.5-k3/screen.log": "16228a969ebb750a3456678e94c687b038c16964f4ab1da005e1ec1f6aabbba5",
+    "output/graduate-sparta-collisional-20261130/s1-e10.0-a1.5-k3/solver.log": "0e965a3b0d5f326d1ba0c3da25cf5fefeee4ef90b7faa31ea4fc47b47779d0fa",
+    "output/graduate-sparta-collisional-20261130/s0-e3.0-a1.0-k3/in.cylinder": "50e3ab5f12325c7a453bb4438103887defc95c673f00bbc0369c77270e41fe14",
+    "output/graduate-sparta-collisional-20261130/s0-e3.0-a1.0-k3/performance.log": "b4b7f3a38162e6c9906e5d3c59819b9c46b84f4d5d18643169c6e6e907b73955",
+    "output/graduate-sparta-collisional-20261130/s0-e3.0-a1.0-k3/screen.log": "cea43f727ef15656b05ac736d6202f6783a4cd9512f374d3ee85d2c7722f3a21",
+    "output/graduate-sparta-collisional-20261130/s0-e3.0-a1.0-k3/solver.log": "420d177738b6b336c2a3169bc53d559dec608c548fb575975a9e87f54b34565a",
+    "output/graduate-sparta-collisional-20261130/s3-e10.0-a2.0-k3/in.cylinder": "b9534a07a2828e8cd55180e1b1869296a86fe4aadc9ed539fe8d454188c21e88",
+    "output/graduate-sparta-collisional-20261130/s3-e10.0-a2.0-k3/performance.log": "3b04292768bccd00b1b767c935bb84d07e27e104080f42a7a9c59b6cc3382629",
+    "output/graduate-sparta-collisional-20261130/s3-e10.0-a2.0-k3/screen.log": "9e7a13bc543869db0cfa5fac8c73e10e33527e2d86ec22d58009ca9b59bcf5ef",
+    "output/graduate-sparta-collisional-20261130/s3-e10.0-a2.0-k3/solver.log": "e2ce2fc15dd4d1435b2f3ed914567717093984747d6bba7f2a8b0f3b2e2c94b6",
+    "output/graduate-sparta-collisional-20261130/s2-e3.0-a2.0-k2/in.cylinder": "a2eef5b1bdfa5029fe4514829ed8957deadf6c8188a8744b81e70046e3ffdf2f",
+    "output/graduate-sparta-collisional-20261130/s2-e3.0-a2.0-k2/performance.log": "34fe9d9bb188cc476d9fcbed6922fe8be5109e9118f9266488384c79ed635fb7",
+    "output/graduate-sparta-collisional-20261130/s2-e3.0-a2.0-k2/screen.log": "d28b40eee36c02c0448589147b530da7d0bf9f5c577740590a3d4746241a4874",
+    "output/graduate-sparta-collisional-20261130/s2-e3.0-a2.0-k2/solver.log": "4195a60bf4d20b2903cb1a26f5a9437d2387cbe5979f8579b836d4cfbe1175e2",
+    "output/graduate-sparta-collisional-20261130/s0-e3.0-a1.0-k4/in.cylinder": "90fb470834c03c83f157f629b62d9ab527a1476c555b9764957951082b8f5fef",
+    "output/graduate-sparta-collisional-20261130/s0-e3.0-a1.0-k4/performance.log": "62f1b1df35cfeeb852c4a65d1933281489a4af92b1aa807b1a208e6b7c217f78",
+    "output/graduate-sparta-collisional-20261130/s0-e3.0-a1.0-k4/screen.log": "9889e57c48de9291782dce02137faf79d27513cfd97d11b691d3aa3a3fec6acf",
+    "output/graduate-sparta-collisional-20261130/s0-e3.0-a1.0-k4/solver.log": "1fdb2cc84ac77a4324503861a4872a8cfd742f86db4ac03b54e8c17dfc6692b0",
+    "output/graduate-sparta-collisional-20261130/s3-e10.0-a2.0-k4/in.cylinder": "9a8788168e03853ea972c886129a601303ecbe4b71bdaf53418ddb3a3ee84634",
+    "output/graduate-sparta-collisional-20261130/s3-e10.0-a2.0-k4/performance.log": "16f6b096688a59e9a716c30b4c8b80a78ba6901f21f39aaf6037b7a1514aeb34",
+    "output/graduate-sparta-collisional-20261130/s3-e10.0-a2.0-k4/screen.log": "6c0ada2fa8bcc661444148ad2f005b588e91dcb78548a17575fa33b3b3c5d3dc",
+    "output/graduate-sparta-collisional-20261130/s3-e10.0-a2.0-k4/solver.log": "b1b20aa6a64b44d0d4f53c70d916ad73951162d1aee572bf5907855022679a30",
+    "output/graduate-sparta-collisional-20261130/s2-e1.0-a2.0-k1/in.cylinder": "f079e1c2146a9eb8cef330bc0be4a8b7d9933fb706ffd50edccfc399691e2e19",
+    "output/graduate-sparta-collisional-20261130/s2-e1.0-a2.0-k1/performance.log": "31fc9dfbd4d6160a19596748a41e71b8f5d2a6a348aa56d10bf4118df0a281b2",
+    "output/graduate-sparta-collisional-20261130/s2-e1.0-a2.0-k1/screen.log": "50d90e96450077499a49c7804b4a7367507e7636a824ceb3ca0ad1db5f91187c",
+    "output/graduate-sparta-collisional-20261130/s2-e1.0-a2.0-k1/solver.log": "a0cfd45365a467ec049487dd353ac4847d817b939fdd2c46c55e187d41de31eb",
+    "output/graduate-sparta-collisional-20261130/s3-e0.1-a1.5-k2/in.cylinder": "5313914e879eb45e097bbe57f430a7d960814493c2289f7af72dc1c47ae88122",
+    "output/graduate-sparta-collisional-20261130/s3-e0.1-a1.5-k2/performance.log": "0f9aef1616772d0946021a07992d802ce70746af399b0a271d0aded1d745aac7",
+    "output/graduate-sparta-collisional-20261130/s3-e0.1-a1.5-k2/screen.log": "c4738a06bf0092411b6e4a092ae6d48b5d17cc3644f9d13ed92b63d5b7bcfa7e",
+    "output/graduate-sparta-collisional-20261130/s3-e0.1-a1.5-k2/solver.log": "9a384b963f7b49c184397feeb567233cc9452a23f35fc80abc00ed037d2096f2",
+    "output/graduate-sparta-collisional-20261130/s2-e1.0-a1.0-k2/in.cylinder": "b5e5bad1501584d8cfed6e473af9681ecf2c2143b88fc99d3fb2c6c9c8b3e0e6",
+    "output/graduate-sparta-collisional-20261130/s2-e1.0-a1.0-k2/performance.log": "592098be8110fc615befdaa136281b6dbdce4413b962be160ed6f64ff0ca4911",
+    "output/graduate-sparta-collisional-20261130/s2-e1.0-a1.0-k2/screen.log": "05b493faa8b6146e59e9b4ace97c2325dea84145675eb4fbc141ec6a6d283fcb",
+    "output/graduate-sparta-collisional-20261130/s2-e1.0-a1.0-k2/solver.log": "fb1e9ebbb73e58f5579c84669ae6f1bb3c8cacfc3da9f2e6a8477b9d1c10b62b",
+    "output/graduate-sparta-collisional-20261130/s0-e1.0-a2.0-k3/in.cylinder": "03bc57028d6aa922a36fc7de41b434b285a70e90c0227efa0fdc84ff16eacb72",
+    "output/graduate-sparta-collisional-20261130/s0-e1.0-a2.0-k3/performance.log": "9260a8a399c033186f76ec6fb1df0249a71c101ceca2ef1b034e4a33adf8305b",
+    "output/graduate-sparta-collisional-20261130/s0-e1.0-a2.0-k3/screen.log": "e246d94f04c2dfb3b766bf70bc31f439457a24af7c00236775f0c2e152cffc2a",
+    "output/graduate-sparta-collisional-20261130/s0-e1.0-a2.0-k3/solver.log": "fbf2c99a665538b10c3386fa7a0816076602cc3620c2e82b4e4b31dbb90baf3b",
+    "output/graduate-sparta-collisional-20261130/s2-e3.0-a1.0-k1/in.cylinder": "fcddaeb1ed1b3610884ff4da40222e5d0afb98fef1e3aa60988b57925f2d9f43",
+    "output/graduate-sparta-collisional-20261130/s2-e3.0-a1.0-k1/performance.log": "531878283923ed9348959afeb0f7d58b325c1c657b188b510751c2ea92982827",
+    "output/graduate-sparta-collisional-20261130/s2-e3.0-a1.0-k1/screen.log": "5a46e298b8dd7d217b7d3c996d1b43f252c52fc142cb42d0612e1cfa190321bc",
+    "output/graduate-sparta-collisional-20261130/s2-e3.0-a1.0-k1/solver.log": "e665a1d83ac123da28e0eb8f92b75806165b4e0d0273176b25119917e9b8508a",
+    "output/graduate-sparta-collisional-20261130/s0-e1.0-a2.0-k4/in.cylinder": "6c1fecb037fd3230f0c244d60e3e5d17a693aa761840fead309e1d97563e89f8",
+    "output/graduate-sparta-collisional-20261130/s0-e1.0-a2.0-k4/performance.log": "34fabcd9b9b98228f985d3e737d88f61bff33119683866077d1a410b7be7a610",
+    "output/graduate-sparta-collisional-20261130/s0-e1.0-a2.0-k4/screen.log": "1d286268f60a3eea123103b8524d507f70f63f2489bd8a77637124699a0996b9",
+    "output/graduate-sparta-collisional-20261130/s0-e1.0-a2.0-k4/solver.log": "d5e6a9b27a234436461ce0029948b96828d445ceaa3fa456c11e3ca641ed4b06",
+    "output/graduate-sparta-collisional-20261130/s0-e10.0-a1.5-k1/in.cylinder": "de24f392b3e70447be13cfd151b1e45208608dcd63aad1a5b175f52c5e5fcacb",
+    "output/graduate-sparta-collisional-20261130/s0-e10.0-a1.5-k1/performance.log": "130b56ea9b83494e6052841a348885d7ea6d0be569b9e74f23b62d0965e8796d",
+    "output/graduate-sparta-collisional-20261130/s0-e10.0-a1.5-k1/screen.log": "c8ddc48cd753dde40b7e9bbb972272231a3c8619e49fdde2cfa56963a4d94477",
+    "output/graduate-sparta-collisional-20261130/s0-e10.0-a1.5-k1/solver.log": "d1d78ad6d1defdea9185a050652a8062721650d80c63a24c36ee83abee07125c",
+    "output/graduate-sparta-collisional-20261130/s3-e1.0-a1.5-k2/in.cylinder": "7f87a1e630f5ff2c39c461ed6007b10dc67f29093a3b8b42e467ad95ee106c13",
+    "output/graduate-sparta-collisional-20261130/s3-e1.0-a1.5-k2/performance.log": "3a5cef6f562c58e76d18f9de1521b26f112b0a35df895447a06f6197c3e487f2",
+    "output/graduate-sparta-collisional-20261130/s3-e1.0-a1.5-k2/screen.log": "bb6d123374923d9e86359e0fd46de42116d3b19bd09f1f90ab006aa222a7053d",
+    "output/graduate-sparta-collisional-20261130/s3-e1.0-a1.5-k2/solver.log": "7b25523886b8370971b562b34804795949a2ef0657afd771fa7548c88deacaf3",
+    "output/graduate-sparta-collisional-20261130/s3-e3.0-a1.5-k1/in.cylinder": "de1913c3c50b078736ffd527d9e44a541b1a87d8533a871cf1453bea95657674",
+    "output/graduate-sparta-collisional-20261130/s3-e3.0-a1.5-k1/performance.log": "805d40d1cbbddb785341046db49148b4621c9e4eae00b4decc5442ae6c0cc898",
+    "output/graduate-sparta-collisional-20261130/s3-e3.0-a1.5-k1/screen.log": "12a13551addbeb56c9dd3814c610566017d6760d5c8b4fb3821a37b821282fb1",
+    "output/graduate-sparta-collisional-20261130/s3-e3.0-a1.5-k1/solver.log": "d73d9b073ef87c9ea016ec13afca38fe045449a77dc0cc3c7d305e0be5b5933f",
+    "output/graduate-sparta-collisional-20261130/s2-e10.0-a2.0-k1/in.cylinder": "b40cbb25bb2cfe2bf4fe0da86d9f43acbdf009b73a5594c5bd481380b2546d51",
+    "output/graduate-sparta-collisional-20261130/s2-e10.0-a2.0-k1/performance.log": "78f78f7db62e32b422bc3af915bec9c5cf0900636e00a48334c37a99c7ae5340",
+    "output/graduate-sparta-collisional-20261130/s2-e10.0-a2.0-k1/screen.log": "73eae27ee3bbfae2185f84a7be1fdbbb99f570074ea5d2b4eee3a046c3e994aa",
+    "output/graduate-sparta-collisional-20261130/s2-e10.0-a2.0-k1/solver.log": "19d97281f03d6356c4be2480f6b6f46a219e50be095727e4b12a019aaba48467",
+    "output/graduate-sparta-collisional-20261130/s2-e0.1-a2.0-k1/in.cylinder": "8c59d376170bf2b78cab4eef456ff0e817a6f7525fd0c9a298948bec9ce5e52e",
+    "output/graduate-sparta-collisional-20261130/s2-e0.1-a2.0-k1/performance.log": "b788255d17f67b1ffe15595e4e989a208e1fca363a526e042b87a6f8485f0b8b",
+    "output/graduate-sparta-collisional-20261130/s2-e0.1-a2.0-k1/screen.log": "4355b803e82cc66d3a4aeecef287e5bc88f3e0e233f9907998f9a7fa9000b91c",
+    "output/graduate-sparta-collisional-20261130/s2-e0.1-a2.0-k1/solver.log": "7c730fc8efaeae5466794132e9327a0ffb5261a1cc9a1549cd14a4c72bde6a9b",
+    "output/graduate-sparta-collisional-20261130/s1-e0.1-a1.5-k1/in.cylinder": "531243d17b3477051290d202f42fcf7739ce48f55d604c9f775130c3c3d54f57",
+    "output/graduate-sparta-collisional-20261130/s1-e0.1-a1.5-k1/performance.log": "905297bc7feb06ee7008d826145839b356c81d5e31e129b05aaf5b2575b23f63",
+    "output/graduate-sparta-collisional-20261130/s1-e0.1-a1.5-k1/screen.log": "b8801bf3edfbb120a29de7c1e96c315e19ece0931e3400c954ee65026d093441",
+    "output/graduate-sparta-collisional-20261130/s1-e0.1-a1.5-k1/solver.log": "c9226f656d4caad61744b117a0b68cc376ef077d603e2530590b62b205806bbd",
+    "output/graduate-sparta-collisional-20261130/s2-e1.0-a1.0-k4/in.cylinder": "523df26dc6e78afb9ee3c44c3b2977e5356eb03ed3ac59e2887f0583dbed68b1",
+    "output/graduate-sparta-collisional-20261130/s2-e1.0-a1.0-k4/performance.log": "cde4200d1dd1dde7ce1edd8526c4862f3a00d10f9578cef24ef0cb7d8d45acbf",
+    "output/graduate-sparta-collisional-20261130/s2-e1.0-a1.0-k4/screen.log": "f7496fa67eea3678f153db66b889cff5b6fe25a03b08064ee85e2d5836d50bd4",
+    "output/graduate-sparta-collisional-20261130/s2-e1.0-a1.0-k4/solver.log": "b730abe5c6b81d260dfac7e9c375dd7b5e7ca9b4bc6ce52a37cc4e0e7a830eae",
+    "output/graduate-sparta-collisional-20261130/s0-e3.0-a2.0-k1/in.cylinder": "bca18eabc49a631698fbaae18ab064f0b3a97a0e14b4057ba65ff25b5a0e8330",
+    "output/graduate-sparta-collisional-20261130/s0-e3.0-a2.0-k1/performance.log": "bafe6d17b797849fc8f332865d7f9051eaa0943b42df6db53cf75e522f60fb15",
+    "output/graduate-sparta-collisional-20261130/s0-e3.0-a2.0-k1/screen.log": "cdd999ba1be42addc6504f0ed251beff356ef223e7338f4090c3b1fb2c7b7f17",
+    "output/graduate-sparta-collisional-20261130/s0-e3.0-a2.0-k1/solver.log": "b82caa73a9c6bb5588f9a7e54e81129554b16288f2f94c523e4943ad6a7a3025",
+    "output/graduate-sparta-collisional-20261130/s3-e10.0-a1.0-k1/in.cylinder": "23c8e1150f533fe6b01704b35e47b4d1c2fc0cca6ac03777470cc69e5f1253a4",
+    "output/graduate-sparta-collisional-20261130/s3-e10.0-a1.0-k1/performance.log": "b303f0bd91aaf78c86f8ca89e8ee8d5cd91f446bfbe46434a36e4f4b93d9cb34",
+    "output/graduate-sparta-collisional-20261130/s3-e10.0-a1.0-k1/screen.log": "289d73c9de5aba6e22d95d2ad486ecc1ae6ff522dcb1797e24b031203e52929b",
+    "output/graduate-sparta-collisional-20261130/s3-e10.0-a1.0-k1/solver.log": "54bbfadf1ce2ceaff9a441f15a6fad8cef1eb77633136f29ad529f4e5514717a",
+    "output/graduate-sparta-collisional-20261130/s2-e1.0-a1.0-k3/in.cylinder": "72cc1155c8d303ae19f5c93a59679bd88420fd148043794390e354974a34db83",
+    "output/graduate-sparta-collisional-20261130/s2-e1.0-a1.0-k3/performance.log": "6e1c87649b8f0aa0b3f5e092bc05fb910208b6d89b423c5cae3354df1fbb2c02",
+    "output/graduate-sparta-collisional-20261130/s2-e1.0-a1.0-k3/screen.log": "45686c5c9917b4891847f06ffcc53868835c52d59e13933015578348488d2486",
+    "output/graduate-sparta-collisional-20261130/s2-e1.0-a1.0-k3/solver.log": "d0919f66e6e6baf5e9d1ae17dd1894ba24a29e155450bf819f49120bd4562f47",
+    "output/graduate-sparta-collisional-20261130/s0-e1.0-a2.0-k2/in.cylinder": "7a1e0fde8b292243eb9d043e083846083fb71e46ca3b0f70f54414496910d5cd",
+    "output/graduate-sparta-collisional-20261130/s0-e1.0-a2.0-k2/performance.log": "3fd5d23378d8d784740a4e52ea01f88afd6bdf348ebcb5f6a654824f5d326930",
+    "output/graduate-sparta-collisional-20261130/s0-e1.0-a2.0-k2/screen.log": "d59bc6ea64afd83c69cb78c268eb75e04764a45bdb55a6ace3e1af9f2535bf7b",
+    "output/graduate-sparta-collisional-20261130/s0-e1.0-a2.0-k2/solver.log": "0a37dab410fc91e592a1d3e0787eafb55a998ad89cd381e0a643b9425fe8ad42",
+    "output/graduate-sparta-collisional-20261130/s0-e0.1-a1.0-k1/in.cylinder": "6fcf07eeb8cdffa3a37a06e1a413ff67a2244a273cc4abebe01040208f4a828c",
+    "output/graduate-sparta-collisional-20261130/s0-e0.1-a1.0-k1/performance.log": "0c2c6065c23309d89871f8566b57a9ddedceb553e69a1fa634ebd75dea5230c4",
+    "output/graduate-sparta-collisional-20261130/s0-e0.1-a1.0-k1/screen.log": "62597339947741994b7a6189d5ff4f4eb08f0af3040c2cccdebe26d426340bea",
+    "output/graduate-sparta-collisional-20261130/s0-e0.1-a1.0-k1/solver.log": "a33b4b3dbb2b907af37d6cc0f9f6d87abb4ea41d002693af16c08cc7e6eb24b2",
+    "output/graduate-sparta-collisional-20261130/s3-e1.0-a1.5-k4/in.cylinder": "ed5d622f556d5af182bae4c23d4f8e1d595185840c74baa60af5a30ad3631385",
+    "output/graduate-sparta-collisional-20261130/s3-e1.0-a1.5-k4/performance.log": "bf44564b51ed8b3a197039dedf9bad9f304e86ba72ca0241908e971b612a0d28",
+    "output/graduate-sparta-collisional-20261130/s3-e1.0-a1.5-k4/screen.log": "a2c0b988991db136f5b8db1f88ac48d9d3f3068b5cd03ae5395d081cf0a0e340",
+    "output/graduate-sparta-collisional-20261130/s3-e1.0-a1.5-k4/solver.log": "9593002e9fb5e1094125d9347d43a8865da7348cb03e9d94aa52a5533e5151ce",
+    "output/graduate-sparta-collisional-20261130/s3-e1.0-a1.5-k3/in.cylinder": "f3995de360937405b83006570b3af878bf28dcfa17d6cf39cd01bbdd018da68b",
+    "output/graduate-sparta-collisional-20261130/s3-e1.0-a1.5-k3/performance.log": "dd79ecdb5e5ce5464369e05d505dbd280968469218b6c52dbb2be6e57a893413",
+    "output/graduate-sparta-collisional-20261130/s3-e1.0-a1.5-k3/screen.log": "b18d2d0e8ded2fc98bd6ceaab650e25f18260bb7c847392e1594d5c1bc4658de",
+    "output/graduate-sparta-collisional-20261130/s3-e1.0-a1.5-k3/solver.log": "274ca5ee7c865ed27ec8db707630fb6ba8092782888c89e1bcadefcf1f58cc7b",
+    "output/graduate-sparta-collisional-20261130/s2-e3.0-a1.5-k1/in.cylinder": "dfdc38f3dab6a3700dc2a4ff1ed870da4a8deb294673d645d2124a7da14bc187",
+    "output/graduate-sparta-collisional-20261130/s2-e3.0-a1.5-k1/performance.log": "2f342bc87779a054015b16b502b7c7a9fa237a4b28495e6afd1dfe7d8f58c9cd",
+    "output/graduate-sparta-collisional-20261130/s2-e3.0-a1.5-k1/screen.log": "483746825be3b3fe1cc9c3dec125ee744afb2b1519063ffd3cccb3b2858129cf",
+    "output/graduate-sparta-collisional-20261130/s2-e3.0-a1.5-k1/solver.log": "1dd8c3997ef9eaf316fe27b7f5cc145a8d9d9caa04cb667f901040495f1deb68",
+    "output/graduate-sparta-collisional-20261130/s2-e1.0-a1.5-k2/in.cylinder": "eae95e6c686d44799590a83f51b6e11a039593c97b566495a0f62255ae7fb800",
+    "output/graduate-sparta-collisional-20261130/s2-e1.0-a1.5-k2/performance.log": "212dfcb23630a57514cdca66db6fe76315e1614811b8e6d5f8829acb655ef85d",
+    "output/graduate-sparta-collisional-20261130/s2-e1.0-a1.5-k2/screen.log": "b15e9e0e5866564e4101c16f6b26c21b37aa5762fa17dd998013c0008a9a3d6e",
+    "output/graduate-sparta-collisional-20261130/s2-e1.0-a1.5-k2/solver.log": "fa4321ee90eae70700b49292aa4dbe1273c0070553c08fff67bd0df08f5501c7",
+    "output/graduate-sparta-collisional-20261130/s0-e10.0-a1.0-k1/in.cylinder": "2d7bc17d4f3fe7390fbb1cacf97ab1c268ea731b1aa6171c6b01ed2bfe3a1760",
+    "output/graduate-sparta-collisional-20261130/s0-e10.0-a1.0-k1/performance.log": "3112bbbc542b60851e2f61dd2b36d28569dd7205ee74b68268718551a4216158",
+    "output/graduate-sparta-collisional-20261130/s0-e10.0-a1.0-k1/screen.log": "a5573a60a437dfd2614429fdbbb2ecba588b0682cfd29ce86ec608f12223cc46",
+    "output/graduate-sparta-collisional-20261130/s0-e10.0-a1.0-k1/solver.log": "ccd97b3d219ef60d818a566111c2779533231d59d6dbe9992a1373398abaa460",
+    "output/graduate-sparta-collisional-20261130/s3-e0.1-a2.0-k1/in.cylinder": "615a521d9dd45c14732def7b5dcd27db5c7308fed4ba956be4c41ea52d89c9ea",
+    "output/graduate-sparta-collisional-20261130/s3-e0.1-a2.0-k1/performance.log": "63ca7e721297b5f5d5a3541d3bfed202dd5f576ba3b56ffc622d263caf31f3c0",
+    "output/graduate-sparta-collisional-20261130/s3-e0.1-a2.0-k1/screen.log": "0999acf748549c17a25655d9a929490db0be35fd9ea16cf201ce6e046df7721c",
+    "output/graduate-sparta-collisional-20261130/s3-e0.1-a2.0-k1/solver.log": "d7bc16c0e6de3d484bec8af5f671b3d7be5a095e9868a493ce5f6251b986bfa5",
+    "output/graduate-sparta-collisional-20261130/s3-e3.0-a1.0-k1/in.cylinder": "ef15d21908e5c2e3e5c350de2f469fe404e759431a9e5dc2a8dec98481c6861b",
+    "output/graduate-sparta-collisional-20261130/s3-e3.0-a1.0-k1/performance.log": "2c455758bec0eaee2aa85ef36b88a149cf6803e67ba6efcfc7d91d0f681a6523",
+    "output/graduate-sparta-collisional-20261130/s3-e3.0-a1.0-k1/screen.log": "fc90ffbf89b9e216a6a7d542f2140c6bfe8a0fcf579e6d050d76084ffcce3aa9",
+    "output/graduate-sparta-collisional-20261130/s3-e3.0-a1.0-k1/solver.log": "c95d8f10a50acd7a9e2ba8047fb9c83b44b91984436835423867b793ab711665",
+    "output/graduate-sparta-collisional-20261130/s1-e1.0-a2.0-k4/in.cylinder": "26f123a198b8fc8277a9718a68c6ecb18e971f2f4028148e651f3d0063220f99",
+    "output/graduate-sparta-collisional-20261130/s1-e1.0-a2.0-k4/performance.log": "b6169a1e8c90b631d91702cd39f4b0fb9727435db5c2973648b08910c5f1e2b6",
+    "output/graduate-sparta-collisional-20261130/s1-e1.0-a2.0-k4/screen.log": "e2151e07a4d04800a4ff34058ffe68a812ea90b6521b93dff433147b0a0df262",
+    "output/graduate-sparta-collisional-20261130/s1-e1.0-a2.0-k4/solver.log": "2d804c01215dfaf6defe1ca1e1cf7f78bce95aabaa62a03fc4d387f2ccd57a9f",
+    "output/graduate-sparta-collisional-20261130/s1-e1.0-a2.0-k3/in.cylinder": "815c809b6c57f98d719d29bd2b72b6199dfb791a94626f30710393193b789c2b",
+    "output/graduate-sparta-collisional-20261130/s1-e1.0-a2.0-k3/performance.log": "7ef71533631d952351004c524958feaba9aa35ee6fed565f3595d85a4eac7b1d",
+    "output/graduate-sparta-collisional-20261130/s1-e1.0-a2.0-k3/screen.log": "599d035d0886dfa6effcf6bc9ae994cd43a712397966eade10c32384c5e180ed",
+    "output/graduate-sparta-collisional-20261130/s1-e1.0-a2.0-k3/solver.log": "167333a1997c97d2bb0d3840c331f486982fea01698dbf5757ded3a431f81cc2",
+    "output/graduate-sparta-collisional-20261130/s3-e1.0-a1.0-k2/in.cylinder": "b3237fb4f82ad127ddc3f95e1ae456b6943fc3742c1c7e35ceace72172573bf3",
+    "output/graduate-sparta-collisional-20261130/s3-e1.0-a1.0-k2/performance.log": "3bab8c82c0a09cad2374773a260a07be432d320cce0235b9d9b9a5e4dab0063b",
+    "output/graduate-sparta-collisional-20261130/s3-e1.0-a1.0-k2/screen.log": "e2913284d9d34bae8320a219997b73219de36243df938a008e2d3dde74c02ecf",
+    "output/graduate-sparta-collisional-20261130/s3-e1.0-a1.0-k2/solver.log": "8a7816318b53cfa4f11cb0d63deb36a66ca0bb8c516038900750461ebe308c4e",
+    "output/graduate-sparta-collisional-20261130/s1-e0.1-a1.0-k1/in.cylinder": "c68689c4095f4fd411e43bbf84f18f2340e073cc1f39734cd0aaf567b6b84a4e",
+    "output/graduate-sparta-collisional-20261130/s1-e0.1-a1.0-k1/performance.log": "bab8ada1a53ffa2f1823218bf0388242977f8e7ea57d4680ed80aae60bce320b",
+    "output/graduate-sparta-collisional-20261130/s1-e0.1-a1.0-k1/screen.log": "afaeb5903c3cd85898186933aa81b95d086c844c65066cc6b59e7a6f3c5bfe61",
+    "output/graduate-sparta-collisional-20261130/s1-e0.1-a1.0-k1/solver.log": "ffc9265c6c72f9083b67ae6cf958bb739020bb347e22fe4426ea93f2a49fccd9",
+    "output/graduate-sparta-collisional-20261130/s2-e1.0-a1.5-k3/in.cylinder": "2df89b8caf7fc29f7130f961974e932a67a5e67268f96bb64b193afe6aa74a07",
+    "output/graduate-sparta-collisional-20261130/s2-e1.0-a1.5-k3/performance.log": "7fbdc984f9ebc4346fb45a160ffdf5b6f33324e21598d81e591eb09bdf65b5d4",
+    "output/graduate-sparta-collisional-20261130/s2-e1.0-a1.5-k3/screen.log": "b8c90b30d9caf7f5665b21b97a16c5174863da4ea3d8cfe5534a8bffb253ded2",
+    "output/graduate-sparta-collisional-20261130/s2-e1.0-a1.5-k3/solver.log": "b07b407dee7738a74e077ea3171328942141f2a41797cdc5e907f6fd0c630d88",
+    "output/graduate-sparta-collisional-20261130/s3-e10.0-a1.5-k1/in.cylinder": "c29622a745622126fbb61934faef9ba4577596ce4af77555efde6ba543031aa2",
+    "output/graduate-sparta-collisional-20261130/s3-e10.0-a1.5-k1/performance.log": "f2d8207ca9219a6cdac433bf8095ce0420b9b93b4d5b091bd377bc0a9292fb29",
+    "output/graduate-sparta-collisional-20261130/s3-e10.0-a1.5-k1/screen.log": "79f507541b713e92ae830144795fc351183a796cc6883e9b63f7122af5c285f8",
+    "output/graduate-sparta-collisional-20261130/s3-e10.0-a1.5-k1/solver.log": "465d03256305230e7cb67b12092a53678b1f4ec6916b41516c1fa6eb61e64dce",
+    "output/graduate-sparta-collisional-20261130/s2-e1.0-a1.5-k4/in.cylinder": "1b17624a7c2387c106ebd976c8a742bcbfceba4c43f4c9d3f23b29a3e24184e2",
+    "output/graduate-sparta-collisional-20261130/s2-e1.0-a1.5-k4/performance.log": "815f9483fb7e5a9e58afc0d1551f80e9ec595f9d9dec1c0a9403b129ed020b0f",
+    "output/graduate-sparta-collisional-20261130/s2-e1.0-a1.5-k4/screen.log": "16037b2c661f63bf3d2ff0380d4cff811ac91d8016d4ba3548acdaa5d950427c",
+    "output/graduate-sparta-collisional-20261130/s2-e1.0-a1.5-k4/solver.log": "11bd79741746e4699dc0071d8395c85f205755809132fd0ea8a7e533d44a4275",
+    "output/graduate-sparta-collisional-20261130/s1-e10.0-a2.0-k1/in.cylinder": "119e70eef0ab58298476ab8242d23a5eedcbd650ce1b4ab05fe91b69d86ebb5d",
+    "output/graduate-sparta-collisional-20261130/s1-e10.0-a2.0-k1/performance.log": "1287b972eb72320364c374350b89f7dbd984a2cc6563efcc571bdc0cdbe7ceaa",
+    "output/graduate-sparta-collisional-20261130/s1-e10.0-a2.0-k1/screen.log": "f6cf236ed6dc4c53da7880812bf65b2309501a37f2676b393a787360eae89a94",
+    "output/graduate-sparta-collisional-20261130/s1-e10.0-a2.0-k1/solver.log": "bf8d36a524a8fa3413c9a475ab527db381c6ee18be6f6ea270b27204994c319d",
+    "output/graduate-sparta-collisional-20261130/s0-e0.1-a1.5-k1/in.cylinder": "70eedeaa42f50e72b44d31e68aca9689e266f106683a7d4eda4d8c3883f750b0",
+    "output/graduate-sparta-collisional-20261130/s0-e0.1-a1.5-k1/performance.log": "aa3c9524a4544c4fd728bb5e6c31e2f325648c5367ea6bc4db82a878a0370bbf",
+    "output/graduate-sparta-collisional-20261130/s0-e0.1-a1.5-k1/screen.log": "508138bb30bfd160f0e586bb86eda4cfe3b178bea68b01022fa0829da7468c7a",
+    "output/graduate-sparta-collisional-20261130/s0-e0.1-a1.5-k1/solver.log": "511ddef3b132c0ab6a2976b501d6bfd78dd9b55ebe6fcdc09302ceb8d66c0ff0",
+    "output/graduate-sparta-collisional-20261130/s1-e1.0-a2.0-k2/in.cylinder": "7b6878782d316bb45f351e38d97b003a4139cb6106a5bb7abbac1d729219de1a",
+    "output/graduate-sparta-collisional-20261130/s1-e1.0-a2.0-k2/performance.log": "7b701901c6589c661a4495adb83bb6697d2c332993eddde23ef7aa9c029c5add",
+    "output/graduate-sparta-collisional-20261130/s1-e1.0-a2.0-k2/screen.log": "13acad276253ecca7353e9172399c46d1a5e425a71628c8c681f49c5df5bbbab",
+    "output/graduate-sparta-collisional-20261130/s1-e1.0-a2.0-k2/solver.log": "3391b1ce8d132d5ef4dca1ca5b609da15374ee230ecb1291e72ea929a805d0ba",
+    "output/graduate-sparta-collisional-20261130/s3-e1.0-a1.0-k3/in.cylinder": "775253ff26c89a26c507bba89efd26a0989be3b77ea80155fbf67dd4f7a3537c",
+    "output/graduate-sparta-collisional-20261130/s3-e1.0-a1.0-k3/performance.log": "78c85686cff80c654f42b3444d1cf95e273f686a623627518703cc057f4d9c06",
+    "output/graduate-sparta-collisional-20261130/s3-e1.0-a1.0-k3/screen.log": "969122f0fb7a62662a355ba08886a23bbd24eac7cd81589d5f8fce432d5c67cf",
+    "output/graduate-sparta-collisional-20261130/s3-e1.0-a1.0-k3/solver.log": "9a38bc50c7c20d895882493bb665dc5825997142bb69574e7359f522dacfb09d",
+    "output/graduate-sparta-collisional-20261130/s3-e1.0-a1.0-k4/in.cylinder": "b551e9be40983b7b437d237a5ad9745d1ca90d0c5fbd185eb7dea1128d002ae6",
+    "output/graduate-sparta-collisional-20261130/s3-e1.0-a1.0-k4/performance.log": "371de199142f416946b28e2abe3137a225c397509ad2dba6fe42243a050744f5",
+    "output/graduate-sparta-collisional-20261130/s3-e1.0-a1.0-k4/screen.log": "9709ad94e689c95c1a9e54b4208b884e3a28cb7ee61a32100b9fd88ac4bea576",
+    "output/graduate-sparta-collisional-20261130/s3-e1.0-a1.0-k4/solver.log": "658345857a2e72eaf7540323cf91823e45cdc84cbc39d408859697312e23a417",
+    "output/graduate-sparta-collisional-20261130/s1-e3.0-a2.0-k1/in.cylinder": "87190b805ff3e905b9ad1e3e11d5bbf5cc6dc503eef491e5acf8590943f96943",
+    "output/graduate-sparta-collisional-20261130/s1-e3.0-a2.0-k1/performance.log": "84dbc84b2124e8b98546a0fb3fdd42e594bcc85a1be758e1d00721360dba0649",
+    "output/graduate-sparta-collisional-20261130/s1-e3.0-a2.0-k1/screen.log": "530eb5d933ef0a5e9ea9a4c38e3576fc8762f3aeb75fdf8e826ca3abfe0a5580",
+    "output/graduate-sparta-collisional-20261130/s1-e3.0-a2.0-k1/solver.log": "7e6aafe71cc2557e8ad7323e03b95df2abcf4e012cad757a0814ef0dfc77535b",
+    "output/graduate-sparta-collisional-20261130/s1-e0.1-a2.0-k1/in.cylinder": "3e323661ee444b02f20d9fd2449b782f987ab7939f272463e99f3bc501086cab",
+    "output/graduate-sparta-collisional-20261130/s1-e0.1-a2.0-k1/performance.log": "56f205b5b974b6a35c8618118d89169ecfcca7e7a0777dc028adae0d8d36f0c2",
+    "output/graduate-sparta-collisional-20261130/s1-e0.1-a2.0-k1/screen.log": "63adfc27948ce50fbb996dd74cfb5335e61e87d734a1d26bea4a414353c5a7c3",
+    "output/graduate-sparta-collisional-20261130/s1-e0.1-a2.0-k1/solver.log": "e834f708106ec3c119bbb6ddb842f40a5a84353fbb69baae80c0ccf0f22574ff",
+    "output/graduate-sparta-collisional-20261130/s0-e1.0-a1.5-k2/in.cylinder": "1326b9a2e99a53cf967127264dc0eaa7b4089cc9a5a9d678304496b3e3c98aae",
+    "output/graduate-sparta-collisional-20261130/s0-e1.0-a1.5-k2/performance.log": "a2a09348efffc4eba5d095bd407755b77248bdf57606da50df405ca0ce7f1519",
+    "output/graduate-sparta-collisional-20261130/s0-e1.0-a1.5-k2/screen.log": "34c362f906571cefbcfbded21519095b8eb4e359227e4795038a9b938d78b8d8",
+    "output/graduate-sparta-collisional-20261130/s0-e1.0-a1.5-k2/solver.log": "18f45f03132ac494ff1a75ec332e60486fb8eea4314b56266aa53fe6e93eecc4",
+    "output/graduate-sparta-collisional-20261130/s0-e3.0-a1.5-k1/in.cylinder": "56004eb1ca5146516d7e8a56a717cadfd4451db65ef016389d0383aa728b533f",
+    "output/graduate-sparta-collisional-20261130/s0-e3.0-a1.5-k1/performance.log": "fe3da99768294c25e31df064dc9ff83b5fc0a7c458693e1fc508bbbae9f7eaf5",
+    "output/graduate-sparta-collisional-20261130/s0-e3.0-a1.5-k1/screen.log": "470570087f7f88077e2599df3167a791f8d2369eef90a4ce7e86bd949c87d864",
+    "output/graduate-sparta-collisional-20261130/s0-e3.0-a1.5-k1/solver.log": "0c6cdd5bc0381c2e1d002bfbf35e0669b605f5f6b32b4c15516497ffff58d0ee",
+    "output/graduate-sparta-collisional-20261130/s1-e10.0-a1.0-k1/in.cylinder": "cccfde85c611b34b23cfaacb73ee044788409f3aac21cab617ea2014c00b8676",
+    "output/graduate-sparta-collisional-20261130/s1-e10.0-a1.0-k1/performance.log": "49023325e8688ba8ccad1e9cbfffce6cc692c09cb2fa7b8029057d80df299306",
+    "output/graduate-sparta-collisional-20261130/s1-e10.0-a1.0-k1/screen.log": "bb0fe1d1facad1fbd3cb013940fa2c3bb638c650e9ab1c90e595b4fe1c2d29a9",
+    "output/graduate-sparta-collisional-20261130/s1-e10.0-a1.0-k1/solver.log": "1a822684d8e78a3c6b301a2c09b97b4d42ad68abcf3652ea462b531af9834984",
+    "output/graduate-sparta-collisional-20261130/s1-e1.0-a1.0-k2/in.cylinder": "e19009341cf01f925201553d527e01d12590d1f513dd7254bf1b9568304e7e07",
+    "output/graduate-sparta-collisional-20261130/s1-e1.0-a1.0-k2/performance.log": "62c70e9c12eb61a25f71cf09584b94d9bd5c112fb761da5810acf56d16a83d3e",
+    "output/graduate-sparta-collisional-20261130/s1-e1.0-a1.0-k2/screen.log": "59d9ba9d5c3e83500e44508567a8af95b3827f9ea6ebdb1500dbc4ca87766a7b",
+    "output/graduate-sparta-collisional-20261130/s1-e1.0-a1.0-k2/solver.log": "25ce2539f2799c8a9a10b2e4ea82f66f19d514c1aa6370ea270db7600b81e5ee",
+    "output/graduate-sparta-collisional-20261130/s3-e1.0-a2.0-k3/in.cylinder": "ed81d4ae97ee2dc6696a22d12785169dd1f1e7b99f84aa3f52534972354eb80a",
+    "output/graduate-sparta-collisional-20261130/s3-e1.0-a2.0-k3/performance.log": "0ff0bb634693e0803b40113698f0024ed4449ed8143efb04f0aa5a9c09fb2b56",
+    "output/graduate-sparta-collisional-20261130/s3-e1.0-a2.0-k3/screen.log": "03a49464a7fe78ca8ec452d72c48b40f2fa819d9fc92de6316f86a54d3276a28",
+    "output/graduate-sparta-collisional-20261130/s3-e1.0-a2.0-k3/solver.log": "2c16bcae55b04b9602f7c49140b2688654c699af2a7ff7e15574a87ade1ce278",
+    "output/graduate-sparta-collisional-20261130/s1-e3.0-a1.0-k1/in.cylinder": "b9054908b837bed654bf18b2882ce9bc22c56574888841e5594a3f9b87433230",
+    "output/graduate-sparta-collisional-20261130/s1-e3.0-a1.0-k1/performance.log": "af6a3e9ccf464ae69bf1acd3edb785b902c0cebf3d276a80e51f15eae9c55b3f",
+    "output/graduate-sparta-collisional-20261130/s1-e3.0-a1.0-k1/screen.log": "f559560254be8432841029af5eadc76320712eba4c97145e80b217e4e7e5e0a3",
+    "output/graduate-sparta-collisional-20261130/s1-e3.0-a1.0-k1/solver.log": "e91db62cdb93881ae3ee701cba9ddb459d6a0f72febe5280003b0bb9d5f7503e",
+    "output/graduate-sparta-collisional-20261130/s3-e1.0-a2.0-k4/in.cylinder": "b2328d9a8d3fc78902a880873961f76af9394878b8666db212ac73f49fb9809e",
+    "output/graduate-sparta-collisional-20261130/s3-e1.0-a2.0-k4/performance.log": "e89622985fdce606eddca01b2441c370a12028db0e36e16fd530cd5f1f37a359",
+    "output/graduate-sparta-collisional-20261130/s3-e1.0-a2.0-k4/screen.log": "093811d9cefa41d82d339313bbde2563ea03afac4b6a089e2ea83af340514165",
+    "output/graduate-sparta-collisional-20261130/s3-e1.0-a2.0-k4/solver.log": "20a57145fa38f589e971b614d9dd7a000f136364708094eaa8d13e88fe8e721b",
+    "output/graduate-sparta-collisional-20261130/s0-e1.0-a1.5-k4/in.cylinder": "4b19cd200488ee0f167d0ae1826e6ce4778fba16d5b2adc8180b471b2202c2fb",
+    "output/graduate-sparta-collisional-20261130/s0-e1.0-a1.5-k4/performance.log": "8d4fa613d4894fc4cf9c04164436a301d9d2a13bd9fc310abc9308cbaa4c062a",
+    "output/graduate-sparta-collisional-20261130/s0-e1.0-a1.5-k4/screen.log": "78ab811634453dc080069698d79c685a6478ed3f16db20ee0332851974dbd19c",
+    "output/graduate-sparta-collisional-20261130/s0-e1.0-a1.5-k4/solver.log": "1e51dfc53129465a70d34b0187005f12523969d43bc2690c9169747d14c57fd2",
+    "output/graduate-sparta-collisional-20261130/s0-e1.0-a1.5-k3/in.cylinder": "0579c7198991d2eb36b919e9bc36190613b0f03795fdde03c56c2856d06db0ec",
+    "output/graduate-sparta-collisional-20261130/s0-e1.0-a1.5-k3/performance.log": "b3fe980fc4adb8f65f73921c3f0aac5f9c9f0ae859c7e9fbac034df5b0964bae",
+    "output/graduate-sparta-collisional-20261130/s0-e1.0-a1.5-k3/screen.log": "98d406f635222448b6495409877415111fef5720e3339d55a99a317c6944b8ed",
+    "output/graduate-sparta-collisional-20261130/s0-e1.0-a1.5-k3/solver.log": "bd4ee6441f86d50ff50d55a3b0195d5c25723463d603702d9df564207d084ee1",
+    "output/graduate-sparta-collisional-20261130/s3-e0.1-a1.0-k1/in.cylinder": "3e4f2eaaba2aea59e3eee146433c4a186529eec6663e80292b9e210549c64e72",
+    "output/graduate-sparta-collisional-20261130/s3-e0.1-a1.0-k1/performance.log": "0034a05b6cd9e1de771162c2d9ca8bcfbddba0f021fa3067e8fc614c78ef63f7",
+    "output/graduate-sparta-collisional-20261130/s3-e0.1-a1.0-k1/screen.log": "074a0a13b0acceff6be5f3a808c5e034d27106dc7331b5ff72ee3595f824ed2d",
+    "output/graduate-sparta-collisional-20261130/s3-e0.1-a1.0-k1/solver.log": "9eb945e2afad90ab811593fcc1a1486486ebadb4d3d1960a51de736c7e576f90",
+    "output/graduate-sparta-collisional-20261130/s0-e10.0-a2.0-k1/in.cylinder": "4d3a677974c9cb6ee21584747bcf36ecf9fc06e13c8955d57b12e126048dac5a",
+    "output/graduate-sparta-collisional-20261130/s0-e10.0-a2.0-k1/performance.log": "1b3106e46889dae812be0d8242cb4f6a92d2533eb28ab3b3d129f47cec8c47f6",
+    "output/graduate-sparta-collisional-20261130/s0-e10.0-a2.0-k1/screen.log": "17acbef88eac7180ad62204cde6b03897cacfa8af97a67fe47cccf990fe66138",
+    "output/graduate-sparta-collisional-20261130/s0-e10.0-a2.0-k1/solver.log": "97cf207493050fcf2f6ac5af91c2c882af72099e6ebcb251970a46322aca5a3c",
+    "output/graduate-sparta-collisional-20261130/s1-e1.0-a1.0-k4/in.cylinder": "58815442bf621407d154fb838510b35d37e9ff666bfa92f6bccffeee6b785b3f",
+    "output/graduate-sparta-collisional-20261130/s1-e1.0-a1.0-k4/performance.log": "3af7e6e4ffa32d11b18430d352c994a646a15049c65c14cad2176743bc55194b",
+    "output/graduate-sparta-collisional-20261130/s1-e1.0-a1.0-k4/screen.log": "9b194330869f3355452e0eaecd431e11007e6127f105c1a54f1ed354d1e9d288",
+    "output/graduate-sparta-collisional-20261130/s1-e1.0-a1.0-k4/solver.log": "3061337bfd381081b694dee256aa8179528d754ded8e261f73b4d0de3bd99eeb",
+    "output/graduate-sparta-collisional-20261130/s2-e10.0-a1.5-k1/in.cylinder": "0c14dc0c28200fec8e9feb2eafe03ca419fb2867f86dce42c792af59bd5963f7",
+    "output/graduate-sparta-collisional-20261130/s2-e10.0-a1.5-k1/performance.log": "12f2e1d4687a51b1c2e5df90c9d76c16df976495b7f787d9d0b84b38401fbade",
+    "output/graduate-sparta-collisional-20261130/s2-e10.0-a1.5-k1/screen.log": "b509b79d715a50043a7a3755ed66c5ab2ac97c2c6fa2545078a7d1fb2b287974",
+    "output/graduate-sparta-collisional-20261130/s2-e10.0-a1.5-k1/solver.log": "7a2b2e68085f5b7e97284f8b84a0d8b47e9071feaccc8639a0d90238faeeb737",
+    "output/graduate-sparta-collisional-20261130/s3-e3.0-a2.0-k1/in.cylinder": "1ff317105227cc426850192010edefd5a0fd2fc4c089683ff4cb6120a63cdf56",
+    "output/graduate-sparta-collisional-20261130/s3-e3.0-a2.0-k1/performance.log": "dbdaff15b373cf1fa305427b33b63cc16cf0dac5a9bf4a64a08370af1a195e6c",
+    "output/graduate-sparta-collisional-20261130/s3-e3.0-a2.0-k1/screen.log": "8008e8ce8c7de0041ccf396164c82bea4ddbee102369e708e6c7feec6b84168a",
+    "output/graduate-sparta-collisional-20261130/s3-e3.0-a2.0-k1/solver.log": "72b65a597b44f99ccf28fce34083ab613c6715015ac73b31816fb00e99be28aa",
+    "output/graduate-sparta-collisional-20261130/s1-e1.0-a1.0-k3/in.cylinder": "b86c9f972ae695d18dea5221a0df7bfa56389d32a9e0fc1d383fcc4043f0d7ed",
+    "output/graduate-sparta-collisional-20261130/s1-e1.0-a1.0-k3/performance.log": "7608355d700c1968084eec3c4d32e457e61846a6289a1e7f9c19c94139480d13",
+    "output/graduate-sparta-collisional-20261130/s1-e1.0-a1.0-k3/screen.log": "d0e073a495b0e2b106dd84e1536429be6840b4e11e388c2497d575b245c00ec8",
+    "output/graduate-sparta-collisional-20261130/s1-e1.0-a1.0-k3/solver.log": "32be5892c168768d722432229fe2e32551c0688045966c201b67c3ca5aa1f5bd",
+    "output/graduate-sparta-collisional-20261130/s3-e1.0-a2.0-k2/in.cylinder": "e2d24bbf1dc7203e93d6c4f7f886bdb467379b75c3a3cde7629fab8fa11828da",
+    "output/graduate-sparta-collisional-20261130/s3-e1.0-a2.0-k2/performance.log": "7bfdcfeb238512c09b7241cfdc1cf643295deb6b388e572e989e691aee5f74c3",
+    "output/graduate-sparta-collisional-20261130/s3-e1.0-a2.0-k2/screen.log": "0888f84e04a91a5d3bcd4f88f1f6c7ac8e7a21b70570d7b1c66a6b81616b69ca",
+    "output/graduate-sparta-collisional-20261130/s3-e1.0-a2.0-k2/solver.log": "18f27a27b07aa1656878333a19c4f6a6cdadeda6875de215603a10cffe1a93ca",
+    "output/graduate-sparta-collisional-20261130/s2-e0.1-a1.5-k1/in.cylinder": "a1534d6e8ee45d65b8dc0f644d07c2995ea93e2322ea0eaa9c4c865dc3522150",
+    "output/graduate-sparta-collisional-20261130/s2-e0.1-a1.5-k1/performance.log": "b3b6024aaa228dc6789c172b1f40ab5662bffc15febaf5e559a6e5f52de0bd13",
+    "output/graduate-sparta-collisional-20261130/s2-e0.1-a1.5-k1/screen.log": "dac0e5c530108978afea1ea36be3e72d1d986233489aad1d5afc52560bc0b129",
+    "output/graduate-sparta-collisional-20261130/s2-e0.1-a1.5-k1/solver.log": "fc876d9e6e170c0de75c36c0c1b3713ea001d3cfe404f1d4192ad97e4f54840f",
+    "output/graduate-sparta-collisional-20261130/s0-e3.0-a1.0-k1/in.cylinder": "9b7e652333aedfb5cd1a326b70715bf59964662751b901688990103d4a9ac1d8",
+    "output/graduate-sparta-collisional-20261130/s0-e3.0-a1.0-k1/performance.log": "b73e72b10ffc3a4c9b30d1cc41bb137ce67e2849daadb9f5034c812cebbcff15",
+    "output/graduate-sparta-collisional-20261130/s0-e3.0-a1.0-k1/screen.log": "27f99ef2957663ace495243d170ee5115ec7f1723867ce33e39c44617b86402f",
+    "output/graduate-sparta-collisional-20261130/s0-e3.0-a1.0-k1/solver.log": "63459a55db98397a5e31779291979a4a861df6b83a2cc8a647868c2c9b0aca20",
+    "output/graduate-sparta-collisional-20261130/s3-e10.0-a2.0-k1/in.cylinder": "91b84e8174890cb73515c7ed898bf2fdf70689a0142115c15af1b9ffcab53cca",
+    "output/graduate-sparta-collisional-20261130/s3-e10.0-a2.0-k1/performance.log": "ad10c0c7629e7413d5885d95ca3dddd4f53c7a6d34a6222d0702a1c76433aa2b",
+    "output/graduate-sparta-collisional-20261130/s3-e10.0-a2.0-k1/screen.log": "d5797771ab67a6438a00a82b966b3421288530e2e64b315ce967fba61fd70acf",
+    "output/graduate-sparta-collisional-20261130/s3-e10.0-a2.0-k1/solver.log": "b1d63109556f9b5ac0942be9b0ded5bf3880be2662534686159e2344348938c9",
+    "output/graduate-sparta-collisional-20261130/s2-e1.0-a2.0-k4/in.cylinder": "1366b49865bb7ae02538ede53830c296a0c51af949f78f9cf72f7b06e43b2ce7",
+    "output/graduate-sparta-collisional-20261130/s2-e1.0-a2.0-k4/performance.log": "ca977739d3f8ac4b0f08f01e553b0cf022a64d44007d1ef36523b60308f1d5bc",
+    "output/graduate-sparta-collisional-20261130/s2-e1.0-a2.0-k4/screen.log": "bb1056b939e47a179182f41f5dd44ae5b9ebe42ca9aa10442b193376adb10631",
+    "output/graduate-sparta-collisional-20261130/s2-e1.0-a2.0-k4/solver.log": "e20beda36fbcf324576d0cf951c8151f35477499387332eda2a8802f81c98abd",
+    "output/graduate-sparta-collisional-20261130/s2-e1.0-a2.0-k3/in.cylinder": "22dcf876a5e2b2942d1e5f1dd6844a59321dad64207b87996aeb690c7649b6fb",
+    "output/graduate-sparta-collisional-20261130/s2-e1.0-a2.0-k3/performance.log": "33b84380013623079003db5c721984c4f3cb18dce7078e2b6dea2f4c0f467448",
+    "output/graduate-sparta-collisional-20261130/s2-e1.0-a2.0-k3/screen.log": "439b2711d6705aa8a351b9ade69f646cb7a34d20ba5d0451e8cbe6a28db7439f",
+    "output/graduate-sparta-collisional-20261130/s2-e1.0-a2.0-k3/solver.log": "7a53938fd666586e5b7cf67c6403cbfac55bec89d5cb8fdf91b51563ca38ab32",
+    "output/graduate-sparta-collisional-20261130/s0-e1.0-a1.0-k2/in.cylinder": "ae6fc63225cea4ebf6ce4b3e653f3288c146c04337e3b21f7999d0f6725a570d",
+    "output/graduate-sparta-collisional-20261130/s0-e1.0-a1.0-k2/performance.log": "50dab183ac8dfc833d86ba0108a73ba8694122007fc1aa94ec5eec4f352c9b3a",
+    "output/graduate-sparta-collisional-20261130/s0-e1.0-a1.0-k2/screen.log": "ad6be860a0e8c51166a610ffbeed232da1bed5dab487578b39174a5b378485ad",
+    "output/graduate-sparta-collisional-20261130/s0-e1.0-a1.0-k2/solver.log": "7e0a6b373f6245bb29e7feca68333657b2174a5c14b766785e6e254da15123b9",
+    "output/graduate-sparta-collisional-20261130/s1-e10.0-a1.5-k1/in.cylinder": "deb364191c9ebf4c5a66835dd70a39ddc64246e1d19a5167fa790bce5794bfbf",
+    "output/graduate-sparta-collisional-20261130/s1-e10.0-a1.5-k1/performance.log": "c37552118368de06d84a4b6ee9faab01863d7017c2b1ae5d31d236eb01c99da3",
+    "output/graduate-sparta-collisional-20261130/s1-e10.0-a1.5-k1/screen.log": "2a10c3122c3edb9dfa634d7c7688e08c33176bb47297a6c046ea38636e1da1fd",
+    "output/graduate-sparta-collisional-20261130/s1-e10.0-a1.5-k1/solver.log": "765bdf93ab208de5b6673fdeb8b10598683e1ea6795ed20b190f3d1ee8424cde",
+    "output/graduate-sparta-collisional-20261130/s0-e0.1-a2.0-k1/in.cylinder": "74a0352fe88d3eef534766b2eb4f74b58e35aa7883389f644c1ff30d712039a9",
+    "output/graduate-sparta-collisional-20261130/s0-e0.1-a2.0-k1/performance.log": "d2fed1afb6c2e6c314e55abde8de0194bc105a5a434fe8a9775f264e4b1b6091",
+    "output/graduate-sparta-collisional-20261130/s0-e0.1-a2.0-k1/screen.log": "6eae22d63ce00327595ca512c629530607bbd0e04614ee038c943d1d2d1198db",
+    "output/graduate-sparta-collisional-20261130/s0-e0.1-a2.0-k1/solver.log": "0a9967fbffeb7bc88f804ae62d414b7dc872e3fd6ed06dd2d40b4b747425d2f5",
+    "output/graduate-sparta-collisional-20261130/s1-e3.0-a1.5-k1/in.cylinder": "c61bed5b9903ac5c5492b95f7960e175144cdebbac43d169c7f986bb555fe663",
+    "output/graduate-sparta-collisional-20261130/s1-e3.0-a1.5-k1/performance.log": "10724af990f798abe1d9681af8994514bae85efbe9d93a87ba61ab4ca398e63f",
+    "output/graduate-sparta-collisional-20261130/s1-e3.0-a1.5-k1/screen.log": "84491cfda3618e8211ef9e2cee7e8e1bf0808210cdb585de3bca77c2024b3cbe",
+    "output/graduate-sparta-collisional-20261130/s1-e3.0-a1.5-k1/solver.log": "290d2d286b3a3bb653de7fdfe3f384637d3fe12e3c9a5a173210447fd6a53b46",
+    "output/graduate-sparta-collisional-20261130/s1-e1.0-a1.5-k2/in.cylinder": "cf08ef7d4d06d29396dfb5eb23db2ccef613883b0df77a971f75f66dd3331eaa",
+    "output/graduate-sparta-collisional-20261130/s1-e1.0-a1.5-k2/performance.log": "00fbe45f477a9103f197daf9231a3de1f458b2230680b6f2cb243c31ba9ee935",
+    "output/graduate-sparta-collisional-20261130/s1-e1.0-a1.5-k2/screen.log": "1498e350e2875c676c26853be0e443a36e8c2e60ffd840c63e0084859b1146b3",
+    "output/graduate-sparta-collisional-20261130/s1-e1.0-a1.5-k2/solver.log": "4c2d07f3f4ca8e5f8b017648c116b317074da1c265fab4d55809846302c1fee6",
+    "output/graduate-sparta-collisional-20261130/s2-e1.0-a2.0-k2/in.cylinder": "46a3e738a9c57398ef046d3c4c41f214d8a40459fd287713fd616942457ee0d5",
+    "output/graduate-sparta-collisional-20261130/s2-e1.0-a2.0-k2/performance.log": "9ef7475efa6b8c97838218d479f77bf7874c390c0d7071ace9072bd979ffff99",
+    "output/graduate-sparta-collisional-20261130/s2-e1.0-a2.0-k2/screen.log": "f44176ca7e0b37742c7626c79a26343c0ec3c3c0192d3cc70602da740eaf9dd9",
+    "output/graduate-sparta-collisional-20261130/s2-e1.0-a2.0-k2/solver.log": "7d6700411a3859290f5c784ab6c0c10d5517228d3c2e6aec1721703dbd0aac9b",
+    "output/graduate-sparta-collisional-20261130/s0-e1.0-a1.0-k3/in.cylinder": "69751f8782c6e7a990b4be7056ab9c9d3c5f2848ef90ef6c665fadcce69ef267",
+    "output/graduate-sparta-collisional-20261130/s0-e1.0-a1.0-k3/performance.log": "99b9b782c3796e2429ead17e8c29695de99f222da01e8cc6bcaa83e6f4f71281",
+    "output/graduate-sparta-collisional-20261130/s0-e1.0-a1.0-k3/screen.log": "38d6598a33a612fc0b6b0ee3fcd055ac20347809b7e61e9acb2a48d2e527b159",
+    "output/graduate-sparta-collisional-20261130/s0-e1.0-a1.0-k3/solver.log": "9d4a4e642a581ae5ea30321883414f34d2332cd6997fc3e59c7e3b428da014fe",
+    "output/graduate-sparta-collisional-20261130/s0-e1.0-a1.0-k4/in.cylinder": "99a87c630c6627d1d460e05d43295ca5c8e809eb695c03629da45b0aaeb37112",
+    "output/graduate-sparta-collisional-20261130/s0-e1.0-a1.0-k4/performance.log": "e70e04004ef8db1d0e196859bd5f3a6b1d3974f3ff21d712b2fd0fec8f3b5f0b",
+    "output/graduate-sparta-collisional-20261130/s0-e1.0-a1.0-k4/screen.log": "f8a7f52e6f641c546ccf47b4ed94b917fd6457ef14c4a7e70285960eb501d129",
+    "output/graduate-sparta-collisional-20261130/s0-e1.0-a1.0-k4/solver.log": "1f23b556d19dfb7eb410ae772f9d991d8d7d6d5ee9789c38a62e23b97d7699d2",
+    "output/graduate-sparta-collisional-20261130/s2-e3.0-a2.0-k1/in.cylinder": "1229e1c614280a4949daab57504ae4331eb0574566b4665201cb9ab4080583b4",
+    "output/graduate-sparta-collisional-20261130/s2-e3.0-a2.0-k1/performance.log": "4f954a477086e43c9c1618990d6f6b91bfb0c36411dbbd456d4e4506538527e5",
+    "output/graduate-sparta-collisional-20261130/s2-e3.0-a2.0-k1/screen.log": "5c493d46f34f1ee6e470528ff9e080b2be7cdec53c398bcdc409bed229261705",
+    "output/graduate-sparta-collisional-20261130/s2-e3.0-a2.0-k1/solver.log": "c479fa4a15b9f5fa70942244a0d3a3ea0dd42bbff0ba802d9ce8e4292ad96311",
+    "output/graduate-sparta-collisional-20261130/s3-e0.1-a1.5-k1/in.cylinder": "042cd01c131f65f65d33755e5f14c4828af23cd4339a2c973eebefedc543c419",
+    "output/graduate-sparta-collisional-20261130/s3-e0.1-a1.5-k1/performance.log": "31e028d386571c7f871ad9d4ec0e5deba985136e312864ba353c690555ecd4f0",
+    "output/graduate-sparta-collisional-20261130/s3-e0.1-a1.5-k1/screen.log": "53231a20001518eec87b52e45d25ca616a9645187e884ffe3cf9ec5379bc3858",
+    "output/graduate-sparta-collisional-20261130/s3-e0.1-a1.5-k1/solver.log": "ed55988d49ea3e33ac32f4aa370631f43ae7ba0ccff50aaab94b8d339f9abd45",
+    "output/graduate-sparta-collisional-20261130/s1-e1.0-a1.5-k3/in.cylinder": "2a8ac1715d9c796b99eaaa08b55082ee53b1e3a97d4d2d98931e552a9c90dcaf",
+    "output/graduate-sparta-collisional-20261130/s1-e1.0-a1.5-k3/performance.log": "487be8dd82931dc3c23a3d43d5c55429530becc9edc11868a9b1f6aeb5d3b5c2",
+    "output/graduate-sparta-collisional-20261130/s1-e1.0-a1.5-k3/screen.log": "2db89afdb061072f139d01e7c073cba9f10fb266de4ae1ae145ce92379b6549d",
+    "output/graduate-sparta-collisional-20261130/s1-e1.0-a1.5-k3/solver.log": "a9988b57a5a2656acfa038215074a1f2cf8048e4ed9888dbbaa6c7bb496fccd3",
+    "output/graduate-sparta-collisional-20261130/s2-e10.0-a1.0-k1/in.cylinder": "162f4b772833fd36ad16d2ceb47f4e8f4a444c4dc0b0a7a0a75906b2e58e4470",
+    "output/graduate-sparta-collisional-20261130/s2-e10.0-a1.0-k1/performance.log": "2e26f181afd8afef51eced3d096975f84032c067868aa353d4b05fbd943f4319",
+    "output/graduate-sparta-collisional-20261130/s2-e10.0-a1.0-k1/screen.log": "de2567f2399f70cbeb3736dc4204bde9e8ee4403d4d0a57457839d6a9d9b213d",
+    "output/graduate-sparta-collisional-20261130/s2-e10.0-a1.0-k1/solver.log": "0b7beb4c902a3b2fc5cf648bdc334624cd5f94752da79de7e70d772fce12e0f4",
+    "output/graduate-sparta-collisional-20261130/s1-e1.0-a1.5-k4/in.cylinder": "e3727fa081933d3aaf1e882814f60d67672126793d6ddd9bed221d56dabc768c",
+    "output/graduate-sparta-collisional-20261130/s1-e1.0-a1.5-k4/performance.log": "7e1d51d42752cd6a914d1bfd88a52801f05cb411052a512415b2a21dbd509498",
+    "output/graduate-sparta-collisional-20261130/s1-e1.0-a1.5-k4/screen.log": "e7929fb6a2c427e82d84fe4491dee432e2d8d94b1ab08a060651e870f1b212a5",
+    "output/graduate-sparta-collisional-20261130/s1-e1.0-a1.5-k4/solver.log": "e42828a4fb7823c2c168a8e63833f63990fc6579c1efa1397de1ef4ea72ed710",
+    "output/graduate-sparta-collisional-20261130/s2-e0.1-a1.0-k1/in.cylinder": "434adbb7f8455366706f93e6e3e4d281f10358dee3b348d6d8c404530f8a97d2",
+    "output/graduate-sparta-collisional-20261130/s2-e0.1-a1.0-k1/performance.log": "73c32037645ca8bcb1b97c78d0c2a69c586414225f97819df8f6d4ea22abab6d",
+    "output/graduate-sparta-collisional-20261130/s2-e0.1-a1.0-k1/screen.log": "d7b48d9c27911b6e15376099c6cd19ed1d8376ddda3980c3e392d53d968472b8",
+    "output/graduate-sparta-collisional-20261130/s2-e0.1-a1.0-k1/solver.log": "1162914dffe6562d1b9babf16342aae44630b2e7e4451f089666fd292036a5ac",
+    "output/graduate-sparta-collisional-20261130/s3-e3.0-a1.5-k2/in.cylinder": "75a87065e43b66e6d024c5714df1d50b7bf70508ed95a0455cf8a554965abe13",
+    "output/graduate-sparta-collisional-20261130/s3-e3.0-a1.5-k2/performance.log": "9fc34aa5a7dd2c573f41a78675fbc442e2a8cd2b4d73fdacaf30410206877d49",
+    "output/graduate-sparta-collisional-20261130/s3-e3.0-a1.5-k2/screen.log": "fa0c0c8c1a0edc4f8426884b4753b1b2e6122f53f0c9f832f1113cbbd3b9bea6",
+    "output/graduate-sparta-collisional-20261130/s3-e3.0-a1.5-k2/solver.log": "91340dfb7cd480ea07ebba770909e8ac3aff480624717cfe6277592d9c564a34",
+    "output/graduate-sparta-collisional-20261130/s2-e10.0-a2.0-k2/in.cylinder": "b54fe0164ff737ca8236d8f2e2e72898e99e86050c9c82d321c8bef2ea4f6736",
+    "output/graduate-sparta-collisional-20261130/s2-e10.0-a2.0-k2/performance.log": "4598559599e303fefed76ba214a10db0982e8e66d68ce491013231d45a2a3fcf",
+    "output/graduate-sparta-collisional-20261130/s2-e10.0-a2.0-k2/screen.log": "d5f32ae4ca9a1e75809b0752a517e5798c1c19669e7701f8ee2a58dfabc9b398",
+    "output/graduate-sparta-collisional-20261130/s2-e10.0-a2.0-k2/solver.log": "983789e8480df215718d3220544ece7c1a4043d70eff2768fa342c7649b18119",
+    "output/graduate-sparta-collisional-20261130/s3-e1.0-a1.5-k1/in.cylinder": "2ded9a7967128a0da89a2e0219dc2fd81e336c5ce357c88222a3f88e4ebcdb12",
+    "output/graduate-sparta-collisional-20261130/s3-e1.0-a1.5-k1/performance.log": "9b49aa624027a4f954a00a777c447e43648decb44ca164bed2727794932cac65",
+    "output/graduate-sparta-collisional-20261130/s3-e1.0-a1.5-k1/screen.log": "347b4e5f90e199f8f10a290a3bba12cf2c1204237de0f478732b96cb1fc0c179",
+    "output/graduate-sparta-collisional-20261130/s3-e1.0-a1.5-k1/solver.log": "e9cac5d4a1c97cbe81b5f1f2bc20074499a8c36c35c1ea333f26a86dba875b3f",
+    "output/graduate-sparta-collisional-20261130/s0-e0.1-a1.0-k4/in.cylinder": "a96837f36d562f4cc8902d45ee2e6f9df336479ebb4984ac9be8b19cd5555f44",
+    "output/graduate-sparta-collisional-20261130/s0-e0.1-a1.0-k4/performance.log": "515a25add2a28d25c0855d41b1fd6e5d51401c5c670b01085bfbe0b5cb90ff8d",
+    "output/graduate-sparta-collisional-20261130/s0-e0.1-a1.0-k4/screen.log": "f93d1d9090a874c429e4e6437a5185d65946e50eaea28cd62acb62d0110684b4",
+    "output/graduate-sparta-collisional-20261130/s0-e0.1-a1.0-k4/solver.log": "ad2094c6e09854ef1532247bfefbc28216addc1b1bb3467d20433763fa9c52af",
+    "output/graduate-sparta-collisional-20261130/s2-e0.1-a2.0-k2/in.cylinder": "e64dedd15f57ca6a28d7fbcf25a074b239eeb71900b5cf72ba864a9d954bd4cb",
+    "output/graduate-sparta-collisional-20261130/s2-e0.1-a2.0-k2/performance.log": "ec8bfc8d0d3377f665ad16d5b6296b57edf0e2578251862dc2ae81157944186b",
+    "output/graduate-sparta-collisional-20261130/s2-e0.1-a2.0-k2/screen.log": "d8a0a310c2b0195c3147f5c69b384add7e198e13bf85aa166330ea77c6318d9c",
+    "output/graduate-sparta-collisional-20261130/s2-e0.1-a2.0-k2/solver.log": "8905ae382dea7758c50f2b3d1288a07c4e3650567e72c261c0fb12e374b34a35",
+    "output/graduate-sparta-collisional-20261130/s0-e0.1-a1.0-k3/in.cylinder": "65b838a380dc25a14ca7900c1dfe8734ae984bc1d58d9544eab60ff968b73e91",
+    "output/graduate-sparta-collisional-20261130/s0-e0.1-a1.0-k3/performance.log": "948117a7e1de79f272cc1593a606615b7dbb9a11139f4d93648a8f28a1bd8f00",
+    "output/graduate-sparta-collisional-20261130/s0-e0.1-a1.0-k3/screen.log": "e3fc894d78fe9b410600dd92152d2420feb66813b3623b28f50e1af7398505f8",
+    "output/graduate-sparta-collisional-20261130/s0-e0.1-a1.0-k3/solver.log": "65f6fe99394cbe65d4e66f106e0ed1cb612eb0ca993733fda8f8fc2dbdfb6265",
+    "output/graduate-sparta-collisional-20261130/s0-e3.0-a2.0-k3/in.cylinder": "95d7fac26d92e8171ce61687c5af297c4c8535d7b064c7e5e098acb09f9b8f6f",
+    "output/graduate-sparta-collisional-20261130/s0-e3.0-a2.0-k3/performance.log": "2266a5f0d43b3e6ba14ade555a2b0ea76d409bbf18ceda874e4b1929926ef5db",
+    "output/graduate-sparta-collisional-20261130/s0-e3.0-a2.0-k3/screen.log": "1312beade1972845c4b4ed3721d01058f64c0b15ef7623490d6a62ca431422e9",
+    "output/graduate-sparta-collisional-20261130/s0-e3.0-a2.0-k3/solver.log": "5c1b919a032730207d0f32516f9344ebce30c68df560e80efa58ffe0f99a53ca",
+    "output/graduate-sparta-collisional-20261130/s3-e10.0-a1.0-k3/in.cylinder": "1d64ea8d14a05482a8a1dc1fac139533aac6f0f3f8bb241f929c2d9401235c5f",
+    "output/graduate-sparta-collisional-20261130/s3-e10.0-a1.0-k3/performance.log": "18c4137199fac31015f79b1567260401b7762696cefc2dd70f84d2c8660ee96b",
+    "output/graduate-sparta-collisional-20261130/s3-e10.0-a1.0-k3/screen.log": "8fb0f85e33633b70381f15373b5a94e1b96186d016f4343f673f9f1f6d7529fd",
+    "output/graduate-sparta-collisional-20261130/s3-e10.0-a1.0-k3/solver.log": "d8e0fd71d686e8c68dc946255ac7846f1ebac406994ae85c681338270ecda5b6",
+    "output/graduate-sparta-collisional-20261130/s2-e3.0-a1.0-k2/in.cylinder": "601789b6b31c831a5211052095898012a9b81c5148668ddb407793b5b6ba0736",
+    "output/graduate-sparta-collisional-20261130/s2-e3.0-a1.0-k2/performance.log": "17e4cc2b34200f36d6d027a7360ac649ead13330690f51299f9b535a7a0d51ae",
+    "output/graduate-sparta-collisional-20261130/s2-e3.0-a1.0-k2/screen.log": "60512927fb495c9e3cad5aeb187772d37f7bec842bb35599e26c9fb122157c4f",
+    "output/graduate-sparta-collisional-20261130/s2-e3.0-a1.0-k2/solver.log": "6fb9f4528d612512bcf2a1e4e6284fab473b2478fdf85088709a166e1785c7df",
+    "output/graduate-sparta-collisional-20261130/s2-e1.0-a1.0-k1/in.cylinder": "62d24729c0169d66cb4a1a82af78a442bef1a360b778d956d541b796f9a877d6",
+    "output/graduate-sparta-collisional-20261130/s2-e1.0-a1.0-k1/performance.log": "c95c0fa6c025172d26a451a7a27cd090ab092cf1666f2b474468cdf1d5508a08",
+    "output/graduate-sparta-collisional-20261130/s2-e1.0-a1.0-k1/screen.log": "a572e5899b88eea16d5b11440f639a3aa76f3db64d912060054b3ac7018447d3",
+    "output/graduate-sparta-collisional-20261130/s2-e1.0-a1.0-k1/solver.log": "3316dbbb67d6442c8b1c2dbbc4497b881df894f9c7cc5e10d5910841534019d2",
+    "output/graduate-sparta-collisional-20261130/s0-e3.0-a2.0-k4/in.cylinder": "2aac7e4d7e9326466fcdad5b5fb9149dcd6427cbdebd6420b9a8218c6e161982",
+    "output/graduate-sparta-collisional-20261130/s0-e3.0-a2.0-k4/performance.log": "39f73bee6563cd62d45f9e8adf11489b1f527f002c14db111905d197972284b4",
+    "output/graduate-sparta-collisional-20261130/s0-e3.0-a2.0-k4/screen.log": "69c1e591d894dbaf3199de6a1e08f745c86c925f9bfcb2a38c1dabef15a44789",
+    "output/graduate-sparta-collisional-20261130/s0-e3.0-a2.0-k4/solver.log": "1004ccf1744e2b1a217e454a35abf904794f76070ae05cb9cdd761aed5ebbcb9",
+    "output/graduate-sparta-collisional-20261130/s3-e10.0-a1.0-k4/in.cylinder": "b46d5413cfb0e9890383b790abd60fb3245a5eb0fad870c7473537e94ac215c3",
+    "output/graduate-sparta-collisional-20261130/s3-e10.0-a1.0-k4/performance.log": "1c64b7f894c14aad6a7298348225a170c5bf90f7afaac6051444472cf1c84375",
+    "output/graduate-sparta-collisional-20261130/s3-e10.0-a1.0-k4/screen.log": "0994c64e8b650123e9fd0b8f22c39d63ea586bfc4d006aa101a79f6a21b6ea21",
+    "output/graduate-sparta-collisional-20261130/s3-e10.0-a1.0-k4/solver.log": "8ac9e1101151920c4763022fa6a416aece9bd20f899390a1f0798f7865e3d6b7",
+    "output/graduate-sparta-collisional-20261130/s1-e0.1-a1.5-k4/in.cylinder": "ee9fcdc3ac95c2b64dae91ad33fc791ada46656911d2ed1abc3926b2d1e08e6f",
+    "output/graduate-sparta-collisional-20261130/s1-e0.1-a1.5-k4/performance.log": "f7a7d88a7f0f76bdbf87ba30f902208c0e7197f63aa83549be781456c2ecc192",
+    "output/graduate-sparta-collisional-20261130/s1-e0.1-a1.5-k4/screen.log": "c8addef1df996276df381388049725995d5abd112a5e31bbca09a396cfd8a8eb",
+    "output/graduate-sparta-collisional-20261130/s1-e0.1-a1.5-k4/solver.log": "6dbab43b91e92ea8f3c5e3b010be4da120b6310cc85019e21a847069956047f6",
+    "output/graduate-sparta-collisional-20261130/s1-e0.1-a1.5-k3/in.cylinder": "b1bf7bb65ea4b5b219d8189bee4693f8b9e20800d5d3d1b743731c08aa9b1b1a",
+    "output/graduate-sparta-collisional-20261130/s1-e0.1-a1.5-k3/performance.log": "295edbdd3a80c1ad274df1b4507e96b012e30c92a0bb3ef3b19c5c09521c7cb3",
+    "output/graduate-sparta-collisional-20261130/s1-e0.1-a1.5-k3/screen.log": "d3859f5468b497b014f820a997f967d1a63104191974117744d612e056077bee",
+    "output/graduate-sparta-collisional-20261130/s1-e0.1-a1.5-k3/solver.log": "c419e9ef23b2661232606ca792e454ff703d20e47f92c6a70910dd4268f6c50f",
+    "output/graduate-sparta-collisional-20261130/s0-e10.0-a1.5-k2/in.cylinder": "23a32b765dd9165a8786b8e585af281df394bdd7d528c6e3c15b2b199ea7402f",
+    "output/graduate-sparta-collisional-20261130/s0-e10.0-a1.5-k2/performance.log": "74e6603db28536e26f8680e59744a0ce2732a5960f05e9e300417e7e30862ff3",
+    "output/graduate-sparta-collisional-20261130/s0-e10.0-a1.5-k2/screen.log": "7bafc210120cebc4aaa1ba79e7a1b7a829e8568e8c44faa47afade528ccd86e6",
+    "output/graduate-sparta-collisional-20261130/s0-e10.0-a1.5-k2/solver.log": "6111c382d3fab82af39bce9cb647d0942461ec4105ce5deba97de4efd167f6e4",
+    "output/graduate-sparta-collisional-20261130/s2-e0.1-a2.0-k3/in.cylinder": "f34e46e2780183b7dae7f14ea28e931b22db13fecb6ec235b884025c9923a4d7",
+    "output/graduate-sparta-collisional-20261130/s2-e0.1-a2.0-k3/performance.log": "c24c2cb218383358c6b5cf4c3088cf1490387b6ed9ab2e3766e61ddd93e82407",
+    "output/graduate-sparta-collisional-20261130/s2-e0.1-a2.0-k3/screen.log": "feee7b147e1068971502129233dc8fa822ca520e673dac5d859ec26ea98a1280",
+    "output/graduate-sparta-collisional-20261130/s2-e0.1-a2.0-k3/solver.log": "246d53b695273534e0b8bbc83839f09064ab32410092289d1e719b0629f4bcd4",
+    "output/graduate-sparta-collisional-20261130/s0-e0.1-a1.0-k2/in.cylinder": "5bd0483926dc396b04c8b50c92e54d51a5bdb2e8fca3b880f9ccba7765f639b0",
+    "output/graduate-sparta-collisional-20261130/s0-e0.1-a1.0-k2/performance.log": "7454d70f9ad5e6b417396a627d7af6d129c518219da7609afc2af630452eb6ec",
+    "output/graduate-sparta-collisional-20261130/s0-e0.1-a1.0-k2/screen.log": "69e0d5d9bbf08461f618c302ab3b65240e40c00c0bf4bfba4771e4728374923e",
+    "output/graduate-sparta-collisional-20261130/s0-e0.1-a1.0-k2/solver.log": "ca64ebfb05d212dbce2dc5a368e3cf7aad28f393345fb5e7df8cd9de76c5d857",
+    "output/graduate-sparta-collisional-20261130/s2-e0.1-a2.0-k4/in.cylinder": "2588edb6bfbf1b7cf3b4a00f8f448be55bee7a93fd190ad895e35aeb8e86cf18",
+    "output/graduate-sparta-collisional-20261130/s2-e0.1-a2.0-k4/performance.log": "add170f9419e266789846c4b2f5b6fcea444ef39ea6679fb9dbf6771c78e8c5d",
+    "output/graduate-sparta-collisional-20261130/s2-e0.1-a2.0-k4/screen.log": "b07f2cd9937a4f511d01c11708e956ee25d082ac967b5ded37fc7b3ccc25e299",
+    "output/graduate-sparta-collisional-20261130/s2-e0.1-a2.0-k4/solver.log": "6fa7d4e56f564d61e6b4eb21785dc49d2b7c37aea7ef7be333349862275abaef",
+    "output/graduate-sparta-collisional-20261130/s2-e10.0-a2.0-k4/in.cylinder": "e390b6b8c8f0a509d67101441ed0a693406d668e35114ac88f9cd84dc77f0c7c",
+    "output/graduate-sparta-collisional-20261130/s2-e10.0-a2.0-k4/performance.log": "f3315524caf2c673b953ec184b7b6b2397f886b4b6d193b0078691e4219a10b1",
+    "output/graduate-sparta-collisional-20261130/s2-e10.0-a2.0-k4/screen.log": "6dc06d3f4913336ea0507e03cffadb999fc248eaac4fb6e8f8bc302bd07cf125",
+    "output/graduate-sparta-collisional-20261130/s2-e10.0-a2.0-k4/solver.log": "7dac0efd8b5dc1a974b031b34a392bda37fb8af43674a6de1582df3a36c61888",
+    "output/graduate-sparta-collisional-20261130/s3-e3.0-a1.5-k4/in.cylinder": "cfa544593d101fdeac7ed0aacd203f7edc8f2c65b39ff5b8fcb96eb2ca9622b2",
+    "output/graduate-sparta-collisional-20261130/s3-e3.0-a1.5-k4/performance.log": "c45de9f22a2674d78685e2e8e9ec4c0448870138c5cff95b2dd0448950880526",
+    "output/graduate-sparta-collisional-20261130/s3-e3.0-a1.5-k4/screen.log": "7776808d3f631e842957919dc38646308c413e48c0ed670a16ca90813e3b9f2a",
+    "output/graduate-sparta-collisional-20261130/s3-e3.0-a1.5-k4/solver.log": "cfbc90f98de34f2219bef9854c1c341c97c3f13b5f35d2f7507ac5f7543d0685",
+    "output/graduate-sparta-collisional-20261130/s3-e3.0-a1.5-k3/in.cylinder": "3271742d5588e4968236398239bc73f56364598445cbf858c12ab3d11a335640",
+    "output/graduate-sparta-collisional-20261130/s3-e3.0-a1.5-k3/performance.log": "d08d8b4de48ef42dbf070a85c573b1fd8be4637456d6baa2e279d88e5342ed67",
+    "output/graduate-sparta-collisional-20261130/s3-e3.0-a1.5-k3/screen.log": "dbb8bbe0bf30cd7edc12f2fce6e986b458568c2328b287392a0f903bbbc2a460",
+    "output/graduate-sparta-collisional-20261130/s3-e3.0-a1.5-k3/solver.log": "a209a0d6da586c300ec25cd130c0d8cbf084610a4b5adc2581f64d9afc9b0ef2",
+    "output/graduate-sparta-collisional-20261130/s2-e10.0-a2.0-k3/in.cylinder": "5658162ce35728bef0959151c05c0043d777dfdb45430b95b66b975ab50fb7c9",
+    "output/graduate-sparta-collisional-20261130/s2-e10.0-a2.0-k3/performance.log": "7326feba48a6e02efa8dbf69e13ef077595c384e346dcc7e32235c988febb4dd",
+    "output/graduate-sparta-collisional-20261130/s2-e10.0-a2.0-k3/screen.log": "4ddda517498942bdcffc637e82065e4491e80b2baeb3a1978f2cd115b126b89b",
+    "output/graduate-sparta-collisional-20261130/s2-e10.0-a2.0-k3/solver.log": "923c84b996e137553bab78fc287c5e995a60c00d4ef322f2f4f4b1df6e919846",
+    "output/graduate-sparta-collisional-20261130/s1-e0.1-a1.5-k2/in.cylinder": "f85782954177cf3d5a05817b1fdcaba6fb759dd604f135fc65d7a35c7d22e015",
+    "output/graduate-sparta-collisional-20261130/s1-e0.1-a1.5-k2/performance.log": "ce86dbf274e21f74e50ba2317bab8e5dd656e2d9aba3a12128212ad618dd6c9a",
+    "output/graduate-sparta-collisional-20261130/s1-e0.1-a1.5-k2/screen.log": "2aeff45e8281eaa79735817b215df6758f1f16447f8b7333201a04bd0db3c6c7",
+    "output/graduate-sparta-collisional-20261130/s1-e0.1-a1.5-k2/solver.log": "299ff0b6a808c7971798c8db346b8d1e7285dbc7bfd37f48205cf50f09563667",
+    "output/graduate-sparta-collisional-20261130/s0-e10.0-a1.5-k3/in.cylinder": "f8bfa39cdc7d801c1b0279b7a783a6424fc6365e85dde8d61691c25757f71924",
+    "output/graduate-sparta-collisional-20261130/s0-e10.0-a1.5-k3/performance.log": "9aa79db7f193117045e386136dc96f3a91dd2f648fb026c8b072a9b94b210861",
+    "output/graduate-sparta-collisional-20261130/s0-e10.0-a1.5-k3/screen.log": "9e3aa78e052457581b06bb813c91ebd5ab5e0eb1b9bd6569144488558d2ce7f0",
+    "output/graduate-sparta-collisional-20261130/s0-e10.0-a1.5-k3/solver.log": "5265cf67589a5a7ccd80f1a93f97b3ae42bb69866f19647830c342b86f09df7f",
+    "output/graduate-sparta-collisional-20261130/s0-e10.0-a1.5-k4/in.cylinder": "f2f2ae35e6b52eeb1e86b0220cc036e92496afa84a526935e5f6f9ee858a1743",
+    "output/graduate-sparta-collisional-20261130/s0-e10.0-a1.5-k4/performance.log": "744a9a6733118ee3ade59a4bf264f1b7cbf15daf693d8793902f49590ac1d631",
+    "output/graduate-sparta-collisional-20261130/s0-e10.0-a1.5-k4/screen.log": "ba650345353d679c1d3307262df7b33519213f22a40252f785a6ee795f4486d5",
+    "output/graduate-sparta-collisional-20261130/s0-e10.0-a1.5-k4/solver.log": "01f4bdc9f0307ef0b8e58f0e0d0d1640f23caf1948b83a3a4890756c96b41492",
+    "output/graduate-sparta-collisional-20261130/s2-e3.0-a1.0-k4/in.cylinder": "2307d87d30a9b7eea0c07e8b200127dc36573654728156bb8c80eb515edc1265",
+    "output/graduate-sparta-collisional-20261130/s2-e3.0-a1.0-k4/performance.log": "cf454b6790d2d7bdf3c71301af34dabb5c67e0714e1c38e849b11fbe4a2b14ad",
+    "output/graduate-sparta-collisional-20261130/s2-e3.0-a1.0-k4/screen.log": "4459c703c97db45113cd7bf91595ad9c6f514fb3b61f3efc1ba2e3913117a961",
+    "output/graduate-sparta-collisional-20261130/s2-e3.0-a1.0-k4/solver.log": "74482a28b1fa548bf86d1c4386e0a2d0f3b47e70022c9b6943423df36ccda0b3",
+    "output/graduate-sparta-collisional-20261130/s0-e1.0-a2.0-k1/in.cylinder": "94d64a4ca1ffa785e383261f55b0c89bffaa685d9f588f1759baa2a518f4aecc",
+    "output/graduate-sparta-collisional-20261130/s0-e1.0-a2.0-k1/performance.log": "21a8461db1d47fbbd57e6a64d71b7a5d65ebb46f362a099c661bfd1e024d5733",
+    "output/graduate-sparta-collisional-20261130/s0-e1.0-a2.0-k1/screen.log": "a2fbce737b75f58760a0c2b7dc8b98241ee805878f0d31fba71fe7bafde7d708",
+    "output/graduate-sparta-collisional-20261130/s0-e1.0-a2.0-k1/solver.log": "fef93ed38b17e81973a5ab15bc5784bd45251dd3005e25704c5359d80505d590",
+    "output/graduate-sparta-collisional-20261130/s0-e3.0-a2.0-k2/in.cylinder": "b2faa8f7105f898716709391689fd54df429e041faf4cde5cc79f26b2ca9b3e9",
+    "output/graduate-sparta-collisional-20261130/s0-e3.0-a2.0-k2/performance.log": "994c038c6e1729c737772ed4700707b79c8f4d3dbc8f86c096303f424cc85689",
+    "output/graduate-sparta-collisional-20261130/s0-e3.0-a2.0-k2/screen.log": "58a52ceeb6708fc5e6f0a89919d84350745b33acf43dd2df9f2dd776a56fd08b",
+    "output/graduate-sparta-collisional-20261130/s0-e3.0-a2.0-k2/solver.log": "3c4f544e08ca9430aff439752416e5fd3d6d7bdf76e79188549ef3909f4ea36e",
+    "output/graduate-sparta-collisional-20261130/s3-e10.0-a1.0-k2/in.cylinder": "3507e7464c39e24da4faa7ace8e325218c14b96cc61d504d50e46338e5caac26",
+    "output/graduate-sparta-collisional-20261130/s3-e10.0-a1.0-k2/performance.log": "2409f846830a7c7ba2561a6874ee457c46f026883fcf207afd71002286d07e6d",
+    "output/graduate-sparta-collisional-20261130/s3-e10.0-a1.0-k2/screen.log": "48e5e56690ec2d142249e3ca599dc9124f3766f2cf25b6cd812c3067cdeacf63",
+    "output/graduate-sparta-collisional-20261130/s3-e10.0-a1.0-k2/solver.log": "7512f66bbc2993cef1501203b06645311a2799832828ce714afb32a031b55f84",
+    "output/graduate-sparta-collisional-20261130/s2-e3.0-a1.0-k3/in.cylinder": "88cc340bd4b73b00dbfe6a16ddfa3991736fd750e04e4eed40692a3fb3d812a9",
+    "output/graduate-sparta-collisional-20261130/s2-e3.0-a1.0-k3/performance.log": "5d528b2fe7c1ce716b2e536c96b83c54c3c63663c9e4644f9c93194db0836dd3",
+    "output/graduate-sparta-collisional-20261130/s2-e3.0-a1.0-k3/screen.log": "4706288330a47d4b8ce7d0ea1f1a8aa91c291e7a5168711d557593c15f5fbc06",
+    "output/graduate-sparta-collisional-20261130/s2-e3.0-a1.0-k3/solver.log": "b02d68a57cc7a2a4569fdc5d46dede5fed9eaca7062a8d89f778bc76d864ac07",
+    "output/graduate-sparta-collisional-20261130/s3-e1.0-a1.0-k1/in.cylinder": "ae9bf888e73835c986489580de23b25831d29154bd2320c9d6a7f7eed235e86c",
+    "output/graduate-sparta-collisional-20261130/s3-e1.0-a1.0-k1/performance.log": "7953fc256f73a29f157ed36978660cc9450f6cefe2d783850b545648a8aeecc5",
+    "output/graduate-sparta-collisional-20261130/s3-e1.0-a1.0-k1/screen.log": "cf122a5e44c0a31b5ae5c6c8d2e13009ecf64b3e3c515e050fc6f42a72b6b260",
+    "output/graduate-sparta-collisional-20261130/s3-e1.0-a1.0-k1/solver.log": "7a9c27ab2fc23e646229440e376792b17b2f2c99a19fcf2fed95756280a29b56",
+    "output/graduate-sparta-collisional-20261130/s1-e3.0-a2.0-k4/in.cylinder": "96b1b412a7296c4cd22ae2221b82ba1d58693be70c42b3d34be657fea477e62c",
+    "output/graduate-sparta-collisional-20261130/s1-e3.0-a2.0-k4/performance.log": "97d7bea6cb1cd4d1f36750587b567111a9dc7f07acb19395c450690e8da0ac42",
+    "output/graduate-sparta-collisional-20261130/s1-e3.0-a2.0-k4/screen.log": "1244aa4e8b050227b168600d2dc3ef4c9dcba3bf0bb6e13289d2f9f12aae6d9c",
+    "output/graduate-sparta-collisional-20261130/s1-e3.0-a2.0-k4/solver.log": "f6de06207adb2fdbcf5d258580726a1086077b9d2354c5b343aeeb957684ccba",
+    "output/graduate-sparta-collisional-20261130/s3-e3.0-a1.0-k2/in.cylinder": "cd9e500ca5add32124d7bc5e440cb1ffb04a316e2a8affdabbca884de97307ac",
+    "output/graduate-sparta-collisional-20261130/s3-e3.0-a1.0-k2/performance.log": "851a486a4a3de78a044ec0ea47259aa799e73997df9e5206e6bf6b6b105d36ea",
+    "output/graduate-sparta-collisional-20261130/s3-e3.0-a1.0-k2/screen.log": "3347a8a57ec1033bef98956af6cfaa73f6a899b6cafa2499528ab0de240eeb0c",
+    "output/graduate-sparta-collisional-20261130/s3-e3.0-a1.0-k2/solver.log": "af5a982c0879442b4cf65d641ffabe64dd47034330b331604617a0c1fdd66fb8",
+    "output/graduate-sparta-collisional-20261130/s1-e3.0-a2.0-k3/in.cylinder": "8df38ff69dca17c73b7142bc9e4420d06c83787c257e5745697fdc61a867227a",
+    "output/graduate-sparta-collisional-20261130/s1-e3.0-a2.0-k3/performance.log": "05359fb6135eee814cae8155c8fe801e73997a2a237624c44c192f27ffc7bdeb",
+    "output/graduate-sparta-collisional-20261130/s1-e3.0-a2.0-k3/screen.log": "ca2dabf6003b497c9c98ae6927e2fcbb2ce9c1d442fd1c1435597370a1171cce",
+    "output/graduate-sparta-collisional-20261130/s1-e3.0-a2.0-k3/solver.log": "58fee90f8dc5e514127b45317e217efc5d9792680454db004f5ec1137e73c3dd",
+    "output/graduate-sparta-collisional-20261130/s0-e0.1-a1.5-k3/in.cylinder": "2c1eaf5c99c9acb208b37ce7f03453452d7685d69769bcbc079d0c097cb0f381",
+    "output/graduate-sparta-collisional-20261130/s0-e0.1-a1.5-k3/performance.log": "e94d3d2f380d516c662b3174df4bed66ccde2112b5dd3d66c90468851f81c2a2",
+    "output/graduate-sparta-collisional-20261130/s0-e0.1-a1.5-k3/screen.log": "c25568c6854eee66d405d317dcdb20c13bd521f5d62f5dbcfc37824d7fcf88af",
+    "output/graduate-sparta-collisional-20261130/s0-e0.1-a1.5-k3/solver.log": "bc878d443a88b4901de149a36c4706e033f2c188f0d3d9c9f8ed891f8e23c898",
+    "output/graduate-sparta-collisional-20261130/s1-e10.0-a2.0-k3/in.cylinder": "aeadbd073fd93ff4f3d22ea1e03906dca145c2be2f19936d28825607874a71c0",
+    "output/graduate-sparta-collisional-20261130/s1-e10.0-a2.0-k3/performance.log": "ad390eab805900115e2c93ec04d66676e5b9088265866692503330925b08e38f",
+    "output/graduate-sparta-collisional-20261130/s1-e10.0-a2.0-k3/screen.log": "69633dedd51139385b420ff1297d1043fdf40298764907a86b6fe0f74342d06e",
+    "output/graduate-sparta-collisional-20261130/s1-e10.0-a2.0-k3/solver.log": "d1b597c1b3a7a16a860cab2e82b26f94c1a1a63b33e2e2f8982a9fa816ef663f",
+    "output/graduate-sparta-collisional-20261130/s1-e10.0-a2.0-k4/in.cylinder": "e85f16bdac3c54658f01bfe85b43aa6e2f0b854bb6368d0bf60b7020173932a9",
+    "output/graduate-sparta-collisional-20261130/s1-e10.0-a2.0-k4/performance.log": "3f7c9c21811e6d36c3cb955f7ce2325bcc77bf8ff8dd3ac609602f1ad127ebb5",
+    "output/graduate-sparta-collisional-20261130/s1-e10.0-a2.0-k4/screen.log": "b437a679d9c3a288bd444abb7d72d04e98a86d5219f43edf992782d07905aa70",
+    "output/graduate-sparta-collisional-20261130/s1-e10.0-a2.0-k4/solver.log": "52d487ce80bd6d223e3eabc4e95dc8f9ab10ac03cd8b4f6f92759d7aeb567efb",
+    "output/graduate-sparta-collisional-20261130/s0-e0.1-a1.5-k4/in.cylinder": "0cfbf00aba50541c815199c9e3aff7f839790661f9da13c8307bab6b11744af5",
+    "output/graduate-sparta-collisional-20261130/s0-e0.1-a1.5-k4/performance.log": "cf35c26ebdb5cabfedc92adbd0ad0a8821b5fde543b8885dfcfa1c9e630e15e9",
+    "output/graduate-sparta-collisional-20261130/s0-e0.1-a1.5-k4/screen.log": "a1a6b6187976b6c2d80455d3fc24afe9944aafd485b6e0ddc3e8dbd20d885950",
+    "output/graduate-sparta-collisional-20261130/s0-e0.1-a1.5-k4/solver.log": "111fed0d15944c69147bc802b1acc0930948a2c4470297b687e3bf9b04a0248a",
+    "output/graduate-sparta-collisional-20261130/s3-e10.0-a1.5-k4/in.cylinder": "8e6ec24a0266f97a349fe784e063b6386dd92b7d683acdc5610d0ff7117eadc8",
+    "output/graduate-sparta-collisional-20261130/s3-e10.0-a1.5-k4/performance.log": "7707ecedb4b567c8140d38a13e187cbc17e9f3d2097c442f34dfc521aff8a3c6",
+    "output/graduate-sparta-collisional-20261130/s3-e10.0-a1.5-k4/screen.log": "54ef1da104df497e45882cdf73eb07e3f4d3dde6f5f825f1c8b2b553c64cccb2",
+    "output/graduate-sparta-collisional-20261130/s3-e10.0-a1.5-k4/solver.log": "f661b4c06aed0c345581a7c4dda61aa86050eb483e5e75bf2046a1c95e9cf374",
+    "output/graduate-sparta-collisional-20261130/s2-e1.0-a1.5-k1/in.cylinder": "bfa86fdcd4f03338fd5fa42ba2947c4e5d6a10395852339db4c699b77da073ce",
+    "output/graduate-sparta-collisional-20261130/s2-e1.0-a1.5-k1/performance.log": "e2739abaad9ab6d3ae46e64976e6b1f857f4b3c537aa2fdb44cbc18b08f81364",
+    "output/graduate-sparta-collisional-20261130/s2-e1.0-a1.5-k1/screen.log": "ed8d16530a6de946219ab7d8c8ea6185d803f831f8df432c16957908dfaeeeab",
+    "output/graduate-sparta-collisional-20261130/s2-e1.0-a1.5-k1/solver.log": "642835a12bc9ebf92cd8907986f07a8b68de50044fbbe781d95fd48ef83dfd50",
+    "output/graduate-sparta-collisional-20261130/s3-e10.0-a1.5-k3/in.cylinder": "b5cc711b8aac9028305a677c39bc90beac5202b898c3978446741a8c3719624d",
+    "output/graduate-sparta-collisional-20261130/s3-e10.0-a1.5-k3/performance.log": "c6aa3515548a31e0804e8061402bd31da414559068c8365bd4b2bb3698a211b2",
+    "output/graduate-sparta-collisional-20261130/s3-e10.0-a1.5-k3/screen.log": "81027f9837ebf7c3a740272269366d865e7a0cad61e8e3deef5697de993feedd",
+    "output/graduate-sparta-collisional-20261130/s3-e10.0-a1.5-k3/solver.log": "12bebd2c0f939af57c67a1ceb6d36f7caeaa1a77379617c020dc503e0c52f7a4",
+    "output/graduate-sparta-collisional-20261130/s2-e3.0-a1.5-k2/in.cylinder": "fd1c74a7021f39a47568d642ea8f4dd133748d85efc14e94d638de988d9dae9e",
+    "output/graduate-sparta-collisional-20261130/s2-e3.0-a1.5-k2/performance.log": "d43043265714126a850d10d66a2f8d45fc8d538289b00e19dd80f90a5e4b4958",
+    "output/graduate-sparta-collisional-20261130/s2-e3.0-a1.5-k2/screen.log": "52d6281b1975b1fd7f984d7273a8aea32367147c257a7154f1f8717f4618397b",
+    "output/graduate-sparta-collisional-20261130/s2-e3.0-a1.5-k2/solver.log": "e98e0a4bb5db550c53e46e08122d0035831d0de18ab58884f2dd93825861a069",
+    "output/graduate-sparta-collisional-20261130/s1-e0.1-a1.0-k3/in.cylinder": "cc1788a6135fe86b4cf355e7aaf5035416166fba5ba47a65516c44ef65f70c2b",
+    "output/graduate-sparta-collisional-20261130/s1-e0.1-a1.0-k3/performance.log": "0a766379c623c7812ebaa2ff212f8afa75c34aad312689295b94707dcaf2b236",
+    "output/graduate-sparta-collisional-20261130/s1-e0.1-a1.0-k3/screen.log": "9adebff30edc79844ba1b16a06e34960048ed0eb3dcaaf5d021e923092fa3534",
+    "output/graduate-sparta-collisional-20261130/s1-e0.1-a1.0-k3/solver.log": "4842704990b74b082dbcf14238d0c7e49795eb37d200b8e588625b9f86ab54c2",
+    "output/graduate-sparta-collisional-20261130/s0-e10.0-a1.0-k2/in.cylinder": "f6ce2a0900f49bcd869a70e1c62d3c412467ea0245bfdf19d97b2fe556ba15fc",
+    "output/graduate-sparta-collisional-20261130/s0-e10.0-a1.0-k2/performance.log": "ced54b95c83b027ebc9cc445c72101fcdc2b6815f31742a44bdc70d06a3083c3",
+    "output/graduate-sparta-collisional-20261130/s0-e10.0-a1.0-k2/screen.log": "46a1456cdd7eeb82caec0f09a618d5709b7626941178afa0861abfb008c7e931",
+    "output/graduate-sparta-collisional-20261130/s0-e10.0-a1.0-k2/solver.log": "3bd0743ffef9c23cf785bccee5943bf54c0b7150dae373a9f66a8b6bca7ce5bf",
+    "output/graduate-sparta-collisional-20261130/s3-e0.1-a2.0-k2/in.cylinder": "a7a19df851ed47e67b70f36815bdb3c3a23ab2251e00bf9d54e3a92c36521730",
+    "output/graduate-sparta-collisional-20261130/s3-e0.1-a2.0-k2/performance.log": "879e0eb6e10afe0dc940090b756ecd7498c694a6085726a64bb72402b1183fed",
+    "output/graduate-sparta-collisional-20261130/s3-e0.1-a2.0-k2/screen.log": "44802bbc528d3fe4d46ee73303026af401c033443a41149f391a78310ba0aa58",
+    "output/graduate-sparta-collisional-20261130/s3-e0.1-a2.0-k2/solver.log": "d0fa286e4490836de94185176cd7150b5dbcc9858fbd6fa934a2b3a92191f56e",
+    "output/graduate-sparta-collisional-20261130/s1-e0.1-a1.0-k4/in.cylinder": "6c7c5feaa53462ad18dc53f19d2ae77cd977c1a6d387b0017a5a8f6a83629403",
+    "output/graduate-sparta-collisional-20261130/s1-e0.1-a1.0-k4/performance.log": "54eeca2d5cb655ae67cde237c15d389d8844b1930690df01b65682d50e9f3302",
+    "output/graduate-sparta-collisional-20261130/s1-e0.1-a1.0-k4/screen.log": "47508ded2760d1c77cae056720cdcd742a29a587aef04a218bc27b180d97687b",
+    "output/graduate-sparta-collisional-20261130/s1-e0.1-a1.0-k4/solver.log": "a00a718fcd7734d3c2ee009be887ec135e19f56dcb657251b86db8c599be0c19",
+    "output/graduate-sparta-collisional-20261130/s1-e10.0-a2.0-k2/in.cylinder": "41c2d99b386b7d9c790c28374affd780531304e37c26ca904f0f98196cd8cdf7",
+    "output/graduate-sparta-collisional-20261130/s1-e10.0-a2.0-k2/performance.log": "0b26a5a4552720b1c73cfd1a017ff3473453b8827c27fc696f19cc9e322fc7e7",
+    "output/graduate-sparta-collisional-20261130/s1-e10.0-a2.0-k2/screen.log": "3a42a18a6dcac51dccf8cb1db6b75430d189ce78fc0eebb3159135bcd7cb040c",
+    "output/graduate-sparta-collisional-20261130/s1-e10.0-a2.0-k2/solver.log": "dd9dbc84be21c0923c3431db08536e49feea394f06bbb0c12d7e19618b4c840f",
+    "output/graduate-sparta-collisional-20261130/s0-e0.1-a1.5-k2/in.cylinder": "46415d7bef747ac61a8d0f4e8aae681ded2abc80f1e1028594591bce8506a291",
+    "output/graduate-sparta-collisional-20261130/s0-e0.1-a1.5-k2/performance.log": "7949e541d063727418da2b80c063760e9a366ee5da85dc970290042df6761b50",
+    "output/graduate-sparta-collisional-20261130/s0-e0.1-a1.5-k2/screen.log": "b6a5e301d81560030c99eff2cc549a2526b8f89bd542ff29c3d5f824dc31613a",
+    "output/graduate-sparta-collisional-20261130/s0-e0.1-a1.5-k2/solver.log": "aad9f4086b9fb697145effa2d43bbb79b638aafac543ca2fd58e4c032edbc11a",
+    "output/graduate-sparta-collisional-20261130/s3-e3.0-a1.0-k3/in.cylinder": "bf709e1241654cc3716339ccf044b84e1260a84920f78c09bf24e37dd25e0740",
+    "output/graduate-sparta-collisional-20261130/s3-e3.0-a1.0-k3/performance.log": "494409b95db3d646700446426e523827e9394a575104eeaccdc5d934fce1c539",
+    "output/graduate-sparta-collisional-20261130/s3-e3.0-a1.0-k3/screen.log": "3353f2b878bca2a2b527e903d4f0cec6ddc99d9a82a9ee791b685ad95d243b76",
+    "output/graduate-sparta-collisional-20261130/s3-e3.0-a1.0-k3/solver.log": "fee033b6b2364a61a74c10819240ef0ab10e3008632cbc4ebcbaad317577fcd1",
+    "output/graduate-sparta-collisional-20261130/s1-e3.0-a2.0-k2/in.cylinder": "8ab944b6d2160296ef2f47cdeeb79480f4655cf09ee43e589b321382f1835ddf",
+    "output/graduate-sparta-collisional-20261130/s1-e3.0-a2.0-k2/performance.log": "ff1e5a6593edfa59ae079681d1ff3cdd697c7e1309646b5e5186a6daddb97da6",
+    "output/graduate-sparta-collisional-20261130/s1-e3.0-a2.0-k2/screen.log": "0510692606d565a3064a123e56a0987497ef1c6dcb76d36db227011f4bd80f9d",
+    "output/graduate-sparta-collisional-20261130/s1-e3.0-a2.0-k2/solver.log": "1f877faaa222932adadc0b9f79cf6ce38f2d7f5bca07370eb2d29b88f086eb1d",
+    "output/graduate-sparta-collisional-20261130/s3-e3.0-a1.0-k4/in.cylinder": "1cc97f69cabda42566a28f885103bd117a66120d34b58b689dbf2a4753777b12",
+    "output/graduate-sparta-collisional-20261130/s3-e3.0-a1.0-k4/performance.log": "9c30a14d6fa808f820c9d8d443df05e013e1cdeb4988d7f954bae31864191b46",
+    "output/graduate-sparta-collisional-20261130/s3-e3.0-a1.0-k4/screen.log": "1deba452f92e13fb7cfb6abf83e191c82e3df36882b266e4ceb5af71ecd9523a",
+    "output/graduate-sparta-collisional-20261130/s3-e3.0-a1.0-k4/solver.log": "9baaca39ee4d2517a54d42333ba1816c32178bebc987339138836852dabb6db3",
+    "output/graduate-sparta-collisional-20261130/s1-e1.0-a2.0-k1/in.cylinder": "4be4a8c0369213db51e0782702293c4a91b568af9576a0ccd89a3c2f6a9b8a03",
+    "output/graduate-sparta-collisional-20261130/s1-e1.0-a2.0-k1/performance.log": "a2532ce5aa1cc06eb4a2bb700dca247f8bc3df5adca1665a68272bfad7629228",
+    "output/graduate-sparta-collisional-20261130/s1-e1.0-a2.0-k1/screen.log": "8624da950cf2e8306b42f3fdc12a8bfc589f0a68682486e4e254d2be111d3016",
+    "output/graduate-sparta-collisional-20261130/s1-e1.0-a2.0-k1/solver.log": "1b9823f4fede4ffcd33d13c29d08bcf9f79417d1b02f9916c3dc0e7ba24f9540",
+    "output/graduate-sparta-collisional-20261130/s0-e10.0-a1.0-k4/in.cylinder": "55bff3e786928d01243da59d597143506be695687a7ec294941dbe22b0b40202",
+    "output/graduate-sparta-collisional-20261130/s0-e10.0-a1.0-k4/performance.log": "06f16a99f1b53abf3b87cdec61c42f56f3a97ef55c1b4dc09db601090a5f186c",
+    "output/graduate-sparta-collisional-20261130/s0-e10.0-a1.0-k4/screen.log": "d7daaa58c70bb914abf8e5e4bd1ed09850dba6edaf2ade9ce22051daa3092559",
+    "output/graduate-sparta-collisional-20261130/s0-e10.0-a1.0-k4/solver.log": "d5f1091563c1d5bb6d9acb7becb2a130d297654f655520cd1f3ebc8e2a97cede",
+    "output/graduate-sparta-collisional-20261130/s3-e0.1-a2.0-k4/in.cylinder": "44181e458c75c1dedb3fe19c6efd5f827a03aabcc17508cd67ddf90e5f152451",
+    "output/graduate-sparta-collisional-20261130/s3-e0.1-a2.0-k4/performance.log": "4b1675a2f377e558e3444b4d4adb5d6fa067a62587b741601856143e4df0b6b8",
+    "output/graduate-sparta-collisional-20261130/s3-e0.1-a2.0-k4/screen.log": "8f2cc05ebf6168df16cfb0e9f258d2bd47da59c833288a8a191079c7419be123",
+    "output/graduate-sparta-collisional-20261130/s3-e0.1-a2.0-k4/solver.log": "773b630d42fe14a40a53b2f47f8028a010616c8d70a12f53def43e56f2c304e4",
+    "output/graduate-sparta-collisional-20261130/s1-e0.1-a1.0-k2/in.cylinder": "6efe457d3df6197017ad4f0128087ddf9bf4c2ab750af90a3bb9870b0c027bf6",
+    "output/graduate-sparta-collisional-20261130/s1-e0.1-a1.0-k2/performance.log": "cc16e29bce7af03731435f61948959f5752689746c6c91e46e1168536b5d12a1",
+    "output/graduate-sparta-collisional-20261130/s1-e0.1-a1.0-k2/screen.log": "87137f444254b1ee544b5088ee90dc8160bd38cb94a86adcbca6a919c10a9540",
+    "output/graduate-sparta-collisional-20261130/s1-e0.1-a1.0-k2/solver.log": "b5a10212781a44cd36bb4dc85e0821723c82146491300daa94cd3a520f8805ea",
+    "output/graduate-sparta-collisional-20261130/s3-e0.1-a2.0-k3/in.cylinder": "4f29997d74e752d8fdad570cbfe5126b10138643dd1d386a84431defa7bd905b",
+    "output/graduate-sparta-collisional-20261130/s3-e0.1-a2.0-k3/performance.log": "7bb7ac8815dead892161021aeff8a887cf72549c9d46054441224dad48d560ba",
+    "output/graduate-sparta-collisional-20261130/s3-e0.1-a2.0-k3/screen.log": "93f956cb77810e9cd9f12c389550b208731c0fcaeffbf84ea41b1598be5c78bf",
+    "output/graduate-sparta-collisional-20261130/s3-e0.1-a2.0-k3/solver.log": "fb9210931a7782de362480fc91019baf60d688e9866889fc72386baa5472d9f5",
+    "output/graduate-sparta-collisional-20261130/s0-e10.0-a1.0-k3/in.cylinder": "a420ea7a56b2bfaca830c6f07b44e5814b87144fc8e14671f1171c28333690e4",
+    "output/graduate-sparta-collisional-20261130/s0-e10.0-a1.0-k3/performance.log": "2147c8cc3067a5a9a37c599c9e43fee3b09b07394e4ddf3c6dffd3b1b9250d7e",
+    "output/graduate-sparta-collisional-20261130/s0-e10.0-a1.0-k3/screen.log": "de7db4aaf092035a61791b179d1119b6bc6ceabd6d8e288322f537f701a3c374",
+    "output/graduate-sparta-collisional-20261130/s0-e10.0-a1.0-k3/solver.log": "464c1e9857ce737aa70d220a2ebe27dcf51fc74ddba1a52747a0ec2411678465",
+    "output/graduate-sparta-collisional-20261130/s3-e10.0-a1.5-k2/in.cylinder": "fefc80f0b3b38489eddb5969ad052c5d9a078a9de8fc9642eef57205af796af4",
+    "output/graduate-sparta-collisional-20261130/s3-e10.0-a1.5-k2/performance.log": "eaefcd284590f469b280b05ebd9f630e7abbab51e8f8a3e354d2bb3676676e36",
+    "output/graduate-sparta-collisional-20261130/s3-e10.0-a1.5-k2/screen.log": "1f782d21bf9a9415937c7c29cb583dab4526a25d2d7eb76ef6701518cd87282d",
+    "output/graduate-sparta-collisional-20261130/s3-e10.0-a1.5-k2/solver.log": "c17dd9d97db5368618ff87c281d3ca172e4d1fd860b2885780d79eb189d8a93f",
+    "output/graduate-sparta-collisional-20261130/s2-e3.0-a1.5-k3/in.cylinder": "e52b33898a079561882ec578871717657ab3eaedd53df5986c601c71ab9966a3",
+    "output/graduate-sparta-collisional-20261130/s2-e3.0-a1.5-k3/performance.log": "8bae587f0f55446bca6406f95b4ac6b1e18de84577a5fee2ad36e76e7eacfa1c",
+    "output/graduate-sparta-collisional-20261130/s2-e3.0-a1.5-k3/screen.log": "6b485bee5fa1425696a56990b696d79a572fbfacdbe6ab8c8a6f4cd5624aa762",
+    "output/graduate-sparta-collisional-20261130/s2-e3.0-a1.5-k3/solver.log": "1bcdb4187c7a54cde647e76464380096d74c17c1b3af41371039e2037e45b994",
+    "output/graduate-sparta-collisional-20261130/s2-e3.0-a1.5-k4/in.cylinder": "4472ecf4a2719d9f0443b74c020ed04278a1d725a5d4c9165f7734dc61b0d9c6",
+    "output/graduate-sparta-collisional-20261130/s2-e3.0-a1.5-k4/performance.log": "78cc53ba80534ed81d0f707a3f7ae83d33986023e66187cc4ed8d803849b9901",
+    "output/graduate-sparta-collisional-20261130/s2-e3.0-a1.5-k4/screen.log": "a564aff95bb97825268bf2e6880657afa370ccf630d6590630b7b1935bf4db4c",
+    "output/graduate-sparta-collisional-20261130/s2-e3.0-a1.5-k4/solver.log": "3e720079b790d4ed8973a61c64a67d73783b4e2648b05679362972397db80374",
+    "scientific/continuous-extraction/audit_sparta_collisional.py": "ad456ba27abee548cc2d6b5a5054aac845ed5f4ee64dc9b76aca6e7056a8390d",
+    "scientific/continuous-extraction/audit_sparta_cylinder.py": "4da2c8f725e6f4d55d9cd9b4d23ab32eb966691d696f938202a09ff3dfa295b3",
+    "scientific/continuous-extraction/benchmark_sparta_collisional.py": "785d860892f164d170812709f0a719ad3ef51c55de3ebba4bb28d0152de46799",
+    "docs/requirements/studies/S-01-SPARTA-COLLISIONAL.md": "eee38e7ffe9c2896c8168792445b64f8eefa040f2d6c42ddff8c3d441f94d7bb",
+    "output/graduate-neutral-cylinder-20261130/results.csv": "519b806e9f2f41b7eb86fe7b99f033c4c62d6d6d7cf726217d4492f14e9ff54e"
+  }
+}

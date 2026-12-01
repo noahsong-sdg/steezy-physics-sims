@@ -1,0 +1,106 @@
+{
+  "implementationCommits": [
+    "d2815e36",
+    "e250891e"
+  ],
+  "qualified": false,
+  "appIntegrationAllowed": false,
+  "checks": [
+    {
+      "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /Users/noahs/Developer/salamander-env/envs/moose/bin/python -m unittest discover -s scientific/reactor-engineering -p 'test_current*.py'",
+      "result": "PASS",
+      "exitCode": 0,
+      "log": "/tmp/current-study-tests-v2.log",
+      "logSHA256": "af637cbd5729706c9ba2d24d4873b6db408952a913cf6102e297fc6bf4669d59",
+      "tests": 23
+    },
+    {
+      "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /Users/noahs/Developer/salamander-env/envs/moose/bin/python -m unittest discover -s scientific/reactor-engineering -p 'test_*activation*.py'",
+      "result": "PASS",
+      "exitCode": 0,
+      "log": "/tmp/current-activation-regression.log",
+      "logSHA256": "ca939cdab5e6cf641b5613993b100575e038218537b78b5965e3a80d0d88bdb9",
+      "tests": 18
+    },
+    {
+      "command": "npm exec tsx -- --test tests/process-studies-lesson.test.ts tests/marathon-course.test.ts",
+      "result": "PASS",
+      "exitCode": 0,
+      "log": "/tmp/current-study-lesson-tests.log",
+      "logSHA256": "dd69fbddab866bd57a68b5bb484988ca5e41f4476b91c70a9919deb40840a796",
+      "tests": 13
+    },
+    {
+      "command": "npm exec playwright -- test e2e/current-target-inventory-learning.spec.ts e2e/activation-response-learning.spec.ts e2e/activation-data-learning.spec.ts e2e/rare-score-lesson.spec.ts",
+      "result": "PASS",
+      "exitCode": 0,
+      "log": "/tmp/current-study-browser.log",
+      "logSHA256": "c2e581f57f939fbbb803cf4a4a07998579df2380ce4720bdd02307785eaa1535",
+      "tests": 8
+    },
+    {
+      "command": "npm run typecheck",
+      "result": "PASS",
+      "exitCode": 0,
+      "log": "/tmp/current-study-typecheck.log",
+      "logSHA256": "5201e8ffe3524be0a967c182296a003c25658f154571cade4af37128e17f217a"
+    },
+    {
+      "command": "npm run typecheck:infrastructure",
+      "result": "PASS",
+      "exitCode": 0,
+      "log": "/tmp/current-study-infrastructure.log",
+      "logSHA256": "a5b39c40cbffcca627928b6c631ae4fec6417e36f2bb9e3623e0e93c3367c358"
+    },
+    {
+      "command": "npm run typecheck:tests",
+      "result": "PASS",
+      "exitCode": 0,
+      "log": "/tmp/current-study-tests-typecheck.log",
+      "logSHA256": "3baafbaffed16554e063d4758d442e55a993b0f24a6944c35b78b5d2322d8812"
+    },
+    {
+      "command": "npm run typecheck:boundaries",
+      "result": "PASS",
+      "exitCode": 0,
+      "log": "/tmp/current-study-boundaries.log",
+      "logSHA256": "6c7dff353d7e1e83adb116403bc4c89c2eff0b9b7b6aab24a2ce3054598938d8"
+    },
+    {
+      "command": "npm run lint",
+      "result": "PASS",
+      "exitCode": 0,
+      "log": "/tmp/current-study-lint.log",
+      "logSHA256": "3f4babd43e005cf82ecbbaec085b88a0e3e3d18b7f3222dee4ed9c086cb9840b"
+    },
+    {
+      "command": "npm run build",
+      "result": "PASS",
+      "exitCode": 0,
+      "log": "/tmp/current-study-build-final.log",
+      "logSHA256": "53bc19152ffcc3e8c6583cfb056a2f1e7b47a43d709b9097ade00404cb6b58ce"
+    },
+    {
+      "command": "npm run check:site",
+      "result": "PASS",
+      "exitCode": 0,
+      "log": "/tmp/current-study-site-final.log",
+      "logSHA256": "96472b54a03d1daec401b59e23742b598cddf88e8db93d63f9551009efda5cc8"
+    }
+  ],
+  "audits": [
+    {
+      "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /Users/noahs/Developer/salamander-env/envs/moose/bin/python scientific/reactor-engineering/audit_current_study.py docs/reviews/graduate-current-inventory-20261130/evidence",
+      "result": "CONDITIONAL_NUMERICAL_PASS_PHYSICAL_LIMIT",
+      "log": "/tmp/current-study-audit.log",
+      "logSHA256": "3f55e8c82075e750e78ec7eec1f02147593045ee2c8e6ac6f221b1a8ef1597f7"
+    }
+  ],
+  "notes": [
+    "Test counts are command executions and include overlap.",
+    "Eight browser checks cover desktop and phone.",
+    "Build passes with an existing chunk-size warning.",
+    "No changed solver output is admitted to the live app.",
+    "Earlier failed checks remain in failures-and-provenance.json."
+  ]
+}

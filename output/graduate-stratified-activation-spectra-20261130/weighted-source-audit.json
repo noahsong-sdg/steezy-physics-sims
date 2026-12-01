@@ -1,0 +1,175 @@
+{
+  "status": "WEIGHTED_SOURCE_CONTROL_LIMIT",
+  "qualified": false,
+  "appIntegrationAllowed": false,
+  "diagnosticStatus": "DIAGNOSTIC_LIMIT",
+  "moments": [
+    {
+      "backing": "copper",
+      "depth": 8,
+      "seed": 101,
+      "values": [
+        1.0000000000000002,
+        0.0,
+        0.33333333333333354
+      ]
+    },
+    {
+      "backing": "copper",
+      "depth": 8,
+      "seed": 202,
+      "values": [
+        1.0000000000000002,
+        0.0,
+        0.33333333333333354
+      ]
+    },
+    {
+      "backing": "copper",
+      "depth": 16,
+      "seed": 101,
+      "values": [
+        1.0000000000000002,
+        0.0,
+        0.33333333333333354
+      ]
+    },
+    {
+      "backing": "copper",
+      "depth": 16,
+      "seed": 202,
+      "values": [
+        1.0000000000000002,
+        0.0,
+        0.33333333333333354
+      ]
+    },
+    {
+      "backing": "stainless316",
+      "depth": 8,
+      "seed": 101,
+      "values": [
+        1.0000000000000002,
+        0.0,
+        0.33333333333333354
+      ]
+    },
+    {
+      "backing": "stainless316",
+      "depth": 8,
+      "seed": 202,
+      "values": [
+        1.0000000000000002,
+        0.0,
+        0.33333333333333354
+      ]
+    },
+    {
+      "backing": "stainless316",
+      "depth": 16,
+      "seed": 101,
+      "values": [
+        1.0000000000000002,
+        0.0,
+        0.33333333333333354
+      ]
+    },
+    {
+      "backing": "stainless316",
+      "depth": 16,
+      "seed": 202,
+      "values": [
+        1.0000000000000002,
+        0.0,
+        0.33333333333333354
+      ]
+    }
+  ],
+  "analogueComparisons": [
+    {
+      "backing": "copper",
+      "depth": 8,
+      "seed": 101,
+      "passed": false,
+      "failedCount": 6,
+      "maximumRelativeDifference": 0.7411566529970649
+    },
+    {
+      "backing": "copper",
+      "depth": 8,
+      "seed": 202,
+      "passed": true,
+      "failedCount": 0,
+      "maximumRelativeDifference": 0.587964192743745
+    },
+    {
+      "backing": "copper",
+      "depth": 16,
+      "seed": 101,
+      "passed": true,
+      "failedCount": 0,
+      "maximumRelativeDifference": 0.6042651559742613
+    },
+    {
+      "backing": "copper",
+      "depth": 16,
+      "seed": 202,
+      "passed": true,
+      "failedCount": 0,
+      "maximumRelativeDifference": 0.3867154598618937
+    },
+    {
+      "backing": "stainless316",
+      "depth": 8,
+      "seed": 101,
+      "passed": false,
+      "failedCount": 6,
+      "maximumRelativeDifference": 0.7450006617048077
+    },
+    {
+      "backing": "stainless316",
+      "depth": 8,
+      "seed": 202,
+      "passed": true,
+      "failedCount": 0,
+      "maximumRelativeDifference": 0.5882823620420401
+    },
+    {
+      "backing": "stainless316",
+      "depth": 16,
+      "seed": 101,
+      "passed": true,
+      "failedCount": 0,
+      "maximumRelativeDifference": 0.6055034480658217
+    },
+    {
+      "backing": "stainless316",
+      "depth": 16,
+      "seed": 202,
+      "passed": true,
+      "failedCount": 0,
+      "maximumRelativeDifference": 0.3884751340886501
+    }
+  ],
+  "sha256": {
+    "/Users/noahs/Developer/mass-spinner/scientific/reactor-engineering/audit_stratified_activation.py": "2a926f6df9cf0fe35cde120737f82faafc53875fdbfb67721fdf6f15316cd640",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-stratified-activation-spectra-20261130/campaign.json": "25e967e91ea98fcd214c8b05a13784cb4ebe9bcfbfc3c7ffca2b2484aebf214e",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-current-activation-spectra-20261130-v2/campaign.json": "a2e45111d8477948c9ffc546c1b38e61942d568968d37fc3eb84223ce5fa2f8a",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-stratified-activation-spectra-20261130/copper-d8-e1-s101/spectrum.json": "0a8971a2b2958d6cc3160a9199ed1b6a7d73360742c5aa9c855bd1bd7687ed32",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-current-activation-spectra-20261130-v2/copper-d8-e1-s101/spectrum.json": "57c2f02737c7b26c376a4b97e339f0ea105c05905f527a57145729289c12a865",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-stratified-activation-spectra-20261130/copper-d8-e1-s202/spectrum.json": "92a0ea1fda3e462170db0196c1db3a0ca25f1789190b75cac65c8b88afa82b4e",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-current-activation-spectra-20261130-v2/copper-d8-e1-s202/spectrum.json": "82d8e1a74e5f0010b71553efdea434d8d51ce10570a59b1487a2e0c8137b2546",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-stratified-activation-spectra-20261130/copper-d16-e2-s101/spectrum.json": "ac72ebb77b5329561d471379110916dcca072e029ebe2c900590bbd54dc221f4",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-current-activation-spectra-20261130-v2/copper-d16-e2-s101/spectrum.json": "5254945689bf8ebbf78859903bceb2d0d83e229775e4dd55a0889abfd8ddfe4d",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-stratified-activation-spectra-20261130/copper-d16-e2-s202/spectrum.json": "3ddc52a16f0e7c0dc69df9a40f460bdaaacb8bd5db6112870f489826b9454ed1",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-current-activation-spectra-20261130-v2/copper-d16-e2-s202/spectrum.json": "00cf1aa1419f2fae4dd9283c16655655e48fa1318b2be26f3090d0e44e1769e3",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-stratified-activation-spectra-20261130/stainless316-d8-e1-s101/spectrum.json": "c4a0e116eb77edf04b2bc0f7b5762c2b4f338b4c47614280b0c3f4bc6816cf74",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-current-activation-spectra-20261130-v2/stainless316-d8-e1-s101/spectrum.json": "6e29ea1b75e7995e8a10d4a9b20037fe3144a6822b68d8779639c6c38a2e2dd5",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-stratified-activation-spectra-20261130/stainless316-d8-e1-s202/spectrum.json": "910d22087846a8fccf5d25d9f6fc831012d27f00812e89a5809deba5a628bf59",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-current-activation-spectra-20261130-v2/stainless316-d8-e1-s202/spectrum.json": "77217b6845cfc4d1d50447c472181374356a6a70d0d0113f85cb6c71013c831d",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-stratified-activation-spectra-20261130/stainless316-d16-e2-s101/spectrum.json": "d0b41f2553c7bbfb4fcf6c97f6527b1f06f23badee2989ae87eaa4f737cf0170",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-current-activation-spectra-20261130-v2/stainless316-d16-e2-s101/spectrum.json": "2299068394e7d4235c84f1465127ebdb69695cb9b0cc7a0c02b59e4a4de2ae2a",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-stratified-activation-spectra-20261130/stainless316-d16-e2-s202/spectrum.json": "049427e48db2ee932d3531648fd653ac42c542960a2f7764b33bcba56a16a1dd",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-current-activation-spectra-20261130-v2/stainless316-d16-e2-s202/spectrum.json": "f7dffb548304d5ee8b582068bfd7e2131d246176f52faef74cd19f0efb1ce5a7"
+  }
+}

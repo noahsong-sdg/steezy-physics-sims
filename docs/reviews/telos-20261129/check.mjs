@@ -1,0 +1,14 @@
+import {chromium} from '@playwright/test';
+const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+const p=await b.newPage({viewport:{width:1440,height:1000},reducedMotion:'reduce'});
+await p.goto('https://fieldwork-plasma-lab.fieldwork-plasma-lab.workers.dev/antares.html');
+await p.locator('#atoms').waitFor({state:'visible'});await p.waitForFunction(()=>!document.querySelector('#atoms').disabled);
+console.log('desktop labels',await p.locator('[data-label]').evaluateAll(bs=>bs.filter(x=>!x.hidden).map(x=>({text:x.textContent,w:x.getBoundingClientRect().width,h:x.getBoundingClientRect().height}))));
+await p.locator('#particle').click();console.log('particle name',await p.locator('#antares-scene').getAttribute('aria-label'));
+await p.locator('#atoms').click();console.log('atoms name',await p.locator('#antares-scene').getAttribute('aria-label'));
+await p.locator('#assembly').click();await p.locator('#cutaway').uncheck();
+await p.locator('#reactor-foundations .canvas-wrap').screenshot({path:'output/antares/telos-audit/visual/closed.png'});
+await p.setViewportSize({width:390,height:844});
+console.log('phone label',await p.locator('[data-label]').evaluateAll(bs=>bs.filter(x=>!x.hidden).map(x=>({text:x.textContent,w:x.getBoundingClientRect().width,h:x.getBoundingClientRect().height}))));
+console.log('phone overflow',await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth));
+await b.close();

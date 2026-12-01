@@ -1,0 +1,8 @@
+SPARTA (27 Aug 2026)
+Running on 1 MPI task(s)
+Created orthogonal box = (0 0 -0.5) to (0.8 0.12 0.5)
+Created 1920 child grid cells
+  CPU time = 0.000228167 secs
+  create/ghost percent = 51.3062 48.6938
+ERROR: Create_particles global option not yet implemented (/Users/noahs/Developer/sparta/src/create_particles.cpp:216)
+Last command: create_particles gas n 16384 global yes

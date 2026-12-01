@@ -1,0 +1,154 @@
+{
+  "implementationRevision": "da3d8ae1429c9c611dd0c008006cb94db5447e29",
+  "scientificStatus": "NUMERICAL_PASS_PHYSICAL_LIMIT",
+  "qualified": false,
+  "appIntegrationAllowed": false,
+  "checks": [
+    {
+      "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /Users/noahs/Developer/salamander-env/envs/moose/bin/python -m unittest discover -s scientific/reactor-engineering -p 'test_*activation*.py'",
+      "result": "PASS",
+      "tests": 18
+    },
+    {
+      "command": "npm exec tsx -- --test tests/process-studies-lesson.test.ts tests/marathon-course.test.ts",
+      "result": "PASS",
+      "tests": 13
+    },
+    {
+      "command": "npm exec playwright -- test e2e/activation-response-learning.spec.ts e2e/activation-data-learning.spec.ts e2e/rare-score-lesson.spec.ts",
+      "result": "PASS",
+      "tests": 6,
+      "projects": [
+        "desktop",
+        "phone"
+      ]
+    },
+    {
+      "command": "npm run typecheck",
+      "result": "PASS"
+    },
+    {
+      "command": "npm run typecheck:infrastructure",
+      "result": "PASS"
+    },
+    {
+      "command": "npm run typecheck:tests",
+      "result": "PASS"
+    },
+    {
+      "command": "npm run typecheck:boundaries",
+      "result": "PASS"
+    },
+    {
+      "command": "npm run lint",
+      "result": "PASS"
+    },
+    {
+      "command": "npm run build",
+      "result": "PASS"
+    },
+    {
+      "command": "npm run check:site",
+      "result": "PASS"
+    },
+    {
+      "command": "git diff --check",
+      "result": "PASS"
+    },
+    {
+      "command": "audit_activation_response_confirmation.audit(final_folder) == saved audit.json",
+      "result": "PASS",
+      "detail": "Exact object reproduction; includes raw identities, sources, precision and compatibility checks."
+    },
+    {
+      "command": "FI_PROVIDER='tcp;ofi_rxm' FI_TCP_IFACE=en0 /tmp/mass-spinner-response-mpi",
+      "result": "PASS",
+      "exitCode": 0,
+      "stdout": "sum=1 finalize=0"
+    }
+  ],
+  "review": {
+    "correctness": "Raw history identities, interpolation, normalization and stale-source tests pass.",
+    "security": "No credential, external publication, or network-service code changes.",
+    "dataCompatibility": "Historical receipts stay unchanged. Archived source bytes are checked against their original hashes.",
+    "requirements": "Declared initial-material numerical gates pass. Complete activation, deposited decay heat, physical validation and human assessment remain open."
+  },
+  "sha256": {
+    "docs/UNDERSTANDING-MASS-SPINNER-07.md": "cf45f519ae2786f20e909f590c7a73b6af622a43a4243bae4fe42c1fcc704375",
+    "docs/reviews/graduate-activation-response-20261130/README.md": "be53b195ea1059e2f8f7f401485db95d6c9267858f48d9152ca2d4d94edad503",
+    "docs/reviews/graduate-activation-response-20261130/historical-sources.json": "1cb69acf78b7ff1dbb6c97d971f1a56684b9444905e3465cdbc1e77c91c4b2ff",
+    "docs/reviews/graduate-activation-response-20261130/memory-samples.json": "1982f171163673e975331efc436021b11ce2d3f68cf5b8ef3282ea5588771c8a",
+    "docs/reviews/graduate-activation-response-20261130/mpi-probe.json": "1cea88486bd8ed2eb27a30eab609bbe20593da55401c9596036723aefedbaca1",
+    "e2e/activation-response-learning.spec.ts": "1bae62636b71ca14f632d11dd75da0b66559642f50aaf51928fce07d8bc9afd2",
+    "output/graduate-activation-response-closure-20261130/pilot-copper/input.json": "6ab5ffac567b89ac00446119923fe9d4ab3b09b186792fb40f57bcaa9b8db337",
+    "output/graduate-activation-response-closure-20261130/pilot-copper/source-v1.py": "ab9d215bcea56350ecf53dcbc7686f371591c6248c608a5dcb0477eb32f57bbb",
+    "output/graduate-activation-response-closure-20261130/pilot-copper-v2/input.json": "a48f4c35abbb686801f8ac7fc47484034508cfef7a7d3ef10289e1694c0ecc85",
+    "output/graduate-activation-response-closure-20261130/pilot-copper-v2/result.json": "419084e2ed62f0ee9a7476aa6a6c675e3534baae4fab55da9cd364b3044c4232",
+    "output/graduate-activation-response-closure-20261130/pilot-copper-v3/input.json": "3ef1550c26c6ddf9158762725cd97867b88b1ebd4a001a6eb478464e4b70b54e",
+    "output/graduate-activation-response-closure-20261130/pilot-copper-v4/input.json": "92551ab6e81b751a34977adec31beab09e9f1884c387a245c91e8393511d3d9a",
+    "output/graduate-activation-response-closure-20261130/pilot-copper-v4/result.json": "0d1e247a2e69ffc3ed9e7139a5181005cb75e839972d544e8b9c7437a636de48",
+    "output/graduate-activation-response-closure-20261130/pilot-receipt.json": "396feb7eed35e17707cb786bc4dea1a3261251c4bcca12cdbf013825b3ed824e",
+    "output/graduate-activation-response-closure-20261130/pilot-v2-exit.json": "8c9580dfccd17a8b290a6a9cb0c6bd9e8ce709792cbb65c1474ced4e1d03f987",
+    "output/graduate-activation-response-closure-20261130/pilot-v3-exit.json": "06058a0cf62ee0b9116c169bcc7f22ba34359361b4b8b929864dc96a011bd373",
+    "output/graduate-activation-response-confirmation-20261130/audit.json": "bcdbaaaa88cecc0ef9616e2eb6da19c33b6ca5fadaca8b0a092f0cf003e8d26c",
+    "output/graduate-activation-response-confirmation-20261130/campaign.json": "d2d4b239443e26870f9be5339452fba4d23028fee662682de857794f153265bb",
+    "output/graduate-activation-response-confirmation-20261130/copper-d16-s505-analogue/input.json": "fe10b893560c824950e29ef9c5cc97aca192060542bcd4516274beace5547935",
+    "output/graduate-activation-response-confirmation-20261130/copper-d16-s505-analogue/result.json": "6072e45f58f6fad5d93d70105fc51f0e54cefa415695a2a23f2470e2265f36ab",
+    "output/graduate-activation-response-confirmation-20261130/copper-d16-s505-windows/input.json": "0090723f20b0962a9dad56809addc049adb3c4ddf50eb6b73321d3dc2d19ee3f",
+    "output/graduate-activation-response-confirmation-20261130/copper-d16-s505-windows/result.json": "a012c85ca3ba230a74f8939fd93aad85e386fbcf17fd6939ddaa20592241da4d",
+    "output/graduate-activation-response-confirmation-20261130/copper-d16-s606-analogue/input.json": "c8acd1a8918fb72aa6c227ce741de8e36aae77b8f9e4271fc669d07828f0b71e",
+    "output/graduate-activation-response-confirmation-20261130/copper-d16-s606-analogue/result.json": "e7c4e16d30975f6efa6bbc26e7babc21dffcd61ebf741091afe2a6c60d51f8e7",
+    "output/graduate-activation-response-confirmation-20261130/copper-d16-s606-windows/input.json": "2c2278e7f0d1d84f7a36903e0599f8a892109c9b84a9b53c50cf8ea048804a28",
+    "output/graduate-activation-response-confirmation-20261130/copper-d16-s606-windows/result.json": "08a9fc9bf315ba2d64156360bb6085b8053b37301244ba2c646a77560fbf3a86",
+    "output/graduate-activation-response-confirmation-20261130/copper-d32-s505-windows/input.json": "9f4f6414bad1f638262576066a5d67f56f51b69d9e64106180ece017ad0d04b8",
+    "output/graduate-activation-response-confirmation-20261130/copper-d32-s505-windows/result.json": "d95b112609d720cf9a9c3f1277503e653be1d49d1310a0b602a4f2cc2566719f",
+    "output/graduate-activation-response-confirmation-20261130/copper-d32-s606-windows/input.json": "b0f943e337b3c3716c6789e28eb206ba5d34fcc9c8bc3efc93958043475a9474",
+    "output/graduate-activation-response-confirmation-20261130/copper-d32-s606-windows/result.json": "19090484b97468ecb26d624ad6df948c00f644cbc06fe0df93cf6cf3bc1b53be",
+    "output/graduate-activation-response-confirmation-20261130/source-snapshots/activation_response_closure.py": "5525d736da60e1e910e8e97b1c361bea0e26c379b5b32949056f36b1004d8c08",
+    "output/graduate-activation-response-confirmation-20261130/source-snapshots/audit_activation_response_confirmation.py": "ef0a5880c66f7b79036045aa7a6a9dac61b8d73709403e0c51f2309d07cdddfa",
+    "output/graduate-activation-response-confirmation-20261130/stainless316-d16-s505-analogue/input.json": "f5deebdf21ee9e72117462aa5a2f407e5c9fdcd036c8cb289079ce316f969a4e",
+    "output/graduate-activation-response-confirmation-20261130/stainless316-d16-s505-analogue/result.json": "20007f7abd0df191f14d7c02198adb437937731ce20584358f2601ab238140e9",
+    "output/graduate-activation-response-confirmation-20261130/stainless316-d16-s505-windows/input.json": "225b46b1a646f4360fbe50783476ab14081706365a99e85b74e6d73f1f20a4ec",
+    "output/graduate-activation-response-confirmation-20261130/stainless316-d16-s505-windows/result.json": "16aa58bc844d1dd5fece56adc7f21ac0ab14b95737bfa0d2d5cf11085c77ab46",
+    "output/graduate-activation-response-confirmation-20261130/stainless316-d16-s606-analogue/input.json": "5ddd8071790e2bc17cfcef53aee939ba256454ab6efb05c2ca03e2a3af0fd0ed",
+    "output/graduate-activation-response-confirmation-20261130/stainless316-d16-s606-analogue/result.json": "516c080f4f480e25b17d0e502590c208fba7394c15e293097bbe91c58f207838",
+    "output/graduate-activation-response-confirmation-20261130/stainless316-d16-s606-windows/input.json": "3581c9b867db6da4f4c248f43c84bf8e36dbcb96544683a4087d8caffb371365",
+    "output/graduate-activation-response-confirmation-20261130/stainless316-d16-s606-windows/result.json": "b9434be98b8a54ff66bc494d6c8e2f945f9519482f59da1d5f66d48580c20e1f",
+    "output/graduate-activation-response-confirmation-20261130/stainless316-d32-s505-windows/input.json": "baa42a55f7976dce872970d49b8b8ea81e40edab193b4b3eb16bd745e92c8bc7",
+    "output/graduate-activation-response-confirmation-20261130/stainless316-d32-s505-windows/result.json": "ece0f9e4b0c55649100996ef4d0bcd1c47fd457c2e034eeef45bc286d7e91b5c",
+    "output/graduate-activation-response-confirmation-20261130/stainless316-d32-s606-windows/input.json": "513ca2e3b72bdb32d6d1e5d2e6068a02ed5e90713eba1377803d353cbcd75736",
+    "output/graduate-activation-response-confirmation-20261130/stainless316-d32-s606-windows/result.json": "6c077ea016be46751dd33cf59b2966732d7264296ca39ee07ca763e829d91954",
+    "output/graduate-activation-response-extension-20261130/audit.json": "da47570f9e09d8c59eb513c03355eb65e4e1a4c34c2f86433c52fe15ee1b31e9",
+    "output/graduate-activation-response-extension-20261130/campaign.json": "1680ef2fe26ceff952c0a54edb881165ec9e20da1518df3b8f71fb513ca9f3af",
+    "output/graduate-activation-response-extension-20261130/copper-d16-s505-windows/input.json": "2da3e2869ebe8b6eb8bb9c65a0faf3cc52e211ca35924c3e30313508ea7bdb31",
+    "output/graduate-activation-response-extension-20261130/copper-d16-s505-windows/result.json": "afd2741f1766d1b7d2af83652d8a7e65c7124b1c5d2eae9632589cc4f2a468c9",
+    "output/graduate-activation-response-extension-20261130/copper-d32-s505-windows/input.json": "300b90f82e6c82178724ca19e8d17e7f56cf1d45e929b5a0e78b7adca1630b95",
+    "output/graduate-activation-response-extension-20261130/copper-d32-s505-windows/result.json": "4425c3eed47118767db94be4eafd75a4ddeed60549921383e788a068e9ae7660",
+    "output/graduate-activation-response-extension-20261130/source-snapshots/activation_response_closure.py": "9662d828a12be4f6b3068b8fa7909f0643e92761d9abefe02e88f4f814dbd0a8",
+    "output/graduate-activation-response-extension-20261130/source-snapshots/audit_activation_response_confirmation.py": "857c59ee4869b60a79f5d348b23244bb5944e5df0b830f9516e0f0b0087af419",
+    "output/graduate-activation-response-fresh-20261130/audit.json": "ffc61749131bb18300a2748189c39bbc7a5133bb81359aa40b464575e66b5340",
+    "output/graduate-activation-response-fresh-20261130/campaign.json": "fd4f016b388281063da027f4a117b5c4e6c47d665fc570534524f5fe55cc7bd7",
+    "output/graduate-activation-response-fresh-20261130/copper-d16-s505-windows/input.json": "4aa4edcc0210d7d0d34b1c123a102accac296e59b3c7fab81da8d464423e27ab",
+    "output/graduate-activation-response-fresh-20261130/copper-d16-s505-windows/result.json": "0dc9d30c503758a1271cea1fe2561e32e4a278163f5cbb1b5f1a60c9ae049d51",
+    "output/graduate-activation-response-fresh-20261130/copper-d32-s505-windows/input.json": "4e5d8df919632fb78f85b50d34f9aa1ecdf2cc6687691d4fb93949152bc20093",
+    "output/graduate-activation-response-fresh-20261130/copper-d32-s505-windows/result.json": "045081b2bea94e44f2224a400d06bf810e509278af2fb226d7306141e39ac109",
+    "output/graduate-activation-response-fresh-20261130/reaction-budget.json": "9224ef38dc869d5b633c018bdf9b7dad7cb6788b8e928c1bce916a1ee60e3aa7",
+    "output/graduate-activation-restart-pilot-20261130/continued/input.json": "a4b150959eb0c26e807d1b96979c12d527b05588800812a47b74276113d67b00",
+    "output/graduate-activation-restart-pilot-20261130/continued/result.json": "ab5965d0e9201d7b56b4aa0da3dfa24b1ea13e1c6857c31246ba3d014f115732",
+    "output/graduate-activation-restart-pilot-20261130/first/input.json": "497cfe17431e069a059c2a9e337b54ec10cfb93c30881978c83b6c31bcfe8dbf",
+    "output/graduate-activation-restart-pilot-20261130/first/result.json": "3fd664823455b693f1b11e018e910f78a047b1477a3d0b960caaf065ee729ebc",
+    "output/graduate-activation-restart-pilot-20261130/fresh/input.json": "1c0e5675915de5a7c2d66979cd2cc9ed837d9bbddce3b694009c0669713b63eb",
+    "output/graduate-activation-restart-pilot-20261130/fresh/result.json": "8abda487c21d3064faad302bd6fa389578a3a987bbeb805ae97461f2c08504de",
+    "output/graduate-activation-restart-pilot-20261130/restart-audit.json": "53e5a3889113fca6c13bc88d126b6b1aa740807834bbec0d1ad4420101a65946",
+    "scientific/reactor-engineering/activation_response_closure.py": "f201ac5660238ca529cc8a7c23bc09eebde87f410e1aacc64da6ab78a082c713",
+    "scientific/reactor-engineering/audit_activation_response_confirmation.py": "410e47ea192dbcfdb3b504b76ff3fd156a1418d9883a8ae16aa9adef751fbf98",
+    "scientific/reactor-engineering/confirm_activation_response.py": "386ae1c6137de010731ab3bb5a27bc9a87e54b4ae176b80f9b81f293e9f31323",
+    "scientific/reactor-engineering/extend_activation_response.py": "0aa012d34ab50115a6a398ccb963e01fde3396b6f7c72c98891dffdce9bda866",
+    "scientific/reactor-engineering/fresh_activation_response.py": "d168df8624f2a2af22a9fd1a94f8a3f1b68425678361a05fac6c04775fc03c49",
+    "scientific/reactor-engineering/mpi_finalize_probe.c": "04b756057ac58ac69e5493778c6d0d75ef1157edcecfc0458de0d2fc9a40128d",
+    "scientific/reactor-engineering/response_reaction_budget.py": "b0e46b62b1afdbe1e89b75c784fbc10e0585939416104b407f46669cf7a682df",
+    "scientific/reactor-engineering/resume_activation_response.py": "d60a0f31ac5ba41f0092e12a2a450b85db828d7414bf9e403b0b520e44ae35ac",
+    "scientific/reactor-engineering/test_activation_response_closure.py": "9e1ab1a8842a592a755d1cda0e193876f676aba8cd16149e2541e2b9b9fab4d8",
+    "tests/process-studies-lesson.test.ts": "36c831741da7ae11226504d6fdb165034dcc3b77c1822247f15c8e2923a41ca9"
+  }
+}
