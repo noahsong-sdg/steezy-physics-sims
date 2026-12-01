@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172124">
+<title>SMES Storage · Mass Spinner</title>
+<link rel="stylesheet" href="/fonts.css">
+<link rel="stylesheet" href="/machine-navigation.css">
+<style>
+:root{--bg:#172124;--surface:#1d2b2d;--raise:#33403d;--ink:#e6e7de;--muted:#b4c1bd;--line:#405456;--rule:#799583;--accent:#e4b679;--source:#8fae98;--smes:#6fa3e3;--sc:#e8875c;--cryo:#5cc6c6;--lfp:#9fb466;color-scheme:dark;font-family:'Commissioner',ui-sans-serif,-apple-system,sans-serif;background:var(--bg);color:var(--ink)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-size:16px}
+a{color:inherit;text-underline-offset:4px}a:hover{color:var(--accent)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px;padding:14px max(4vw,16px)}
+header a.brand{font-family:'Literata',Georgia,serif;font-size:20px;text-decoration:none}
+header .divider{color:var(--line)}header h1{font-family:'Literata',Georgia,serif;font-size:18px;font-weight:500;margin:0}
+header .model-label{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:3px 8px;margin-left:auto}
+main{max-width:1120px;margin:auto;padding:34px max(4vw,16px) 72px}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:11px;color:var(--accent);margin:0}
+h2{font-family:'Literata',Georgia,serif;font-weight:500;font-size:clamp(26px,3.2vw,40px);line-height:1.15;margin:10px 0 14px}
+h3{font-family:'Literata',Georgia,serif;font-weight:500;font-size:20px;margin:0 0 8px}
+p{line-height:1.65;color:var(--muted);max-width:74ch}p strong{color:var(--ink);font-weight:500}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:24px 0 32px}
+.kpi{background:var(--surface);border:1px solid var(--line);padding:16px 18px}
+.kpi output{display:block;font-size:28px;font-variant-numeric:tabular-nums;color:var(--accent);line-height:1.2}
+.kpi span{font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin:22px 0 32px}
+.card{background:var(--surface);border:1px solid var(--line);padding:20px}
+.card p{font-size:14px;margin:0 0 10px}
+.card .stat{font-size:22px;color:var(--accent);font-variant-numeric:tabular-nums;margin:4px 0 8px}
+.bridge{background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--source);padding:18px 20px;margin:24px 0}
+.bridge code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;color:#cfd8c9}
+.scroll{overflow-x:auto;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{color:var(--muted);font-weight:500;font-size:12px}
+footer{border-top:1px solid var(--line);padding:20px max(4vw,16px);color:var(--muted);font-size:13px;max-width:1120px;margin:auto}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="/">Mass Spinner</a>
+  <nav id="machine-navigation" aria-label="Select a machine"></nav>
+  <span class="divider">/</span>
+  <h1>SMES Storage</h1>
+  <span class="model-label">Companion laboratory · FiQuS / Code_Aster / FE</span>
+</header>
+<main>
+  <p class="eyebrow">Superconducting Magnetic Energy Storage · 20 MW AI Cluster Smoothing</p>
+  <h2>Field, mechanics, quench and measured-telemetry economics.</h2>
+  <p>This companion study evaluates 20 K REBCO toroids and 4.2 K compact NbTi solenoids against substation supercapacitors and LFP batteries for smoothing 0.2–3 Hz AI training cluster load swings, using coupled electromagnetics, 3D Code_Aster contact mechanics, FiQuS 3D quench propagation, and real 20-ms 8-GPU telemetry (Elsayed et al., 2026).</p>
+
+  <div class="kpis">
+    <div class="kpi"><output>16 / 16</output><span>Measured B200 &amp; H100 runs where NbTi solenoid loses to supercapacitors (even at 1× bottom-up magnet cost)</span></div>
+    <div class="kpi"><output>38.5 → −0.43 MPa</output><span>REBCO radial delamination tension eliminated by full slip liner + 20 mm 316LN overband</span></div>
+    <div class="kpi"><output>0.34 m/s · 224 K</output><span>Corrected non-shorted FiQuS 3D azimuthal NZPV &amp; hybrid hot spot (−14.8 K, −14.5 ms detection vs shorted)</span></div>
+    <div class="kpi"><output>0.18 s</output><span>FiQuS Pancake3D inductive decay resolved to 104-mm solid RRR=100 copper terminal sleeves</span></div>
+  </div>
+
+  <h3>Measured 20-ms 8-GPU telemetry vs. synthetic central trace</h3>
+  <p>Real 8-GPU LLM traces (Elsayed et al., <em>Sci. Data</em> 2026) demand 38–46 % less energy swing and 63–69 % less annual cycling throughput than the synthetic central trace. Lower cycling throughput erases SMES's cycle-life advantage over supercapacitors across both <code>split</code> and shared <code>dcbus</code> converter accounting.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Workload</th><th>Scaling / Basis</th><th>E_range (MJ)</th><th>Thru (GWh/yr)</th><th>NbTi bottom-up ($M)</th><th>Supercap k=1.5 ($M)</th><th>NbTi Green–E ($M)</th><th>REBCO toroid ($M)</th><th>Shared LFP ($M)</th></tr></thead>
+      <tbody>
+        <tr><td>Synthetic central</td><td>— / split</td><td>19.7</td><td>22.9</td><td>17.50</td><td>18.30</td><td>50.60</td><td>27.30</td><td>9.40</td></tr>
+        <tr><td>B200 LLM seq2048</td><td>sync / split</td><td>12.2</td><td>8.23</td><td>9.29</td><td>8.95</td><td>30.59</td><td>17.16</td><td>3.63</td></tr>
+        <tr><td>B200 LLM seq2048</td><td>sync / dcbus</td><td>12.2</td><td>8.23</td><td>5.16</td><td>4.83</td><td>28.17</td><td>—</td><td>—</td></tr>
+        <tr><td>B200 LLM seq2048</td><td>indep / split</td><td>1.7</td><td>1.31</td><td>2.62</td><td>1.73</td><td>7.63</td><td>4.04</td><td>0.46</td></tr>
+        <tr><td>H100 LLM seq2048</td><td>sync / split</td><td>10.7</td><td>7.20</td><td>9.85</td><td>9.21</td><td>30.89</td><td>17.08</td><td>3.12</td></tr>
+        <tr><td>B200 Image gen</td><td>sync / split</td><td>14.1</td><td>2.35</td><td>12.07</td><td>9.86</td><td>38.79</td><td>20.08</td><td>1.07</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <p class="eyebrow">Phase D mechanics</p>
+      <h3>REBCO delamination mitigation</h3>
+      <div class="stat">38.5 → −0.43 MPa</div>
+      <p>Axisymmetric orthotropic FE (Lamé verified to 3.18×10⁻⁵) reproduces 3D Code_Aster combined stress within 1.3 %. Matching epoxy CTE to 316LN steel still leaves 14.4 MPa Lorentz pull-off at a bonded inner wall; only a full release liner plus a 20 mm 316LN or CFRP external overband makes radial stress strictly compressive everywhere while cutting hoop stress by 39–60 %.</p>
+    </div>
+    <div class="card">
+      <p class="eyebrow">Phase C 3D quench</p>
+      <h3>FiQuS Pancake3D NZPV &amp; sleeve eddy</h3>
+      <div class="stat">0.19–0.59 m/s</div>
+      <p>Mesh and GetDP inspection traced the invariant 0.18 s ramp decay to 104-mm-tall solid RRR=100 copper terminal sleeves plus copper transitionNotch bridges. The rewritten MSH 4.2 parser separates per-turn azimuthal NZPV from 6-turn radial Kapton spread.</p>
+    </div>
+    <div class="card">
+      <p class="eyebrow">Full interactive laboratory</p>
+      <h3>8-lesson course &amp; Frontier Explorer</h3>
+      <div class="stat">29 / 29 tests</div>
+      <p>Open the full interactive SMES showcase (8 derivations with Predict/Calculate/Investigate checks, CAD renders, and live Frontier Explorer sliders) in the sibling workspace: <code>omega/explorations/smes-design/site/index.html</code> and <code>TECHNICAL-NOTE.md</code>.</p>
+    </div>
+  </div>
+
+  <div class="bridge">
+    <p class="eyebrow">Prerequisite laboratory · Wilson Ch. 3 Magnetics</p>
+    <h3>Field Lab: solenoid geometry, Fabry factor &amp; load lines</h3>
+    <p>Start with solenoid field geometry, homogeneity, conductor grading and critical-surface load lines in the companion <strong>Field Lab</strong> workbench before stepping into 20-year SMES system cost: sibling workspace <code>portfolio-polish/field-lab</code> (<code>npm run serve</code> on <code>http://127.0.0.1:8765</code>).</p>
+  </div>
+</main>
+<footer>Unified frontier-physics workbench · All SMES values come from verified simulations in <code>omega/explorations/smes-design</code>. Computational design study; no vendor quotes or hardware measurements.</footer>
+<script type="module">
+import {mountMachineNavigation} from '/machine-navigation.js';
+mountMachineNavigation(document.getElementById('machine-navigation'),'smes');
+</script>
+</body>
+</html>
