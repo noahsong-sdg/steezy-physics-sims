@@ -13,6 +13,10 @@ scientific/*
 scientific/reactor-engineering/*
 !scientific/reactor-engineering/*.py
 !scientific/reactor-engineering/*.json
+!scientific/reactor-engineering/geant4-electrons/
+scientific/reactor-engineering/geant4-electrons/*
+!scientific/reactor-engineering/geant4-electrons/main.cc
+!scientific/reactor-engineering/geant4-electrons/CMakeLists.txt
 assets/*
 !assets/separator.blend
 !assets/separator.glb
