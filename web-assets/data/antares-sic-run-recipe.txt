@@ -80,3 +80,22 @@ Official method references
 https://docs.lammps.org/fix_nve.html
 https://docs.lammps.org/compute_temp.html
 https://docs.lammps.org/fix_langevin.html
+
+Graduate extension: timestep and matched block analysis
+The historical baseline above keeps its original commands and source identity.
+The current runner also accepts --timestep-fs, with the same 0.075 fs default.
+For a 0.0375 fs comparison, double every stage count to match physical duration.
+Do not compare equal step counts as equal elapsed times.
+The profile and energy output intervals remain step-based.
+Report their physical intervals when comparing timesteps.
+
+Recompute conductivity within matched time blocks:
+scientific/antares/.venv-reproduce/bin/python scripts/antares/study_transport_blocks.py scientific/antares/runs/reproduce-30ps --frames-per-block 10 --output blocks-10.json
+Repeat with 20 and 40 frames per block for this 400000-step measurement.
+Each setting retains at least four complete blocks and discards no frames.
+Compare the error estimate against physical block duration.
+Each block fits reservoir power and both profile gradients from the same interval.
+The output retains source hashes and every block estimator input.
+The mean of block ratios can differ from the full-record estimator.
+These are conditional sampling diagnostics, not validated bulk confidence intervals.
+Keep stationarity, independent preparations, and physical validation separate.
