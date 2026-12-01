@@ -35,7 +35,7 @@ export function setupExperience({selectMode,invalidate,showView,showResearch,onL
  };
  const machineNavigation=navigation?mountMachineNavigation(navigation,'centrifuge',chooseMachine):undefined;
  function chooseMachine(id:StudyMachine){
-  if(id==='antares'||id==='laurelin'){location.assign(STUDY_MACHINES.find(item=>item.id===id)!.href);return;}
+  if(id==='antares'||id==='laurelin'||id==='smes'){location.assign(STUDY_MACHINES.find(item=>item.id===id)!.href);return;}
   if(id==='centrifuge'||id==='source'||id==='blanket'){
    apparatus.value=id;
    if(level!=='2')enter('2');
