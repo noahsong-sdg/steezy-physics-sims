@@ -1,0 +1,58 @@
+[
+  {
+    "name": "Hf182m",
+    "url": "https://tendl.imperial.ac.uk/tendl_2025/neutron_files/Hf/Hf182m/lib/endf/n-Hf182m.tendl",
+    "status": 200,
+    "path": "/Users/noahs/Developer/mass-spinner/output/activation-gap-data-20261201/n-Hf182m.tendl",
+    "sha256": "ac576add4aca5e37804a397fe573cf38fb863401fb68ecc0eff5f6360c0c5342",
+    "bytes": 4262139
+  },
+  {
+    "name": "Hf182m1",
+    "url": "https://tendl.imperial.ac.uk/tendl_2025/neutron_files/Hf/Hf182m1/lib/endf/n-Hf182m1.tendl",
+    "error": "HTTP Error 404: Not Found",
+    "status": 404
+  },
+  {
+    "name": "Ta182m2",
+    "url": "https://tendl.imperial.ac.uk/tendl_2025/neutron_files/Ta/Ta182m2/lib/endf/n-Ta182m2.tendl",
+    "error": "HTTP Error 404: Not Found",
+    "status": 404
+  },
+  {
+    "name": "Ta182m",
+    "url": "https://tendl.imperial.ac.uk/tendl_2025/neutron_files/Ta/Ta182m/lib/endf/n-Ta182m.tendl",
+    "status": 200,
+    "path": "/Users/noahs/Developer/mass-spinner/output/activation-gap-data-20261201/n-Ta182m.tendl",
+    "sha256": "791412fb6e40eb7c313ea584341ee923adfd1057dc8a91e9ef4eb49cdcf3d7a1",
+    "bytes": 4912569
+  },
+  {
+    "name": "Tc100",
+    "url": "https://tendl.imperial.ac.uk/tendl_2025/neutron_files/Tc/Tc100/lib/endf/n-Tc100.tendl",
+    "status": 200,
+    "path": "/Users/noahs/Developer/mass-spinner/output/activation-gap-data-20261201/n-Tc100.tendl",
+    "sha256": "54a369dd478f4b8cad78eeda0de0e805db36b81ca7e59338acc1dfb3b3f82de8",
+    "bytes": 5030262
+  },
+  {
+    "name": "W180m",
+    "url": "https://tendl.imperial.ac.uk/tendl_2025/neutron_files/W/W180m/lib/endf/n-W180m.tendl",
+    "error": "HTTP Error 404: Not Found",
+    "status": 404
+  },
+  {
+    "name": "W186m",
+    "url": "https://tendl.imperial.ac.uk/tendl_2025/neutron_files/W/W186m/lib/endf/n-W186m.tendl",
+    "error": "HTTP Error 404: Not Found",
+    "status": 404
+  },
+  {
+    "name": "Fe053m",
+    "url": "https://tendl.imperial.ac.uk/tendl_2025/neutron_files/Fe/Fe053m/lib/endf/n-Fe053m.tendl",
+    "status": 200,
+    "path": "/Users/noahs/Developer/mass-spinner/output/activation-gap-data-20261201/n-Fe053m.tendl",
+    "sha256": "7d3a58320465837055b854a5a61860584f9b0bc8bd2f8d264a659a1ef2aa095b",
+    "bytes": 5204412
+  }
+]

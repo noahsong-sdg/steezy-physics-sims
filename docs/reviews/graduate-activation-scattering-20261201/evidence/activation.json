@@ -1,0 +1,698 @@
+{
+  "qualified": false,
+  "appIntegrationAllowed": false,
+  "stateMatches": {
+    "Hf182_m1": {
+      "neutronName": "Hf182_m1",
+      "decayName": "Hf182_m1",
+      "neutronLevel": 9,
+      "decayLevel": 9,
+      "neutronExcitationEV": 1172870.0,
+      "decayExcitationEV": 1172900.0,
+      "scope": "Match atomic number, mass number, level number, and excitation energy. Preserve decay half-life; neutron stable flags do not replace decay data."
+    },
+    "Ta182_m2": {
+      "neutronName": "Ta182_m1",
+      "decayName": "Ta182_m2",
+      "neutronLevel": 29,
+      "decayLevel": 29,
+      "neutronExcitationEV": 519577.0,
+      "decayExcitationEV": 519587.0,
+      "scope": "Match atomic number, mass number, level number, and excitation energy. Preserve decay half-life; neutron stable flags do not replace decay data."
+    },
+    "Tc100": {
+      "neutronName": "Tc100",
+      "decayName": "Tc100",
+      "neutronLevel": 0,
+      "decayLevel": 0,
+      "neutronExcitationEV": 0.0,
+      "decayExcitationEV": 0.0,
+      "scope": "Match atomic number, mass number, level number, and excitation energy. Preserve decay half-life; neutron stable flags do not replace decay data."
+    }
+  },
+  "cases": [
+    {
+      "backing": "copper",
+      "seed": 707,
+      "energyRefinement": 1,
+      "conditionalDecayOnlyEmissionUpperW": 0.00011766515651233596,
+      "firstMissingInteractionUpperPerBarn": 3.25865781892618e-11,
+      "capForOneBillionthEventBarn": 30.687480996845093,
+      "unresolvedDecayEntryUpperAtoms": 1.0648218108946125e-18,
+      "conditionalEventCaps": [
+        {
+          "totalCrossSectionCapBarn": 1.0,
+          "probabilityUpper": 3.258657925408361e-11
+        },
+        {
+          "totalCrossSectionCapBarn": 1000.0,
+          "probabilityUpper": 3.258657819032662e-08
+        },
+        {
+          "totalCrossSectionCapBarn": 1000000.0,
+          "probabilityUpper": 3.258657818926287e-05
+        }
+      ],
+      "previousCoefficient": 3.25865781892618e-11,
+      "coefficientReduction": 1.0,
+      "leadingMissingAtomTimeTerms": [
+        [
+          "He6",
+          2391.6244690619733
+        ],
+        [
+          "Li8",
+          1.5024572858854994
+        ],
+        [
+          "Co64",
+          6.188089206446724e-08
+        ],
+        [
+          "Fe63",
+          9.32536705299475e-12
+        ],
+        [
+          "Mn60",
+          2.291606813795265e-12
+        ],
+        [
+          "Mn60_m1",
+          5.24823221622935e-13
+        ],
+        [
+          "Cu60",
+          2.83613014715749e-19
+        ],
+        [
+          "Zn62",
+          5.728360053781149e-20
+        ],
+        [
+          "Mn61",
+          3.51397161039615e-23
+        ],
+        [
+          "Ni67",
+          8.195302239689577e-24
+        ],
+        [
+          "Cu68",
+          2.880943364625795e-24
+        ],
+        [
+          "Cu68_m1",
+          1.5657300894705404e-24
+        ]
+      ]
+    },
+    {
+      "backing": "copper",
+      "seed": 707,
+      "energyRefinement": 2,
+      "conditionalDecayOnlyEmissionUpperW": 0.00011766515651233596,
+      "firstMissingInteractionUpperPerBarn": 3.2716049826564064e-11,
+      "capForOneBillionthEventBarn": 30.566037285275453,
+      "unresolvedDecayEntryUpperAtoms": 1.1743133862885936e-18,
+      "conditionalEventCaps": [
+        {
+          "totalCrossSectionCapBarn": 1.0,
+          "probabilityUpper": 3.271605100087745e-11
+        },
+        {
+          "totalCrossSectionCapBarn": 1000.0,
+          "probabilityUpper": 3.2716049827738376e-08
+        },
+        {
+          "totalCrossSectionCapBarn": 1000000.0,
+          "probabilityUpper": 3.2716049826565233e-05
+        }
+      ],
+      "previousCoefficient": 3.2716049826564064e-11,
+      "coefficientReduction": 1.0,
+      "leadingMissingAtomTimeTerms": [
+        [
+          "He6",
+          2391.6244690619733
+        ],
+        [
+          "Li8",
+          1.5024572858854994
+        ],
+        [
+          "Co64",
+          6.200816439169302e-08
+        ],
+        [
+          "Fe63",
+          9.345535017712205e-12
+        ],
+        [
+          "Mn60",
+          2.2964944378485764e-12
+        ],
+        [
+          "Mn60_m1",
+          5.259425840660462e-13
+        ],
+        [
+          "Cu60",
+          2.8468929054801744e-19
+        ],
+        [
+          "Zn62",
+          5.749989772184862e-20
+        ],
+        [
+          "Mn61",
+          3.5268171927575777e-23
+        ],
+        [
+          "Ni67",
+          9.283820163730002e-24
+        ],
+        [
+          "Cu68",
+          3.750877923847899e-24
+        ],
+        [
+          "Cu68_m1",
+          2.038520610786901e-24
+        ]
+      ]
+    },
+    {
+      "backing": "copper",
+      "seed": 808,
+      "energyRefinement": 1,
+      "conditionalDecayOnlyEmissionUpperW": 0.00011734585013330914,
+      "firstMissingInteractionUpperPerBarn": 3.257562825853314e-11,
+      "capForOneBillionthEventBarn": 30.697796248115704,
+      "unresolvedDecayEntryUpperAtoms": 1.0651895459743277e-18,
+      "conditionalEventCaps": [
+        {
+          "totalCrossSectionCapBarn": 1.0,
+          "probabilityUpper": 3.2575629323722686e-11
+        },
+        {
+          "totalCrossSectionCapBarn": 1000.0,
+          "probabilityUpper": 3.257562825959833e-08
+        },
+        {
+          "totalCrossSectionCapBarn": 1000000.0,
+          "probabilityUpper": 3.25756282585342e-05
+        }
+      ],
+      "previousCoefficient": 3.257562825853314e-11,
+      "coefficientReduction": 1.0,
+      "leadingMissingAtomTimeTerms": [
+        [
+          "He6",
+          2393.141619510099
+        ],
+        [
+          "Li8",
+          1.485569496920489
+        ],
+        [
+          "Co64",
+          6.15928401516387e-08
+        ],
+        [
+          "Fe63",
+          9.285565961472761e-12
+        ],
+        [
+          "Mn60",
+          2.2820157205370152e-12
+        ],
+        [
+          "Mn60_m1",
+          5.226266718342107e-13
+        ],
+        [
+          "Cu60",
+          2.814895714627784e-19
+        ],
+        [
+          "Zn62",
+          5.683473372955648e-20
+        ],
+        [
+          "Mn61",
+          3.4866807798407807e-23
+        ],
+        [
+          "Ni67",
+          7.779072567109775e-24
+        ],
+        [
+          "Cu68",
+          2.777830874754265e-24
+        ],
+        [
+          "Cu68_m1",
+          1.5096906928012307e-24
+        ]
+      ]
+    },
+    {
+      "backing": "copper",
+      "seed": 808,
+      "energyRefinement": 2,
+      "conditionalDecayOnlyEmissionUpperW": 0.00011734585013330916,
+      "firstMissingInteractionUpperPerBarn": 3.269783632876488e-11,
+      "capForOneBillionthEventBarn": 30.583063318057985,
+      "unresolvedDecayEntryUpperAtoms": 1.1938871522835558e-18,
+      "conditionalEventCaps": [
+        {
+          "totalCrossSectionCapBarn": 1.0,
+          "probabilityUpper": 3.2697837522652034e-11
+        },
+        {
+          "totalCrossSectionCapBarn": 1000.0,
+          "probabilityUpper": 3.2697836329958766e-08
+        },
+        {
+          "totalCrossSectionCapBarn": 1000000.0,
+          "probabilityUpper": 3.269783632876607e-05
+        }
+      ],
+      "previousCoefficient": 3.269783632876488e-11,
+      "coefficientReduction": 1.0,
+      "leadingMissingAtomTimeTerms": [
+        [
+          "He6",
+          2393.141619510099
+        ],
+        [
+          "Li8",
+          1.485569496920489
+        ],
+        [
+          "Co64",
+          6.173625983846112e-08
+        ],
+        [
+          "Fe63",
+          9.308142154532328e-12
+        ],
+        [
+          "Mn60",
+          2.2875045614361556e-12
+        ],
+        [
+          "Mn60_m1",
+          5.238837248095821e-13
+        ],
+        [
+          "Cu60",
+          2.8268707683474054e-19
+        ],
+        [
+          "Zn62",
+          5.707514248976236e-20
+        ],
+        [
+          "Mn61",
+          3.501068040334071e-23
+        ],
+        [
+          "Ni67",
+          8.612960521794248e-24
+        ],
+        [
+          "Cu68",
+          3.480440245799602e-24
+        ],
+        [
+          "Cu68_m1",
+          1.89154361184761e-24
+        ]
+      ]
+    },
+    {
+      "backing": "stainless316",
+      "seed": 707,
+      "energyRefinement": 1,
+      "conditionalDecayOnlyEmissionUpperW": 5.997060078513109e-05,
+      "firstMissingInteractionUpperPerBarn": 3.10422313347613e-10,
+      "capForOneBillionthEventBarn": 3.1910425187726115,
+      "unresolvedDecayEntryUpperAtoms": 9.429199332012058e-12,
+      "conditionalEventCaps": [
+        {
+          "totalCrossSectionCapBarn": 1.0,
+          "probabilityUpper": 3.1985151267962506e-10
+        },
+        {
+          "totalCrossSectionCapBarn": 1000.0,
+          "probabilityUpper": 3.1043174254694503e-07
+        },
+        {
+          "totalCrossSectionCapBarn": 1000000.0,
+          "probabilityUpper": 0.00031042232277681236
+        }
+      ],
+      "previousCoefficient": 3.883990360283733e-08,
+      "coefficientReduction": 125.11956110366377,
+      "leadingMissingAtomTimeTerms": [
+        [
+          "Zr90_m1",
+          49597.07788499055
+        ],
+        [
+          "Co64",
+          9282.292216974032
+        ],
+        [
+          "Sc45_m1",
+          2762.423670178021
+        ],
+        [
+          "He6",
+          2388.346485706803
+        ],
+        [
+          "W186_m1",
+          1433.4469310704478
+        ],
+        [
+          "B12",
+          432.59977715058193
+        ],
+        [
+          "Lu176_m1",
+          214.9446497892054
+        ],
+        [
+          "Lu178_m1",
+          190.13072294632977
+        ],
+        [
+          "Sc50_m1",
+          136.6663468049969
+        ],
+        [
+          "W180_m1",
+          13.974975031722268
+        ],
+        [
+          "Lu179_m1",
+          2.527036335207185
+        ],
+        [
+          "B13",
+          2.2899224185224836
+        ]
+      ]
+    },
+    {
+      "backing": "stainless316",
+      "seed": 707,
+      "energyRefinement": 2,
+      "conditionalDecayOnlyEmissionUpperW": 5.997907504149152e-05,
+      "firstMissingInteractionUpperPerBarn": 3.1384575544392397e-10,
+      "capForOneBillionthEventBarn": 3.1561176409201743,
+      "unresolvedDecayEntryUpperAtoms": 9.46587471551283e-12,
+      "conditionalEventCaps": [
+        {
+          "totalCrossSectionCapBarn": 1.0,
+          "probabilityUpper": 3.233116301594368e-10
+        },
+        {
+          "totalCrossSectionCapBarn": 1000.0,
+          "probabilityUpper": 3.1385522131863946e-07
+        },
+        {
+          "totalCrossSectionCapBarn": 1000000.0,
+          "probabilityUpper": 0.0003138457649097987
+        }
+      ],
+      "previousCoefficient": 4.0229425621264013e-08,
+      "coefficientReduction": 128.18215611793406,
+      "leadingMissingAtomTimeTerms": [
+        [
+          "Zr90_m1",
+          49597.07788500444
+        ],
+        [
+          "Co64",
+          9282.292216974032
+        ],
+        [
+          "Sc45_m1",
+          2762.4236701788386
+        ],
+        [
+          "He6",
+          2388.346485706803
+        ],
+        [
+          "W186_m1",
+          1506.6126558423946
+        ],
+        [
+          "B12",
+          435.45010297046286
+        ],
+        [
+          "Lu176_m1",
+          215.7999108677796
+        ],
+        [
+          "Lu178_m1",
+          190.88299443587914
+        ],
+        [
+          "Sc50_m1",
+          136.66634680499894
+        ],
+        [
+          "W180_m1",
+          14.59623925968656
+        ],
+        [
+          "Lu179_m1",
+          2.5366618046687917
+        ],
+        [
+          "B13",
+          2.3039398660197836
+        ]
+      ]
+    },
+    {
+      "backing": "stainless316",
+      "seed": 808,
+      "energyRefinement": 1,
+      "conditionalDecayOnlyEmissionUpperW": 6.005123356174503e-05,
+      "firstMissingInteractionUpperPerBarn": 3.1120544562374576e-10,
+      "capForOneBillionthEventBarn": 3.182956877232124,
+      "unresolvedDecayEntryUpperAtoms": 9.446486619810741e-12,
+      "conditionalEventCaps": [
+        {
+          "totalCrossSectionCapBarn": 1.0,
+          "probabilityUpper": 3.206519322435565e-10
+        },
+        {
+          "totalCrossSectionCapBarn": 1000.0,
+          "probabilityUpper": 3.1121489211036554e-07
+        },
+        {
+          "totalCrossSectionCapBarn": 1000000.0,
+          "probabilityUpper": 0.00031120545507023236
+        }
+      ],
+      "previousCoefficient": 3.891098793009829e-08,
+      "coefficientReduction": 125.03312033023525,
+      "leadingMissingAtomTimeTerms": [
+        [
+          "Zr90_m1",
+          49703.356237316526
+        ],
+        [
+          "Co64",
+          9298.909054876101
+        ],
+        [
+          "Sc45_m1",
+          2767.2287091672083
+        ],
+        [
+          "He6",
+          2394.239772977179
+        ],
+        [
+          "W186_m1",
+          1448.78583079683
+        ],
+        [
+          "B12",
+          433.1106890545574
+        ],
+        [
+          "Lu176_m1",
+          215.40448172285377
+        ],
+        [
+          "Lu178_m1",
+          190.47696892039826
+        ],
+        [
+          "Sc50_m1",
+          136.92625740758965
+        ],
+        [
+          "W180_m1",
+          14.118184922403305
+        ],
+        [
+          "Lu179_m1",
+          2.532162204084654
+        ],
+        [
+          "B13",
+          2.292729130022588
+        ]
+      ]
+    },
+    {
+      "backing": "stainless316",
+      "seed": 808,
+      "energyRefinement": 2,
+      "conditionalDecayOnlyEmissionUpperW": 6.005972461234222e-05,
+      "firstMissingInteractionUpperPerBarn": 3.146473781278204e-10,
+      "capForOneBillionthEventBarn": 3.148017496400442,
+      "unresolvedDecayEntryUpperAtoms": 9.484548457095658e-12,
+      "conditionalEventCaps": [
+        {
+          "totalCrossSectionCapBarn": 1.0,
+          "probabilityUpper": 3.241319265849161e-10
+        },
+        {
+          "totalCrossSectionCapBarn": 1000.0,
+          "probabilityUpper": 3.146568626762775e-07
+        },
+        {
+          "totalCrossSectionCapBarn": 1000000.0,
+          "probabilityUpper": 0.0003146473876123689
+        }
+      ],
+      "previousCoefficient": 4.028989294533568e-08,
+      "coefficientReduction": 128.0477631342873,
+      "leadingMissingAtomTimeTerms": [
+        [
+          "Zr90_m1",
+          49703.356237330874
+        ],
+        [
+          "Co64",
+          9298.909054876101
+        ],
+        [
+          "Sc45_m1",
+          2767.2287091680473
+        ],
+        [
+          "He6",
+          2394.239772977179
+        ],
+        [
+          "W186_m1",
+          1521.8922274583097
+        ],
+        [
+          "B12",
+          436.1214824318741
+        ],
+        [
+          "Lu176_m1",
+          216.28062583604577
+        ],
+        [
+          "Lu178_m1",
+          191.25877122475623
+        ],
+        [
+          "Sc50_m1",
+          136.92625740759178
+        ],
+        [
+          "W180_m1",
+          14.737428746739727
+        ],
+        [
+          "Lu179_m1",
+          2.5420657468341052
+        ],
+        [
+          "B13",
+          2.307499206444634
+        ]
+      ]
+    }
+  ],
+  "conditionalThermalScaling": [
+    {
+      "backing": "copper",
+      "filmCapacityJm3K": 50000.0,
+      "powerW": 0.00011768174197727935,
+      "sourceRatioToPreviousIsomerStudy": 1.0000000000413576,
+      "maximumRiseK": 1.238173581673279e-05,
+      "differenceK": 9.503764887955148e-09,
+      "linearScalingOnly": true,
+      "scope": "Same fixed thermal operator and whole-emission footprint-film shape. No new thermal solve or scattered-electron depth replay."
+    },
+    {
+      "backing": "copper",
+      "filmCapacityJm3K": 100000.0,
+      "powerW": 0.00011768174197727935,
+      "sourceRatioToPreviousIsomerStudy": 1.0000000000413576,
+      "maximumRiseK": 1.238173581673279e-05,
+      "differenceK": 9.503708044536276e-09,
+      "linearScalingOnly": true,
+      "scope": "Same fixed thermal operator and whole-emission footprint-film shape. No new thermal solve or scattered-electron depth replay."
+    },
+    {
+      "backing": "stainless316",
+      "filmCapacityJm3K": 50000.0,
+      "powerW": 6.010784919686606e-05,
+      "sourceRatioToPreviousIsomerStudy": 1.0000000000250873,
+      "maximumRiseK": 1.0741896832789152e-05,
+      "differenceK": 2.30414183650036e-09,
+      "linearScalingOnly": true,
+      "scope": "Same fixed thermal operator and whole-emission footprint-film shape. No new thermal solve or scattered-electron depth replay."
+    },
+    {
+      "backing": "stainless316",
+      "filmCapacityJm3K": 100000.0,
+      "powerW": 6.010784919686606e-05,
+      "sourceRatioToPreviousIsomerStudy": 1.0000000000250873,
+      "maximumRiseK": 1.0741896832789152e-05,
+      "differenceK": 2.3041987584064467e-09,
+      "linearScalingOnly": true,
+      "scope": "Same fixed thermal operator and whole-emission footprint-film shape. No new thermal solve or scattered-electron depth replay."
+    }
+  ],
+  "inputSHA256": {
+    "/Users/noahs/Developer/mass-spinner/output/activation-gap-library-20261201/extension.json": "e1028c1e6979a4ea06601850ce2fd5605a0661029ce8143ae6073383fd2375e1",
+    "/Users/noahs/Developer/mass-spinner/output/activation-gap-runs-20261201/copper-s707-e1/result.json": "eb6f1866e193e3f7f407e4cd9740e73075f8f3827181ac622ecda47cd09d3f83",
+    "/Users/noahs/Developer/mass-spinner/output/isomer-controls-20261201/copper-s707-e1/result.json": "0a8cca93b4a482cc994c2f01c14975515bdef8002a733465f9bfe1f8efaf66df",
+    "/Users/noahs/Developer/mass-spinner/output/activation-gap-runs-20261201/copper-s707-e2/result.json": "2a531ae03df4dbc50407af387ce90dcbfb909939921e0330ac6c8925ade5c93d",
+    "/Users/noahs/Developer/mass-spinner/output/isomer-controls-20261201/copper-s707-e2/result.json": "905d7cdb6f82f243db36cf55092b0c41d3acd6978688e9f4d1b2d9bfbb4092f2",
+    "/Users/noahs/Developer/mass-spinner/output/activation-gap-runs-20261201/copper-s808-e1/result.json": "556629487c1ee56090500e0ebda52829133e4060a29cc65c1f10142970f89a35",
+    "/Users/noahs/Developer/mass-spinner/output/isomer-controls-20261201/copper-s808-e1/result.json": "094879ee80156ceea79068a305c76f05832fc5ac32d7ca4cabfa759ef9029c59",
+    "/Users/noahs/Developer/mass-spinner/output/activation-gap-runs-20261201/copper-s808-e2/result.json": "79fbcbb6e3a23f0ae80d3ff3bb9e58e972ec740efd74c6671a572a42a21b12d5",
+    "/Users/noahs/Developer/mass-spinner/output/isomer-controls-20261201/copper-s808-e2/result.json": "d3c8ac9f782c36be6688effd2006dc15da3fcceb3ebe81c486f80b534fcb5d4a",
+    "/Users/noahs/Developer/mass-spinner/output/activation-gap-runs-20261201/stainless316-s707-e1/result.json": "fbb6b1d7068e3c85d24c72df260357aad823f91f63f29f35c2b931c99add1da5",
+    "/Users/noahs/Developer/mass-spinner/output/isomer-controls-20261201/stainless316-s707-e1/result.json": "ea15ed85e98c7da92024cfd88df4f5039d0983936a3649fd4101edd1264450ae",
+    "/Users/noahs/Developer/mass-spinner/output/activation-gap-runs-20261201/stainless316-s707-e2/result.json": "eb67f4eaacef302f2ec7d35b0c61495f91368f633140296c687d950ac8fcd1a5",
+    "/Users/noahs/Developer/mass-spinner/output/isomer-controls-20261201/stainless316-s707-e2/result.json": "ca8e29fda9539a26fef7456cf217e878d378b1eccece0c19d03063839b1068fb",
+    "/Users/noahs/Developer/mass-spinner/output/activation-gap-runs-20261201/stainless316-s808-e1/result.json": "d4f678ba83085f9030d927dea1bec34d24f8bdec9efb185b3fe2bc0ae14dd55c",
+    "/Users/noahs/Developer/mass-spinner/output/isomer-controls-20261201/stainless316-s808-e1/result.json": "2aab665b5aa5dae01b9409b3575c1b3385a9287d57177a4180e19d038aa1c39c",
+    "/Users/noahs/Developer/mass-spinner/output/activation-gap-runs-20261201/stainless316-s808-e2/result.json": "8bcd16a12dc2845573b4ac01906059b299b79365fe4ef9f343bdaadfc0da6726",
+    "/Users/noahs/Developer/mass-spinner/output/isomer-controls-20261201/stainless316-s808-e2/result.json": "e8635e88eb3746756605fb48c06ea77ef540873ee3145f4582330da154906aa3",
+    "/Users/noahs/Developer/mass-spinner/docs/reviews/graduate-isomer-electron-20261201/evidence/summary.json": "fe273f7d92f976cf0d737b30c6bdda38c0456e02056ad66e603d07d495410124"
+  },
+  "scope": "Expanded product data and deliberately excessive same-isotope production. Event caps remain assumptions, not measured bounds. Prior cases are retained comparisons; their source audit is separate."
+}

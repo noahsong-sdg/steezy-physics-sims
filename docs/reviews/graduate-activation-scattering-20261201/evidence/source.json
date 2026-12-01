@@ -1,0 +1,151 @@
+{
+  "qualified": false,
+  "appIntegrationAllowed": false,
+  "cases": [
+    {
+      "backing": "copper",
+      "seed": 707,
+      "energyRefinement": 1,
+      "timeS": 10.0,
+      "totalVariation": 1.846486913060546e-08,
+      "backingSourceFraction": 3.861366385045629e-15
+    },
+    {
+      "backing": "copper",
+      "seed": 707,
+      "energyRefinement": 1,
+      "timeS": 15.0,
+      "totalVariation": 1.846486914058012e-08,
+      "backingSourceFraction": 3.8613663850456306e-15
+    },
+    {
+      "backing": "copper",
+      "seed": 707,
+      "energyRefinement": 2,
+      "timeS": 10.0,
+      "totalVariation": 1.846486913060546e-08,
+      "backingSourceFraction": 3.861366385045631e-15
+    },
+    {
+      "backing": "copper",
+      "seed": 707,
+      "energyRefinement": 2,
+      "timeS": 15.0,
+      "totalVariation": 1.846486914058012e-08,
+      "backingSourceFraction": 3.861366385045631e-15
+    },
+    {
+      "backing": "copper",
+      "seed": 808,
+      "energyRefinement": 1,
+      "timeS": 10.0,
+      "totalVariation": 1.8464869127193407e-08,
+      "backingSourceFraction": 3.849338104163664e-15
+    },
+    {
+      "backing": "copper",
+      "seed": 808,
+      "energyRefinement": 1,
+      "timeS": 15.0,
+      "totalVariation": 1.8464869149744812e-08,
+      "backingSourceFraction": 3.8493381041636646e-15
+    },
+    {
+      "backing": "copper",
+      "seed": 808,
+      "energyRefinement": 2,
+      "timeS": 10.0,
+      "totalVariation": 1.8464869127193407e-08,
+      "backingSourceFraction": 3.849338104163665e-15
+    },
+    {
+      "backing": "copper",
+      "seed": 808,
+      "energyRefinement": 2,
+      "timeS": 15.0,
+      "totalVariation": 1.8464869149744812e-08,
+      "backingSourceFraction": 3.849338104163666e-15
+    },
+    {
+      "backing": "stainless316",
+      "seed": 707,
+      "energyRefinement": 1,
+      "timeS": 10.0,
+      "totalVariation": 1.8464868912593514e-08,
+      "backingSourceFraction": 1.4174000689547223e-15
+    },
+    {
+      "backing": "stainless316",
+      "seed": 707,
+      "energyRefinement": 1,
+      "timeS": 15.0,
+      "totalVariation": 1.8464868964635218e-08,
+      "backingSourceFraction": 1.4174000689547223e-15
+    },
+    {
+      "backing": "stainless316",
+      "seed": 707,
+      "energyRefinement": 2,
+      "timeS": 10.0,
+      "totalVariation": 1.8464868912626432e-08,
+      "backingSourceFraction": 1.417465898651551e-15
+    },
+    {
+      "backing": "stainless316",
+      "seed": 707,
+      "energyRefinement": 2,
+      "timeS": 15.0,
+      "totalVariation": 1.8464868964668136e-08,
+      "backingSourceFraction": 1.417465898651551e-15
+    },
+    {
+      "backing": "stainless316",
+      "seed": 808,
+      "energyRefinement": 1,
+      "timeS": 10.0,
+      "totalVariation": 1.8464868895118397e-08,
+      "backingSourceFraction": 1.4206137516647388e-15
+    },
+    {
+      "backing": "stainless316",
+      "seed": 808,
+      "energyRefinement": 1,
+      "timeS": 15.0,
+      "totalVariation": 1.8464868963206293e-08,
+      "backingSourceFraction": 1.4206137516647392e-15
+    },
+    {
+      "backing": "stainless316",
+      "seed": 808,
+      "energyRefinement": 2,
+      "timeS": 10.0,
+      "totalVariation": 1.8464868895152652e-08,
+      "backingSourceFraction": 1.4206822615576365e-15
+    },
+    {
+      "backing": "stainless316",
+      "seed": 808,
+      "energyRefinement": 2,
+      "timeS": 15.0,
+      "totalVariation": 1.846486896324055e-08,
+      "backingSourceFraction": 1.4206822615576367e-15
+    }
+  ],
+  "inputSHA256": {
+    "/Users/noahs/Developer/mass-spinner/scientific/reactor-engineering/audit_beta_source.py": "d1bf837ade93a5a6d5514c6d1ccdf589a5524d51dd46a9be50c3558ab729d349",
+    "/Users/noahs/Developer/mass-spinner/output/current-inventory-history-copper-s707-20261130/receipt.json": "a7a82c139c874dba139b6c0a9c766645dab7ea83db6fe2d8974d06303d5276f6",
+    "/Users/noahs/Developer/mass-spinner/output/current-inventory-history-copper-s707-20261130/history-e1.json.gz": "8467d2abd5f1cc479d121d0455696fdf8bcec311be859ed289028cf143ab270c",
+    "/Users/noahs/Developer/mass-spinner/output/current-inventory-history-copper-s707-20261130/history-e2.json.gz": "0631270cbabcfbb2e15b819b575970fec2f3b7f55241e8370c82e7444f1368c6",
+    "/Users/noahs/Developer/mass-spinner/output/current-inventory-history-copper-s808-20261130/receipt.json": "830de67eab01423a9fce8c21ee92c0271443642ed54873e6842aec747f731db8",
+    "/Users/noahs/Developer/mass-spinner/output/current-inventory-history-copper-s808-20261130/history-e1.json.gz": "9f6b788155877e6017ab204ce87e56e0bfbf877dd8843dae3ec40838ed33d86f",
+    "/Users/noahs/Developer/mass-spinner/output/current-inventory-history-copper-s808-20261130/history-e2.json.gz": "629451eef33bdf5e44155323cb203587e3068b9fd78ec7021299f0d8b622703a",
+    "/Users/noahs/Developer/mass-spinner/output/current-inventory-history-stainless316-s707-v3-20261130/receipt.json": "d2e038c060a01b8e52828d6e5298b6dd474be7cb94c52f1112133a98a8bb7b77",
+    "/Users/noahs/Developer/mass-spinner/output/current-inventory-history-stainless316-s707-v3-20261130/history-e1.json.gz": "2b906ff4285b88a478904c8dda50de026503552363a56cd771a5e940cab4cebb",
+    "/Users/noahs/Developer/mass-spinner/output/current-inventory-history-stainless316-s707-v3-20261130/history-e2.json.gz": "cd0e9b370a07ae41346d45e73053a5bd07362f20ff6902afee2bf552bac96947",
+    "/Users/noahs/Developer/mass-spinner/output/current-inventory-history-stainless316-s808-v3-20261130/receipt.json": "256a5f6cf5e58eb913f88c6cc2ffdc26e06aedb1db25b5d7da5dc1145f1b7bab",
+    "/Users/noahs/Developer/mass-spinner/output/current-inventory-history-stainless316-s808-v3-20261130/history-e1.json.gz": "b35ad6cbcba403de083ef55a643392fd631217d770eb264e9b8ae3e3beb26dc7",
+    "/Users/noahs/Developer/mass-spinner/output/current-inventory-history-stainless316-s808-v3-20261130/history-e2.json.gz": "135706a5ba983e57e2835a3624cf95638ffa362bacbda1e2336d0f6c9d70fcb8"
+  },
+  "maximumTotalVariation": 1.8464869149744812e-08,
+  "scope": "For a common energy spectrum and isotropic directions, each normalized deposition fraction changes by at most total variation. This bound covers retained region weights, not unresolved variation within a region or errors in the inventory physics."
+}
