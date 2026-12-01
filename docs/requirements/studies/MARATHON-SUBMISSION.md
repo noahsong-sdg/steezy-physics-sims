@@ -113,6 +113,16 @@ Use the current geometry and source record for the selected backing.
 5. Explain why a compatible reaction comparison with large errors can fail a precision requirement.
 6. Identify which current regions and reactions require more sampling. Give an absolute energy-significance test.
 
+Derive the continuous-energy track-response estimate in Tutorial 7.
+Explain why a flat group average can bias capture near a resonance.
+Compare direct and response scores, local precision, seed checks, and source controls as separate tests.
+Explain why shared evaluated data cannot provide an independent physical validation.
+Explain why depth mapping differs from thermal-mesh convergence.
+Use the retained first-stage failures and selected extensions in your interpretation.
+Integrate regional reaction density over volume and check the resulting units.
+Convert two million events/s to watts per deposited MeV under a unit-yield, saturated-activity assumption.
+Explain why this coefficient is neither actual target decay power nor a physical upper bound.
+
 For a separate exercise, set initial product inventory to zero and production to 100 atoms/s.
 Use decay constant 0.1/s, irradiation time 10 s, and shutdown time 5 s.
 Assume mean deposited decay energy of 1 MeV per decay for this exercise only.

@@ -49,7 +49,7 @@ test('combined target assessment keeps source identity, peak bounds and sampling
 
 for (const [number,label,limits] of [
  ['04','Check the stationary compatibility answer',['not terminal electrical power','above light speed','not predict extreme power requirements']],
- ['07','Check the target evidence-priority answer',['0.05 K final-study requirement','2 K exploratory pass','before a life prediction']],
+ ['07','Check the target evidence-priority answer',['passes 0.05 K across all 18 admitted input cases','not promotion of the old 2 K screen','before a life prediction']],
 ] as const) {
  test(`tutorial ${number} retains the new physical acceptance boundary`,t=>{
   const source=readFileSync(`docs/UNDERSTANDING-MASS-SPINNER-${number}.md`,'utf8');
