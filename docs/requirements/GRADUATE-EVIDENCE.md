@@ -591,3 +591,15 @@ The conditional backing envelopes remain separate after observed primary and nuc
 This closes transfer of the baseline nuclear response to changed thermal operators within the stated cold-source assumptions.
 Source direction, film sampling, activation, physical validation, and live app admission remain open.
 Tutorial 7 adds a derivation and assessment task for this distinction.
+
+
+## Changed-capacity prompt response, 30 November 2026
+
+The [matched-response study](../reviews/graduate-capacity-nuclear-response-20261130/README.md) recomputes prompt nuclear response for both backings and both film capacities.
+All eight solves and four full-history comparisons pass unchanged energy and 0.005 K refinement criteria.
+The largest response-history difference is 2.064e-7 K.
+Added maxima stay below 0.000762 K for copper and 0.001246 K for steel.
+Conditional combined brackets remain separate across the two tested capacity hypotheses.
+This resolves the loose no-conduction-bound obstruction under the retained model; it does not establish measured material properties or safe operation.
+Tutorial 7 and the independent assessment add the derivation, prediction, and interpretation tasks.
+Current-source activation spectra, complete reaction paths, delayed deposition, physical validation, and actual human assessment remain open.

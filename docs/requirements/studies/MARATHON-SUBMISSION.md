@@ -87,6 +87,21 @@ These are supplied intervals with unknown confidence and covariance.
 
 Calculations and interpretation: **Not submitted.**
 
+### Matched-operator response investigation
+
+A fixed linear model gives a primary maximum of 410 K and an added-response maximum of 0.002 K.
+A second backing has a primary maximum of 470 K and an added-response maximum of 0.003 K.
+These are exercise values. Each response uses its own matching primary thermal operator.
+
+1. Derive combined maximum brackets without assuming matching maximum locations.
+2. State the additional initial and boundary conditions that make superposition valid.
+3. Explain why a response from another film capacity cannot supply this bracket.
+4. Decide whether these conditional brackets overlap.
+5. Explain why separated brackets do not validate source sampling, material properties, or delayed heating.
+6. Design separate source-resolution and thermal-resolution checks. Keep their acceptance limits distinct.
+
+Derivation, proposed checks, and interpretation: **Not submitted.**
+
 ### One-page decision and oral defense
 
 State one engineering question, the applicable operating range, and a falsifiable conclusion.
@@ -114,6 +129,12 @@ The numerical differences remain resolution diagnostics, not rigorous continuum-
 Squaring the first isotope interval gives [3.24,4.84].
 Its overlap with [4.5,5.5] is [4.5,4.84].
 This is conditional consistency, not a significance level, complete validation, or a held-out result.
+
+For the matched-operator exercise, the brackets are [410,410.002] K and [470,470.003] K.
+They do not overlap under the declared linear model and positive added source.
+The homogeneous added boundary conditions and zero added initial state must match the primary problem.
+Changed capacity changes the operator; unchanged primary peaks do not justify response transfer.
+Separate thermal and source tests cannot establish unmeasured material properties or complete delayed heating.
 
 Score each category from 0 to 3:
 

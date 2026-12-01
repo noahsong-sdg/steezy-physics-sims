@@ -382,3 +382,15 @@ The target has 18 consistent-forcing joint scenarios with numerical checks and e
 Its current ranking applies only to the admitted assumed-input range and retained physical model.
 The previous fixed-forcing sweep and initial rejected run remain preserved separately.
 All common acceptance entries above retain their open status pending complete applicability review and actual learner/human evidence.
+
+
+## Changed-capacity prompt response, 30 November 2026
+
+The [matched-response study](../reviews/graduate-capacity-nuclear-response-20261130/README.md) recomputes prompt nuclear response for both backings and both film capacities.
+All eight solves and four full-history comparisons pass unchanged energy and 0.005 K refinement criteria.
+The largest response-history difference is 2.064e-7 K.
+Added maxima stay below 0.000762 K for copper and 0.001246 K for steel.
+Conditional combined brackets remain separate across the two tested capacity hypotheses.
+This resolves the loose no-conduction-bound obstruction under the retained model; it does not establish measured material properties or safe operation.
+Tutorial 7 and the independent assessment add the derivation, prediction, and interpretation tasks.
+Current-source activation spectra, complete reaction paths, delayed deposition, physical validation, and actual human assessment remain open.
