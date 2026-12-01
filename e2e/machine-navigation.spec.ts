@@ -13,7 +13,8 @@ test('one machine selector opens each workspace with its learning material',asyn
  await expect(page.getByText('01 / Explore the system',{exact:true})).toHaveCount(0);
  await expect(page.locator('.antares-subjects article')).toHaveCount(3);
  await page.evaluate(()=>scrollTo(0,0));await info.attach('simple-antares-navigation',{body:await page.screenshot(),contentType:'image/png'});
- await select.selectOption('laurelin');await page.waitForURL(/\/laurelin(?:\.html)?$/);select=await visibleSelector(page,'laurelin');
+ await page.getByRole('link',{name:'Supporting studies',exact:true}).click();
+ await page.getByRole('link',{name:'Laurelin compression study',exact:true}).click();await page.waitForURL(/\/laurelin(?:\.html)?$/);select=await visibleSelector(page,'laurelin');
  await expect(page.locator('.pulse-learning')).toHaveCount(1);
  await select.selectOption('source');await page.waitForURL('**/?level=2&machine=source');select=await visibleSelector(page,'source');
  await expect(page.locator('#marathon-apparatus')).toHaveValue('source');
