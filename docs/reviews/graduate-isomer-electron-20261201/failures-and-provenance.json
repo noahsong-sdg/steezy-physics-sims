@@ -41,13 +41,27 @@
       "path": "/Users/noahs/Developer/mass-spinner/output/isomer-electron-audit-20261201/source-v1.py",
       "sha256": "c68095f741114d8e69b020351d2a3d528fcec91a1346d737ac0595a33b722e58",
       "status": "Audit rejected an exact floating-point sum comparison after JSON round trip. Physical criteria were unchanged."
+    },
+    {
+      "path": "/Users/noahs/Developer/mass-spinner/output/isomer-electron-audit-complete-20261201/source-v2.py",
+      "sha256": "7c870f63f0acc9eaf5948088fca19a4c7a5a861f9b5f52d1468e161281430399",
+      "status": "Reconstructed source snapshot for the failed standalone helper import; no completed audit.",
+      "log": "/Users/noahs/Developer/mass-spinner/output/isomer-electron-verification-20261201/isomer-electron-audit-complete.log",
+      "logSHA256": "e565e73f7e1b1102c5580e15da7396f93bca05bccf2827b0d41e6dfc0c7589c1"
+    },
+    {
+      "path": "/Users/noahs/Developer/mass-spinner/output/isomer-electron-audit-complete-v2-20261201",
+      "status": "Retained partial audit: live beam_target.py changed during shared work. The strict hash check stopped before the eighth case. No completed result is claimed.",
+      "log": "/Users/noahs/Developer/mass-spinner/output/isomer-electron-verification-20261201/isomer-electron-audit-complete-v2.log",
+      "logSHA256": "83542df48d51db91b2e5787ae5bce8e68bddb674c42003848c65947cc854939f"
     }
   ],
   "verificationDevelopmentFailures": [
     "One test used nonlinear interpolation without explicit breakpoints; OpenMC selected its default linear interpolation. Corrected the fixture.",
     "One absent-daughter fixture used an invalid decay chain. Replaced it with an unresolved reaction daughter, matching the real failure.",
     "A tutorial fixture used a short Git hash. The renderer correctly required an exact revision. Corrected the fixture.",
-    "The tutorial contents test found an unregistered section. Added its topic entry and retained the failing test as regression coverage."
+    "The tutorial contents test found an unregistered section. Added its topic entry and retained the failing test as regression coverage.",
+    "The macOS /var alias failed the snapshot-root comparison against /private/var. Resolve paths before matching; retain exact byte-hash checks. The corrected regression passes."
   ],
   "externalBenchmark": {
     "status": "ORIGINAL_INPUTS_NOT_AVAILABLE",
@@ -58,6 +72,7 @@
   "rawData": {
     "stoppingTables": "/Users/noahs/Developer/mass-spinner/output/electron-stopping-data-20261201/tables.json",
     "campaign": "/Users/noahs/Developer/mass-spinner/output/isomer-controls-20261201",
-    "audit": "/Users/noahs/Developer/mass-spinner/output/isomer-electron-audit-final-20261201/summary.json"
+    "audit": "/Users/noahs/Developer/mass-spinner/output/isomer-electron-audit-final-20261201/summary.json",
+    "finalAudit": "/Users/noahs/Developer/mass-spinner/output/isomer-electron-audit-snapshot-20261201/summary.json"
   }
 }

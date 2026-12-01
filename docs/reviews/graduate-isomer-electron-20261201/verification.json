@@ -1,34 +1,244 @@
 {
-  "status": "FINAL_CHECKS_PENDING",
+  "status": "VERIFIED_RETAINED_STUDY",
   "qualified": false,
   "appIntegrationAllowed": false,
   "implementationCommits": [
-    "a4937844"
+    "a4937844",
+    "d5f248b3",
+    "fc5f640f",
+    "90ce8cfd",
+    "cac4bf16"
   ],
   "checks": [
     {
       "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=scientific/reactor-engineering:scripts/salamander /Users/noahs/Developer/salamander-env/envs/moose/bin/python -m unittest test_added_heating test_isomer_electron test_current_inventory test_current_inventory_carbon test_current_decay_photons test_current_delay_thermal -v",
       "result": "PASS",
       "exitCode": 0,
-      "tests": 27,
-      "log": "/tmp/isomer-electron-final-python.log",
-      "logSHA256": "c2bd29ae04b9003da26548e51d93f2df03ffaec0b06e3b587b9b6740571cbde7"
+      "tests": 30,
+      "log": "/Users/noahs/Developer/mass-spinner/output/isomer-electron-verification-20261201/isomer-electron-final-python.log",
+      "logSHA256": "eb8b96163e031806716eb3cc215dc7248f9c879aedf4db7f0c42f518e63dc4e3"
+    },
+    {
+      "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /Users/noahs/Developer/salamander-env/envs/moose/bin/python -m unittest discover -s scientific/reactor-engineering -p 'test_current*.py'",
+      "result": "PASS",
+      "exitCode": 0,
+      "tests": 23,
+      "log": "/Users/noahs/Developer/mass-spinner/output/isomer-electron-verification-20261201/isomer-electron-current-regression.log",
+      "logSHA256": "a3495dfdcef812fbc2623a5e922fedfe71bac2f0b604030dfe5ea58ca8dd215f"
+    },
+    {
+      "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /Users/noahs/Developer/salamander-env/envs/moose/bin/python -m unittest discover -s scientific/reactor-engineering -p 'test_*activation*.py'",
+      "result": "PASS",
+      "exitCode": 0,
+      "tests": 18,
+      "log": "/Users/noahs/Developer/mass-spinner/output/isomer-electron-verification-20261201/isomer-electron-activation-regression.log",
+      "logSHA256": "cbcc23829318feb6e8c314673ab3c1bf38078e808ad860e6baab569efecd6f80"
     },
     {
       "command": "node --import tsx --test tests/isomer-beta-lesson.test.ts tests/process-studies-lesson.test.ts tests/decision-study-lesson.test.ts",
       "result": "PASS",
       "exitCode": 0,
       "tests": 11,
-      "log": "/tmp/isomer-electron-final-lessons.log",
-      "logSHA256": "b02ee753f496542332def20e5a114cc11e56530e1bbfc820073cca4541cc4da4"
+      "log": "/Users/noahs/Developer/mass-spinner/output/isomer-electron-verification-20261201/isomer-electron-final-lessons.log",
+      "logSHA256": "f2da329915b306279d536148ce91f43b3e466a9862711b89e43c96fd50ac09b3"
     },
     {
-      "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /Users/noahs/Developer/salamander-env/envs/moose/bin/python scientific/reactor-engineering/audit_isomer_electron.py output/isomer-electron-audit-final-20261201",
+      "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /Users/noahs/Developer/salamander-env/envs/moose/bin/python output/isomer-source-snapshot-90ce8cfd/scientific/reactor-engineering/audit_isomer_electron.py output/isomer-electron-audit-snapshot-20261201 /Users/noahs/Developer/mass-spinner",
       "result": "PASS",
       "exitCode": 0,
       "tests": null,
-      "log": "/tmp/isomer-electron-audit-final.log",
+      "log": "/Users/noahs/Developer/mass-spinner/output/isomer-electron-verification-20261201/isomer-electron-audit-snapshot.log",
       "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /Users/noahs/Developer/salamander-env/envs/moose/bin/python output/isomer-electron-verification-20261201/verify_retained.py",
+      "result": "PASS",
+      "exitCode": 0,
+      "tests": null,
+      "log": "/Users/noahs/Developer/mass-spinner/output/isomer-electron-verification-20261201/isomer-electron-retained.log",
+      "logSHA256": "a376023246775b483d1dcd493cbd999cfda4918090179f77a0a46ce8eb282606"
+    },
+    {
+      "command": "npm run typecheck",
+      "result": "PASS",
+      "exitCode": 0,
+      "tests": null,
+      "log": "/Users/noahs/Developer/mass-spinner/output/isomer-electron-verification-20261201/isomer-electron-typecheck.log",
+      "logSHA256": "5201e8ffe3524be0a967c182296a003c25658f154571cade4af37128e17f217a"
+    },
+    {
+      "command": "npm run typecheck:infrastructure",
+      "result": "PASS",
+      "exitCode": 0,
+      "tests": null,
+      "log": "/Users/noahs/Developer/mass-spinner/output/isomer-electron-verification-20261201/isomer-electron-infrastructure.log",
+      "logSHA256": "a5b39c40cbffcca627928b6c631ae4fec6417e36f2bb9e3623e0e93c3367c358"
+    },
+    {
+      "command": "npm run typecheck:tests",
+      "result": "PASS",
+      "exitCode": 0,
+      "tests": null,
+      "log": "/Users/noahs/Developer/mass-spinner/output/isomer-electron-verification-20261201/isomer-electron-tests-types.log",
+      "logSHA256": "3baafbaffed16554e063d4758d442e55a993b0f24a6944c35b78b5d2322d8812"
+    },
+    {
+      "command": "npm run typecheck:boundaries",
+      "result": "PASS",
+      "exitCode": 0,
+      "tests": null,
+      "log": "/Users/noahs/Developer/mass-spinner/output/isomer-electron-verification-20261201/isomer-electron-boundaries.log",
+      "logSHA256": "6c7dff353d7e1e83adb116403bc4c89c2eff0b9b7b6aab24a2ce3054598938d8"
+    },
+    {
+      "command": "npm run lint",
+      "result": "PASS",
+      "exitCode": 0,
+      "tests": null,
+      "log": "/Users/noahs/Developer/mass-spinner/output/isomer-electron-verification-20261201/isomer-electron-lint.log",
+      "logSHA256": "3f4babd43e005cf82ecbbaec085b88a0e3e3d18b7f3222dee4ed9c086cb9840b"
+    },
+    {
+      "command": "npm run build",
+      "result": "PASS",
+      "exitCode": 0,
+      "tests": null,
+      "log": "/Users/noahs/Developer/mass-spinner/output/isomer-electron-verification-20261201/isomer-electron-build.log",
+      "logSHA256": "59345483009b6af9fab535bb577b11ee64fcc798b0225107ac35b35b4b032e57"
+    },
+    {
+      "command": "npm run check:site",
+      "result": "PASS",
+      "exitCode": 0,
+      "tests": null,
+      "log": "/Users/noahs/Developer/mass-spinner/output/isomer-electron-verification-20261201/isomer-electron-site.log",
+      "logSHA256": "96472b54a03d1daec401b59e23742b598cddf88e8db93d63f9551009efda5cc8"
+    },
+    {
+      "command": "npm exec playwright -- test e2e/isomer-beta-learning.spec.ts e2e/current-target-inventory-learning.spec.ts e2e/activation-response-learning.spec.ts e2e/activation-data-learning.spec.ts",
+      "result": "PASS",
+      "exitCode": 0,
+      "tests": 8,
+      "log": "/Users/noahs/Developer/mass-spinner/output/isomer-electron-verification-20261201/isomer-electron-browser.log",
+      "logSHA256": "65f3f647b40cd94c421af9ccc9ce3ec1c7e9f43b0522ca0182e10633ef1f5cbe"
     }
-  ]
+  ],
+  "sourceSnapshot": {
+    "auditCommit": "90ce8cfd387829840a4e687c296c179aa17eac65",
+    "auditRoot": "/Users/noahs/Developer/mass-spinner/output/isomer-source-snapshot-90ce8cfd",
+    "identityCheckerCommit": "cac4bf16177ffa017623bc10f0b3857d4de9b2d4",
+    "identityCheckerRoot": "/Users/noahs/Developer/mass-spinner/output/isomer-source-snapshot-cac4bf16",
+    "scope": "Committed Python sources; raw data retain original identities. Current uncommitted concurrent source changes are not substituted into retained scientific results."
+  },
+  "runtime": {
+    "python": "3.14.10 | packaged by conda-forge | (main, Oct 26 2026, 11:32:16) [Clang 20.1.8 ]",
+    "executable": "/Users/noahs/Developer/salamander-env/envs/moose/bin/python",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "openmc": "0.1.dev1+ga533fcd7f",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O"
+  },
+  "liveSourceReplay": "REJECTED_CHANGED_SOURCE_DURING_CONCURRENT_WORK",
+  "qualificationLimits": [
+    "Missing neutron evaluations",
+    "LiH-to-LiT stopping proxy and low scenario film density",
+    "No electron scattering or non-tritium charged transport",
+    "Original shutdown-dose measurements unavailable",
+    "No human learner assessment"
+  ],
+  "buildWarnings": [
+    "Existing Vite chunk-size warning"
+  ],
+  "productionCases": [
+    {
+      "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /Users/noahs/Developer/salamander-env/envs/moose/bin/python scientific/reactor-engineering/isomer_sensitivity.py copper 707 1 /Users/noahs/Developer/mass-spinner/output/isomer-controls-20261201/copper-s707-e1",
+      "result": "COMPLETED_CONDITIONAL",
+      "path": "/Users/noahs/Developer/mass-spinner/output/isomer-controls-20261201/copper-s707-e1/result.json",
+      "sha256": "0a8cca93b4a482cc994c2f01c14975515bdef8002a733465f9bfe1f8efaf66df",
+      "log": "/Users/noahs/Developer/mass-spinner/output/isomer-electron-verification-20261201/isomer-copper-s707-e1.log",
+      "logSHA256": "3fab243f70e79953eccbf53f0707b476b21f978cc067e88c002f0780dab85173"
+    },
+    {
+      "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /Users/noahs/Developer/salamander-env/envs/moose/bin/python scientific/reactor-engineering/isomer_sensitivity.py copper 707 2 /Users/noahs/Developer/mass-spinner/output/isomer-controls-20261201/copper-s707-e2",
+      "result": "COMPLETED_CONDITIONAL",
+      "path": "/Users/noahs/Developer/mass-spinner/output/isomer-controls-20261201/copper-s707-e2/result.json",
+      "sha256": "905d7cdb6f82f243db36cf55092b0c41d3acd6978688e9f4d1b2d9bfbb4092f2",
+      "log": "/Users/noahs/Developer/mass-spinner/output/isomer-electron-verification-20261201/isomer-copper-s707-e2.log",
+      "logSHA256": "dfc628576353b27011bb078ddbf91e68e26566d808cd068c8fc882523232c126"
+    },
+    {
+      "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /Users/noahs/Developer/salamander-env/envs/moose/bin/python scientific/reactor-engineering/isomer_sensitivity.py copper 808 1 /Users/noahs/Developer/mass-spinner/output/isomer-controls-20261201/copper-s808-e1",
+      "result": "COMPLETED_CONDITIONAL",
+      "path": "/Users/noahs/Developer/mass-spinner/output/isomer-controls-20261201/copper-s808-e1/result.json",
+      "sha256": "094879ee80156ceea79068a305c76f05832fc5ac32d7ca4cabfa759ef9029c59",
+      "log": "/Users/noahs/Developer/mass-spinner/output/isomer-electron-verification-20261201/isomer-copper-s808-e1.log",
+      "logSHA256": "05b438646d8b3dbde297c37d2ad15e93147af8d400100adf78b35f33b165dc73"
+    },
+    {
+      "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /Users/noahs/Developer/salamander-env/envs/moose/bin/python scientific/reactor-engineering/isomer_sensitivity.py copper 808 2 /Users/noahs/Developer/mass-spinner/output/isomer-controls-20261201/copper-s808-e2",
+      "result": "COMPLETED_CONDITIONAL",
+      "path": "/Users/noahs/Developer/mass-spinner/output/isomer-controls-20261201/copper-s808-e2/result.json",
+      "sha256": "d3c8ac9f782c36be6688effd2006dc15da3fcceb3ebe81c486f80b534fcb5d4a",
+      "log": "/Users/noahs/Developer/mass-spinner/output/isomer-electron-verification-20261201/isomer-copper-s808-e2.log",
+      "logSHA256": "f131585aa53fa2586f1cafb90c55eef95e4fb558db23c2f8c062960986453841"
+    },
+    {
+      "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /Users/noahs/Developer/salamander-env/envs/moose/bin/python scientific/reactor-engineering/tritium_beta_transport.py copper /Users/noahs/Developer/mass-spinner/output/tritium-beta-copper-v3-20261201",
+      "result": "CONDITIONAL_NUMERICAL_PASS",
+      "path": "/Users/noahs/Developer/mass-spinner/output/tritium-beta-copper-v3-20261201/result.json",
+      "sha256": "3fb479550dfe8257bbe0c6966e3471cab78b3154ada3671fd05d066acc944d90",
+      "log": "/Users/noahs/Developer/mass-spinner/output/isomer-electron-verification-20261201/beta-copper-v3.log",
+      "logSHA256": "4d8d1f5d1bdd8a14a963150a0d1a456d2888a414c846923f75cfe00ffa62ae33"
+    },
+    {
+      "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /Users/noahs/Developer/salamander-env/envs/moose/bin/python scientific/reactor-engineering/isomer_sensitivity.py stainless316 707 1 /Users/noahs/Developer/mass-spinner/output/isomer-controls-20261201/stainless316-s707-e1",
+      "result": "COMPLETED_CONDITIONAL",
+      "path": "/Users/noahs/Developer/mass-spinner/output/isomer-controls-20261201/stainless316-s707-e1/result.json",
+      "sha256": "ea15ed85e98c7da92024cfd88df4f5039d0983936a3649fd4101edd1264450ae",
+      "log": "/Users/noahs/Developer/mass-spinner/output/isomer-electron-verification-20261201/isomer-stainless316-s707-e1.log",
+      "logSHA256": "eed82b9502565e60831fc88c787a5852ef3f1fdd1194e0ecf87768a6067f3662"
+    },
+    {
+      "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /Users/noahs/Developer/salamander-env/envs/moose/bin/python scientific/reactor-engineering/isomer_sensitivity.py stainless316 707 2 /Users/noahs/Developer/mass-spinner/output/isomer-controls-20261201/stainless316-s707-e2",
+      "result": "COMPLETED_CONDITIONAL",
+      "path": "/Users/noahs/Developer/mass-spinner/output/isomer-controls-20261201/stainless316-s707-e2/result.json",
+      "sha256": "ca8e29fda9539a26fef7456cf217e878d378b1eccece0c19d03063839b1068fb",
+      "log": "/Users/noahs/Developer/mass-spinner/output/isomer-electron-verification-20261201/isomer-stainless316-s707-e2.log",
+      "logSHA256": "77ba7862c000cfc3991c9c2c0eeabbd17f31afb8664a7587fb47b8314d0a9e44"
+    },
+    {
+      "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /Users/noahs/Developer/salamander-env/envs/moose/bin/python scientific/reactor-engineering/isomer_sensitivity.py stainless316 808 1 /Users/noahs/Developer/mass-spinner/output/isomer-controls-20261201/stainless316-s808-e1",
+      "result": "COMPLETED_CONDITIONAL",
+      "path": "/Users/noahs/Developer/mass-spinner/output/isomer-controls-20261201/stainless316-s808-e1/result.json",
+      "sha256": "2aab665b5aa5dae01b9409b3575c1b3385a9287d57177a4180e19d038aa1c39c",
+      "log": "/Users/noahs/Developer/mass-spinner/output/isomer-electron-verification-20261201/isomer-stainless316-s808-e1.log",
+      "logSHA256": "01ad843be86d6b3d13d62ed844f1437d0dcc497cff5f313a1deb9a4d117ca949"
+    },
+    {
+      "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /Users/noahs/Developer/salamander-env/envs/moose/bin/python scientific/reactor-engineering/isomer_sensitivity.py stainless316 808 2 /Users/noahs/Developer/mass-spinner/output/isomer-controls-20261201/stainless316-s808-e2",
+      "result": "COMPLETED_CONDITIONAL",
+      "path": "/Users/noahs/Developer/mass-spinner/output/isomer-controls-20261201/stainless316-s808-e2/result.json",
+      "sha256": "e8635e88eb3746756605fb48c06ea77ef540873ee3145f4582330da154906aa3",
+      "log": "/Users/noahs/Developer/mass-spinner/output/isomer-electron-verification-20261201/isomer-stainless316-s808-e2.log",
+      "logSHA256": "a13bf0f70f22ffb3237a3d475f4ec88cdd6e3b93e711ca547754968ad4bcfae1"
+    },
+    {
+      "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /Users/noahs/Developer/salamander-env/envs/moose/bin/python scientific/reactor-engineering/tritium_beta_transport.py stainless316 /Users/noahs/Developer/mass-spinner/output/tritium-beta-stainless316-v3-20261201",
+      "result": "CONDITIONAL_NUMERICAL_PASS",
+      "path": "/Users/noahs/Developer/mass-spinner/output/tritium-beta-stainless316-v3-20261201/result.json",
+      "sha256": "075fece8e379f944df13ca16b21a88e514d276aca35b47fa18f38c17ce3f2bd5",
+      "log": "/Users/noahs/Developer/mass-spinner/output/isomer-electron-verification-20261201/beta-steel-v3.log",
+      "logSHA256": "354a641e595f2cb3181d8f5ed6d40a8dc9aceabb3235839090835d07d16e52b8"
+    }
+  ],
+  "retainedIdentityChecks": {
+    "status": "PASS",
+    "identityChecks": 470,
+    "canonicalSourcePathsChecked": 12,
+    "scope": "Four neutron statepoints, eight compressed inventory levels, input/source identities, eight suppressed-channel records, and unchanged scientific results."
+  },
+  "identityCheckerScript": {
+    "path": "/Users/noahs/Developer/mass-spinner/output/isomer-electron-verification-20261201/verify_retained.py",
+    "sha256": "214ffecf9a7e88bc04e40b6a0ebf199f6196fa6c5ad12fadefbdd8f3886999b1"
+  }
 }

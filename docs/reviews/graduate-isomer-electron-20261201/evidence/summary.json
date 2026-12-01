@@ -79,6 +79,15 @@
           1.5657300893883038e-24
         ]
       ],
+      "suppressedChannels": {
+        "path": "copper-s707-e1-suppressed.json",
+        "sha256": "7fe134c81f0c7cbe409c0c4c30c3948379694d53112d2197ee1f9e4c83f9737d",
+        "classes": 1,
+        "statesPerClass": [
+          3003
+        ],
+        "regionCount": 64
+      },
       "controlledParents": 194,
       "controlledMetastableStates": 214
     },
@@ -158,6 +167,15 @@
           2.038520610679832e-24
         ]
       ],
+      "suppressedChannels": {
+        "path": "copper-s707-e2-suppressed.json",
+        "sha256": "7fe134c81f0c7cbe409c0c4c30c3948379694d53112d2197ee1f9e4c83f9737d",
+        "classes": 1,
+        "statesPerClass": [
+          3003
+        ],
+        "regionCount": 64
+      },
       "controlledParents": 194,
       "controlledMetastableStates": 214
     },
@@ -237,6 +255,15 @@
           1.5096906927219365e-24
         ]
       ],
+      "suppressedChannels": {
+        "path": "copper-s808-e1-suppressed.json",
+        "sha256": "7fe134c81f0c7cbe409c0c4c30c3948379694d53112d2197ee1f9e4c83f9737d",
+        "classes": 1,
+        "statesPerClass": [
+          3003
+        ],
+        "regionCount": 64
+      },
       "controlledParents": 194,
       "controlledMetastableStates": 214
     },
@@ -316,6 +343,15 @@
           1.8915436117482594e-24
         ]
       ],
+      "suppressedChannels": {
+        "path": "copper-s808-e2-suppressed.json",
+        "sha256": "7fe134c81f0c7cbe409c0c4c30c3948379694d53112d2197ee1f9e4c83f9737d",
+        "classes": 1,
+        "statesPerClass": [
+          3003
+        ],
+        "regionCount": 64
+      },
       "controlledParents": 194,
       "controlledMetastableStates": 214
     },
@@ -395,6 +431,15 @@
           136.66634679912383
         ]
       ],
+      "suppressedChannels": {
+        "path": "stainless316-s707-e1-suppressed.json",
+        "sha256": "59522ce601fb14ffe5a1c235af5a6f0273b86461ce1ddf2d0032cf3f60f3b6ea",
+        "classes": 1,
+        "statesPerClass": [
+          3002
+        ],
+        "regionCount": 64
+      },
       "controlledParents": 194,
       "controlledMetastableStates": 214
     },
@@ -474,6 +519,15 @@
           136.66634679912588
         ]
       ],
+      "suppressedChannels": {
+        "path": "stainless316-s707-e2-suppressed.json",
+        "sha256": "59522ce601fb14ffe5a1c235af5a6f0273b86461ce1ddf2d0032cf3f60f3b6ea",
+        "classes": 1,
+        "statesPerClass": [
+          3002
+        ],
+        "regionCount": 64
+      },
       "controlledParents": 194,
       "controlledMetastableStates": 214
     },
@@ -553,6 +607,15 @@
           136.92625740170539
         ]
       ],
+      "suppressedChannels": {
+        "path": "stainless316-s808-e1-suppressed.json",
+        "sha256": "59522ce601fb14ffe5a1c235af5a6f0273b86461ce1ddf2d0032cf3f60f3b6ea",
+        "classes": 1,
+        "statesPerClass": [
+          3002
+        ],
+        "regionCount": 64
+      },
       "controlledParents": 194,
       "controlledMetastableStates": 214
     },
@@ -632,6 +695,15 @@
           136.92625740170755
         ]
       ],
+      "suppressedChannels": {
+        "path": "stainless316-s808-e2-suppressed.json",
+        "sha256": "59522ce601fb14ffe5a1c235af5a6f0273b86461ce1ddf2d0032cf3f60f3b6ea",
+        "classes": 1,
+        "statesPerClass": [
+          3002
+        ],
+        "regionCount": 64
+      },
       "controlledParents": 194,
       "controlledMetastableStates": 214
     }
@@ -2017,17 +2089,19 @@
     }
   ],
   "inputSHA256": {
-    "/Users/noahs/Developer/mass-spinner/output/isomer-controls-20261201/copper-s707-e1/result.json": "0a8cca93b4a482cc994c2f01c14975515bdef8002a733465f9bfe1f8efaf66df",
-    "/Users/noahs/Developer/mass-spinner/output/isomer-controls-20261201/copper-s707-e2/result.json": "905d7cdb6f82f243db36cf55092b0c41d3acd6978688e9f4d1b2d9bfbb4092f2",
-    "/Users/noahs/Developer/mass-spinner/output/isomer-controls-20261201/copper-s808-e1/result.json": "094879ee80156ceea79068a305c76f05832fc5ac32d7ca4cabfa759ef9029c59",
-    "/Users/noahs/Developer/mass-spinner/output/isomer-controls-20261201/copper-s808-e2/result.json": "d3c8ac9f782c36be6688effd2006dc15da3fcceb3ebe81c486f80b534fcb5d4a",
-    "/Users/noahs/Developer/mass-spinner/output/tritium-beta-copper-v3-20261201/result.json": "3fb479550dfe8257bbe0c6966e3471cab78b3154ada3671fd05d066acc944d90",
-    "/Users/noahs/Developer/mass-spinner/output/isomer-controls-20261201/stainless316-s707-e1/result.json": "ea15ed85e98c7da92024cfd88df4f5039d0983936a3649fd4101edd1264450ae",
-    "/Users/noahs/Developer/mass-spinner/output/isomer-controls-20261201/stainless316-s707-e2/result.json": "ca8e29fda9539a26fef7456cf217e878d378b1eccece0c19d03063839b1068fb",
-    "/Users/noahs/Developer/mass-spinner/output/isomer-controls-20261201/stainless316-s808-e1/result.json": "2aab665b5aa5dae01b9409b3575c1b3385a9287d57177a4180e19d038aa1c39c",
-    "/Users/noahs/Developer/mass-spinner/output/isomer-controls-20261201/stainless316-s808-e2/result.json": "e8635e88eb3746756605fb48c06ea77ef540873ee3145f4582330da154906aa3",
-    "/Users/noahs/Developer/mass-spinner/output/tritium-beta-stainless316-v3-20261201/result.json": "075fece8e379f944df13ca16b21a88e514d276aca35b47fa18f38c17ce3f2bd5",
-    "/Users/noahs/Developer/mass-spinner/docs/reviews/graduate-current-inventory-20261130/evidence/summary.json": "b919b3b71bb1cde010e3beb943527159229991de07a7bd888b273b76342e9205"
+    "/Users/noahs/Developer/mass-spinner/output/isomer-source-snapshot-90ce8cfd/output/isomer-controls-20261201/copper-s707-e1/result.json": "0a8cca93b4a482cc994c2f01c14975515bdef8002a733465f9bfe1f8efaf66df",
+    "/Users/noahs/Developer/mass-spinner/output/isomer-source-snapshot-90ce8cfd/output/isomer-controls-20261201/copper-s707-e2/result.json": "905d7cdb6f82f243db36cf55092b0c41d3acd6978688e9f4d1b2d9bfbb4092f2",
+    "/Users/noahs/Developer/mass-spinner/output/isomer-source-snapshot-90ce8cfd/output/isomer-controls-20261201/copper-s808-e1/result.json": "094879ee80156ceea79068a305c76f05832fc5ac32d7ca4cabfa759ef9029c59",
+    "/Users/noahs/Developer/mass-spinner/output/isomer-source-snapshot-90ce8cfd/output/isomer-controls-20261201/copper-s808-e2/result.json": "d3c8ac9f782c36be6688effd2006dc15da3fcceb3ebe81c486f80b534fcb5d4a",
+    "/Users/noahs/Developer/mass-spinner/output/isomer-source-snapshot-90ce8cfd/output/tritium-beta-copper-v3-20261201/result.json": "3fb479550dfe8257bbe0c6966e3471cab78b3154ada3671fd05d066acc944d90",
+    "/Users/noahs/Developer/mass-spinner/output/isomer-source-snapshot-90ce8cfd/output/isomer-controls-20261201/stainless316-s707-e1/result.json": "ea15ed85e98c7da92024cfd88df4f5039d0983936a3649fd4101edd1264450ae",
+    "/Users/noahs/Developer/mass-spinner/output/isomer-source-snapshot-90ce8cfd/output/isomer-controls-20261201/stainless316-s707-e2/result.json": "ca8e29fda9539a26fef7456cf217e878d378b1eccece0c19d03063839b1068fb",
+    "/Users/noahs/Developer/mass-spinner/output/isomer-source-snapshot-90ce8cfd/output/isomer-controls-20261201/stainless316-s808-e1/result.json": "2aab665b5aa5dae01b9409b3575c1b3385a9287d57177a4180e19d038aa1c39c",
+    "/Users/noahs/Developer/mass-spinner/output/isomer-source-snapshot-90ce8cfd/output/isomer-controls-20261201/stainless316-s808-e2/result.json": "e8635e88eb3746756605fb48c06ea77ef540873ee3145f4582330da154906aa3",
+    "/Users/noahs/Developer/mass-spinner/output/isomer-source-snapshot-90ce8cfd/output/tritium-beta-stainless316-v3-20261201/result.json": "075fece8e379f944df13ca16b21a88e514d276aca35b47fa18f38c17ce3f2bd5",
+    "/Users/noahs/Developer/mass-spinner/output/isomer-source-snapshot-90ce8cfd/docs/reviews/graduate-current-inventory-20261130/evidence/summary.json": "b919b3b71bb1cde010e3beb943527159229991de07a7bd888b273b76342e9205"
   },
-  "auditorSHA256": "1bd97e832a89a3b0eb57b6f7592a558a7d953df27f6001f5baff5c515f625cef"
+  "auditorSHA256": "c6d3c136487b5024446e9ea51f79cd04a13c8753bcd419bb7e2ca07e29d97147",
+  "sourceSnapshotRoot": "/Users/noahs/Developer/mass-spinner/output/isomer-source-snapshot-90ce8cfd",
+  "originalSourceRoot": "/Users/noahs/Developer/mass-spinner"
 }
