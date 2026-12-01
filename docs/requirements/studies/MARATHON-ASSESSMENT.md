@@ -47,6 +47,21 @@ Do not classify the supplied rate as a measurement or a fitted operating point.
 5. Explain what a missing root within a declared temperature interval establishes, and what it does not establish.
 6. Propose a separate end-flux measurement and a genuinely reserved operating condition before fitting.
 
+## New target-bound task
+
+Use a passive linear thermal system with positive heat capacities.
+For this unseen exercise, assume maximum added power divided by cell heat capacity is 0.8 K/s.
+The source runs at unit scale for 12 s and then stops.
+The maximum primary copper peak is 440 K; the minimum primary steel peak is 451 K.
+Each retained primary numerical difference is 0.2 K.
+
+1. Derive a uniform upper comparison for the added temperature.
+2. Calculate the numerically expanded copper upper and steel lower values. Test whether they remain separate.
+3. Explain why these numerical differences are not proved continuum-error bars.
+4. Explain why this comparison cannot establish delayed heat, component survival, or a physical uncertainty distribution.
+5. An original reaction total and its final-state production sum differ by 0.26%. Independent integration agrees to 1e-8 relative. Explain what has and has not been diagnosed.
+6. The old and current steel definitions match, but beam area and geometry differ. State what must be checked before inventory transfer.
+
 ## Written design review
 
 Write one page with the proposed operating question, assumptions, relevant evidence, and conclusion.
@@ -68,7 +83,15 @@ For the target, derive Re=4 mdot/(pi D mu).
 Do not replace excluded transitional flow with an unqualified extrapolation.
 Use each case's last full-history numerical difference when comparing ranges.
 Separate an assumed sensitivity envelope from measured probability or component survival.
-The changed thermal operator requires a new nuclear response calculation before transferring its bound.
+The changed thermal operator requires a new response or a separately justified comparison bound.
+It does not permit direct reuse of the old coarse response.
+
+For the target-bound task, the increment bound is 0.8 times 12 = 9.6 K.
+The expanded copper upper value is 449.8 K; the steel lower value is 450.8 K.
+These assumed ranges remain separate by 1 K.
+This conclusion applies to the declared model and input range, not actual target survival.
+The independent integration check supports a source-data conflict, not a corrected nuclear evaluation.
+Matching composition alone does not establish matching spectra or inventories.
 
 For the new stationary case, the required edge ratio is about 0.806.
 The optimistic charge ceiling is about 5.98768e-7, or 0.0000598768%.
