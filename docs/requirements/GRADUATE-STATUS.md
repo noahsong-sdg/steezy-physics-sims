@@ -10,6 +10,15 @@ The table therefore keeps each common requirement open, including requirements w
 
 ## Current study priority
 
+The [strict target follow-up](../reviews/graduate-strict-target-20261130/README.md) completes all 18 admitted input cases and all 36 levels.
+The worst full-history difference is 0.0298513 K, below the unchanged 0.05 K criterion.
+All energy checks pass; the eight coolant-domain exclusions remain unchanged.
+The passive-model prompt bound leaves the declared backing ranges separate.
+These results do not establish physical operating limits.
+The new film density/capacity consistency check and the [original activation-data audit](../reviews/graduate-activation-data-20261130/README.md) identify physical priorities before more numerical refinement.
+Two original tungsten production sums fail closure; old activation spectra do not match the current beam and geometry.
+Current inventories for both backings, complete delayed heat, consistent film properties, and physical validation remain open.
+
 The [stationary charge/power study](../reviews/graduate-stationary-compatibility-20261130/README.md) checks compatibility before further discharge coupling.
 Its 540 rows pass numerical checks; 48 of 180 input combinations have bracketed stationary roots in the declared interval.
 All bracketed charge ceilings are below the former 1% assumption.

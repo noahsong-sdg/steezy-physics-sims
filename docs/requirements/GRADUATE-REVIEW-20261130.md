@@ -29,12 +29,12 @@ Neither conclusion supplies a complete device model.
 | G-02: derivation | Source, wall loss, electron energy, mechanical work, and extraction balances exist; no complete common-inventory discharge. | Charged and prompt nuclear accounts exist; feedback, physical support, and delayed coverage remain incomplete. |
 | G-03: regime | Negative distribution, surface phase, and extreme-slip failures are visible; valid operating regime remains unestablished. | Coolant exclusions remain; stopping, film, material, support, and cold-source applicability remain open. |
 | G-04: method | Rust quadrature/root and neutral finite volumes are documented; coupling is intentionally absent. | Thermal finite volumes and deposition methods are documented; source localization and boundary uncertainty remain. |
-| G-05: verification | 540 new rows and 144 independent/refinement comparisons pass; earlier applicable failures remain. | Fresh audit verifies 18 cases and 36 levels; 2 K input-sweep screen does not close the 0.05 K final criterion. |
+| G-05: verification | 540 new rows and 144 independent/refinement comparisons pass; earlier applicable failures remain. | The strict follow-up verifies all 18 cases and 36 levels below 0.05 K; worst difference 0.0298513 K. This is joint refinement, not proof of continuum error or independent error separation. |
 | G-06: independent comparison | Fresh public replay retains zero all-point optical matches; no new held-out condition. | Published shielding discrepancy and deep-detector precision remain unresolved. |
 | G-07: uncertainty | Numerical differences and assumed rate/conductivity/edge scenarios are separate; no probability or full model-error bound. | Source-bin overcount, numerical changes, and property scenarios are separate; no certified physical uncertainty interval. |
 | G-08: identifiability | Particle balance couples temperature and end loss; ceiling couples power and charge. Measurements must distinguish them. | Contact, conductivity, and flow must be constrained separately; numerical separation of ranges is not physical identification. |
 | G-09: reproduction | Native source/output hashes, missing branches, rejected assumptions, and independent audit exist. | Fresh audit rechecks retained source/raw identities; stronger complete photon-data provenance remains open. |
-| G-10: learning | Tutorial 4 links derivation, prediction, numerical test, source caveat, and failed physical interpretation. | Tutorial 7 links combined heating, uncertainty budgets, and unsupported failure claims. |
+| G-10: learning | Tutorial 4 links derivation, prediction, numerical test, source caveat, and failed physical interpretation. | Tutorial 7 links heating, thermal scales, film consistency, original activation-data conflicts, maximum-principle bounds, and assessment tasks. |
 | G-11: learner performance | Not assessed. A generated answer key cannot establish mastery. | Not assessed. Retain an actual unseen calculation and design review. |
 | G-12: human review | Not assessed. No independent named physics reviewer. | Not assessed. No independent named engineering reviewer. |
 
@@ -58,15 +58,19 @@ Neither conclusion supplies a complete device model.
 | --- | --- | --- |
 | S-02.01 | Fresh combined-heating audit matches parent beam/source identities. | Validate source shape/direction and physical delivery. |
 | S-02.02 | Primary heat and conditional prompt increment remain separate. | Resolve neutral energy and full delayed accounts before broader heat claims. |
-| S-02.03 | Baseline backing numerical checks remain retained. | Apply the final 0.05 K criterion to any input-sweep case used for final acceptance. |
+| S-02.03 | All 18 strict input-sweep cases meet 0.05 K; eight excluded flows stay excluded. | Independent error separation, broader input and regime applicability, and physical acceptance remain separate. |
 | S-02.04 | 36 added-response levels pass 0.005 K; all raw identities rechecked. | Deposition localization, structural resolution, and source feedback. |
 | S-02.05 | Existing negative steel sampling/benchmark evidence retained. | Close precision and source coverage before interpreting benchmark agreement. |
-| S-02.06 | Scenario properties, contact, flow, and support are explicit. | Applicable measurements or public component validation for these inputs. |
+| S-02.06 | Properties are explicit; a new density/capacity check identifies an unestablished joint film material definition. | Consistent film composition, density, capacity, conductivity, stopping, and transport; applicable component evidence. |
 | S-02.07 | Existing heat-transfer and pressure-drop relations; eight flow exclusions rechecked. | Actual channel geometry, pressure-dependent boiling, and pump boundary. |
 | S-02.08 | Cold fixed-source, linear-property scope remains explicit. | Bound temperature/composition/deformation feedback against the decision budget. |
 | S-02.09 | Prescribed support models exist. | Physical load path, contact compliance, and converged stress observable; no singular corner maximum as a survival test. |
-| S-02.10 | Existing delayed-activation work is not promoted to complete coverage. | State-resolved production completeness and omitted-decay heat bound. |
+| S-02.10 | Five original tungsten production channels pass independent integration; two original production sums fail 0.1%. Old/current material compositions match, but sources and geometry differ. | Resolve production-data conflicts; obtain current source/geometry inventories for both backings; complete production paths and omitted-decay heat bound. |
 | S-02.11 | Constitutive model limits remain explicit. | Applicable fatigue, creep, fracture, and irradiation evidence before a life claim. |
+
+The [strict target report](../reviews/graduate-strict-target-20261130/README.md) records the new numerical and conditional prompt comparisons.
+The [activation report](../reviews/graduate-activation-data-20261130/README.md) records original data conflicts and transfer limits.
+The new numerical pass does not close the film material definition or the other physical requirements.
 
 The separate S-03 SiC study remains outside this separator/target review.
 Its finite-size, preparation, estimator, independent inference, and human-review requirements remain open.

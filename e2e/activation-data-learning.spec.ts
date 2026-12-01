@@ -3,6 +3,8 @@ import {test,expect} from '@playwright/test';
 test('activation exercise keeps the data conflict and transfer limits visible',async({page})=>{
  await page.goto('/tutorial-07.html#activation-data-closure');
  await expect(page.getByRole('heading',{name:'Check the activation data before shutdown heat',exact:true})).toBeVisible();
+ const rate=page.locator('.equation-static').filter({has:page.locator('annotation').filter({hasText:'r_j ='})});
+ await expect(rate.locator('.katex')).toBeVisible();
  const answer=page.locator('details').filter({has:page.getByText('Check the activation data answer',{exact:true})});
  await expect(answer).not.toHaveAttribute('open');
  await answer.locator('summary').click();

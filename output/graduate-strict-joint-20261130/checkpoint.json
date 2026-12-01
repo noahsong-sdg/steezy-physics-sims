@@ -1,0 +1,7 @@
+{
+  "status": "STOPPED_AT_LEVEL_CHECKPOINT",
+  "processId": 20722,
+  "campaignSHA256": "98d3836b7b94a956cde26285c4926499fc0d1c399ee4b882b731586b3d078b6f",
+  "completedLevels": 4,
+  "reason": "Continue unchanged cases in four independent workers."
+}

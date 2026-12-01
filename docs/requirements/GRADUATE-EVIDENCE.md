@@ -13,6 +13,12 @@ The [30 November review](GRADUATE-REVIEW-20261130.md) checks each separator and 
 It records the stationary charge/power incompatibility, fresh target audit, public replay, and remaining learner/human-review requirements.
 This supplements the historical inventory below; it does not establish complete acceptance.
 
+The [strict target follow-up](../reviews/graduate-strict-target-20261130/README.md) now completes the unchanged 0.05 K input-sweep criterion for all 18 admitted cases.
+It preserves eight exclusions and adds an independently reconstructed passive-model prompt bound.
+The [activation source audit](../reviews/graduate-activation-data-20261130/README.md) separates original data conflicts from integration error and current-source applicability.
+The film density/capacity diagnostic identifies another joint material-definition limit.
+These additions do not establish complete physical or graduate acceptance.
+
 ## Common requirements
 
 Each row applies separately to each of the three studies.
