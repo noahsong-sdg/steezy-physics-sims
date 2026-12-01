@@ -15,7 +15,7 @@ test('library previews lead to a machine and supporting studies stay separate',a
  await page.getByRole('link',{name:'Supporting studies and research',exact:true}).click();
  await expect(page.locator('h1')).toHaveText('Supporting studies and research');
  await expect(page.getByRole('link',{name:'Single-particle mass filter',exact:true})).toBeVisible();
- await page.goto('/learn.html#project-practice');await expect(page).toHaveURL(/\/studies.html#project-practice$/);
+ await page.goto('/learn.html#project-practice');await expect(page).toHaveURL(/\/studies(?:\.html)?#project-practice$/);
  await expect(page.locator('[data-model-case]')).toBeVisible();
  await page.goto('/learn.html');await page.getByRole('link',{name:'Open Antares',exact:true}).click();
  await expect(page).toHaveURL(/\/antares(?:\.html)?$/);expect(errors).toEqual([]);
