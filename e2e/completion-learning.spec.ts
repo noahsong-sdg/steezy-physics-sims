@@ -34,3 +34,15 @@ test('matched nuclear response explains superposition and source limits',async({
  await expect(answer).toContainText('It is not a physical power account or a proved statistical confidence interval.');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
 });
+
+
+test('current activation lesson separates flux, reaction precision, and deposited heat',async({page})=>{
+ await page.goto('/tutorial-07.html#current-activation-spectra');
+ await expect(page.getByRole('heading',{name:'Connect the current neutron spectrum to delayed heat',exact:true})).toBeVisible();
+ const answer=page.locator('details').filter({has:page.getByText('Check the current-spectrum answer',{exact:true})});
+ await expect(answer).not.toHaveAttribute('open');
+ await answer.locator('summary').click();
+ await expect(answer).toContainText('A precise sum over energy does not guarantee a precise reaction-weighted integral.');
+ await expect(page.getByText('The deposited mean energy is not automatically the emitted decay energy.',{exact:true})).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+});
