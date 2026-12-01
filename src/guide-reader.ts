@@ -22,6 +22,21 @@ export function setupGuideReader(win:Pick<Window,'document'|'parent'|'opener'|'l
  }
  setupEquationPlots(doc);
  setupPlantGuide(doc);
+ const deepToggle=doc.querySelector<HTMLButtonElement>('[data-deep-dive-toggle]');
+ if(deepToggle){
+  const setCoreOnly=(coreOnly:boolean)=>{
+   deepToggle.setAttribute('aria-pressed',String(coreOnly));
+   deepToggle.textContent=coreOnly?'Show graduate deep dives':'Core tutorial only';
+   for(const item of doc.querySelectorAll<HTMLElement>('[data-deep-dive-toc]'))item.classList.toggle('is-muted',coreOnly);
+   for(const heading of doc.querySelectorAll<HTMLElement>('main h2[data-deep-dive="true"]')){
+    const label=doc.querySelector<HTMLElement>(`[data-deep-dive-label="${heading.id}"]`);
+    if(label)label.hidden=coreOnly;
+    heading.hidden=coreOnly;
+    for(let node=heading.nextElementSibling as HTMLElement|null;node&&node.tagName!=='H2'&&!node.hasAttribute('data-deep-dive-label')&&node.id!=='practice';node=node.nextElementSibling as HTMLElement|null)node.hidden=coreOnly;
+   }
+  };
+  deepToggle.addEventListener('click',()=>setCoreOnly(deepToggle.getAttribute('aria-pressed')!=='true'));
+ }
  const projectPractice=doc.getElementById('project-practice');if(projectPractice)mountProjectPractice(projectPractice);
  for(const figure of doc.querySelectorAll<HTMLElement>('[data-view-example]'))setupViewsDiagram(figure);
  const origin=win.location.origin,status=doc.getElementById('reader-status'),browser=doc.defaultView!;

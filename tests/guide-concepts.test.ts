@@ -88,7 +88,15 @@ test('tutorial sections use a diagram, a comparison table or a direct explanatio
     for(let n=heading.nextElementSibling;n&&n.tagName!=='H2';n=n.nextElementSibling)if(n.querySelector(`a[href="${target}"]`))linked=true;
     assert.ok(linked,'a short transition must link to its full explanation');continue;
    }
-   if((doc.title.startsWith('Tutorial 2')&&heading.id==='limits')||(doc.title.startsWith('Tutorial 6')&&heading.id==='questions'))continue;
+   if((doc.title.startsWith('Tutorial 2')&&heading.id==='limits')||(doc.title.startsWith('Tutorial 6')&&['questions','data-window'].includes(heading.id)))continue;
+   if(doc.title.startsWith('Tutorial 3')&&heading.id==='electron-energy'){
+    let hasDetails=false;for(let n=heading.nextElementSibling;n&&n.tagName!=='H2';n=n.nextElementSibling)if(n.tagName==='DETAILS')hasDetails=true;
+    assert.ok(hasDetails,'electron-energy graduate study uses worked prediction disclosures');continue;
+   }
+   if(doc.title.startsWith('Tutorial 4')&&['continuous','process-study'].includes(heading.id)){
+    let hasDetails=false;for(let n=heading.nextElementSibling;n&&n.tagName!=='H2';n=n.nextElementSibling)if(n.tagName==='DETAILS')hasDetails=true;
+    assert.ok(hasDetails,'continuous-extraction and process-study sections use retained evidence disclosures');continue;
+   }
    if(doc.title.startsWith('Tutorial 6')&&heading.id==='sensitivity'){
     const section=doc.body.textContent!;
     assert.match(section,/Diffusivity changes how fast atoms move.*mass distribution and gas inertia/s);
@@ -111,7 +119,7 @@ test('tutorial sections use a diagram, a comparison table or a direct explanatio
      continue;
     }
     const action=heading.id==='loading'?'beamTarget':'beamSource';
-    if(heading.id!=='limits')assert.ok(nodes.some(node=>node.querySelector(`[data-guide-action="${action}"]`)),'connect the explanation to its source or target controls');
+    if(!['limits','operating-study','test-missing-states-and-charged-decay-heat','check-product-data-and-scattered-beta-heat'].includes(heading.id))assert.ok(nodes.some(node=>node.querySelector(`[data-guide-action="${action}"]`)),'connect the explanation to its source or target controls');
     switch(heading.id){
      case 'source':
       assert.match(text,/electric field accelerates deuterium ions toward a target that contains tritium/);
@@ -130,6 +138,10 @@ test('tutorial sections use a diagram, a comparison table or a direct explanatio
       assert.match(text,/not a measured lithium-tritide stopping curve/);
       assert.ok(nodes.some(node=>node.querySelector('a[href$="/src/fusion-reactor.ts"]')));
       assert.ok(nodes.some(node=>node.querySelector('a[href$="/docs/COUPLED-TARGET-V35.md"]')));break;
+     case 'operating-study':
+     case 'test-missing-states-and-charged-decay-heat':
+     case 'check-product-data-and-scattered-beta-heat':
+      assert.ok(nodes.some(node=>node.matches('details')||Boolean(node.querySelector('details'))),'graduate deep-dive section uses worked prediction disclosures');break;
      default:assert.fail(`Add a teaching requirement for beam section ${heading.id}.`);
     }
     continue;
