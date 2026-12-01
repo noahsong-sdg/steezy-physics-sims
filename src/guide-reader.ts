@@ -15,7 +15,7 @@ export function setupGuideReader(win:Pick<Window,'document'|'parent'|'opener'|'l
   if(header){
    header.classList.add('study-header');
    const brand=doc.createElement('a'),navigation=doc.createElement('nav'),reading=doc.createElement('a');
-   brand.href='/';brand.textContent='physics menagerie';navigation.setAttribute('aria-label','Select a machine');
+   brand.href='/';brand.textContent='atom planetarium';navigation.setAttribute('aria-label','Select a machine');
    reading.href='/learn.html';reading.textContent='Docs & tutorials';header.replaceChildren(brand,navigation,reading);
    mountMachineNavigation(navigation,'');
    const style=doc.createElement('link');style.rel='stylesheet';style.href='/machine-navigation.css';doc.head.append(style);
