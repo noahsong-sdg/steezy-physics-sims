@@ -3,7 +3,7 @@ import {test,expect} from '@playwright/test';
 test('recorded engineering scenarios stay distinct from live controls',async({page})=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  await page.goto('/?level=2');
- await page.getByRole('button',{name:'Reactor',exact:true}).click();
+ await page.getByRole('combobox',{name:'Select a machine',exact:true}).selectOption('source');
  await page.getByRole('button',{name:'Target',exact:true}).click();
  await page.locator('.target-references > summary').click();
  const panel=page.locator('#target-engineering-reference');

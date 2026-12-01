@@ -26,5 +26,5 @@ export function equationMarkup(text,id){
 /** Render an explanatory equation without promising an interactive plot. */
 /** @param {string} text */
 export function staticEquationMarkup(text){
- return `<div class="equation-static" tabindex="0" role="region" aria-label="Explanatory equation">${renderMath(text)}</div>`;
+ return `<div class="equation-static" tabindex="0" role="group" aria-label="Explanatory equation">${renderMath(text)}</div>`;
 }
