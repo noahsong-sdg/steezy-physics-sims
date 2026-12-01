@@ -843,3 +843,55 @@ A valid bound can answer a decision question without a more detailed response so
 It cannot supply missing physical inputs or establish survival.
 
 </details>
+
+<a id="film-capacity-investigation"></a>
+## Test the film capacity before selecting a backing
+
+The declared film column and thickness imply about 16.66 kg/m³ for pure uniform Li7T.
+They do not establish the heat capacity of a deposited film or its host material.
+The retained capacity of 2000000 J/(m³ K) therefore needs an independent physical definition.
+
+The [NIST-JANAF crystalline LiH table](https://janaf.nist.gov/tables/H-014.html) gives molar heat capacity 28.083 J/(mol K) at 300 K.
+At 500 K, it gives 40.735 J/(mol K).
+At the retained formula density, these values imply approximately 46600 and 67600 J/(m³ K).
+LiH is a comparison material. These values are not measured LiT film properties.
+Isotope effects, porosity, host material, and the deposited film structure still require evidence.
+Do not replace the stopping or nuclear composition with LiH.
+
+The new study tests film capacities of 50000 and 100000 J/(m³ K).
+It keeps source histories, film column, thickness, conductivity, and contact fixed.
+The approximate primary peaks remain 398.2 K for copper and 471.7 K for steel at the declared baseline inputs.
+The [retained refinement record](reviews/graduate-study-completion-20261130/README.md) separates peak values from full-history resolution checks.
+These two sensitivity values are not a measured uncertainty interval.
+
+Predict first: if the primary peaks barely change, can we reuse the old prompt-nuclear bound?
+The answer depends on the bound's derivation, not only on the observed primary peaks.
+
+```math-static
+\alpha=\max_i\frac{q_i}{C_i},\qquad
+\Delta T_i(t)\leq\alpha\int_0^t s(\tau)\,d\tau.
+```
+
+Ci is cell heat capacity; qi is the added source power at unit scale.
+Reducing film capacity by a factor F can increase alpha by as much as F.
+A safe comparison scales the old bound by max(1,F) while other capacities remain fixed.
+The old copper increment bound was 13.91 K.
+The 50000 and 100000 capacity hypotheses permit conservative bounds of about 556.4 and 278.2 K.
+The steel bounds similarly become about 577.7 and 288.9 K.
+These expanded comparisons no longer establish separate backing ranges.
+
+<details>
+<summary>Check the film-capacity investigation</summary>
+
+A larger upper bound does not prove greater actual heating.
+The primary response is weakly sensitive to film storage in these scenarios.
+The added nuclear bound instead depends on the maximum local source divided by local heat capacity.
+Its conservative allocation can be much less informative when the film capacity decreases.
+Resolve the nuclear source location and film properties before claiming a robust combined-heating material ranking.
+Delayed activation, coolant boiling, structural failure, and tritium retention remain separate requirements.
+
+</details>
+
+Complete the target task in the [independent study submission](requirements/studies/MARATHON-SUBMISSION.md).
+Keep predictions, calculations, revised interpretation, and reviewer feedback as separate records.
+No actual learner assessment or independent human review has yet occurred.
