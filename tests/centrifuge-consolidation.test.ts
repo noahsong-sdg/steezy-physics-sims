@@ -35,7 +35,7 @@ for(const mobile of [false,true])test(`one machine selector preserves scenes and
  assert.equal(f.ui.level,'2');assert.equal(f.contexts.at(-1).marathon,'centrifuge');
  assert.equal(f.machine.value,'centrifuge');assert.equal(f.node('level-title').textContent,'Marathon centrifuge');
  assert.equal(f.apparatus.closest<HTMLElement>('.world-context')!.hidden,true);
- assert.deepEqual([...f.machine.options].map(option=>option.value),['centrifuge','source','blanket','antares','laurelin','1','3','4']);
+ assert.deepEqual([...f.machine.options].map(option=>option.value),['centrifuge','source','antares','blanket','laurelin','1','3','4']);
  f.choose('3');const field=f.node('field') as HTMLInputElement;field.value='.17';
  f.choose('centrifuge');
  for(const scene of ['source','blanket']){
