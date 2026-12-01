@@ -411,7 +411,7 @@ export function setupFuelCentrifuge({document:doc=document,request=requestSimula
   if(plotsVisible()&&selector.value!=='composition')plotCursor?.setCursor(scanInput?c[scanInput]:transient&&['spin','heat','thermal','separation','momentum','inertia'].includes(selector.value)?elapsed:NaN);
   if(plotsDirty&&plotsVisible()||transient&&['composition','profile','cut','thermalProfile','gasEnergy','gasPressure'].includes(selector.value)&&elapsed!==lastProfileTime&&(!playing||Math.abs(elapsed-lastProfileTime)>=c.durationS/80))draw();
   acceptComparison();
-  setStatus(transient?`Closed vessel · ${diagnostic.thermal?'temperature changes':'thermal bath'}${(latest.result.transport?.maxCellExponent??0)>1?' · wall layer finer than radial grid':''}`:status.dataset.reference??status.textContent);
+  setStatus(transient?`Closed vessel · ${diagnostic.thermal?'temperature changes':'thermal bath'}${(latest.result.transport?.maxCellExponent??0)>1?' · wall layer finer than radial grid':''}${status.dataset.limits?' · '+status.dataset.limits:''}`:status.dataset.reference??status.textContent);
   const timeUnit=scale>=.001?`${fmt(scale*1000)} ms`:`${fmt(scale*1e6)} µs`;
   const timing=transient?`${fmt(elapsed)} s · 1 s screen = ${timeUnit}`:mode==='flow'?`Reference Q ${fmt(latest.result.pumping.gasLoadPaM3S)} Pa·m³/s · 1 s screen = ${timeUnit}`:'Final reference';
   const rotationScale=Math.min(scale,state.rotationSecondsPerScreenSecond);
@@ -471,6 +471,7 @@ export function setupFuelCentrifuge({document:doc=document,request=requestSimula
   if(r.config.durationS<r.mechanics.radialDiffusionTimeS)notes.push('spin time < a²/D');
   if(r.config.application==='pump'&&r.pumping.turnoverS!==null&&r.pumping.turnoverS<r.mechanics.radialDiffusionTimeS)notes.push('turnover < a²/D');
   if(r.mechanics.slipCIV>1)notes.push('slip exceeds CIV reference');
+  status.dataset.limits=notes.slice(1).join(' · ');
   status.textContent=notes.join(' · ');
   status.dataset.reference=status.textContent;
   const timeControl=r.transport?.timeControl;

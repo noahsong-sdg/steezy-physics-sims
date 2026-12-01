@@ -19,8 +19,8 @@ test('geometry changes keep the 3D vessel and plot guidance usable',async({page}
  }
  await page.getByRole('button',{name:'Close Controls',exact:true}).click();
  await page.locator('#fuel-motion-time').press('End');
- for(const mode of ['spin','transport']){
-  await page.locator('#fuel-motion-mode').selectOption(mode);
+ for(const checked of [false,true]){
+  await page.locator('#fuel-equilibrium-reference').setChecked(checked);
   await expect(page.locator('#fuel-motion-time')).toHaveValue('1');
  }
  await page.getByRole('button',{name:'Plots',exact:true}).click();

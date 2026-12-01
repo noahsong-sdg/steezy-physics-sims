@@ -18,7 +18,7 @@ test('each detailed calculation has one tutorial and keeps its physical limits',
  }
  const heat=sources.get('03')!;
  for(const phrase of ['When both populations have the same angular speed','Specified heat fractions','numerical loss and physical heat as separate terms',
-  'does not calculate full fluid momentum and energy transport','does not calculate ionization or separate electron and ion temperatures'])assert.ok(heat.includes(phrase),phrase);
+  'does not calculate full fluid momentum and energy transport','thermal controls do not calculate ionization or separate electron and ion temperatures'])assert.ok(heat.includes(phrase),phrase);
  const collection=sources.get('04')!;
  assert.match(collection,/empty cut has no defined purity/);assert.match(collection,/light recovery is undefined/);
  assert.match(collection,/plot probe does not move the 3D collection marker/);

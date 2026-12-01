@@ -55,14 +55,14 @@ test('original controls keep their units, ranges and unique integration mounts',
 test('switching all playgrounds changes the accessible title without recreating subtitle nodes',t=>{
  const nodes=new Map<string,any>([...html.matchAll(/\bid="([^"]+)"/g)].map(match=>[match[1],{
   value:'',checked:true,hidden:false,textContent:'',dataset:{},events:new Map(),
-  addEventListener(type:string,handler:()=>unknown){this.events.set(type,handler);},setAttribute(){},dispatchEvent(){},
+  addEventListener(type:string,handler:()=>unknown){this.events.set(type,handler);},setAttribute(){},dispatchEvent(){},after(){},focus(){},
  }]));
  const node=(id:string)=>{assert.ok(nodes.has(id),'handler requested absent DOM node: '+id);return nodes.get(id);};
  const buttons=['1','2','3','4'].map(level=>({dataset:{level},events:new Map(),
   addEventListener(type:string,handler:()=>unknown){this.events.set(type,handler);},setAttribute(){}}));
  const location={search:'?level=1',href:'https://example.com/?level=1'};
  const dom=new JSDOM('<nav></nav>');t.after(()=>dom.window.close());
- const document={querySelector:()=>dom.window.document.querySelector('nav'),body:{dataset:{}},getElementById:(id:string)=>nodes.get(id)??null,querySelectorAll:()=>buttons};
+ const document={createElement:dom.window.document.createElement.bind(dom.window.document),addEventListener:dom.window.document.addEventListener.bind(dom.window.document),removeEventListener:dom.window.document.removeEventListener.bind(dom.window.document),querySelector:()=>dom.window.document.querySelector('nav'),body:{dataset:{}},getElementById:(id:string)=>nodes.get(id)??null,querySelectorAll:()=>buttons};
  const globals={document,location,history:{replaceState(_a:unknown,_b:unknown,url:URL){location.href=url.href;}}};
  for(const [key,value]of Object.entries(globals)){
   const previous=Object.getOwnPropertyDescriptor(globalThis,key);

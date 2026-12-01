@@ -10,7 +10,7 @@ test('source iteration lesson connects numerical updates, block means and failur
  const dom=new JSDOM(understandingPage(source,'00649d4611b03bba8632f21b150ea1552f406708',numberedTutorials.find(p=>p.number==='07')!));
  t.after(()=>dom.window.close());const doc=dom.window.document;
  assert.equal(doc.querySelectorAll('.katex-error').length,0);
- assert.equal(doc.querySelectorAll('.equation-static math').length,2);
+ assert.equal(doc.querySelectorAll('.equation-static math').length,[...source.matchAll(/^```math-static$/gm)].length);
  assert.equal(doc.querySelectorAll('.equation-static button').length,0);
  const answer=[...doc.querySelectorAll('details')].find(d=>d.querySelector('summary')?.textContent==='Check the iteration answers')!;
  assert.equal(answer.open,false);

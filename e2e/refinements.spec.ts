@@ -70,14 +70,14 @@ test('scene and plot identify their coupled state and distinguish independent re
  const scene=page.locator('#fuel-scene-state'),plot=page.locator('#fuel-plot-state');
  await page.locator('#fuel-plots .live-plots svg').first().scrollIntoViewIfNeeded();await expect(plot).toBeInViewport();
  for(const mode of ['transport','spin']){
-  await page.locator('#fuel-motion-mode').selectOption(mode);await page.locator('#fuel-motion-time').press('End');
+  await page.locator('#fuel-motion-mode').evaluate((node,value)=>{(node as HTMLSelectElement).value=value;node.dispatchEvent(new Event('change',{bubbles:true}));},mode);await page.locator('#fuel-motion-time').press('End');
   await expect(scene).toHaveAttribute('data-calculation-state','accepted');await expect(plot).toHaveAttribute('data-calculation-state','accepted');
   await expect(scene).toHaveAttribute('data-model','Coupled run');await expect(plot).toHaveAttribute('data-model','Coupled run');
   await expect.poll(()=>scene.getAttribute('data-time-s')).toBe(await plot.getAttribute('data-time-s'));
  }
- await page.locator('#fuel-motion-mode').selectOption('equilibrium');await page.locator('#fuel-plot').selectOption('composition');
- await expect(scene).toHaveAttribute('data-model','Equilibrium reference');await expect(plot).toHaveAttribute('data-model','Equilibrium reference');
- await page.locator('#fuel-motion-mode').selectOption('flow');await expect(scene).toHaveAttribute('data-model','Flow reference');
+ await page.locator('#fuel-motion-mode').evaluate(node=>{(node as HTMLSelectElement).value='equilibrium';node.dispatchEvent(new Event('change',{bubbles:true}));});await page.locator('#fuel-plot').selectOption('composition');
+ await expect(scene).toHaveAttribute('data-model','Coupled run');await expect(plot).toHaveAttribute('data-model','Coupled run');
+ await page.locator('#fuel-motion-mode').evaluate(node=>{(node as HTMLSelectElement).value='flow';node.dispatchEvent(new Event('change',{bubbles:true}));});await expect(scene).toHaveAttribute('data-model','Coupled run');
  await page.locator('#fuel-plot').selectOption('field');
  await expect(plot).toHaveAttribute('data-model','Separate reference calculation');await expect(plot).not.toHaveAttribute('data-time-s');
  await expect(page.locator('#fuel-plot optgroup')).toHaveCount(4);

@@ -11,7 +11,7 @@ test('extraction lesson separates prediction, derived rates, retained evidence a
  const dom=new JSDOM(understandingPage(source,'482624f9649ea7e60031fba3df0d725ebcb5865e',tutorial));t.after(()=>dom.window.close());
  const doc=dom.window.document;
  assert.equal(doc.querySelectorAll('.katex-error').length,0);
- assert.equal(doc.querySelectorAll('.equation-static math').length,2);
+ assert.equal(doc.querySelectorAll('.equation-static math').length,[...source.matchAll(/^```math-static$/gm)].length);
  assert.equal(doc.querySelectorAll('.equation-static button').length,0);
  assert.equal(doc.querySelectorAll('.equation math').length,[...source.matchAll(/^```math$/gm)].length);
  assert.doesNotMatch(source,/[\x00-\x08\x0b\x0c\x0e-\x1f]/);

@@ -95,6 +95,14 @@ test('tutorial sections use a diagram, a comparison table or a direct explanatio
     assert.ok(doc.querySelector('[data-guide-action="pin"]'));assert.ok(doc.querySelector('[data-guide-action="diffusion"]'));
     assert.equal(doc.querySelector('[data-concept-example="compare"]'),null,'the collision example cannot explain diffusivity');continue;
    }
+   if(['process-study','data-window','operating-study','test-missing-states-and-charged-decay-heat','check-product-data-and-scattered-beta-heat'].includes(heading.id)){
+    const nodes:Element[]=[];
+    for(let n=heading.nextElementSibling;n&&n.tagName!=='H2';n=n.nextElementSibling)nodes.push(n);
+    assert.ok(nodes.some(n=>n.querySelector('details'))||nodes.some(n=>n.matches('details')),'advanced investigations need an assessment');
+    assert.ok(nodes.some(n=>n.querySelector('a[href*="reviews/"]')),'advanced investigations must link retained evidence');
+    assert.ok(nodes.some(n=>n.matches('math')||n.querySelector('math')),heading.id+': advanced investigations must state their calculation');
+    continue;
+   }
    if(doc.title.startsWith('Tutorial 7')&&heading.id!=='stopping'){
     const nodes:Element[]=[];
     for(let n=heading.nextElementSibling;n&&n.tagName!=='H2';n=n.nextElementSibling)nodes.push(n);
@@ -135,7 +143,7 @@ test('tutorial sections use a diagram, a comparison table or a direct explanatio
     continue;
    }
    let visual=false;
-   for(let n=heading.nextElementSibling;n&&n.tagName!=='H2';n=n.nextElementSibling){if(n.matches('figure')||n.querySelector('figure'))visual=true;}
+   for(let n=heading.nextElementSibling;n&&n.tagName!=='H2';n=n.nextElementSibling){if(n.matches('figure,table')||n.querySelector('figure,table'))visual=true;}
    assert.ok(visual,heading.textContent!);
   }
   for(const svg of doc.querySelectorAll('figure svg'))for(const id of svg.getAttribute('aria-labelledby')!.split(' '))assert.ok(doc.getElementById(id));

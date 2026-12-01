@@ -62,7 +62,7 @@ test('spatial temperature plots and liner instruments use the accepted physical 
  assert.match(f.ui.nodes.plots.querySelector('svg')!.getAttribute('aria-label')!,/Temperature \(K\) against Radius \(m\)/);
  f.node('fuel-locate-plot').click();assert.equal(f.focused.at(-1),'liner');
  f.viewerOptions.onSelect('liner',{},'Liner');assert.match(f.ui.nodes.inspect.querySelector('[data-response]').textContent,/tungsten .*–.* K/);
- f.change('fuel-motion-mode','equilibrium','change');f.change('fuel-plot','thermalProfile','change');assert.equal(f.ui.nodes.plots.querySelector('.fuel-metrics span').textContent,'Trajectory endpoint');assert.equal(f.ui.nodes.plots.querySelector('.fuel-metrics strong').textContent,'1 s');
+ f.change('fuel-motion-mode','equilibrium','change');f.change('fuel-plot','thermalProfile','change');assert.equal(f.ui.nodes.plots.querySelector('.fuel-metrics span').textContent,'Time');assert.equal(f.ui.nodes.plots.querySelector('.fuel-metrics strong').textContent,'0.5 s');
 });
 
 test('a legacy lumped pin remains usable beside a spatial liner profile',async t=>{

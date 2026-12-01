@@ -57,7 +57,7 @@ test('receiver returns rejected conditions and invalid allowlist actions to the 
  f.dom.window.document.body.insertAdjacentHTML('beforeend','<button id="fuel-export"></button><select id="fuel-motion-mode"><option value="equilibrium">Equilibrium</option></select><button id="fuel-power" aria-pressed="true"></button>');
  let cuts=0;f.dom.window.document.getElementById('fuel-power')!.addEventListener('click',()=>cuts++);
  f.send(r.window,{type:'mass-spinner:guide-action',action:'cutPower',requestId:'cut'});
- assert.equal(r.packets.at(-1)?.status,'rejected');assert.match(r.packets.at(-1)?.message??'',/Before you cut power, select Coupled separation/);assert.equal(cuts,0);
+ assert.equal(r.packets.at(-1)?.status,'rejected');assert.match(r.packets.at(-1)?.message??'',/Before you cut power, select Coupled run/);assert.equal(cuts,0);
  f.send(r.window,{type:'mass-spinner:guide-action',action:'not-an-action',requestId:'invalid'});
  assert.equal(r.packets.at(-1)?.status,'rejected');assert.match(r.packets.at(-1)?.message??'',/not available/);
 });

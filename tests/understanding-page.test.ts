@@ -90,7 +90,7 @@ test('the website renders every guide equation and its derivation, with accessib
  for(const equation of doc.querySelectorAll('.equation'))assert.equal(equation.getAttribute('role'),'group');
  for(const table of doc.querySelectorAll('table')){assert.equal(table.getAttribute('tabindex'),'0');assert.ok(table.getAttribute('aria-label'));}
  assert.equal(doc.querySelectorAll('.katex-error').length,0);assert.equal(doc.querySelectorAll('details math').length,3);
- assert.equal(doc.querySelectorAll('figure').length,guideTopics.flatMap(topic=>'diagram' in topic?topic.diagram:[]).length);
+ assert.equal(doc.querySelectorAll('figure').length,[...markdown.matchAll(/^<!-- diagram:[a-z-]+ -->$/gm)].length);
  assert.equal(doc.querySelectorAll('[data-drive-diagram] svg').length,2);
  assert.equal(doc.querySelectorAll('[data-density-example] svg').length,2);
  for(const svg of doc.querySelectorAll('figure svg')){

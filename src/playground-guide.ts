@@ -167,7 +167,7 @@ export function setupPlaygroundGuide({document:doc=document,host,open,close,focu
    endpoint();plot('spin');
    set('fuel-view-representation','tracers');set('fuel-view-drive','off');
   }else if(key==='spin'){
-   set('fuel-motion-mode','spin');set('fuel-motion-time',0,'input');plot('spin');set('fuel-view-representation','tracers');
+   set('fuel-motion-mode','transport');set('fuel-motion-time',0,'input');plot('spin');set('fuel-view-representation','tracers');
    if(node('fuel-motion-play').getAttribute('aria-pressed')!=='true')node('fuel-motion-play').click();
   }else if(['composition','axis','wall','temperature','rotation'].includes(key)){
    if(key==='composition')endpoint();

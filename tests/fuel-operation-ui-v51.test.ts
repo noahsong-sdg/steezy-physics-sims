@@ -153,11 +153,11 @@ test('spatial mixture controls reach the solver and accepted gas profiles follow
  f.node('fuel-plot').dispatchEvent(new f.doc.defaultView!.Event('mass-spinner:focus-plot',{bubbles:true}));
  assert.equal(f.node('fuel-motion-mode').value,'transport');assert.equal(Number(f.node('fuel-motion-time').value),.025);assert.equal(f.focusedComponents.at(-1),'slice');
  for(const mode of ['equilibrium','flow']){
-  f.change('fuel-motion-mode',mode,'change');f.change('fuel-plot','thermalProfile','change');assert.equal(f.ui.nodes.plots.querySelector('.fuel-metrics strong').textContent,'0.05 s');
+  f.change('fuel-motion-mode',mode,'change');f.change('fuel-plot','thermalProfile','change');assert.equal(f.ui.nodes.plots.querySelector('.fuel-metrics strong').textContent,'0.025 s');
   const time=f.node('fuel-motion-time').value;
   f.node('fuel-plot').dispatchEvent(new f.doc.defaultView!.Event('mass-spinner:focus-plot',{bubbles:true}));
-  assert.equal(f.node('fuel-motion-mode').value,mode);assert.equal(f.node('fuel-motion-time').value,time);assert.equal(f.focusedComponents.at(-1),'liner','A reference mode cannot show a finite-time gas temperature surface.');
-  f.node('fuel-locate-plot').click();assert.equal(f.node('fuel-motion-mode').value,'transport');assert.equal(Number(f.node('fuel-motion-time').value),.05);assert.equal(f.node('fuel-motion-play').textContent,'Play');assert.equal(f.ui.nodes.plots.querySelector('.fuel-metrics strong').textContent,'0.05 s');
+  assert.equal(f.node('fuel-motion-mode').value,'transport');assert.equal(f.node('fuel-motion-time').value,time);assert.equal(f.focusedComponents.at(-1),'slice','The reference action retains the sampled gas temperature surface.');
+  f.node('fuel-locate-plot').click();assert.equal(f.node('fuel-motion-mode').value,'transport');assert.equal(Number(f.node('fuel-motion-time').value),.025);assert.equal(f.node('fuel-motion-play').textContent,'Play');assert.equal(f.ui.nodes.plots.querySelector('.fuel-metrics strong').textContent,'0.025 s');
   assert.equal(f.requests.length,solvedCount,'Locating an accepted profile must not recompute physics.');
  }
  const accepted=f.ui.latest,count=f.requests.length;f.change('fuel-thermal-gasConductivityWMK','');await f.ui.run();assert.equal(f.ui.latest,accepted);assert.equal(f.requests.length,count);assert.match(f.ui.nodes.render.textContent,/permitted thermal settings/);
@@ -222,14 +222,14 @@ test('collection plots name the products and show percentages for reference and 
   const result=f.ui.latest.result;
   for(const mode of ['equilibrium','transport']){
    f.change('fuel-motion-mode',mode,'change');f.change('fuel-motion-time',.423456);f.change('fuel-plot','cut','change');
-   const collection=mode==='transport'?sampleFuelTransport(result.transport,.423456).collection:result.collection;
+   const collection=sampleFuelTransport(result.transport,.423456).collection;
    const [configured,...metrics]=f.ui.nodes.plots.querySelectorAll('.fuel-metrics>div');
    assert.equal(configured.querySelector('span')!.textContent,'Configured cut radius / a');
    assert.equal(Number(configured.querySelector('strong')!.textContent),cut);
    assert.deepEqual(metrics.map(row=>row.querySelector('span')!.textContent),columns.map(([,label])=>label));
-   assert.equal(f.ui.nodes.plots.querySelector('figcaption')!.textContent,'Inventory (%) against Inner cut radius / a');
-   const readout=f.ui.nodes.plots.querySelector('.plot-readout')!.textContent!.split(' · ');
-   assert.equal(readout.length,columns.length);
+   assert.match(f.ui.nodes.plots.querySelector('figcaption')!.textContent!,/^Inventory \(\%\) against Inner cut radius \/ a · separate vertical scales/);
+   const readout=f.ui.nodes.plots.querySelector('.plot-readout')!.textContent!.split(' · ').filter(part=>part.includes(': '));
+   assert.equal(readout.length,columns.length+2,'The two dashed equilibrium curves supplement the live collection curves.');
    columns.forEach(([key,label],index)=>{
     const fraction=collection[key],percent=fraction===null?null:100*fraction;
     const expectedMetric=percent===null?'—':percent.toLocaleString(undefined,{maximumSignificantDigits:4});
@@ -287,10 +287,14 @@ test('reference edits update warnings immediately while explicit runs always sub
  assert.equal(f.requests.length,count);
  const fast=f.ui.latest.result;
  assert.ok(fast.pumping.turnoverS<fast.mechanics.radialDiffusionTimeS);
- assert.match(f.ui.nodes.render.textContent,/turnover < a²\/D/);
+ if(f.node('fuel-motion-play').getAttribute('aria-pressed')!=='true')f.node('fuel-motion-play').click();
+ assert.equal(typeof f.animation,'function');f.animation(.016);
+ assert.match(f.ui.nodes.render.querySelector<HTMLElement>('[role=status]')!.textContent!,/turnover < a²\/D/);
  f.change('fuel-pumpSpeedM3S',-3);
  const slow=f.ui.latest.result;assert.ok(slow.pumping.turnoverS>=slow.mechanics.radialDiffusionTimeS);
- assert.doesNotMatch(f.ui.nodes.render.textContent,/turnover < a²\/D/);
+ if(f.node('fuel-motion-play').getAttribute('aria-pressed')!=='true')f.node('fuel-motion-play').click();
+ assert.equal(typeof f.animation,'function');f.animation(.016);
+ assert.doesNotMatch(f.ui.nodes.render.querySelector<HTMLElement>('[role=status]')!.textContent!,/turnover < a²\/D/);
  assert.equal(f.requests.length,count);
  await f.ui.run();assert.equal(f.requests.length,count+1,'An immediate explicit run still submits the solver.');
  await settle();await f.ui.run();assert.equal(f.requests.length,count+2,'A later explicit run also submits the solver.');

@@ -28,13 +28,13 @@ test('playground pins its source, cancels old work and clears stale asynchronous
  const nodes=new Map<string,any>();
  const node=(id:string)=>{
   if(!nodes.has(id))nodes.set(id,{value:'',checked:true,hidden:false,textContent:'',dataset:{},events:new Map(),
-   addEventListener(type:string,fn:()=>unknown){this.events.set(type,fn);},setAttribute(){},dispatchEvent(){}});
+   addEventListener(type:string,fn:()=>unknown){this.events.set(type,fn);},setAttribute(){},dispatchEvent(){},after(){},focus(){}});
   return nodes.get(id);
  };
  const buttons=['1','2','3','4'].map(level=>({...node('level-'+level),dataset:{level}}));
  const body=node('body');body.dataset={level:'1'};
  const navDom=new JSDOM('<nav></nav>');t.after(()=>navDom.window.close());
- const document={body,getElementById:node,querySelector:()=>navDom.window.document.querySelector('nav'),querySelectorAll:(selector:string)=>selector==='button[data-level]'?buttons:[body,...buttons]};
+ const document={body,createElement:navDom.window.document.createElement.bind(navDom.window.document),addEventListener:navDom.window.document.addEventListener.bind(navDom.window.document),removeEventListener:navDom.window.document.removeEventListener.bind(navDom.window.document),getElementById:node,querySelector:()=>navDom.window.document.querySelector('nav'),querySelectorAll:(selector:string)=>selector==='button[data-level]'?buttons:[body,...buttons]};
  const location={search:'?level=3',href:'https://example.com/?level=3'};
  let copied!:()=>void;
  const globals={document,location,navigator:{clipboard:{writeText:()=>new Promise<void>(resolve=>copied=resolve)}},history:{replaceState(_a:unknown,_b:unknown,url:URL){location.href=url.href;}}};

@@ -42,7 +42,7 @@ test('seeking and rewinding operating history shows the accepted current in Cont
  assert.match(f.ui.nodes.inspect.querySelector('[data-response]').textContent,/0 A/);
  f.node('fuel-motion-restart').click();assert.equal(Number(f.node('fuel-currentA').value),.03);
  const toggle=f.node('fuel-power');assert.equal(toggle.textContent,'Cut power');assert.equal(toggle.getAttribute('aria-pressed'),'true');assert.equal(toggle.disabled,false);
- f.change('fuel-motion-mode','equilibrium','change');assert.equal(toggle.disabled,true);
+ f.change('fuel-motion-mode','equilibrium','change');assert.equal(toggle.disabled,false);
  f.change('fuel-motion-mode','transport','change');f.change('fuel-currentA',.07);f.change('fuel-motion-time',.2);
  assert.equal(Number(f.node('fuel-currentA').value),.07,'An accepted historical sample must not overwrite a pending draft.');assert.equal(toggle.disabled,true);
 });
@@ -53,53 +53,51 @@ test('the temperature plot Show in 3D action focuses its thermal component inste
  f.change('fuel-pair','dt','change');await f.ui.run();f.node('fuel-locate-plot').click();assert.equal(f.focused.at(-1),'vessel');
 });
 
-test('reference instruments use the final scheduled current after a power cut',async t=>{
+test('legacy reference actions preserve the sampled current after a power cut',async t=>{
  const f=fixture(t);await f.start();f.change('fuel-motion-time',.4);f.node('fuel-power').click();await f.ui.run();
- const end=f.ui.latest.result.samples.at(-1);assert.equal(end.currentA,0);assert.ok(end.neutralMS>0,'The unpowered reference still coasts.');
+ f.change('fuel-motion-time',.6);const sampled=sampleFuelTransport(f.ui.latest.result.transport,.6);assert.equal(sampled.currentA,0);assert.ok(sampled.neutralRadS>0,'The unpowered gas still coasts.');
  f.options.onSelect('supply',{},'Supply');f.change('fuel-plot','heat','change');
  for(const mode of ['equilibrium','flow']){
   f.change('fuel-motion-mode',mode,'change');
   assert.equal(Number(f.node('fuel-currentA').value),0);assert.equal(f.node('fuel-currentA').getAttribute('aria-valuetext'),'0 A');
   assert.match(f.ui.nodes.inspect.querySelector('[data-response]').textContent,/0 A/);
-  assert.equal(f.node('fuel-power').textContent,'Power on');assert.equal(f.node('fuel-power').getAttribute('aria-pressed'),'false');assert.equal(f.node('fuel-power').disabled,true);
-  const toggle=f.node('fuel-power');assert.equal(toggle.textContent,'Power on');assert.equal(toggle.getAttribute('aria-pressed'),'false');assert.equal(toggle.disabled,true);
-  assert.equal(f.ui.nodes.inspect.querySelector('[data-response]').textContent,`Gas ${end.neutralMS.toLocaleString(undefined,{maximumSignificantDigits:4})} m/s · 0 A`);
+  assert.equal(f.node('fuel-power').textContent,'Power on');assert.equal(f.node('fuel-power').getAttribute('aria-pressed'),'false');assert.equal(f.node('fuel-power').disabled,false);
+  const toggle=f.node('fuel-power');assert.equal(toggle.textContent,'Power on');assert.equal(toggle.getAttribute('aria-pressed'),'false');assert.equal(toggle.disabled,false);
+  assert.equal(f.ui.nodes.inspect.querySelector('[data-response]').textContent,`Gas ${(sampled.neutralRadS*f.ui.latest.result.config.radiusM).toLocaleString(undefined,{maximumSignificantDigits:4})} m/s · 0 A`);
   assert.equal(f.ui.nodes.plots.querySelector('.fuel-metrics strong').textContent,'0 W');
  }
- f.change('fuel-motion-mode','transport','change');assert.equal(Number(f.node('fuel-currentA').value),.03,'Re-entering transport rewinds to its initial powered state.');
+ f.change('fuel-motion-mode','transport','change');assert.equal(Number(f.node('fuel-currentA').value),0,'A legacy view action must not rewind the accepted current history.');assert.equal(Number(f.node('fuel-motion-time').value),.6);
 });
 
-test('reference playback does not present its visual phase as physical time, including pinned comparisons',async t=>{
+test('legacy reference actions keep the physical clock and pinned comparison horizon',async t=>{
  const f=fixture(t);await f.start();f.change('fuel-motion-time',.4);
  const cursor=()=>f.ui.nodes.plots.querySelector('path[pointer-events="none"][stroke-dasharray="4 4"]');
- assert.ok(cursor().getAttribute('d'));assert.equal(f.node('fuel-motion-time').hidden,false);
  (f.doc.querySelector('[aria-label="Pin accepted experiment as comparison A"]') as HTMLButtonElement).click();await flush();
- f.change('fuel-durationS',2);await f.ui.run();
+ f.change('fuel-durationS',2);await f.ui.run();f.change('fuel-motion-time',.4);
  for(const mode of ['equilibrium','flow']){
-  f.change('fuel-motion-mode',mode,'change');assert.equal(f.node('fuel-motion-time').hidden,true);
-  assert.equal(cursor().getAttribute('d'),'');
-  const clock=f.node('fuel-motion-clock').textContent;
-  if(mode==='flow')assert.match(clock,/^Reference Q [\d.]+ Pa·m³\/s · 1 s screen =/);
-  else {assert.match(clock,/^Final reference · ions/);assert.doesNotMatch(clock,/screen =/);}
-  assert.doesNotMatch(clock,/^0 s/);
-  assert.match(f.ui.nodes.render.querySelector('.fuel-comparison-label').textContent,/^A\/B final references · shared SI camera\/colors/);
+  f.change('fuel-motion-mode',mode,'change');
+  assert.equal(f.node('fuel-motion-time').hidden,false);assert.ok(cursor().getAttribute('d'));
+  assert.equal(Number(f.node('fuel-motion-time').value),.4);assert.match(f.node('fuel-motion-clock').textContent,/^0.4 s/);
+  assert.match(f.ui.nodes.render.querySelector('.fuel-comparison-label').textContent,/^A pinned · B current · 0.4 s/);
   for(const topic of ['separation','momentum','inertia']){
    f.change('fuel-plot',topic,'change');const card=f.ui.nodes.plots.querySelector('.fuel-metrics div');
-   assert.equal(card.querySelector('span').textContent,'Trajectory endpoint');assert.equal(card.querySelector('strong').textContent,'1 s','Endpoint follows the common plotted horizon, not the animation phase or B full duration.');
-   if(f.node('fuel-motion-play').textContent==='Play')f.node('fuel-motion-play').click();f.animation(.1);
-   assert.equal(card.querySelector('strong').textContent,'1 s');assert.equal(cursor().getAttribute('d'),'');
+   assert.equal(card.querySelector('span').textContent,'Time');assert.equal(card.querySelector('strong').textContent,'0.4 s');
+   f.node('fuel-motion-play').click();f.animation(.1);f.node('fuel-motion-play').click();
+   assert.ok(Number(f.node('fuel-motion-time').value)>.4);assert.ok(cursor().getAttribute('d'));
+   f.change('fuel-motion-time',.4);
   }
  }
- f.change('fuel-motion-mode','transport','change');assert.equal(f.node('fuel-motion-time').hidden,false);assert.ok(cursor().getAttribute('d'));assert.match(f.node('fuel-motion-clock').textContent,/^0 s/);
- assert.match(f.ui.nodes.render.querySelector('.fuel-comparison-label').textContent,/^A pinned · B current · 0 s/);
+ assert.equal(Number(f.node('fuel-motion-time').max),1,'A and B retain the common physical horizon.');
 });
 
-test('thermal cards in reference mode show the trajectory endpoint without phase-zero overwrites',async t=>{
- const f=fixture(t);await f.start();f.thermal(true);await f.ui.run();f.change('fuel-motion-mode','equilibrium','change');f.change('fuel-plot','thermal','change');
- const endpoint=sampleFuelTransport(f.ui.latest.result.transport,1),cards=f.ui.nodes.plots.querySelectorAll('.fuel-metrics div'),format=(n:number)=>n.toLocaleString(undefined,{maximumSignificantDigits:4});
- assert.equal(cards[0].querySelector('span').textContent,'Endpoint pressure');assert.equal(cards[0].querySelector('strong').textContent,`${format(endpoint.thermal.pressurePa)} Pa`);
- assert.equal(cards[1].querySelector('span').textContent,'Endpoint cooling energy');assert.equal(cards[1].querySelector('strong').textContent,`${format(endpoint.thermal.coolingEnergyJ)} J`);
- const before=[...cards].map(card=>card.textContent);f.node('fuel-motion-play').click();f.animation(.1);assert.deepEqual([...cards].map(card=>card.textContent),before);
+test('thermal cards retain the selected physical state across a legacy reference action',async t=>{
+ const f=fixture(t);await f.start();f.thermal(true);await f.ui.run();f.change('fuel-motion-time',.35);
+ f.change('fuel-motion-mode','equilibrium','change');f.change('fuel-plot','thermal','change');
+ const sampled=sampleFuelTransport(f.ui.latest.result.transport,.35),cards=f.ui.nodes.plots.querySelectorAll('.fuel-metrics div'),format=(n:number)=>n.toLocaleString(undefined,{maximumSignificantDigits:4});
+ assert.equal(cards[0].querySelector('span').textContent,'Current mean pressure');assert.equal(cards[0].querySelector('strong').textContent,`${format(sampled.thermal.pressurePa)} Pa`);
+ assert.equal(cards[1].querySelector('span').textContent,'Cooling energy');assert.equal(cards[1].querySelector('strong').textContent,`${format(sampled.thermal.coolingEnergyJ)} J`);
+ const before=cards[1].textContent;f.node('fuel-motion-play').click();f.animation(.1);f.node('fuel-motion-play').click();
+ assert.ok(Number(f.node('fuel-motion-time').value)>.35);assert.notEqual(cards[1].textContent,before);
 });
 
 test('a full current history rejects the next edit without losing its accepted experiment',async t=>{
@@ -123,7 +121,7 @@ test('a current edit at another cursor branches from accepted history rather tha
 
 test('thermal trajectory explanations scope the reference and distinguish work from heat',async t=>{
  const f=fixture(t);await f.start();f.thermal(true);await f.ui.run();
- f.change('fuel-plot','separation','change');assert.match(f.ui.nodes.plots.querySelector('.fuel-explanation').textContent,/Gas transport and temperature changes have an effect on radial separation/);assert.match(f.ui.nodes.plots.querySelector('.fuel-explanation').textContent,/reference keeps its initial fixed temperature/);
+ f.change('fuel-plot','separation','change');assert.match(f.ui.nodes.plots.querySelector('.fuel-explanation').textContent,/Gas transport and temperature changes have an effect on radial separation/);assert.match(f.ui.nodes.plots.querySelector('.fuel-explanation').textContent,/reference uses the rotation speed and mean gas temperature at each time/);
  f.change('fuel-plot','heat','change');assert.match(f.ui.nodes.plots.querySelector('.fuel-explanation').textContent,/Drive work supplies kinetic energy/);assert.match(f.ui.nodes.plots.querySelector('.fuel-explanation').textContent,/Numerical dissipation is not heat/);
  const assumptions=f.ui.nodes.info.querySelector(':scope > ul');assert.ok(assumptions);
  assert.match(assumptions.textContent,/Uniform-inertia reference:/);assert.match(assumptions.textContent,/Coupled trajectory:/);

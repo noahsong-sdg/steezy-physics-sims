@@ -104,7 +104,7 @@ test('gas view clears unrelated windows and stages field, current, force and gas
  }
  await expect(page.locator('#fuel-currentA')).toHaveValue(current);
  await cue.getByRole('button',{name:'Replay motion',exact:true}).click();await expect(page.locator('#fuel-plot')).toHaveValue('spin');
- await expect(page.locator('#fuel-motion-mode')).toHaveValue('spin');await expect(page.locator('#fuel-motion-play')).toHaveAttribute('aria-pressed','true');
+ await expect(page.locator('#fuel-motion-mode')).toHaveValue('transport');await expect(page.locator('#fuel-motion-play')).toHaveAttribute('aria-pressed','true');
 });
 
 test('direct reading action opens the same-tab workspace at its clicked section',async({page,context})=>{

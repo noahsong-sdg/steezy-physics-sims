@@ -10,7 +10,7 @@ test('compact playback retains primary controls, usable scene space and focus ac
  await page.setViewportSize({width:390,height:844});
  const panel=page.locator('.fuel-motion'),details=panel.locator('.fuel-motion-details'),summary=details.locator('summary');
  await expect(panel).toHaveClass(/fuel-motion-compact/);await expect(details).not.toHaveAttribute('open');
- for(const id of ['fuel-motion-mode','fuel-motion-play','fuel-power','fuel-motion-time','fuel-motion-time-label'])await expect(page.locator('#'+id)).toBeVisible();
+ for(const id of ['fuel-equilibrium-reference','fuel-motion-play','fuel-power','fuel-motion-time','fuel-motion-time-label'])await expect(page.locator('#'+id)).toBeVisible();
  const closed=(await panel.boundingBox())!;expect(closed.height).toBeLessThan(220);
  for(const id of ['fuel-motion-play','fuel-power'])expect((await page.locator('#'+id).boundingBox())!.height).toBeGreaterThanOrEqual(44);
  const current=await page.locator('#fuel-currentA').inputValue(),time=await page.locator('#fuel-motion-time').inputValue();
