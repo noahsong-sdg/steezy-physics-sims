@@ -38,6 +38,7 @@
 
 #label-leaders path.is-internal{stroke-dasharray:4 4}.component-labels button.is-internal{border-style:dashed}
 @media(pointer:coarse),(max-width:800px){.component-labels button{min-height:44px;min-width:44px}}
+.wip-note{margin:8px 0 0;padding:10px 14px;border:1px solid var(--line);border-left:3px solid var(--accent);background:#181a1d;color:var(--muted);font-size:13px;line-height:1.55}.wip-note strong{color:#e6e7de}
 
 .intro{margin-block:0}.intro h1{font-size:clamp(1.8rem,4vw,3rem)}
 

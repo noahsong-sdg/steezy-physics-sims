@@ -153,7 +153,7 @@ test('the radius control updates the whole inner volume, counts, purity and reco
 
 test('the beam-source reader distinguishes incident ions, fusion probability, heat and evolving loading',t=>{
  const dom=reader('07');t.after(()=>dom.window.close());const doc=dom.window.document;
- assert.deepEqual([...doc.querySelectorAll('main h2[id]')].map(node=>node.id),['source','stopping','current','loading','coolant','limits','operating-study']);
+ assert.deepEqual([...doc.querySelectorAll('main h2[id]')].map(node=>node.id),['source','stopping','current','loading','coolant','limits','operating-study','test-missing-states-and-charged-decay-heat','check-product-data-and-scattered-beta-heat']);
  const content=(id:string)=>{
   const heading=doc.getElementById(id)!;let text='';
   for(let node=heading.nextElementSibling;node&&node.tagName!=='H2';node=node.nextElementSibling)text+=` ${node.textContent}`;
