@@ -390,6 +390,13 @@ Keep the detector convergence and physical benchmark checks as separate requirem
 
 ## Which target uncertainty controls the operating conclusion?
 
+**Advanced checks in this study**
+
+1. [Check activation production data.](#activation-data-closure)
+2. [Compare thermal time and resistance scales.](#thermal-scales)
+3. [Check film density and heat capacity together.](#film-consistency)
+4. [Bound prompt heating on the new meshes.](#prompt-maximum-bound)
+
 Use the [two-backing study](reviews/graduate-process-studies-20261130/README.md#target-transport-heat-and-two-backings) as a complete engineering investigation.
 Follow charged-particle delivery, stopping, reactions, deposited heat, solid conduction, contact transfer, and coolant heat removal.
 Keep escaped radiation and unresolved neutral products outside target heat until their deposition is known.
@@ -490,10 +497,10 @@ For energy group g, define the group-integrated neutron flux as Phi_g.
 Assume constant flux density within each group for this calculation.
 The production rate per parent atom is:
 
-\[
+```math-static
 r_j = \sum_g \Phi_g\,\frac{1}{E_{g+1}-E_g}
 \int_{E_g}^{E_{g+1}}\sigma_j(E)\,dE.
-\]
+```
 
 Use flux in neutrons per square centimetre per second and cross sections in square centimetres.
 Convert barns to square centimetres before calculating rates.
@@ -679,7 +686,7 @@ State which missing physical evidence can still change the conclusion.
 
 Predict first: should the next target effort refine a 0.0019 K prompt increment, or constrain the heat-removal and material assumptions?
 Use the [current evidence review](requirements/GRADUATE-REVIEW-20261130.md) and compare numerical budgets before answering.
-Separate the baseline 0.05 K criterion from the joint input sweep's exploratory 2 K criterion.
+Separate the original 2 K input screen from the later strict 0.05 K follow-up.
 
 <details>
 <summary>Check the target evidence-priority answer</summary>
@@ -687,8 +694,11 @@ Separate the baseline 0.05 K criterion from the joint input sweep's exploratory 
 The prompt increment passes its separate numerical check under the frozen source and linear-property assumptions.
 It does not dominate the retained temperature sensitivity to thermal inputs.
 The fresh audit checks both backings, all 36 thermal levels, and all eight flow exclusions.
-The input sweep's primary calculation has not met the 0.05 K final-study requirement across every case.
-Do not promote its 2 K exploratory pass to that stronger claim.
+The [strict follow-up](reviews/graduate-strict-target-20261130/README.md) now passes 0.05 K across all 18 admitted input cases.
+Its worst full-history difference is 0.0298513 K; all 36 levels pass the energy check.
+The eight excluded flows remain excluded.
+This is new refinement evidence, not promotion of the old 2 K screen.
+It does not establish an asymptotic convergence order or a proved continuum-error interval.
 
 Constrain beam delivery, film/backing properties, physical contact, and coolant conditions before interpreting an operating limit.
 Test temperature and source feedback where they can change the backing comparison.
@@ -700,5 +710,136 @@ Fatigue, creep, fracture, and irradiation need additional material evidence befo
 For full credit, give one observation that distinguishes contact resistance from deposited heat.
 State which delayed-activation channels must be accounted for before a shutdown-temperature claim.
 Explain why a small prompt temperature increment cannot establish a small delayed heat inventory.
+
+</details>
+
+
+<a id="thermal-scales"></a>
+
+### Compare thermal time and resistance scales
+
+Use constant conductivity k and volumetric heat capacity C_v for this estimate.
+Divide the heat equation by C_v. Define thermal diffusivity D_T = k/C_v, in m2/s.
+Balance a temperature change over time t against conduction over length L.
+This gives a characteristic time L squared divided by D_T.
+The Fourier number Fo compares elapsed time with this characteristic time:
+
+```math-static
+\mathrm{Fo}=\frac{D_T t}{L^2},\qquad D_T=\frac{k}{C_v}.
+```
+
+Use the declared 1 mm backing, 20.1076 mm beam radius, and 10 s exposure.
+The following properties are scenario inputs, not measured target properties.
+
+| Quantity | Copper | Steel |
+| --- | ---: | ---: |
+| k, W/(m K) | 400 | 15 |
+| C_v, J/(m3 K) | 3.45e6 | 4.0e6 |
+| Through-thickness characteristic time, s | 0.008625 | 0.2667 |
+| Across-footprint characteristic time, s | 3.487 | 107.82 |
+| Across-footprint Fo at 10 s | 2.868 | 0.09275 |
+
+The estimates support substantial heat spreading across the copper footprint during this pulse.
+The steel footprint remains much further from that limit.
+A short through-thickness time does not justify a uniform radial temperature or a uniform target-coolant temperature.
+The contact resistance also competes with backing resistance per unit area, L/k.
+Their ratio is k R_contact/L.
+At R_contact = 1e-4 m2 K/W, this ratio is 40 for copper and 1.5 for steel.
+A high backing conductivity can therefore make the contact resistance especially important.
+
+Predict first: if the beam radius doubles at fixed material and exposure, what happens to the radial Fourier number?
+Then explain why a large through-thickness Fourier number does not establish a small contact-temperature drop.
+
+<details>
+<summary>Check the thermal-scale answer</summary>
+
+The radial Fourier number decreases by a factor of four.
+The characteristic radial time increases by a factor of four.
+The ratio of contact to backing resistance does not depend on that radius in this local column estimate.
+Fast internal conduction does not remove a temperature drop across a resistive interface.
+These scales guide a model and its checks. They do not predict the full peak field, boiling, or survival.
+
+</details>
+
+<a id="film-consistency"></a>
+
+### Check film density and heat capacity together
+
+The source exporter calculates LiT formula-unit density from material column divided by film thickness.
+For the retained inputs, 1e21 formula units/m2 divided by 1 micrometre gives 1e27 formula units/m3.
+For a uniform pure Li7-T film, this implies about 16.66 kg/m3.
+Use the [NIST lithium isotope mass](https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=Li), [tritium isotope mass](https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=H), and [atomic mass constant](https://www.physics.nist.gov/cuu/pdf/wall_2022.pdf) to check this conversion.
+The declared volumetric heat capacity is 2e6 J/(m3 K).
+Dividing by this implied density gives about 120,058 J/(kg K).
+These values are separate scenario inputs; their joint material applicability has not been established.
+
+A classical harmonic comparison gives six k_B of heat capacity per two-atom formula unit.
+Thus C_v,classical = 6 n_formula k_B, about 82,839 J/(m3 K) here.
+The declared value is about 24.14 times this reference.
+The [NIST thermometry text](https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir85-3133.pdf#page=76) describes the Dulong-Petit value of 3R per mole of atoms.
+This is a harmonic comparison, not a measured LiT law or a universal heat-capacity bound.
+
+Predict first: can a thermal mesh pass establish that these independently specified material inputs describe one physical film?
+
+<details>
+<summary>Check the film consistency answer</summary>
+
+No. Numerical refinement checks the stated equations and inputs.
+If a host material or porous structure supplies additional thermal capacity, represent it consistently in the material, stopping, and transport accounts.
+Establish composition, density, heat capacity, conductivity, and contact together before a physical target claim.
+Do not replace the declared capacity with a harmonic estimate and call the result validated.
+The current maximum-principle bound also depends on the declared heat capacity.
+A changed capacity requires a new bound and an applicable primary calculation.
+
+</details>
+
+<a id="prompt-maximum-bound"></a>
+
+### Bound prompt heating without reusing a coarse response
+
+A finer primary thermal calculation needs an applicable nuclear increment.
+A small increment from a different mesh is not automatically that increment.
+Use a separate comparison bound when its assumptions hold.
+
+Let q_i be added power and C_i be heat capacity in cell i.
+Set alpha = max_i(q_i/C_i), in K/s.
+Let s(t) be the nonnegative source scale relative to the frozen transport source.
+A uniform increment B(t) can bound every local increment:
+
+```math-static
+B(t)=\alpha\int_0^t s(u)\,du.
+```
+
+At a spatial maximum, passive conduction cannot add heat from a colder neighbor.
+The zero-increment coolant inlet cannot raise that maximum.
+Thus dB/dt = alpha s supplies at least each cell's direct heating rate.
+Positive heat capacities and nonnegative thermal conductances are necessary.
+The same comparison applies to the declared implicit time step and conservative volume remapping within each material.
+It does not require the old coarse-grid temperature response to match the new grid.
+
+The [declared comparison protocol](requirements/studies/S-02-PROMPT-MAXIMUM-BOUND.md) uses the retained prompt power field.
+It includes the earlier secondary-power overcount and five-standard-error additions.
+It gives maximum increment bounds of 13.91 K for copper and 14.44 K for steel.
+These are much looser than the earlier calculated increments below 0.002 K.
+The bound applies to the declared field and linear model; it is not a proved physical confidence bound.
+It excludes delayed activation, temperature-dependent properties, and source feedback.
+
+Predict before opening the answer:
+
+1. Does the bound establish that the target will heat by 14 K?
+2. Can a loose upper bound still settle a material comparison?
+3. Can the constant bound after beam shutdown establish the cooling rate?
+
+<details>
+<summary>Check the prompt maximum-bound answer</summary>
+
+The bound limits a response; it does not predict a 14 K rise.
+A loose bound can settle a comparison if the full conditional ranges remain separate after its addition.
+The strict primary results give a copper upper value of 443.28 K and a steel lower value of 462.87 K after this bound and the retained numerical comparison margins.
+Their 19.59 K separation applies to the declared inputs and model.
+Numerical refinement differences are resolution indicators, not proved continuum-error bars.
+During beam-off time the bound remains constant. It does not calculate cooling or delayed heating.
+A valid bound can answer a decision question without a more detailed response solver.
+It cannot supply missing physical inputs or establish survival.
 
 </details>
