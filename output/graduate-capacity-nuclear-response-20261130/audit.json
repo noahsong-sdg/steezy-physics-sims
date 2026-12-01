@@ -1,0 +1,63 @@
+{
+  "status": "NUMERICAL_PASS",
+  "qualified": false,
+  "appIntegrationAllowed": false,
+  "cases": [
+    {
+      "backing": "copper",
+      "filmCapacityJm3K": 50000.0,
+      "differenceK": 2.0638100295400363e-07,
+      "passed": true,
+      "maximumIncrementK": 0.0007618205262929223,
+      "combinedPeakBracketK": [
+        398.2108983979253,
+        398.2116602184516
+      ]
+    },
+    {
+      "backing": "copper",
+      "filmCapacityJm3K": 100000.0,
+      "differenceK": 2.0637895659092464e-07,
+      "passed": true,
+      "maximumIncrementK": 0.0007618205262360789,
+      "combinedPeakBracketK": [
+        398.21089839684964,
+        398.2116602173759
+      ]
+    },
+    {
+      "backing": "stainless316",
+      "filmCapacityJm3K": 50000.0,
+      "differenceK": 2.0431343727977946e-07,
+      "passed": true,
+      "maximumIncrementK": 0.001245402196161649,
+      "combinedPeakBracketK": [
+        471.64405821973025,
+        471.6453036219264
+      ]
+    },
+    {
+      "backing": "stainless316",
+      "filmCapacityJm3K": 100000.0,
+      "differenceK": 2.0431195935088908e-07,
+      "passed": true,
+      "maximumIncrementK": 0.0012454021957637451,
+      "combinedPeakBracketK": [
+        471.6440581718077,
+        471.6453035740035
+      ]
+    }
+  ],
+  "sha256": {
+    "/Users/noahs/Developer/mass-spinner/scientific/reactor-engineering/audit_capacity_nuclear_response.py": "69791271f2a55287e02176ffd46775e282dd21f830783d5a8d0ac345891a2e74",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-capacity-nuclear-response-20261130/campaign.json": "44f0bfca21e126a3428d5dead4cd748fac72c1fc5ffc4a4beb04f1883bc1cefa",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-capacity-nuclear-response-20261130/copper-50000-128.json": "42d90f0aeef0ab8fdbb40dfa95c9c7826a7e2c37bc90427974869881b436310e",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-capacity-nuclear-response-20261130/copper-50000-256.json": "fb0c86adb2dd53061811f97abc6fef188399577b33c20810a10161a33f5b9d2b",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-capacity-nuclear-response-20261130/copper-100000-128.json": "a5e092e487b52e1eaf110c23b483788eedb9201acb9f9cbbe5ed106af36172da",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-capacity-nuclear-response-20261130/copper-100000-256.json": "0a84a2e64cbd73e75cedac388e0da6fbc8855e4cf3c6acaa97cd913c63bde6fc",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-capacity-nuclear-response-20261130/stainless316-50000-128.json": "7cec0bb904190068f9cefcf3a5a460c4631eb913d60e54a892f3964224e3f038",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-capacity-nuclear-response-20261130/stainless316-50000-256.json": "798e710055276a2c258e00e11687b070a588eec2a5d3359416c7b989a0f99a20",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-capacity-nuclear-response-20261130/stainless316-100000-128.json": "d9b646258b6838cc74f7a549036b5cfe2e06604e22cc9a084afc8ead56bb1c7d",
+    "/Users/noahs/Developer/mass-spinner/output/graduate-capacity-nuclear-response-20261130/stainless316-100000-256.json": "8d9d1b8046d42fc638107212d492b8d044aba5eafb7bcfe521b82528c6545661"
+  }
+}

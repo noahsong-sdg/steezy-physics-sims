@@ -892,6 +892,56 @@ Delayed activation, coolant boiling, structural failure, and tritium retention r
 
 </details>
 
+<a id="matched-nuclear-response"></a>
+## Use the same thermal model for added nuclear heat
+
+The previous bound removes heat transport from the comparison.
+A tighter calculation keeps conduction, contact resistance, coolant transport, and the changed film capacity.
+Let Tp be the primary temperature and u be the added nuclear temperature response.
+The fixed-coefficient thermal equations give:
+
+```math-static
+C\dot{u}+Ku=q_n(t),\qquad u(0)=0,\qquad T=T_p+u.
+```
+
+C contains cell heat capacities. K contains conduction, contact, and coolant transport.
+Both calculations must use the same C, K, time steps, and source times.
+The response starts at zero relative to the coolant inlet temperature.
+For a nonnegative source and this passive operator, u is nonnegative.
+Thus:
+
+```math-static
+\max_x T_p(x,t)\leq\max_x T(x,t)
+\leq\max_x T_p(x,t)+\max_x u(x,t).
+```
+
+The upper bound remains valid when the two maxima occur at different locations.
+It is not the exact combined peak temperature.
+A changed film capacity requires a new response calculation.
+Do not reuse an increment from the old capacity, even when primary peaks look unchanged.
+
+The [matched-response study](reviews/graduate-capacity-nuclear-response-20261130/README.md) runs both capacities for both backings at two matching levels.
+All four comparisons pass the unchanged 0.005 K response-history criterion.
+The largest history difference is about 0.00000021 K.
+The finest added maxima stay below 0.000762 K for copper and 0.001246 K for steel.
+The conditional combined brackets are approximately 398.2109–398.2117 K and 471.6441–471.6453 K, respectively.
+These brackets remain separate for the tested assumptions, unlike the earlier no-conduction bounds.
+The primary resolution changes remain about 0.02715 K and 0.04045 K.
+Neither those changes nor the printed temperature digits establish physical accuracy.
+
+Predict first: can a smaller numerical bound establish measured material properties or complete shutdown heating?
+
+<details>
+<summary>Check the matched-response answer</summary>
+
+No. The calculation tests the stated source and thermal assumptions.
+The source envelope assigns the whole secondary budget to each spatial bin.
+It therefore overcounts physical power and tests source localization conservatively.
+It is not a physical power account or a proved statistical confidence interval.
+A response refinement pass does not validate the film, coolant, source spectrum, or delayed activation model.
+
+</details>
+
 Complete the target task in the [independent study submission](requirements/studies/MARATHON-SUBMISSION.md).
 Keep predictions, calculations, revised interpretation, and reviewer feedback as separate records.
 No actual learner assessment or independent human review has yet occurred.
