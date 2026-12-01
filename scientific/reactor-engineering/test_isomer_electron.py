@@ -16,7 +16,7 @@ from activation_bound import bound
 from isomer_sensitivity import coverage_chain, group_maximum, add_production, missing_reaction_bound, unresolved_decay_bound
 from electron_stopping import StoppingCurve, load_tables, sha
 from tritium_beta_transport import beta_spectrum, fractions
-from audit_isomer_electron import read_checked, thermal_scaling, require_sum, suppression_record
+from audit_isomer_electron import read_checked, thermal_scaling, require_sum, suppression_record, verify_inputs
 
 
 class IsomerTest(unittest.TestCase):
@@ -72,6 +72,22 @@ class IsomerTest(unittest.TestCase):
         result=missing_reaction_bound(chain,[node.name],power,3.,exposure=10.)
         self.assertEqual(result['states'][node.name]['atomTimeUpperAtomS'],200.)
         self.assertAlmostEqual(result['firstMissingInteractionUpperPerBarn'],600e-24)
+
+    def test_snapshot_checks_sources_without_relaxing_data_hashes(self):
+        with TemporaryDirectory() as folder:
+            folder=Path(folder);original=folder/'original';snapshot=folder/'snapshot'
+            relative=Path('scientific/example.py')
+            for root in (original,snapshot):(root/relative).parent.mkdir(parents=True)
+            (snapshot/relative).write_text('retained source');(original/relative).write_text('concurrent edit')
+            raw=original/'raw.json';raw.write_text('retained data')
+            identities={str(original/relative):sha(snapshot/relative),str(raw):sha(raw)}
+            with patch('audit_isomer_electron.ROOT',snapshot):
+                verify_inputs(identities,original)
+                with self.assertRaises(ValueError):verify_inputs(identities)
+                raw.write_text('changed data')
+                with self.assertRaisesRegex(ValueError,'Changed retained input'):verify_inputs(identities,original)
+                raw.write_text('retained data');(snapshot/relative).write_text('wrong source')
+                with self.assertRaisesRegex(ValueError,'Changed retained input'):verify_inputs(identities,original)
 
     def test_auditor_imports_in_a_fresh_command(self):
         subprocess.run([sys.executable,'-c','import audit_isomer_electron'],

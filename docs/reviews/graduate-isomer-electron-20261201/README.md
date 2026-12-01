@@ -142,6 +142,8 @@ No criterion can replace missing original measurements.
 | An unknown daughter stopped result writing. | The summary indexed a daughter absent from the decay chain. | A missing state had no record to read. | Classify absent daughters as unresolved. This preserves their count instead of discarding it. |
 | Hard-coded endpoint and radius could differ from the scenario. | The beta path duplicated evaluated and geometry inputs. | Two copies could describe different targets. | Read retained inputs and hash them. This preserves one source of truth. |
 | Non-finite path lengths could produce invalid output. | The stopping inverse checked negativity only. | An invalid distance could pass through the calculation. | Require finite nonnegative paths. This enforces the physical domain. |
+| The new lesson did not appear in the contents. | The renderer lists only registered topics. | A direct link existed, but readers could not find it in the contents. | Register the section in the existing topic list. This preserves the renderer and tests normal navigation. |
+| Concurrent edits stopped the live-source audit. | A shared source file no longer matched the retained input hash. | The study and working tree described different versions. | Run the audit from a committed source snapshot. Keep raw-data hashes strict and leave the concurrent edits unchanged. |
 | The audit command initially lacked its helper import path. | A direct helper import preceded the existing environment setup. | The test environment hid the missing setup step. | Import the established setup module first. A fresh-process test now checks the real command environment. |
 | Exact audit equality rejected a correct JSON round trip. | NumPy and Python accumulated floating-point sums differently. | The same sum differed at the last bits. | Use a 2e-15 relative allowance, with zero absolute allowance. Do not weaken physical gates. |
 
@@ -149,6 +151,9 @@ The [verification record](verification.json) gives exact checks and results.
 The [failure record](failures-and-provenance.json) preserves rejected attempts and source identities.
 Raw histories, libraries, source tables, and full result fields stay outside Git under `output/`.
 Run `audit_isomer_electron.py` with a new directory to repeat the retained-input audit.
+For archived verification, execute the committed snapshot copy and give the original repository path as the second argument.
+Only repository Python source paths map to the snapshot; raw data must still match their original hashes.
+The verification record identifies the exact snapshot commit and command.
 The [tutorial](../../UNDERSTANDING-MASS-SPINNER-07.md#isomer-beta-evidence) gives derivations, predictions, and assessment criteria.
 
 ## Next evidence that can change the decision

@@ -14,8 +14,21 @@ def require_sum(actual,expected):
         raise ValueError('Retained sum changed beyond its round-off allowance.')
 
 
-def read_checked(path):
-    record=json.loads(path.read_text());verify(record['inputSHA256'])
+def verify_inputs(identities,original_root=None):
+    if original_root is None:
+        verify(identities);return
+    original_root=Path(original_root).resolve()
+    for name,digest in identities.items():
+        path=Path(name)
+        if path.is_relative_to(original_root):
+            relative=path.relative_to(original_root)
+            if path.suffix=='.py' and relative.parts[0] in ('scientific','scripts'):
+                path=ROOT/relative
+        if sha(path)!=digest:raise ValueError(f'Changed retained input: {name}')
+
+
+def read_checked(path,original_root=None):
+    record=json.loads(path.read_text());verify_inputs(record['inputSHA256'],original_root)
     if record['qualified'] or record['appIntegrationAllowed']:
         raise ValueError('A conditional sensitivity cannot qualify the device or app.')
     return record
@@ -92,14 +105,18 @@ def thermal_scaling(cases,regional_powers):
     return results
 
 
-def audit(folder):
+def audit(folder,original_root=None):
     folder=Path(folder).resolve();folder.mkdir(exist_ok=False)
-    inputs={};isomers=[];betas=[];regional_powers={b:[] for b in ('copper','stainless316')}
+    inputs={};isomers=[];betas=[];libraries=set();regional_powers={b:[] for b in ('copper','stainless316')}
     for backing in ('copper','stainless316'):
         for seed in (707,808):
             for level in (1,2):
                 path=ROOT/f'output/isomer-controls-20261201/{backing}-s{seed}-e{level}/result.json'
-                r=read_checked(path);inputs[str(path)]=sha(path)
+                r=read_checked(path,original_root);inputs[str(path)]=sha(path)
+                manifest=next(Path(p) for p in r['inputSHA256'] if Path(p).name=='activation-library-v3.json')
+                if manifest not in libraries:
+                    files=json.loads(manifest.read_text())['files'].values()
+                    verify({row['path']:row['sha256'] for row in files});libraries.add(manifest)
                 if (r['backing'],r['seed'],r['energyRefinement'])!=(backing,seed,level) or len(r['regions'])!=64:
                     raise ValueError('Wrong isomer case or incomplete regions.')
                 coefficient=sum(row['missingInteractions']['firstMissingInteractionUpperPerBarn'] for row in r['regions'])
@@ -118,15 +135,16 @@ def audit(folder):
                         suppressedChannels=suppression_record(r,folder/f'{backing}-s{seed}-e{level}-suppressed.json'),
                         controlledParents=len(r['controls']),controlledMetastableStates=sum(len(c['states']) for c in r['controls'].values())))
         path=ROOT/f'output/tritium-beta-{backing}-v3-20261201/result.json'
-        betas.append(beta_summary(read_checked(path)));inputs[str(path)]=sha(path)
+        betas.append(beta_summary(read_checked(path,original_root)));inputs[str(path)]=sha(path)
     previous=ROOT/'docs/reviews/graduate-current-inventory-20261130/evidence/summary.json'
-    thermal=json.loads(previous.read_text());verify(thermal['inputSHA256']);inputs[str(previous)]=sha(previous)
+    thermal=json.loads(previous.read_text());verify_inputs(thermal['inputSHA256'],original_root);inputs[str(previous)]=sha(previous)
     scaled=thermal_scaling(thermal['thermal']['cases'],regional_powers)
     verify(inputs)
     result=dict(status='CONDITIONAL_NUMERICAL_STUDY',qualified=False,appIntegrationAllowed=False,
-        isomers=isomers,betas=betas,conditionalThermalScaling=scaled,inputSHA256=inputs,auditorSHA256=sha(Path(__file__)))
+        isomers=isomers,betas=betas,conditionalThermalScaling=scaled,inputSHA256=inputs,auditorSHA256=sha(Path(__file__)),
+        sourceSnapshotRoot=str(ROOT) if original_root else None,originalSourceRoot=str(original_root) if original_root else None)
     (folder/'summary.json').write_text(json.dumps(result,indent=2)+'\n')
     return result
 
 
-if __name__=='__main__':audit(sys.argv[1])
+if __name__=='__main__':audit(sys.argv[1],sys.argv[2] if len(sys.argv)>2 else None)
