@@ -151,3 +151,27 @@ test('a keyboard callback can replace data with fewer samples without replacing 
  assert.match(host.querySelector('.plot-readout')!.textContent!,/Response: 1, 2/);
  svg.dispatchEvent(new window.KeyboardEvent('keydown',{key:'Home'}));assert.match(host.querySelector('.plot-readout')!.textContent!,/Response: 0, 0/);
 });
+
+test('a small curve uses its labelled right axis while readouts retain physical values',t=>{
+ const {host,window}=fixture(t,360);
+ const large={...curve,label:'Heavy',x:[0,1],y:[0,100],xLabel:'Time (s)',yLabel:'Energy (J)'};
+ const small={...large,label:'Light',y:[0,.01],low:[0,.009],high:[0,.011],rightAxis:true};
+ renderPlots(host,[large,small],{revealUntil:.5});
+ assert.match(host.textContent!,/separate vertical scales/);
+ assert.match(host.querySelector('svg')!.textContent!,/Light · right axis/);
+ assert.match(host.querySelector('svg')!.textContent!,/Heavy · left axis/);
+ assert.equal(host.querySelectorAll('[data-axis="right"]').length,5);
+ const svg=host.querySelector('svg')!;
+ assert.match(host.querySelector('.plot-readout')!.textContent!,/Light: 0.5, 0.005/);
+ assert.doesNotMatch(svg.innerHTML,/NaN|Infinity/);
+ renderPlots(host,[large,{...small,rightAxis:false}],{revealUntil:1});
+ assert.equal(host.querySelector('svg'),svg);assert.equal(host.querySelectorAll('[data-axis="right"]').length,0);
+ assert.doesNotMatch(host.querySelector('figcaption')!.textContent!,/separate vertical scales/);
+});
+
+test('right-axis data remain finite when the left species is absent',t=>{
+ const {host}=fixture(t,300);
+ renderPlots(host,[{...curve,label:'Absent',x:[0,1],y:[null,null]},{...curve,label:'Present',x:[0,1],y:[1,2],rightAxis:true}]);
+ assert.equal(host.querySelectorAll('[data-axis="right"]').length,5);
+ assert.doesNotMatch(host.querySelector('svg')!.innerHTML,/NaN|Infinity/);
+});

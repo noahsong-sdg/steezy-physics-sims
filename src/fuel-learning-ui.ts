@@ -24,7 +24,7 @@ export function createFuelLearningTools({document:doc,host,onCompare=()=>{},samp
  const equilibrium=createEquilibriumCalculator({document:doc,host,sampleState});
  function drawComparison(){
   for(const [key,button]of buttons)button.setAttribute('aria-pressed',String(kind===key));
-  if(!kind||!result||pending)return;
+  if(!kind||!result||pending||comparisons.hidden||buttons.get(kind)!.hidden){instruction.hidden=true;description.textContent='';renderPlots(plots,[]);return;}
   const comparison=fuelLearningComparison(result,state,kind);description.textContent=comparison.scope;
   instruction.hidden=!comparison.needsRotation;
   instruction.textContent=comparison.needsRotation?'The gas is at rest. Both curves overlap. Select Play, or move Physical time to a rotating state. With no drive, start a powered run first.':'';
@@ -38,6 +38,9 @@ export function createFuelLearningTools({document:doc,host,onCompare=()=>{},samp
  }
  function update(next: FuelFieldResult,nextState: FuelFieldState,topic: string){
   equilibrium.update(next,nextState);
+  comparisons.hidden=!['composition','profile','cut','separation'].includes(topic);
+  doc.getElementById('fuel-equilibrium-calculator')!.hidden=topic!=='composition';
+  for(const [key,button]of buttons)button.hidden=['cut','separation'].includes(topic)?key!=='collection':key==='collection';
   result=next;state=nextState;pending=false;
   const timeSeries=['separation','spin','heat','thermal','momentum','inertia'].includes(topic)&&result.transport;
   const local=['composition','profile','cut','thermalProfile','gasEnergy','gasPressure'].includes(topic);

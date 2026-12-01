@@ -123,6 +123,7 @@ test('one-click comparisons use accepted data, invoke pause deliberately and nev
  const f=fixture(t),r=freeze(result()),sample=freeze({neutralRadS:7000,timeS:.4,thermal:{gasK:650}});
  const before=JSON.stringify({r,sample});f.tools.update(r,sample,'composition');
  for(const [index,key]of ['temperature','rotation','collection'].entries()){
+  f.tools.update(r,sample,key==='collection'?'cut':'composition');
   const button=f.node(`fuel-compare-${key}`) as HTMLButtonElement;assert.equal(button.disabled,false);button.click();
   assert.equal(f.comparisons,index+1);assert.equal(button.getAttribute('aria-pressed'),'true');
   assert.equal(f.buttons().filter(b=>b.getAttribute('aria-pressed')==='true').length,1);
@@ -149,4 +150,17 @@ test('pending or failed work clears comparison output, disables actions and cann
  assert.equal(f.node('fuel-input-coverage').dataset.match,'false');
  assert.equal(f.doc.querySelectorAll('svg').length,0,'a new accepted run must not resurrect a cleared comparison');
  for(const button of f.buttons())assert.equal(button.disabled,false);
+});
+
+test('learning sections follow the plot topic rather than repeating on every plot',t=>{
+ const f=fixture(t),r=result();
+ for(const topic of ['spin','heat','thermal','momentum','pump','inventory']){
+  f.tools.update(r,{},topic);
+  assert.equal(f.node('fuel-learning-comparisons').hidden,true);
+  assert.equal(f.node('fuel-equilibrium-calculator').hidden,true);
+ }
+ f.tools.update(r,{},'composition');assert.equal(f.node('fuel-learning-comparisons').hidden,false);assert.equal(f.node('fuel-equilibrium-calculator').hidden,false);
+ (f.node('fuel-compare-rotation') as HTMLButtonElement).click();assert.ok(f.node('fuel-learning-comparisons').querySelector('svg'));
+ f.tools.update(r,{},'cut');assert.equal(f.node('fuel-learning-comparisons').querySelector('svg'),null);assert.equal(f.node('fuel-learning-comparisons').hidden,false);assert.equal(f.node('fuel-equilibrium-calculator').hidden,true);
+ assert.deepEqual(f.buttons().filter(b=>!b.hidden).map(b=>b.textContent),['Collection radius']);
 });

@@ -144,7 +144,7 @@ export function setupPlaygroundGuide({document:doc=document,host,open,close,focu
   if(!canUseApparatus('centrifuge')){status.textContent='To use these guide controls, select Centrifuge.';return;}
   if(Object.hasOwn(controlFocus,key)){const view=tutorialPresentation(key);if(view?.plot&&!pending(key)){if(['current','collisions','drag','diffusion','thermal','gasTemperature','duration'].includes(key))transient();plot(view.plot);}if(key==='current')editCurrent();else focusRelated('controls',controlFocus[key]);return;}
   if(key==='inspect'||key==='view'||key==='modelInfo'){focusRelated(key==='modelInfo'?'info':key,key==='inspect'?'#fuel-component':null);return;}
-  if(key==='equilibrium'){open('plots');const calculator=node('fuel-equilibrium-calculator');calculator.open=true;calculator.scrollIntoView?.({block:'nearest'});calculator.querySelector('input')?.focus();return;}
+  if(key==='equilibrium'){plot('composition');open('plots');const calculator=node('fuel-equilibrium-calculator');calculator.open=true;calculator.scrollIntoView?.({block:'nearest'});calculator.querySelector('input')?.focus();return;}
   if(key==='look'){
    set('fuel-view-representation','tracers');set('fuel-view-cutaway',.62,'input');set('fuel-view-explode',0,'input');set('fuel-view-drive','all');doc.getElementById('fuel-reset-view')?.click();doc.getElementById('fuel-camera-cutaway')?.click();return;
   }
@@ -155,7 +155,7 @@ export function setupPlaygroundGuide({document:doc=document,host,open,close,focu
   if(key==='newRun'){node('fuel-new-run').click();return;}
   if(key==='cutPower'){
    const power=node('fuel-power');
-   if(!['spin','transport'].includes(node('fuel-motion-mode').value)){status.textContent='Before you cut power, select Coupled separation or Coupled spin-up. The selected physical time sets when the current changes.';return;}
+   if(!['spin','transport'].includes(node('fuel-motion-mode').value)){status.textContent='Before you cut power, select Coupled run. The selected physical time sets when the current changes.';return;}
    if(power.disabled){status.textContent='To change power, select a time below 60 s in an accepted coupled run.';return;}
    if(power.getAttribute('aria-pressed')!=='true'){status.textContent='The discharge is already off. The gas can continue to turn while wall drag decreases its angular momentum.';return;}
    plot('spin');power.click();return;

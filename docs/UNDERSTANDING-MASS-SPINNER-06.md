@@ -39,7 +39,7 @@ The changed inertia can also change rotation. Compare these effects with the liv
 
 [Open the diffusivity experiment](/?level=2&try=diffusionExperiment).
 
-Use Coupled separation with the two atomic isotopes and thermal evolution off.
+Use Coupled run with the two atomic isotopes and thermal evolution off.
 
 1. Select Rewind.
 2. Set a nonzero current.

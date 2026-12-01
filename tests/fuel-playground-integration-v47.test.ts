@@ -80,7 +80,7 @@ test('native range serialization preserves exact log defaults without masking ge
 
 test('mode selection reveals its diagnostic geometry without rerunning physics or replacing the user camera',async t=>{
  const f=fixture(t);await f.start();const result=f.ui.latest.result,requests=f.requests.length,v=f.viewers[0],pose=clone(v.pose);
- for(const [mode,representation,reading]of [['equilibrium','both','Ideal equilibrium'],['spin','tracers','same coupled run'],['flow','tracers','Dashed routes'],['transport','both','slower display clock']] as const){
+ for(const [mode,representation,reading]of [['equilibrium','both','Ideal equilibrium'],['spin','tracers','Coupled run calculates'],['flow','both','Ideal equilibrium'],['transport','both','slower display clock']] as const){
   f.change('fuel-motion-mode',mode,'change');
   assert.equal(f.node('fuel-view-representation').value,representation);assert.equal(v.built.motion.group.visible,true);
   assert.equal(v.built.tools.group.getObjectByName('Axially uniform gas field').visible,representation==='both');
@@ -311,6 +311,7 @@ test('conditional comparison buttons leave accepted drive history and pinned bas
  const pin=f.ui.nodes.view.querySelector('[aria-label="Pin accepted experiment as comparison A"]') as HTMLButtonElement;pin.click();await flush();
  const before=JSON.stringify(f.ui.latest),count=f.requests.length,buildCount=f.builds.length;
  for(const kind of ['temperature','rotation','collection']){
+  f.change('fuel-plot',kind==='collection'?'cut':'composition','change');
   f.node(`fuel-compare-${kind}`).click();assert.ok(f.node('fuel-learning-comparisons').querySelector('svg'));
   assert.match(f.node('fuel-learning-comparisons').textContent,/Isothermal equilibrium references/);
   assert.match(f.node('fuel-learning-comparisons').textContent,/do not predict drive, heating or extraction/);
@@ -406,7 +407,7 @@ test('pinned real apparatus stays immutable while both viewers share camera, phy
   const expected=comparisonDomain([a.asset.model.result,b.asset.model.result],layer as any);
   assert.deepEqual(a.built.tools.legend.domain,expected);assert.deepEqual(b.built.tools.legend.domain,expected);
  }
- for(const mode of ['transport','flow'] as const){
+ for(const mode of ['transport','spin'] as const){
   f.change('fuel-motion-mode',mode,'change');
   f.node('fuel-motion-play').click();b.animation(.1);
   const current=b.built.motion.group.children.find((o:THREE.Object3D)=>o.userData.tracers&&o.userData.ion);

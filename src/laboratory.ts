@@ -6,7 +6,7 @@ import type {IonSpecies, SpeciesResult} from './physics.js';
 export interface PlotCurve {
  label: string; x: readonly number[]; y: readonly (number | null)[]; xLabel: string; yLabel: string;
  low?: readonly (number | null)[]; high?: readonly (number | null)[]; xDomain?: readonly [number, number]; yDomain?: readonly [number, number];
- selectedX?: number; equalAspect?: boolean; color?: string; dash?: string; muted?: boolean;
+ rightAxis?: boolean; selectedX?: number; equalAspect?: boolean; color?: string; dash?: string; muted?: boolean;
  /** Reconstruct a chronological ordinate from canonical state between accepted knots. */
  sampleAt?: (x: number) => number | null;
  /** Keep physical event knots and their neighboring samples in dense history displays. */
@@ -211,13 +211,13 @@ function createPlotGroup(host:HTMLElement,initialGroup:PlotCurve[],options:PlotO
   }
   const left=75;let width=800,height=c.equalAspect?800:310,bottom=height-60,top=45,right=750,xmin=0,xmax=0,ymin=0,ymax=0,sx: ((x: number) => number) | undefined,sy: (y: number) => number;
   const figure=document.createElement('figure'),caption=document.createElement('figcaption'),svg=svgElement('svg',{preserveAspectRatio:'xMidYMid meet',role:'img'});
-  caption.textContent=c.yLabel+' against '+c.xLabel+(c.equalAspect?' · equal spatial scale':'');svg.setAttribute('aria-label',caption.textContent);
+  caption.textContent=c.yLabel+' against '+c.xLabel+(c.equalAspect?' · equal spatial scale':'')+(group.some(s=>s.rightAxis)?' · separate vertical scales; read each curve on its labelled axis':'');svg.setAttribute('aria-label',caption.textContent);
   let data=plotData(group);
   if(!finite(data.xmin))return;
   const draw=(nextWidth: number)=>{
-  width=nextWidth;svg.replaceChildren();updates.length=0;
+  width=nextWidth;svg.replaceChildren();updates.length=0;svg.setAttribute('aria-label',caption.textContent+'. Use the arrow keys to examine samples. Home and End select the endpoints.');
   const columns=Math.max(1,Math.floor((width-100)/220)),columnWidth=(width-100)/columns;
-  const legends=group.map(series=>plotLines(series.label,columnWidth-32));
+  const legends=group.map(series=>plotLines(series.label+(group.some(s=>s.rightAxis)?series.rightAxis?' · right axis':' · left axis':''),columnWidth-32));
   const rows: number[]=[];let legendY=18;
   for(let i=0;i<group.length;i+=columns){
    rows.push(legendY);legendY+=Math.max(...legends.slice(i,i+columns).map(lines=>lines.length))*15;
@@ -227,12 +227,19 @@ function createPlotGroup(host:HTMLElement,initialGroup:PlotCurve[],options:PlotO
   // typography or plotting area, when a narrow legend needs extra lines.
   const xLines=plotLines(c.xLabel,width-100),footer=60+(xLines.length-1)*15;
   height=c.equalAspect?Math.max(width,top+160+footer):310+(top-45)+(footer-60);
-  bottom=height-footer;right=width-(width<500?20:50);
+  bottom=height-footer;right=width-(group.some(s=>s.rightAxis)?75:width<500?20:50);
   svg.setAttribute('viewBox',`0 0 ${width} ${height}`);
   svg.setAttribute('style',`width:100%;min-width:180px;height:${height}px;display:block`);
   figure.setAttribute('style','overflow-x:auto');
-  ({xmin,xmax,ymin,ymax}=data);
-  if(c.yDomain)[ymin,ymax]=c.yDomain;
+  ({xmin,xmax}=data);
+  const rightGroup=group.filter(s=>s.rightAxis&&s.y.some(finite)),leftGroup=group.filter(s=>!s.rightAxis&&s.y.some(finite));
+  const leftData=rightGroup.length&&leftGroup.length?plotData(leftGroup):data,rightData=rightGroup.length?plotData(rightGroup):null;
+  ({ymin,ymax}=leftData);
+  let rightMin=rightData?.ymin??0,rightMax=rightData?.ymax??1;
+  if(rightGroup[0]?.yDomain)[rightMin,rightMax]=rightGroup[0].yDomain;
+  if(rightMin===rightMax){const d=rightMin===0?1:Math.abs(rightMin)*.05;rightMin-=d;rightMax+=d;}
+  const ordinate=(series:PlotCurve,y:number)=>series.rightAxis?bottom-(bottom-top)*(y-rightMin)/(rightMax-rightMin):sy(y);
+  if((leftGroup[0]??c).yDomain)[ymin,ymax]=(leftGroup[0]??c).yDomain!;
   if(c.xDomain)[xmin,xmax]=c.xDomain;
   if(c.equalAspect){
    // A metre has the same display length on both spatial axes, including
@@ -248,6 +255,7 @@ function createPlotGroup(host:HTMLElement,initialGroup:PlotCurve[],options:PlotO
    const y=ymin+(ymax-ymin)*i/4;
    svg.append(svgElement('path',{d:`M${left} ${sy(y)}H${right}`,stroke:'#34403a',fill:'none'}),svgElement('text',{x:left-10,y:sy(y)+4,'text-anchor':'end',fill:'#a8b4ae','font-size':12},format(y)));
   }
+  if(rightGroup.length)for(let i=0;i<=4;i++){const y=rightMin+(rightMax-rightMin)*i/4;svg.append(svgElement('text',{x:right+10,y:bottom-(bottom-top)*i/4+4,fill:rightGroup[0].color??'#d2956b','font-size':12,'data-axis':'right'},format(y)));}
   const ticks=Math.max(1,Math.min(4,Math.floor((right-left)/100)));
   for(let i=0;i<=ticks;i++){
    const x=xmin+(xmax-xmin)*i/ticks;
@@ -263,13 +271,13 @@ function createPlotGroup(host:HTMLElement,initialGroup:PlotCurve[],options:PlotO
     // Each finite contiguous segment gets its own uncertainty band; missing
     // bootstrap bounds must not be connected across an undefined collector.
     let segment: number[]=[];
-    const flush=()=>{if(segment.length){const points=[...segment.map(i=>[sx!(series.x[i]),sy(series.low![i]!)]),...[...segment].reverse().map(i=>[sx!(series.x[i]),sy(series.high![i]!)])];layer.append(svgElement('polygon',{points:points.map(p=>p.join(',')).join(' '),fill:color,'fill-opacity':.14}));segment=[];}};
+    const flush=()=>{if(segment.length){const points=[...segment.map(i=>[sx!(series.x[i]),ordinate(series,series.low![i]!)]),...[...segment].reverse().map(i=>[sx!(series.x[i]),ordinate(series,series.high![i]!)])];layer.append(svgElement('polygon',{points:points.map(p=>p.join(',')).join(' '),fill:color,'fill-opacity':.14}));segment=[];}};
     series.x.forEach((x,i)=>{if([x,series.low![i],series.high![i]].every(Number.isFinite))segment.push(i);else flush();});flush();
    }
-   series.x.forEach((x,i)=>{const y=series.y[i];if(!finite(x)||!finite(y)){connected=false;return;}path+=`${connected?'L':'M'}${sx!(x)} ${sy(y)} `;connected=true;});
+   series.x.forEach((x,i)=>{const y=series.y[i];if(!finite(x)||!finite(y)){connected=false;return;}path+=`${connected?'L':'M'}${sx!(x)} ${ordinate(series,y)} `;connected=true;});
    layer.append(svgElement('path',{d:path,stroke:color,'stroke-width':2,'stroke-dasharray':dash,'stroke-opacity':series.muted?.18:1,fill:'none'}));
    const last=series.x.length-1;
-   if(finite(revealed)&&last>=0&&finite(series.y[last]))layer.append(svgElement('circle',{cx:sx!(series.x[last]),cy:sy(series.y[last]),r:3,fill:color}));
+   if(finite(revealed)&&last>=0&&finite(series.y[last]))layer.append(svgElement('circle',{cx:sx!(series.x[last]),cy:ordinate(series,series.y[last]),r:3,fill:color}));
    };updates.push(update);update();
    const lx=80+(index%columns)*columnWidth,ly=rows[Math.floor(index/columns)];
    svg.append(svgElement('path',{d:`M${lx} ${ly-4}h20`,stroke:color,'stroke-width':2,'stroke-dasharray':dash,fill:'none'}));
@@ -279,7 +287,7 @@ function createPlotGroup(host:HTMLElement,initialGroup:PlotCurve[],options:PlotO
   });
   if(finite(c.selectedX)){
    const x=sx(c.selectedX);svg.append(svgElement('path',{d:`M${x} ${top}V${bottom}`,stroke:'#e8eae4','stroke-dasharray':'4 4'}));
-   for(const series of group){const i=c.equalAspect?series.x.indexOf(c.selectedX):series.x.lastIndexOf(c.selectedX);if(i>=0&&Number.isFinite(series.y[i]))svg.append(svgElement('circle',{cx:x,cy:sy(series.y[i]!),r:4,fill:'#e8eae4'}));}
+   for(const series of group){const i=c.equalAspect?series.x.indexOf(c.selectedX):series.x.lastIndexOf(c.selectedX);if(i>=0&&Number.isFinite(series.y[i]))svg.append(svgElement('circle',{cx:x,cy:ordinate(series,series.y[i]!),r:4,fill:'#e8eae4'}));}
   }
   cursor=svgElement('path',{stroke:'#e8eae4','stroke-dasharray':'4 4','pointer-events':'none'});svg.append(cursor);updateCursor(selected);
   };
@@ -340,7 +348,7 @@ function createPlotGroup(host:HTMLElement,initialGroup:PlotCurve[],options:PlotO
   }
   return {figure,setCursor,update(nextGroup,nextOptions){
    group=nextGroup;c=group[0];chronological=new Set(group.filter(series=>series.xLabel==='Time (s)'&&series.x.every((x,i)=>finite(x)&&(i===0||x>=series.x[i-1]))));({onSelect,announce=true,revealUntil}=nextOptions);revealed=revealUntil;selected=c.selectedX??revealed??selected;
-   caption.textContent=c.yLabel+' against '+c.xLabel+(c.equalAspect?' · equal spatial scale':'');
+   caption.textContent=c.yLabel+' against '+c.xLabel+(c.equalAspect?' · equal spatial scale':'')+(group.some(s=>s.rightAxis)?' · separate vertical scales; read each curve on its labelled axis':'');
    data=plotData(group);samples=data.samples;
    readout.setAttribute('aria-live',announce?'polite':'off');
    if(finite(revealed))svg.dataset.visibleUntil=String(revealed);else delete svg.dataset.visibleUntil;

@@ -130,9 +130,29 @@ test('reference animation beyond the run shares its view without serializing a p
   const EventType=f.node('fuel-motion-mode').ownerDocument.defaultView.Event;
   f.node('fuel-motion-mode').dispatchEvent(new EventType('change',{bubbles:true}));
   f.node('fuel-motion-play').click();f.advance(10000);
-  const shared=f.ui.capture();assert.equal(shared.fuelRun.mode,mode);assert.equal(shared.fuelRun.timeS,0);
+  const shared=f.ui.capture();assert.equal(shared.fuelRun.mode,'equilibrium');assert.equal(shared.fuelRun.timeS,0);
   const restored=readScenario(new URL(scenarioLink('https://example.org/',shared)).search).scenario;
   const previous=f.fuel.latest;assert.equal(f.ui.restore(restored),true);await accepted(f,previous);
-  assert.equal(f.node('fuel-motion-mode').value,mode);assert.equal(f.node('fuel-motion-time').hidden,true);
+  assert.equal(f.node('fuel-motion-mode').value,'equilibrium');assert.equal(f.node('fuel-motion-time').hidden,true);
  }
+});
+
+ test('Copy link closes by button and Escape without a late clipboard status reopening it',async t=>{
+ const f=fixture(t);await accepted(f,null);let done!:()=>void;
+ navigator.clipboard.writeText=()=>new Promise<void>(resolve=>{done=resolve;});
+ f.node('share-playground').click();await flush();assert.equal(f.node('share-dismiss').hidden,false);
+ f.node('share-dismiss').click();done();await flush();
+ assert.equal(f.node('share-link').hidden,true);assert.equal(f.node('share-status').textContent,'');
+ f.node('share-playground').click();await flush();
+ const doc=f.node('share-link').ownerDocument;doc.dispatchEvent(new doc.defaultView.KeyboardEvent('keydown',{key:'Escape'}));
+ done();await flush();assert.equal(f.node('share-dismiss').hidden,true);assert.equal(f.node('share-link').hidden,true);
+ assert.equal(doc.activeElement,f.node('share-playground'));assert.equal(f.node('share-status').textContent,'');
+ });
+
+test('an old flow-reference link restores as equilibrium without discarding its run',async t=>{
+ const f=fixture(t);await accepted(f,null);const saved=f.ui.capture();
+ const previous=f.fuel.latest;assert.equal(f.ui.restore({...saved,fuelRun:{...saved.fuelRun,mode:'flow',timeS:0}}),true);
+ await accepted(f,previous);assert.equal(f.node('fuel-motion-mode').value,'equilibrium');
+ assert.deepEqual(f.ui.capture().fuelRun.events,saved.fuelRun.events);
+ assert.equal(f.ui.capture().fuelRun.timeS,0);
 });

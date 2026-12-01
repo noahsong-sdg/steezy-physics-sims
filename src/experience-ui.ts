@@ -19,6 +19,11 @@ export function setupExperience({selectMode,invalidate,showView,showResearch,onL
  const shared=readScenario(location.search),initial=readExperience(location.search),requestedMachine=new URLSearchParams(location.search).get('machine');
  const navigation=document.querySelector<HTMLElement>('.level-navigation'),view=document.defaultView;
  const apparatus=$('marathon-apparatus');
+ const shareDocument=document;
+ const dismiss=document.createElement('button');dismiss.type='button';dismiss.id='share-dismiss';dismiss.textContent='Close link';dismiss.hidden=true;$('share-status').after(dismiss);
+ const closeShare=()=>{shareRevision++;$('share-link').hidden=true;$('share-status').textContent='';dismiss.hidden=true;};
+ const escapeShare=(event:KeyboardEvent)=>{if(event.key==='Escape'&&!dismiss.hidden){closeShare();$('share-playground').focus();}};
+ dismiss.addEventListener('click',()=>{closeShare();$('share-playground').focus();});document.addEventListener('keydown',escapeShare);
  let level:ExperienceLevel,savedPlay:PlaySettings=initial.settings,shareRevision=0,hydrating=false,cancelDeferred=()=>{};
  const defaults={
  '2':captureScenario(document,'2'),'3':captureScenario(document,'3'),'4':captureScenario(document,'4'),
@@ -31,7 +36,7 @@ export function setupExperience({selectMode,invalidate,showView,showResearch,onL
   $('play-mass-b').value=$('mass-b').value;
   $('play-mass-b-value').textContent=`${$('mass-b').value} u`;
   if(level==='1'&&!hydrating)savedPlay=read();
-  shareRevision++;$('share-link').hidden=true;$('share-status').textContent='';
+  closeShare();
  };
  const machineNavigation=navigation?mountMachineNavigation(navigation,'centrifuge',chooseMachine):undefined;
  function chooseMachine(id:StudyMachine){
@@ -115,9 +120,9 @@ export function setupExperience({selectMode,invalidate,showView,showResearch,onL
   $('mass-b').value=$('play-mass-b').value;$('mass-b').dispatchEvent(new Event('input'));
  });
  $('share-playground').addEventListener('click',()=>{void (async()=>{
-  let href;
+  let href;dismiss.hidden=false;
   try{href=scenarioLink(location.href,capture());}catch(error){$('share-status').textContent=error&&typeof error==='object'&&'message' in error?String(error.message):'';return;}
-  const revision=shareRevision;$('share-link').value=href;$('share-link').hidden=false;
+  const revision=shareRevision;$('share-link').value=href;$('share-link').hidden=false;dismiss.hidden=false;
   try{await navigator.clipboard.writeText(href);if(revision===shareRevision)$('share-status').textContent=level==='2'&&apparatus?.value==='centrifuge'?'Run link copied. Opening it recalculates the run. The camera and calculator are separate.':'Experiment link copied.';}
   catch{if(revision===shareRevision)$('share-status').textContent='Select and copy the experiment link below.';}
  })();});
@@ -138,5 +143,5 @@ export function setupExperience({selectMode,invalidate,showView,showResearch,onL
  if(!shared.scenario&&(machine==='source'||machine==='blanket'))chooseMachine(machine);
  if(shared.scenario)restore(shared.scenario);
  if(shared.invalid||initial.invalid)$('share-status').textContent='This experiment link is not supported. The default settings are loaded.';
- return {refresh,sync,capture,restore,reset,dispose(){cancelDeferred();},get level(){return level;}};
+ return {refresh,sync,capture,restore,reset,dispose(){cancelDeferred();shareRevision++;shareDocument.removeEventListener('keydown',escapeShare);dismiss.remove();},get level(){return level;}};
 }

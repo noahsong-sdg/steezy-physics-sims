@@ -58,9 +58,9 @@ test('coupled gas views keep the same accepted state, time and pause state',asyn
   f.change('fuel-motion-mode',mode,'change');
   assert.equal(Number(f.node('fuel-motion-time').value),.3);assert.equal(f.animation,null);
   assert.equal(f.ui.latest,accepted);assert.equal(f.requests.length,count);
-  assert.match(f.node('fuel-mode-reading').textContent,/same coupled run/);
+  assert.match(f.node('fuel-mode-reading').textContent,/Coupled run calculates/);
  }
- assert.match(f.node('fuel-mode-help').textContent,/does not calculate chamber flow/);
+ assert.match(f.node('fuel-mode-help').textContent,/calculates chamber flow/);
 });
 
 test('plot guidance identifies controls, normalized density, and derived thermal fields',async t=>{
@@ -106,7 +106,7 @@ test('gas playback pauses, seeks exact physical time, respects reduced motion an
  const before=f.motionCalls.at(-1).time;f.node('fuel-motion-play').click();assert.equal(f.animation,null);assert.equal(f.motionCalls.at(-1).time,before);
  f.change('fuel-motion-mode','spin','change');assert.equal(f.node('fuel-motion-time').hidden,false);
  f.change('fuel-motion-time',.3);assert.equal(f.motionCalls.at(-1).time,.3);assert.equal(f.motionCalls.at(-1).mode,'spin');assert.equal(f.animation,null);assert.equal(f.node('fuel-motion-time-label').textContent,'0.3 s');
- f.change('fuel-motion-mode','flow','change');assert.equal(f.node('fuel-motion-time').hidden,true);assert.equal(f.motionCalls.at(-1).mode,'flow');assert.equal(f.node('fuel-motion-time-label').textContent,'Reference');assert.match(f.node('fuel-motion-clock').textContent,/^Reference Q [\d.]+ Pa·m³\/s · 1 s screen =.*ions.*gas.*m\/s/);
+ f.change('fuel-motion-mode','flow','change');assert.equal(f.node('fuel-motion-time').hidden,true);assert.equal(f.motionCalls.at(-1).mode,'equilibrium');assert.equal(f.node('fuel-motion-time-label').textContent,'Reference');
  f.node('fuel-motion-restart').click();assert.equal(f.motionCalls.at(-1).time,0);
  f.node('fuel-motion-play').click();f.reduce();assert.equal(f.animation,null);assert.equal(f.requests.length,1);
 });
@@ -121,14 +121,11 @@ test('pending, failed and inactive states stop gas playback and accepted results
  f.ui.setActive(false);assert.equal(f.animation,null);
 });
 
-test('flow clock preserves pump-speed comparisons and bounds extreme packet sampling rates',async t=>{
- const f=fixture(t,{motion:true});f.ui.setActive(true);await flush();f.change('fuel-motion-mode','flow','change');
- const scale=f.motionCalls.at(-1).scale;
- f.change('fuel-pumpSpeedM3S',Math.log10(.04));await settle();
- assert.ok(Math.abs(f.motionCalls.at(-1).scale/scale-1)<=8*Number.EPSILON,'ordinary pump comparisons preserve the clock to floating-point roundoff');
- const doubled=fuelMotionState(f.motionCalls.at(-1).result,0,'flow').turnoverHz*scale;assert.ok(Math.abs(doubled-.5)<1e-12);
- f.change('fuel-pumpSpeedM3S',0);await settle();const last=f.motionCalls.at(-1);
- assert.ok(last.scale<scale);assert.ok(fuelMotionState(last.result,0,'flow').turnoverHz*last.scale<=.500000000001);
+test('only two gas views are offered and legacy flow selection uses equilibrium',async t=>{
+ const f=fixture(t,{motion:true});f.ui.setActive(true);await flush();
+ assert.deepEqual([...f.node('fuel-motion-mode').options].filter(o=>!o.hidden).map(o=>o.value),['transport','equilibrium']);
+ f.change('fuel-motion-mode','flow','change');assert.equal(f.node('fuel-motion-mode').value,'equilibrium');
+ assert.equal(f.motionCalls.at(-1).mode,'equilibrium');
 });
 
 test('centrifuge stays idle until activated and physical logarithmic coordinates reach the worker',async t=>{
@@ -401,7 +398,7 @@ test('the beginner guide explains every actual gas-view and plot menu option wit
  const reference=guide.split('## What do the menu options mean?')[1].split('## What comes next?')[0];
  for(const id of ['fuel-motion-mode','fuel-plot'])for(const option of f.node(id).options)
   assert.ok(reference.includes(`| ${option.textContent} |`),`missing explanation for ${id}: ${option.textContent}`);
- assert.match(reference,/Coupled spin-up \| The same speeds, radial distributions and rotation clock/);
+ assert.match(reference,/Coupled run \| Rotation and radial transport evolve together/);
  assert.match(reference,/does not calculate inlet\/outlet fluid motion/i);
  assert.match(reference,/This differs from constant-current operation/);
  assert.match(reference,/The two species have the same local temperature/);

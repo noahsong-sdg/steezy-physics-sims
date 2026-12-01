@@ -39,7 +39,7 @@ Current gives torque. Torque changes rotation. Rotation changes the atom distrib
 Heating can weaken that redistribution, and the collection radius determines which atoms we keep.
 Thus, a fast gas does not necessarily give a useful product.
 
-Use Coupled separation. [The menu table](#views) explains the other options.
+Use Coupled run. [The menu table](#views) explains the other options.
 [Tutorial 1](https://fieldwork-plasma-lab.fieldwork-plasma-lab.workers.dev/start.html) explains the fusion plant and its fuel supply.
 The [first guide](UNDERSTANDING-MASS-SPINNER.md) explains ions and neutral atoms.
 
@@ -368,7 +368,7 @@ Atoms still move and collide. Their distribution stays constant because opposing
 Redistribution must have sufficient time, with rotation and temperature almost constant during that time.
 An outlet, a changing drive or a short run can prevent this state.
 
-Coupled separation calculates a changing distribution. The last point of a run can still have radial transport.
+Coupled run calculates a changing distribution. The last point of a run can still have radial transport.
 [Open the diffusion experiment](/?level=2&try=diffusionExperiment) to compare distributions at the same physical time with different diffusivities.
 Diffusivity sets the rate of radial redistribution in this model.
 
@@ -523,7 +523,7 @@ Use the two coupled views to answer different questions about one run. Use the r
 <details>
 <summary>Controls & plot reference</summary>
 
-Start with Coupled separation and one plot related to your question. The other views answer different questions about the same equipment.
+Start with Coupled run and one plot related to your question. The equilibrium reference gives an ideal comparison. It does not calculate the time needed to reach equilibrium.
 Gas view changes the display, not the physics. Use Controls to set optional models to on.
 
 <!-- diagram:views -->
@@ -531,9 +531,7 @@ Gas view changes the display, not the physics. Use Controls to set optional mode
 | Gas view | Meaning and limit |
 |---|---|
 | Equilibrium reference | Ideal equilibrium at the bulk reference's last speed. This is not the coupled model's last state. |
-| Coupled separation | Density shading and gas-shell displacement during the run. Open rings show ions. Filled dots show neutral gas. |
-| Coupled spin-up | The same speeds, radial distributions and rotation clock. The density surface is hidden so you can see the markers. |
-| Flow · reference | A schematic reference. It does not calculate inlet/outlet fluid motion or changes in rotor motion caused by flow. |
+| Coupled run | Rotation and radial transport evolve together. Density shading and gas-shell displacement during the run. Open rings show ions. Filled dots show neutral gas. |
 
 Both coupled views show rotation at a lower display rate so you can see it. This display scale does not change the calculated speed.
 A change of Gas view returns playback to time zero. For a comparison, select the same physical time again.
@@ -601,6 +599,10 @@ After a change, wait until the calculation finishes.
 | View; gas view; time | Display and selected time only. These controls do not change physical inputs. |
 
 </details>
+
+Small curves can use a separate right axis. Read the axis named in each legend. Equal displayed heights do not mean equal physical values.
+Clear Separate vertical scales to compare all curves on one scale.
+Pumping remains a separate calculation. It does not calculate inlet/outlet fluid motion.
 
 ## What comes next?
 

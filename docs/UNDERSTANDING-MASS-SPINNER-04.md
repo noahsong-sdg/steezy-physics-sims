@@ -36,7 +36,7 @@ Outer rings have more volume, so an average of equally spaced radial percentages
 [Open the collection experiment](/?level=2&try=collectionExperiment).
 
 1. Select Isotope separation.
-2. Select Coupled separation with the two isotopes in the feed.
+2. Select Coupled run with the two isotopes in the feed.
 3. Select two radii on the collection curve.
 4. Read the purity and recovery in the plot readout.
 

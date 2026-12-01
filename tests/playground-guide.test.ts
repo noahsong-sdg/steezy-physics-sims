@@ -200,7 +200,7 @@ test('cut power is a single explicit intervention, never a power-on or hidden re
  f.workspace.launchGuideAction('cutPower');assert.equal(cuts,1);assert.equal(fuel.time.value,time);assert.equal(restarts,0);assert.equal(fuel.plot.value,'spin');assert.equal(f.node('window-plots').hidden,false);
  f.workspace.launchGuideAction('cutPower');assert.equal(cuts,1);assert.match(f.node('guide-status').textContent,/already off/);
  fuel.mode.value='equilibrium';fuel.power.setAttribute('aria-pressed','true');
- f.workspace.launchGuideAction('cutPower');assert.equal(cuts,1);assert.equal(fuel.mode.value,'equilibrium');assert.match(f.node('guide-status').textContent,/Before you cut power, select Coupled separation/);
+ f.workspace.launchGuideAction('cutPower');assert.equal(cuts,1);assert.equal(fuel.mode.value,'equilibrium');assert.match(f.node('guide-status').textContent,/Before you cut power, select Coupled run/);
  fuel.mode.value='transport';fuel.power.disabled=true;
  f.workspace.launchGuideAction('cutPower');assert.equal(cuts,1);assert.match(f.node('guide-status').textContent,/select a time below 60 s in an accepted coupled run/);
  f.workspace.launchGuideAction('newRun');assert.equal(restarts,1);

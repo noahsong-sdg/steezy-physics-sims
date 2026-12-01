@@ -75,7 +75,7 @@ A constant speed does not imply zero energy use. At constant speed, the drive ca
 
 [Open the heat experiment](/?level=2&try=heatExperiment).
 
-1. Select Centrifuge → Coupled separation, Isotope separation and an atomic lithium feed.
+1. Select Centrifuge → Coupled run, Isotope separation and an atomic lithium feed.
    Set thermal evolution to off. Set Run duration to 1 s.
 2. Select Rewind. Set current to 0.03 A. Select New run to remove earlier power switches.
    Wait until the calculation finishes.

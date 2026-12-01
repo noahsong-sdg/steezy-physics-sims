@@ -145,7 +145,9 @@ export function setupFuelCentrifuge({document:doc=document,request=requestSimula
  const controlHelp=el('details');controlHelp.id='fuel-control-help';
  controlHelp.append(el('summary','Which controls change physics?'),el('p','Start with current, magnetic field, gas temperature and duration. These controls run the physical model again.'),el('p','View and playback controls change only the display. Pumping, stages and fuel inventory are separate reference calculations. They do not change flow in the closed vessel.'),el('p','To calculate temperature changes, select Evolve gas & liner temperature. Otherwise the gas stays at its bath temperature.'));
  const experimentName=el('h3','Ideal gas experiment');experimentName.id='fuel-experiment-name';nodes.controls.prepend(experimentName,controlHelp);
- const motionMode=makeSelect(motionBar,'fuel-motion-mode','Gas view',[['equilibrium','Equilibrium reference'],['transport','Coupled separation'],['spin','Coupled spin-up'],['flow','Flow · reference']]);
+ const motionMode=makeSelect(motionBar,'fuel-motion-mode','Gas view',[['transport','Coupled run'],['equilibrium','Equilibrium reference'],['spin','Coupled run'],['flow','Equilibrium reference']]);
+ // Retain old identifiers for saved links and tutorial actions.
+ for(const option of motionMode.options)option.hidden=['spin','flow'].includes(option.value);
  motionMode.value='transport';
  const play=el('button','Pause'),restart=el('button','Rewind'),clock=el('output'),seek=el('input'),legend=el('span'),power=el('button','Drive on'),newRun=el('button','New run');legend.className='fuel-motion-legend';
  power.id='fuel-power';newRun.id='fuel-new-run';power.setAttribute('aria-label','Toggle discharge power');
@@ -156,8 +158,8 @@ export function setupFuelCentrifuge({document:doc=document,request=requestSimula
  const modeReading=el('p');modeReading.id='fuel-mode-reading';modeReading.className='fuel-mode-reading';motionBar.append(modeReading);
  const modeDescriptions:Record<FuelMotionMode,string>={
   equilibrium:'Ideal equilibrium density, not the final state of this run. Blue arrows show ions; cream arrows show gas.',
-  transport:'The same coupled run as Coupled spin-up, with density rings and gas-shell displacement arrows. Radii and plots use physical time. Rotation uses a slower display clock.',
-  spin:'The same coupled run as Coupled separation, without density rings. Open markers show ions; filled markers show gas. Rotation uses a slower display clock.',
+  transport:'Coupled run calculates rotation and radial transport over physical time. Density rings and arrows show gas redistribution. Radii and plots use physical time. Rotation uses a slower display clock.',
+  spin:'Coupled run calculates rotation and radial transport over physical time. Open markers show ions; filled markers show gas. Rotation uses a slower display clock.',
   flow:'Dashed routes show reference throughput. Rotation uses a slower display clock. The model does not calculate chamber flow.'
  };
  const timeLabel=el('output');timeLabel.id='fuel-motion-time-label';timeLabel.setAttribute('aria-live','off');motionBar.insertBefore(timeLabel,legend);
@@ -211,16 +213,17 @@ export function setupFuelCentrifuge({document:doc=document,request=requestSimula
  selector.value='spin';
  const plotIdentity=el('p','No accepted run');plotIdentity.id='fuel-plot-state';plotIdentity.className='fuel-result-identity';nodes.plots.append(plotIdentity);
  const plotHelp=el('p');plotHelp.id='fuel-plot-control-help';nodes.plots.append(plotHelp);
+ const scaleLabel=el('label','Separate vertical scales for small curves'),separateScales=el('input');separateScales.type='checkbox';separateScales.checked=true;separateScales.id='fuel-separate-scales';scaleLabel.htmlFor=separateScales.id;scaleLabel.prepend(separateScales);nodes.plots.append(scaleLabel);separateScales.addEventListener('change',()=>{plotsDirty=true;draw();});
  const plotComparison=el('details');plotComparison.id='fuel-plot-comparison';plotComparison.append(el('summary','Compare related plots'),
   el('p','Rotation: spin-up shows speeds; angular momentum checks the torque balance; gas inertia summarizes the mass distribution. These describe the same run.'),
   el('p','Composition: Composition shows local isotope percentage; Species density shows concentration relative to its own mean. Purity & recovery scans collection radius. Separation over time follows your selected cut.'),
   el('p','Heat: Drive & work checks the energy budget. Temperature shows history; Temperature profile shows radius. Species energy and gas pressure derive from the same local inventories and temperature.'),
   el('p','Reference calculations: stages, pumping, magnetic leverage, fuel inventory and vapor pressure are separate estimates. They do not add extraction, chamber flow or surface loss to this run.'));
- nodes.plots.append(plotComparison);
+ nodes.view.append(plotComparison);
  const viewHelp=el('details');viewHelp.id='fuel-mode-help';viewHelp.append(el('summary','Compare gas views'),
-  el('p','Coupled separation and Coupled spin-up show the same calculated state. Separation adds density rings and displacement arrows. Spin-up makes rotation easier to see. Switching between them keeps physical time.'),
-  el('p','Equilibrium reference uses the endpoint speed of the uniform-inertia reference. It does not show finite-time transport.'),
-  el('p','Flow · reference adds a throughput packet from the pumping estimate. It does not calculate chamber flow or extract gas from the run.'));
+  el('p','Coupled run follows drive torque, ion–neutral transfer and radial redistribution over time. Diffusivity and losses affect its response.'),
+  el('p','Equilibrium reference calculates ideal radial density at fixed temperature and rotation. It uses the final speed from the uniform-inertia reference. This is not the coupled run’s predicted final state.'),
+  el('p','The pumping estimate remains under Plots. Neither view calculates chamber flow or extracts gas.'));
  nodes.view.append(viewHelp);
  const metrics=el('div'),plotHost=el('div'),explanation=el('p'),exportButton=el('button','Export'),compositionReadout=el('output');
  compositionReadout.id='fuel-composition-readout';compositionReadout.hidden=true;compositionReadout.setAttribute('aria-live','off');
@@ -441,6 +444,7 @@ export function setupFuelCentrifuge({document:doc=document,request=requestSimula
  newRun.addEventListener('click',()=>{changed();void run();});
  power.addEventListener('click',()=>{if(power.disabled||!latest)return;const current=sampleFuelTransport(latest.result.transport!,elapsed).currentA??latest.result.config.currentA;if(current>0)lastPoweredCurrent=current;controls.get('currentA')!.input.value=String(current>0?0:lastPoweredCurrent);changed({target:controls.get('currentA')!.input});});
  motionMode.addEventListener('change',()=>{
+  if(motionMode.value==='flow')motionMode.value='equilibrium';
   const coupledSwap=['spin','transport'].includes(displayedMode)&&['spin','transport'].includes(motionMode.value);
   if(!coupledSwap){elapsed=0;playing=!reducedMotion?.matches;}
   views.presentMode(motionMode.value as FuelMotionMode);draw();playback();
@@ -678,7 +682,13 @@ export function setupFuelCentrifuge({document:doc=document,request=requestSimula
   if(topic==='inventory'){const scan=[...new Set([...Array.from({length:100},(_,i)=>(i+1)/100),c.burnFraction])].sort((a,b)=>a-b).map(burn=>{const scale=r.fuelCycle.grossTritiumKg*c.burnFraction*1000;return {burn,gross:scale/burn,exhaust:scale*(1/burn-1)};});curves=(['gross','exhaust'] as const).map(k=>curve(k,scan,'burn',k,'Burned / injected tritium','Processing inventory (g)'));values=[['Unburned exhaust inventory',r.fuelCycle.exhaustTritiumKg*1000,'g'],['Gross circulation inventory',r.fuelCycle.grossTritiumKg*1000,'g']];}
   if(topic==='lithium'){const scan=[...new Set([...Array.from({length:81},(_,i)=>298.14+(1599.99-298.14)*i/80),c.linerK])].sort((a,b)=>a-b).map(temperature=>({temperature,pressure:lithiumVaporPressurePa(temperature)}));curves=[curve('NIST equilibrium vapor pressure',scan,'temperature','pressure','Temperature (K)','Equilibrium vapor pressure (Pa)')];values=[['Reference outer gas pressure',r.pumping.wallPa,'Pa'],['Initial liner saturation pressure',r.lithium.wallVaporPressurePa,'Pa'],['Reference gas / initial saturation',r.lithium.wallSaturationRatio,'']];}
   curves=curves.map((curve,i)=>({...curve,color:['#94d9cd','#e5ab70','#95b3d4','#d1bc87','#c2a5d4','#dc9292'][i%6],muted:topic!=='composition'&&views.state.species!=='all'&&curve.label===(views.state.species==='light'?r.pair.heavy:r.pair.light)}));
+  if(separateScales.checked)curves=curves.map(line=>{
+   const purity=topic==='separation'&&(line.label==='Light purity'||line.label==='Uniform-inertia equilibrium reference')||topic==='cut'&&line.label==='Inner light purity';
+   const small=['gasEnergy','pump','momentum'].includes(topic)&&(line.label===r.pair.light||line.label==='Ions');
+   return {...line,rightAxis:purity||small};
+  });
   if(capture)return curves;
+  scaleLabel.hidden=!['separation','cut','gasEnergy','pump','momentum'].includes(topic);
   if(pinned){const baseline=draw({result:pinned.result},true)!;curves=[...baseline.map(curve=>({...curve,label:`A · ${curve.label}`,dash:'5 4'})),...curves.map(curve=>({...curve,label:`B · ${curve.label}`}))];curves=curves.map(curve=>{if(curve.xLabel!=='Time (s)')return curve;const n=curve.x.findIndex(t=>t>limit);if(n<0)return {...curve,xDomain:[0,limit] as const};const x=curve.x.slice(0,n),y=curve.y.slice(0,n);if(n&&x.at(-1)!<limit){const f=(limit-x.at(-1)!)/(curve.x[n]-x.at(-1)!);y.push(curve.sampleAt?curve.sampleAt(limit):y.at(-1)===null||curve.y[n]===null?null:y.at(-1)!+(curve.y[n]-y.at(-1)!)*f);x.push(limit);}return {...curve,x,y,xDomain:[0,limit] as const};});}
   if(topic==='composition')curves=zoomCompositionCurves(curves);
   compositionReadout.hidden=topic!=='composition';
@@ -716,7 +726,7 @@ export function setupFuelCentrifuge({document:doc=document,request=requestSimula
   if(saved&&(!Number.isFinite(saved.initialCurrentA)||saved.initialCurrentA<0||saved.initialCurrentA>.2))throw new RangeError('Initial current must be between 0 and 0.2 A.');
   if(saved&&(!['equilibrium','transport','spin','flow'].includes(saved.mode)||!Number.isFinite(saved.timeS)||saved.timeS<0||saved.timeS>config.durationS))throw new RangeError('Saved gas view and time must lie in the run.');
   changed();currentEvents=structuredClone(events);operatingConfig=saved?{...read(),currentA:saved.initialCurrentA}:null;resume=null;
-  motionMode.value=saved?.mode??'transport';elapsed=saved?.timeS??0;playing=false;playback();
+  motionMode.value=saved?.mode==='flow'?'equilibrium':saved?.mode??'transport';elapsed=saved?.timeS??0;playing=false;playback();
  }
  dependencies();
  return {nodes,read,run,captureRun,restoreRun,get latest(){return latest;},setActive(value:boolean){if(disposed)return;active=!!value;if(active){if(dirty)void run();else if(latest)void showGeometry(latest).catch(error=>{if(!disposed)status.textContent=`3D unavailable: ${message(error)}`;});}else{clearTimeout(timer);viewer?.setAnimation(null);sensitivity.cancelPending();}},dispose(){disposed=true;active=false;revision++;doc.removeEventListener('mass-spinner:panel-visibility',plotVisibility);renderPlots(plotHost,[]);cancelExport();clearTimeout(timer);controller?.abort();reducedMotion?.removeEventListener('change',reduce);playbackPosition.dispose();learning.dispose();comparisons.dispose();qualification.dispose();argonReference.dispose();spatialExperiment.dispose();sensitivity.dispose();if(tools)viewer?.select(null);burst?.dispose();baselineBurst?.dispose();tools?.dispose();baselineTools?.dispose();baselineViewer?.dispose();viewer?.dispose();}};
