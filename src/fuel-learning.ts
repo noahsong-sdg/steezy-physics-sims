@@ -48,7 +48,7 @@ export function fuelLearningComparison(result: FuelFieldResult, state: FuelField
  const cases=variants.map(([omega,temperatureK])=>{
   const beta=result.pair.masses.map(m=>m*1.66053906892e-27*(omega*R)**2/(2*1.380649e-23*temperatureK));
   const profiles=Array.from({length:81},(_,i)=>{
-   const radiusM=R*i/80,y=(i/80)**2,light=radialPDF(beta[0],y),heavy=radialPDF(beta[1],y),total=x*light+(1-x)*heavy;
+   const radiusM=R*(i/80),y=(i/80)**2,light=radialPDF(beta[0],y),heavy=radialPDF(beta[1],y),total=x*light+(1-x)*heavy;
    return {radiusM,lightFraction:total>0?x*light/total:null};
   });
   const cuts=kind==='collection'?[c.cutFraction,c.cutFraction>.5?c.cutFraction/2:(1+c.cutFraction)/2]:[c.cutFraction];

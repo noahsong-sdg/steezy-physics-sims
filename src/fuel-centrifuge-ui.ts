@@ -60,7 +60,7 @@ const fields: readonly FuelField[]=[
  ['conductivitySm','Effective perpendicular conductivity','S/m',-2,2,.1,true,'Mechanical assumptions'],
  ['driveInnerFraction','Drive annulus inner radius / a','',.05,.95,.01,false,'Mechanical assumptions'],
  ['radiusM','Vessel radius','m',.05,.3,.01,false,'Geometry & gas'],['lengthM','Vessel length','m',.2,2,.05,false,'Geometry & gas'],
- ['pressurePa','Volume-mean neutral pressure','Pa',0,2,.05,true,'Geometry & gas'],['lightFraction','Reference light-species fraction','',0,1,.0001,false,'Geometry & gas'],
+ ['pressurePa','Volume-mean neutral pressure','Pa',0,2,.05,true,'Geometry & gas'],['lightFraction','Feed light-species fraction','',0,1,.0001,false,'Geometry & gas'],
  ['radialDiffusivityM2S','Assumed radial diffusivity','m²/s',-4,1,.1,true,'Geometry & gas'],
  ['cutFraction','Inner collection radius / a','',0,1,.01,false,'Collection & stages'],
  ['stages','Ideal countercurrent stages','',1,12,1,false,'Collection & stages'],['feedStage','Feed stage','',1,12,1,false,'Collection & stages'],
@@ -91,6 +91,25 @@ const topics: Record<string,readonly[string,string]>={
 };
 const scanInputs:Readonly<Record<string,NumericFuelKey>>={cut:'cutFraction',cascade:'stages',field:'magneticT',inventory:'burnFraction',lithium:'linerK'};
 const plotGroups=[['Rotation',['spin','momentum','inertia']],['Composition',['separation','composition','profile','cut']],['Heat',['heat','thermal','thermalProfile','gasEnergy','gasPressure']],['Reference calculations',['cascade','pump','field','inventory','lithium']]] as const;
+const plotControlHelp:Record<string,string>={
+ spin:'Current and magnetic field change drive torque. Pressure, vessel size, collisions and wall drag change the response. Angular momentum checks the same rotation through its torque balance.',
+ momentum:'This uses the same run as spin-up. It checks angular momentum transfer and losses; speed alone cannot show that balance when gas inertia changes.',
+ inertia:'This summarizes the radial density distribution. Compare it with angular momentum to explain a speed change caused by gas moving outward.',
+ separation:'This shows purity and recovery against time at your selected collection radius. Composition shows one time against radius; Purity & recovery scans collection radius.',
+ composition:'This shows isotope percentage, not gas concentration. Change feed fraction, drive, temperature or diffusivity, then select Play or a physical time. Compare Species density for concentration.',
+ profile:'These curves divide density by each species’ own volume mean. Feed fraction does not directly scale their height. At rest, both start at 1. Use drive, diffusivity and physical time to study redistribution. Composition shows isotope percentage instead.',
+ cut:'This scans all collection radii in the displayed state. The collection-radius control moves your selected cut. It does not cause outlet flow. Separation over time uses that cut against time.',
+ heat:'This accounts for work and losses in joules. Current, field, conductivity and drag affect it. Temperature is a separate energy-balance result; work alone does not give temperature.',
+ thermal:'Enable Evolve gas & liner temperature in Thermal model. Otherwise this plot shows the fixed gas bath. Temperature profile shows spatial differences instead of the temperature history.',
+ thermalProfile:'Select Radial tungsten liner in Thermal model. Spatial mixture adds the gas profile. This shows temperatures against radius at the displayed time, not their history.',
+ gasEnergy:'Select Spatial mixture under Thermal model. Each species’ cell energy depends on atom count and the common local temperature. This is not a separate temperature for each isotope.',
+ gasPressure:'Select Spatial mixture under Thermal model. Pressure follows local atom density and temperature through the ideal-gas law. It overlaps those fields; it is not a fluid-momentum solution.',
+ cascade:'Stages and feed stage change this ideal routing reference. It reuses equilibrium collection fractions. It does not add physical stages or extraction flow to the closed-vessel run.',
+ pump:'Pump speed and inlet conductance change this separate pumping reference. They do not remove atoms from the coupled run or calculate chamber flow.',
+ field:'This scans magnetic field while holding torque fixed. The field control in a run holds the selected current instead, so it changes torque. Read the two cases separately.',
+ inventory:'Fusion power, burn fraction and processing delay set this separate fuel-loop estimate. It does not change the centrifuge gas inventory or rotation.',
+ lithium:'Liner temperature changes this equilibrium vapor-pressure reference. Saturation pressure does not calculate a material-loss rate or surface lifetime.',
+};
 
 /** Dedicated playground; its physics, controls and geometry do not reuse the beam-target state. */
 async function loadFuelGraphics(){
@@ -137,8 +156,8 @@ export function setupFuelCentrifuge({document:doc=document,request=requestSimula
  const modeReading=el('p');modeReading.id='fuel-mode-reading';modeReading.className='fuel-mode-reading';motionBar.append(modeReading);
  const modeDescriptions:Record<FuelMotionMode,string>={
   equilibrium:'Ideal equilibrium density, not the final state of this run. Blue arrows show ions; cream arrows show gas.',
-  transport:'Rotation uses a slower display clock. Radii and plots use physical time. Straight arrows show gas-shell displacement from the initial radii.',
-  spin:'The same coupled run. Blue arrows show ions; cream arrows show gas. Rotation uses a slower display clock.',
+  transport:'The same coupled run as Coupled spin-up, with density rings and gas-shell displacement arrows. Radii and plots use physical time. Rotation uses a slower display clock.',
+  spin:'The same coupled run as Coupled separation, without density rings. Open markers show ions; filled markers show gas. Rotation uses a slower display clock.',
   flow:'Dashed routes show reference throughput. Rotation uses a slower display clock. The model does not calculate chamber flow.'
  };
  const timeLabel=el('output');timeLabel.id='fuel-motion-time-label';timeLabel.setAttribute('aria-live','off');motionBar.insertBefore(timeLabel,legend);
@@ -191,6 +210,18 @@ export function setupFuelCentrifuge({document:doc=document,request=requestSimula
  for(const [label,ids]of plotGroups){const group=el('optgroup');group.label=label;for(const id of ids){const option=el('option',topics[id][0]);option.value=id;group.append(option);}selector.append(group);}
  selector.value='spin';
  const plotIdentity=el('p','No accepted run');plotIdentity.id='fuel-plot-state';plotIdentity.className='fuel-result-identity';nodes.plots.append(plotIdentity);
+ const plotHelp=el('p');plotHelp.id='fuel-plot-control-help';nodes.plots.append(plotHelp);
+ const plotComparison=el('details');plotComparison.id='fuel-plot-comparison';plotComparison.append(el('summary','Compare related plots'),
+  el('p','Rotation: spin-up shows speeds; angular momentum checks the torque balance; gas inertia summarizes the mass distribution. These describe the same run.'),
+  el('p','Composition: Composition shows local isotope percentage; Species density shows concentration relative to its own mean. Purity & recovery scans collection radius. Separation over time follows your selected cut.'),
+  el('p','Heat: Drive & work checks the energy budget. Temperature shows history; Temperature profile shows radius. Species energy and gas pressure derive from the same local inventories and temperature.'),
+  el('p','Reference calculations: stages, pumping, magnetic leverage, fuel inventory and vapor pressure are separate estimates. They do not add extraction, chamber flow or surface loss to this run.'));
+ nodes.plots.append(plotComparison);
+ const viewHelp=el('details');viewHelp.id='fuel-mode-help';viewHelp.append(el('summary','Compare gas views'),
+  el('p','Coupled separation and Coupled spin-up show the same calculated state. Separation adds density rings and displacement arrows. Spin-up makes rotation easier to see. Switching between them keeps physical time.'),
+  el('p','Equilibrium reference uses the endpoint speed of the uniform-inertia reference. It does not show finite-time transport.'),
+  el('p','Flow · reference adds a throughput packet from the pumping estimate. It does not calculate chamber flow or extract gas from the run.'));
+ nodes.view.append(viewHelp);
  const metrics=el('div'),plotHost=el('div'),explanation=el('p'),exportButton=el('button','Export'),compositionReadout=el('output');
  compositionReadout.id='fuel-composition-readout';compositionReadout.hidden=true;compositionReadout.setAttribute('aria-live','off');
  const samplePosition=el('strong'),sampleCounts=el('p'),samplePercent=el('p'),sampleChange=el('p'),sampleBounds=el('p'),sampleBar=el('div'),sampleLight=el('span'),sampleHeavy=el('span');
@@ -249,6 +280,7 @@ export function setupFuelCentrifuge({document:doc=document,request=requestSimula
  let currentEvents:FuelCurrentEvent[]=[],operatingConfig:FuelConfig|null=null,resume:FuelResume|null=null,lastPoweredCurrent=DEFAULT_FUEL_CENTRIFUGE.currentA;
  const eventHistory=el('details');eventHistory.append(el('summary','Drive history'));nodes.plots.append(eventHistory);
  let motion:Geometry['motion']|null=null,tools:Geometry['tools']|null=null,baselineViewer:ApparatusViewer<FuelModel>|null=null,baselineMotion:Geometry['motion']|null=null,baselineTools:Geometry['tools']|null=null,pinned:PinnedFuelSnapshot|null=null,plotCursor:ReturnType<typeof renderPlots>|null=null,lastProfileTime=-Infinity,plotsDirty=false,dragCut:number|null=null,elapsed=0,playing=!doc.defaultView!.matchMedia?.('(prefers-reduced-motion: reduce)').matches;const timeScales:Record<string,number>={};
+ let displayedMode:FuelMotionMode='transport';
  let burst:Geometry['burst']|null=null,baselineBurst:Geometry['burst']|null=null,failureAge=0,activeFailure:FuelFailure|null=null;
  let failureLimits={...DEFAULT_FUEL_FAILURE},failureCache=new WeakMap<FuelResult,FuelFailure|null>();
  const failureUI=createFuelFailureUI(doc,nodes.controls,nodes.render,()=>changed(),()=>{elapsed=0;playing=false;playback();draw();},onControls);
@@ -320,7 +352,7 @@ export function setupFuelCentrifuge({document:doc=document,request=requestSimula
  function refreshGasLegend(){
   if(!latest)return;
   const field=views.state.representation==='field',l=tools?.legend;
-  modeReading.hidden=field;
+  modeReading.hidden=false;
   const labels=field?[l?`${l.label}: ${l.domain.map(n=>Number(n.toPrecision(3))).join(' → ')} ${l.unit}`:'Gas cutaway']:[`● ${latest.result.pair.light}`,`● ${latest.result.pair.heavy}`,`○ ions · weighted${['transport','flow'].includes(motionMode.value)?' · rotation slowed':''}`];
   if(views.state.representation==='both'&&l)labels.push(`Section · ${l.label}: ${l.domain.map(n=>Number(n.toPrecision(3))).join(' → ')} ${l.unit}`);
   const key=JSON.stringify(labels);if(legend.dataset.key===key)return;legend.dataset.key=key;
@@ -340,6 +372,7 @@ export function setupFuelCentrifuge({document:doc=document,request=requestSimula
  function animateGas(dt=0){
   if(!motion||!latest||dirty||updating)return;
   const mode=motionMode.value as FuelMotionMode,transient=mode==='spin'||mode==='transport';
+  displayedMode=mode;
   if(modeReading.dataset.mode!==mode){modeReading.dataset.mode=mode;modeReading.textContent=modeDescriptions[mode];}
   const initial=motion.clock(mode),baseline=baselineMotion?.clock(mode);
   let suggested=Math.min(initial.secondsPerScreenSecond,baseline?.secondsPerScreenSecond??Infinity);
@@ -407,7 +440,11 @@ export function setupFuelCentrifuge({document:doc=document,request=requestSimula
  restart.addEventListener('click',()=>{elapsed=0;playback();});
  newRun.addEventListener('click',()=>{changed();void run();});
  power.addEventListener('click',()=>{if(power.disabled||!latest)return;const current=sampleFuelTransport(latest.result.transport!,elapsed).currentA??latest.result.config.currentA;if(current>0)lastPoweredCurrent=current;controls.get('currentA')!.input.value=String(current>0?0:lastPoweredCurrent);changed({target:controls.get('currentA')!.input});});
- motionMode.addEventListener('change',()=>{elapsed=0;playing=!reducedMotion?.matches;views.presentMode(motionMode.value as FuelMotionMode);draw();playback();});
+ motionMode.addEventListener('change',()=>{
+  const coupledSwap=['spin','transport'].includes(displayedMode)&&['spin','transport'].includes(motionMode.value);
+  if(!coupledSwap){elapsed=0;playing=!reducedMotion?.matches;}
+  views.presentMode(motionMode.value as FuelMotionMode);draw();playback();
+ });
  seek.addEventListener('input',()=>{elapsed=Number(seek.value);playing=false;draw();playback();});
  const reduce=(event:MediaQueryListEvent)=>{if(event.matches){playing=false;playback();}};reducedMotion?.addEventListener('change',reduce);
  plotHost.addEventListener('focusin',()=>{if(playing){playing=false;playback();}});
@@ -591,7 +628,7 @@ export function setupFuelCentrifuge({document:doc=document,request=requestSimula
   const history=['separation','spin','heat','thermal','momentum','inertia'].includes(topic);
   const rows=transport&&history?[...(transport.checkpoints??transport.snapshots).filter(s=>s.timeS<limit),sampleFuelTransport(transport,limit)]:null;
   const curve=<X extends string,Y extends string>(label:string,rows:readonly (Record<X,number>&Record<Y,number|null>)[],xKey:X,yKey:Y,xLabel:string,yLabel:string):PlotCurve=>({label,x:rows.map(v=>v[xKey]),y:rows.map(v=>v[yKey]),xLabel,yLabel});
-  let curves:PlotCurve[]=[],values:[string,number|null,string][]=[];if(!capture)explanation.textContent=topics[topic][1];
+  let curves:PlotCurve[]=[],values:[string,number|null,string][]=[];if(!capture){explanation.textContent=topics[topic][1];plotHelp.textContent=plotControlHelp[topic];}
   if(topic==='composition')curves=fuelCompositionCurves(r,diagnosticState(r)).filter((_,i)=>i!==1);
   if(topic==='separation'&&transport){curves=(['innerLightPurity','lightRecovery'] as const).map(k=>fuelHistoryCurve(transport,rows!,k==='innerLightPurity'?'Light purity':'Light recovery','Inventory fraction',s=>s.collection[k]));curves.push({label:'Uniform-inertia equilibrium reference',x:[0,limit],y:[r.collection.innerLightPurity,r.collection.innerLightPurity],xLabel:'Time (s)',yLabel:'Inventory fraction',dash:'2 4'});const sample=sampleFuelTransport(transport,sampleTime);values=[[transient?'Time':'Trajectory endpoint',sample.timeS,'s'],['Neutral inertia',sample.neutralInertiaRatio,'× initial inertia'],['Species inventory error',transport.maxBalanceError,'']];if(sample.thermal&&!capture)explanation.textContent='Gas transport and temperature changes have an effect on radial separation and gas inertia. Diffusivity is a specified input. The model does not calculate local fluid momentum or extraction. The dashed equilibrium reference keeps its initial fixed temperature and uniform inertia.';}
   if(topic==='spin'){

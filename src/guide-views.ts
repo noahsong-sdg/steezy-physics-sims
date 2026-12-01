@@ -34,7 +34,7 @@ export function viewsDiagram(data:ViewData){
  <figcaption>Fixed example, not your run: 0.06 A current, constant 500 K temperature, 12 cm radius and 1 s duration.
  The existing solver calculates rotation and radial transport. One calculated second plays in 12 screen seconds, with a separate reduced scale for rotation.
  Markers show weighted populations, not atom paths. This example keeps the selected time when you change views.
- The simulator returns to time zero when you change Gas view.</figcaption></figure>`;
+ The simulator keeps physical time between the two coupled views. Switching to or from a reference view restarts its display clock.</figcaption></figure>`;
 }
 
 /** Interpolate CDFs and accumulated angles together, as in the live display. */

@@ -51,6 +51,32 @@ test('collection summaries identify their configured radius independently of plo
  assert.equal(Number(f.node('fuel-cutFraction').value),Number(label.nextElementSibling!.textContent));
 });
 
+test('coupled gas views keep the same accepted state, time and pause state',async t=>{
+ const f=fixture(t,{motion:true,reducedMotion:true});f.ui.setActive(true);await flush();
+ f.change('fuel-motion-time',.3);const accepted=f.ui.latest,count=f.requests.length;
+ for(const mode of ['spin','transport']){
+  f.change('fuel-motion-mode',mode,'change');
+  assert.equal(Number(f.node('fuel-motion-time').value),.3);assert.equal(f.animation,null);
+  assert.equal(f.ui.latest,accepted);assert.equal(f.requests.length,count);
+  assert.match(f.node('fuel-mode-reading').textContent,/same coupled run/);
+ }
+ assert.match(f.node('fuel-mode-help').textContent,/does not calculate chamber flow/);
+});
+
+test('plot guidance identifies controls, normalized density, and derived thermal fields',async t=>{
+ const f=fixture(t,{motion:true,reducedMotion:true});f.ui.setActive(true);await flush();
+ for(const [plot,meaning]of [['profile','Feed fraction does not directly scale'],['composition','isotope percentage'],
+  ['gasPressure','ideal-gas law'],['gasEnergy','common local temperature'],['cut','does not cause outlet flow'],
+  ['field','holding torque fixed']] as const){
+  f.change('fuel-plot',plot,'change');assert.ok(f.node('fuel-plot-control-help').textContent.includes(meaning));
+ }
+ const count=f.requests.length;
+ for(const option of f.node('fuel-plot').options){
+  f.change('fuel-plot',option.value,'change');assert.ok(f.node('fuel-plot-control-help').textContent.length>50,option.value);
+ }
+ assert.equal(f.requests.length,count,'plot selection must not change solver inputs');
+});
+
 test('recorded spatial reference is mounted lazily and disposed with the playground',t=>{
  const f=fixture(t),reference=f.ui.nodes.info.querySelector('.argon-reference')! as HTMLDetailsElement;
  assert.ok(reference);assert.equal(reference.open,false);

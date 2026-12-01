@@ -164,7 +164,7 @@ export function simulateFuelCentrifuge(c:FuelConfig,currentEvents:readonly{timeS
  if(samples.some(sample=>Math.abs(sample.ionMS)>=299792458*.01))throw new RangeError('Ion speed exceeds this nonrelativistic rotor model; lower drive or increase drag/pressure.');
  const beta=masses.map(m=>m*end.neutralMS**2/(2*K*c.gasK));
  const profiles=Array.from({length:81},(_,i)=>{
-  const radiusM=c.radiusM*i/80,y=(i/80)**2,light=radialPDF(beta[0],y),heavy=radialPDF(beta[1],y),total=x*light+(1-x)*heavy;
+  const radiusM=c.radiusM*(i/80),y=(i/80)**2,light=radialPDF(beta[0],y),heavy=radialPDF(beta[1],y),total=x*light+(1-x)*heavy;
   return {radiusM,lightFraction:ratio(x*light,total),lightDensityRatio:light,heavyDensityRatio:heavy};
  });
  const cuts=Array.from({length:81},(_,i)=>{

@@ -12,6 +12,15 @@ function named(scene:THREE.Group,name:string){const object=scene.getObjectByName
 function release(scene:THREE.Group){const geometries=new Set<THREE.BufferGeometry>(),materials=new Set<THREE.Material>();scene.traverse((node:any)=>{if(node.geometry)geometries.add(node.geometry);if(node.material)for(const material of Array.isArray(node.material)?node.material:[node.material])materials.add(material);});for(const g of geometries)g.dispose();for(const m of materials)m.dispose();}
 const close=(a:number,b:number)=>assert.ok(Math.abs(a-b)<1e-7,`${a} != ${b}`);
 
+test('solver profiles reach the exact wall after geometry controls change',()=>{
+ for(const radiusM of [.05,.12,.22,.23,.3]){
+  const result=simulateFuelCentrifuge({...DEFAULT_FUEL_CENTRIFUGE,radiusM,lengthM:1.55});
+  assert.equal(result.profiles.at(-1)!.radiusM,radiusM);
+  assert.ok(result.profiles.every(p=>p.radiusM>=0&&p.radiusM<=radiusM));
+  const built=buildFuelCentrifugeGeometry({config:result.config,result});release(built.scene);
+ }
+});
+
 test('fuel centrifuge preserves detailed SI shell and accepted dimensions in horizontal scene coordinates',()=>{
  for(const [radiusM,lengthM]of [[.08,.3],[.3,1.8]]){
   const scene=build({radiusM,lengthM});const wall=named(scene,'Vessel pressure wall');
