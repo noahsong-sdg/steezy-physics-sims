@@ -8,11 +8,24 @@ import {understandingPage} from '../scripts/understanding-page.mjs';
 import {equilibriumPage} from '../scripts/equilibrium-page.mjs';
 import {numberedTutorials} from '../src/guide-topics.js';
 import {equationDerivations} from '../src/equation-derivations.js';
-import {equationMarkup,withEquationDerivations} from '../scripts/equation-links.mjs';
+import {equationMarkup,staticEquationMarkup,withEquationDerivations} from '../scripts/equation-links.mjs';
 
 const near=(a:number,b:number,tolerance=1e-9)=>assert.ok(Math.abs(a-b)<=tolerance*Math.max(1,Math.abs(b)),`${a} != ${b}`);
 const defaults=(id:EquationPlotId)=>Object.fromEntries(equationPlots[id].inputs.map(c=>[c.key,c.value]));
 const at=(id:EquationPlotId,x:number,parameters:Record<string,number>={})=>equationPlots[id].values(x,{...defaults(id),...parameters});
+
+test('multiple explanatory equations retain keyboard access without duplicate landmarks',t=>{
+ const dom=new JSDOM(staticEquationMarkup('x=1')+staticEquationMarkup('y=2'));t.after(()=>dom.window.close());
+ const doc=dom.window.document,equations=doc.querySelectorAll('.equation-static');
+ assert.equal(equations.length,2);
+ for(const equation of equations){
+  assert.equal(equation.getAttribute('role'),'group');
+  assert.equal(equation.getAttribute('aria-label'),'Explanatory equation');
+  assert.equal(equation.getAttribute('tabindex'),'0');
+  assert.ok(equation.querySelector('math'));
+ }
+ assert.equal(doc.querySelectorAll('[role="region"]').length,0);
+});
 
 test('every displayed tutorial, calculator and summary equation has an explicit plot',t=>{
  const revision='445eb36aa4b862cf5ef021359206fdb8c2493fe8';
