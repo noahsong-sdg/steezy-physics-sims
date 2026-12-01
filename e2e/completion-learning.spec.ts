@@ -43,6 +43,6 @@ test('current activation lesson separates flux, reaction precision, and deposite
  await expect(answer).not.toHaveAttribute('open');
  await answer.locator('summary').click();
  await expect(answer).toContainText('A precise sum over energy does not guarantee a precise reaction-weighted integral.');
- await expect(page.getByText('The deposited mean energy is not automatically the emitted decay energy.',{exact:true})).toBeVisible();
+ await expect(page.getByText('The deposited mean energy is not automatically the emitted decay energy.',{exact:false})).toBeVisible();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
 });

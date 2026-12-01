@@ -150,3 +150,24 @@ A second preflight expected source.json in the assembly root, but the assembly b
 The wrapper now reads that explicit source path while keeping the assembly geometry at the parent level.
 Regression tests exercise current-cell selection, full-target volumes, stale inputs, and source-weight invariants.
 Both failures occur before native transport and remain recorded separately.
+
+## Final verification
+
+- `PYTHONPATH=scientific/reactor-engineering /Users/noahs/Developer/salamander-env/envs/moose/bin/python -m unittest test_current_activation_spectra -v` — 12 tests pass with single-thread numerical libraries.
+- `node_modules/.bin/tsx --test tests/marathon-course.test.ts` — seven tests pass.
+- `node_modules/.bin/playwright test e2e/completion-learning.spec.ts --workers=1` — eight desktop/phone checks pass.
+- `npm run typecheck`, `npm run typecheck:infrastructure`, and `npm run lint` — pass.
+- `npm run build` and `npm run check:site` — pass. The existing large-chunk warning remains.
+- Both diagnostic audits reproduce exactly. Current receipt identities and raw statepoint hashes verify.
+- Both preflight failure identities match their retained source snapshots.
+- `git diff --check` — pass.
+
+The first browser run passes six checks and fails two assertions in the new test.
+The test required one sentence to equal the complete paragraph text.
+The renderer correctly groups several sentences into one paragraph.
+Matching the sentence within that paragraph fixes the test boundary without changing the lesson.
+All eight checks pass on the rerun.
+
+A passing software test set does not change the failed scientific gates reported above.
+No complete delayed-heat result, physical qualification, deployment, or remote push is claimed.
+The built evidence link uses revision a8f67401, which contains the study report and retained results.
