@@ -20,6 +20,7 @@ const require=createRequire(import.meta.url);
 const vite=dirname(require.resolve('vite/package.json'));
 const build=spawnSync(process.execPath,[resolve(vite,'bin/vite.js'),'build'],{stdio:'inherit'});
 if(build.status===0){
+ for(const subject of ['reactor','materials','accelerator'])copyFileSync('release/antares.html',`release/antares-${subject}.html`);
  copyFileSync('output/gltf-trial/centrifuge-assembly.glb','release/models/centrifuge-assembly.glb');
  copyFileSync('output/gltf-trial/report.json','release/asset-qualification.json');
  writeFileSync('release/equilibrium.html',equilibriumPage(readFileSync('docs/EQUILIBRIUM-COMPOSITION.md','utf8')));
@@ -39,7 +40,8 @@ if(build.status===0){
   writeFileSync(path,page);
  }
  writeFileSync('release/how-it-works.html',pinReleaseLinks(withEquationDerivations(readFileSync('web-assets/how-it-works.html','utf8')),revision));
- for(const name of ['guide-reader','guide-views','guide-sample','guide-force','guide-density','guide-plant','equation-dialog','equation-plots','fuel-equilibrium','fuel-centrifuge','array-shape'])writeFileSync(`release/${name}.js`,transpileModule(readFileSync(`src/${name}.ts`,'utf8'),{fileName:`${name}.ts`,compilerOptions:{target:ScriptTarget.ES2022,module:ModuleKind.ESNext}}).outputText);
+ for(const name of ['machine-navigation','guide-reader','project-learning','guide-views','guide-sample','guide-force','guide-density','guide-plant','marathon-practice','equation-dialog','equation-plots','fuel-equilibrium','fuel-centrifuge','array-shape'])writeFileSync(`release/${name}.js`,transpileModule(readFileSync(`src/${name}.ts`,'utf8'),{fileName:`${name}.ts`,compilerOptions:{target:ScriptTarget.ES2022,module:ModuleKind.ESNext}}).outputText);
+ copyFileSync('src/machine-navigation.css','release/machine-navigation.css');
  const katexDist=resolve(dirname(require.resolve('katex/package.json')),'dist');
  mkdirSync('release/guide-katex',{recursive:true});
  copyFileSync(resolve(katexDist,'katex.min.css'),'release/guide-katex/katex.min.css');

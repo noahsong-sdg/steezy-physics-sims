@@ -135,10 +135,9 @@ export function setupWorkspace({document:doc=document,matchMedia=window.matchMed
  const replay=make('button','','Replay motion');replay.type='button';replay.addEventListener('click',()=>guide.launch('spin'));stages.append(replay);
  const replayHistory=make('button','','Replay spin-up');replayHistory.type='button';replayHistory.hidden=true;replayHistory.addEventListener('click',()=>guide.launch('spin'));cue.append(replayHistory);
  function prepareReaderAction(key:string){
-  if(level!=='2')doc.querySelector<HTMLButtonElement>('button[data-level="2"]')!.click();
   const experiment:GuideExperiment|undefined=guideExperiments[key as keyof typeof guideExperiments];
   const apparatus=experiment?.apparatus??(['beamLedger','beamDynamics'].includes(key)?'source':'centrifuge');
-  if(switcher.value!==apparatus){switcher.value=apparatus;switcher.dispatchEvent(new win.Event('change',{bubbles:true}));}
+  if(level!=='2'||switcher.value!==apparatus){switcher.value=apparatus;switcher.dispatchEvent(new win.Event('change',{bubbles:true}));}
   guide.showReader();
  }
  function present(key:string){
@@ -190,7 +189,7 @@ export function setupWorkspace({document:doc=document,matchMedia=window.matchMed
  function refresh(){
   shell.dataset.level=level;shell.dataset.context=marathon;
   if(cue.dataset.context!==`${level}/${marathon}`)cue.hidden=true;
-  context.hidden=level!=='2'||marathon==='centrifuge';
+  context.hidden=true;
   for(const {wrapper,levels,context}of groups)wrapper.hidden=!levels.includes(level)||(!!context&&context!==marathon);
   const allowed=level==='4'?['controls']:level==='2'?(marathon==='source'?['controls','plots','target','inspect','info']:marathon==='centrifuge'?['controls','plots','inspect','view','info','guide']:['plots','inspect']):level==='1'?['controls','plots','inspect','view']:['controls','plots','inspect','view','info'];
   for(const [key,{button}]of windows){const available=(key==='guide'||allowed.includes(key))&&(key!=='view'||level==='2'&&marathon==='centrifuge'||!doc.querySelector<HTMLElement>('.viewport-tools')!.hidden);if(!available)close(key);button.hidden=!available;}

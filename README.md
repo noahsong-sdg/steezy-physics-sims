@@ -24,6 +24,12 @@ See the [graduate-level project requirements](docs/requirements/GRADUATE-PROJECT
 
 See the [restart memo](docs/memos/RESTART-20261129.md) before resuming development or scientific runs.
 
+Project guides:
+
+- [3D Rendering Style Guidelines](docs/design/3D-RENDERING-STYLE-GUIDELINES.md)
+- [Learning and Engineering Audit](docs/reviews/LEARNING-ENGINEERING-AUDIT-20261129.md)
+- [Learning and Engineering Implementation](docs/reviews/LEARNING-ENGINEERING-IMPLEMENTATION-20261129.md)
+
 ## Development and evidence
 
 ```sh

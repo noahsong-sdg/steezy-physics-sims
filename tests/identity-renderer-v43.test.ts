@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtemp,readFile,writeFile,mkdir,rm,readdir,symlink} from 'node:fs/promises';
+import {mkdtemp,readFile,writeFile,mkdir,rm,readdir,symlink,realpath} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {resolve} from 'node:path';
 import {productionSource,productionFunctions,productionEvent,productionScopeTail} from './helpers/production-code.js';
@@ -14,7 +14,7 @@ import {createLazyScene,needsLegacyScene} from '../src/legacy-scene.ts';
 import * as THREE from 'three';
 
 test('real Vite worker graph binds emitted result identity to transitive source and locked dependencies',async()=>{
- const root=await mkdtemp(resolve(tmpdir(),'worker-identity-'));
+ const root=await realpath(await mkdtemp(resolve(tmpdir(),'worker-identity-')));
  try{
   await mkdir(resolve(root,'src'));await mkdir(resolve(root,'scripts'));
   for(const [file,text]of Object.entries({

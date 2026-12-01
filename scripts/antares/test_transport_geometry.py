@@ -21,6 +21,17 @@ class ReservoirGeometryTest(unittest.TestCase):
                 self.assertIn('finite positive reservoir damping time', result.stderr)
                 self.assertFalse(output.exists())
 
+    def test_timestep_cli_rejects_invalid_values_before_output(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / 'invalid'
+            for value in ['0', '-1', 'nan', 'inf']:
+                result = subprocess.run([sys.executable, str(Path(__file__).with_name('sic_transport.py')),
+                                         '--potential', 'unused', '--output', str(output),
+                                         '--timestep-fs', value], capture_output=True, text=True)
+                self.assertEqual(result.returncode, 2)
+                self.assertIn('finite positive integration time step', result.stderr)
+                self.assertFalse(output.exists())
+
     def test_fixed_width_does_not_scale_with_box_length(self):
         for zlo in [-2.5, 0, 3.2]:
             for length in [60, 120, 240]:

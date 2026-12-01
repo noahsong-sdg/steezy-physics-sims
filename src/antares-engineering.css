@@ -1,0 +1,22 @@
+.thermal-lesson .engineering-decision{margin-top:3rem;padding-top:2rem;border-top:1px solid #59616b}
+.thermal-lesson .engineering-decision h3{font-size:clamp(1.35rem,2.4vw,1.8rem);max-width:30ch}
+.thermal-lesson .engineering-decision p{max-width:76ch}
+.thermal-lesson #thermal-range-plot{display:block;width:100%;max-width:700px;height:auto;margin:1.5rem 0;color:#f1bc73}
+.thermal-lesson #thermal-range-plot text{fill:#ede9df;font:20px Georgia,serif}
+.thermal-lesson #thermal-range-plot circle{fill:currentColor}
+.thermal-lesson .range-axis{stroke:#818893;stroke-width:2;fill:none}
+.thermal-lesson .range-band{stroke:currentColor;stroke-width:8;fill:none}
+.thermal-lesson .range-target{stroke:#e7e5dc;stroke-width:2;stroke-dasharray:5 4;fill:none}
+.thermal-lesson .engineering-case-controls{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.25rem 0}
+.thermal-lesson #thermal-screen{font-weight:650}
+.thermal-lesson #thermal-kept{padding:.8rem 0;border-block:1px solid #41464d}
+.thermal-lesson .engineering-decision select{width:100%;max-width:70ch}
+@media(max-width:600px){.thermal-lesson .engineering-decision{margin-top:2rem}.thermal-lesson .engineering-case-controls button{width:100%}}
+
+.thermal-process{margin:2rem 0;padding-block:1.5rem;border-block:1px solid #41464d;max-width:950px}
+.thermal-process-nav{display:flex;flex-wrap:wrap;gap:.6rem}.thermal-process-nav button{min-height:44px}
+.thermal-process h3{max-width:40ch;font-size:1.4rem}.thermal-process p{max-width:76ch}
+.thermal-diagram rect.is-process-active{stroke:#f1bc73;stroke-width:3;fill:#3a3024}
+.thermal-diagram text.is-process-active{fill:#f1bc73;font-weight:700}
+.thermal-mobile-path li.is-process-active{border-color:#f1bc73;background:#30291f}
+@media(max-width:600px){.thermal-process-nav{display:grid}.thermal-process-nav button{text-align:left}.thermal-process #thermal-process-experiment{width:100%}}
