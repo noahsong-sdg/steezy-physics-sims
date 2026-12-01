@@ -45,6 +45,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--potential', type=Path, required=True)
+    parser.add_argument('--timestep-fs', type=float, default=0.075)
     parser.add_argument('--transverse', type=int, default=3)
     parser.add_argument('--length', type=int, default=12)
     parser.add_argument('--seed', type=int, default=829173)
@@ -57,6 +58,8 @@ def main():
     parser.add_argument('--measurement', type=int, default=400000)
     parser.add_argument('--carbon-vacancy', action='store_true', help='Remove one carbon before relaxation; retain its original site identity.')
     args = parser.parse_args()
+    if not 0 < args.timestep_fs < float('inf'):
+        parser.error('Use a finite positive integration time step in fs.')
     if args.transverse < 2 or args.length < 4 or args.length % 2:
         parser.error('Use at least two transverse cells and an even length of at least four cells.')
     if not 0 < args.half_difference < 300:
@@ -75,7 +78,7 @@ def main():
     args.output.mkdir(parents=True, exist_ok=False)
     output = args.output.resolve()
     config = vars(args) | {'output': str(output), 'potential': str(potential),
-                           'potential_sha256': digest, 'timestep_fs': 0.075}
+                           'potential_sha256': digest, 'timestep_fs': args.timestep_fs}
     (output / 'config.json').write_text(json.dumps(config, indent=2) + '\n')
     engine = lammps(cmdargs=['-screen', 'none', '-log', str(output / 'lammps.log')])
     script_path = output / 'input.lmp'
@@ -101,7 +104,7 @@ pair_style tersoff
 pair_coeff * * "{potential}" Si C
 neighbor 2.0 bin
 neigh_modify delay 0 every 1 check yes
-timestep 0.000075
+timestep {args.timestep_fs / 1000:.16g}
 thermo 1000
 thermo_style custom step time atoms temp press vol etotal
 thermo_modify format float %.15g
