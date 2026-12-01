@@ -10,6 +10,16 @@ The table therefore keeps each common requirement open, including requirements w
 
 ## Current study priority
 
+The [process decision follow-up](../reviews/graduate-study-completion-20261130/README.md) connects product to charge-replacement, slip, and boundary-energy accounts.
+All 36 separator rows and twelve final product comparisons pass their declared numerical checks.
+The external electron supply remains explicit; a conditional power minimum does not establish a valid discharge.
+The film-capacity sensitivity retains its initial failures; all four declared extensions pass, with worst difference 0.0404531 K.
+Its conservative prompt-nuclear bounds overlap across backings when lower film capacities are admitted.
+Thus the earlier combined-heating ranking is conditional on the earlier material assumptions.
+A magnesium experiment supplies a limited post-hoc mass-scaling comparison, not a held-out lithium validation.
+Tutorials 4 and 7 and the existing submission form include the new derivations and unseen calculations.
+Actual learner performance, independent human review, and complete physical closure remain open.
+
 The [strict target follow-up](../reviews/graduate-strict-target-20261130/README.md) completes all 18 admitted input cases and all 36 levels.
 The worst full-history difference is 0.0298513 K, below the unchanged 0.05 K criterion.
 All energy checks pass; the eight coolant-domain exclusions remain unchanged.

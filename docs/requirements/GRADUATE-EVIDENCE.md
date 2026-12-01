@@ -9,6 +9,14 @@ No named independent human review or actual learner assessment is recorded here.
 
 ## Current bounded review
 
+The [process decision study](../reviews/graduate-study-completion-20261130/README.md) records 36 separator power/product rows and twelve passing final comparisons.
+It makes external electron supply and unused supply explicit without counting resistive heat twice.
+The film-capacity sensitivity preserves initial failures; all four finer comparisons pass the unchanged 0.05 K criterion.
+Lower capacity assumptions remove the earlier separation between conservative combined-heating backing envelopes.
+The new SRL magnesium comparison tests exponent mass scaling only; it is explicitly post-hoc and physically unqualified.
+The existing submission and reviewer forms retain blank human records and add unseen calculations.
+These results add evidence for G-02, G-05, G-06, G-07, and G-10; they do not close those whole-study requirements.
+
 The [30 November review](GRADUATE-REVIEW-20261130.md) checks each separator and target deliverable against current evidence.
 It records the stationary charge/power incompatibility, fresh target audit, public replay, and remaining learner/human-review requirements.
 This supplements the historical inventory below; it does not establish complete acceptance.

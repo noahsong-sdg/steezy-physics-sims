@@ -1,5 +1,8 @@
 # Tutorial 4 · Purity and recovery
 
+[Advanced investigation: connect product to discharge power](#product-and-discharge).
+[Experimental investigation: test isotope mass scaling](#experimental-mass-scaling).
+
 High purity alone does not give the product quantity. After the [energy cost](UNDERSTANDING-MASS-SPINNER-03.md), this quantity is the next question.
 This tutorial separates three decisions: how much gas to keep, whether to repeat separation, and how gas could flow through a process.
 
@@ -617,3 +620,95 @@ Explain why fitting the same optical profile cannot determine both observations.
 
 Complete the [independent study assessment](requirements/studies/MARATHON-ASSESSMENT.md) before reading its answer criteria.
 Record your prediction and derivation first. Automated checks do not supply independent learner evidence.
+
+<a id="product-and-discharge"></a>
+## Connect product to discharge power
+
+Predict first: does a lower ion fraction always reduce separator power?
+Keep current and the neutral transport trajectory fixed for this question.
+A lower charge inventory needs fewer replacement ions, but each ion must transfer more torque.
+
+Let g=f/(1-f) be the ion-to-neutral number ratio.
+For stationary charge, the pair-production rate must equal the ion-loss rate Ni lambda.
+The [particle balance reference](https://descanso.jpl.nasa.gov/SciTechBook/series1/Goebel_03_Chap3_plasphys.pdf) derives this type of constraint.
+The current calculation retains a ground-state rate model and assumed end loss.
+It does not establish the complete lithium discharge.
+
+```math-static
+P_e=A g,\qquad P_s=\frac{B}{g},\qquad
+A=eN_n\lambda\epsilon,\qquad
+B=\frac{\mathcal T^2}{N_n m_iR^2\nu_{in}/2}.
+```
+
+Pe is the declared electron-channel requirement. Ps is ion–neutral slip heat under the constant-collision model.
+Q is resistive power. Pn is work delivered to the neutral gas.
+If Q supplies the electron channel, count only its remaining deficit as separate external heating.
+
+```math-static
+P_{\rm extra}=\max(0,P_e-Q),\quad
+P_{\rm unused}=\max(0,Q-P_e),\quad
+P_{\rm input}=P_n+P_s+\max(Q,P_e).
+```
+
+The unused supply requires an export channel. It cannot disappear from the account.
+Electron/sheath export and ionization-energy export together equal Pe in this restricted model.
+The neutral calculation separately records product energy, drag export, bath heat, and energy storage.
+Do not count neutral drag export again as another input requirement.
+
+For the declared 5 s residence scenario, the new calculation gives:
+
+| Current multiplier | Light purity | Light recovery | Product, mg/s | Input at f=0.0001 | Input at f=0.01 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | 7.756% | 36.523% | 0.0517 | 51.86 W | 5061 W |
+| 4 | 9.706% | 10.883% | 0.0123 | 75.64 W | 5067 W |
+
+These are conditional accounts, not measured efficiencies or facility requirements.
+The product calculation has no radial wall capture and imposes a 500 K bath.
+The collision frequency, conductivity, isotope charge model, and torque transfer remain assumptions.
+Large slip can invalidate the collision law even when all accounts conserve energy.
+The [executed study](reviews/graduate-study-completion-20261130/README.md) retains every level and the physical limits.
+
+Predict the shape of input power against g before differentiating.
+In the electron-dominated branch, the stationary minimum occurs at g=sqrt(B/A).
+With the resistive floor, the conditional minimum uses g=max(sqrt(B/A),Q/A).
+A mathematical minimum need not lie in a valid physical regime.
+
+<details>
+<summary>Check the power-tradeoff answer</summary>
+
+Small g gives large slip heat. Large g gives large charge-replacement power.
+At multiplier 1, the conditional minimum is near f=0.0000157.
+Its slip is much larger than the 500 K neutral thermal speed.
+The calculation therefore identifies a missing collision-law test, not a selected operating point.
+Excitation, radiation, ion surface energy, charge transport, and auxiliary power still require evidence.
+
+</details>
+
+<a id="experimental-mass-scaling"></a>
+## Test a published isotope relation
+
+The [SRL experimental report](https://www.osti.gov/servlets/purl/345051) shows magnesium enrichment in Figures 25 and 26.
+For the same radius and common rotation and temperature, its equilibrium relation gives gamma26=gamma25 squared.
+The mass differences from Mg24 are 2 u and 1 u.
+This comparison removes their common exponent. It does not predict its absolute value.
+
+The new image extraction gives central enrichment values about 2.17 and 5.11.
+The image-expanded interval for gamma25 squared is 2.36–7.65.
+It overlaps the corresponding gamma26 interval.
+The plotted error definitions, covariance, and exact common radial support remain unresolved.
+This is a post-hoc component comparison, not a held-out validation or a lithium product prediction.
+
+Predict first: can this agreement establish delivered purity, recovery, throughput, and power?
+
+<details>
+<summary>Check the experimental-comparison answer</summary>
+
+No. Local isotope ratios do not specify collected isotope inventories.
+The report records less than 1 mg of collected Mg26 on printed page 38.
+Its production-machine power and feed rates on printed page 40 are projections.
+Do not join those projections to measured enrichment and call the combination measured performance.
+The [comparison record](requirements/studies/S-01-SRL-COMPARISON.md) retains the extraction method and limits.
+
+</details>
+
+Complete the [independent study submission](requirements/studies/MARATHON-SUBMISSION.md) before reading its reviewer criteria.
