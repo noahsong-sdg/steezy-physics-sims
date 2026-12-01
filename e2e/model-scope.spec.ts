@@ -3,7 +3,7 @@ import {test,expect} from '@playwright/test';
 test('reactor explains live, recorded and illustrative model scope',async({page})=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  await page.goto('/?level=2');
- await page.getByRole('button',{name:'Reactor',exact:true}).click();
+ await page.getByRole('combobox',{name:'Select a machine',exact:true}).selectOption('source');
  await page.getByRole('button',{name:'Target',exact:true}).click();
  const scope=page.locator('#model-scope');
  await expect(scope).not.toHaveAttribute('open','');

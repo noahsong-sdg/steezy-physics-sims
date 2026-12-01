@@ -263,7 +263,7 @@ test('reactor internals respond to source controls and distinguish normalized po
 test('guide: local links, native action and accessible reading layout',async({page},info)=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  await page.goto('/guide.html#goal');
- await page.getByRole('link',{name:'The menu table'}).click();
+ await page.getByRole('link',{name:'The view table'}).click();
  await expect(page).toHaveURL(/#views$/);
  await page.locator('summary').filter({hasText:/^Controls & plot reference$/}).click();
  await page.locator('table a[href="#momentum"]').first().click();

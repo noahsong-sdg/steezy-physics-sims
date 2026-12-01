@@ -5,8 +5,9 @@ test('source iteration lesson fits and reveals reasoning on each viewport',async
  await page.goto('/tutorial-07.html');
  await page.getByRole('heading',{name:'Why is source iteration not physical time?',exact:true}).scrollIntoViewIfNeeded();
  await expect(page.getByRole('heading',{name:'Why is source iteration not physical time?',exact:true})).toBeVisible();
- const equations=page.locator('.equation-static');await expect(equations).toHaveCount(2);
- for(const equation of await equations.all()){
+ const equations=['Why is source iteration not physical time?','Can a stable cumulative mean hide a changing solution?'].map(name=>page.getByRole('heading',{name,exact:true}).locator('xpath=following-sibling::div[contains(@class,"equation-static")][1]'));
+ for(const equation of equations){
+  await expect(equation).toHaveCount(1);
   await expect(equation.locator('math')).toHaveCount(1);
   expect(await equation.evaluate(e=>e.scrollWidth<=e.clientWidth)).toBe(true);
  }
