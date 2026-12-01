@@ -19,9 +19,10 @@ test('extraction evidence stays readable with prediction and separate interpreta
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
  await results.locator('table').scrollIntoViewIfNeeded();
  await page.screenshot({path:`output/extraction-lesson-${info.project.name}.png`,fullPage:false});
- const equation=page.locator('.equation-static').last();
- await equation.scrollIntoViewIfNeeded();
- expect(await equation.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
+ for(const equation of await page.locator('.equation-static').all()){
+  await equation.scrollIntoViewIfNeeded();
+  expect(await equation.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
+ }
  await page.screenshot({path:`output/extraction-equations-${info.project.name}.png`,fullPage:false});
  expect(errors).toEqual([]);
 });
