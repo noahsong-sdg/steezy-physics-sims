@@ -14,6 +14,14 @@ test('course covers the system and requires distinct evidence and model limits',
  assert.equal(lessons.find(l=>l.id==='activation')!.calculation.answer,80/2**3);
 });
 
+test('evidence practice separates historical failures and activation data applicability',()=>{
+ assert.match(lessons.find(l=>l.id==='evidence')!.example,/historical failures/);
+ const activation=lessons.find(l=>l.id==='activation')!;
+ assert.ok(activation.sources.includes('endf'));
+ assert.equal(activation.lab.href,'/tutorial-07.html#activation-data-closure');
+ assert.match(activation.lab.steps.join(' '),/source and geometry/);
+});
+
 test('stale progress cannot award completion and invalid numeric answers cannot pass',()=>{
  assert.equal(restoreState(JSON.stringify({edition:'old',answers:{systems:{choice:0,value:'300'}}})).state.answers.systems,undefined);
  assert.match(restoreState('{').message,/unreadable/);
