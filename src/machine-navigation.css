@@ -5,3 +5,5 @@ nav[aria-label="Select a machine"] label{display:flex;align-items:center;gap:.6r
 @media(max-width:600px){nav[aria-label="Select a machine"]{width:100%}.machine-selector{flex:1;min-width:0}nav[aria-label="Select a machine"] label{width:100%}}
 
 .study-header{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding:1rem max(1rem,4vw)}.study-header>a:last-child{margin-left:auto}.study-header a{color:inherit}.study-header nav{flex:1}
+nav[aria-label="Select a machine"]{flex-wrap:wrap}nav[aria-label="Select a machine"]>a{white-space:nowrap;font-size:14px}
+@media(max-width:600px){.study-header nav[aria-label="Select a machine"]{flex:1 0 100%;order:3;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}.study-header nav[aria-label="Select a machine"]>a{justify-self:start}}

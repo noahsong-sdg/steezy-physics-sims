@@ -2,26 +2,29 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {JSDOM} from 'jsdom';
-import {documentationPage} from '../scripts/documentation-page.mjs';
+import {documentationPage,studiesPage} from '../scripts/documentation-page.mjs';
 import {numberedTutorials} from '../src/guide-topics.js';
 import {readScenario} from '../src/scenario-state.js';
 
-test('the documentation index connects all project objects to seven tutorials and model-choice practice',t=>{
- const dom=new JSDOM(documentationPage());t.after(()=>dom.window.close());const doc=dom.window.document;
+test('the library links primary tutorials and preserves deeper study tasks separately',t=>{
+ const library=new JSDOM(documentationPage()),studies=new JSDOM(studiesPage());
+ t.after(()=>{library.window.close();studies.window.close();});
+ const doc=library.window.document,deep=studies.window.document;
  assert.equal(doc.querySelector('h1')!.textContent,'Docs & tutorials');
- assert.deepEqual([...doc.querySelectorAll('.guide-contents a')].map(a=>a.getAttribute('href')),['#project-route','#project-practice','#tutorials','#documentation']);
- assert.equal(doc.querySelectorAll('main section').length,4);
- assert.equal(doc.querySelectorAll('#project-route tbody tr').length,8);
- for(const href of ['/antares-reactor.html','/laurelin.html','/?level=4','/?level=3#method-guide'])assert.ok(doc.querySelector(`#project-route a[href="${href}"]`),href);
- assert.match(doc.querySelector('#project-route')!.textContent!,/independent reviewer/);
- assert.doesNotMatch(doc.body.textContent!,/undefined/);
- assert.equal(doc.querySelector('a[href="/marathon-course.html"]'),null);
- assert.match(doc.body.textContent!,/Practice and evidence/);
- assert.match(doc.querySelector('#tutorials')!.parentElement!.querySelector('a[href="/tutorial-07.html"]')!.parentElement!.textContent!,/Beam stopping, neutron output and target heat/);
- for(const href of ['/start.html','/guide.html',...numberedTutorials.map(tutorial=>`/tutorial-${tutorial.number}.html`),'/systems.html','/guide.html#views','/how-it-works.html','/equilibrium.html','/qualification.html'])assert.ok(doc.querySelector(`main a[href="${href}"]`),href);
- for(const link of doc.querySelectorAll<HTMLAnchorElement>('.guide-contents a'))assert.ok(doc.getElementById(link.hash.slice(1)));
- assert.equal(doc.querySelector('iframe,[data-guide-action],a[href^="/learn-"]'),null);
- assert.doesNotMatch(doc.body.textContent!,/optional investigations/i);
+ assert.equal(doc.querySelectorAll('main section').length,2);
+ assert.equal(doc.querySelector('.guide-contents,#project-route,#project-practice'),null);
+ assert.ok(doc.querySelector('a[href="/studies.html"]'));
+ for(const href of ['/start.html','/guide.html','/tutorial-03.html','/tutorial-04.html','/tutorial-07.html','/guide.html#views','/how-it-works.html','/qualification.html'])assert.ok(doc.querySelector(`main a[href="${href}"]`),href);
+ assert.equal(deep.querySelectorAll('#project-route tbody tr').length,8);
+ for(const href of ['/antares-reactor.html','/laurelin.html','/?level=4','/?level=3#method-guide'])assert.ok(deep.querySelector(`#project-route a[href="${href}"]`),href);
+ assert.match(deep.querySelector('#project-route')!.textContent!,/independent reviewer/);
+ for(const tutorial of numberedTutorials)assert.ok(deep.querySelector(`a[href="/tutorial-${tutorial.number}.html"]`));
+ for(const href of ['/systems.html','/equilibrium.html'])assert.ok(deep.querySelector(`main a[href="${href}"]`));
+ for(const link of deep.querySelectorAll<HTMLAnchorElement>('.guide-contents a'))assert.ok(deep.getElementById(link.hash.slice(1)));
+ for(const page of [doc,deep]){
+  assert.equal(page.querySelector('iframe,[data-guide-action],a[href^="/learn-"]'),null);
+  assert.doesNotMatch(page.body.textContent!,/undefined/);
+ }
 });
 
 test('the system overview separates model scope and provides valid simulator destinations',t=>{

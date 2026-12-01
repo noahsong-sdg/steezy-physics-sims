@@ -2,17 +2,18 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {JSDOM} from 'jsdom';
 import {readFileSync} from 'node:fs';
-import {documentationPage} from '../scripts/documentation-page.mjs';
+import {documentationPage,studiesPage} from '../scripts/documentation-page.mjs';
 import {startPage} from '../scripts/start-page.mjs';
 import {setupGuideReader} from '../src/guide-reader.js';
 import {understandingPage} from '../scripts/understanding-page.mjs';
 
 test('every reader has ordinary contents links and omits repetitive learning scaffolding',t=>{
- for(const [name,html] of Object.entries({'start.html':startPage(),'learn.html':documentationPage()})){
+ for(const [name,html] of Object.entries({'start.html':startPage(),'learn.html':documentationPage(),'studies.html':studiesPage()})){
   const dom=new JSDOM(html,{url:`https://example.org/${name}`});t.after(()=>dom.window.close());const doc=dom.window.document;
   assert.equal(doc.querySelector('#guide-chapter,#learning-mode,textarea,[data-learning-hint],.learning-transfer'),null,name);
   assert.doesNotMatch(doc.body.textContent!,/How to try it|Predictions are optional|Choose any question or control/);
-  assert.ok(doc.querySelectorAll('.guide-contents a').length>0,`${name}: contents must be present`);
+  if(name==='learn.html')assert.equal(doc.querySelector('.guide-contents'),null,'the compact library needs no chapter contents');
+  else assert.ok(doc.querySelectorAll('.guide-contents a').length>0,`${name}: contents must be present`);
   for(const contents of doc.querySelectorAll<HTMLElement>('.guide-contents')){
    assert.ok(contents.querySelector('.guide-contents-title'),`${name}: contents needs a visible title`);
    assert.equal(contents.querySelector('a span')?.textContent,'01',`${name}: contents needs numbered landmarks`);
@@ -103,4 +104,13 @@ test('necessary definitions precede diagrams and heating provides a direct pin a
  assert.ok(heat.querySelector('[data-guide-action="pin"]'));
  assert.ok(heat.querySelector('[data-guide-action="compositionPlot"]'));
  assert.match(heat.textContent!,/same physical time.*temperature, speed and composition/s);
+});
+
+for(const pathname of ['/learn','/learn.html'])test(`old library fragments retain their destination at ${pathname}`,()=>{
+ for(const hash of ['#project-route','#project-practice','#tutorials']){
+  const redirects:string[]=[];
+  const win={location:{pathname,hash,replace:(url:string)=>redirects.push(url)}} as unknown as Parameters<typeof setupGuideReader>[0];
+  setupGuideReader(win);
+  assert.deepEqual(redirects,[`/studies.html${hash}`]);
+ }
 });
