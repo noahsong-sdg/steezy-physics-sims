@@ -8,18 +8,23 @@ import {CYCLE_PARTS,type CyclePart} from './antares-equations.js';
 import type {AntaresComponentId} from './antares-lessons.js';
 import {buildSicSnapshots,type SicSnapshots} from './antares-atoms.js';
 export type AntaresView='assembly'|'particle'|'atoms';
-export function fitAntaresCamera(bounds:T.Box3,aspect:number,mode:AntaresView){
+/** Fit the corners of each part. One box around all parts leaves too much empty space. */
+export function fitAntaresCamera(bounds:T.Box3,aspect:number,mode:AntaresView,parts:T.Box3[]=[bounds]){
  if(bounds.isEmpty()||!Number.isFinite(aspect)||aspect<=0)throw new RangeError('Visible bounds and a positive aspect ratio are required.');
  const target=bounds.getCenter(new T.Vector3()),direction=(mode==='assembly'?new T.Vector3(7,5,-8):new T.Vector3(3.4,2.1,4.2)).normalize();
  const right=new T.Vector3().crossVectors(new T.Vector3(0,1,0),direction).normalize();
  const up=new T.Vector3().crossVectors(direction,right).normalize();
  const tanY=Math.tan(T.MathUtils.degToRad(19)),tanX=tanY*aspect;
- let distance=0;
- for(const x of [bounds.min.x,bounds.max.x])for(const y of [bounds.min.y,bounds.max.y])for(const z of [bounds.min.z,bounds.max.z]){
+ let left=-Infinity,rightEdge=-Infinity,bottom=-Infinity,top=-Infinity;
+ for(const {min,max} of parts)for(const x of [min.x,max.x])for(const y of [min.y,max.y])for(const z of [min.z,max.z]){
   const offset=new T.Vector3(x,y,z).sub(target),depth=offset.dot(direction);
-  distance=Math.max(distance,depth+Math.abs(offset.dot(right))/tanX,depth+Math.abs(offset.dot(up))/tanY);
+  const u=offset.dot(right),v=offset.dot(up);
+  left=Math.max(left,depth*tanX-u);rightEdge=Math.max(rightEdge,depth*tanX+u);bottom=Math.max(bottom,depth*tanY-v);top=Math.max(top,depth*tanY+v);
  }
- return {target,position:target.clone().addScaledVector(direction,distance*1.1)};
+ // Give opposite edges equal margins. Leave more space around the assembly for its label.
+ target.addScaledVector(right,(rightEdge-left)/2).addScaledVector(up,(top-bottom)/2);
+ const distance=Math.max((left+rightEdge)/(2*tanX),(bottom+top)/(2*tanY));
+ return {target,position:target.clone().addScaledVector(direction,distance*(mode==='assembly'?1.32:1.1))};
 }
 /** Drawing coordinates are illustrative. They do not specify reactor dimensions. */
 export function buildAntaresAssembly(){
@@ -253,16 +258,17 @@ export function createAntaresScene(canvas:HTMLCanvasElement,onSelect:(id:Antares
  });
  canvas.addEventListener('keydown',e=>{
   if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','-'].includes(e.key)){
-   e.preventDefault();const d=camera.position.clone().sub(controls.target);
+   e.preventDefault();moved=true;const d=camera.position.clone().sub(controls.target);
    if(e.key==='+'||e.key==='-')d.multiplyScalar(e.key==='+'?.9:1.1);
    else d.applyAxisAngle(new T.Vector3(e.key==='ArrowUp'||e.key==='ArrowDown'?1:0,e.key==='ArrowLeft'||e.key==='ArrowRight'?1:0,0),e.key==='ArrowLeft'||e.key==='ArrowUp'?.1:-.1);
    camera.position.copy(controls.target).add(d);
   }
  });
- let fitted=false;
+ // Fit each new frame shape until the viewer moves the camera.
+ let moved=false;controls.addEventListener('start',()=>{moved=true;});
  const resize=new ResizeObserver(()=>{
   const r=canvas.getBoundingClientRect();renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix();dirty=true;
-  if(!fitted){home();fitted=true;}
+  if(!moved)home();
  });resize.observe(canvas);
  let onFrame:((time:number)=>void)|undefined;
  // Playback and damping still advance each frame. Only changed scenes need GPU work.
@@ -271,12 +277,15 @@ export function createAntaresScene(canvas:HTMLCanvasElement,onSelect:(id:Antares
  const projected=new Map<AntaresComponentId,ReturnType<typeof projectAntaresAnchor>>();let projectionState='';
  let atoms:ReturnType<typeof buildSicSnapshots>|undefined;
  function home(){
-  dirty=true;
+  dirty=true;moved=false;
+  // An update without damping removes the motion that remains from a drag.
+  controls.enableDamping=false;controls.update();controls.enableDamping=true;
   const bounds=new T.Box3();
   if(currentView==='atoms'&&atoms)bounds.setFromObject(atoms.root);
   else if(currentView==='particle')bounds.setFromObject(model.particle);
   else for(const group of model.groups.values())bounds.union(new T.Box3().setFromObject(group));
-  const fit=fitAntaresCamera(bounds,camera.aspect,currentView);camera.position.copy(fit.position);controls.target.copy(fit.target);controls.update();
+  const parts=currentView==='assembly'?model.picks.map(mesh=>new T.Box3().setFromObject(mesh)):undefined;
+  const fit=fitAntaresCamera(bounds,camera.aspect,currentView,parts);camera.position.copy(fit.position);controls.target.copy(fit.target);controls.update();
  }
 
  return {...model,home,highlightCycle(part?:CyclePart){model.highlightCycle(part);dirty=true;},select(id:AntaresComponentId){model.select(id);dirty=true;},
