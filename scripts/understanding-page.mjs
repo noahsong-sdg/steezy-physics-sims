@@ -9,6 +9,16 @@ import {releaseSourceBase} from './release-links.mjs';
 /** @param {string} value */
 const escape=value=>value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 
+const DEEP_DIVE_TOPICS=new Set([
+ 'electron-energy',
+ 'continuous',
+ 'process-study',
+ 'data-window',
+ 'operating-study',
+ 'test-missing-states-and-charged-decay-heat',
+ 'check-product-data-and-scattered-beta-heat',
+]);
+
 /** Render the same guide as GitHub. Compile equations during the build. */
 /** @param {string} markdown @param {string} revision @param {{title:string;number:string;topics:readonly import('../src/guide-topics.js').GuideTopic[]}=} tutorial */
 export function understandingPage(markdown,revision,tutorial){
@@ -49,8 +59,10 @@ export function understandingPage(markdown,revision,tutorial){
   heading({tokens,depth}){
    const text=tokens.map(token=>token.raw).join(''),topic=topics.find(topic=>topic.heading===text);
    if(depth===2)section=topic?.id??'';
-   const heading=`<h${depth}${topic?` id="${topic.id}"`:''}>${this.parser.parseInline(tokens)}</h${depth}>`;
-   return heading+(depth===1?guideContents(topics.map(topic=>[topic.id,topic.heading.replace(/^\d\. /,'')])):'');
+   const isDeep=depth===2&&Boolean(topic&&DEEP_DIVE_TOPICS.has(topic.id));
+   const badge=isDeep&&topic?`<p class="deep-dive-divider" data-deep-dive-label="${topic.id}">Optional graduate deep dive</p>`:'';
+   const heading=`${badge}<h${depth}${topic?` id="${topic.id}"`:''}${isDeep?' data-deep-dive="true"':''}>${this.parser.parseInline(tokens)}</h${depth}>`;
+   return heading+(depth===1?guideContents(topics.map(topic=>[topic.id,topic.heading.replace(/^\d\. /,'')]),'Contents',DEEP_DIVE_TOPICS):'');
   },
  }});
  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="darkreader-lock"><meta name="viewport" content="width=device-width, initial-scale=1">
