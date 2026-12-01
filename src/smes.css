@@ -1,0 +1,4 @@
+body>header nav[aria-label="Select a machine"]{margin-left:0;flex-wrap:nowrap}
+@media(max-width:800px){body>header{position:static}}
+
+.rerun-notice{max-width:1120px;margin:20px auto;padding:12px 16px;border:1px solid var(--accent);border-left-width:4px;line-height:1.5}
