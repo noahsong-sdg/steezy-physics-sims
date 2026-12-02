@@ -8,13 +8,14 @@ import {setupPlantGuide} from './guide-plant.js';
 import {mountProjectPractice} from './project-learning.js';
 /** Links in the separate reader work without this script. Embedded readers use application actions. */
 export function setupGuideReader(win:Pick<Window,'document'|'parent'|'opener'|'location'|'matchMedia'|'addEventListener'|'open'>=window){
+ if(['/learn','/learn.html'].includes(win.location.pathname)&&['#project-route','#project-practice','#tutorials'].includes(win.location.hash)){win.location.replace(`/studies.html${win.location.hash}`);return;}
  const doc=win.document,embedded=win.parent!==win;doc.body.classList.toggle('embedded',embedded);
  if(!embedded){
   const header=doc.querySelector('header');
   if(header){
    header.classList.add('study-header');
    const brand=doc.createElement('a'),navigation=doc.createElement('nav'),reading=doc.createElement('a');
-   brand.href='/';brand.textContent='Mass Spinner';navigation.setAttribute('aria-label','Select a machine');
+   brand.href='/';brand.textContent='atom planetarium';navigation.setAttribute('aria-label','Select a machine');
    reading.href='/learn.html';reading.textContent='Docs & tutorials';header.replaceChildren(brand,navigation,reading);
    mountMachineNavigation(navigation,'');
    const style=doc.createElement('link');style.rel='stylesheet';style.href='/machine-navigation.css';doc.head.append(style);

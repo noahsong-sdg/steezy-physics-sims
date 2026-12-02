@@ -86,7 +86,7 @@ function updateView(){
  for(const id of ['flow-play','flow-reset','flow-position'])element<HTMLInputElement>(id).disabled=view!=='assembly';
  scene?.view(view,element<HTMLInputElement>('exploded').checked,element<HTMLInputElement>('cutaway').checked);
  for(const id of ['exploded','cutaway'])element<HTMLInputElement>(id).disabled=view!=='assembly';
- element('scale-note').textContent=view==='atoms'?'Recorded SiC positions in angstrom. Sphere radii identify species; they are not measured atom sizes.':view==='particle'?'Generic TRISO cutaway. Layer thicknesses are enlarged for inspection; no measured size is assigned.':'Illustrative arrangement. Dimensions, spacing, and metal finishes are not Antares specifications.';
+ element('scale-note').textContent=view==='atoms'?'Recorded SiC positions in angstrom. Sphere radii identify species; they are not measured atom sizes.':view==='particle'?'Generic TRISO cutaway. Layer thicknesses are enlarged for inspection; no measured size is assigned.':'Dimensions, spacing, and metal finishes are not Antares specifications.';
 }
 element('view-selected-layer').addEventListener('click',()=>{
  const layer=document.querySelector<HTMLButtonElement>('[data-layer][aria-pressed="true"]')!.dataset.layer as TrisoLayerId;
