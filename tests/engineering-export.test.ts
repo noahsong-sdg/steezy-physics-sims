@@ -9,9 +9,7 @@ import { createHash } from 'node:crypto';
 test('engineering export preserves defaults and admits explicit independent resolution', (t) => {
   const dir = mkdtempSync(join(tmpdir(), 'engineering-export-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
-  const frozen = JSON.parse(
-    readFileSync('scientific/reactor-engineering/default-source.json', 'utf8'),
-  );
+  const frozen = JSON.parse(readFileSync('tests/reference/default-source.json', 'utf8'));
   frozen.beam.exposureS = 0.01;
   frozen.target.cooldownS = 0;
   const input = join(dir, 'input.json'),

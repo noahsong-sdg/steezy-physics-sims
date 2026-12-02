@@ -6,10 +6,8 @@ import {
   score,
   cornerSensitivity,
   transportSensitivity,
-} from '../scientific/field-v70/scaling.js';
-const data = JSON.parse(
-  readFileSync('scientific/experimental-v64/data/markers-corrected.json', 'utf8'),
-);
+} from './reference/field-scaling.js';
+const data = JSON.parse(readFileSync('tests/reference/experimental-markers.json', 'utf8'));
 const points = matchedPoints(data);
 test('steady viscous hypothesis opposes the old inventory temperature feedback', () => {
   const p = points.map((p) => ({ ...p, temperatureK: 1000 }));

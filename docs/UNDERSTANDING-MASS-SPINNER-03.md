@@ -221,10 +221,10 @@ The equal-flux heat formula no longer applies directly.
 The wall inventory changes, so stored mass energy and binding energy must enter its balance.
 A desorption barrier alone does not supply a complete release law.
 
-Read the [local wall moment reference](reviews/graduate-wall-moments-20261130/README.md) for independent quadrature and moving-frame checks.
-The [surface thermal reference](reviews/graduate-surface-thermal-20261130/README.md) tests a separate uniform inventory model with synthetic rates.
+Read the local wall moment reference for independent quadrature and moving-frame checks.
+The surface thermal reference tests a separate uniform inventory model with synthetic rates.
 The local wall law is not yet coupled to that model or the live thermal controls.
-The [surface-data review](reviews/graduate-lithium-surface-data-20261129/README.md) records which material inputs remain unsupported.
+The surface-data review records which material inputs remain unsupported.
 
 <h3 id="rarefied-wall-loss">When does the wall-flux model stop applying?</h3>
 
@@ -249,7 +249,7 @@ Small bulk Kn alone does not establish a Maxwellian distribution next to an abso
 
 </details>
 
-The [conditional operating-inventory screen](reviews/graduate-wall-operating-20261130/README.md) starts from 10 Pa at 500 K.
+The conditional operating-inventory screen starts from 10 Pa at 500 K.
 One 500 K case reaches bulk Kn near 116 after gas loss, despite small initial Kn near 0.0054.
 This is a conditional offline calculation, not a measured separator state.
 It gives a reason to examine kinetic transport before adding more wall-temperature detail.
@@ -308,7 +308,7 @@ Derive the survival calculation in three steps:
 For the axial part, a given velocity vz contributes max(1 − |vz|t/L, 0).
 For the radial part, displacement |vperp|t sets the overlap of two radius-R disks.
 Weight the same integrals by speed squared to calculate surviving kinetic energy.
-The [collisionless reference](reviews/graduate-ballistic-wall-20261130/README.md) provides the full derivation, independent quadrature, and refinement checks.
+The collisionless reference provides the full derivation, independent quadrature, and refinement checks.
 
 The [published transport fit](https://www.jspf.or.jp/JPFRS/PDF/Vol7/jpfr2006_07-217.pdf) and [mean-free-path convention](https://srd.nist.gov/jpcrdreprint/1.556019.pdf) support the regime screen.
 They do not measure the lithium capture law for this apparatus.
@@ -418,7 +418,7 @@ Neither condition makes the whole reacting state stationary.
 
 </details>
 
-The [coupled charge and thermal study](reviews/graduate-reaction-thermal-20261130/README.md) tests this energy account against independent time integration.
+The coupled charge and thermal study tests this energy account against independent time integration.
 Its numerical checks pass. Missing collision channels, wall exchange, and physical distribution assumptions remain unresolved.
 
 <h3 id="electrical-response-regime">Can an accurate heating calculation use an invalid approximation?</h3>
@@ -441,7 +441,7 @@ Numerical agreement can verify the calculation while leaving its physical approx
 An amplitude of 0.02 avoids this particular positivity failure.
 It does not establish all approximation errors, complete collision data, or agreement with device measurements.
 
-The [electrical power regime study](reviews/graduate-electrical-power-regime-20261130/README.md) finds this positivity failure in all 36 declared conditional combinations.
+The electrical power regime study finds this positivity failure in all 36 declared conditional combinations.
 The failure occurs somewhere within the supplied 0.05–15 eV window at the calculated power-balancing field.
 Those fields use a partial conductivity contribution, not a complete physical conductivity model.
 The maximum does not bound error in integrated current or heating, and it does not measure a real electron distribution.
@@ -465,9 +465,9 @@ For a uniform path, τ = κL. The coefficient κ has units of inverse metres; L 
 The probability of no absorption on that specified path is exp(−τ).
 This probability describes one flight. It does not include later emission, other directions, or other frequencies.
 
-The [rotor column assessment](reviews/graduate-lithium-column-20261130/README.md) tests conditional lithium columns.
+The rotor column assessment tests conditional lithium columns.
 Many fail its optically thin screen. These are reference columns, not measured device profiles.
-The [two-level radiation assessment](reviews/graduate-two-level-radiation-20261130/README.md) couples absorption, emission, collisions, and populations in a separate slab model.
+The two-level radiation assessment couples absorption, emission, collisions, and populations in a separate slab model.
 It does not supply a qualified lithium cooling term to the live thermal controls.
 
 ### Can prescribed light change the populations?
@@ -496,7 +496,7 @@ For Planck radiation at the electron temperature and Maxwellian collisions, each
 This supplies an equilibrium control for a multilevel solver as well as a two-state solver.
 A vacuum-bounded slab need not have that radiation field, even when the electron temperature is uniform.
 
-The [prescribed-radiation study](reviews/graduate-prescribed-radiation-20261130/README.md) passes 39 synthetic cases, including nine equal-temperature three-state controls.
+The prescribed-radiation study passes 39 synthetic cases, including nine equal-temperature three-state controls.
 Its radiation field is supplied as an input. It does not solve transport or calculate escaping power.
 The live thermal controls do not use this study as a cooling term.
 
@@ -537,7 +537,7 @@ The denominator is positive for the populated, connected levels in this study.
 Check every independent level balance. Do not replace this test with the optimizer termination flag.
 Also check population normalization, the allowed parameter range, and independent energy balance.
 
-The [bounded three-level reference](reviews/graduate-three-level-reference-20261130/README.md) supplies a failed example.
+The bounded three-level reference supplies a failed example.
 At reference depth 1, theta 1, and collision rate q=0.001, the optimizer reports successful termination.
 Its maximum absolute population residual is about 0.943, against a limit of 1e-10.
 Its parameter vector also reaches the declared numerical bound.
@@ -565,7 +565,7 @@ Internal photon transfers cancel in the volume sum: energy leaving one cell ente
 This cancellation can hold on a coarse grid as well as a fine grid.
 It tests accounting; it does not establish the spatial accuracy of the populations or escaped flux.
 
-The [surface-grid assessment](reviews/graduate-two-level-mesh-20261130/README.md) provides a concrete example.
+The surface-grid assessment provides a concrete example.
 At reference optical depth 100000, θ = 1, and destruction parameter 0.001, escaped flux falls from 0.42280448 at 128 cells to 0.41497035 at 256 cells.
 Here θ is photon energy divided by electron thermal energy.
 The fluxes use the study's dimensionless normalization; they are not watts from the rotor.
@@ -610,14 +610,14 @@ Q_real is the corresponding physical observable. Neither is known from solver ag
 This identity does not give numerical error bounds. The terms can have opposite signs.
 Input and measurement uncertainty also need separate treatment.
 
-The [coupled multilevel mesh study](reviews/graduate-three-level-native-20261130/README.md) gives a concrete warning.
+The coupled multilevel mesh study gives a concrete warning.
 Its original eight-cell native/reference population comparison passes an absolute limit of 1e−6.
 But at reference optical depth 100000, θ=1, and q=0.001, escaped power changes by 8.83% between 16 and 32 cells.
 Both solves pass energy balance. Angular and frequency refinement also pass.
 The spatial power limit is 0.1%, so this case remains unresolved.
 The parameter q is the synthetic downward collision rate divided by the reference spontaneous rate; it is not a measured device input.
 
-The [64/128-cell follow-up](reviews/graduate-three-level-native-20261130/FINE-RESULT.md) retains all nine unresolved cases.
+The 64/128-cell follow-up retains all nine unresolved cases.
 All balance and final-grid quadrature checks pass, but no case passes every spatial limit.
 For τ=1, θ=1, and q=0.1, the maximum mean change is 3.74e−7 and the relative power change is 6.72e−7.
 The maximum volume-weighted local population change is 1.40e−4.

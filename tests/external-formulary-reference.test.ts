@@ -3,8 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { compareFormulary } from '../scripts/compare-external-formulary.js';
 
-const fixture = () =>
-  JSON.parse(readFileSync('scientific/formulary/plasmapy-reference.json', 'utf8'));
+const fixture = () => JSON.parse(readFileSync('tests/reference/plasmapy-reference.json', 'utf8'));
 test('production rates, source widths, gyro stepping and screening agree with executed PlasmaPy fixtures', () => {
   const r = compareFormulary(fixture());
   assert.equal(r.verdict, 'PASS');

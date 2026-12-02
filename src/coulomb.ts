@@ -34,7 +34,7 @@ const uniform = (random: () => number) => {
 /** Nanbu (1997) cumulative angular law, with s=2*TA half-angle variance.
  * Its first Legendre moment is exp(-s); higher moments approximate angular
  * diffusion and still require timestep convergence. This is not an exact
- * finite-time Landau propagator. See docs/COLLISION-ANGLE-V30.md.
+ * finite-time Landau propagator.
  */
 function sampleNanbuComponents(s: number, random: () => number) {
   if (Number.isNaN(s) || s < 0) throw new Error('Nanbu scattering length must be nonnegative.');

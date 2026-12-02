@@ -4,7 +4,7 @@ import {
   projectEqualVolume,
   projectGasState,
   gasBoundaryScales,
-} from '../scientific/hotwall-boundary-v60/metrics.js';
+} from './reference/hotwall-metrics.js';
 
 const K = 1.380649e-23,
   sum = (a: readonly number[]) => a.reduce((x, y) => x + y, 0);

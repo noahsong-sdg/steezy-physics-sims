@@ -110,7 +110,7 @@ A model-generated answer key is not learner evidence or independent human review
 
 ## Current-target inventory and energy task
 
-Read the [current-target study](../../reviews/graduate-current-inventory-20261130/README.md).
+Read the current-target study.
 Complete these tasks before opening the Tutorial 7 assessment answer.
 
 1. Derive initial atom counts from cylindrical region boundaries and material number densities. Check all volume and density units.

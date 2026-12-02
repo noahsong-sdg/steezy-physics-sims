@@ -75,7 +75,7 @@ uncertainty. It has no invented pressure acceptance limit or statistical
 rejection. It does not include the separate wall channel beyond 6 cm or the central
 extrapolation, which is not a measured point.
 
-![Retained optical and conditional pressure comparisons](../scientific/public-data-campaign/results/comparison.png)
+![Retained optical and conditional pressure comparisons](/qualification-comparison.png)
 
 The largest sampled conditional optical spans are 68.5 m/s between transport
 cases, 37.0 m/s between estimators and 37.0 m/s across diagnostic temperatures.
@@ -89,17 +89,17 @@ validation.
 
 <h2 id="reproduce-and-inspect">Repeat the calculations</h2>
 
-- [Observation inventory and extraction coordinates](../scientific/public-data-campaign/observations.json),
-  [admission review](reviews/public-data-coverage-20261116.md), and
-  [no-fit diagnosis](../scientific/public-data-campaign/results/diagnosis.json).
-- [Component implementation review](reviews/public-components-20261116.md),
-  [independent physics review](reviews/public-components-independent-20261116.md), and
-  [60-metric record](../scientific/public-data-campaign/results/components.json).
-- [FEniCSx fixed protocol](../scientific/public-fenicsx-reference/PROTOCOL.md),
-  [reference review](reviews/public-fenicsx-reference-20261116.md), and
-  [reference results](../scientific/public-fenicsx-reference/results/reference.json).
-- [Live sensitivity execution/lifecycle review](reviews/public-sensitivity-20261116.md).
-- [Exact execution manifest and logs](../scientific/public-data-campaign/results/RUN.md).
+- Observation inventory and extraction coordinates,
+  admission review, and
+  no-fit diagnosis.
+- Component implementation review,
+  independent physics review, and
+  60-metric record.
+- FEniCSx fixed protocol,
+  reference review, and
+  reference results.
+- Live sensitivity execution/lifecycle review.
+- Exact execution manifest and logs.
   The workflow `.github/workflows/public-data-qualification.yml` does the isolated
   checks on explicit dispatch. Its existence does not show a successful CI run.
 
@@ -146,13 +146,13 @@ heating, equipotential metal electrodes, sheaths, thermal evolution and meridion
 flow. It does not include the live lithium model. Experimental qualification stays
 false.
 
-Refer to the [fixed protocol](../scientific/finite-contact-reference/PROTOCOL.md),
-[execution and independent-review record](../scientific/finite-contact-reference/results/RUN.md),
-and [complete compressed field/budget record](../scientific/finite-contact-reference/results/campaign.json.gz).
+Refer to the fixed protocol,
+execution and independent-review record,
+and complete compressed field/budget record.
 
 ### Remaining physical identification
 
-The [current-spreading and voltage study](../scientific/voltage-footprint-reference/results/RUN.md)
+The current-spreading and voltage study
 independently solves ideal equipotential finite contacts. At prescribed 100 A,
 its narrow/middle/broad supports give port voltages of 21.10/17.47/13.46 V.
 Prescribed uniform current gives 21.86/18.12/14.11 V on the same supports.

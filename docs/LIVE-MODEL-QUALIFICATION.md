@@ -5,7 +5,7 @@ under Advanced, with their shared links intact. This model is a learning tool
 with stated assumptions. It is not an experimentally qualified Marathon-device
 model.
 
-The [16 November benchmark admission review](IDENTIFIABLE-BENCHMARK.md) examines
+The 16 November benchmark admission review examines
 possible cases for independently supplied rotation/temperature/electrical data. The review selected no case. Its separate non-rigid reference replay keeps 4,320 failed optical
 alternatives and prescribed temperature. That replay does not qualify this
 live model.
@@ -14,7 +14,7 @@ live model.
 
 The [1979 Wijnakker neutral-argon profile](https://doi.org/10.1051/jphyscol:19797236)
 gives a test of the live model's rigid-rotation assumption. The comparison keeps
-all five independently extracted sightlines. The [protocol](reviews/live-benchmark-protocol.md)
+all five independently extracted sightlines. The protocol
 gives source hashes, apparatus conditions, exclusions and the fixed 20% limit.
 
 Rigid rotation means one neutral angular speed at a given time. The diagnostic
@@ -121,20 +121,20 @@ condition must have outputs withheld before model selection.
 Closed-vessel inventory cuts do not show accuracy for extraction throughput,
 target physics or the complete fusion fuel cycle.
 
-The [non-rigid argon reference](../NONRIGID-FLOW-V98.md) independently compares
+The non-rigid argon reference independently compares
 steady spatial charge/torsional-flow calculations. Its conditional angular
 solution does not change live-model or experimental qualification.
 
-The [coupled finite-contact release](../COUPLED-FLOW-V99.md) keeps meridional
+The coupled finite-contact release keeps meridional
 momentum and thermal transport. Its results are outside the spatial or experimental
 limits. It is research evidence and has not replaced the live equations.
 
-The [V100 spatial repairs](../SPATIAL-FLOW-V100.md) correct contact/shear flux
+The V100 spatial repairs correct contact/shear flux
 diffusion and misplaced local viscous heating. Ten spatial comparisons and the
 experimental comparison have errors above their limits. These repairs do not qualify
 use of the model in the live simulator.
 
-The [V101 source-aligned refinement](../SPATIAL-FLOW-V101.md) reduces the failed
+The V101 source-aligned refinement reduces the failed
 spatial comparisons to six. It keeps the original limits and comparison without
 fitting. Density increments, radial flow and experimental accuracy stay
 unqualified. The live model is unchanged.

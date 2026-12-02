@@ -5,7 +5,7 @@ import {
   rigidMetric,
   lambdaEnvelope,
   type Marker,
-} from '../scientific/experimental-v64/metrics.js';
+} from './reference/experimental-metrics.js';
 const points: Marker[] = [
   { rCm: 1, vMS: 10, split: 'train', rHalfWidthCm: 0, vHalfWidthMS: 0 },
   { rCm: 2, vMS: 20, split: 'train', rHalfWidthCm: 0, vHalfWidthMS: 0 },

@@ -11,10 +11,7 @@ type Reference = {
   second: { values: number[] } | null;
 };
 const references = JSON.parse(
-  readFileSync(
-    new URL('../scientific/loading-independent-v24/reference-v24.json', import.meta.url),
-    'utf8',
-  ),
+  readFileSync(new URL('./reference/loading-reference.json', import.meta.url), 'utf8'),
 ).cases as Reference[];
 const run = (c: Case, config: Partial<TargetLoadingConfig> = {}) =>
   simulateTargetLoading(

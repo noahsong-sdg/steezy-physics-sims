@@ -53,10 +53,7 @@ test('evaluated response UI updates thickness/rate, plots separate MC bands and 
 });
 test('generic browser Bateman solver agrees with actual OpenMC CRAM48 and SciPy controls', () => {
   const oracle = JSON.parse(
-    readFileSync(
-      new URL('../scientific/neutron-v38/results/decay-oracle.json', import.meta.url),
-      'utf8',
-    ),
+    readFileSync(new URL('./reference/decay-oracle.json', import.meta.url), 'utf8'),
   );
   const networks = [
     {

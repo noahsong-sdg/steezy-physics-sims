@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { neutronHydrogenReference, type HydrogenReferenceData } from '../src/neutron-data.js';
 
 const read = (path: string) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
-const independent = read('../scientific/marathon-v35/neutron-independent/independent-first.json');
+const independent = read('./reference/neutron-independent-first.json');
 const native = read(
   '../web-assets/marathon-reference/h1-endfb81-v35.json',
 ) as HydrogenReferenceData;

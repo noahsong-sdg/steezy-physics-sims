@@ -57,7 +57,7 @@ test('independent 80-digit direct-integral screen: density, composition, gains a
             (1 - 4 * Number.EPSILON);
           cases.push({ massesU, edgeSpeedMS, temperatureK: 500, lightFraction, radiusFraction });
         }
-  const oracle = spawnSync('python3', ['scientific/equilibrium-composition/oracle.py'], {
+  const oracle = spawnSync('python3', ['tests/reference/equilibrium-oracle.py'], {
     input: JSON.stringify(cases),
     encoding: 'utf8',
     maxBuffer: 40 * 1024 * 1024,
@@ -137,7 +137,7 @@ test('independent 80-digit direct-integral screen: density, composition, gains a
   const files = [
     'src/fuel-equilibrium.ts',
     'src/fuel-centrifuge.ts',
-    'scientific/equilibrium-composition/oracle.py',
+    'tests/reference/equilibrium-oracle.py',
     'tests/fuel-equilibrium.test.ts',
   ];
   mkdirSync('output', { recursive: true });
@@ -185,7 +185,7 @@ test('positive microscopic cuts retain conditional purity and independently scal
     lightFraction: Number.MIN_VALUE,
     radiusFraction: 1,
   });
-  const oracle = spawnSync('python3', ['scientific/equilibrium-composition/oracle.py'], {
+  const oracle = spawnSync('python3', ['tests/reference/equilibrium-oracle.py'], {
     input: JSON.stringify(cases),
     encoding: 'utf8',
     maxBuffer: 40 * 1024 * 1024,

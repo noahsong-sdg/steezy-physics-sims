@@ -2,7 +2,7 @@
 
 **Declared:** 29 November 2026, Pacific time.\
 **State:** Protocol defined before new graduate-study execution.\
-**Requirement basis:** [Graduate requirements](../GRADUATE-PROJECT.md), S-01 and G-01 through G-12.
+**Requirement basis:** Graduate requirements, S-01 and G-01 through G-12.
 
 ## Question and decision
 
@@ -18,7 +18,7 @@ A volume composition is not an extracted product assay.
 
 ## Evidence and operating range
 
-Start from the retained [1979 argon challenge](../../../EXPERIMENTAL-PROFILE-V79.md) and its source records.
+Start from the retained 1979 argon challenge and its source records.
 The apparatus radius is 0.06 m and symmetric half-length is 0.24 m.
 Use the original cathode and anode boundaries, 0.13 T, and one 100 A branch per half apparatus.
 Retain viscosity 1.14e-4 Pa s, effective anisotropies 3 and 9, and bulk voltages 16.5, 18.5, and 20.5 V.
@@ -30,7 +30,7 @@ The 1979 conference and journal records are not independent experiments.
 Do not transfer argon transport coefficients to lithium isotope separation without an applicability assessment.
 
 The [1980 follow-up paper](https://www.degruyterbrill.com/document/doi/10.1515/zna-1980-0815/pdf) also informed earlier project reviews.
-See the [diagnostic review](../../reviews/benchmark-diagnostics-20261116.md) and [model-readiness review](../../reviews/benchmark-model-readiness-20261116.md).
+See the diagnostic review and model-readiness review.
 Do not classify this paper as an unseen confirmation source.
 A proposed independent condition needs a record of prior use, selected inputs, and reserved observations before fitting.
 Different publication dates alone do not establish independent experiments or unused observations.
@@ -101,7 +101,7 @@ A synthetic unseen case can assess learner judgment and numerical generalization
 
 Retain model revision, source/data hashes, full predictions, residuals, uncertainty assumptions, failed cases, and reproduction commands.
 The final report must separate the electrical/rotation comparison from the isotope/extraction scenario.
-Review each S-01 deliverable and G-01 through G-12 individually in the [evidence record](../GRADUATE-EVIDENCE.md).
+Review each S-01 deliverable and G-01 through G-12 individually in the evidence record.
 
 ## Declared prescribed-coefficient sensitivity screen
 

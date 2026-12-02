@@ -105,9 +105,5 @@ if (build.status === 0) {
     'release/qualification.html',
     qualificationPage(readFileSync('docs/PUBLIC-DATA-QUALIFICATION.md', 'utf8')),
   );
-  copyFileSync(
-    'scientific/public-data-campaign/results/comparison.png',
-    'release/qualification-comparison.png',
-  );
 }
 process.exit(build.status ?? 1);

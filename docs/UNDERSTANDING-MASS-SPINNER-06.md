@@ -131,8 +131,8 @@ Graduate exercise: Construct two normalized energy distributions with the same m
 Derive the reaction rate for each distribution. State which extra observations or kinetic equations would select a physical distribution.
 A complete answer must distinguish a mathematical counterexample from a predicted electron population.
 
-Read the [distribution-shape study](reviews/graduate-lithium-shape-20261129/README.md) for resolution checks and source definitions.
-Read the [electron-timescale screen](reviews/graduate-electron-regime-20261129/README.md) before treating Maxwellian rates as device evidence.
+Read the distribution-shape study for resolution checks and source definitions.
+Read the electron-timescale screen before treating Maxwellian rates as device evidence.
 Neither calculation establishes an electron distribution for Marathon equipment.
 
 [Tutorial 3: electron energy and temperature](UNDERSTANDING-MASS-SPINNER-03.md#electron-energy) derives the changing-electron-number energy balance.
@@ -183,8 +183,8 @@ Explain why their matching partial rates do not determine matching complete rate
 State which physical evidence would bound each missing contribution.
 Do not assign a zero value to an unsampled interval without that evidence.
 
-Read the [shared-window rate evidence](reviews/graduate-lithium-nifs-20261130/WINDOW-RATE-RESULTS.md) for methods and claim limits.
-Read the [collision-data requirements](requirements/studies/S-01-ELECTRON-DATA-ACQUISITION.md) for unresolved source coverage.
+Read the shared-window rate evidence for methods and claim limits.
+Read the collision-data requirements for unresolved source coverage.
 This exercise supports assessment; it does not establish independent learner mastery.
 
 ## Which predictions have sufficient evidence?

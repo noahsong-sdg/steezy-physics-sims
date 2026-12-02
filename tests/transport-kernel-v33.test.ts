@@ -6,9 +6,9 @@ import {
   coulombVariance,
   type CoulombIon,
 } from '../src/coulomb.js';
-import * as before from '../scientific/transport-v33/performance/original-coulomb.js';
+import * as before from './reference/original-coulomb.js';
 import { collideAxisymmetricCell } from '../src/axisymmetric-collisions.js';
-import { collideAxisymmetricCell as originalRing } from '../scientific/transport-v33/performance/original-ring.js';
+import { collideAxisymmetricCell as originalRing } from './reference/original-ring.js';
 
 const generator = (seed: number) => () =>
   ((seed = (Math.imul(seed, 1664525) + 1013904223) | 0) >>> 0) / 4294967296;

@@ -52,7 +52,6 @@ test('loss assessment preserves demand versus supply and unresolved wall physics
   assert.ok(source.includes('Check the discharge and wall answer'));
   assert.ok(source.includes('not another independent source'));
   assert.ok(source.includes('rareﬁcation') || source.includes('rarefaction'));
-  assert.ok(source.includes('graduate-study-losses-20261130'));
 });
 
 test('combined target assessment keeps source identity, peak bounds and sampling limits visible', (t) => {
