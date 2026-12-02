@@ -1417,7 +1417,9 @@ All six joint levels finish. Both final full-history comparisons pass the unchan
 The peak temperatures are about 429.35 K for copper and 523.38 K for stainless steel 316.
 Their final history changes are 0.02962 K and 0.04728 K, respectively.
 The first history changes exceed 0.05 K and remain retained.
-A peak-value change alone cannot replace this complete history comparison.
+This history contains the spatial maximum at every retained source time.
+It does not establish convergence of the complete spatial field or unsampled intermediate times.
+A peak-value change alone cannot replace this retained peak-history comparison.
 
 The combined assumptions change peaks by tens of kelvin relative to the earlier matched baseline.
 The baseline prompt addition remains near 0.001 K.

@@ -11,6 +11,7 @@ The new runner calls the unchanged conservative `coupled::step` solver.
 It records its boundary transfers, storage, and numerical dissipation over the same interval as collected product.
 
 The independent auditor reconstructs complete energy, angular momentum, voltage, mass purity, and startup recovery.
+It does not implement another neutral or electron solver.
 This extends the account without another transport implementation or changes to retained results.
 
 The [prospective protocol](../../requirements/studies/S-01-END-TO-END.md) fixes twelve input cases and three joint numerical levels.

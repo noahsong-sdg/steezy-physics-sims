@@ -31,7 +31,9 @@ The separate auditor checks source identities, saved levels, final energy, and f
 
 Both final changes decrease and pass the unchanged 0.05 K criterion.
 The first changes exceed 0.05 K and remain retained.
-The single largest temperature is not the full temperature history.
+Here, the history contains the spatial maximum at every retained source time.
+It does not test the complete spatial field or unsampled intermediate times.
+The single largest temperature cannot replace this retained peak history.
 For example, copper's final peak-value change is only 0.0006273 K, while its final full-history change is 0.0296235 K.
 Using the smaller number as the history error would misstate the convergence evidence.
 
