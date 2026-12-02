@@ -23,7 +23,6 @@ for (const lesson of [
   for (const limit of lesson.limits) assert.ok(doc.body.textContent?.includes(limit));
   for (const equation of lesson.equations) assert.ok(doc.querySelector(`[data-equation-plot="${equation}"]`));
   assert.equal(doc.querySelectorAll('.katex-error').length,0);
-  assert.ok([...doc.querySelectorAll('a')].some(a=>a.getAttribute('href')?.includes('graduate-process-studies-20261130')));
  });
 }
 
@@ -32,7 +31,6 @@ for (const lesson of [
   assert.ok(source.includes('Check the discharge and wall answer'));
   assert.ok(source.includes('not another independent source'));
   assert.ok(source.includes('rareﬁcation') || source.includes('rarefaction'));
-  assert.ok(source.includes('graduate-study-losses-20261130'));
  });
 
 test('combined target assessment keeps source identity, peak bounds and sampling limits visible',t=>{

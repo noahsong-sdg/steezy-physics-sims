@@ -1,3 +1,4 @@
+import {expectRetainedReference} from './reference-helper';
 import {test,expect} from '@playwright/test';
 
 test('electron-energy contents link opens the prediction and worked answer',async({page},info)=>{
@@ -29,7 +30,7 @@ test('changing-capacity equations and power explanation fit each viewport',async
   await expect(equation.locator('math')).toHaveCount(1);
   expect(await equation.evaluate(e=>e.scrollWidth<=e.clientWidth)).toBe(true);
  }
- await expect(page.getByRole('link',{name:'coupled charge and thermal study',exact:true})).toHaveAttribute('href',/graduate-reaction-thermal-20261130/);
+ await expectRetainedReference(page,'coupled charge and thermal study');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  expect(errors).toEqual([]);
 });
@@ -43,7 +44,7 @@ test('physical-approximation answer retains limits and links back from model acc
  await expect(answer).not.toHaveAttribute('open','');await answer.locator('summary').click();
  await expect(answer).toContainText('1 − A = −0.2');
  await expect(answer).toContainText('does not bound error in integrated current or heating');
- await expect(answer.getByRole('link',{name:'electrical power regime study',exact:true})).toHaveAttribute('href',/graduate-electrical-power-regime-20261130/);
+ await expectRetainedReference(page,'electrical power regime study');
  await answer.scrollIntoViewIfNeeded();
  await page.screenshot({path:`output/graduate-electron-energy-lesson-20261130/${info.project.name}-regime.png`});
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
@@ -60,7 +61,7 @@ test('electron shape lesson separates mean energy from rate evidence',async({pag
  await answer.locator('summary').click();
  await expect(answer.getByRole('cell',{name:'10.49',exact:true})).toBeVisible();
  await expect(answer).toContainText('These are assumed distribution examples, not measured lithium plasma rates or bounds on possible rates.');
- await expect(page.getByRole('link',{name:'distribution-shape study',exact:true})).toHaveAttribute('href',/graduate-lithium-shape-20261129/);
+ await expectRetainedReference(page,'distribution-shape study');
  const section=page.locator('main');await expect(section.locator('math')).toHaveCount(4);
  await expect(section.locator('math').first()).toBeVisible();
  await expect(section).not.toContainText('$$');
@@ -85,7 +86,7 @@ test('data-window lesson exposes its derivation, prediction, and evidence',async
  await expect(answer).not.toHaveAttribute('open','');
  await answer.locator('summary').click();await expect(answer).toHaveAttribute('open','');
  await expect(answer).toContainText('cannot bound the missing rate');
- await expect(page.getByRole('link',{name:'shared-window rate evidence',exact:true})).toHaveAttribute('href',/WINDOW-RATE-RESULTS/);
+ await expectRetainedReference(page,'shared-window rate evidence');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  expect(errors).toEqual([]);
 });

@@ -1,3 +1,4 @@
+import {expectRetainedReference} from './reference-helper';
 import {test,expect} from '@playwright/test';
 
 test('thermal tutorial exposes wall prediction and readable boundary equations',async({page},info)=>{
@@ -15,7 +16,7 @@ test('thermal tutorial exposes wall prediction and readable boundary equations',
  await answer.locator('summary').click();
  await expect(answer.getByRole('cell',{name:'0.14530 W/m²',exact:true})).toBeVisible();
  await expect(answer).toContainText('not measured lithium wall properties');
- await expect(page.getByRole('link',{name:'local wall moment reference',exact:true})).toHaveAttribute('href',/graduate-wall-moments-20261130/);
+ await expectRetainedReference(page,'local wall moment reference');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  await answer.scrollIntoViewIfNeeded();
  await info.attach('wall-energy-prediction',{body:await page.screenshot(),contentType:'image/png'});
@@ -38,7 +39,7 @@ test('thermal tutorial explains rarefaction and collisionless wall loss',async({
  await expect(answer.getByRole('cell',{name:'8.4339%',exact:true})).toBeVisible();
  await expect(answer.getByRole('cell',{name:'15.9592%',exact:true})).toBeVisible();
  expect(await answer.locator('table').evaluate(element=>element.scrollWidth<=element.clientWidth)).toBe(true);
- await expect(page.getByRole('link',{name:'collisionless reference',exact:true})).toHaveAttribute('href',/graduate-ballistic-wall-20261130/);
+ await expectRetainedReference(page,'collisionless reference');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  await answer.scrollIntoViewIfNeeded();
  await page.screenshot({path:`output/graduate-rarefied-wall-lesson-20261130/${info.project.name}.png`});
@@ -82,7 +83,7 @@ test('open-flow lesson connects inventory, outlet momentum and evidence',async({
  await info.attach('outlet-momentum-derivation',{body:await dialog.screenshot(),contentType:'image/png'});
  await dialog.getByRole('button',{name:'Close equation'}).click();await expect(momentum).toBeFocused();
  await page.getByText('Check the outlet-momentum prediction',{exact:true}).click();
- await expect(page.getByRole('link',{name:'phase and transport screen',exact:true})).toHaveAttribute('href',/graduate-neutral-applicability-20261129/);
+ await expectRetainedReference(page,'phase and transport screen');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  expect(errors).toEqual([]);
 });
@@ -102,7 +103,7 @@ test('extraction evidence stays readable with prediction and separate interpreta
  expect(await results.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
  await page.getByText('Check the wall-capture interpretation',{exact:true}).click();
  await expect(page.getByText(/Light recovery decreases by approximately 44.7%/)).toBeVisible();
- await expect(page.getByRole('link',{name:'wall-capture study',exact:true})).toHaveAttribute('href',/graduate-outlet-wall-20261130/);
+ await expectRetainedReference(page,'wall-capture study');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
  await results.locator('table').scrollIntoViewIfNeeded();
  await page.screenshot({path:`output/extraction-lesson-${info.project.name}.png`,fullPage:false});

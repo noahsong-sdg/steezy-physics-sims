@@ -527,7 +527,8 @@ test('recorded transport atoms retain reference identity through playback and st
  await page.locator('[data-atomic-record=prepared075]').click();
  await expect(page.locator('#atomic-status')).toContainText('Stability screen passed');
  await expect(page.locator('#atomic-position')).toHaveAttribute('max','100');
- await expect(page.locator('#atomic-notice')).toContainText('does not calculate thermal conductivity');
+ await expect(page.locator('#atomic-notice')).toContainText('recorded classical MD snapshots, with no interpolation');
+ await expect(page.locator('#atomic-notice')).toContainText('sampling interval does not resolve individual atomic vibrations');
  await expect(page.locator('#transport-select')).toHaveValue('l48extended');
  expect(errors).toEqual([]);
 });

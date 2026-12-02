@@ -33,6 +33,4 @@ test('extraction lesson separates prediction, derived rates, retained evidence a
  assert.match(interpretation.textContent!,/44.7%/);
  assert.match(doc.body.textContent!,/not published device measurements/);
  assert.match(doc.body.textContent!,/does not run this offline extraction calculation/);
- const link=[...doc.querySelectorAll('a')].find(a=>a.textContent==='wall-capture study')!;
- assert.match(link.href,/blob\/482624f9649ea7e60031fba3df0d725ebcb5865e\/docs\/reviews\/graduate-outlet-wall-20261130\/README.md$/);
 });

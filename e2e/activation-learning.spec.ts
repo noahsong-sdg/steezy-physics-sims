@@ -1,3 +1,4 @@
+import {expectRetainedReference} from './reference-helper';
 import {test,expect} from '@playwright/test';
 
 test('activation exercise keeps the data conflict and transfer limits visible',async({page})=>{
@@ -10,8 +11,7 @@ test('activation exercise keeps the data conflict and transfer limits visible',a
  await answer.locator('summary').click();
  await expect(answer).toContainText('Normalization can enforce an algebraic sum. It cannot establish physical accuracy.');
  await expect(answer).toContainText('their beam areas and geometries differ');
- const evidence=page.getByRole('link',{name:'source-data audit',exact:true});
- await expect(evidence).toHaveAttribute('href',/\/blob\/[0-9a-f]{40}\/docs\/reviews\/graduate-activation-data-20261130\/README\.md$/);
+ await expectRetainedReference(page,'source-data audit');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
 });
 
@@ -24,7 +24,7 @@ test('continuous response lesson separates numerical closure from physical valid
  await expect(answer).toContainText('Shared data can produce matching answers with a shared physical error.');
  await expect(answer).toContainText('It does not establish thermal-mesh convergence.');
  await expect(answer).toContainText('product branches, daughter paths, depletion, initial inventory, and deposited decay energy');
- await expect(page.getByRole('link',{name:'response study',exact:true})).toHaveAttribute('href',/graduate-activation-response-20261130\/README\.md$/);
+ await expectRetainedReference(page,'response study');
  await expect(page.locator('.katex-error')).toHaveCount(0);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
 });
@@ -41,7 +41,7 @@ test('isomer and beta study keeps physical limits visible',async({page})=>{
   await expect(answer).not.toHaveAttribute('open');await answer.locator('summary').click();
   await expect(answer).toContainText(text);
  }
- await expect(page.getByRole('link',{name:'isomer and electron report',exact:true})).toHaveAttribute('href',/graduate-isomer-electron-20261201\/README\.md$/);
+ await expectRetainedReference(page,'isomer and electron report');
  await expect(page.locator('.katex-error')).toHaveCount(0);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
 });
@@ -58,7 +58,7 @@ test('scattering extension keeps new evidence and incomplete convergence visible
   await expect(answer).not.toHaveAttribute('open');await answer.locator('summary').click();
   await expect(answer).toContainText(text);
  }
- await expect(page.getByRole('link',{name:'product-data and scattering study',exact:true})).toHaveAttribute('href',/graduate-activation-scattering-20261201\/README\.md$/);
+ await expectRetainedReference(page,'product-data and scattering study');
  await expect(page.locator('.katex-error')).toHaveCount(0);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
 });
@@ -76,7 +76,7 @@ test('current-target study separates emission, deposition, and physical limits',
   await answer.locator('summary').click();
   await expect(answer).toContainText(text);
  }
- await expect(page.getByRole('link',{name:'current-target report',exact:true})).toHaveAttribute('href',/graduate-current-inventory-20261130\/README\.md$/);
+ await expectRetainedReference(page,'current-target report');
  await expect(page.locator('.katex-error')).toHaveCount(0);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
 });
