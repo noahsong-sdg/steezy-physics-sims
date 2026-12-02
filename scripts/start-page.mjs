@@ -32,7 +32,7 @@ function section(step, heading) {
  </section>`;
 }
 export function startPage() {
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="darkreader-lock"><title>Tutorial 1 · Fusion and its fuel supply · Mass Spinner</title><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/guide.css"><script type="module" src="/guide-reader.js"></script></head><body class="walkthrough">
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="darkreader-lock"><title>Tutorial 1 · Fusion and its fuel supply · atom planetarium</title><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/guide.css"><script type="module" src="/guide-reader.js"></script></head><body class="walkthrough">
  <header><a href="/?level=2" target="_top" data-guide-simulator>Simulator ↗</a><a href="/guide.html">Physics & equations →</a><a href="/learn.html">Docs & tutorials</a></header>
  <main><h1>Tutorial 1 · Fusion and its fuel supply</h1><p id="reader-status" role="status" aria-live="polite"></p>
  <p>A fusion power plant needs energy from nuclear reactions and a continuous fuel supply. Marathon develops equipment for this fuel supply and a separate compact neutron source.</p>

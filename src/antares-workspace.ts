@@ -49,7 +49,7 @@ export function addAntaresHeading(title: string) {
     if (antaresPage(new URL(link.href).pathname) === antaresPage(location.pathname))
       link.setAttribute('aria-current', 'page');
   document.querySelector('.intro')!.after(nav);
-  document.title = `${title} — Mass Spinner`;
+  document.title = `${title} — atom planetarium`;
 }
 /** Reuse the existing lessons and controls inside one connected three-panel workspace. */
 export function mountAntaresWorkspace(page: AntaresPage) {

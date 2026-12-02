@@ -455,8 +455,8 @@ export function setupWorkspace({
   methods.href = '/how-it-works.html';
   methods.target = '_blank';
   methods.rel = 'noopener';
-  methods.setAttribute('aria-label', 'How Mass Spinner works');
-  methods.title = 'How Mass Spinner works';
+  methods.setAttribute('aria-label', 'How atom planetarium works');
+  methods.title = 'How atom planetarium works';
   dock.append(methods);
   function group(
     parent: HTMLElement,

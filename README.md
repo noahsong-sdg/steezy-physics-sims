@@ -1,63 +1,39 @@
-# Mass Spinner physics workbench
+# atom planetarium
 
-Explore plasma separation and conditional beam-target designs. This is an educational and research workbench. It does not establish company hardware performance or a complete nuclear power plant.
+Interactive physics explainers that run in your browser. You can spin up a plasma centrifuge, fire a deuterium beam at a tritium target, walk through a microreactor, or store energy in a superconducting magnet, and watch what the physics does.
 
-Project preferences: [style and working guidelines](PROJECT-STYLE-GUIDELINES.md).
+[Open atom planetarium](https://atom-planetarium.pages.dev/)
 
-[Open the simulator](https://fieldwork-plasma-lab.fieldwork-plasma-lab.workers.dev)
+## What's inside
 
-| Question | Available | Still needed |
-| --- | --- | --- |
-| Can the beam reach the target? | Charged-beam envelope and target source coupling | Measured profiles, neutrals and molecular ions |
-| How do the backings heat? | Solid/coolant scenarios and numerical refinement | Film data, actual channels and support geometry |
-| What radiation follows? | Prompt transport and activation studies | Benchmark closure, deep sampling and activation completeness |
-| Does the separator match experiments? | Selected public-data comparisons | Independent device validation |
+- **Single-particle mass filter.** Ions of two masses orbit in crossed electric and magnetic fields. You change the field, the voltage and the ion energy, and you see which species reaches the wall.
+- **Marathon.** A plasma centrifuge that separates fuel isotopes, and a beam-driven neutron source. Both are based on Marathon Fusion's published work.
+- **Antares.** A microreactor overview, recorded SiC material calculations, and particle-accelerator basics.
+- **SMES.** A superconducting magnetic energy storage study: coil field, stress, quench and cost.
 
-See [acceptance criteria](docs/PROJECT-ACCEPTANCE.md), [experimental accuracy](docs/LIVE-MODEL-QUALIFICATION.md), and the [scope registry](web-assets/marathon-reference/model-scope.json).
+The project began with Marathon Fusion's papers and [this plasma mass-filter tutorial](https://w3.pppl.gov/~fisch/fischpapers/2018/Zweben_PMF_POP18.pdf).
 
-A **live scenario** follows controls. A **recorded reference** is a saved case. An **animation** contains illustrative geometry and particle flight. A **numerical check** is not experimental validation. Legacy `qualified` flags apply only to each recorded check.
+Caveats:
 
-The [Antares learning laboratory](antares.html) connects an illustrative reactor overview to recorded SiC material calculations.
-Its numerical checks do not establish reactor performance or a physical vacancy effect.
+- The models are teaching models. They do not predict the performance of any company's hardware.
+- Animations show illustrative geometry and particle flight. They are not resolved fields or trajectories.
+- A numerical check shows the code solves its equations. It does not show the equations match an experiment.
 
-See the [graduate-level project requirements](docs/requirements/GRADUATE-PROJECT.md) for the depth standard, bounded studies, evidence gates, and work order.
-
-See the [restart memo](docs/memos/RESTART-20261129.md) before resuming development or scientific runs.
-
-Project guides:
-
-- [3D Rendering Style Guidelines](docs/design/3D-RENDERING-STYLE-GUIDELINES.md)
-- [Learning and Engineering Audit](docs/reviews/LEARNING-ENGINEERING-AUDIT-20261129.md)
-- [Learning and Engineering Implementation](docs/reviews/LEARNING-ENGINEERING-IMPLEMENTATION-20261129.md)
-
-## Development and evidence
+## Develop
 
 ```sh
 npm ci
 npm test
 npm run typecheck
 npm run build
-python3 -m unittest discover -s tests -p 'test_project_evidence.py'
-python3 scripts/check-project-evidence.py output/fresh-acceptance-report.json
 ```
 
-Use the native scientific Python environment with NumPy and SciPy for target campaigns. Docker is not required. Run scientific cases serially to limit memory.
-
-The plastic structural and thermal models use [Rust numerical kernels](scientific/rust-engineering/README.md). Build this library before engineering tests or target campaigns:
+Run the browser tests after a build:
 
 ```sh
-~/.cargo/bin/cargo +1.100.1 build --release --locked --manifest-path scientific/rust-engineering/Cargo.toml
+npx playwright test --project=desktop
 ```
 
-The [Rust particle kernel](scientific/rust-particles/README.md) is the default for supported Cartesian-cell browser runs with Takizuka–Abe scattering.
-TypeScript remains the reference and handles unsupported modes. Loading errors do not silently change solvers.
-The [latest comparison](docs/reviews/rust-fixed-scan-20261128/README.md) records correctness, speed, and memory results.
+The [Rust particle kernel](scientific/rust-particles/README.md) runs the supported browser particle simulations. The TypeScript solver is the reference and handles the modes Rust does not support.
 
-```sh
-python scripts/run-target-foundation.py output/fresh-target-campaign --refine-delivered
-python scripts/archive-target-evidence.py output/fresh-target-campaign output/fresh-target-evidence.zip
-```
-
-Each campaign retains source snapshots, hashes, inputs, logs, versions and checks. Completed execution does not imply converged physics. `--sweeps` runs a separate coarser sensitivity campaign; failed numerical screens cannot support rankings. The archive verifies local integrity. Copy it to a separate machine or storage service for backup. Preserve unique raw results.
-
-The project began with Marathon Fusion papers and [this plasma mass-filter tutorial](https://w3.pppl.gov/~fisch/fischpapers/2018/Zweben_PMF_POP18.pdf).
+Writing rules for the site are in [AGENTS.md](AGENTS.md).

@@ -178,7 +178,7 @@ test('the live workspace exposes one current named main landmark and reuses the 
     onLevelChange: (level) => f.workspace.setLevel(level),
   });
   for (const [level, title] of [
-    ['1', 'Mass Spinner'],
+    ['1', 'Single-particle mass filter'],
     ['2', 'Marathon centrifuge'],
   ]) {
     const machine = f.doc.querySelector<HTMLSelectElement>('.machine-selector')!;

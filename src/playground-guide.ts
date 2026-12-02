@@ -98,7 +98,7 @@ export function setupPlaygroundGuide({
   status.setAttribute('role', 'status');
   reader.className = 'guide-physics';
   reader.hidden = true;
-  frame.title = 'Mass Spinner physical guide with equations and diagrams';
+  frame.title = 'atom planetarium physical guide with equations and diagrams';
   frame.id = 'physics-guide-frame';
   reader.append(frame);
   host.append(reader, status);

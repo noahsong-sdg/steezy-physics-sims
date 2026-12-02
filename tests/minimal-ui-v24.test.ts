@@ -162,7 +162,7 @@ test('switching all playgrounds changes the accessible title without recreating 
     selectMode() {},
     showView() {},
   });
-  for (const [index, title] of ['Mass Spinner', 'Marathon centrifuge'].entries()) {
+  for (const [index, title] of ['Single-particle mass filter', 'Marathon centrifuge'].entries()) {
     const machine = dom.window.document.querySelector('select')!;
     machine.value = index === 1 ? 'centrifuge' : String(index + 1);
     machine.dispatchEvent(new dom.window.Event('change'));

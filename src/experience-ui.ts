@@ -41,7 +41,7 @@ const $ = <K extends keyof ExperienceElements>(id: K) =>
   document.getElementById(id) as ExperienceElements[K];
 const valueControl = (id: string) =>
   document.getElementById(id) as HTMLInputElement | HTMLSelectElement;
-const copy = { '1': 'Mass Spinner', '2': 'Marathon' };
+const copy = { '1': 'Single-particle mass filter', '2': 'Marathon' };
 const fixedPlay = {
   parallel: '20',
   'source-radius': '4',

@@ -1,4 +1,4 @@
-/** Mass Spinner adaptation of Geant4 v11.4.0, commit b4a16de652ec244f7a0ecc0a5cacfee21930bf75.
+/** atom planetarium adaptation of Geant4 v11.4.0, commit b4a16de652ec244f7a0ecc0a5cacfee21930bf75.
  * Copyright (c) Copyright Holders of the Geant4 Collaboration, 1994–2006.
  * This product includes software developed by Members of the Geant4 Collaboration
  * (http://cern.ch/geant4). Distributed under /GEANT4-LICENSE.txt.
