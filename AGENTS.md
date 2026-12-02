@@ -1,22 +1,13 @@
 # Writing
 
-Use [ASD-STE100 Simplified Technical English, Issue 9](https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf) for all project text.
-This includes replies, interface text, tutorials, documentation, reports, and code comments.
+atom planetarium is a public explainer. Write for a curious adult who is learning the physics.
 
-- Use the approved dictionary words with their approved meanings and parts of speech.
-- Use technical names and technical verbs only as the standard permits.
-- Define a new technical term when you first use it.
-- Use the same term for the same item or action.
-- Use active sentences and simple verb forms.
-- Give each instruction in the command form.
-- Put one instruction in each sentence, unless the actions must occur together.
-- Limit procedure sentences to 20 words and descriptive sentences to 25 words.
-- Keep each paragraph on one topic, with no more than six sentences.
-- Give necessary conditions before the related instruction.
-- Keep necessary articles and connecting words. Do not use contractions.
-- Give information in a logical sequence. Remove text that does not help the reader.
-- Preserve scientific meaning, equations, units, identifiers, source titles, quotations, licenses, and historical evidence.
-- Before publication, do a check against the complete rules and dictionary.
-- Do not claim compliance from sentence length alone.
-
-This summary does not replace the standard or establish compliance of existing text.
+- Lead with the physics and the point. Say what happens and why it matters before any qualification.
+- Write lessons, captions and explanations in plain conversational English. Speak to the reader as "you".
+- Use [ASD-STE100](https://www.asd-ste100.org/) style only for procedures: one command per sentence ("Click Run. Compare Δt.").
+- Put a model's limits in one block labelled `Caveats:`. Rank them by how much each one changes the answer. Add an inline caveat only where an omission would flip a conclusion.
+- Do not write "X, not Y" denials, stacked disclaimers, "WIP" labels, or headings that open with what something is not.
+- Do not show development history, audit trails, repository paths or statistical bookkeeping in page copy.
+- Name the site "atom planetarium" everywhere.
+- Preserve equations, units, identifiers, source titles and quotations.
+- Do not add version suffixes to file names. Git keeps history.

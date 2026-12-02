@@ -10,7 +10,7 @@ This guide does not replace the scientific acceptance requirements.
 
 ## 1. Keep the original objective clear
 
-**Explicit feedback:** Develop graduate-level understanding of Marathon's work, with physically meaningful engineering calculations.
+**Explicit feedback:** atom planetarium is a public explainer of how plasma centrifuges and beam-driven neutron sources work. Research notes, audits and study data live in the private notebook repository, not here.
 
 - Prioritize the end-to-end separator study, then the target study for both backings.
 - Connect electrical drive, transport, delivered purity, recovery, throughput, and power.
@@ -22,20 +22,19 @@ This guide does not replace the scientific acceptance requirements.
 
 ## 2. Write plainly and precisely
 
-**Explicit feedback:** Continue writing in ASD-STE100 style.
+**Explicit feedback:** Write lessons in plain English addressed to "you". Use ASD-STE100 only for procedures. Put limits under a plain `Caveats:` label.
 
-- Follow the Issue 9 writing guidance in [AGENTS.md](AGENTS.md).
+- Follow the writing rules in [AGENTS.md](AGENTS.md).
 - Use short, active sentences and familiar words where scientific precision permits.
 - Define technical terms and use the same term consistently.
 - Explain a mechanism before introducing its equation or implementation.
 - Preserve units, source titles, identifiers, and scientific meaning.
 - State the main result early. Explain its evidence and limits next.
 - Keep summaries concise without hiding unresolved work.
-- Do not claim certified ASD-STE100 compliance without a complete independent check.
 
 ## 3. Make scientific status explicit
 
-**Explicit feedback:** Keep unresolved limits visible and check convergence before app integration.
+**Explicit feedback:** Keep unresolved limits visible and check convergence before app integration. On the site, collect limits in one `Caveats:` block per model, ranked by effect on the answer.
 
 - Separate verified facts, calculations, assumptions, and inference.
 - Separate numerical verification, experimental agreement, and authority to make an engineering decision.
