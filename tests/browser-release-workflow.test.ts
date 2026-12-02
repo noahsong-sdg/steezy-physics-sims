@@ -38,16 +38,16 @@ test('isolated browser projects retain all tests and independent evidence within
  const config=readFileSync('playwright.config.ts','utf8');
  assert.match(config,/workers:1,fullyParallel:true,retries:0/,'partition individual tests without concurrent GPU workloads or retries');
  assert.ok(browser);
- assert.match(browser,/^    needs: \[verify, browser-tools\]$/m);
+ assert.match(browser,/^    needs: verify$/m);
  assert.match(browser,/^    timeout-minutes: 25$/m);
  assert.match(browser,/^      fail-fast: false$/m,'one failed layout must not cancel the other layout');
  const configured=[...config.matchAll(/\{name:'([^']+)',use:/g)].map(match=>match[1]);
  assert.deepEqual(configured,['desktop','phone']);
  const shards=/^        shard: \[([^\]]+)\]$/m.exec(browser)?.[1].split(',').map(Number);
- assert.deepEqual(shards,Array.from({length:32},(_,i)=>i+1));
+ assert.deepEqual(shards,Array.from({length:40},(_,i)=>i+1));
  assert.match(browser,/PLAYWRIGHT_SHARD: \$\{\{ matrix.shard \}\}/);
  assert.match(browser,/-e PLAYWRIGHT_SHARD mass-spinner-browser/);
- assert.match(browser,/node scripts\/browser-partitions\.mjs 32 "\$PLAYWRIGHT_SHARD"/);
+ assert.match(browser,/node scripts\/browser-partitions\.mjs 40 "\$PLAYWRIGHT_SHARD"/);
  assert.match(browser,/--network none --memory 2g --cpus 4/);
  const commands=browser.split('mass-spinner-browser sh -eu -c')[1].split("\n          '")[0];
  const before=commands.indexOf('npm run release:verify'),tests=commands.indexOf('npm run test:browser -- --test-list=browser-plan/selected-tests.txt || status=$?');
@@ -55,7 +55,7 @@ test('isolated browser projects retain all tests and independent evidence within
  assert.ok(before>=0&&before<tests&&tests<gate&&gate<after,'digest verification must surround successful browser tests');
  assert.doesNotMatch(commands,/--(?:grep|retries|timeout|pass-with-no-tests|workers)\b|--project=(?:desktop|phone)\b/);
  assert.doesNotMatch(commands,/--shard=|--project=/,'the complete inventory planner owns assignment');
- assert.match(commands,/node scripts\/browser-partitions\.mjs 32/);
+ assert.match(commands,/node scripts\/browser-partitions\.mjs 40/);
  assert.doesNotMatch(browser,/continue-on-error:/);
  assert.match(browser,/if: always\(\)/);
  assert.match(browser,/name: browser-evidence-\$\{\{ matrix.shard \}\}/);
@@ -83,9 +83,9 @@ test('deployment artifact is admitted only after both browser projects and sourc
 test('unit partitions overlap the build but remain required for artifact admission',()=>{
  const unit=jobs.unit;
  assert.ok(unit);assert.doesNotMatch(unit,/^    needs:/m);
- assert.match(unit,/shard: \[1, 2, 3, 4\]/);
+ assert.match(unit,/shard: \[1, 2, 3, 4, 5, 6, 7, 8\]/);
  assert.match(unit,/UNIT_SHARD: \$\{\{ matrix.shard \}\}/);
- assert.match(unit,/node --import tsx --test --test-concurrency=1 --test-shard="\$UNIT_SHARD\/4" tests\/\*\.test\.ts/);
+ assert.match(unit,/node --import tsx --test --test-concurrency=1 --test-shard="\$UNIT_SHARD\/8" tests\/\*\.test\.ts/);
  assert.match(unit,/--network none --memory 1g --cpus 1/);
  assert.match(unit,/fail-fast: false/);
  assert.doesNotMatch(unit,/continue-on-error:|--test-name-pattern|--test-skip-pattern|sparse-checkout:/);
@@ -96,13 +96,10 @@ test('unit partitions overlap the build but remain required for artifact admissi
 });
 
 
-test('browser runners reuse the exact same-run tools image with locked offline dependencies',()=>{
- const tools=jobs['browser-tools'];assert.ok(tools);assert.doesNotMatch(tools,/^    needs:/m);
- assert.match(tools,/docker build -t mass-spinner-browser -f ci\/Dockerfile.browser/);
- assert.match(tools,/docker save mass-spinner-browser \| zstd -T4 -1/);
- assert.match(tools,/name: browser-tools/);assert.match(tools,/compression-level: 0/);
- assert.match(jobs.browser,/pattern: '\{candidate-site,browser-tools\}'/);assert.match(jobs.browser,/zstd -dc ci-inputs\/browser-tools\/image.tar.zst \| docker load/);
- assert.doesNotMatch(jobs.browser,/docker build|npm ci|npm install|run-id:/);
+test('browser runners build only the pinned headless runtime and locked dependencies',()=>{
+ assert.equal(jobs['browser-tools'],undefined,'large image artifacts must not precede browser execution');
+ assert.match(jobs.browser,/docker build -t mass-spinner-browser -f ci\/Dockerfile.browser/);
+ assert.doesNotMatch(jobs.browser,/browser-tools|zstd|npm ci|npm install|run-id:/);
  assert.match(jobs.browser,/ln -s \/opt\/browser-deps\/node_modules node_modules/);
  const image=readFileSync('ci/Dockerfile.browser','utf8');
  assert.match(image,/bookworm-slim@sha256:[a-f0-9]{64}/);
@@ -110,7 +107,6 @@ test('browser runners reuse the exact same-run tools image with locked offline d
  assert.match(image,/COPY package.json package-lock.json \.\//);
  assert.match(image,/RUN npm ci --ignore-scripts --no-audit --no-fund/);
 });
-
 
 test('candidate checkout retains all reviewed web build and scientific fixture inputs',()=>{
  const patterns=/          sparse-checkout: \|\n((?:            [^\n]+\n)+)/.exec(jobs.verify)?.[1].trim().split(/\n\s*/);
@@ -121,5 +117,5 @@ test('candidate checkout retains all reviewed web build and scientific fixture i
   const tuple=new RegExp(`${name} = \\(([\\s\\S]*?)\\)`).exec(snapshot)![1];
   for(const [,path] of tuple.matchAll(/'([^']+)'/g))assert.ok(patterns.includes('/'+path),`Missing reviewed input ${path}`);
  }
- assert.match(jobs.browser,/mv ci-inputs\/candidate-site release/);
+ assert.match(jobs.browser,/name: candidate-site\n          path: release\//);
 });
