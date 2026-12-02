@@ -1,6 +1,6 @@
 import test,{beforeEach} from 'node:test';
 import assert from 'node:assert/strict';
-import {DEFAULT_FUEL_CENTRIFUGE} from '../src/fuel-centrifuge.js';
+import {DEFAULT_FUEL_CENTRIFUGE} from '../src/apps/marathon/centrifuge/fuel-centrifuge.js';
 
 // Node's test runner isolates this file in its own process; exercise actual worker
 // dispatch rather than mocking the numerical reply or the worker-client adapter.
@@ -9,7 +9,7 @@ const surface={onmessage:null as null|((event:{data:unknown})=>void),postMessage
 // Worker globals inherit the standard constructors used by the module loader.
 Object.setPrototypeOf(surface,globalThis);
 (globalThis as unknown as {self:typeof surface}).self=surface;
-await import('../src/worker.js');
+await import('../src/apps/marathon/worker/worker.js');
 beforeEach(()=>{messages.length=0;});
 function dispatch(data:unknown){surface.onmessage!({data});assert.equal(messages.length,1);return messages[0];}
 test('actual worker evolves current history and thermal state and continues at an accepted cursor',()=>{

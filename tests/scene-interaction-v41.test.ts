@@ -2,11 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {JSDOM} from 'jsdom';
 import * as THREE from 'three';
-import {createApparatusViewer} from '../src/apparatus-viewer.js';
-import {createSurfaceLayer} from '../src/surface-layer.js';
-import {surfaceState} from '../src/surface-state.js';
-import {DEFAULT_FUSION_BEAM} from '../src/fusion-reactor.js';
-import {DEFAULT_COUPLED_TARGET,simulateCoupledTarget} from '../src/coupled-target.js';
+import {createApparatusViewer} from '../src/apps/marathon/view/apparatus-viewer.js';
+import {createSurfaceLayer} from '../src/apps/marathon/view/surface-layer.js';
+import {surfaceState} from '../src/apps/marathon/view/surface-state.js';
+import {DEFAULT_FUSION_BEAM} from '../src/apps/marathon/beam/fusion-reactor.js';
+import {DEFAULT_COUPLED_TARGET,simulateCoupledTarget} from '../src/apps/marathon/beam/coupled-target.js';
 
 const bounds={width:800,height:600,left:0,top:0,right:800,bottom:600,x:0,y:0,toJSON(){}};
 const snapshot=(length=1)=>({model:'rotating',domain:{kind:'cylinder',radiusM:.2,lengthM:length},timeS:0,

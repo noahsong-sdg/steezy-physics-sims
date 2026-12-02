@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {solveFuelCurrent,type FuelCurrentInput} from '../src/fuel-current.js';
+import {solveFuelCurrent,type FuelCurrentInput} from '../src/apps/marathon/centrifuge/fuel-current.js';
 
 /** Manufacture the regular current I_r(q)=a q dz, q=r², in every axial row.
  * Independent nodal potentials and electrode supplies enforce that current;

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {PROTON_MASS_U,hydrogenGroundCaptureCrossSection,hydrogenCaptureHazard,constantCaptureTime,hydrogenCaptureProducts} from '../src/hydrogen-charge-exchange.js';
+import {PROTON_MASS_U,hydrogenGroundCaptureCrossSection,hydrogenCaptureHazard,constantCaptureTime,hydrogenCaptureProducts} from '../src/apps/marathon/reference/hydrogen-charge-exchange.js';
 const speed=Math.sqrt(2*1.602176634e-19/1.66053906660e-27);
 test('published fit units and energy boundary remain explicit and zero-density disables the channel exactly',()=>{
  const sigma=hydrogenGroundCaptureCrossSection(1);assert.ok(sigma>3.9e-19&&sigma<4.1e-19);

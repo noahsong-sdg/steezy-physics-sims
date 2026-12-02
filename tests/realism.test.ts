@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {step,rfField,sourceVelocity,simulate,DEFAULT_CONFIG,E_CHARGE,AMU,type Particle} from '../src/physics.js';
+import {step,rfField,sourceVelocity,simulate,DEFAULT_CONFIG,E_CHARGE,AMU,type Particle} from '../src/apps/marathon/reference/physics.js';
 const speed2=(v:number[])=>v.reduce((s,x)=>s+x*x,0);
 function rng(){let state=12345;return ()=>{state=(Math.imul(1664525,state)+1013904223)>>>0;return state/4294967296;};}
 

@@ -143,7 +143,7 @@ The stopping estimate uses an approximate material model. It is not a measured l
 The source does not calculate neutron shielding, a breeding blanket, a complete fuel cycle or commercial performance.
 
 See [Marathon's source description](https://www.marathonfusion.com/beam-driven-fusion/),
-[the beam calculation](../src/fusion-reactor.ts), and [the coupled target calculation](../src/coupled-target.ts).
+[the beam calculation](../src/apps/marathon/beam/fusion-reactor.ts), and [the coupled target calculation](../src/apps/marathon/beam/coupled-target.ts).
 The target qualification record separates numerical checks from measured accuracy.
 [Tutorial 5](UNDERSTANDING-MASS-SPINNER-05.md#jobs) explains the different fuel-cycle jobs.
 

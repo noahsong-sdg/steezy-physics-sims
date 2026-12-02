@@ -4,11 +4,11 @@ import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
 import {depositionCell} from './references/deposition.js';
-import {stoppingForComposition} from '../src/target-material.js';
-import {dtCrossSectionM2,type FusionBeamConfig} from '../src/fusion-reactor.js';
-import {type CoupledTargetConfig} from '../src/coupled-target.js';
-import {E_CHARGE} from '../src/physics.js';
-import {DEUTERON_STOPPING_PROVENANCE} from '../src/deuteron-stopping.js';
+import {stoppingForComposition} from '../src/apps/marathon/beam/target-material.js';
+import {dtCrossSectionM2,type FusionBeamConfig} from '../src/apps/marathon/beam/fusion-reactor.js';
+import {type CoupledTargetConfig} from '../src/apps/marathon/beam/coupled-target.js';
+import {E_CHARGE} from '../src/apps/marathon/reference/physics.js';
+import {DEUTERON_STOPPING_PROVENANCE} from '../src/apps/marathon/beam/deuteron-stopping.js';
 
 interface DepositionSource {
  model:string;schemaVersion:string;radiation:unknown;config:CoupledTargetConfig;source:FusionBeamConfig;
@@ -76,7 +76,7 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  if(!input||!output||existsSync(output))throw new Error('Supply an engineering input, a fresh output, and quadrature intervals.');
  const bytes=readFileSync(input),result=referenceDeposition(JSON.parse(bytes.toString()),Number(count));
  const sha=(bytes:Buffer)=>createHash('sha256').update(bytes).digest('hex');
- const paths=['scripts/reference-target-deposition.ts','scripts/references/deposition.ts','src/deuteron-stopping.ts','src/target-material.ts','src/fusion-reactor.ts','src/physics.ts'];
+ const paths=['scripts/reference-target-deposition.ts','scripts/references/deposition.ts','src/apps/marathon/beam/deuteron-stopping.ts','src/apps/marathon/beam/target-material.ts','src/apps/marathon/beam/fusion-reactor.ts','src/apps/marathon/reference/physics.ts'];
  writeFileSync(output,JSON.stringify({...result,qualified:false,appIntegrationAllowed:false,inputSHA256:sha(bytes),
   sourceSHA256:Object.fromEntries(paths.map(p=>[p,sha(readFileSync(p))]))},null,2)+'\n');
  console.log(`Recomputed ${result.history.length} retained source states with ${count} quadrature intervals.`);

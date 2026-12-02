@@ -1,11 +1,12 @@
+import {existsSync} from 'node:fs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import * as T from 'three';
-import {readSicPilot,readSicTransportAtoms,readSicVacancyTransportAtoms,buildSicSnapshots} from '../src/antares-atoms.js';
-import {readSicTransport,readSicVacancyTransport} from '../src/antares-transport.js';
+import {readSicPilot,readSicTransportAtoms,readSicVacancyTransportAtoms,buildSicSnapshots} from '../src/apps/antares/antares-atoms.js';
+import {readSicTransport,readSicVacancyTransport} from '../src/apps/antares/antares-transport.js';
 
-const record=()=>JSON.parse(readFileSync(new URL('../web-assets/data/antares-sic-pilot.json',import.meta.url),'utf8')) as unknown;
+const record=()=>JSON.parse(readFileSync(new URL('./fixtures/antares/antares-sic-pilot.json',import.meta.url),'utf8')) as unknown;
 const transportRecord=()=>readSicTransport(JSON.parse(readFileSync(new URL('../web-assets/data/antares-sic-transport-l12-480ps.json',import.meta.url),'utf8')));
 const transportAtoms=()=>JSON.parse(readFileSync(new URL('../web-assets/data/antares-sic-transport-l12-480ps-atoms.json',import.meta.url),'utf8')) as unknown;
 test('synthetic vacancy snapshots require the correct species imbalance and complete run identity',()=>{
@@ -89,7 +90,7 @@ test('truncated or nonfinite trajectory records cannot reach the renderer',()=>{
  assert.throws(()=>readSicPilot(second),/incomplete or invalid/);
 });
 test('prepared records preserve the common state and equal displayed snapshot times',()=>{
- const load=(name:string)=>readSicPilot(JSON.parse(readFileSync(new URL(`../web-assets/data/${name}`,import.meta.url),'utf8')));
+ const load=(name:string)=>readSicPilot(JSON.parse(readFileSync(antaresRecordPath(`${name}`),'utf8')));
  const coarse=load('antares-sic-prepared-0075.json'),fine=load('antares-sic-prepared-00375.json');
  for(const data of [coarse,fine]){
   assert.equal(data.summary.atoms,864);assert.equal(data.frames.length,101);
@@ -108,4 +109,16 @@ test('replaced snapshot geometry and GPU instances can be released',()=>{
  }
  model.dispose();assert.equal(geometries,3);assert.equal(materials,3);assert.equal(instances,2);
  assert.equal(model.root.children.length,0);
+});
+
+function antaresRecordPath(name:string){const shipped=new URL(`../web-assets/data/${name}`,import.meta.url);return existsSync(shipped)?shipped:new URL(`./fixtures/antares/${name}`,import.meta.url);}
+
+test('curated trajectories reject the other duration and preserve exact transport identity',()=>{
+ const load=(name:string)=>JSON.parse(readFileSync(new URL(`../web-assets/data/${name}`,import.meta.url),'utf8'));
+ const reference=readSicTransport(load('antares-sic-transport-l12-1920ps.json'));
+ assert.throws(()=>readSicTransportAtoms(transportAtoms(),reference));
+ const vacancy=readSicVacancyTransport(load('antares-sic-transport-l12-carbon-vacancy-1920ps.json'));
+ const snapshots=readSicVacancyTransportAtoms(load('antares-sic-transport-l12-carbon-vacancy-1920ps-atoms.json'),vacancy);
+ assert.equal(snapshots.frames.at(-1)!.timePs,1920);
+ assert.equal(snapshots.parameters.atoms,863);
 });

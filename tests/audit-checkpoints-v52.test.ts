@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {JSDOM} from 'jsdom';
-import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge} from '../src/fuel-centrifuge.js';
-import {simulateFuelOperation} from '../src/fuel-operation.js';
-import {sampleFuelTransport} from '../src/fuel-transport.js';
-import {createFuelViewTools} from '../src/fuel-view-ui.js';
+import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge} from '../src/apps/marathon/centrifuge/fuel-centrifuge.js';
+import {simulateFuelOperation} from '../src/apps/marathon/centrifuge/fuel-operation.js';
+import {sampleFuelTransport} from '../src/apps/marathon/centrifuge/fuel-transport.js';
+import {createFuelViewTools} from '../src/apps/marathon/centrifuge/fuel-view-ui.js';
 
 test('legacy histories without checkpoints retain samples and conservative continuation diagnostics',()=>{
  const r=simulateFuelCentrifuge({...DEFAULT_FUEL_CENTRIFUGE,durationS:.1});

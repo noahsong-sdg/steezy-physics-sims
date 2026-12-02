@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 
-const html=readFileSync('archive/retired-web-assets/legacy-index.html','utf8');
+const html=readFileSync('index.html','utf8');
 const attributes=(tag:string)=>Object.fromEntries([...tag.matchAll(/([\w-]+)="([^"]*)"/g)].map(match=>[match[1],match[2]]));
 
 test('document controls have unique identifiers and associated labels',()=>{
@@ -34,9 +34,9 @@ test('numeric control defaults lie inside their declared physical input ranges',
 
 // Source-unit harness: no browser, network, GPU context, or deployed-page access.
 // It executes the real dynamic controls → configuration → model boundary.
-import {setupLaboratory,showLaboratory,reducedConfig} from '../src/laboratory.js';
-import {geometry} from '../src/geometries.js';
-import {transport} from '../src/transport.js';
+import {setupLaboratory,showLaboratory,reducedConfig} from '../src/ui/plots/laboratory.js';
+import {geometry} from '../src/apps/marathon/reference/geometries.js';
+import {transport} from '../src/apps/marathon/reference/transport.js';
 class ElementStub {
   private identifier='';value:string|number='';type='';min:string|number='';max:string|number='';step:string|number='';
   hidden=false;textContent='';className='';htmlFor='';dataset:Record<string,string>={};

@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge} from '../src/fuel-centrifuge.js';
-import {createFuelFieldSampler,sampleFuelField,type FuelFieldState} from '../src/fuel-field.js';
-import {fuelCompositionCurves} from '../src/fuel-learning.js';
+import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge} from '../src/apps/marathon/centrifuge/fuel-centrifuge.js';
+import {createFuelFieldSampler,sampleFuelField,type FuelFieldState} from '../src/apps/marathon/centrifuge/fuel-field.js';
+import {fuelCompositionCurves} from '../src/apps/marathon/centrifuge/fuel-learning.js';
 
 const rotor=()=>simulateFuelCentrifuge({...DEFAULT_FUEL_CENTRIFUGE,currentA:0});
 

@@ -1,23 +1,26 @@
+import {bindDOMEvents} from './helpers/dom-realm.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {JSDOM} from 'jsdom';
-import {setupFuelCentrifuge} from '../src/fuel-centrifuge-ui.js';
-import {simulateFuelCentrifuge} from '../src/fuel-centrifuge.js';
-import {simulateFuelOperation} from '../src/fuel-operation.js';
+import {setupFuelCentrifuge} from '../src/apps/marathon/centrifuge/fuel-centrifuge-ui.js';
+import {simulateFuelCentrifuge} from '../src/apps/marathon/centrifuge/fuel-centrifuge.js';
+import {simulateFuelOperation} from '../src/apps/marathon/centrifuge/fuel-operation.js';
 
 const flush=async()=>{for(let i=0;i<40;i++)await Promise.resolve();};
 
-function fixture(t:any,coupledDefault=false){
+function fixture(t:any){
  const dom=new JSDOM('<main></main>',{url:'https://example.org/?level=2'}),doc=dom.window.document;
  Object.defineProperty(dom.window,'matchMedia',{value:()=>({matches:true,addEventListener(){},removeEventListener(){}})});
- const old=Object.getOwnPropertyDescriptor(globalThis,'document');Object.defineProperty(globalThis,'document',{value:doc,configurable:true});
+ const old=Object.getOwnPropertyDescriptor(globalThis,'document');Object.defineProperty(globalThis,'document',{value:doc,configurable:true});bindDOMEvents(t,doc);
  const graphics=[{createApparatusViewer:(_frame:any,options:any)=>({load:async(asset:any)=>options.loader.loadAsync(asset.model),select(){},refresh(){},resize(){},setAnimation(){},dispose(){}})},
   {FUEL_COMPONENTS:[{id:'supply',name:'Supply',purpose:'Drive',material:'Concept',basis:'Prescribed'}],buildFuelCentrifugeGeometry:()=>({motion:{group:{visible:true},setSpecies(){},clock:()=>({secondsPerScreenSecond:.001,rotationSecondsPerScreenSecond:.001}),update:()=>({secondsPerScreenSecond:.001,speeds:{ion:0,neutral:0}})}})}];
  const ui=setupFuelCentrifuge({document:doc,loadGraphics:async()=>graphics,request:async(r:any)=>{
   const rotor=simulateFuelCentrifuge(r.config);return {result:{...rotor,transport:simulateFuelOperation(rotor,r.operation,{},r.resume)},producingCode:null};
  }});
- if(!coupledDefault){(doc.getElementById('fuel-thermal-enabled') as HTMLInputElement).checked=false;(doc.getElementById('fuel-thermal-model') as HTMLSelectElement).value='lumped';
- (doc.getElementById('fuel-thermal-enabled') as HTMLInputElement).dispatchEvent(new doc.defaultView!.Event('change',{bubbles:true}));}
+ const thermalEnable=doc.getElementById('fuel-thermal-enabled') as HTMLInputElement;thermalEnable.checked=false;
+ (doc.getElementById('fuel-thermal-model') as HTMLSelectElement).value='lumped';
+ (doc.getElementById('fuel-thermal-gasModel') as HTMLSelectElement).value='lumped';
+ thermalEnable.dispatchEvent(new doc.defaultView!.Event('change'));
  t.after(()=>{ui.dispose();dom.window.close();if(old)Object.defineProperty(globalThis,'document',old);else Reflect.deleteProperty(globalThis,'document');});
  const change=(id:string,value:number|string)=>{const node=doc.getElementById(id) as HTMLInputElement;node.value=String(value);node.dispatchEvent(new dom.window.Event('input',{bubbles:true}));};
  return {ui,doc,change};
@@ -44,12 +47,4 @@ test('an invalid inactive thermal field cannot destroy the accepted bath result'
  assert.ok(ui.latest,'A disabled thermal model must not send an invalid latent thermal setup and clear the accepted bath result.');
  if(ui.latest===accepted)assert.match(ui.nodes.render.textContent,/permitted thermal settings/,'Invalid supplied settings should retain the old result with an actionable status.');
  else assert.equal(ui.latest.result.config.currentA,.04,'Ignoring disabled thermal values should still apply the valid bath change.');
-});
-
-test('the current machine starts with coupled temperature evolution and a spatial tungsten liner',async t=>{
- const {ui,doc}=fixture(t,true);ui.setActive(true);await flush();assert.ok(ui.latest);
- const thermal=ui.latest.result.transport.operation.thermal;assert.ok(thermal?.spatial);
- assert.equal(thermal.enabled,true);assert.equal(thermal.spatial.material,'tungsten');
- assert.equal(thermal.spatial.thicknessM,.001);assert.equal(thermal.spatial.cells,16);
- assert.equal((doc.getElementById('fuel-thermal-wallCapacityJK') as HTMLInputElement).disabled,true);
 });

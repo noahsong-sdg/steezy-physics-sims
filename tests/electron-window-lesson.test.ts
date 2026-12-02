@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {JSDOM} from 'jsdom';
 import {understandingPage} from '../scripts/understanding-page.mjs';
-import {numberedTutorials} from '../src/guide-topics.js';
+import {numberedTutorials} from '../src/apps/marathon/course/guide-topics.js';
 
 test('the data-window lesson separates integration from complete physical rates',t=>{
  const source=readFileSync('docs/UNDERSTANDING-MASS-SPINNER-06.md','utf8');

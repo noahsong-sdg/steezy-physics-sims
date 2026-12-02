@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {renderPlots} from '../src/laboratory.js';
-import {requestSimulation} from '../src/worker-client.js';
-import {gaussianCentrifuge} from '../src/gaussian-centrifuge.js';
-import {equilibriumPresentation} from '../src/focused-diagnostics.js';
+import {renderPlots} from '../src/ui/plots/laboratory.js';
+import {requestSimulation} from '../src/apps/marathon/worker/worker-client.js';
+import {gaussianCentrifuge} from '../src/apps/marathon/reference/gaussian-centrifuge.js';
+import {equilibriumPresentation} from '../src/apps/marathon/reference/focused-diagnostics.js';
 
 // Executes the actual SVG generator without a browser, network or GPU.
 class Element {

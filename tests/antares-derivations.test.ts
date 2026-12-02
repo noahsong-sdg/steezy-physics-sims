@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {JSDOM} from 'jsdom';
-import {ANTARES_DERIVATIONS,derivationMarkup,equationButton} from '../src/antares-derivations.js';
-import {REACTOR_READING,ACCELERATOR_READING} from '../src/antares-reading.js';
-import {ANTARES_COMPONENTS} from '../src/antares-lessons.js';
-import {ACCELERATOR_CONCEPTS} from '../src/antares-accelerator.js';
+import {ANTARES_DERIVATIONS,derivationMarkup,equationButton} from '../src/apps/antares/antares-derivations.js';
+import {REACTOR_READING,ACCELERATOR_READING} from '../src/apps/antares/antares-reading.js';
+import {ANTARES_COMPONENTS} from '../src/apps/antares/antares-lessons.js';
+import {ACCELERATOR_CONCEPTS} from '../src/apps/antares/antares-accelerator.js';
 test('each teaching model has a valid mathematical derivation and a continuous explanation',()=>{
  for(const topic of [...ANTARES_COMPONENTS,...ACCELERATOR_CONCEPTS]){
   assert.ok(ANTARES_DERIVATIONS[topic.id]);

@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import {JSDOM} from 'jsdom';
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {createApparatusViewer,type ViewerRepresentation} from '../src/apparatus-viewer.js';
-import type {SurfaceSnapshot} from '../src/surface-state.js';
+import {createApparatusViewer,type ViewerRepresentation} from '../src/apps/marathon/view/apparatus-viewer.js';
+import type {SurfaceSnapshot} from '../src/apps/marathon/view/surface-state.js';
 
 function snapshot(radiusM=.2,lengthM=1):SurfaceSnapshot {
  return {model:'rotating',timeS:0,domain:{kind:'cylinder',radiusM,lengthM},

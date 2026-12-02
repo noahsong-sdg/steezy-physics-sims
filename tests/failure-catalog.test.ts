@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {section3Coverage} from '../src/failure-catalog.js';
+import {section3Coverage} from '../src/apps/marathon/reference/failure-catalog.js';
 
 test('the Section III failure inventory covers every actual A–K heading without claiming complete coupled physics',()=>{
  assert.deepEqual(section3Coverage.map(s=>s.subsection),Array.from({length:11},(_,i)=>`III ${String.fromCharCode(65+i)}`));

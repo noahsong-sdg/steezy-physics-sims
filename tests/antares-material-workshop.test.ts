@@ -1,10 +1,11 @@
+import {existsSync} from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {JSDOM} from 'jsdom';
 import {readFileSync} from 'node:fs';
-import {mountMaterialWorkshop,mountThermalPractice,qualificationChoice,thermalPracticeResult,MATERIAL_REFINEMENT} from '../src/antares-material-workshop.js';
-import {vacancyCellReading} from '../src/antares-vacancies-ui.js';
-import {readVacancies} from '../src/antares-vacancies.js';
+import {mountMaterialWorkshop,mountThermalPractice,qualificationChoice,thermalPracticeResult,MATERIAL_REFINEMENT} from '../src/apps/antares/antares-material-workshop.js';
+import {vacancyCellReading} from '../src/apps/antares/antares-vacancies-ui.js';
+import {readVacancies} from '../src/apps/antares/antares-vacancies.js';
 
 test('qualification uses specimen and temperature rather than largest conductivity or local MD screens',()=>{
  assert.ok(qualificationChoice(900,'coupon','conditions'));assert.ok(qualificationChoice(1200,'none','outside'));
@@ -49,9 +50,11 @@ test('static vacancy dimensions and matched volume ratios come from each recorde
 });
 
 test('refinement exercise uses two recorded equal-duration trajectories with the same prepared state',()=>{
- const read=(name:string)=>JSON.parse(readFileSync(new URL(`../web-assets/data/${name}`,import.meta.url),'utf8')).summary;
+ const read=(name:string)=>JSON.parse(readFileSync(antaresRecordPath(`${name}`),'utf8')).summary;
  const a=read('antares-sic-prepared-0075.json'),b=read('antares-sic-prepared-00375.json');
  assert.equal(a.initial_state_sha256,b.initial_state_sha256);assert.equal(a.production_steps*a.timestep_fs,b.production_steps*b.timestep_fs);
  assert.equal(MATERIAL_REFINEMENT.coarseK,a.mean_temperature_K);assert.equal(MATERIAL_REFINEMENT.fineK,b.mean_temperature_K);
  assert.ok(Math.abs(a.mean_temperature_K-b.mean_temperature_K)<MATERIAL_REFINEMENT.toleranceK);
 });
+
+function antaresRecordPath(name:string){const shipped=new URL(`../web-assets/data/${name}`,import.meta.url);return existsSync(shipped)?shipped:new URL(`./fixtures/antares/${name}`,import.meta.url);}

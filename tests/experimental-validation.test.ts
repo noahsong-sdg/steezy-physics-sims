@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {validateExperiment,parseValidationCase,parsePredictionArtifact,type ValidationCase,type PredictionArtifact} from '../src/experimental-validation.js';
+import {validateExperiment,parseValidationCase,parsePredictionArtifact,type ValidationCase,type PredictionArtifact} from '../src/apps/marathon/reference/experimental-validation.js';
 
 const model={name:'prescribed-gaussian',version:'test-only-1',sourceSha256:'a'.repeat(64)};
 function fixture():{data:ValidationCase;predictions:PredictionArtifact}{

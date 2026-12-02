@@ -1,7 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {radialRefinementSettings} from '../src/radial-refinement.js';
-import {solveEquilibrium,type EquilibriumConfig} from '../src/equilibrium-model.js';
+import {productionSource,productionEvent} from './helpers/production-code.js';
+import {runInNewContext} from 'node:vm';
+import {radialRefinementSettings} from '../src/apps/marathon/reference/radial-refinement.js';
+import {solveEquilibrium,type EquilibriumConfig} from '../src/apps/marathon/reference/equilibrium-model.js';
+import {centrifugeDiagnostics} from '../src/apps/marathon/reference/centrifuge-diagnostics.js';
 
 const config:EquilibriumConfig={radius:.48,rotationRadS:10000,ionTemperatureEV:5,electronTemperatureEV:5,bins:400,
  species:[{massU:20,chargeState:1,axisFraction:.5},{massU:22,chargeState:1,axisFraction:.5}]};

@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {JSDOM} from 'jsdom';
-import {viewsDiagram,setupViewsDiagram,viewExampleFrame} from '../src/guide-views.js';
+import {viewsDiagram,setupViewsDiagram,viewExampleFrame} from '../src/apps/marathon/course/guide-views.js';
 import {viewExampleData} from '../scripts/guide-view-data.js';
-import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge} from '../src/fuel-centrifuge.js';
-import {simulateFuelTransport,sampleFuelTransport} from '../src/fuel-transport.js';
+import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge} from '../src/apps/marathon/centrifuge/fuel-centrifuge.js';
+import {simulateFuelTransport,sampleFuelTransport} from '../src/apps/marathon/centrifuge/fuel-transport.js';
 const data=viewExampleData();
 
 test('gas-view examples use the existing coupled solver and a separate final bulk reference',()=>{

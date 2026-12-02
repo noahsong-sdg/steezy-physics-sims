@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {JSDOM} from 'jsdom';
 import {understandingPage} from '../scripts/understanding-page.mjs';
-import {numberedTutorials} from '../src/guide-topics.js';
+import {numberedTutorials} from '../src/apps/marathon/course/guide-topics.js';
 
 test('extraction lesson separates prediction, derived rates, retained evidence and model limits',t=>{
  const source=readFileSync('docs/UNDERSTANDING-MASS-SPINNER-04.md','utf8');

@@ -12,18 +12,8 @@
       "TS2740": 1,
       "TS2769": 1
     },
-    "tests/apparatus-representation-v43.test.ts": {
-      "TS2322": 2
-    },
-    "tests/apparatus-state-v38.test.ts": {
-      "TS2740": 1,
-      "TS2339": 1
-    },
     "tests/apparatus-ui.test.ts": {
       "TS2740": 4
-    },
-    "tests/argon-reference-ui.test.ts": {
-      "TS2345": 1
     },
     "tests/audit-checkpoints-v52.test.ts": {
       "TS2345": 3
@@ -68,20 +58,12 @@
     "tests/audit31-regimes.test.ts": {
       "TS2367": 1
     },
-    "tests/baseline-capture-v38.test.ts": {
-      "TS2740": 1,
-      "TS2322": 1
-    },
     "tests/blanket-reference.test.ts": {
       "TS2740": 1,
       "TS2339": 1
     },
     "tests/centrifuge-consolidation.test.ts": {
       "TS2322": 1
-    },
-    "tests/collector-ui-v38.test.ts": {
-      "TS18047": 6,
-      "TS2345": 7
     },
     "tests/collision-independent-v30.test.ts": {
       "TS7034": 1,
@@ -106,10 +88,6 @@
     "tests/decay-network-ui.test.ts": {
       "TS2532": 2
     },
-    "tests/depth-ui-v38.test.ts": {
-      "TS2322": 2,
-      "TS2345": 2
-    },
     "tests/doublewell-dynamics.test.ts": {
       "TS2531": 3,
       "TS2345": 1
@@ -120,18 +98,6 @@
     },
     "tests/engineering-geometry.test.ts": {
       "TS2345": 1
-    },
-    "tests/experiment-sharing.test.ts": {
-      "TS2322": 3,
-      "TS2345": 4,
-      "TS18047": 18,
-      "TS18048": 19,
-      "TS2339": 7,
-      "TS7053": 14,
-      "TS2532": 1
-    },
-    "tests/finite-film-scenario-v38.test.ts": {
-      "TS18047": 2
     },
     "tests/fuel-benchmark-independent.test.ts": {
       "TS2345": 1
@@ -191,11 +157,6 @@
       "TS2739": 1,
       "TS18048": 2
     },
-    "tests/fuel-learning-ui.test.ts": {
-      "TS2322": 1,
-      "TS2345": 4,
-      "TS2740": 1
-    },
     "tests/fuel-learning.test.ts": {
       "TS2345": 22,
       "TS2531": 6,
@@ -229,16 +190,10 @@
       "TS2532": 1,
       "TS7006": 1
     },
-    "tests/fuel-qualification-ui.test.ts": {
-      "TS2345": 1
-    },
     "tests/fuel-scene-tools-v47.test.ts": {
       "TS2322": 5,
       "TS2345": 1,
       "TS2740": 2
-    },
-    "tests/fuel-spatial-experiment-ui.test.ts": {
-      "TS2345": 1
     },
     "tests/fuel-spatial-operation-v66.test.ts": {
       "TS2339": 1
@@ -252,9 +207,6 @@
     },
     "tests/hotwall-adaptive-ui-v61.test.ts": {
       "TS2322": 1
-    },
-    "tests/hydrogen-tracer-ui-v38.test.ts": {
-      "TS18048": 5
     },
     "tests/integration-review-v38.test.ts": {
       "TS18047": 4,
@@ -291,16 +243,6 @@
       "TS2740": 1,
       "TS2345": 2
     },
-    "tests/playground-guide.test.ts": {
-      "TS2322": 1,
-      "TS2345": 1,
-      "TS2531": 4,
-      "TS2339": 4
-    },
-    "tests/public-sensitivity-ui.test.ts": {
-      "TS2345": 7,
-      "TS2322": 1
-    },
     "tests/random-source-v34.test.ts": {
       "TS2345": 1
     },
@@ -313,9 +255,6 @@
     "tests/render-interaction-v50.test.ts": {
       "TS18047": 9,
       "TS18048": 4
-    },
-    "tests/research-controls-v20.test.ts": {
-      "TS2345": 4
     },
     "tests/review-workbenches.test.ts": {
       "TS2339": 6,
@@ -332,9 +271,6 @@
       "TS2339": 2,
       "TS2559": 2,
       "TS7022": 3
-    },
-    "tests/study-ui.test.ts": {
-      "TS2740": 1
     },
     "tests/surface-scope-v41.test.ts": {
       "TS2339": 1,
@@ -372,17 +308,6 @@
     },
     "tests/workbenches-ui.test.ts": {
       "TS2339": 2
-    },
-    "tests/workspace-v25.test.ts": {
-      "TS2345": 3,
-      "TS2322": 2,
-      "TS2339": 17
-    },
-    "tests/workspace-v43.test.ts": {
-      "TS2322": 2,
-      "TS2345": 2,
-      "TS2739": 1,
-      "TS2339": 1
     }
   }
 }

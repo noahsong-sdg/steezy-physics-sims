@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {rebinRadiationPower,frozenTargetRadiation} from '../src/target-radiation.js';
-import {simulateCoupledTarget,DEFAULT_COUPLED_TARGET} from '../src/coupled-target.js';
-import type {FusionBeamConfig} from '../src/fusion-reactor.js';
+import {rebinRadiationPower,frozenTargetRadiation} from '../src/apps/marathon/beam/target-radiation.js';
+import {simulateCoupledTarget,DEFAULT_COUPLED_TARGET} from '../src/apps/marathon/beam/coupled-target.js';
+import type {FusionBeamConfig} from '../src/apps/marathon/beam/fusion-reactor.js';
 import reference from '../web-assets/marathon-reference/salamander-beam-target.json' with {type:'json'};
 
 const stoppingModel=reference.beam.stoppingModel;

@@ -2,7 +2,7 @@ import {guideContents} from './guide-contents.mjs';
 import {Marked,Renderer} from 'marked';
 import {equationMarkup,staticEquationMarkup} from './equation-links.mjs';
 import {tsImport} from 'tsx/esm/api';
-const {guideTopics,guideActions}=/** @type {typeof import('../src/guide-topics.js')} */(await tsImport('../src/guide-topics.ts',import.meta.url));
+const {guideTopics,guideActions}=/** @type {typeof import('../src/apps/marathon/course/guide-topics.js')} */(await tsImport('../src/apps/marathon/course/guide-topics.ts',import.meta.url));
 import {guideDiagram} from './guide-diagrams.mjs';
 import {releaseSourceBase} from './release-links.mjs';
 
@@ -20,9 +20,9 @@ const DEEP_DIVE_TOPICS=new Set([
 ]);
 
 /** Render the same guide as GitHub. Compile equations during the build. */
-/** @param {string} markdown @param {string} revision @param {{title:string;number:string;topics:readonly import('../src/guide-topics.js').GuideTopic[]}=} tutorial */
+/** @param {string} markdown @param {string} revision @param {{title:string;number:string;topics:readonly import('../src/apps/marathon/course/guide-topics.js').GuideTopic[]}=} tutorial */
 export function understandingPage(markdown,revision,tutorial){
- /** @type {readonly import('../src/guide-topics.js').GuideTopic[]} */
+ /** @type {readonly import('../src/apps/marathon/course/guide-topics.js').GuideTopic[]} */
  const topics=tutorial?.topics??guideTopics;
  const title=tutorial?`Tutorial ${Number(tutorial.number)} · ${tutorial.title}`:'Tutorial 2 · Rotation and separation';
  const ownPath=tutorial?`/tutorial-${tutorial.number}.html`:'/guide.html';
@@ -66,8 +66,8 @@ export function understandingPage(markdown,revision,tutorial){
   },
  }});
  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="darkreader-lock"><meta name="viewport" content="width=device-width, initial-scale=1">
- <title>${escape(title)} · Atom Planetarium</title><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/guide-katex/katex.min.css"><link rel="stylesheet" href="/guide.css"><link rel="stylesheet" href="/equation-plots.css">
- <script type="module" src="/guide-reader.js"></script></head><body>
+ <title>${escape(title)} · Atom Planetarium</title><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/katex/katex.min.css"><link rel="stylesheet" href="/guide.css"><link rel="stylesheet" href="/equation-plots.css">
+ <script type="module" src="/src/apps/marathon/course/guide-reader.ts"></script></head><body>
  <header><a class="brand" href="/" target="_top">atom planetarium</a><a href="/?level=2" target="_top" data-guide-simulator>Simulator ↗</a><a href="/learn.html">Docs & tutorials</a><a class="standalone" href="${ownPath}" target="_blank" rel="noopener">Open separate page ↗</a></header>
 <main><p id="reader-status" role="status" aria-live="polite"></p>${parser.parse(markdown)}</main><footer><a href="/learn.html">Docs & tutorials</a></footer></body></html>`;
 }

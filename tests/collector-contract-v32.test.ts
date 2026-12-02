@@ -1,14 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {DEFAULT_CONFIG,simulate,advanceOrbit,E_CHARGE,AMU} from '../src/physics.js';
-import {arrivalCurves,collectionSummary} from '../src/ensemble.js';
+import {DEFAULT_CONFIG,simulate,advanceOrbit,E_CHARGE,AMU} from '../src/apps/marathon/reference/physics.js';
+import {arrivalCurves,collectionSummary} from '../src/apps/marathon/reference/ensemble.js';
 
 test('actual orbit worker preserves t=0 source returns through competing-risk plots',async()=>{
  const messages:any[]=[];
  const surface={onmessage:null as null|((event:{data:unknown})=>void),postMessage:(message:any)=>messages.push(message)};
  // Worker globals inherit the standard constructors used by the module loader.
  Object.setPrototypeOf(surface,globalThis);
- (globalThis as any).self=surface;await import('../src/worker.js');
+ (globalThis as any).self=surface;await import('../src/apps/marathon/worker/worker.js');
  const config={...DEFAULT_CONFIG,particlesPerSpecies:16,voltage:0,distribution:'thermal' as const,
   parallelEV:.01,axialTemperatureEV:100,dt:1e-8,duration:1e-6};
  surface.onmessage!({data:{id:3201,kind:'orbit',config}});

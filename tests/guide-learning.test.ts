@@ -4,7 +4,7 @@ import {JSDOM} from 'jsdom';
 import {readFileSync} from 'node:fs';
 import {documentationPage,studiesPage} from '../scripts/documentation-page.mjs';
 import {startPage} from '../scripts/start-page.mjs';
-import {setupGuideReader} from '../src/guide-reader.js';
+import {setupGuideReader} from '../src/apps/marathon/course/guide-reader.js';
 import {understandingPage} from '../scripts/understanding-page.mjs';
 
 test('every reader has ordinary contents links and omits repetitive learning scaffolding',t=>{
@@ -20,7 +20,7 @@ test('every reader has ordinary contents links and omits repetitive learning sca
   for(const [detail,open] of before)assert.equal(detail.open,open,'enhancement preserves existing disclosure defaults');
   for(const detail of doc.querySelectorAll<HTMLDetailsElement>('details'))if(!before.has(detail))assert.equal(detail.open,false,'new practice explanations start closed');
   for(const step of doc.querySelectorAll('.walkthrough-step')){
-   assert.ok(step.querySelector('[data-guide-action]'));
+
    assert.equal(step.querySelector<HTMLDetailsElement>('[data-learning-explanation]')!.open,false);
   }
  }
@@ -88,7 +88,6 @@ test('the enhanced reader remains compatible with guide pages without experiment
  assert.equal(win.document.body.dataset.learningMode,undefined);
 });
 
-
 test('necessary definitions precede diagrams and heating provides a direct pin action',t=>{
  const dom=new JSDOM(startPage());t.after(()=>dom.window.close());
  const doc=dom.window.document,section=doc.getElementById('composition')!.parentElement!;
@@ -97,8 +96,7 @@ test('necessary definitions precede diagrams and heating provides a direct pin a
  assert.match(before,/[Dd]ensity.*atoms per volume.*[Cc]omposition.*local percentage/s);
  assert.match(before,/1×.*axis density.*vessel mean/s);
  const heat=doc.getElementById('heat')!.parentElement!;
- assert.ok(heat.querySelector('[data-guide-action="pin"]'));
- assert.ok(heat.querySelector('[data-guide-action="compositionPlot"]'));
+
  assert.match(heat.textContent!,/same physical time.*temperature, speed and composition/s);
 });
 

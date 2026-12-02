@@ -1,9 +1,9 @@
 /** Replay accepted fields only in offline CI; no field/velocity fitting. */
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {advanceFuelGasMass} from '../src/fuel-gas.js';
+import {advanceFuelGasMass} from '../src/apps/marathon/centrifuge/fuel-gas.js';
 const output=process.argv[2];mkdirSync(output);
-const source=readFileSync('src/fuel-gas.ts');
+const source=readFileSync('src/apps/marathon/centrifuge/fuel-gas.ts');
 const bytes=readFileSync('radial-input/graded-output/histories.json');
 const retainedHistoriesSha256=createHash('sha256').update(bytes).digest('hex');
 if(retainedHistoriesSha256!=='e765a5cbe85b92f3565dca9d57a661402faa801923a60c11da5c59b3f50b8323')

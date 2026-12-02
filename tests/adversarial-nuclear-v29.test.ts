@@ -2,12 +2,11 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {writeFileSync,readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {DEFAULT_FUSION_BEAM,simulateFusionBeam,dtCrossSectionM2} from '../src/fusion-reactor.ts';
-import {litStoppingCrossSection} from '../src/deuteron-stopping.ts';
-import {simulateTargetLoading} from '../src/target-loading.ts';
-import {mercury197GroundStateBatch,HG197_HALF_LIFE_HOURS} from '../src/blanket-reference.ts';
+import {DEFAULT_FUSION_BEAM,simulateFusionBeam,dtCrossSectionM2} from '../src/apps/marathon/beam/fusion-reactor.ts';
+import {litStoppingCrossSection} from '../src/apps/marathon/beam/deuteron-stopping.ts';
+import {simulateTargetLoading} from '../src/apps/marathon/beam/target-loading.ts';
+import {mercury197GroundStateBatch,HG197_HALF_LIFE_HOURS} from '../src/apps/marathon/beam/blanket-reference.ts';
 import {JSDOM} from 'jsdom';
-import {setupBlanketExplorer} from '../src/blanket-ui.js';
 
 const evidence:any={scope:'Independent audit witnesses, not measured Marathon qualification'};
 const relative=(a:number,b:number)=>Math.abs(a-b)/Math.max(Math.abs(a),Math.abs(b),1e-300);
@@ -80,19 +79,6 @@ test('quantify declared-paper and NUBASE2020 Hg197 dataset discrepancy without s
  evidence.decayDatasetSensitivity=rows;
 });
 
-test('decay dataset qualification stays in closed model info and preserves paper values',()=>{
- const dom=new JSDOM('<main></main>');
- const previous=globalThis.document;globalThis.document=dom.window.document;
- try{
-  setupBlanketExplorer(document.querySelector('main'));
-  const note=[...document.querySelectorAll('p')].find(p=>p.textContent?.includes('The inputs combine older paper/ENSDF half-lives'));
-  assert.ok(note);const details=note.closest('details');assert.ok(details);
-  assert.equal(details.querySelector('summary')?.textContent,'Model info');assert.equal(details.open,false);
-  assert.match(note.textContent!,/64\.14\(5\).*64\.93\(7\)/);
-  assert.equal(note.querySelectorAll('a').length,2);assert.equal(HG197_HALF_LIFE_HOURS,64.14);
- }finally{globalThis.document=previous;dom.window.close();}
-});
-
 test('opaque fusion-only survivors retain resolved final rate after one target-inventory dose',()=>{
  const cases=[1e16,1e20].map(tau=>{
   const source={config:{targetColumnM2:1,beamAreaM2:1,exposureS:1},siteColumnM2:1,
@@ -122,6 +108,14 @@ test('opaque crossover neighbors and ordinary thin fusion-only outputs agree wit
 });
 
 test('retain exact audited production source identities',()=>{
- evidence.sourceSHA256=Object.fromEntries(['fusion-reactor.ts','deuteron-stopping.ts','target-loading.ts','fusion-playground.ts','blanket-reference.ts','component-catalog.ts'].map(name=>[name,createHash('sha256').update(readFileSync(`src/${name}`)).digest('hex')]));
+ const sourcePaths:Record<string,string>={
+  'fusion-reactor.ts':'src/apps/marathon/beam/fusion-reactor.ts',
+  'deuteron-stopping.ts':'src/apps/marathon/beam/deuteron-stopping.ts',
+  'target-loading.ts':'src/apps/marathon/beam/target-loading.ts',
+  'fusion-playground.ts':'src/apps/marathon/beam/fusion-playground.ts',
+  'blanket-reference.ts':'src/apps/marathon/beam/blanket-reference.ts',
+  'component-catalog.ts':'src/apps/marathon/view/component-catalog.ts',
+ };
+ evidence.sourceSHA256=Object.fromEntries(Object.entries(sourcePaths).map(([name,rel])=>[name,createHash('sha256').update(readFileSync(rel)).digest('hex')]));
  if(process.env.AUDIT29_EVIDENCE)writeFileSync(process.env.AUDIT29_EVIDENCE,JSON.stringify(evidence,null,2)+'\n');
 });

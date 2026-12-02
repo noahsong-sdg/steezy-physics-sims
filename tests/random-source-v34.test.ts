@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {DEFAULT_DOUBLEWELL,simulateDoublewell,validateDoublewell,type DoublewellConfig} from '../src/doublewell-dynamics.js';
-import {executeSeed,summarizeConvergence,validateConvergencePlan,type ConvergencePlan,type SeedRun} from '../src/convergence.js';
+import {DEFAULT_DOUBLEWELL,simulateDoublewell,validateDoublewell,type DoublewellConfig} from '../src/apps/marathon/reference/doublewell-dynamics.js';
+import {executeSeed,summarizeConvergence,validateConvergencePlan,type ConvergencePlan,type SeedRun} from '../src/apps/marathon/reference/convergence.js';
 
 // Only derived diagnostics may differ by two relative machine epsilons across V8.
 // Every trajectory, RNG sample, count, scientific metadata field and other number stays exact.

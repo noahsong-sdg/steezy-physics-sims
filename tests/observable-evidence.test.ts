@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {DEFAULT_DOUBLEWELL,simulateDoublewell} from '../src/doublewell-dynamics.js';
-import {assessCollisionObservableEvidence} from '../src/observable-evidence.js';
+import {DEFAULT_DOUBLEWELL,simulateDoublewell} from '../src/apps/marathon/reference/doublewell-dynamics.js';
+import {assessCollisionObservableEvidence} from '../src/apps/marathon/reference/observable-evidence.js';
 
 const result=()=>simulateDoublewell({...DEFAULT_DOUBLEWELL,particlesPerSpecies:16,duration:2e-7,collisions:false});
 function sampled(){

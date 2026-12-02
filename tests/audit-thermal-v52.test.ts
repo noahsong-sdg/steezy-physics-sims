@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge} from '../src/fuel-centrifuge.js';
-import {DEFAULT_FUEL_THERMAL,simulateFuelOperation} from '../src/fuel-operation.js';
-import {sampleFuelTransport} from '../src/fuel-transport.js';
+import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge} from '../src/apps/marathon/centrifuge/fuel-centrifuge.js';
+import {DEFAULT_FUEL_THERMAL,simulateFuelOperation} from '../src/apps/marathon/centrifuge/fuel-operation.js';
+import {sampleFuelTransport} from '../src/apps/marathon/centrifuge/fuel-transport.js';
 
 test('stiff thermal playback retains accepted states and exchange follows backward Euler on its actual time grid',()=>{
  const config={...DEFAULT_FUEL_CENTRIFUGE,currentA:0,gasK:500,linerK:1000,durationS:1};

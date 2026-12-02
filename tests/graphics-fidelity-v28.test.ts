@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {JSDOM} from 'jsdom';
-import {renderPlots} from '../src/laboratory.js';
-import {geometry,DEFAULT_GEOMETRY} from '../src/geometries.js';
-import {simulate,DEFAULT_CONFIG} from '../src/physics.js';
-import {arrivalCurves} from '../src/ensemble.js';
+import {renderPlots} from '../src/ui/plots/laboratory.js';
+import {geometry,DEFAULT_GEOMETRY} from '../src/apps/marathon/reference/geometries.js';
+import {simulate,DEFAULT_CONFIG} from '../src/apps/marathon/reference/physics.js';
+import {arrivalCurves} from '../src/apps/marathon/reference/ensemble.js';
 
 // Exercise the production SVG transform with physical producer data. These
 // checks establish coordinate fidelity, not native browser/GPU appearance.

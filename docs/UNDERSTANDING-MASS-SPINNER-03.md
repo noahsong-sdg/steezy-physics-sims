@@ -675,7 +675,7 @@ Use joint spatial and timestep refinement for a wall boundary-layer accuracy tes
 The live coupled-separation model does not calculate the electrical discharge or radial fluid momentum.
 Its thermal controls do not calculate ionization or separate electron and ion temperatures.
 
-[Implementation and assumptions](../src/fuel-operation.ts) · [Next: 04 · a useful process](UNDERSTANDING-MASS-SPINNER-04.md)
+[Implementation and assumptions](../src/apps/marathon/centrifuge/fuel-operation.ts) · [Next: 04 · a useful process](UNDERSTANDING-MASS-SPINNER-04.md)
 
 
 Some historical study records named in this chapter are no longer distributed with this project. The linked primary sources and current implementation remain available.

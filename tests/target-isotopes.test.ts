@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {advanceTargetIsotope} from '../src/target-isotopes.js';
+import {advanceTargetIsotope} from '../src/apps/marathon/beam/target-isotopes.js';
 
 test('small reaction transfers retain populations and site conservation over many steps',()=>{
  let t={values:[1,.7],roundoff:[0,0]},v={values:[0,0],roundoff:[0,0]};

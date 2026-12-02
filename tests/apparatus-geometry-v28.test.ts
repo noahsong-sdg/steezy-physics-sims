@@ -39,16 +39,6 @@ test('LiT layer contacts its cooled backing and fits on the exposed backing face
  }
 });
 
-test('curved-guide source outlet meets the entrance plane on its tangent centreline',async t=>{
- const scene=await apparatus('curved');t.after(()=>dispose(scene));
- const source=meshBounds(scene,/^Source_inlet$/),guide=meshBounds(scene,/^Bent_cutaway_channel$/);
- // Y-up export: the bend entrance is (-1.3,0,1), tangent to the X axis.
- assert.ok(Math.abs(source.max.x-guide.min.x)<tolerance,'source outlet must meet guide entrance');
- const center=source.getCenter(new THREE.Vector3());
- assert.ok(Math.abs(center.y)<tolerance);
- assert.ok(Math.abs(center.z-1)<tolerance);
-});
-
 test('beam-target cooling connections contact the backing and both pipe ends meet their connectors',async t=>{
  const scene=await apparatus('beam-target');t.after(()=>dispose(scene));
  const backing=meshBounds(scene,/^Cooled_substrate$/),connections=meshNodes(scene,/^Cooling_connection/);

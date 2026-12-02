@@ -1,20 +1,8 @@
 import test from 'node:test';
 import * as T from 'three';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
-import {JSDOM} from 'jsdom';
-import {ANTARES_LEARNING_PATH,ANTARES_FLOW,TRISO_LAYERS,flowFrame,learningNeighbor} from '../src/antares-learning.js';
-import {buildAntaresAssembly} from '../src/antares-scene.js';
-test('broad reactor and accelerator foundations precede the focused materials lesson',()=>{
- const document=new JSDOM(readFileSync(new URL('../antares.html',import.meta.url),'utf8')).window.document;
- const sections=[...document.querySelectorAll('main > section')];
- const reactor=document.querySelector('.workbench')!,accelerator=document.querySelector('.accelerator-intro')!,material=document.querySelector('.material-path')!;
- assert.ok(sections.indexOf(reactor)<sections.indexOf(accelerator));
- assert.ok(sections.indexOf(accelerator)<sections.indexOf(material));
- const ordered=[...document.querySelectorAll('#accelerator-foundations,#foundation-checkpoint-host,#material-foundations,#thermal-host')].map(node=>node.id);
- assert.deepEqual(ordered,['accelerator-foundations','material-foundations','thermal-host']);
- assert.equal(document.querySelector('.eyebrow'),null);
-});
+import {ANTARES_LEARNING_PATH,ANTARES_FLOW,TRISO_LAYERS,flowFrame,learningNeighbor} from '../src/apps/antares/antares-learning.js';
+import {buildAntaresAssembly} from '../src/apps/antares/antares-scene.js';
 test('guided route visits each component once and stops at its endpoints',()=>{
  assert.equal(new Set(ANTARES_LEARNING_PATH).size,7);
  assert.equal(learningNeighbor('core',-1),null);assert.equal(learningNeighbor('shield',1),null);

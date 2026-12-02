@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {DEFAULT_DOUBLEWELL,simulateDoublewell} from '../src/doublewell-dynamics.js';
+import {DEFAULT_DOUBLEWELL,simulateDoublewell} from '../src/apps/marathon/reference/doublewell-dynamics.js';
 import {seedInterval,equivalence,executeSeed,observeDoublewell,summarizeConvergence,validateConvergencePlan,
- type ConvergencePlan,type SeedRun} from '../src/convergence.js';
+ type ConvergencePlan,type SeedRun} from '../src/apps/marathon/reference/convergence.js';
 
 const plan:ConvergencePlan={id:'test',description:'Declared before observing output',
  seeds:[11,22,33,44],levels:[{id:'coarse',config:DEFAULT_DOUBLEWELL},

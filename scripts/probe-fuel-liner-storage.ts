@@ -3,8 +3,8 @@
  * matched experiment or a new convergence qualification. */
 import {mkdirSync,readFileSync,readdirSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {createFuelSpatialStepper,type FuelSpatialState,type FuelSpatialSetup} from '../src/fuel-spatial-operation.js';
-import {createFuelLiner,initialFuelLinerEnergy} from '../src/fuel-thermal.js';
+import {createFuelSpatialStepper,type FuelSpatialState,type FuelSpatialSetup} from '../src/apps/marathon/centrifuge/fuel-spatial-operation.js';
+import {createFuelLiner,initialFuelLinerEnergy} from '../src/apps/marathon/centrifuge/fuel-thermal.js';
 const output=process.argv[2];mkdirSync(output);
 const K=1.380649e-23,N=1e19,R=.01,L=.1,M=39.948*1.66053906892e-27,ne=4,nz=3;
 const sum=(v:number[])=>v.reduce((a,b)=>a+b,0),cases=[];

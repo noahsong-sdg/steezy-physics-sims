@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {DEFAULT_CONFIG,simulate,type SpeciesResult} from '../src/physics.js';
-import {recoveryInterval,arrivalCurves,collectionSummary,summarizeEnsemble,independentSeeds} from '../src/ensemble.js';
+import {DEFAULT_CONFIG,simulate,type SpeciesResult} from '../src/apps/marathon/reference/physics.js';
+import {recoveryInterval,arrivalCurves,collectionSummary,summarizeEnsemble,independentSeeds} from '../src/apps/marathon/reference/ensemble.js';
 const close=(a:number,b:number,tol=1e-12)=>assert.ok(Math.abs(a-b)<tol,`${a} != ${b}`);
 function fixture(seed=42) {
  const config={...DEFAULT_CONFIG,seed,particlesPerSpecies:4,duration:1e-5};

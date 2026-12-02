@@ -47,3 +47,8 @@ const report={kind:'lossless-accessor-mesh-dedup',source,sourceBytes,bytes:bytes
  scope:'NodeIO warm filesystem parsing; not browser cold-load latency, GPU memory or frame performance. Build copies this qualified asset into release/models. No quantization or decoder extension.'};
 await writeFile('output/gltf-trial/report.json',JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify(report));
+
+const sourceFiles=Object.fromEntries(await Promise.all([
+ source,'blender/build_fuel_assembly.py','blender/render.py','scripts/qualify-gltf.ts',
+].map(async file=>[file,createHash('sha256').update(await readFile(file)).digest('hex')])));
+await writeFile('docs/assembly-qualification.json',JSON.stringify({kind:'retained-assembly-source-binding',sourceFiles},null,2)+'\n');

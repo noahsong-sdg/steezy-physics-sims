@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {DEFAULT_SPATIAL_EXPERIMENT,simulateFuelSpatialExperiment,validateFuelSpatialExperiment} from '../src/fuel-spatial-experiment.js';
-import {advanceFuelSpatialOperation,createFuelSpatialStepper,type FuelSpatialSetup,type FuelSpatialState} from '../src/fuel-spatial-operation.js';
-import {createFuelLiner,initialFuelLinerEnergy} from '../src/fuel-thermal.js';
+import {DEFAULT_SPATIAL_EXPERIMENT,simulateFuelSpatialExperiment,validateFuelSpatialExperiment} from '../src/apps/marathon/centrifuge/fuel-spatial-experiment.js';
+import {advanceFuelSpatialOperation,createFuelSpatialStepper,type FuelSpatialSetup,type FuelSpatialState} from '../src/apps/marathon/centrifuge/fuel-spatial-operation.js';
+import {createFuelLiner,initialFuelLinerEnergy} from '../src/apps/marathon/centrifuge/fuel-thermal.js';
 const sum=(v:readonly number[])=>v.reduce((a,b)=>a+b,0);
 const close=(a:number,b:number,relative=1e-10)=>assert.ok(Math.abs(a-b)<=relative*Math.max(Math.abs(a),Math.abs(b),Number.MIN_VALUE),`${a} != ${b}`);
 

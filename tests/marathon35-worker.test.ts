@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Worker as NodeWorker} from 'node:worker_threads';
-import {requestSimulation} from '../src/worker-client.ts';
-import {simulateCoupledTarget,DEFAULT_COUPLED_TARGET} from '../src/coupled-target.ts';
-import {DEFAULT_FUSION_BEAM} from '../src/fusion-reactor.ts';
+import {requestSimulation} from '../src/apps/marathon/worker/worker-client.ts';
+import {simulateCoupledTarget,DEFAULT_COUPLED_TARGET} from '../src/apps/marathon/beam/coupled-target.ts';
+import {DEFAULT_FUSION_BEAM} from '../src/apps/marathon/beam/fusion-reactor.ts';
 
 const beam={...DEFAULT_FUSION_BEAM,stoppingModel:'geant4-bragg' as const,materialColumnM2:1e21,targetColumnM2:7e20,exposureS:.01};
 const config={...DEFAULT_COUPLED_TARGET,depthCells:4,backingCells:4,cooldownS:0};

@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {thermalCase,thermalRange,THERMAL_TARGETS} from '../src/antares-thermal.js';
+import {thermalCase,thermalRange,THERMAL_TARGETS} from '../src/apps/antares/antares-thermal.js';
 import {JSDOM} from 'jsdom';
-import {mountThermalLesson} from '../src/antares-thermal-ui.js';
+import {mountThermalLesson} from '../src/apps/antares/antares-thermal-ui.js';
 const close=(a:number,b:number)=>assert.ok(Math.abs(a-b)<1e-8,`${a} differs from ${b}`);
 test('slab calculation recovers independent numeric values and temperature limit',()=>{
  const r=thermalCase(50,800);

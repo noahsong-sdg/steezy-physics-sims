@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge,rotorResponse} from '../src/fuel-centrifuge.js';
-import {simulateFuelOperation} from '../src/fuel-operation.js';
+import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge,rotorResponse} from '../src/apps/marathon/centrifuge/fuel-centrifuge.js';
+import {simulateFuelOperation} from '../src/apps/marathon/centrifuge/fuel-operation.js';
 
 const operation={schemaVersion:1 as const,events:[]};
 
@@ -68,7 +68,7 @@ test('actual worker does not veto safe pulse/coast history using an unphysical c
  // Worker globals inherit the standard constructors used by the module loader.
  Object.setPrototypeOf(surface,globalThis);
  (globalThis as unknown as {self:typeof surface}).self=surface;
- await import('../src/worker.js');
+ await import('../src/apps/marathon/worker/worker.js');
  const config={...DEFAULT_FUEL_CENTRIFUGE,radiusM:.05,lengthM:.2,pressurePa:1,gasK:2000,
   ionFraction:.48,collisionHz:1e6,dragHz:.01,magneticT:.5,currentA:.01,durationS:60};
  surface.onmessage!({data:{id:5201,kind:'fuel-centrifuge',schemaVersion:1,config,includeTransport:true,

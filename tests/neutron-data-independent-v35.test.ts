@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {neutronHydrogenReference,type HydrogenReferenceData} from '../src/neutron-data.js';
+import {neutronHydrogenReference,type HydrogenReferenceData} from '../src/apps/marathon/beam/neutron-data.js';
 
 const read=(path:string)=>JSON.parse(readFileSync(new URL(path,import.meta.url),'utf8'));
 const independent=read('../scientific/marathon-v35/neutron-independent/independent-first.json');

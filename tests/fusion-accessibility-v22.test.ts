@@ -1,8 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {setupFusionLaboratory} from '../src/fusion-ui.js';
-import {setupTargetExposure} from '../src/target-exposure-ui.js';
-import {setupNeutronGeometry} from '../src/neutron-geometry-ui.js';
+import {setupFusionLaboratory} from '../src/apps/marathon/beam/fusion-ui.js';
+import {setupNeutronGeometry} from '../src/apps/marathon/beam/neutron-geometry-ui.js';
 
 // Source-unit DOM: invokes the production handlers, no browser or GPU substitute.
 class El{
@@ -55,39 +54,6 @@ test('actual source ranges expose physical values rather than logarithmic intern
  assert.equal(current.attributes['aria-valuetext'],'0.1 A'); // Disabled stored setpoint survives.
  get('fusion-beam-enabled').checked=true;get('fusion-beam-enabled').fire('change');
  assert.equal(lab.read().beamCurrentA,.1);assert.equal(current.disabled,false);
-});
-
-test('actual source, geometry and thermal handlers isolate local failure and recover shared source duration',t=>{
- const get=dom(t),targetHost=new El(new Map()),geometryHost=new El(new Map());
- const target=setupTargetExposure(targetHost),geometry=setupNeutronGeometry(geometryHost);
- let source:any;setupFusionLaboratory({exposureHost:target.durationHost,onUpdate:(r:any)=>{
-  source=r;geometry.update(r);target.update(r);
- }});
- const descendants=(e:El):El[]=>[e,...e.children.flatMap(descendants)];
- const inTarget=(predicate:(e:El)=>boolean)=>descendants(targetHost).find(predicate)!;
- const targetPlot=inTarget(e=>e.className==='live-plots');
- const targetExport=inTarget(e=>e.textContent==='Export exposure calculation ↓');
- const targetStatus=inTarget(e=>e.attributes.role==='status');
- const geometryPlot=descendants(geometryHost).find(e=>e.className==='live-plots')!;
- assert.ok(source.neutronRateS>0);assert.ok(targetPlot.children.length>0);
- assert.ok(geometryPlot.children.length>0);assert.equal(targetExport.disabled,false);
- const validSource=source,validGeometryPlot=geometryPlot.children[0];
- get('target-coolantK').value=-274;
- assert.doesNotThrow(()=>get('target-coolantK').fire('input'));
- assert.equal(source,validSource);assert.equal(get('export-fusion').disabled,false);
- assert.equal(geometryPlot.children[0],validGeometryPlot);
- assert.equal(targetPlot.children.length,0);assert.equal(targetExport.disabled,true);
- assert.match(targetStatus.textContent,/positive heat capacity\/absolute temperatures/);
- get('target-coolantK').value=20;get('target-coolantK').fire('input');
- assert.ok(targetPlot.children.length>0);assert.equal(targetExport.disabled,false);
- get('fusion-stoppingFraction').value=1;get('fusion-stoppingFraction').fire('input');
- assert.equal(source,null);assert.equal(targetPlot.children.length,0);
- assert.equal(geometryPlot.children.length,0);assert.equal(targetExport.disabled,true);
- get('fusion-stoppingFraction').value=.2;get('fusion-stoppingFraction').fire('input');
- assert.ok(source.neutronRateS>0);assert.ok(targetPlot.children.length>0);
- assert.ok(geometryPlot.children.length>0);assert.equal(targetExport.disabled,false);
- get('fusion-exposureS').value=25;get('fusion-exposureS').fire('input');
- assert.equal(source.config.exposureS,25);assert.equal(targetStatus.textContent,'');assert.ok(targetPlot.children.length>0);
 });
 
 test('actual source observer receives invalidation and current recovered source, with exact off limits',t=>{

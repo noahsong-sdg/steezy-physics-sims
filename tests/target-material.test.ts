@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {atomicStoppingCrossSection,litStoppingCrossSection} from '../src/deuteron-stopping.ts';
-import {stoppingForComposition,normalizeImplantationWeights,binImplantationDepths} from '../src/target-material.ts';
+import {atomicStoppingCrossSection,litStoppingCrossSection} from '../src/apps/marathon/beam/deuteron-stopping.ts';
+import {stoppingForComposition,normalizeImplantationWeights,binImplantationDepths} from '../src/apps/marathon/beam/target-material.ts';
 
 const close=(a:number,b:number,tolerance=2e-15)=>assert.ok(Math.abs(a-b)<=tolerance*Math.max(Math.abs(a),Math.abs(b),1e-30),`${a} vs ${b}`);
 

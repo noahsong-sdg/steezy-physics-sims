@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {Ajv} from 'ajv';
 import schema from '../schemas/scenario-v2-v3.schema.json' with {type:'json'};
 import fixtures from '../schemas/scenario-fixtures.json' with {type:'json'};
-import {validateScenario} from '../src/scenario-state.ts';
+import {validateScenario} from '../src/apps/marathon/state/scenario-state.ts';
 
 test('shared schema preserves old setup links and rejects malformed current history',()=>{
  const validate=new Ajv({strict:true,strictNumbers:true}).compile(schema);

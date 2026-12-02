@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {evaluateNeutronResponse,type NeutronResponsePacket} from '../src/neutron-response.ts';
+import {evaluateNeutronResponse,type NeutronResponsePacket} from '../src/apps/marathon/beam/neutron-response.ts';
 // Artificial linear fixture tests interpolation/validation only; never a transport reference.
 const fixture=():NeutronResponsePacket=>({schemaVersion:1,family:'h1-cylinder-ce-v38-r1',qualified:true,openmcVersion:'0.16.0',
  historiesPerCase:1000000,batches:100,photonTransport:false,processing:{code:'NJOY2016',version:'2016.78',relativeTolerance:.001},

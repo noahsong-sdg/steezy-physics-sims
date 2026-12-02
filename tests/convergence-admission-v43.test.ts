@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {DEFAULT_DOUBLEWELL} from '../src/doublewell-dynamics.js';
-import {summarizeConvergence,type ConvergencePlan,type SeedRun} from '../src/convergence.js';
+import {DEFAULT_DOUBLEWELL} from '../src/apps/marathon/reference/doublewell-dynamics.js';
+import {summarizeConvergence,type ConvergencePlan,type SeedRun} from '../src/apps/marathon/reference/convergence.js';
 
 const plan:ConvergencePlan={id:'diagnostic-admission',description:'Synthetic diagnostic boundary; no transport qualification',
  seeds:[11,22],levels:[{id:'tiny',config:DEFAULT_DOUBLEWELL}],comparisons:[],

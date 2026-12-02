@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {AMU,E_CHARGE,type Particle} from '../src/physics.js';
-import {advanceDoublewell,canonicalMomentum,doublewellEnergy,quarticFields,quarticPotential,validateDoublewellOrbitSettings,type DoublewellModel} from '../src/doublewell-orbits.js';
+import {AMU,E_CHARGE,type Particle} from '../src/apps/marathon/reference/physics.js';
+import {advanceDoublewell,canonicalMomentum,doublewellEnergy,quarticFields,quarticPotential,validateDoublewellOrbitSettings,type DoublewellModel} from '../src/apps/marathon/reference/doublewell-orbits.js';
 
 const model:DoublewellModel={radius:.48,length:10,magneticT:.02,voltage:30,quadraticShape:1.4};
 const ion={massU:40,chargeState:1};

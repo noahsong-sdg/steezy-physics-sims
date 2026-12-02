@@ -5,11 +5,11 @@ import {existsSync,mkdtempSync,readFileSync,rmSync} from 'node:fs';
 import {homedir,tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {AMU,E_CHARGE,gaussian,type Particle,type Vec} from '../../src/physics.js';
-import {collideCoulombCell,sampleNanbuCosine} from '../../src/coulomb.js';
-import {axisymmetricCollisionCells,collideAxisymmetricCell} from '../../src/axisymmetric-collisions.js';
-import {canonicalMomentum,doublewellEnergy,quarticPotential} from '../../src/doublewell-orbits.js';
-import {DEFAULT_DOUBLEWELL,simulateDoublewell,type DoublewellConfig} from '../../src/doublewell-dynamics.js';
+import {AMU,E_CHARGE,gaussian,type Particle,type Vec} from '../../src/apps/marathon/reference/physics.js';
+import {collideCoulombCell,sampleNanbuCosine} from '../../src/apps/marathon/reference/coulomb.js';
+import {axisymmetricCollisionCells,collideAxisymmetricCell} from '../../src/apps/marathon/reference/axisymmetric-collisions.js';
+import {canonicalMomentum,doublewellEnergy,quarticPotential} from '../../src/apps/marathon/reference/doublewell-orbits.js';
+import {DEFAULT_DOUBLEWELL,simulateDoublewell,type DoublewellConfig} from '../../src/apps/marathon/reference/doublewell-dynamics.js';
 
 interface AxisymNanbuExports extends WebAssembly.Exports {
  memory:WebAssembly.Memory;

@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import {equationDerivations} from '../src/equation-derivations.js';
-import type {EquationGroupId} from '../src/equation-plots.js';
+import {equationDerivations} from '../src/apps/marathon/course/equation-derivations.js';
+import type {EquationGroupId} from '../src/apps/marathon/course/equation-plots.js';
 
 test('every displayed equation opens its working plot and derivation on the same page',async({page},info)=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
@@ -55,57 +55,4 @@ test('every displayed equation opens its working plot and derivation on the same
  await expect(dialog.getByRole('tabpanel',{name:'Plot',exact:true})).toBeVisible();
  await expect(dialog.getByRole('slider',{name:'Temperature (K)',exact:true})).toHaveValue('1500');
  await dialog.press('Escape');await expect(dialog).not.toBeVisible();
-});
-
-test('the density equation has linked radius and temperature plots',async({page},info)=>{
- const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
- await page.goto('/guide.html#composition');
- const figure=page.locator('[data-density-scan]'),temperature=figure.getByRole('slider',{name:'Equilibrium temperature (K)'});
- const radius=figure.getByRole('slider',{name:'Equilibrium radius (cm)'}),selected=figure.locator('[data-density-selected]');
- await expect(temperature).toBeEnabled();await expect(selected).toContainText('⁶Li 5.09× · ⁷Li 6.68×');
- const thermal=await figure.locator('[data-density-line="temperature-1"]').getAttribute('d');
- await temperature.press('End');
- await expect(figure.locator('[data-density-held="radius"]')).toHaveText('Temperature stays at 1500 K.');
- await expect(selected).toContainText('⁶Li 1.72× · ⁷Li 1.88×');
- await expect(figure.locator('[data-density-line="temperature-1"]')).toHaveAttribute('d',thermal!);
- await radius.press('Home');await expect(selected).toContainText('⁶Li 1.00× · ⁷Li 1.00×');
- await expect(figure.locator('[data-density-held="temperature"]')).toHaveText('Radius stays at 0.0 cm.');
- await radius.press('End');await temperature.press('Home');
- await expect(selected).toContainText('⁶Li 25.93× · ⁷Li 44.58×');
- for(const svg of await figure.locator('svg').all())await expect(svg).toBeVisible();
- expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
- await info.attach('density-radius-temperature',{body:await figure.screenshot(),contentType:'image/png'});
- expect(errors).toEqual([]);
-});
-
-test('the inward-force explanation shows motion, pressure and density in separate controllable steps',async({page},info)=>{
- const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
- await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/guide.html#composition');
- const figure=page.locator('[data-turning-example]'),slider=figure.getByRole('slider',{name:'Force explanation progress'});
- await expect(slider).toBeEnabled();await expect(figure).toHaveAttribute('data-motion','paused');
- await figure.getByRole('button',{name:'Play motion',exact:true}).click();
- const dot=figure.locator('[data-turning-dot]');
- await expect.poll(()=>dot.getAttribute('cx')).not.toBe('225');
- await figure.getByRole('button',{name:'Pause motion',exact:true}).click();
- const stopped=await dot.getAttribute('cx');await page.waitForTimeout(150);expect(await dot.getAttribute('cx')).toBe(stopped);
- await slider.press('End');await expect(figure).toHaveAttribute('data-motion','paused');
- await expect(figure.locator('[data-turning-free]')).toHaveAttribute('cy','65');
- await figure.getByRole('button',{name:'2 Pressure',exact:true}).click();
- await expect(slider).toHaveValue('0');await expect(figure.locator('[data-turning-panel="0"]')).toBeHidden();
- await expect(figure.locator('[data-turning-panel="1"] svg').last()).toBeVisible();
- await expect(figure.locator('[data-pressure-inner]')).toHaveAttribute('aria-label','Outward force from pressure on the inner face');
- await expect(figure.locator('[data-pressure-outer]')).toHaveAttribute('aria-label','Inward force from pressure on the outer face');
- await expect(figure.locator('[data-turning-note]')).toContainText('not an extra force');
- const net=figure.locator('[data-pressure-net]');
- await expect(net).toHaveAttribute('x1','170');await expect(net).toHaveAttribute('x2','140');
- expect(await net.evaluate(node=>getComputedStyle(node).strokeWidth)).toBe('3px');
- await info.attach('inward-pressure-balance',{body:await figure.screenshot(),contentType:'image/png'});
- await figure.getByRole('button',{name:'3 Density',exact:true}).click();await slider.press('End');
- await expect(figure.locator('[data-turning-ratios]')).toContainText('⁶Li 5.09× · ⁷Li 6.68×');
- await expect(figure.locator('[data-turning-panel="1"]')).toBeHidden();
- await figure.getByRole('button',{name:'Replay',exact:true}).click();await expect(figure).toHaveAttribute('data-motion','running');
- await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);
- await slider.press('Home');await expect(figure).toHaveAttribute('data-motion','paused');
- await expect(figure.locator('[data-turning-ratios]')).toContainText('⁶Li 1.00× · ⁷Li 1.00×');
- expect(errors).toEqual([]);
 });

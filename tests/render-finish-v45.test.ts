@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import {buildEngineeringGeometry,machinedMetal} from '../src/engineering-geometry.js';
+import {buildEngineeringGeometry,machinedMetal} from '../src/apps/marathon/view/engineering-geometry.js';
 
 test('machined optics use UV-compatible physical metal and deterministic non-color roughness',()=>{
  const a=machinedMetal(0x8b969b),b=machinedMetal(0x8b969b);

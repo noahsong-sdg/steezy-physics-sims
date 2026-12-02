@@ -1,0 +1,225 @@
+/* Atom Planetarium — Unified Navigation Bar & Scope Drawer */
+.ap-shell-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  height: var(--ap-shell-height, 54px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 0 clamp(18px, 3vw, 40px);
+  background: rgba(10, 11, 13, 0.94);
+  border-bottom: 1px solid var(--ap-line, #23262c);
+  font-family: var(--ap-sans, 'Commissioner', sans-serif);
+  color: var(--ap-ink, #ecece7);
+}
+
+.ap-shell-brand {
+  font-family: var(--ap-serif, 'Literata', Georgia, serif);
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--ap-ink, #ecece7);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.ap-shell-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 28px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.ap-shell-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.ap-shell-nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: var(--ap-shell-height, 54px);
+  font-size: 13.5px;
+  font-weight: 450;
+  color: var(--ap-muted, #9da2ab);
+  text-decoration: none;
+  white-space: nowrap;
+  border-bottom: 1.5px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.ap-shell-nav a:hover {
+  color: var(--ap-ink, #ecece7);
+}
+
+.ap-shell-nav a[aria-current="page"] {
+  color: var(--ap-ink, #ecece7);
+  border-bottom-color: var(--ap-accent, #d99352);
+}
+
+.ap-shell-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  white-space: nowrap;
+}
+
+.ap-shell-link {
+  font-size: 13px;
+  color: var(--ap-muted, #9da2ab);
+  text-decoration: none;
+  background: none;
+  border: 0;
+  padding: 6px 0;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.ap-shell-link:hover {
+  color: var(--ap-ink, #ecece7);
+}
+
+.ap-shell-scope-trigger {
+  font-family: var(--ap-sans, 'Commissioner', sans-serif);
+  font-size: 13px;
+  color: var(--ap-ink, #ecece7);
+  background: transparent;
+  border: 1px solid var(--ap-line-strong, #343842);
+  border-radius: var(--ap-radius, 2px);
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.ap-shell-scope-trigger:hover {
+  border-color: var(--ap-accent, #d99352);
+  color: var(--ap-accent, #d99352);
+}
+
+/* Unified Scope & Trust Slide-Out Drawer ("One Room for Scope") */
+.ap-scope-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  margin: 0 0 0 auto;
+  width: min(516px, 100vw);
+  height: 100dvh;
+  max-height: 100dvh;
+  max-width: 100vw;
+  padding: 0;
+  border: 0;
+  background: var(--ap-surface);
+}
+
+.ap-scope-backdrop::backdrop { background: rgba(4, 5, 7, 0.68); }
+
+.ap-scope-drawer {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  background: var(--ap-surface, #121316);
+  color: var(--ap-ink, #ecece7);
+  border-left: 1px solid var(--ap-line, #23262c);
+  padding: 28px 28px 48px;
+  font-family: var(--ap-sans, 'Commissioner', sans-serif);
+}
+
+.ap-scope-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--ap-line, #23262c);
+  margin-bottom: 18px;
+}
+
+.ap-scope-head h2 {
+  font-family: var(--ap-serif, 'Literata', Georgia, serif);
+  font-size: 22px;
+  font-weight: 500;
+  margin: 0;
+  color: var(--ap-ink, #ecece7);
+}
+
+.ap-scope-close {
+  background: none;
+  border: 1px solid var(--ap-line-strong, #343842);
+  border-radius: var(--ap-radius, 2px);
+  color: var(--ap-muted, #9da2ab);
+  font-size: 12.5px;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+.ap-scope-close:hover {
+  color: var(--ap-ink, #ecece7);
+  border-color: var(--ap-accent, #d99352);
+}
+
+.ap-scope-intro {
+  font-family: var(--ap-serif, 'Literata', Georgia, serif);
+  font-style: italic;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ap-muted, #9da2ab);
+  margin: 0 0 20px;
+}
+
+.ap-scope-tier {
+  padding: 15px 0;
+  border-top: 1px solid var(--ap-line, #23262c);
+}
+
+.ap-scope-tier h3 {
+  font-family: var(--ap-sans, 'Commissioner', sans-serif);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ap-accent, #d99352);
+  margin: 0 0 7px;
+  letter-spacing: 0.01em;
+}
+
+.ap-scope-tier p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ap-ink, #ecece7);
+  margin: 0;
+  opacity: 0.9;
+}
+
+.ap-scope-footer {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--ap-line, #23262c);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 13px;
+}
+
+.ap-scope-footer a {
+  color: var(--ap-accent, #d99352);
+  text-decoration: none;
+}
+
+.ap-scope-footer a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 780px) {
+  .ap-shell-header {
+    padding: 0 14px;
+    gap: 12px;
+  }
+  .ap-shell-nav {
+    gap: 14px;
+  }
+  .ap-shell-brand {
+    font-size: 15.5px;
+  }
+}

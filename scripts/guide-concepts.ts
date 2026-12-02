@@ -1,9 +1,9 @@
-import {viewsDiagram} from '../src/guide-views.js';
+import {viewsDiagram} from '../src/apps/marathon/course/guide-views.js';
 import {viewExampleData} from './guide-view-data.js';
-import {sampleDiagram} from '../src/guide-sample.js';
-import {forceDiagram} from '../src/guide-force.js';
-import {densityScanDiagram} from '../src/guide-density.js';
-import {plantCycleDiagram,tritiumExtractionDiagram} from '../src/guide-plant.js';
+import {sampleDiagram} from '../src/apps/marathon/course/guide-sample.js';
+import {forceDiagram} from '../src/apps/marathon/course/guide-force.js';
+import {densityScanDiagram} from '../src/apps/marathon/course/guide-density.js';
+import {plantCycleDiagram,tritiumExtractionDiagram} from '../src/apps/marathon/course/guide-plant.js';
 type State={label:string;reading:string;body:string};
 type Concept={title:string;description:string;caption:string;states:State[]};
 const text=(x:number,y:number,value:string)=>`<text x="${x}" y="${y}" text-anchor="middle">${value}</text>`;

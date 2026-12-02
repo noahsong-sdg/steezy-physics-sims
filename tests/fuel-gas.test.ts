@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {advanceFuelGasMass,fuelGasFaceTemperature,fuelGasState} from '../src/fuel-gas.js';
-import {advanceFuelRadialMass} from '../src/fuel-transport.js';
+import {advanceFuelGasMass,fuelGasFaceTemperature,fuelGasState} from '../src/apps/marathon/centrifuge/fuel-gas.js';
+import {advanceFuelRadialMass} from '../src/apps/marathon/centrifuge/fuel-transport.js';
 const K=1.380649e-23,M=7*1.66053906892e-27;
 const sum=(a:number[])=>a.reduce((s,x)=>s+x,0);
 const close=(a:number,b:number,tolerance=2e-12)=>assert.ok(Math.abs(a-b)<=tolerance,`${a} versus ${b}`);

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {LAURELIN_DEFAULTS,ddReactivity,simulateLaurelin} from '../src/laurelin-physics.js';
+import {LAURELIN_DEFAULTS,ddReactivity,simulateLaurelin} from '../src/apps/marathon/reference/laurelin-physics.js';
 const close=(actual:number,expected:number,relative=1e-11)=>assert.ok(Math.abs(actual-expected)<=relative*Math.max(Math.abs(expected),1e-30),`${actual} != ${expected}`);
 
 test('D–D fit stays in its declared thermal window; branches differ and SI scale is correct',()=>{

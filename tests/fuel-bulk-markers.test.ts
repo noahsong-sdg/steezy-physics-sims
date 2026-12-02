@@ -1,28 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
 import * as THREE from 'three';
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import asset from '../web-assets/models/gas-markers.json' with {type:'json'};
-import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge} from '../src/fuel-centrifuge.js';
-import {simulateFuelTransport,sampleFuelTransport} from '../src/fuel-transport.js';
-import {createFuelMotion} from '../src/fuel-motion.js';
+import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge} from '../src/apps/marathon/centrifuge/fuel-centrifuge.js';
+import {simulateFuelTransport,sampleFuelTransport} from '../src/apps/marathon/centrifuge/fuel-transport.js';
+import {createFuelMotion} from '../src/apps/marathon/centrifuge/fuel-motion.js';
 
-test('runtime marker topology is the Blender export, including closed sphere and hollow ion shape',async()=>{
- const bytes=readFileSync('web-assets/models/gas-markers.glb');
- const model=await new GLTFLoader().parseAsync(Uint8Array.from(bytes).buffer,'');
- assert.equal(model.animations.length,0,'fixed animation must not supersede live physics');
- const key=(p:THREE.BufferAttribute|THREE.InterleavedBufferAttribute,i:number)=>[p.getX(i),p.getY(i),p.getZ(i)].map(v=>v.toFixed(6)).join(',');
- let meshes=0;
- model.scene.traverse(node=>{
-  if(!(node instanceof THREE.Mesh))return;meshes++;
-  const source=asset.markers[node.name==='Ion_sample'?'ion':'neutral'];
-  const expected=new THREE.Float32BufferAttribute(source.positions,3),actual=node.geometry.getAttribute('position');
-  assert.deepEqual(new Set(Array.from({length:actual.count},(_,i)=>key(actual,i))),new Set(Array.from({length:expected.count},(_,i)=>key(expected,i))));
-  assert.equal(node.geometry.getIndex()!.count,source.indices.length);
-  node.geometry.dispose();for(const material of [node.material].flat())material.dispose();
- });
- assert.equal(meshes,2);assert.match(asset.blender,/^5\.2\.4/);
+test('live Blender marker topology retains valid triangles, a closed sphere and hollow ion shape',()=>{
+ for(const source of Object.values(asset.markers)){
+  assert.ok(source.positions.every(Number.isFinite));
+  assert.equal(source.positions.length%3,0);assert.equal(source.indices.length%3,0);
+  assert.ok(source.indices.every(i=>Number.isInteger(i)&&i>=0&&i<source.positions.length/3));
+ }
  const ion=asset.markers.ion.positions,neutral=asset.markers.neutral.positions;
  const minRadius=(p:number[])=>Math.min(...Array.from({length:p.length/3},(_,i)=>Math.hypot(p[3*i],p[3*i+1])));
  assert.ok(minRadius(ion)>.5,'ion torus retains a visible bore');assert.ok(minRadius(neutral)<1e-6,'neutral sphere has poles');

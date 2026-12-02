@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge} from '../src/fuel-centrifuge.js';
-import {simulateFuelTransport} from '../src/fuel-transport.js';
-import {sampleFuelField} from '../src/fuel-field.js';
-import {createFuelBurst} from '../src/fuel-burst.js';
-import {DEFAULT_FUEL_FAILURE,firstFuelFailure,fuelFailureLoad} from '../src/fuel-failure.js';
+import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge} from '../src/apps/marathon/centrifuge/fuel-centrifuge.js';
+import {simulateFuelTransport} from '../src/apps/marathon/centrifuge/fuel-transport.js';
+import {sampleFuelField} from '../src/apps/marathon/centrifuge/fuel-field.js';
+import {createFuelBurst} from '../src/apps/marathon/centrifuge/fuel-burst.js';
+import {DEFAULT_FUEL_FAILURE,firstFuelFailure,fuelFailureLoad} from '../src/apps/marathon/centrifuge/fuel-failure.js';
 
 const reference=simulateFuelCentrifuge({...DEFAULT_FUEL_CENTRIFUGE,durationS:.05});
 const result={...reference,transport:simulateFuelTransport(reference,{cells:32,steps:32})};

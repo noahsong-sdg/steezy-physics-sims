@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {solveFuelCurrent,type FuelCurrentInput} from '../src/fuel-current.js';
+import {solveFuelCurrent,type FuelCurrentInput} from '../src/apps/marathon/centrifuge/fuel-current.js';
 function annulus(omega=0):FuelCurrentInput{
  const nr=16,nz=4,n=nr*nz;
  return {radialEdgesM:Array.from({length:nr+1},(_,i)=>1+i/nr),axialEdgesM:[0,.25,.5,.75,1],

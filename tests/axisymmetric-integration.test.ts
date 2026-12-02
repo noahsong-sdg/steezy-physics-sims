@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {DEFAULT_DOUBLEWELL,simulateDoublewell} from '../src/doublewell-dynamics.js';
-import {executeSeed,validateConvergencePlan,type ConvergencePlan} from '../src/convergence.js';
+import {DEFAULT_DOUBLEWELL,simulateDoublewell} from '../src/apps/marathon/reference/doublewell-dynamics.js';
+import {executeSeed,validateConvergencePlan,type ConvergencePlan} from '../src/apps/marathon/reference/convergence.js';
 
 test('source-fitted rings remove initial support dilution without changing physical inventory or density input',()=>{
  const c={...DEFAULT_DOUBLEWELL,collisionMethod:'axisymmetric' as const,particlesPerSpecies:1024,duration:1e-12};

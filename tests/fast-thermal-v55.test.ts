@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {createFuelLiner,initialFuelLinerEnergy,advanceFuelThermal} from '../src/fuel-thermal.js';
+import {createFuelLiner,initialFuelLinerEnergy,advanceFuelThermal} from '../src/apps/marathon/centrifuge/fuel-thermal.js';
 
 const config={radiusM:.12,lengthM:.5,thicknessM:.012,cells:4};
 const edges=[.12,.120001,.1201,.131999,.132];

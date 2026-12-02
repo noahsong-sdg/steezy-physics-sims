@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge} from '../src/fuel-centrifuge.js';
-import {simulateFuelOperation} from '../src/fuel-operation.js';
+import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge} from '../src/apps/marathon/centrifuge/fuel-centrifuge.js';
+import {simulateFuelOperation} from '../src/apps/marathon/centrifuge/fuel-operation.js';
 
 const sum=(a:readonly number[])=>a.reduce((x,y)=>x+y,0);
 const relativeDensityEntropy=(p:readonly number[])=>sum(p.map(v=>v===0?0:v*Math.log(v*p.length)));

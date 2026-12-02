@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {JSDOM} from 'jsdom';
-import {ANTARES_COMPONENTS,lessonValue} from '../src/antares-lessons.js';
-import {plantAccount,PLANT_ACCOUNT_CASES,decisionCase,mountComponentDecision,mountPlantAccount} from '../src/antares-engineering-practice.js';
-import {mountProcessLesson} from '../src/antares-processes-ui.js';
+import {ANTARES_COMPONENTS,lessonValue} from '../src/apps/antares/antares-lessons.js';
+import {plantAccount,PLANT_ACCOUNT_CASES,decisionCase,mountComponentDecision,mountPlantAccount} from '../src/apps/antares/antares-engineering-practice.js';
+import {mountProcessLesson} from '../src/apps/antares/antares-processes-ui.js';
 
 test('the common energy account closes and counts compressor work only within the cycle',()=>{
  const a=plantAccount({heat:100,turbine:40,compressor:15,generatorEfficiency:.9,plantUse:5});

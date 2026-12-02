@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge} from '../src/fuel-centrifuge.js';
-import {createFuelMotion,type FuelMotionMode} from '../src/fuel-motion.js';
+import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge} from '../src/apps/marathon/centrifuge/fuel-centrifuge.js';
+import {createFuelMotion,type FuelMotionMode} from '../src/apps/marathon/centrifuge/fuel-motion.js';
 
 test('bulk samples fill azimuth and axial position without an artificial helical sheet',()=>{
  const result=simulateFuelCentrifuge({...DEFAULT_FUEL_CENTRIFUGE,lightFraction:.5}),motion=createFuelMotion(result);

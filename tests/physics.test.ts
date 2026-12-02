@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {step,fields,firstHit,cutoffMassU,simulate,validate,DEFAULT_CONFIG,E_CHARGE,AMU,type Particle,type Model} from '../src/physics.js';
+import {step,fields,firstHit,cutoffMassU,simulate,validate,DEFAULT_CONFIG,E_CHARGE,AMU,type Particle,type Model} from '../src/apps/marathon/reference/physics.js';
 const close=(actual:number,expected:number,tolerance:number)=>assert.ok(Math.abs(actual-expected)<tolerance,`${actual} != ${expected}`);
 
 test('field-free motion and constant electric acceleration',()=>{

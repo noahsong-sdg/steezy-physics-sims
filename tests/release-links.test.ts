@@ -7,14 +7,14 @@ import {pinReleaseLinks,releaseSourceBase} from '../scripts/release-links.mjs';
 const revision='8cab091a3458a050142049f9227238d18e51b53d';
 
 test('published help pins implementation and evidence links while retaining independent sources',t=>{
- const dom=new JSDOM(pinReleaseLinks(readFileSync('web-assets/how-it-works.html','utf8'),revision));t.after(()=>dom.window.close());
+ const dom=new JSDOM(pinReleaseLinks(readFileSync('scripts/how-it-works.html','utf8'),revision));t.after(()=>dom.window.close());
  const links=[...dom.window.document.querySelectorAll<HTMLAnchorElement>('.sources a')];
  const repo=links.filter(a=>a.hostname==='github.com');
  assert.equal(repo.length,3);
  for(const link of repo)assert.ok(link.href.startsWith(releaseSourceBase(revision)));
  assert.ok(links.some(a=>a.href==='https://www.grc.nasa.gov/www/wind/valid/tutorial/overview.html'));
  assert.ok(links.some(a=>a.href==='https://www.marathonfusion.com/fusion-energy/'));
- const pinned=`https://github.com/noahsong-sdg/mass-spinner/blob/${'a'.repeat(40)}/src/fuel-operation.ts`;
+ const pinned=`https://github.com/noahsong-sdg/mass-spinner/blob/${'a'.repeat(40)}/src/apps/marathon/centrifuge/fuel-operation.ts`;
  assert.equal(pinReleaseLinks(pinned,revision),pinned);
 });
 

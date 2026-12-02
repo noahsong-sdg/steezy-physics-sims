@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {DEFAULT_FUEL_CENTRIFUGE,radialCDF,simulateFuelCentrifuge} from '../src/fuel-centrifuge.js';
-import {advanceFuelRadialMass,fuelTransportCDF,fuelTransportCollection,sampleFuelTransport,simulateFuelTransport} from '../src/fuel-transport.js';
+import {DEFAULT_FUEL_CENTRIFUGE,radialCDF,simulateFuelCentrifuge} from '../src/apps/marathon/centrifuge/fuel-centrifuge.js';
+import {advanceFuelRadialMass,fuelTransportCDF,fuelTransportCollection,sampleFuelTransport,simulateFuelTransport} from '../src/apps/marathon/centrifuge/fuel-transport.js';
 
 const total=(a:readonly number[])=>a.reduce((x,y)=>x+y,0);
 const error=(a:readonly number[],b:readonly number[])=>a.reduce((s,x,i)=>s+Math.abs(x-b[i]),0);

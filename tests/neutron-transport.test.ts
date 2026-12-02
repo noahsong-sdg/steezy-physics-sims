@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {firstFlightRay,simulateFirstFlightNeutrons,type NeutronLayer} from '../src/neutron-transport.js';
+import {firstFlightRay,simulateFirstFlightNeutrons,type NeutronLayer} from '../src/apps/marathon/beam/neutron-transport.js';
 
 const close=(actual:number,expected:number,tolerance=1e-12)=>assert.ok(Math.abs(actual-expected)<=tolerance,`${actual} != ${expected}`);
 const layer=(changes:Partial<NeutronLayer>={}):NeutronLayer=>({name:'assumed reference',thicknessM:.1,totalMInv:10,absorptionMInv:4,...changes});

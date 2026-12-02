@@ -12,15 +12,15 @@ import {performance} from 'node:perf_hooks';
 import {cpus} from 'node:os';
 import {JSDOM} from 'jsdom';
 import * as THREE from 'three';
-import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge} from '../src/fuel-centrifuge.js';
-import {simulateFuelTransport,sampleFuelTransport,type FuelTransportCheckpoint} from '../src/fuel-transport.js';
-import {createFuelMotion,fuelMotionState} from '../src/fuel-motion.js';
-import {releaseSurfaceGroup} from '../src/surface-layer.js';
-import * as currentUI from '../src/fuel-centrifuge-ui.js';
-import * as currentGeometry from '../src/fuel-centrifuge-geometry.js';
-import type {FuelRenderResult} from '../src/fuel-field.js';
-import type {SetupFuelCentrifugeOptions} from '../src/fuel-centrifuge-ui.js';
-import type {CameraPose} from '../src/apparatus-viewer.js';
+import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge} from '../src/apps/marathon/centrifuge/fuel-centrifuge.js';
+import {simulateFuelTransport,sampleFuelTransport,type FuelTransportCheckpoint} from '../src/apps/marathon/centrifuge/fuel-transport.js';
+import {createFuelMotion,fuelMotionState} from '../src/apps/marathon/centrifuge/fuel-motion.js';
+import {releaseSurfaceGroup} from '../src/apps/marathon/view/surface-layer.js';
+import * as currentUI from '../src/apps/marathon/centrifuge/fuel-centrifuge-ui.js';
+import * as currentGeometry from '../src/apps/marathon/centrifuge/fuel-centrifuge-geometry.js';
+import type {FuelRenderResult} from '../src/apps/marathon/centrifuge/fuel-field.js';
+import type {SetupFuelCentrifugeOptions} from '../src/apps/marathon/centrifuge/fuel-centrifuge-ui.js';
+import type {CameraPose} from '../src/apps/marathon/view/apparatus-viewer.js';
 
 const arguments_=process.argv.slice(2),argument=(name:string)=>arguments_.find(value=>value.startsWith(`--${name}=`))?.slice(name.length+3)
  ??(arguments_.includes(`--${name}`)?arguments_[arguments_.indexOf(`--${name}`)+1]:undefined);

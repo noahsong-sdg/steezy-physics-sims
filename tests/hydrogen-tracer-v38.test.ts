@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {AMU,E_CHARGE} from '../src/physics.js';
-import {PROTON_MASS_U,hydrogenCaptureHazard} from '../src/hydrogen-charge-exchange.js';
-import {DEFAULT_HYDROGEN_TRACER as defaults,hydrogenHelix,neutralHydrogenExit,traceHydrogenFirstCapture,uninterruptedHydrogenExit,simulateHydrogenTracer,validateHydrogenTracer} from '../src/hydrogen-tracer.js';
+import {AMU,E_CHARGE} from '../src/apps/marathon/reference/physics.js';
+import {PROTON_MASS_U,hydrogenCaptureHazard} from '../src/apps/marathon/reference/hydrogen-charge-exchange.js';
+import {DEFAULT_HYDROGEN_TRACER as defaults,hydrogenHelix,neutralHydrogenExit,traceHydrogenFirstCapture,uninterruptedHydrogenExit,simulateHydrogenTracer,validateHydrogenTracer} from '../src/apps/marathon/reference/hydrogen-tracer.js';
 const close=(a:number,b:number,scale=Math.max(Math.abs(a),Math.abs(b),1e-100))=>assert.ok(Math.abs(a-b)<1e-11*scale,`${a} != ${b}`);
 test('zero B and zero density recover the straight ray and original injected-nucleus counts',()=>{
  const c={...defaults,magneticT:0,neutralDensityM3:0},t=traceHydrogenFirstCapture(c,.5,.6),v=t.initialVelocity;

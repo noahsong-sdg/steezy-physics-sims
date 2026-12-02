@@ -1,0 +1,21 @@
+{
+  "compiler": "TypeScript 6.0.3",
+  "files": {
+    "scripts/check-fuel-same-grid.ts": {
+      "2307": 1
+    },
+    "scripts/probe-fuel-gas-precision.ts": {
+      "7034": 1,
+      "7005": 1
+    },
+    "scripts/probe-fuel-radial-source.ts": {
+      "7034": 1,
+      "7005": 5,
+      "7006": 8
+    },
+    "scripts/run-convergence.ts": {
+      "7034": 1,
+      "7005": 1
+    }
+  }
+}

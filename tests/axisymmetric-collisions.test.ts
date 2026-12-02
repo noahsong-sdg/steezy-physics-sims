@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {axisymmetricCollisionCells,axisymmetricGrid,collideAxisymmetricCell,cylindricalVelocity} from '../src/axisymmetric-collisions.js';
-import {AMU,E_CHARGE,type Vec} from '../src/physics.js';
+import {axisymmetricCollisionCells,axisymmetricGrid,collideAxisymmetricCell,cylindricalVelocity} from '../src/apps/marathon/reference/axisymmetric-collisions.js';
+import {AMU,E_CHARGE,type Vec} from '../src/apps/marathon/reference/physics.js';
 
 const random=()=>{let i=0;const values=[.23,.71,.41,.61,.17,.83];return()=>values[i++%values.length];};
 const near=(a:number,b:number,scale=Math.max(Math.abs(a),Math.abs(b)))=>assert.ok(Math.abs(a-b)<=2e-12*scale,`${a} != ${b}`);

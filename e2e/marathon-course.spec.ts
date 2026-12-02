@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 test('existing tutorials contain practice, shared progress, evidence and review',async({page})=>{
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto('/learn.html');await expect(page.locator('a[href="/marathon-course.html"]')).toHaveCount(0);
- await page.getByRole('navigation',{name:'Marathon Centrifuge reading'}).getByRole('link',{name:'Start the tutorial',exact:true}).click();
+ await page.locator('li',{hasText:'Marathon Centrifuge'}).getByRole('link',{name:'Start the tutorial',exact:true}).click();
  await page.getByRole('link',{name:'Practice and evidence',exact:true}).click();
  const map=page.getByText('System map: inputs, outputs, and missing evidence',{exact:true});
  await map.click();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);await map.click();
@@ -25,6 +25,14 @@ test('existing tutorials contain practice, shared progress, evidence and review'
  const exported=JSON.parse(readFileSync((await download.path())!,'utf8'));
  expect(exported.lessonChecks[0].passed).toBe(true);expect(exported.notes.architecture).toContain('Breeding changes nuclei.');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);expect(errors).toEqual([]);
+});
+
+test('practice opens from the shared Docs header route',async({page})=>{
+ await page.goto('/?level=2');await expect(page).toHaveURL(/marathon(?:\.html)?/);
+ await page.getByRole('navigation',{name:'Primary'}).getByRole('link',{name:'Docs',exact:true}).click();
+ await page.locator('li',{hasText:'Marathon Centrifuge'}).getByRole('link',{name:'Start the tutorial',exact:true}).click();
+ await page.getByRole('link',{name:'Practice and evidence',exact:true}).click();
+ await expect(page.getByRole('heading',{name:'Practice and evidence',exact:true})).toBeVisible();
 });
 
 test('old course links reach the matching tutorial without losing saved answers',async({page})=>{

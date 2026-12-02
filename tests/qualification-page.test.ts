@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 import test from 'node:test';
 import {JSDOM} from 'jsdom';
-import {setupGuideReader} from '../src/guide-reader.js';
+import {setupGuideReader} from '../src/apps/marathon/course/guide-reader.js';
 import {qualificationPage} from '../scripts/qualification-page.mjs';
 const revision='8cab091a3458a050142049f9227238d18e51b53d';
 
@@ -16,7 +16,7 @@ test('published report is readable HTML with working evidence links and a local 
  assert.equal(doc.querySelectorAll('table tbody tr').length,5);
  for(const a of doc.querySelectorAll('main a'))assert.ok(a.getAttribute('href')!.startsWith(`https://github.com/noahsong-sdg/mass-spinner/blob/${revision}/`));
  assert.equal(doc.querySelectorAll('script').length,1);
- assert.equal(doc.querySelector('script')?.getAttribute('src'),'/guide-reader.js');
+ assert.equal(doc.querySelector('script')?.getAttribute('src'),'/src/apps/marathon/course/guide-reader.ts');
  assert.equal(doc.querySelector('script')?.textContent,'');
  assert.match(text,/experimental qualification stays false/i);
  assert.match(text,/Finite-current footprint continuation/);

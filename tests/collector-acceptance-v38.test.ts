@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {collectorAcceptance} from '../src/collector-acceptance.js';
+import {collectorAcceptance} from '../src/apps/marathon/reference/collector-acceptance.js';
 const species=()=>[40,84].map(massU=>({massU,chargeState:1,injected:5,end:2,wall:1,source:1,remaining:1,impacts:[
  {destination:'end' as const,position:[0,0,2] as [number,number,number],time:1,kineticEV:1},
  {destination:'end' as const,position:[.4,0,2] as [number,number,number],time:1,kineticEV:1},

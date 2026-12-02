@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {splitInterfaceHeat} from '../src/coupled-target.js';
-import {advanceTargetConduction} from '../src/target-conduction.js';
+import {splitInterfaceHeat} from '../src/apps/marathon/beam/coupled-target.js';
+import {advanceTargetConduction} from '../src/apps/marathon/beam/target-conduction.js';
 
 test('massless interface source uses opposing resistance fractions and preserves heat',()=>{
  const split=splitInterfaceHeat(3,7);

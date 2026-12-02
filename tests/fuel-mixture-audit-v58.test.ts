@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge} from '../src/fuel-centrifuge.js';
-import {DEFAULT_FUEL_THERMAL,simulateFuelOperation,type FuelOperation} from '../src/fuel-operation.js';
-import {sampleFuelTransport,type FuelTransportResult,type FuelTransportSnapshot} from '../src/fuel-transport.js';
-import {advanceFuelGasMass} from '../src/fuel-gas.js';
+import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge} from '../src/apps/marathon/centrifuge/fuel-centrifuge.js';
+import {DEFAULT_FUEL_THERMAL,simulateFuelOperation,type FuelOperation} from '../src/apps/marathon/centrifuge/fuel-operation.js';
+import {sampleFuelTransport,type FuelTransportResult,type FuelTransportSnapshot} from '../src/apps/marathon/centrifuge/fuel-transport.js';
+import {advanceFuelGasMass} from '../src/apps/marathon/centrifuge/fuel-gas.js';
 
 // Independent ideal-gas thermodynamic formulae. No production gas/thermal helper
 // is used to reconstruct energy, entropy, pressure, inertia or face transport.

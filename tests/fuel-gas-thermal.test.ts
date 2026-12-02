@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {advanceFuelMixtureThermal,type FuelMixtureHeatSource} from '../src/fuel-gas-thermal.js';
-import {advanceFuelGasMass} from '../src/fuel-gas.js';
-import {createFuelLiner,initialFuelLinerEnergy} from '../src/fuel-thermal.js';
+import {advanceFuelMixtureThermal,type FuelMixtureHeatSource} from '../src/apps/marathon/centrifuge/fuel-gas-thermal.js';
+import {advanceFuelGasMass} from '../src/apps/marathon/centrifuge/fuel-gas.js';
+import {createFuelLiner,initialFuelLinerEnergy} from '../src/apps/marathon/centrifuge/fuel-thermal.js';
 
 const K=1.380649e-23,sum=(a:readonly number[])=>a.reduce((s,v)=>s+v,0),n=6,N=1e18,R=.01,L=.1,x=.3;
 const uniform=()=>Array<number>(n).fill(1/n),grid=createFuelLiner({radiusM:R,lengthM:L,thicknessM:.001,cells:3});

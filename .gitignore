@@ -43,3 +43,5 @@ test-results/
 # Rebuild the native numerical library from its retained sources.
 /scientific/rust-engineering/target/
 /scientific/rust-particles/target/
+
+.site/
