@@ -54,7 +54,7 @@ test('centrifuge: accepted controls, timeline, plots, hardware and keyboard navi
  expect(errors).toEqual([]);
 });
 
-test('gas cutaway: live density, movable slice and slow-rotation samples',async({page},info)=>{
+test('gas cutaway: live density, radial probe and slow-rotation samples',async({page},info)=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  await page.goto('/marathon.html');
  await expect(page.locator('#fuel-render canvas')).toBeVisible({timeout:30_000});
@@ -63,8 +63,9 @@ test('gas cutaway: live density, movable slice and slow-rotation samples',async(
  await page.getByRole('tab',{name:'View',exact:true}).click();
  await page.locator('#fuel-view-representation').selectOption('both');
  await page.locator('#fuel-view-layer').selectOption('density');
- await page.getByRole('spinbutton',{name:'Axial position / length numeric value'}).fill('0.25');
- await expect(page.locator('#fuel-view-slice')).toHaveValue('0.25');
+ const probe=page.getByRole('slider',{name:'Probe radius / vessel radius',exact:true});
+ await probe.fill('0.25');await probe.dispatchEvent('input');
+ await expect(probe).toHaveValue('0.25');
  await page.locator('#fuel-view details').getByText('Assembly',{exact:true}).click();
  await page.getByRole('button',{name:'Cutaway',exact:true}).click();
  await expect(page.locator('#fuel-view .fuel-probe')).not.toContainText('NaN');
@@ -87,16 +88,16 @@ test('component selection separates the assembly and Assemble restores the live 
  await page.locator('#fuel-component').selectOption('coils');
  await expect(canvas).toHaveAttribute('data-assembly-state','exploded');
  await expect(canvas).toHaveAttribute('data-assembly-component','coils');
- await expect(page.locator('#fuel-render .assembly-view')).toContainText('display only');
+ await expect(page.locator('#fuel-view .assembly-view')).toContainText('display only');
  await page.locator('#fuel-component').selectOption('electrodes');
  await expect(canvas).toHaveAttribute('data-assembly-component','electrodes');
 
- const assembleButton=page.locator('#fuel-render').getByRole('button',{name:'Assemble',exact:true});
+ const assembleButton=page.locator('#fuel-view').getByRole('button',{name:'Assemble',exact:true});
  await expect(assembleButton).toBeVisible();
  await info.attach('exploded-assembly',{body:await page.screenshot(),contentType:'image/png'});
  await assembleButton.click();
  await expect(canvas).toHaveAttribute('data-assembly-state','assembled');
- await expect(page.locator('#fuel-render .assembly-view')).toBeHidden();
+ await expect(page.locator('#fuel-view .assembly-view')).toBeHidden();
  await expect(page.locator('#fuel-currentA')).toHaveValue('0.03');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  expect(errors).toEqual([]);
@@ -137,6 +138,10 @@ test('Play restarts completed coupled runs and advances their physical time',asy
 test('Inspect: liner reference changes its response without changing gas temperature',async({page},info)=>{
  await page.goto('/marathon.html');
  await expect(page.locator('#fuel-render canvas')).toBeVisible({timeout:30_000});
+ const thermal=page.locator('details').filter({has:page.locator('#fuel-thermal-enabled')});
+ await thermal.locator(':scope > summary').click();
+ await page.locator('#fuel-thermal-enabled').uncheck();
+ await expect(page.locator('#fuel-export')).toBeEnabled({timeout:30_000});
  await page.getByRole('tab',{name:'View',exact:true}).click();
  await page.locator('#fuel-component').selectOption('liner');
  await expect(page.locator('#fuel-inspect [data-effect]')).toContainText('Thermal evolution is off');
@@ -150,10 +155,11 @@ test('Inspect: liner reference changes its response without changing gas tempera
  await expect(page.locator('#fuel-inspect [data-show-response]')).toBeEnabled({timeout:30_000});
 
  await page.getByRole('tab',{name:'View',exact:true}).click();
- await page.getByRole('button',{name:'Show liner vapor pressure',exact:true}).click();
- await expect(page.locator('#fuel-plot')).toHaveValue('lithium');
- await expect(page.locator('#fuel-plots .plot-readout')).toContainText('1200,');
- const liner=await exported(page);expect(liner.result.config.linerK).toBe(1200);expect(liner.result.config.gasK).toBe(500);
+ await page.getByRole('button',{name:'Show heating',exact:true}).click();
+ await expect(page.locator('#fuel-plot')).toHaveValue('heat');
+ await expect(page.locator('#fuel-plots svg').first()).toBeVisible();
+ expect(await page.locator('#fuel-plots').innerHTML()).not.toMatch(/NaN|Infinity/);
+ const liner=await exported(page);expect(liner.result.transport?.operation?.thermal.enabled).toBe(false);expect(liner.result.config.linerK).toBe(1200);expect(liner.result.config.gasK).toBe(500);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);
  await info.attach('component-response',{body:await page.screenshot(),contentType:'image/png'});
 });
