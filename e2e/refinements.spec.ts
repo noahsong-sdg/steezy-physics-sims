@@ -1,10 +1,10 @@
 import {test,expect,type Page} from '@playwright/test';
 
+// Keep real-worker and layout coverage for each distinct loading path.
+// The full twelve-example restore matrix is in playground-guide.test.ts.
 const examples=[
- ['heatExperiment','thermal'],['spatialHeatExperiment','thermalProfile'],['collectionExperiment','cut'],
- ['stageExperiment','cascade'],['pumpingExperiment','pump'],['inventoryExperiment','inventory'],
- ['diffusionExperiment','separation'],['dragExperiment','spin'],['fieldExperiment','field'],['surfaceExperiment','lithium'],
- ['beamSource','source'],['beamTarget','source'],
+ ['heatExperiment','thermal'],['spatialHeatExperiment','thermalProfile'],
+ ['pumpingExperiment','pump'],['beamTarget','source'],
 ] as const;
 
 function previousRun(action:string){

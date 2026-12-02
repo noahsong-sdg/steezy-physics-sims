@@ -467,3 +467,44 @@ test('loading the collection example reveals its explicit initial state regardle
   assert.equal(fuel.time.valueAsNumber,1,'the explicit end-of-run result action still selects the endpoint');
  }
 });
+
+
+const examplePlots:Record<keyof typeof guideExperiments,string>={
+ heatExperiment:'thermal',spatialHeatExperiment:'thermalProfile',collectionExperiment:'cut',stageExperiment:'cascade',
+ pumpingExperiment:'pump',inventoryExperiment:'inventory',diffusionExperiment:'separation',dragExperiment:'spin',
+ fieldExperiment:'field',surfaceExperiment:'lithium',beamSource:'source',beamTarget:'source',
+};
+for(const mobile of [false,true])for(const key of Object.keys(examplePlots) as (keyof typeof guideExperiments)[]){
+ test(`${key} preserves, replaces and restores prior inputs and history in the ${mobile?'phone':'desktop'} DOM`,t=>{
+  const original:Scenario={version:3,level:'2',controls:{...exampleDefaults.controls,'fuel-currentA':.031,'fuel-gasK':700,'fuel-application':'pump','fuel-pair':'dt','fusion-beamCurrentA':-1.5,'fusion-beamEnergyKeV':120},fuelRun:{initialCurrentA:.031,events:[{timeS:.1,currentA:.02}],mode:'transport',timeS:.25}};
+  const defaults:Scenario={...exampleDefaults,controls:{...exampleDefaults.controls,'fuel-gasK':500,'fusion-beamCurrentA':-2,'fusion-beamEnergyKeV':100}};
+  let current=structuredClone(original);const restored:Scenario[]=[];
+  const f=fixture(t,mobile,{defaults,capture:()=>structuredClone(current),restore:scenario=>{
+   current=structuredClone(scenario);restored.push(structuredClone(current));f.workspace.setLevel('2');return true;
+  }});
+  acceptedFuel(f);experimentControls(f);
+  f.node('fusion-controls').insertAdjacentHTML('beforeend','<input id="fusion-beamCurrentA"><button id="export-fusion"></button>');
+  f.node('window-target').querySelector('.world-window-body').insertAdjacentHTML('beforeend','<div id="coupled-target"><input id="coupled-pulseDuty"><button id="coupled-tab-settings"></button><button id="coupled-tab-dynamics"></button><select id="coupled-plot"><option value="source">Source</option></select></div>');
+  f.workspace.openTutorial('/guide.html#drive');
+  const route=f.node('physics-guide-frame').getAttribute('src');
+  f.workspace.launchTutorialAction(key);assert.deepEqual(current,original,`${key}: opening must preserve the run`);
+  guideButton(f.doc,'Use my run').click();assert.equal(restored.length,0);
+  assert.equal(guideButton(f.doc,'Restore previous run').disabled,true);
+  guideButton(f.doc,'Load example').click();assert.equal(restored.length,1);
+  assert.equal(current.controls['fuel-currentA'],.03);assert.equal(current.controls['fuel-gasK'],500);
+  assert.equal(current.controls['fuel-pair'],'lithium');
+  const beam=key==='beamSource'||key==='beamTarget';
+  assert.equal(current.controls['marathon-apparatus'],beam?'source':'centrifuge');
+  if(beam)assert.equal(current.controls['fusion-stopping-model'],'geant4-bragg');
+  if(key==='beamTarget')assert.equal(current.controls['coupled-plot'],examplePlots[key]);
+  if(!beam)assert.equal(current.controls['fuel-plot'],examplePlots[key]);
+  if(!beam){assert.equal(current.version,3);if(current.version===3)assert.deepEqual(current.fuelRun,{initialCurrentA:.03,events:[],mode:'transport',timeS:0});}
+  if(key==='spatialHeatExperiment'){assert.equal(current.controls['fuel-thermal-enabled'],true);assert.equal(current.controls['fuel-thermal-gasModel'],'spatial');}
+  assert.equal(current.controls['fuel-application'],key==='pumpingExperiment'?'pump':'enrichment');
+  assert.equal(f.node('window-guide').hidden,false);assert.equal(f.node('physics-guide-frame').getAttribute('src'),route);
+  assert.match(f.doc.querySelector('.guide-experiment [role=status]')!.textContent!,/Example loaded/);
+  guideButton(f.doc,'Restore previous run').click();assert.equal(restored.length,2);assert.deepEqual(current,original);
+  assert.equal(guideButton(f.doc,'Restore previous run').disabled,true);
+  assert.equal(f.node('window-guide').hidden,false);assert.equal(f.node('physics-guide-frame').getAttribute('src'),route);
+ });
+}
