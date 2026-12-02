@@ -76,6 +76,12 @@ export function mountSelectMenu(select:HTMLSelectElement){
   Object.defineProperty(select,key,{configurable:true,get(){return native.get!.call(select) as unknown;},set(next:unknown){native.set!.call(select,next);show();}});
  }
  select.addEventListener('change',show);select.addEventListener('focus',()=>button.focus());
+ // A label click activates the hidden select. On Linux, Chromium then opens its own list over the styled list.
+ doc.addEventListener('click',event=>{
+  const label=event.target instanceof view.Element?event.target.closest('label'):null;
+  if(!label||label.control!==select||menu.contains(event.target as Node))return;
+  event.preventDefault();button.focus();
+ });
  const changes=new view.MutationObserver(build);changes.observe(select,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['disabled','hidden']});
  // Keep focus on the button while the pointer uses the list.
  list.addEventListener('mousedown',event=>event.preventDefault());
