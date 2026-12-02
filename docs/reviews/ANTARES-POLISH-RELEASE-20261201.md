@@ -16,6 +16,11 @@ The change fits part bounds and refits after resize until the viewer moves the c
 Reset clears damping before setting the home position.
 This preserves deliberate camera movement while making automatic framing respond to the actual canvas.
 A fixed camera distance would not work across phone and desktop frame shapes.
+The full phone run also exposed a zero-size ResizeObserver notification for a hidden subject canvas.
+Dividing that size produced an invalid camera aspect. Hidden canvases now retain their last valid projection;
+showing the canvas runs the normal fit. A browser regression hides and restores the canvas.
+The desktop playback trace recorded progress at 0.509, but the read took 5.3 seconds and exceeded the five-second assertion.
+That assertion now has a bounded 15-second timeout for software rendering. Its progress and pause requirements are unchanged.
 
 ### Model, plot, and text layout
 

@@ -11,7 +11,8 @@ test('reactor components and retained cases remain connected',async({page})=>{
 test('explanatory playback selects the corresponding component and pauses',async({page})=>{
  await page.goto('/antares-reactor.html');await openAntaresComponent(page,'drums');await page.locator('#reactor-sequence>summary').click();
  await page.locator('#flow-position').fill('0.5');await expect(page.locator('#flow-title')).toHaveText('Heat the nitrogen');await expect(page.locator('#reactor-component')).toHaveValue('exchanger');
- await page.locator('#flow-play').click();await expect.poll(async()=>Number(await page.locator('#flow-position').inputValue())).toBeGreaterThan(.5);
+ await page.locator('#flow-play').click();// Software-rendered CI frames can delay even the value read beyond five seconds.
+ await expect.poll(async()=>Number(await page.locator('#flow-position').inputValue()),{timeout:15_000}).toBeGreaterThan(.5);
  await page.locator('#flow-play').click();const paused=await page.locator('#flow-position').inputValue();await openAntaresComponent(page,'pipes');await expect(page.locator('#flow-position')).toHaveValue(paused);
 });
 
