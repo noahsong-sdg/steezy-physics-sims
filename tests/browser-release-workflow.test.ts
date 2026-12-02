@@ -35,6 +35,8 @@ test('browser checkout includes its runtime imports without copying research res
 
 test('isolated browser projects retain all tests and independent evidence within existing limits',()=>{
  const browser=jobs.browser;
+ const config=readFileSync('playwright.config.ts','utf8');
+ assert.match(config,/workers:1,fullyParallel:true,retries:0/,'partition individual tests without concurrent GPU workloads or retries');
  assert.ok(browser);
  assert.match(browser,/^    needs: verify$/m);
  assert.match(browser,/^    timeout-minutes: 25$/m);
@@ -44,13 +46,13 @@ test('isolated browser projects retain all tests and independent evidence within
  assert.deepEqual(projects,['desktop','phone']);
  assert.deepEqual(projects,configured,'every configured browser project must run');
  const shards=/^        shard: \[([^\]]+)\]$/m.exec(browser)?.[1].split(',').map(Number);
- assert.deepEqual(shards,[1,2],'all partitions must run for both layouts');
+ assert.deepEqual(shards,[1,2,3,4],'all partitions must run for both layouts');
  assert.match(browser,/PLAYWRIGHT_PROJECT: \$\{\{ matrix.project \}\}/);
  assert.match(browser,/PLAYWRIGHT_SHARD: \$\{\{ matrix.shard \}\}/);
  assert.match(browser,/--network none --memory 2g --cpus 4/);
  assert.match(browser,/-e PLAYWRIGHT_PROJECT -e PLAYWRIGHT_SHARD mass-spinner-browser/);
  const commands=browser.split('mass-spinner-browser sh -eu -c')[1].split("\n          '")[0];
- const before=commands.indexOf('npm run release:verify'),tests=commands.indexOf('npm run test:browser -- --project="$PLAYWRIGHT_PROJECT" --shard="$PLAYWRIGHT_SHARD/2" || status=$?');
+ const before=commands.indexOf('npm run release:verify'),tests=commands.indexOf('npm run test:browser -- --project="$PLAYWRIGHT_PROJECT" --shard="$PLAYWRIGHT_SHARD/4" || status=$?');
  const gate=commands.indexOf('test "$status" -eq 0'),after=commands.lastIndexOf('npm run release:verify');
  assert.ok(before>=0&&before<tests&&tests<gate&&gate<after,'digest verification must surround successful browser tests');
  assert.doesNotMatch(commands,/--(?:grep|retries|timeout|pass-with-no-tests|workers)\b|--project=(?:desktop|phone)\b/);
@@ -65,7 +67,7 @@ test('isolated browser projects retain all tests and independent evidence within
 test('deployment artifact is admitted only after both browser projects and source checks pass',()=>{
  const qualify=jobs.qualify;
  assert.ok(qualify);
- assert.match(qualify,/^    needs: \[verify, browser\]$/m);
+ assert.match(qualify,/^    needs: \[verify, unit, browser\]$/m);
  assert.doesNotMatch(qualify,/^    if:|continue-on-error:|if: always\(\)/m,'artifact admission must retain the default all-needs-success gate');
  const candidate=qualify.indexOf('name: candidate-site'),download=qualify.indexOf('actions/download-artifact@');
  const upload=qualify.indexOf('actions/upload-artifact@'),verified=qualify.indexOf('name: verified-site');
@@ -77,4 +79,19 @@ test('deployment artifact is admitted only after both browser projects and sourc
  const deploy=readFileSync('.github/workflows/deploy.yml','utf8');
  assert.match(deploy,/\.path == "\.github\/workflows\/verify.yml" and \.conclusion == "success"/);
  assert.match(deploy,/name: verified-site\n          path: release\/\n          run-id: \$\{\{ inputs.verify_run_id \}\}/);
+});
+
+test('unit partitions overlap the build but remain required for artifact admission',()=>{
+ const unit=jobs.unit;
+ assert.ok(unit);assert.doesNotMatch(unit,/^    needs:/m);
+ assert.match(unit,/shard: \[1, 2\]/);
+ assert.match(unit,/UNIT_SHARD: \$\{\{ matrix.shard \}\}/);
+ assert.match(unit,/node --import tsx --test --test-concurrency=1 --test-shard="\$UNIT_SHARD\/2" tests\/\*\.test\.ts/);
+ assert.match(unit,/--network none --memory 1g --cpus 1/);
+ assert.match(unit,/fail-fast: false/);
+ assert.doesNotMatch(unit,/continue-on-error:|--test-name-pattern|--test-skip-pattern|sparse-checkout:/);
+ assert.doesNotMatch(jobs.verify,/tests\/\*\.test\.ts/,'the candidate build must not wait for the full unit suite');
+ assert.match(jobs.verify,/node --import tsx --test tests\/fuel-equilibrium\.test\.ts[\s\S]*npm run build[\s\S]*cp output\/equilibrium-qualification\.json/,'regenerate the numerical receipt before sealing the candidate');
+ assert.match(jobs.verify,/npm run typecheck[\s\S]*npm run lint[\s\S]*python3 -m unittest[\s\S]*npm run build/);
+ assert.match(jobs.qualify,/^    needs: \[verify, unit, browser\]$/m);
 });
