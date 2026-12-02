@@ -39,10 +39,16 @@ test('all seven tutorials render independently with readable diagrams, math and 
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);
   expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);
   // Exercise the shared disclosure behavior once per page, including every worked answer.
-  for(const disclosure of await page.getByRole('main').getByRole('button',{expanded:false}).all()){
-   await disclosure.click();
-   await expect(disclosure).toMatchAriaSnapshot('- button [expanded]');
+  let checked=0;
+  // Native details expose a group, not an ARIA button, in Playwright.
+  for(const disclosure of await page.getByRole('main').getByRole('group',{includeHidden:true}).all()){
+   const state=await disclosure.evaluate(element=>element instanceof HTMLDetailsElement?{label:element.firstElementChild!.textContent!.trim(),open:element.open}:null);
+   if(!state||!await disclosure.isVisible())continue;
+   if(!state.open)await disclosure.getByText(state.label,{exact:true}).first().click();
+   await expect(disclosure).toHaveAttribute('open','');
+   checked++;
   }
+  expect(checked).toBeGreaterThan(0);
   await expect(page.locator('.katex-error')).toHaveCount(0);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);
  }
