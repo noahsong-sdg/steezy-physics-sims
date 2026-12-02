@@ -11,7 +11,7 @@ test('published report is readable HTML with working evidence links and a local 
  const text=doc.body.textContent!.replace(/\s+/g,' ');
  assert.equal(doc.querySelector('h1')?.textContent,'Public-data qualification campaign');
  assert.equal(doc.querySelector('meta[name=viewport]')?.getAttribute('content'),'width=device-width, initial-scale=1');
- assert.equal(doc.querySelector('nav a')?.getAttribute('href'),'/?level=2');
+ assert.equal(doc.querySelector('nav a')?.getAttribute('href'),'/');
  assert.equal(doc.querySelector('img')?.getAttribute('src'),'/qualification-comparison.png');
  assert.equal(doc.querySelectorAll('table tbody tr').length,5);
  for(const a of doc.querySelectorAll('main a'))assert.ok(a.getAttribute('href')!.startsWith(`https://github.com/noahsong-sdg/mass-spinner/blob/${revision}/`));

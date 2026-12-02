@@ -13,7 +13,7 @@ import {fusionComponents} from '../src/component-catalog.ts';
 import {workspaceLayoutKey} from '../src/workspace-layout.js';
 
 function fixture(t:any,mobile=false,stored:string|null=null){
- const dom=new JSDOM(readFileSync('index.html','utf8'),{url:'https://example.org/?level=3'}),{window}=dom,doc=window.document;
+ const dom=new JSDOM(readFileSync('archive/retired-web-assets/legacy-index.html','utf8'),{url:'https://example.org/?level=3'}),{window}=dom,doc=window.document;
  const globals={document:doc,location:window.location,history:window.history,IntersectionObserver:class{constructor(private callback:any){}observe(){this.callback([{isIntersecting:true}]);}disconnect(){}}};
  for(const [key,value]of Object.entries(globals)){
   const previous=Object.getOwnPropertyDescriptor(globalThis,key);Object.defineProperty(globalThis,key,{value,configurable:true});
@@ -83,8 +83,8 @@ test('the live workspace exposes one current named main landmark and reuses the 
  assert.equal(shell.firstChild,f.heading,'startup captures the h1 before its learning-path parent is detached');
  assert.deepEqual([...shell.childNodes].filter(node=>node.nodeType===f.window.Node.TEXT_NODE&&node.textContent!.trim()),[],'append never stringifies an absent document query as null');
  setupExperience({selectMode(){},invalidate(){},showView(){},showResearch(){},onLevelChange:level=>f.workspace.setLevel(level)});
- for(const [level,title]of [['1','Mass Spinner'],['2','Marathon centrifuge'],['3','Models'],['4','Research']]){
-  const machine=f.doc.querySelector<HTMLSelectElement>('.machine-selector')!;machine.value=level==='2'?'centrifuge':level;machine.dispatchEvent(new f.window.Event('change'));
+ for(const [machineId,title]of [['centrifuge','Marathon centrifuge'],['source','Marathon beam reactor']]){
+  const machine=f.doc.querySelector<HTMLSelectElement>('.machine-selector')!;machine.value=machineId;machine.dispatchEvent(new f.window.Event('change'));
   const mains=[...f.doc.querySelectorAll('main')].filter(main=>!main.closest('[hidden]'));
   assert.equal(mains.length,1);assert.ok(mains[0].classList.contains('sim-workspace'));
   assert.equal(mains[0].getAttribute('aria-labelledby'),'level-title');

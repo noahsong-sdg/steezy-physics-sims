@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 test('Antares overview opens three separate visual subjects without progress controls',async({page},info)=>{
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('/antares.html');
- await expect(page.locator('.project-note')).toContainText("not actually antares's reactor");await expect(page.locator('.antares-subjects article')).toHaveCount(3);await expect(page.locator('.antares-subjects canvas')).toHaveCount(3);await expect(page.locator('.antares-subjects h2')).toHaveText(['Reactor','Materials','Accelerator']);
+ await expect(page.locator('.project-note')).toContainText('not Antares hardware specifications');await expect(page.locator('.antares-subjects article')).toHaveCount(3);await expect(page.locator('.antares-subjects canvas')).toHaveCount(3);await expect(page.locator('.antares-subjects h2')).toHaveText(['Reactor','Materials','Accelerator']);
  await expect(page.locator('#onboarding-current,#onboarding-earned,#onboarding-next,#onboarding-back,.eyebrow,#assembly')).toHaveCount(0);
  await page.getByRole('link',{name:'Reactor',exact:true}).click();await expect(page.locator('#reactor-component')).toBeVisible();await expect(page.locator('#reactor-component option')).toHaveCount(7);await expect(page.locator('.project-note')).toHaveCount(0);
  await page.locator('#reactor-component').selectOption('cycle');await expect(page.locator('#lesson-equation')).toContainText('η ≤');await expect(page.locator('#lesson-equation')).toContainText('66.67 %');
@@ -100,7 +100,7 @@ test('styled menus keep selection, keyboard, pointer and label behavior',async({
  await page.goto('/antares-reactor.html');
  const menu=page.getByRole('combobox',{name:'Study a component'}),list=page.getByRole('listbox',{name:'Study a component'});
  await expect(menu).toHaveText('Graphite core and TRISO fuel');
- await expect(page.getByRole('combobox',{name:'Select a machine'})).toHaveText('Antares reactor (WIP)');
+ await expect(page.getByRole('navigation',{name:'Primary navigation'}).getByRole('link',{name:'Antares',exact:true})).toHaveAttribute('aria-current','page');
  const names=await page.locator('#reactor-component option').allTextContents();expect(names).toHaveLength(7);
  const seen={equation:new Set<string>(),result:new Set<string>(),plot:new Set<string>(),caption:new Set<string>()};
  for(const name of names){
@@ -125,12 +125,12 @@ test('styled menus keep selection, keyboard, pointer and label behavior',async({
  await page.keyboard.press('Space');await expect(list).toBeVisible();await page.keyboard.press('Escape');
  // A selection in another control must update the menu text.
  await page.locator('#reactor-sequence>summary').click();await page.locator('#flow-position').fill('0.5');await expect(menu).toHaveText('Primary heat exchanger');
- await expect(page.locator('#study-figure-1 figcaption')).toContainText('are not Antares specifications.');
+ await expect(page.locator('#study-figure-1 figcaption')).toContainText('Illustrative reactor assembly. Select a component in the model or the list.');
  for(const path of ['/antares-reactor.html','/antares-materials.html','/antares-accelerator.html']){
   await page.goto(path);await expect(page.locator('.study-visuals')).toBeVisible();
   await expect(page.locator('select:not(.select-menu-native)')).toHaveCount(0);
  }
- await page.getByRole('combobox',{name:'Select a machine'}).click();await page.locator('#machine-navigation [role=option]').first().click();await expect(page).not.toHaveURL(/antares/);
+ await page.getByRole('navigation',{name:'Primary navigation'}).getByRole('link',{name:'Centrifuge',exact:true}).click();await expect(page).toHaveURL(/marathon(?:\.html)?$/);
  expect(errors).toEqual([]);
 });
 

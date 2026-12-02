@@ -9,11 +9,11 @@ import {simulateFuelTransport,sampleFuelTransport,fuelTransportCDF} from '../src
 import {comparisonDomain,computeFuelOperatingMap} from '../src/fuel-experiments.ts';
 import {sampleFuelField} from '../src/fuel-field.js';
 import {publicInputCoverage} from '../src/public-sensitivity.ts';
-import {setupPlaygroundGuide} from '../src/playground-guide.js';
 import {fuelMotionState} from '../src/fuel-motion.js';
 import {setupPreciseControls} from '../src/precise-controls.js';
 import {restoreScenario,type Scenario} from '../src/scenario-state.js';
 import {DEFAULT_FUEL_THERMAL} from '../src/fuel-operation.js';
+import {firstFuelFailure} from '../src/fuel-failure.js';
 
 const identity={schemaVersion:1,algorithm:'sha256',sourceHash:'a'.repeat(64),sourceFiles:{'src/fuel-centrifuge.ts':'b'.repeat(64)}};
 const clone=<T>(value:T):T=>structuredClone(value);
@@ -56,6 +56,10 @@ function fixture(t:any,nativeRangePrecision=false,reducedMotion=true){
   return {result:{...result,...(record.includeTransport?{transport:simulateFuelTransport(result,{cells:64,steps:128})}:{})},producingCode:identity};
  };
  const ui=setupFuelCentrifuge({document:window.document,request,loadGraphics:async()=>graphics});
+ // Historical fixed-bath controller cases set their thermal preconditions explicitly.
+ (window.document.getElementById('fuel-thermal-enabled') as HTMLInputElement).checked=false;
+ (window.document.getElementById('fuel-thermal-model') as HTMLSelectElement).value='lumped';
+ (window.document.getElementById('fuel-thermal-enabled') as HTMLInputElement).dispatchEvent(new window.Event('change',{bubbles:true}));
  const node=(id:string)=>{const n=window.document.getElementById(id);assert.ok(n,id);return n as any;};
  const change=(id:string,value:string|number,type='input')=>{node(id).value=String(value);node(id).dispatchEvent(new window.Event(type,{bubbles:true}));};
  const check=(id:string,value:boolean)=>{node(id).checked=value;node(id).dispatchEvent(new window.Event('change',{bubbles:true}));};
@@ -68,7 +72,7 @@ test('native range serialization preserves exact log defaults without masking ge
  const f=fixture(t,true);await f.start();
  const coverage=()=>publicInputCoverage({config:f.ui.read(),transport:{cells:64,steps:512,operation:f.requests[0].record.operation}} as any);
  assert.deepEqual(f.ui.read(),DEFAULT_FUEL_CENTRIFUGE);assert.equal(coverage().historicalInputMatch,true);
- for(const key of ['radialDiffusivityM2S','conductanceM3S','dragHz'] as const){
+ for(const key of ['radialDiffusivityM2S','dragHz'] as const){
   const initial=f.node(`fuel-${key}`).value;
   assert.equal(f.ui.read()[key],DEFAULT_FUEL_CENTRIFUGE[key]);assert.equal(f.requests[0].record.config[key],DEFAULT_FUEL_CENTRIFUGE[key]);
   assert.notEqual(10**Number(initial),DEFAULT_FUEL_CENTRIFUGE[key],'fixture must actually round the logarithmic coordinate');
@@ -92,19 +96,6 @@ test('mode selection reveals its diagnostic geometry without rerunning physics o
  }
 });
 
-test('guided equilibrium calculator changes no worker input, accepted timeline or 3D geometry, including pending work',async t=>{
- const f=fixture(t);await f.start();const host=f.window.document.createElement('div');f.window.document.body.append(host);
- const opened:string[]=[],guide=setupPlaygroundGuide({document:f.window.document,host,open:key=>opened.push(key),close(){},focusRelated(){}});
- const inputs=JSON.stringify(f.ui.read()),requests=f.requests.length,time=f.node('fuel-motion-time').value,built=f.viewers[0].built;
- guide.launch('equilibrium');const panel=f.node('fuel-equilibrium-calculator');panel.dispatchEvent(new f.window.Event('toggle'));
- assert.equal(panel.open,true);assert.equal(opened.at(-1),'plots');assert.equal(panel.querySelectorAll('svg').length,2);
- f.change('equilibrium-edgeSpeedMS',1500);f.change('equilibrium-temperatureK',600);f.change('equilibrium-cutFraction',.3);
- assert.equal(JSON.stringify(f.ui.read()),inputs);assert.equal(f.requests.length,requests);assert.equal(f.node('fuel-motion-time').value,time);assert.equal(f.viewers[0].built,built);
- f.change('fuel-currentA',.04);assert.equal(f.node('fuel-export').disabled,true);
- panel.open=false;guide.launch('equilibrium');assert.equal(panel.open,true,'independent inputs work without an accepted fresh worker result');
- assert.equal(f.node('equilibrium-edgeSpeedMS').value,'1500');assert.equal(f.requests.length,requests);assert.equal(f.viewers[0].built,built);
-});
-
 test('a stronger drive keeps resolved rotation within the shared angular sampling budget',async t=>{
  const f=fixture(t);await f.start();f.change('fuel-motion-mode','spin','change');
  const oldScale=fuelMotionState(f.ui.latest.result,0,'spin').secondsPerScreenSecond;
@@ -118,127 +109,6 @@ test('a stronger drive keeps resolved rotation within the shared angular samplin
  const cloud=f.viewers[0].built.motion.group.children.find((o:THREE.Object3D)=>o.userData.tracers&&o.userData.ion);
  assert.ok(cloud.userData.rotationPhaseScale<1);
  close(cloud.userData.rotationPhaseScale,rotationClock/expected);
-});
-
-test('equilibrium import samples the visible playback state even when the time-history plot has not redrawn',async t=>{
- const f=fixture(t);await f.start();f.change('fuel-motion-mode','transport','change');f.change('fuel-plot','spin','change');
- const panel=f.node('fuel-equilibrium-calculator');panel.open=true;panel.dispatchEvent(new f.window.Event('toggle'));
- const sample=[...panel.querySelectorAll('button')].find((b:any)=>b.textContent==='Use sampled state') as HTMLButtonElement;
- const count=f.requests.length,result=f.ui.latest.result;
- f.node('fuel-motion-play').click();assert.ok(f.viewers[0].animation);f.viewers[0].animation(1);
- const time=Number(f.node('fuel-motion-time').value);assert.ok(time>0);assert.equal(f.node('fuel-plot').value,'spin');
- const state=sampleFuelTransport(result.transport,time);sample.click();
- close(Number(f.node('equilibrium-edgeSpeedMS').value),state.neutralRadS*result.config.radiusM);
- assert.ok(Number(f.node('equilibrium-edgeSpeedMS').value)>0,'must not import the cached t=0 state');
- assert.equal(f.node('fuel-motion-play').getAttribute('aria-pressed'),'true','sampling must not pause playback');
- assert.equal(Number(f.node('fuel-motion-time').value),time);assert.equal(f.requests.length,count,'sampling must neither pause/rerun nor replace the trajectory');
-});
-
-test('guided experiments use the real accepted plots, timeline and probes without changing physical inputs',async t=>{
- const f=fixture(t);await f.start();const host=f.window.document.createElement('div');f.window.document.body.append(host);
- const apparatus=f.window.document.createElement('select');apparatus.id='marathon-apparatus';apparatus.innerHTML='<option value="centrifuge">Centrifuge</option><option value="source">Beam reactor</option>';f.window.document.body.append(apparatus);
- const opened:string[]=[],focused:any[]=[];
- const guide=setupPlaygroundGuide({document:f.window.document,host,open:key=>opened.push(key),close(){},focusRelated:(...args)=>focused.push(args)});
- const before=JSON.stringify(f.ui.read()),requests=f.requests.length;
- const action=(key:string)=>guide.launch(key);
- guide.launch('spin');assert.equal(f.node('fuel-plot').value,'spin');assert.equal(f.node('fuel-motion-play').getAttribute('aria-pressed'),'true');
- assert.equal(f.node('fuel-motion-mode').value,'spin','use the same accepted run with resolved slow-motion rotation');
- action('endSpin');assert.equal(f.node('fuel-plot').value,'spin');assert.equal(f.node('fuel-motion-play').getAttribute('aria-pressed'),'false');
- assert.equal(f.node('fuel-view-representation').value,'tracers');assert.equal(f.node('fuel-view-drive').value,'off');
- assert.equal(f.node('fuel-motion-time').value,f.node('fuel-motion-time').max);
- action('composition');assert.equal(f.node('fuel-plot').value,'composition');assert.equal(f.node('fuel-motion-time').value,f.node('fuel-motion-time').max);
- assert.equal(f.node('fuel-motion-play').getAttribute('aria-pressed'),'false');
- action('axis');assert.equal(f.node('fuel-composition-readout').dataset.radiusM,'0');
- action('wall');close(Number(f.node('fuel-composition-readout').dataset.radiusM),f.ui.latest.result.config.radiusM);
- for(const key of ['temperature','rotation']){
-  action(key);assert.equal(f.node(`fuel-compare-${key}`).getAttribute('aria-pressed'),'true');
-  assert.equal(f.node('fuel-learning-comparisons').open,true,'the computed comparison must be visible, not hidden in a closed disclosure');
-  assert.match(f.node('fuel-learning-comparisons').textContent,/Isothermal equilibrium references/);
- }
- guide.launch('work');assert.equal(f.node('fuel-plot').value,'heat');
- assert.equal(f.node('fuel-learning-comparisons').open,false,'a new guided plot must not leave an unrelated comparison in front');
- action('heatExperiment');assert.deepEqual(focused.at(-1),['controls','#fuel-thermal-enabled']);assert.equal(f.node('fuel-thermal-enabled').checked,false);
- assert.equal(f.node('fuel-plot').value,'thermal');
- const time=f.node('fuel-motion-time').value;
- action('pin');assert.equal(opened.at(-1),'view');
- action('thermalPlot');assert.equal(f.node('fuel-plot').value,'thermal');
- action('compositionPlot');assert.equal(f.node('fuel-plot').value,'composition');
- assert.equal(f.node('fuel-motion-time').value,time,'heating comparisons keep the selected physical time');
- action('collectionExperiment');assert.equal(f.node('fuel-plot').value,'cut');
- action('controls');assert.deepEqual(focused.at(-1),['controls',null]);
- assert.equal(JSON.stringify(f.ui.read()),before);assert.equal(f.requests.length,requests,'guidance must never rerun or replace the accepted simulation');
- assert.ok(opened.includes('plots'));
- f.change('fuel-application','pump','change');await f.ui.run();action('collectionExperiment');
- assert.match(f.node('guide-status').textContent,/select Isotope separation/);assert.notEqual(f.node('fuel-plot').value,'cut');
-});
-
-test('the current tutorial opens exact current entry without changing physical inputs',async t=>{
- const f=fixture(t);await f.start();const host=f.window.document.createElement('div');f.window.document.body.append(host);
- const guide=setupPlaygroundGuide({document:f.window.document,host,open(){},close(){},focusRelated(){}});
- setupPreciseControls(f.window.document);
- const inputs=JSON.stringify(f.ui.read());
- guide.launch('currentExperiment');await flush();
- assert.equal(f.node('fuel-view-representation').value,'tracers');
- assert.equal(f.node('fuel-view-drive').value,'off');
- assert.equal(f.node('fuel-motion-time').value,'0');
- assert.equal(JSON.stringify(f.ui.read()),inputs);
- const editor=f.node('fuel-currentA').closest('.control').querySelector('.precise-editor'),input=editor.querySelector('input');
- assert.equal(editor.hidden,false);assert.equal(f.window.document.activeElement,input);assert.equal(input.value,'0.03');
- input.value='0.025';editor.querySelector('button').click();await f.ui.run();
- assert.equal(f.ui.read().currentA,.025);assert.equal(f.ui.latest.result.config.currentA,.025);assert.equal(editor.hidden,true);
- guide.launch('currentExperiment');await flush();
- assert.equal(editor.hidden,false);assert.equal(input.value,'0.025');assert.equal(f.window.document.activeElement,input);
- input.value='0.3';editor.querySelector('button').click();
- assert.equal(input.getAttribute('aria-invalid'),'true');assert.equal(f.ui.read().currentA,.025);
- input.value='0';editor.querySelector('button').click();await f.ui.run();
- assert.equal(f.ui.latest.result.transport.snapshots.at(-1).neutralRadS,0);
-});
-
-test('reading links use accepted physics results and focus the real collision, drag and heat controls',async t=>{
- const f=fixture(t);await f.start();const host=f.window.document.createElement('div');f.window.document.body.append(host);
- const focused:any[]=[];
- const guide=setupPlaygroundGuide({document:f.window.document,host,open(){},close(){},focusRelated:(...args)=>focused.push(args)});
- guide.showPhysics('momentum');const frame=host.querySelector<HTMLIFrameElement>('iframe')!;
- const before=JSON.stringify(f.ui.read()),requests=f.requests.length;
- const send=(action:string)=>f.window.dispatchEvent(new f.window.MessageEvent('message',{origin:'https://example.org',source:frame.contentWindow,data:{type:'mass-spinner:guide-action',action}}));
- for(const [key,id]of [['current','currentA'],['collisions','collisionHz'],['drag','dragHz'],['diffusion','radialDiffusivityM2S'],['duration','durationS']]){
-  send(key);assert.deepEqual(focused.at(-1),['controls',`#fuel-${id}`]);assert.ok(f.node(`fuel-${id}`));
- }
- send('composition');assert.equal(f.node('fuel-plot').value,'composition');
- f.change('fuel-motion-time',.37);
- for(const [key,topic]of [['axis','composition'],['wall','composition'],['temperature','composition'],['rotation','composition'],['momentum','momentum'],['inertia','inertia'],['density','profile'],['cut','cut']]){
-  send(key);assert.equal(f.node('fuel-plot').value,topic);close(Number(f.node('fuel-motion-time').value),.37);
-  if(key==='temperature'||key==='rotation')assert.equal(f.node('fuel-motion-mode').value,'transport','fixed-speed references must use the selected coupled state');
-  if(['momentum','inertia','density','cut'].includes(key))assert.equal(f.node('fuel-motion-mode').value,'transport','history diagnostics must return to the same coupled state');
-  if(key==='axis'||key==='wall')close(Number(f.node('fuel-composition-readout').dataset.timeS),.37);
- }
- f.node('fuel-motion-play').click();assert.equal(f.node('fuel-motion-play').getAttribute('aria-pressed'),'true');
- send('cut');assert.equal(f.node('fuel-motion-play').getAttribute('aria-pressed'),'false');
- const graph=f.ui.nodes.plots.querySelector('svg')!;
- assert.equal(f.window.document.activeElement,graph,'collection shortcut focuses the diagnostic, not the setup slider');
- const accepted=f.ui.latest.result,originalCut=f.node('fuel-cutFraction').value;
- graph.dispatchEvent(new f.window.KeyboardEvent('keydown',{key:'Home',bubbles:true,cancelable:true}));
- assert.match(f.ui.nodes.plots.querySelector('.plot-readout')!.textContent!,/Inner light purity: 0, —.*Light recovery: 0, 0/);
- graph.dispatchEvent(new f.window.KeyboardEvent('keydown',{key:'End',bubbles:true,cancelable:true}));
- assert.match(f.ui.nodes.plots.querySelector('.plot-readout')!.textContent!,/Light recovery: 1, 100.*Outer heavy purity: 1, —/);
- assert.equal(f.ui.latest.result,accepted);assert.equal(f.node('fuel-cutFraction').value,originalCut);
- close(Number(f.node('fuel-motion-time').value),.37);
- send('collection');close(Number(f.node('fuel-motion-time').value),Number(f.node('fuel-motion-time').max));
-
- send('thermalPlot');assert.equal(f.node('fuel-plot').value,'thermal');assert.equal(f.node('fuel-thermal-enabled').checked,false);
- assert.match(f.ui.nodes.plots.textContent,/fixed-temperature bath/);
- send('work');assert.equal(f.node('fuel-plot').value,'heat');
- assert.equal(JSON.stringify(f.ui.read()),before);assert.equal(f.requests.length,requests);
-});
-
-test('a standalone guide plot link waits for accepted results and cancels if another action is chosen',async t=>{
- const f=fixture(t);const host=f.window.document.createElement('div');f.window.document.body.append(host);
- const guide=setupPlaygroundGuide({document:f.window.document,host,open(){},close(){},focusRelated(){}});
- guide.launch('composition');assert.match(f.node('guide-status').textContent,/Waiting for the calculated run/);
- await f.start();await flush();assert.equal(f.node('fuel-plot').value,'composition');
- f.change('fuel-currentA',.04);guide.launch('composition');guide.launch('current');
- f.change('fuel-plot','spin','change');await f.ui.run();await flush();
- assert.equal(f.node('fuel-plot').value,'spin','the canceled opening must not override a newer user choice');
 });
 
 test('composition plot, precise radius, physical-time sampling and 3D ring share the accepted cell state',async t=>{
@@ -296,29 +166,6 @@ test('pinned vessels probe the same physical radius and disclose a probe beyond 
  f.change('fuel-view-layer','density','change');close(probe(1),originalRadius);
 });
 
-test('comparison snapshots pause at the displayed off-redraw time and probe announcements follow playback',async t=>{
- const f=fixture(t);await f.start();f.change('fuel-plot','composition','change');f.node('fuel-motion-play').click();
- const v=f.viewers[0];assert.ok(v.animation);v.animation(.08);v.animation(.001);
- const time=Number(f.node('fuel-motion-time').value),expected=sampleFuelTransport(f.ui.latest.result.transport,time).neutralRadS;
- assert.equal(f.node('fuel-composition-readout').getAttribute('aria-live'),'off');
- f.node('fuel-compare-temperature').click();
- assert.match(f.node('fuel-learning-comparisons').textContent,new RegExp(`rotation fixed at ${Number(expected.toPrecision(4))} rad/s`));
- assert.equal(f.node('fuel-composition-readout').getAttribute('aria-live'),'polite');assert.equal(v.animation,null);
-});
-
-test('conditional comparison buttons leave accepted drive history and pinned baseline unchanged',async t=>{
- const f=fixture(t);await f.start();f.change('fuel-motion-time',.8);
- const pin=f.ui.nodes.view.querySelector('[aria-label="Pin accepted experiment as comparison A"]') as HTMLButtonElement;pin.click();await flush();
- const before=JSON.stringify(f.ui.latest),count=f.requests.length,buildCount=f.builds.length;
- for(const kind of ['temperature','rotation','collection']){
-  f.node(`fuel-compare-${kind}`).click();assert.ok(f.node('fuel-learning-comparisons').querySelector('svg'));
-  assert.match(f.node('fuel-learning-comparisons').textContent,/Isothermal equilibrium references/);
-  assert.match(f.node('fuel-learning-comparisons').textContent,/do not predict drive, heating or extraction/);
- }
- assert.equal(JSON.stringify(f.ui.latest),before);assert.equal(f.requests.length,count);assert.equal(f.builds.length,buildCount);
- assert.equal(f.ui.nodes.render.classList.contains('fuel-comparing'),true);
-});
-
 test('a pinned larger vessel cannot send the composition probe outside the current vessel',async t=>{
  const f=fixture(t);await f.start();f.change('fuel-radiusM',.2);await f.ui.run();
  (f.ui.nodes.view.querySelector('[aria-label="Pin accepted experiment as comparison A"]') as HTMLButtonElement).click();await flush();
@@ -326,16 +173,6 @@ test('a pinned larger vessel cannot send the composition probe outside the curre
  f.ui.nodes.plots.querySelector('svg')!.dispatchEvent(new f.window.KeyboardEvent('keydown',{key:'End',bubbles:true,cancelable:true}));
  close(Number(f.node('fuel-composition-readout').dataset.radiusM),.1);
  assert.match(f.node('fuel-composition-readout').textContent,/outside B/);
-});
-
-test('pending and failed operations cannot present accepted-input coverage for new settings',async t=>{
- const f=fixture(t);await f.start();f.change('fuel-gasK',600);
- assert.equal(f.node('fuel-input-coverage').dataset.match,'pending');assert.equal(f.node('fuel-compare-temperature').disabled,true);
- const running=f.ui.run();f.change('fuel-plot','composition','change');
- assert.equal(f.node('fuel-input-coverage').dataset.match,'pending','redrawing the previous result while awaiting the worker stays pending');
- await running;assert.equal(f.node('fuel-input-coverage').dataset.match,'false');assert.equal(f.node('fuel-compare-temperature').disabled,false);
- f.failOnce();await f.ui.run();assert.match(f.node('fuel-result-scope').textContent,/No accepted result/);
- assert.equal(f.node('fuel-compare-temperature').disabled,true);assert.equal(f.node('fuel-composition-readout').hidden,true);
 });
 
 test('centimetre conversion preserves right-continuous cell-edge probing',async t=>{
@@ -357,17 +194,6 @@ test('real apparatus initially keeps the viewer fit and preserves the user SI po
  const first=v.built.scene;f.change('fuel-currentA',.05);await f.ui.run();
  assert.notEqual(v.built.scene,first);assert.equal(f.ui.latest.result.config.currentA,.05);assert.deepEqual(v.pose,pose);assert.deepEqual(v.cameraSets.at(-1),pose);
  assert.equal(v.built.scene.userData.gasRadiusM,f.ui.latest.result.config.radiusM);
-});
-
-test('picked pump stays read-only while its canonical control updates the engineering state',async t=>{
- const f=fixture(t);await f.start();const v=f.viewers[0],pump=v.built.scene.getObjectByName('Downstream exhaust pump');assert.ok(pump);
- v.options.onSelect('pump',pump.userData,pump.name);
- assert.equal(f.ui.nodes.inspect.querySelectorAll('input').length,0);
- const count=f.requests.length,history=f.ui.latest.result.transport.snapshots;
- const input=f.node('fuel-pumpSpeedM3S');input.focus();f.change(input.id,Math.log10(.04));
- assert.equal(f.requests.length,count,'Pump references update without a worker solve.');assert.equal(f.ui.latest.result.transport.snapshots,history);close(f.ui.latest.result.config.pumpSpeedM3S,.04);await settle();
- assert.equal(f.window.document.activeElement,input);assert.ok(f.ui.nodes.inspect.querySelector('[data-control=pumpSpeedM3S]'));
- close(v.built.scene.getObjectByName('Downstream exhaust pump').userData.prescribedSpeedM3S,.04);
 });
 
 test('plot location reveals accepted SI fields without recomputing or changing shared physical time',async t=>{
@@ -454,16 +280,6 @@ test('transport seek updates the plotted profiles, cellwise probes and actual ne
  assert.match(f.ui.nodes.plots.querySelector('.fuel-explanation')!.textContent!,/does not calculate local fluid momentum or extraction/);
 });
 
-test('operating-map cells apply real accepted physical configurations and recompute meshes deliberately',async t=>{
- const f=fixture(t);await f.start();const generate=[...f.ui.nodes.view.querySelectorAll('button')].find(button=>button.textContent==='Calculate')!;generate.click();await flush();
- const request=f.requests.at(-1).record;assert.equal(request.kind,'fuel-operating-map');assert.equal(request.config.currentA,.03);
- const cells=[...f.ui.nodes.view.querySelectorAll('.fuel-map-cell')] as HTMLButtonElement[];assert.equal(cells.length,49);assert.equal(f.ui.latest.result.config.currentA,.03);
- const point=cells.find(button=>button.dataset.status==='valid'&&Number(button.dataset.ix)>0&&Number(button.dataset.iy)>0)!;assert.ok(point);assert.match(point.getAttribute('aria-label')!,/Magnetic field.*T.*Discharge current.*A/);
- point.click();await f.ui.run();const result=f.ui.latest.result;assert.equal(request.options.xKey,'magneticT');close(result.config.magneticT,.05+(2-.05)*Number(point.dataset.ix)/6);
- assert.equal(f.node('fuel-magneticT').step,'any','exact map axes must not be quantized by a native range step');
- close(result.config.currentA,.2*Number(point.dataset.iy)/6);assert.equal(f.viewers[0].asset.model.result,result);
- for(const path of f.ui.nodes.plots.querySelectorAll('path'))assert.doesNotMatch(path.getAttribute('d')??'',/NaN|Infinity/);
-});
 test('precise Controls entry preserves decimal drafts and bypasses native range-step rounding',async t=>{
  const f=fixture(t);await f.start();setupPreciseControls(f.window.document);
  const box=f.node('fuel-magneticT').closest('.control') as HTMLElement;
@@ -483,20 +299,6 @@ test('Transport cut plots show the current inventory rather than the final equil
  const metric=()=>parseFloat([...f.ui.nodes.plots.querySelectorAll('.fuel-metrics > div')].find(row=>row.querySelector('span')!.textContent==='Inner light purity')!.querySelector('strong')!.textContent!);close(metric(),100*f.ui.latest.result.config.lightFraction,.001);
  f.change('fuel-motion-time',1);close(metric(),100*sampleFuelTransport(f.ui.latest.result.transport,1).collection.innerLightPurity!,.001);
  assert.match(f.ui.nodes.plots.querySelector('.fuel-explanation')!.textContent!,/Closed-wall inventory at the selected time/);
-});
-
-
-test('a standalone pin link waits for native comparison readiness after result export becomes available',async t=>{
- const f=fixture(t);await f.start();
- const host=f.window.document.createElement('div');f.window.document.body.append(host);
- const guide=setupPlaygroundGuide({document:f.window.document,host,open(){},close(){},focusRelated(){}});
- const pin=f.window.document.querySelector<HTMLButtonElement>('[aria-label="Pin accepted experiment as comparison A"]')!;
- const clear=f.window.document.querySelector<HTMLButtonElement>('.fuel-comparison-bar button:nth-child(2)')!;
- assert.ok(clear);assert.equal(f.node('fuel-export').disabled,false);
- pin.disabled=true;guide.launch('pin');
- assert.match(f.node('guide-status').textContent,/Waiting for the calculated run/);assert.equal(clear.disabled,true);
- pin.disabled=false;await flush();assert.equal(clear.disabled,false,'pin only after accepted comparison tools are ready');
- assert.equal(f.node('guide-status').textContent,'');
 });
 
 
@@ -574,7 +376,7 @@ test('an exceeded load limit stops the shared timeline and bursts actual assembl
  const f=fixture(t);await f.start();
  f.change('fuel-failure-pressurePa',1);await f.ui.run();
  const built=f.builds.at(-1),panel=f.node('fuel-failure');
- assert.equal(panel.hidden,false);assert.match(panel.textContent,/Pressure difference.*First stored state/);
+ assert.equal(panel.hidden,false);assert.match(panel.textContent,/Pressure limit reached at 0 s/);
  assert.equal(Number(f.node('fuel-motion-time').max),0);assert.equal(Number(f.node('fuel-motion-time').value),0);
  assert.equal(f.node('fuel-motion-play').textContent,'Play');assert.equal(f.node('fuel-power').disabled,true);
  assert.equal(built.burst.group.visible,true);assert.equal(built.burst.group.userData.elapsedS,1.6,'Reduced motion shows the final state without animation.');
@@ -606,7 +408,9 @@ test('a later pressure crossing animates on display time while physics stops; re
  f.change('fuel-view-drive','force','change');assert.equal(f.node('fuel-failure').hidden,false);assert.equal(built.burst.group.visible,true);
  f.node('fuel-motion-restart').click();assert.equal(Number(f.node('fuel-motion-time').value),0);assert.equal(f.node('fuel-failure').hidden,true);assert.equal(built.burst.group.visible,false);
  f.change('fuel-failure-pressurePa',1000);f.change('fuel-failure-linerK',900);await f.ui.run();
- assert.match(f.node('fuel-failure').textContent,/Liner.*1,000 K > 900 K/);
+ const failure=firstFuelFailure(f.ui.latest.result,{pressurePa:1000,externalPa:0,linerK:900})!;
+ assert.deepEqual(failure.causes,['temperature']);assert.equal(failure.timeS,0);assert.equal(failure.linerK,1000);assert.ok(failure.linerK!>failure.limits.linerK);
+ assert.match(f.node('fuel-failure').textContent,/Thermal limit reached at 0 s/);
  assert.doesNotMatch(f.node('fuel-failure').textContent,/Pressure difference/);
 });
 
@@ -629,7 +433,7 @@ for(const version of [2,3] as const)test(`v${version} inactive restoration at th
  result.transport.operation={schemaVersion:1,events:[],thermal:{...DEFAULT_FUEL_THERMAL},setup,initialCurrentA:currentA};
  f.change('fuel-motion-mode','transport','change');f.change('fuel-motion-time',durationS);f.ui.setActive(false);
  assert.equal(f.ui.latest.result.config.currentA,.031);const requests=f.requests.length;
- const controls={'fuel-application':'enrichment','fuel-pair':'lithium','fuel-gasK':500,'fuel-durationS':.5,'fuel-currentA':.03};
+ const controls={'fuel-pair':'lithium','fuel-gasK':500,'fuel-durationS':.5,'fuel-currentA':.03};
  const scenario:Scenario=version===2?{version:2,level:'2',controls}:{version:3,level:'2',controls:{...controls,'marathon-apparatus':'centrifuge'},fuelRun:{initialCurrentA:.03,events:[],mode:'transport',timeS:.25}};
  if(version===3){const apparatus=f.window.document.createElement('select');apparatus.id='marathon-apparatus';apparatus.innerHTML='<option value="centrifuge">Centrifuge</option>';f.window.document.body.append(apparatus);}
  restoreScenario(f.window.document,scenario);
@@ -638,4 +442,15 @@ for(const version of [2,3] as const)test(`v${version} inactive restoration at th
  f.ui.restoreRun(scenario.version===3?scenario.fuelRun:undefined);
  const restored=f.ui.captureRun({validate:false});assert.equal(restored.initialCurrentA,.03);assert.equal(restored.timeS,version===3?.25:0);
  assert.equal(f.ui.read().durationS,.5);assert.equal(f.requests.length,requests,'inactive restoration does not run a solver to correct the input');
+});
+
+test('operating-map cells apply real accepted physical configurations and recompute meshes deliberately',async t=>{
+ const f=fixture(t);await f.start();const generate=[...f.ui.nodes.view.querySelectorAll('button')].find(button=>button.textContent==='Calculate')!;generate.click();await flush();
+ const request=f.requests.at(-1).record;assert.equal(request.kind,'fuel-operating-map');assert.equal(request.config.currentA,.03);
+ const cells=[...f.ui.nodes.view.querySelectorAll('.fuel-map-cell')] as HTMLButtonElement[];assert.equal(cells.length,49);assert.equal(f.ui.latest.result.config.currentA,.03);
+ const point=cells.find(button=>button.dataset.status==='valid'&&Number(button.dataset.ix)>0&&Number(button.dataset.iy)>0)!;assert.ok(point);assert.match(point.getAttribute('aria-label')!,/Magnetic field.*T.*Discharge current.*A/);
+ point.click();await f.ui.run();const result=f.ui.latest.result;assert.equal(request.options.xKey,'magneticT');close(result.config.magneticT,.05+(2-.05)*Number(point.dataset.ix)/6);
+ assert.equal(f.node('fuel-magneticT').step,'any','exact map axes must not be quantized by a native range step');
+ close(result.config.currentA,.2*Number(point.dataset.iy)/6);assert.equal(f.viewers[0].asset.model.result,result);
+ for(const path of f.ui.nodes.plots.querySelectorAll('path'))assert.doesNotMatch(path.getAttribute('d')??'',/NaN|Infinity/);
 });

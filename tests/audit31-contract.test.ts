@@ -8,7 +8,7 @@ import {arrivalCurves} from '../src/ensemble.js';
 import {DEFAULT_CONFIG,simulate} from '../src/physics.js';
 
 function page(t:any){
- const page=new JSDOM(readFileSync('index.html','utf8'));
+ const page=new JSDOM(readFileSync('archive/retired-web-assets/legacy-index.html','utf8'));
  const prior=Object.getOwnPropertyDescriptor(globalThis,'document');
  Object.defineProperty(globalThis,'document',{configurable:true,value:page.window.document});
  t.after(()=>{page.window.close();if(prior)Object.defineProperty(globalThis,'document',prior);else Reflect.deleteProperty(globalThis,'document');});

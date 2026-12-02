@@ -8,7 +8,7 @@ import {setupFusionLaboratory,type FusionBeamResult} from '../src/fusion-ui.js';
 import {setupMarathonModels} from '../src/marathon-ui.js';
 import {setupNeutronTransport} from '../src/neutron-transport-ui.js';
 
-function fixture(t:{after:(fn:()=>void)=>void},html=readFileSync('index.html','utf8')){
+function fixture(t:{after:(fn:()=>void)=>void},html=readFileSync('archive/retired-web-assets/legacy-index.html','utf8')){
  const dom=new JSDOM(html),previous=Object.getOwnPropertyDescriptor(globalThis,'document');
  Object.defineProperty(globalThis,'document',{value:dom.window.document,configurable:true});
  t.after(()=>{dom.window.close();if(previous)Object.defineProperty(globalThis,'document',previous);else Reflect.deleteProperty(globalThis,'document');});
@@ -85,7 +85,7 @@ test('inactive Marathon restoration schedules no target worker and activation us
  })});
  t.after(()=>models.setActive(false));
  assert.equal(f.dom.window.document.querySelectorAll('.live-plots svg').length,0);
- assert.ok(f.node('decay-beam'));assert.ok(f.node('neutron-response-thickness'));assert.ok(f.node('implantation-reference-case'));
+ assert.ok(f.node('decay-beam'));assert.ok(f.node('neutron-response-thickness'));assert.equal(f.node('implantation-reference-case'),null);
  f.change('fusion-stopping-model','geant4-bragg','change');f.change('fusion-beamEnergyKeV','180');f.change('coupled-cooldownS','0');
  await new Promise(resolve=>setTimeout(resolve,300));assert.equal(sources.length,0);assert.equal(requests.length,0);
  models.setActive(true);assert.equal(sources.length,1);assert.equal(sources[0]!.config.beamEnergyKeV,180);
@@ -108,16 +108,4 @@ test('nested neutron references stay idle while inactive and calculate restored 
  ui.setActive(false);const oldPlot=decay.querySelector('svg');f.change('decay-beam','120');assert.equal(decay.querySelector('svg'),oldPlot);
  open(panel,false);ui.setActive(true);assert.equal(decay.querySelector('svg'),oldPlot);
  open(panel,true);assert.match(decay.querySelector('[role=status]')!.textContent!,/Cooldown begins at 120 s/);assert.notEqual(decay.querySelector('svg'),oldPlot);
-});
-
-test('recorded implantation plots wait for active reference disclosures and retain the selected case',t=>{
- const f=fixture(t),models=setupMarathonModels({active:false});t.after(()=>models.setActive(false));
- const select=f.node('implantation-reference-case') as HTMLSelectElement,recorded=select.closest('details')!;
- const open=(details:HTMLDetailsElement)=>{details.open=true;details.dispatchEvent(new f.dom.window.Event('toggle'));};
- open(models.target.references);open(recorded);f.change(select.id,'1','change');assert.equal(recorded.querySelector('svg'),null);
- models.setActive(true);assert.ok(recorded.querySelector('svg'));
- const sample=recorded.querySelector('svg')!;models.setActive(false);f.change(select.id,'2','change');assert.equal(recorded.querySelector('svg'),sample);
- models.setActive(true);assert.equal(select.value,'2');
- const data=JSON.parse(readFileSync('web-assets/marathon-reference/implantation-v35.json','utf8'));
- assert.match(recorded.querySelector('.live-plots')!.textContent!,new RegExp(`seed ${data.cases[2].seed}`));
 });

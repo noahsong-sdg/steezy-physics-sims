@@ -7,7 +7,7 @@ import {centrifugeDiagnostics} from '../src/centrifuge-diagnostics.js';
 import {equilibriumPresentation} from '../src/focused-diagnostics.js';
 import {DEFAULT_CONFIG} from '../src/physics.js';
 
-const html=readFileSync('index.html','utf8');
+const html=readFileSync('archive/retired-web-assets/legacy-index.html','utf8');
 const attributes=(tag:string)=>Object.fromEntries([...tag.matchAll(/([\w-]+)="([^"]*)"/g)].map(m=>[m[1],m[2]]));
 function controls(){
  const values=new Map<string,string>();

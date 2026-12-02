@@ -48,7 +48,7 @@ test('playground pins its source, cancels old work and clears stale asynchronous
  assert.equal(body.events.has('click'),false,'ordinary page clicks must not enter a level');
  node('neutral-density').value='1e18';node('mass-a').value='190';node('charge-b').value='3';
  const machine=navDom.window.document.querySelector('select')!;
- machine.value='1';machine.dispatchEvent(new navDom.window.Event('change'));
+ assert.equal(ui.restore({version:2,level:'1',controls:{}}),true);
  assert.equal(ui.level,'1');assert.equal(node('neutral-density').value,'0');
  assert.equal(node('mass-a').value,'40');assert.equal(node('charge-b').value,'1');
  assert.equal(node('resolution').value,'2e-8');assert.equal(node('particles').value,'96');
@@ -64,7 +64,7 @@ test('playground pins its source, cancels old work and clears stale asynchronous
 
 
 test('tutorial undo validates pending inputs and history before context changes while sharing still requires acceptance',async t=>{
- const dom=new JSDOM(readFileSync('index.html','utf8'),{url:'https://example.org/?level=2'}),doc=dom.window.document;
+ const dom=new JSDOM(readFileSync('archive/retired-web-assets/legacy-index.html','utf8'),{url:'https://example.org/?level=2'}),doc=dom.window.document;
  const controls=doc.createElement('div');controls.innerHTML='<select id="marathon-apparatus"><option value="centrifuge">Centrifuge</option><option value="source">Source</option></select><input id="fuel-currentA" type="number" min="0" max="0.2" value="0.031"><input id="fuel-durationS" type="number" min="0" max="60" value="1"><input id="fuel-thermal-enabled" type="checkbox" checked>';doc.body.append(controls);
  for(const [key,value]of Object.entries({document:doc,location:dom.window.location,history:dom.window.history,navigator:dom.window.navigator})){
   const previous=Object.getOwnPropertyDescriptor(globalThis,key);Object.defineProperty(globalThis,key,{value,configurable:true,writable:true});

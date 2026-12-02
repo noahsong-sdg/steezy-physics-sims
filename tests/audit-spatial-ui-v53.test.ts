@@ -15,6 +15,10 @@ function fixture(t:any){
  const graphics=[{createApparatusViewer:(_frame:any,value:any)=>{viewerOptions=value;return {load:async(asset:any)=>value.loader.loadAsync(asset.model),select(){},focus(id:string){focused.push(id);},refresh(){},resize(){},setAnimation(){},dispose(){}};}},
   {FUEL_COMPONENTS:[{id:'liner',name:'Liner',purpose:'Solid boundary',material:'Illustrative tungsten',basis:'Concept model'}],buildFuelCentrifugeGeometry:()=>({motion:{group:{visible:true},setSpecies(){},clock:()=>({secondsPerScreenSecond:.001,rotationSecondsPerScreenSecond:.001}),update:()=>({secondsPerScreenSecond:.001,speeds:{ion:0,neutral:0}})}})}];
  const ui=setupFuelCentrifuge({document:doc,loadGraphics:async()=>graphics,request:async(r:any)=>{requests.push(r);const rotor=simulateFuelCentrifuge(r.config,r.operation?.events);return {result:{...rotor,transport:simulateFuelOperation(rotor,r.operation,{cells:8,steps:32},r.resume)},producingCode:identity};}});
+ // These controller cases exercise an explicitly prescribed bath before thermal-model transitions.
+ (doc.getElementById('fuel-thermal-enabled') as HTMLInputElement).checked=false;
+ (doc.getElementById('fuel-thermal-model') as HTMLSelectElement).value='lumped';
+ (doc.getElementById('fuel-thermal-enabled') as HTMLInputElement).dispatchEvent(new doc.defaultView!.Event('change',{bubbles:true}));
  const node=(id:string)=>doc.getElementById(id) as any;
  const change=(id:string,value:string|number,type='input')=>{node(id).value=String(value);node(id).dispatchEvent(new dom.window.Event(type,{bubbles:true}));};
  const thermal=(enabled:boolean)=>{node('fuel-thermal-enabled').checked=enabled;node('fuel-thermal-enabled').dispatchEvent(new dom.window.Event('change',{bubbles:true}));};

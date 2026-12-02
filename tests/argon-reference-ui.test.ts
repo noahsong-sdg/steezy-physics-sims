@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {JSDOM} from 'jsdom';
 import {mountArgonReference} from '../src/argon-reference-ui.js';
-const bytes=readFileSync(new URL('../web-assets/argon-reference/v98.json',import.meta.url));
+const bytes=readFileSync(new URL('../archive/retired-web-assets/argon-reference/v98.json',import.meta.url));
 
 function setup(t:any,fetcher:any){
  const {window}=new JSDOM('<main></main>',{url:'https://example.org'}),doc=window.document;

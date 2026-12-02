@@ -14,7 +14,7 @@ import {setupPreciseControls} from '../src/precise-controls.js';
 const settle=()=>new Promise(resolve=>setTimeout(resolve,400));
 async function microtasks(){for(let i=0;i<8;i++)await Promise.resolve();}
 function deferred(){let resolve!:(value:any)=>void;const promise=new Promise<any>(done=>resolve=done);return {promise,resolve};}
-function documentFixture(t:any,html=readFileSync('index.html','utf8')){
+function documentFixture(t:any,html=readFileSync('archive/retired-web-assets/legacy-index.html','utf8')){
  const dom=new JSDOM(html,{url:'https://example.org/?level=2'}),doc=dom.window.document;
  const previous=Object.getOwnPropertyDescriptor(globalThis,'document');Object.defineProperty(globalThis,'document',{value:doc,configurable:true});
  t.after(()=>{dom.window.close();if(previous)Object.defineProperty(globalThis,'document',previous);else Reflect.deleteProperty(globalThis,'document');});

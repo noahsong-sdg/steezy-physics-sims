@@ -17,7 +17,7 @@ test('help page keeps density linear in centrifugal radial force balance',()=>{
 });
 
 function fixture(t:any,search='',mobile=false){
- const {window}=new JSDOM(readFileSync('index.html','utf8'),{url:'https://example.org/'+search}),doc=window.document;
+ const {window}=new JSDOM(readFileSync('archive/retired-web-assets/legacy-index.html','utf8'),{url:'https://example.org/'+search}),doc=window.document;
  for(const [key,value]of Object.entries({document:doc,location:window.location,history:window.history})){
   const previous=Object.getOwnPropertyDescriptor(globalThis,key);Object.defineProperty(globalThis,key,{value,configurable:true});
   t.after(()=>{if(previous)Object.defineProperty(globalThis,key,previous);else Reflect.deleteProperty(globalThis,key);});
@@ -27,7 +27,7 @@ function fixture(t:any,search='',mobile=false){
  const workspace=setupWorkspace({document:doc,matchMedia:()=>({matches:mobile,addEventListener(){}}),onContextChange:value=>contexts.push(value)});
  const ui=setupExperience({selectMode(){},invalidate(){},showView(){},showResearch(){},onLevelChange:level=>workspace.setLevel(level)});
  const node=(id:string)=>doc.getElementById(id)!;
- return {window,doc,ui,node,contexts,workspace,apparatus:node('marathon-apparatus') as HTMLSelectElement,machine:doc.querySelector<HTMLSelectElement>('.machine-selector')!,choose(value:string){const select=doc.querySelector<HTMLSelectElement>('.machine-selector')!;select.value=value;select.dispatchEvent(new window.Event('change'));}};
+ return {window,doc,ui,node,contexts,workspace,apparatus:node('marathon-apparatus') as HTMLSelectElement,machine:doc.querySelector<HTMLSelectElement>('.machine-selector')!,choose(value:string){if(['1','3','4'].includes(value)){assert.equal(ui.restore({version:2,level:value,controls:{}}),true);return;}const select=doc.querySelector<HTMLSelectElement>('.machine-selector')!;select.value=value;select.dispatchEvent(new window.Event('change'));}};
 }
 
 for(const mobile of [false,true])test(`one machine selector preserves scenes and controls (${mobile?'mobile':'desktop'})`,t=>{
@@ -35,10 +35,10 @@ for(const mobile of [false,true])test(`one machine selector preserves scenes and
  assert.equal(f.ui.level,'2');assert.equal(f.contexts.at(-1).marathon,'centrifuge');
  assert.equal(f.machine.value,'centrifuge');assert.equal(f.node('level-title').textContent,'Marathon centrifuge');
  assert.equal(f.apparatus.closest<HTMLElement>('.world-context')!.hidden,true);
- assert.deepEqual([...f.machine.options].map(option=>option.value),['centrifuge','source','antares','blanket','laurelin','smes','1','3','4']);
+ assert.deepEqual([...f.machine.options].map(option=>option.value),['centrifuge','source','smes','antares']);
  f.choose('3');const field=f.node('field') as HTMLInputElement;field.value='.17';
  f.choose('centrifuge');
- for(const scene of ['source','blanket']){
+ for(const scene of ['source']){
   f.machine.focus();f.choose(scene);
   assert.equal(f.ui.level,'2');assert.equal(f.contexts.at(-1).marathon,scene);assert.equal(f.machine.value,scene);
   assert.equal(f.doc.activeElement,f.machine);
@@ -84,7 +84,8 @@ test('legacy beam-target links retain their original apparatus while new centrif
 
 for(const machine of ['source','blanket'])test(`direct ${machine} machine links select the matching workspace`,t=>{
  const f=fixture(t,`?level=2&machine=${machine}`);
- assert.equal(f.apparatus.value,machine);assert.equal(f.machine.value,machine);
+ assert.equal(f.apparatus.value,machine);assert.equal(f.machine.value,machine==='blanket'?'':machine);
+ assert.equal([...f.machine.options].some(option=>option.value==='blanket'),false,'retired direct-link state must not reappear in the current collection');
  assert.equal(new URL(f.window.location.href).searchParams.get('machine'),machine);
  f.choose('centrifuge');assert.equal(new URL(f.window.location.href).searchParams.has('machine'),false);
 });

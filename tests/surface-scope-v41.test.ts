@@ -47,7 +47,7 @@ test('older or unsupported target reaction metadata cannot publish a generic neu
 });
 
 test('published coverage distinguishes current coupled target, retained references and bounded material studies',()=>{
- const coverage=readFileSync('web-assets/CORE-COVERAGE.md','utf8');
+ const coverage=readFileSync('archive/retired-web-assets/CORE-COVERAGE.md','utf8');
  const rows=coverage.split('\n').filter(line=>line.startsWith('|'));
  const coupled=rows.find(line=>line.startsWith('| Coupled target evolution |'));
  assert.ok(coupled);assert.match(coupled,/depth-resolved conduction/);assert.match(coupled,/temperature-dependent diffusion/);
