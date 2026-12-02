@@ -11,11 +11,11 @@ interface EngineeringCase {
 export interface TargetEngineeringReference {schemaVersion:number;qualified:boolean;scope:string;cases:EngineeringCase[]}
 
 /** Separate scenario results. These data never replace the live target state. */
-export function setupTargetEngineeringReference(host:HTMLElement,data:TargetEngineeringReference){
+export function setupTargetEngineeringReference(host:HTMLElement,data:TargetEngineeringReference,existingPanel?:HTMLDetailsElement){
  const doc=host.ownerDocument;
  const make=<K extends keyof HTMLElementTagNameMap>(tag:K,text?:string)=>{const node=doc.createElement(tag);if(text!==undefined)node.textContent=text;return node;};
- const panel=make('details');panel.id='target-engineering-reference';panel.className='finite-film-reference';
- panel.append(make('summary','Target engineering scenarios'));host.append(panel);
+ const panel=existingPanel??make('details');panel.id='target-engineering-reference';panel.className='finite-film-reference';
+ if(!existingPanel){panel.append(make('summary','Target engineering scenarios'));host.append(panel);}
  const valid=data.schemaVersion===1&&data.qualified===false&&data.scope==='recorded-target-engineering-scenarios'&&data.cases.length===2&&
   new Set(data.cases.map(c=>c.id)).size===2&&data.cases.every(c=>['copper','stainless316'].includes(c.id)&&c.qualified===false&&c.temperatureConverged&&!c.singlePhaseLimitExceeded&&
    [c.maximumK,c.maximumVonMisesPa,c.energyResidualJ,c.flow.pressureDropPa,c.flow.pumpPowerW,c.balances.netElectricEstimateJ].every(Number.isFinite)&&

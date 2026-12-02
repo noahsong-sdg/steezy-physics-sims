@@ -14,14 +14,14 @@ export interface BeamTargetReference {
 }
 
 /** Recorded native results. No interpolation into the current source settings. */
-export function setupBeamTargetReference(host:HTMLElement,data:BeamTargetReference){
+export function setupBeamTargetReference(host:HTMLElement,data:BeamTargetReference,existingPanel?:HTMLDetailsElement){
  const doc=host.ownerDocument;
  const make=<K extends keyof HTMLElementTagNameMap>(tag:K,text?:string)=>{
   const node=doc.createElement(tag);if(text!==undefined)node.textContent=text;return node;
  };
  const format=(value:number)=>Number(value.toPrecision(5)).toString();
- const panel=make('details');panel.id='salamander-reference';panel.className='finite-film-reference';
- panel.append(make('summary','SALAMANDER beam-target reference'));host.append(panel);
+ const panel=existingPanel??make('details');panel.id='salamander-reference';panel.className='finite-film-reference';
+ if(!existingPanel){panel.append(make('summary','SALAMANDER beam-target reference'));host.append(panel);}
  if(data.schemaVersion!==1||!data.qualified||data.scope!=='recorded-frozen-beam-target'||data.cases.length!==2||
   data.cases.some(c=>!Number.isFinite(c.controllerTemperatureBudgetK)||c.controllerTemperatureBudgetK<0||c.controllerTemperatureBudgetK>=.001)){
   panel.append(make('p','This recorded dataset has not passed the required temperature checks.'));

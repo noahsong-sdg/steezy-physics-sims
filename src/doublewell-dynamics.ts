@@ -109,8 +109,7 @@ function equilibriumRadii(c:DoublewellConfig,s:IonSpecies){
 export function simulateDoublewell(c:DoublewellConfig,executionMode:DoublewellExecutionMode='interactive',kernel?:import('./rust-coulomb.js').CoulombBatchKernel,
  particleObserver?:(time:number,particles:readonly Readonly<Particle&IonSpecies&{active:boolean}>[])=>void){
  validateDoublewell(c,executionMode);
- if(kernel&&(c.collisionScattering??'takizuka-abe')!=='takizuka-abe')throw new Error('Select Takizuka–Abe scattering for the Rust batch kernel.');
- if(kernel?.resident&&c.collisions&&c.collisionMethod==='axisymmetric')throw new Error('Resident particles currently require Cartesian collision cells.');
+ if(kernel&&!kernel.resident&&(c.collisionScattering??'takizuka-abe')!=='takizuka-abe')throw new Error('Select Takizuka–Abe scattering for the Rust batch kernel.');
  const tables=c.initialState==='equilibrium'?c.species.map(s=>equilibriumRadii(c,s)):null;
  const peakRatios=tables?.map(t=>t.peakRatio)??[1,1];
  const meanZ=c.species.reduce((sum,s)=>sum+s.chargeState,0)/2;
@@ -183,7 +182,7 @@ export function simulateDoublewell(c:DoublewellConfig,executionMode:DoublewellEx
    const density=cellData.densityM3;
    if(!Number.isFinite(density))throw new Error('A collision cell has zero physical volume.');
    if(kernel?.resident&&'indices' in cellData){
-    const d=kernel.resident.collideIndices(cellData.indices,density,c.coulombLog,dt,c.magneticT,collisionRandom);
+    const d=kernel.resident.collideIndices(cellData.indices,density,c.coulombLog,dt,c.magneticT,collisionRandom,c.collisionMethod,c.collisionScattering);
     collisions.pairs+=d[0];collisions.maxVariance=Math.max(collisions.maxVariance,d[1]);
     collisions.largeAnglePairs+=d[3];collisions.unpairedIonSteps+=d[4];
     collisionTorque+=d[6];absoluteCellTorque+=Math.abs(d[6]);absolutePairTorque+=d[7];pairTorqueSquares+=d[8];
@@ -220,7 +219,7 @@ export function simulateDoublewell(c:DoublewellConfig,executionMode:DoublewellEx
  const history:Snapshot[]=[];
  const regimeHistory:{time:number;assessment:ReturnType<typeof inspectDoublewellRegime>}[]=[];
  function record(time:number){
-  const nativeRegime=c.collisionMethod!=='axisymmetric'?kernel?.resident:undefined;
+  const nativeRegime=kernel?.resident;
   const cells=nativeRegime?[]:collisionCells();
   // Ring cells combine azimuths: temperature/drift must use each ion's local
   // cylindrical frame or rigid rotation would be mistaken for thermal spread.
