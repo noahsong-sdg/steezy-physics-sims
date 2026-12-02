@@ -77,8 +77,28 @@ jobs:
           docker run --rm --network none --memory 1g --cpus 1 --cap-drop ALL --security-opt no-new-privileges --user "$(id -u):$(id -g)" --volume "$PWD:/work" --workdir /work --env HOME=/tmp --env OPENBLAS_NUM_THREADS=1 --env OMP_NUM_THREADS=1 --env MKL_NUM_THREADS=1 --env UNIT_SHARD mass-spinner-check sh -eu -c '
             node --import tsx --test --test-concurrency=1 --test-shard="$UNIT_SHARD/4" tests/*.test.ts
           '
+  browser-tools:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: ci
+      - name: Build locked browser tools once
+        run: |
+          docker build -t mass-spinner-browser -f ci/Dockerfile.browser .
+          mkdir browser-tools
+          docker save mass-spinner-browser | gzip -1 > browser-tools/image.tar.gz
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: browser-tools
+          path: browser-tools/
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
   browser:
-    needs: verify
+    needs: [verify, browser-tools]
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     strategy:
@@ -100,15 +120,19 @@ jobs:
         with:
           name: candidate-site
           path: release/
-      - name: Prepare isolated Chromium and locked dependencies
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: browser-tools
+          path: browser-tools/
+      - name: Load the shared locked browser tools
         run: |
-          docker build -t mass-spinner-browser -f ci/Dockerfile.browser .
+          gzip -dc browser-tools/image.tar.gz | docker load
           docker image inspect mass-spinner-browser --format '{{.Id}}'
-          docker run --rm --memory 1g --cpus 1 --cap-drop ALL --security-opt no-new-privileges --user "$(id -u):$(id -g)" -v "$PWD:/work" -w /work -e HOME=/tmp mass-spinner-browser npm ci --ignore-scripts --no-audit --no-fund
       - name: Verify exact candidate browser partition ${{ matrix.shard }}
         run: |
           # SwiftShader and the physics worker share the runner's four CPUs.
           docker run --rm --network none --memory 2g --cpus 4 --cap-drop ALL --security-opt no-new-privileges --user "$(id -u):$(id -g)" -v "$PWD:/work" -w /work -e HOME=/tmp -e PLAYWRIGHT_SHARD mass-spinner-browser sh -eu -c '
+            ln -s /opt/browser-deps/node_modules node_modules
             npm run release:verify
             node scripts/browser-partitions.mjs 32 "$PLAYWRIGHT_SHARD"
             status=0

@@ -46,6 +46,8 @@ test('accelerator renders geometry and redraws after WebGL restoration',async({p
   }
  });
  await page.goto('/antares-accelerator.html');
+ await expect(page.locator('#accelerator-scene')).toHaveAttribute('data-concept','electric');
+ await page.locator('#accelerator-scene').evaluate(()=>new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
  const frame=()=>page.evaluate(()=>(window as unknown as {beamFrame?:{colors:number;draws:number}}).beamFrame);
  await expect.poll(async()=>(await frame())?.colors??0).toBeGreaterThan(20);const before=(await frame())!.draws;
  await page.locator('#accelerator-scene').evaluate(async node=>{const gl=(node as HTMLCanvasElement).getContext('webgl2')!,extension=gl.getExtension('WEBGL_lose_context');if(!extension)throw new Error('Context-loss extension is required.');await new Promise<void>(resolve=>{node.addEventListener('webglcontextrestored',()=>resolve(),{once:true});node.addEventListener('webglcontextlost',()=>setTimeout(()=>extension.restoreContext(),100),{once:true});extension.loseContext();});});

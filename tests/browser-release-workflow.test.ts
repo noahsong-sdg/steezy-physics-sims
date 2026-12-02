@@ -38,7 +38,7 @@ test('isolated browser projects retain all tests and independent evidence within
  const config=readFileSync('playwright.config.ts','utf8');
  assert.match(config,/workers:1,fullyParallel:true,retries:0/,'partition individual tests without concurrent GPU workloads or retries');
  assert.ok(browser);
- assert.match(browser,/^    needs: verify$/m);
+ assert.match(browser,/^    needs: \[verify, browser-tools\]$/m);
  assert.match(browser,/^    timeout-minutes: 25$/m);
  assert.match(browser,/^      fail-fast: false$/m,'one failed layout must not cancel the other layout');
  const configured=[...config.matchAll(/\{name:'([^']+)',use:/g)].map(match=>match[1]);
@@ -93,4 +93,18 @@ test('unit partitions overlap the build but remain required for artifact admissi
  assert.match(jobs.verify,/node --import tsx --test tests\/fuel-equilibrium\.test\.ts[\s\S]*npm run build[\s\S]*cp output\/equilibrium-qualification\.json/,'regenerate the numerical receipt before sealing the candidate');
  assert.match(jobs.verify,/npm run typecheck[\s\S]*npm run lint[\s\S]*python3 -m unittest[\s\S]*npm run build/);
  assert.match(jobs.qualify,/^    needs: \[verify, unit, browser\]$/m);
+});
+
+
+test('browser runners reuse the exact same-run tools image with locked offline dependencies',()=>{
+ const tools=jobs['browser-tools'];assert.ok(tools);assert.doesNotMatch(tools,/^    needs:/m);
+ assert.match(tools,/docker build -t mass-spinner-browser -f ci\/Dockerfile.browser/);
+ assert.match(tools,/docker save mass-spinner-browser \| gzip -1/);
+ assert.match(tools,/name: browser-tools/);assert.match(tools,/compression-level: 0/);
+ assert.match(jobs.browser,/name: browser-tools/);assert.match(jobs.browser,/gzip -dc browser-tools\/image.tar.gz \| docker load/);
+ assert.doesNotMatch(jobs.browser,/docker build|npm ci|npm install|run-id:/);
+ assert.match(jobs.browser,/ln -s \/opt\/browser-deps\/node_modules node_modules/);
+ const image=readFileSync('ci/Dockerfile.browser','utf8');
+ assert.match(image,/COPY package.json package-lock.json \.\//);
+ assert.match(image,/RUN npm ci --ignore-scripts --no-audit --no-fund/);
 });
