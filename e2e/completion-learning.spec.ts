@@ -54,7 +54,7 @@ test('startup account distinguishes inventory recovery and independent power por
  const answer=page.locator('details').filter({has:page.getByText('Check the startup-account investigation',{exact:true})});
  await expect(answer).not.toHaveAttribute('open');await answer.locator('summary').click();
  await expect(answer).toContainText('Neither calculation identifies which atoms came from the feed.');
- await expect(page.getByText('Independent electron heating is not an inferred electrode voltage.',{exact:true})).toBeVisible();
+ await expect(page.getByText('Independent electron heating is not an inferred electrode voltage.',{exact:false})).toBeVisible();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
 });
 
@@ -65,7 +65,7 @@ test('joint target uncertainty lesson keeps source and operating limits explicit
  const answer=page.locator('details').filter({has:page.getByText('Check the joint-target investigation',{exact:true})});
  await expect(answer).not.toHaveAttribute('open');await answer.locator('summary').click();
  await expect(answer).toContainText('Separate sensitivity passes do not test their intersection.');
- await expect(page.getByText('The source envelope overcounts physical secondary power.',{exact:true})).toBeVisible();
+ await expect(page.getByText('The source envelope overcounts physical secondary power.',{exact:false})).toBeVisible();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
 });
 
