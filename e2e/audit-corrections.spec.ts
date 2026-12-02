@@ -5,9 +5,15 @@ async function accepted(page:Page){
  await expect(page.locator('#fuel-render > .apparatus-frame:not(.fuel-baseline) canvas')).toBeVisible({timeout:30_000});
 }
 
+// A viewport command can finish before mobile emulation delivers a rendered layout.
+async function resize(page:Page,size:{width:number;height:number}){
+ await page.setViewportSize(size);
+ await page.evaluate(()=>new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+}
+
 test('compact playback retains primary controls, usable scene space and focus across layouts',async({page},info)=>{
  await page.goto('/?level=2');await accepted(page);
- await page.setViewportSize({width:390,height:844});
+ await resize(page,{width:390,height:844});
  const panel=page.locator('.fuel-motion'),details=panel.locator('.fuel-motion-details'),summary=details.locator('summary');
  await expect(panel).toHaveClass(/fuel-motion-compact/);await expect(details).not.toHaveAttribute('open');
  for(const id of ['fuel-motion-mode','fuel-motion-play','fuel-power','fuel-motion-time','fuel-motion-time-label'])await expect(page.locator('#'+id)).toBeVisible();
@@ -26,13 +32,13 @@ test('compact playback retains primary controls, usable scene space and focus ac
  await expect.poll(inset).toBeGreaterThan(closedInset);
  await expect(page.locator('#fuel-currentA')).toHaveValue(current);await expect(page.locator('#fuel-motion-time')).toHaveValue(time);
  await page.locator('#fuel-motion-restart').focus();
- await page.setViewportSize({width:1000,height:844});await expect(panel).not.toHaveClass(/fuel-motion-compact/);await expect(details).toHaveAttribute('open','');
- await page.setViewportSize({width:390,height:844});
+ await resize(page,{width:1000,height:844});await expect(panel).not.toHaveClass(/fuel-motion-compact/);await expect(details).toHaveAttribute('open','');
+ await resize(page,{width:390,height:844});
  // Wait for the responsive transition before checking its disclosure and focus effects.
  await expect(panel).toHaveClass(/fuel-motion-compact/);
  await expect(details).not.toHaveAttribute('open');await expect(summary).toBeFocused();
- await page.setViewportSize({width:1000,height:844});await expect(panel).not.toHaveClass(/fuel-motion-compact/);await expect(page.locator('#fuel-motion-restart')).toBeFocused();
- await page.setViewportSize({width:520,height:390});await expect(panel).toHaveClass(/fuel-motion-compact/);
+ await resize(page,{width:1000,height:844});await expect(panel).not.toHaveClass(/fuel-motion-compact/);await expect(page.locator('#fuel-motion-restart')).toBeFocused();
+ await resize(page,{width:520,height:390});await expect(panel).toHaveClass(/fuel-motion-compact/);
  await expect.poll(async()=>{const a=(await panel.boundingBox())!,b=(await page.locator('#fuel-render').boundingBox())!;return a.y-b.y;}).toBeGreaterThanOrEqual(7);
  await summary.click();await expect(details).toHaveAttribute('open','');
  await expect.poll(async()=>{const a=(await panel.boundingBox())!,b=(await page.locator('#fuel-render').boundingBox())!;return a.y-b.y;}).toBeGreaterThanOrEqual(7);
@@ -40,7 +46,7 @@ test('compact playback retains primary controls, usable scene space and focus ac
 });
 
 test('saved playback placement remains bounded when full-width details expand',async({page})=>{
- await page.setViewportSize({width:390,height:844});
+ await resize(page,{width:390,height:844});
  await page.addInitScript(()=>localStorage.setItem('mass-spinner-playback-v1',JSON.stringify({version:1,x:.95,y:.95})));
  await page.goto('/?level=2');await accepted(page);
  const panel=page.locator('.fuel-motion'),details=panel.locator('.fuel-motion-details');
@@ -53,7 +59,7 @@ test('saved playback placement remains bounded when full-width details expand',a
 });
 
 test('saved right-edge playback stays usable when the tutorial opens and the scene resizes',async({page},info)=>{
- await page.setViewportSize({width:1280,height:900});
+ await resize(page,{width:1280,height:900});
  await page.addInitScript(()=>localStorage.setItem('mass-spinner-playback-v1',JSON.stringify({version:1,x:1,y:0})));
  await page.goto('/?level=2&lesson=/guide.html%23rotation&try=momentum');await accepted(page);
  const panel=page.locator('.fuel-motion'),play=page.locator('#fuel-motion-play'),time=page.locator('#fuel-motion-time');
@@ -80,7 +86,7 @@ test('saved right-edge playback stays usable when the tutorial opens and the sce
  await page.getByRole('button',{name:'Close Tutorials',exact:true}).click();await expect(page.locator('#window-guide')).toBeHidden();await expect.poll(bounded).toBe(true);
  await page.getByRole('button',{name:'Docs & tutorials',exact:true}).click();await expect(page.locator('#window-guide')).toBeVisible();await expect.poll(bounded).toBe(true);
  await expect(time).toHaveValue(elapsed);
- await page.setViewportSize({width:390,height:844});await expect(panel).toHaveClass(/fuel-motion-compact/);await expect.poll(bounded).toBe(true);
+ await resize(page,{width:390,height:844});await expect(panel).toHaveClass(/fuel-motion-compact/);await expect.poll(bounded).toBe(true);
  await expect(time).toHaveValue(elapsed);
  await info.attach('saved-right-edge-playback',{body:await page.screenshot({fullPage:true}),contentType:'image/png'});
 });

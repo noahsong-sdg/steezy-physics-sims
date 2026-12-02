@@ -44,10 +44,10 @@ test('isolated browser projects retain all tests and independent evidence within
  const configured=[...config.matchAll(/\{name:'([^']+)',use:/g)].map(match=>match[1]);
  assert.deepEqual(configured,['desktop','phone']);
  const shards=/^        shard: \[([^\]]+)\]$/m.exec(browser)?.[1].split(',').map(Number);
- assert.deepEqual(shards,Array.from({length:20},(_,i)=>i+1));
+ assert.deepEqual(shards,Array.from({length:32},(_,i)=>i+1));
  assert.match(browser,/PLAYWRIGHT_SHARD: \$\{\{ matrix.shard \}\}/);
  assert.match(browser,/-e PLAYWRIGHT_SHARD mass-spinner-browser/);
- assert.match(browser,/node scripts\/browser-partitions\.mjs 20 "\$PLAYWRIGHT_SHARD"/);
+ assert.match(browser,/node scripts\/browser-partitions\.mjs 32 "\$PLAYWRIGHT_SHARD"/);
  assert.match(browser,/--network none --memory 2g --cpus 4/);
  const commands=browser.split('mass-spinner-browser sh -eu -c')[1].split("\n          '")[0];
  const before=commands.indexOf('npm run release:verify'),tests=commands.indexOf('npm run test:browser -- --test-list=browser-plan/selected-tests.txt || status=$?');
@@ -55,7 +55,7 @@ test('isolated browser projects retain all tests and independent evidence within
  assert.ok(before>=0&&before<tests&&tests<gate&&gate<after,'digest verification must surround successful browser tests');
  assert.doesNotMatch(commands,/--(?:grep|retries|timeout|pass-with-no-tests|workers)\b|--project=(?:desktop|phone)\b/);
  assert.doesNotMatch(commands,/--shard=|--project=/,'the complete inventory planner owns assignment');
- assert.match(commands,/node scripts\/browser-partitions\.mjs 20/);
+ assert.match(commands,/node scripts\/browser-partitions\.mjs 32/);
  assert.doesNotMatch(browser,/continue-on-error:/);
  assert.match(browser,/if: always\(\)/);
  assert.match(browser,/name: browser-evidence-\$\{\{ matrix.shard \}\}/);
