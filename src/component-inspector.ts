@@ -5,8 +5,10 @@ import type {Component} from './component-catalog.js';
 import type {Camera, Color, Material, Mesh, Object3D, Raycaster, Vector2} from 'three';
 
 type InspectorSelection = (id: string, notify: boolean) => void;
+export type PickTools = {Raycaster: typeof Raycaster; Vector2: typeof Vector2};
 export type ComponentInspectorOptions = {
- THREE: {Raycaster: typeof Raycaster; Vector2: typeof Vector2};
+ THREE?: PickTools;
+ getPickTools?: () => PickTools | null | undefined;
  canvas: HTMLCanvasElement;
  getHardware: () => Object3D | null | undefined;
  getCamera: () => Camera | null | undefined;
@@ -41,7 +43,7 @@ function inspector(doc: Document,host: HTMLElement,components: Component[],onSel
 }
 
 /** Pointer picking has no effect on the physics, camera or shared source materials. */
-export function setupComponentInspectors({THREE,canvas,getHardware,getCamera,canPick,onFusionSelect,onInspect,document:doc=document}: ComponentInspectorOptions){
+export function setupComponentInspectors({THREE,getPickTools,canvas,getHardware,getCamera,canPick,onFusionSelect,onInspect,document:doc=document}: ComponentInspectorOptions){
  let highlights: [Mesh, Material, HighlightMaterial][]=[],pointer: {id: number; x: number; y: number} | undefined;
  function clear(){
   for(const [mesh,original,highlight]of highlights){
@@ -73,7 +75,7 @@ export function setupComponentInspectors({THREE,canvas,getHardware,getCamera,can
   region.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();fusion.select(id);}});
   regions.set(id,region);svg.append(region);
  }
- const ray=new THREE.Raycaster(),point=new THREE.Vector2();
+ let ray: Raycaster | undefined,point: Vector2 | undefined;
  canvas.addEventListener('pointerdown',event=>{pointer=event.isPrimary!==false&&event.button===0?{id:event.pointerId,x:event.clientX,y:event.clientY}:undefined;});
  canvas.addEventListener('pointermove',event=>{if(pointer?.id===event.pointerId&&Math.hypot(event.clientX-pointer.x,event.clientY-pointer.y)>5)pointer=undefined;});
  canvas.addEventListener('pointercancel',()=>{pointer=undefined;});
@@ -82,6 +84,10 @@ export function setupComponentInspectors({THREE,canvas,getHardware,getCamera,can
   if(!start||start.id!==event.pointerId||Math.hypot(event.clientX-start.x,event.clientY-start.y)>5||!canPick())return;
   const hardware=getHardware(),camera=getCamera(),bounds=canvas.getBoundingClientRect();
   if(!hardware||!camera||bounds.width<=0||bounds.height<=0)return;
+  if(!ray||!point){
+   const tools=THREE??getPickTools?.();if(!tools)return;
+   ray=new tools.Raycaster();point=new tools.Vector2();
+  }
   point.set((event.clientX-bounds.left)/bounds.width*2-1,1-(event.clientY-bounds.top)/bounds.height*2);
   camera.updateMatrixWorld();hardware.updateWorldMatrix(true,true);ray.setFromCamera(point,camera);
   // The nearest visible solid surface wins; decorative trajectories are never pick targets.

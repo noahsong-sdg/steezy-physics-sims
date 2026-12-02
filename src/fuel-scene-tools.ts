@@ -4,16 +4,16 @@ import {fuelGasCell} from './fuel-gas-cell.js';
 import {createFuelCutFaces, type FuelShellMesh} from './fuel-cut-faces.js';
 import type {FuelRenderResult, FuelSpecies, createFuelMotion} from './fuel-motion.js';
 import type {FuelFieldState, FuelFieldSample} from './fuel-field.js';
-import type {FuelConfig} from './fuel-centrifuge.js';
 export type {FuelSpecies} from './fuel-motion.js';
 import {createFuelFieldSampler} from './fuel-field.js';
 export {sampleFuelField} from './fuel-field.js';
+import {FUEL_COMPONENT_CONTROLS,type NumericFuelControlKey} from './fuel-component-controls.js';
+export {FUEL_COMPONENT_CONTROLS,type NumericFuelControlKey};
 
 export type FuelFieldLayer = 'composition' | 'enrichment' | 'density' | 'speed' | 'temperature';
 export type FuelStaging = {cutaway?: number; ghost?: boolean; explode?: number};
 export type FuelColorDomain = readonly [number,number];
 export type FuelColorDomains = Partial<Record<FuelFieldLayer,FuelColorDomain>>;
-export type NumericFuelControlKey = {[K in keyof FuelConfig]: FuelConfig[K] extends number ? K : never}[keyof FuelConfig];
 export type FuelHit = Pick<THREE.Intersection,'object' | 'point'> & {face?: Pick<NonNullable<THREE.Intersection['face']>,'materialIndex'> | null};
 type MaterialObject = THREE.Object3D & {material?: THREE.Material | THREE.Material[]};
 type DriveResourceObject = THREE.Object3D & {geometry?: THREE.BufferGeometry; material?: THREE.Material};
@@ -31,7 +31,6 @@ const DENSITY_COLORS=['#18272e','#d8e6ee'];
 const LAYERS: Record<FuelFieldLayer,{label: string; unit: string}>={composition:{label:'Light fraction',unit:''},enrichment:{label:'Δ light fraction · color clipped at ±0.01',unit:''},density:{label:'Neutral density',unit:'m⁻³'},speed:{label:'Neutral bulk speed',unit:'m/s'},temperature:{label:'Neutral temperature',unit:'K'}};
 const EQUILIBRIUM='Radial equilibrium reference';
 const TRANSIENT='Coupled rotor and radial transport · reflecting wall';
-export const FUEL_COMPONENT_CONTROLS: Readonly<Record<string,readonly NumericFuelControlKey[]>>=Object.freeze({coils:['magneticT'],electrodes:['currentA','driveInnerFraction'],supply:['currentA'],pump:['pumpSpeedM3S'],liner:['linerK'],'light-outlet':['cutFraction'],feed:['conductanceM3S']});
 
 function bounded(value: number,min: number,max: number,name: string){
  if(!Number.isFinite(value)||value<min||value>max)throw new RangeError(`${name} must lie in [${min}, ${max}].`);

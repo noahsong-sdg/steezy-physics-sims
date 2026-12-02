@@ -28,7 +28,7 @@ test('resident local regimes preserve drift, sparse minorities, merged identitie
   [...thermal(40,0).map(p=>({...p,position:[-.1,.01,.1] as Vec})),
    ...thermal(84,5,[1e5,0,0]).map(p=>({...p,position:[.1,.01,.1] as Vec})),
    ...thermal(40,5).slice(0,3).map(p=>({...p,position:[.01,.01,.3] as Vec}))]];
- for(const ions of cases)for(const method of ['fixed','adaptive'] as const)for(const densityM3 of [1e18,1e30]){
+ for(const ions of cases)for(const method of ['fixed','adaptive','axisymmetric'] as const)for(const densityM3 of [1e18,1e30]){
   const kernel=await loadRustParticles(true),c={...DEFAULT_DOUBLEWELL,collisionMethod:method};
   try{
    kernel.resident!.attach(structuredClone(ions));
@@ -37,7 +37,6 @@ test('resident local regimes preserve drift, sparse minorities, merged identitie
    const cells=kernel.resident!.partition(c,weight).map(cell=>({ions:Array.from(cell.indices,i=>ions[i]),densityM3:cell.densityM3}));
    const sampled=kernel.resident!.regimeSamples(c,weight);
    for(const peak of [undefined,1e26])near(inspectSampledDoublewellRegime(c,sampled,peak),inspectDoublewellRegime(c,cells,peak));
-   assert.throws(()=>kernel.resident!.regimeSamples({...c,collisionMethod:'axisymmetric'},weight),/Cartesian/);
   }finally{kernel.dispose();}
  }
 });
