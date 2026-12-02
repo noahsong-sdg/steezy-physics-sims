@@ -1,4 +1,4 @@
-import {expectRetainedReference} from './reference-helper';
+import {expectRetainedReference} from './reference-helper.js';
 import {test,expect} from '@playwright/test';
 
 test('rare-score lesson connects prediction, plot, derivation and evidence',async({page},info)=>{

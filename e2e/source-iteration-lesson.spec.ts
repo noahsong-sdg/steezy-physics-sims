@@ -1,4 +1,4 @@
-import {expectRetainedReference} from './reference-helper';
+import {expectRetainedReference} from './reference-helper.js';
 import {test,expect} from '@playwright/test';
 
 test('source iteration lesson fits and reveals reasoning on each viewport',async({page})=>{

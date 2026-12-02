@@ -1,4 +1,4 @@
-import {expectRetainedReference} from './reference-helper';
+import {expectRetainedReference} from './reference-helper.js';
 import {test,expect} from '@playwright/test';
 
 test('electron-energy contents link opens the prediction and worked answer',async({page},info)=>{

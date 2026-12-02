@@ -1,4 +1,4 @@
-import {expectRetainedReference} from './reference-helper';
+import {expectRetainedReference} from './reference-helper.js';
 import {test,expect} from '@playwright/test';
 
 test('activation exercise keeps the data conflict and transfer limits visible',async({page})=>{

@@ -1,4 +1,4 @@
-import {expectRetainedReference} from './reference-helper';
+import {expectRetainedReference} from './reference-helper.js';
 import {test,expect} from '@playwright/test';
 
 test('thermal tutorial exposes wall prediction and readable boundary equations',async({page},info)=>{
