@@ -99,12 +99,14 @@ test('unit partitions overlap the build but remain required for artifact admissi
 test('browser runners reuse the exact same-run tools image with locked offline dependencies',()=>{
  const tools=jobs['browser-tools'];assert.ok(tools);assert.doesNotMatch(tools,/^    needs:/m);
  assert.match(tools,/docker build -t mass-spinner-browser -f ci\/Dockerfile.browser/);
- assert.match(tools,/docker save mass-spinner-browser \| gzip -1/);
+ assert.match(tools,/docker save mass-spinner-browser \| zstd -T4 -1/);
  assert.match(tools,/name: browser-tools/);assert.match(tools,/compression-level: 0/);
- assert.match(jobs.browser,/name: browser-tools/);assert.match(jobs.browser,/gzip -dc browser-tools\/image.tar.gz \| docker load/);
+ assert.match(jobs.browser,/name: browser-tools/);assert.match(jobs.browser,/zstd -dc browser-tools\/image.tar.zst \| docker load/);
  assert.doesNotMatch(jobs.browser,/docker build|npm ci|npm install|run-id:/);
  assert.match(jobs.browser,/ln -s \/opt\/browser-deps\/node_modules node_modules/);
  const image=readFileSync('ci/Dockerfile.browser','utf8');
+ assert.match(image,/bookworm-slim@sha256:[a-f0-9]{64}/);
+ assert.match(image,/playwright install --with-deps --only-shell chromium/);
  assert.match(image,/COPY package.json package-lock.json \.\//);
  assert.match(image,/RUN npm ci --ignore-scripts --no-audit --no-fund/);
 });

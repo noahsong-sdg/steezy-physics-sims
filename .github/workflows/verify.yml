@@ -89,7 +89,8 @@ jobs:
         run: |
           docker build -t mass-spinner-browser -f ci/Dockerfile.browser .
           mkdir browser-tools
-          docker save mass-spinner-browser | gzip -1 > browser-tools/image.tar.gz
+          set -o pipefail
+          docker save mass-spinner-browser | zstd -T4 -1 -o browser-tools/image.tar.zst
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: browser-tools
@@ -126,7 +127,8 @@ jobs:
           path: browser-tools/
       - name: Load the shared locked browser tools
         run: |
-          gzip -dc browser-tools/image.tar.gz | docker load
+          set -o pipefail
+          zstd -dc browser-tools/image.tar.zst | docker load
           docker image inspect mass-spinner-browser --format '{{.Id}}'
       - name: Verify exact candidate browser partition ${{ matrix.shard }}
         run: |
