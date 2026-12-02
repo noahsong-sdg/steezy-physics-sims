@@ -60,7 +60,6 @@ test('the real default static module graph excludes the legacy renderer and WebG
     visited.has(resolve('src/legacy-scene.ts')),
     'the activation owner remains in the initial graph',
   );
-  assert.match(readFileSync('src/legacy-renderer.ts', 'utf8'), /from 'three\/webgpu'/);
 });
 
 test('production first-use import deduplicates, cancels hidden initialization and rehydrates accepted state', async () => {

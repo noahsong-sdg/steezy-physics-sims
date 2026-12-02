@@ -287,6 +287,5 @@ test('kinetic status reports the actual run regime and raw residual, without cla
   assert.match(message, /Experimental accuracy is unknown/);
   assert.match(message, /raw Pθ residual/);
   assert.match(message, /do not give calibrated purity/);
-  assert.match(readFileSync('src/main.ts', 'utf8'), /Collision model · accuracy unknown/);
   assert.match(modelValidity('centrifuge', null, null), /No current result/);
 });

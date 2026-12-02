@@ -1,7 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { writeFileSync, readFileSync } from 'node:fs';
-import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import {
   DEFAULT_FUSION_BEAM,
   simulateFusionBeam,
@@ -13,7 +12,6 @@ import { mercury197GroundStateBatch, HG197_HALF_LIFE_HOURS } from '../src/blanke
 import { JSDOM } from 'jsdom';
 import { setupBlanketExplorer } from '../src/blanket-ui.js';
 
-const evidence: any = { scope: 'Independent audit witnesses, not measured Marathon qualification' };
 const relative = (a: number, b: number) =>
   Math.abs(a - b) / Math.max(Math.abs(a), Math.abs(b), 1e-300);
 
@@ -22,10 +20,6 @@ test('constant-energy cold-target attenuation and particle-current conversion', 
   const expected = -Math.expm1(-r.config.targetColumnM2 * dtCrossSectionM2(60));
   assert.ok(relative(r.fusionProbability, expected) < 1e-12);
   assert.ok(relative(r.neutronRateS, (r.config.beamCurrentA / 1.602176634e-19) * expected) < 1e-12);
-  evidence.constantEnergy = {
-    probability: r.fusionProbability,
-    crossSectionBarn: dtCrossSectionM2(60) / 1e-28,
-  };
 });
 
 test('mean product powers agree with independent angular two-body quadrature', () => {
@@ -55,11 +49,6 @@ test('mean product powers agree with independent angular two-body quadrature', (
   assert.ok(relative(r.alphaPowerW / rateEnergy, alpha) < 2e-12);
   assert.ok(Math.abs(neutron + alpha - Q - E) < 1e-8);
   assert.ok(Math.abs(r.relativeEnergyResidual!) < 1e-12);
-  evidence.kinematics = {
-    meanNeutronKeV: neutron,
-    meanAlphaKeV: alpha,
-    qualification: 'isotropic-CM integer-mass nonrelativistic mean only',
-  };
 });
 
 test('stopping is positive across declared domain and isotope changes are nuclear only', () => {
@@ -73,7 +62,6 @@ test('stopping is positive across declared domain and isotope changes are nuclea
     assert.equal(a.totalKeVM2, a.electronicKeVM2 + a.nuclearKeVM2);
     if (i % 50 === 0) values.push({ E, ...a });
   }
-  evidence.stopping = values;
 });
 
 test('zero-T loaded target has exactly zero DT yield; this is not a total-neutron prediction', () => {
@@ -88,12 +76,6 @@ test('zero-T loaded target has exactly zero DT yield; this is not a total-neutro
   assert.equal(r.final.neutronRateS, 0);
   assert.equal(r.final.cumulativeNeutrons, 0);
   assert.ok(r.assumptions.some((x) => x.includes('D–D reactions')));
-  evidence.DTOnlyWitness = {
-    deuteriumFraction: r.final.deuteriumFraction,
-    DTNeutronRateS: r.final.neutronRateS,
-    qualification:
-      'D-D and D-Li rates and heat are not calculated; no claim of zero physical neutron emission',
-  };
 });
 
 test('quantify declared-paper and NUBASE2020 Hg197 dataset discrepancy without silently changing replay', () => {
@@ -120,7 +102,6 @@ test('quantify declared-paper and NUBASE2020 Hg197 dataset discrepancy without s
     };
   });
   assert.ok(rows.every((x) => x.goldAbsoluteDifference > 0));
-  evidence.decayDatasetSensitivity = rows;
 });
 
 test('decay dataset qualification stays in closed model info and preserves paper values', () => {
@@ -164,7 +145,6 @@ test('opaque fusion-only survivors retain resolved final rate after one target-i
       neutronRateS: r.final.neutronRateS,
     };
   });
-  evidence.opaqueSurvivor = cases;
 });
 
 test('opaque crossover neighbors and ordinary thin fusion-only outputs agree with analytic survivor law', () => {
@@ -196,24 +176,4 @@ test('opaque crossover neighbors and ordinary thin fusion-only outputs agree wit
     assert.ok(Math.abs(r.final.tritiumResidualNuclei) < 1e-14);
     assert.ok(Math.abs(r.final.incidentResidualNuclei) < 1e-14);
   }
-});
-
-test('retain exact audited production source identities', () => {
-  evidence.sourceSHA256 = Object.fromEntries(
-    [
-      'fusion-reactor.ts',
-      'deuteron-stopping.ts',
-      'target-loading.ts',
-      'fusion-playground.ts',
-      'blanket-reference.ts',
-      'component-catalog.ts',
-    ].map((name) => [
-      name,
-      createHash('sha256')
-        .update(readFileSync(`src/${name}`))
-        .digest('hex'),
-    ]),
-  );
-  if (process.env.AUDIT29_EVIDENCE)
-    writeFileSync(process.env.AUDIT29_EVIDENCE, JSON.stringify(evidence, null, 2) + '\n');
 });
