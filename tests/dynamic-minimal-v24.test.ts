@@ -180,7 +180,7 @@ test('exposure keeps units, live results and local errors with scientific scope 
   const modelInfo = info(h);
   assert.equal(modelInfo.length, 1);
   assert.equal(modelInfo[0].open, false);
-  assert.match(text(modelInfo[0]), /fixed source yield/);
+  assert.match(text(modelInfo[0]), /Caveats:/);
   assert.match(text(modelInfo[0]), /Cₐ/);
   assert.match(text(modelInfo[0]), /lifetime/i);
   assert.ok(descendants(modelInfo[0]).some((e) => e.tag === 'a'));
@@ -217,7 +217,7 @@ test('sample geometry stays quiet only inside its declared point-source regime',
   const modelInfo = info(h);
   assert.equal(modelInfo.length, 1);
   assert.equal(modelInfo[0].open, false);
-  assert.match(text(modelInfo[0]), /does not include the D–T angular spectrum/);
+  assert.match(text(modelInfo[0]), /Caveats:.*leaves out the D–T angular spectrum/);
   assert.match(text(h), /n\/m²\/s/);
   change('neutron-sample-distance', 0.1);
   assert.match(

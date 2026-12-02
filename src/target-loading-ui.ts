@@ -1,3 +1,4 @@
+import { caveatsLabel } from './caveats.js';
 import { simulateTargetLoading, type LoadingSource } from './target-loading.js';
 import { renderPlots } from './laboratory.js';
 
@@ -74,7 +75,15 @@ export function setupTargetLoading(
   ledger.append(make('summary', 'Populations & balances'), budget, numerics, extraPlots);
   const notes = make('details'),
     list = make('ul');
-  notes.append(make('summary', 'Model info'), list);
+  notes.append(
+    make('summary', 'Model info'),
+    make(
+      'p',
+      'This model tracks the tritium, deuterium and empty sites in the target film while the beam runs. Each fusion uses one incoming deuteron and one tritium nucleus and leaves an empty site. A deuteron that does not fuse can take a site, with a probability you set. An adaptive Dormand–Prince 5(4) solver advances all populations together. It reports the raw isotope balances and never clips or rescales them.',
+    ),
+    caveatsLabel(),
+    list,
+  );
   const exportButton = make('button', 'Export loading calculation ↓');
   exportButton.type = 'button';
   exportButton.className = 'text-button';

@@ -167,11 +167,11 @@ export function simulateTargetExposure(
       })),
     ],
     assumptions: [
-      'One bulk assembly node uses constant areal heat capacity and effective cooling. These coefficients are scenario inputs. They are not Marathon measurements or a verified LiT material model.',
-      'The conditional assembly heat includes all transmitted beam energy as heat in the backing. Film and backing share one thermal node. The model does not include surface hotspots, contact resistance, spatial conduction, coolant hydraulics, phase change or radiation.',
-      'The beam stays constant during the specified exposure, then stops for cooldown. The coolant temperature stays fixed. Beam current means beam-on current. Cooldown produces no additional neutrons.',
-      'The source and stopping matrix stay fixed. Temperature does not change neutron yield, tritium loading or stopping. Negative heat-to-coolant means that the coolant supplies heat to an initially colder assembly.',
-      'Fusion consumes one tritium nucleus per reaction. This count does not include isotope exchange, implantation, diffusion, permeation, sputtering, radioactive decay or target renewal. It does not give target lifetime or a safe temperature.',
+      'Heat capacity and cooling are scenario inputs. Neither comes from Marathon measurements or measured LiT properties.',
+      'One temperature stands for the whole film and backing. The model leaves out surface hot spots, contact resistance, conduction through the depth, coolant flow, phase change and radiation, so the hottest point can be well above this temperature.',
+      'Temperature does not change neutron yield, tritium loading or stopping.',
+      'All transmitted beam energy counts as heat in the backing.',
+      'Tritium use counts one nucleus per fusion. Exchange, implantation, diffusion, permeation, sputtering, decay and renewal are left out, so the model gives no target lifetime or safe temperature.',
     ],
   };
 }

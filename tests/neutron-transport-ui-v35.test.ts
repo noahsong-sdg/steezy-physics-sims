@@ -62,8 +62,8 @@ test('actual material controls produce interactions with explicitly assumed resp
   assert.ok(
     Math.abs(Object.values(result.fractions).reduce((a, b) => a + (b as number), 0) - 1) < 1e-12,
   );
-  assert.match(host.textContent!, /You specify custom coefficients at the selected neutron energy/);
-  assert.match(host.textContent!, /unresolved/);
+  assert.match(host.textContent!, /The coefficients are inputs at the selected energy/);
+  assert.match(host.textContent!, /A neutron that scatters is not followed/);
   assert.equal(host.querySelector<HTMLButtonElement>('button')!.disabled, false);
 });
 

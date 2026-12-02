@@ -1,3 +1,4 @@
+import { caveatsLabel } from './caveats.js';
 import { simulateFirstFlightNeutrons, type FirstFlightConfig } from './neutron-transport.js';
 import { neutronHydrogenReference, type HydrogenReferenceData } from './neutron-data.js';
 import { renderPlots } from './laboratory.js';
@@ -71,7 +72,15 @@ export function setupNeutronTransport(
   }
   material.value = 'custom';
   controls.append(materialLabel, material);
-  notes.append(make('summary', 'Model info'), list);
+  notes.append(
+    make('summary', 'Model info'),
+    make(
+      'p',
+      'A point source on the axis sends neutrons of one energy in all directions into a stack of layers. The model follows each straight path to its first interaction and counts the first absorptions a detector records.',
+    ),
+    caveatsLabel(),
+    list,
+  );
   const checks = make('details'),
     checkPlot = make('div'),
     checkText = make('p');
@@ -265,14 +274,16 @@ export function setupNeutronTransport(
           selectedX: thickness,
         })),
       );
+      const [first, ...rest] = result.assumptions;
       list.replaceChildren(
+        make('li', first),
         make(
           'li',
           selected.evaluated
-            ? `H-1 microscopic cross sections use ENDF/B-VIII.1 interpolation at ${fmt(source.sourceEnergyMeV!)} MeV. You specify atom density and detection probability per first absorption. These inputs do not form a LiT material model.`
-            : 'You specify custom coefficients at the selected neutron energy. These inputs do not describe a measured material or a calibrated detector.',
+            ? `H-1 cross sections are interpolated from ENDF/B-VIII.1 at ${fmt(source.sourceEnergyMeV!)} MeV. Atom density and detection probability are inputs, so the layer is no LiT material model.`
+            : 'The coefficients are inputs at the selected energy. They describe no measured material or calibrated detector.',
         ),
-        ...result.assumptions.map((text) => make('li', text)),
+        ...rest.map((text) => make('li', text)),
       );
       if (selected.evaluated) {
         const item = make('li'),

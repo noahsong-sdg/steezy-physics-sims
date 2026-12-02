@@ -1,3 +1,4 @@
+import { caveatsLabel } from './caveats.js';
 import { renderedRun } from './rendered-run.js';
 import { runFrameAtTime } from './run-playback.js';
 import type { FusionBeamConfig, simulateFusionBeam } from './fusion-reactor.js';
@@ -509,7 +510,15 @@ export function setupCoupledTarget(
   ledger.append(make('summary', 'Balances'), ledgerText);
   const info = make('details'),
     infoList = make('ul');
-  info.append(make('summary', 'Model info'), infoList);
+  info.append(
+    make('summary', 'Model info'),
+    make(
+      'p',
+      'This model follows one lithium film on a cooled backing, cell by cell through the depth. At each substep it recalculates stopping from the local Li/D/T mix, moves D, T and empty sites by diffusion, and carries the beam heat into the backing. A first-order IMEX solver compares one full step with two half steps. Steps end exactly at pulse edges and at beam shutoff.',
+    ),
+    caveatsLabel(),
+    infoList,
+  );
   const references = make('details'),
     referenceHost = make('div');
   references.className = 'target-references';

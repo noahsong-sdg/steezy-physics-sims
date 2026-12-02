@@ -34,13 +34,9 @@ test('scientific limits remain available while active errors and diagnostics sta
     /<details class="fusion-model-notes model-info">([\s\S]*?)<\/details>/,
   )![1];
   assert.match(sourceInfo, /^<summary>Model info<\/summary>/);
-  assert.ok(sourceInfo.includes('not a calibrated Marathon machine'));
-  assert.ok(sourceInfo.includes('Neither gives a measured LiT energy scan'));
-  assert.ok(
-    sourceInfo.includes(
-      'Surface regeneration and fuel recycling do not produce replacement tritium',
-    ),
-  );
+  assert.ok(sourceInfo.includes('<p class="caveats-label">Caveats:</p>'));
+  assert.ok(sourceInfo.includes('Neither stopping mode is a measured LiT energy scan'));
+  assert.ok(sourceInfo.includes('Surface regeneration and fuel recycling do not make new tritium'));
   assert.ok(sourceInfo.includes('https://www.marathonfusion.com/beam-driven-fusion/'));
   const statuses = new Set([
     'fusion-status',

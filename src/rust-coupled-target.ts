@@ -472,18 +472,18 @@ export function simulateCoupledTargetWasm(
         },
       ],
       assumptions: [
-        'This one-dimensional film has fixed Li sites and a backing with depth cells. Dimensions, thermal properties, diffusion, release, implantation weights and renewal are scenario inputs. They are not measured Marathon/LiT data.',
-        'The solver calculates atomic Li + fD D + fT T stopping at each substep. It does not include compound chemistry, straggling, charge exchange, physical implantation ranges, sputtering, radiation damage or phase changes.',
-        'Arrivals that do not fuse make a random replacement attempt with a specified probability. Normalized depth weights give conditional replacement locations. They do not give a BCA implantation prediction or a reflected fraction.',
-        'D/T/vacancies use Fick diffusion with equal coefficients and no flux at the boundaries. Arrhenius prefactors, activation energies and replacement/renewal rates have no experimental calibration. Default diffusion, release and renewal are zero.',
-        'Bulk release uses a specified volumetric loss. Optional front release and back permeation use boundary velocities divided by cell width. Both create vacancies and remove isotopes. These inputs do not give a measured LiT surface or permeation law.',
-        'Renewal replaces site contents from an external D/T supply and removes the old contents. It does not create tritium through breeding. The fixed-host thermal calculation does not include released-isotope enthalpy or binding/reaction heat.',
-        'Surviving beam energy stops at a zero-range interface on the backing side. Film/contact and backing half-cell resistances divide this massless face source. This approximation does not give a resolved or calibrated stopping range in the backing. The isotope balance counts non-retained projectiles; it does not assign their energy to assembly escape. Neutron energy without a return-heating profile and alpha energy without specified deposition leave the thermal model.',
-        'The conservative first-order IMEX method compares one full step with two half steps and accepts the positive half-step state. Steps end exactly at pulse edges and beam shutoff. Global error can exceed the local-error estimate.',
+        'Film size, thermal properties, diffusion, release, implantation weights and renewal are scenario inputs. None comes from measured Marathon or LiT data. Diffusion, release and renewal are zero by default.',
+        'Diffusion and release parameters have no experimental calibration. D, T and empty sites share one diffusion coefficient.',
+        'Where non-fusing deuterons stop comes from depth weights you set. The model calculates no implantation profile and no reflected fraction.',
+        'Stopping uses atomic Li + D + T. It leaves out chemistry, straggling, charge exchange, sputtering, radiation damage and phase change.',
+        'Beam energy that leaves the film is deposited on one plane at the backing face, with no stopping range. Neutron and alpha energy leave the heat balance unless a heating profile is given.',
+        'Front release and back permeation are boundary speeds you set. They are no measured LiT surface law.',
+        'Renewal swaps site contents for fresh D/T from outside. It does not breed tritium. Release and reaction heats are not in the heat balance.',
         radiation
-          ? 'Radiation heating uses the verified cold, frozen-source SALAMANDER profile during the beam pulse. Neutron film heating is resolved; secondary film heating has a temperature sensitivity bound. Source drift must remain below 1e-6. This is not temperature-coupled transport. The primary balance uses primaryDepositedJ and neutronJ (neutron production energy). The thermal balance uses depositedJ = primaryDepositedJ + transportDepositedJ. Radiation escape and secondary reaction Q are not separately scored; the complete radiation energy balance remains open.'
-          : 'Returning radiation heating is disabled.',
-        'Atomic stopping uses normalized composition only for small raw T/D/vacancy packing errors. The maximum difference from one is 64 machine epsilons times the film-cell count. Raw populations and isotope balances stay unchanged. Larger packing errors cause rejection.',
+          ? 'Radiation heating uses a SALAMANDER source profile calculated cold and held fixed during the pulse. It does not change with temperature. Radiation escape is not scored, so the radiation energy balance is open.'
+          : 'Returning radiation heating is off.',
+        'The solver controls the error of each step. The error over a whole run can be larger.',
+        'If the T/D/vacancy fractions miss one by more than 64 machine epsilons times the cell count, the run is rejected. Smaller misses are normalized for stopping only.',
       ],
     };
   } finally {

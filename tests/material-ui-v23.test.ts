@@ -162,7 +162,7 @@ test('actual source stopping selector couples formula column and loading, preser
   assert.equal('tritiumSiteFraction' in lab.read(), false);
   assert.equal(get('fusion-tritiumSiteFraction').attributes['aria-valuetext'], '0.25');
   assert.equal(get('fusion-status').textContent, '');
-  assert.match(text(get('fusion-notes')), /fixed.*matrix/i);
+  assert.match(text(get('fusion-notes')), /Bragg-additive estimate from Geant4/);
   const exit = source.exitEnergyKeV;
   get('fusion-target-enabled').checked = false;
   get('fusion-target-enabled').fire('change');

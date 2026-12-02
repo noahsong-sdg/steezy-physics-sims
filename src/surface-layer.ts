@@ -1,3 +1,4 @@
+import { caveatsLabel } from './caveats.js';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { buildEngineeringGeometry, type EngineeringGeometry } from './engineering-geometry.js';
@@ -194,7 +195,7 @@ export function createSurfaceLayer(
     ledger = doc.createElement('p');
   const limits = doc.createElement('details'),
     limitsTitle = doc.createElement('summary'),
-    limitsText = doc.createElement('p');
+    limitsText = doc.createElement('ul');
   panel.className = 'apparatus-state';
   panel.hidden = true;
   summary.textContent = 'Surfaces';
@@ -215,7 +216,7 @@ export function createSurfaceLayer(
   }
   view.value = 'state';
   limitsTitle.textContent = 'Model info';
-  limits.append(limitsTitle, limitsText);
+  limits.append(limitsTitle, caveatsLabel(doc), limitsText);
   body.append(view, fields, samples, legend, readout, scope, ledger, limits);
   frame.append(panel);
   let snapshot: SurfaceSnapshot | null = null,
@@ -476,15 +477,17 @@ export function createSurfaceLayer(
             `${s.label ?? s.id.replaceAll('-', ' ')} ${number(s.value)} ${s.unit} (whole assembly)`,
         ),
       ].join(' · ');
-      limitsText.textContent = [
-        ...snapshot.unsupported,
-        d.lengthM === undefined && d.kind === 'cylinder'
-          ? 'The 2.8 m construction length is an assumption. This model calculates radial variation only.'
-          : '',
-        'The windings, electrodes, ports, and cooling fittings are construction assumptions. The model does not calculate their magnetic field, stress, or coil current.',
-      ]
-        .filter(Boolean)
-        .join(' ');
+      limitsText.replaceChildren(
+        ...[
+          ...snapshot.unsupported,
+          d.lengthM === undefined && d.kind === 'cylinder'
+            ? 'The 2.8 m length is assumed. The model varies only with radius.'
+            : '',
+          'Windings, electrodes, ports and cooling fittings are drawn for construction. The model does not calculate their field, stress or coil current.',
+        ]
+          .filter(Boolean)
+          .map((text) => Object.assign(doc.createElement('li'), { textContent: text })),
+      );
       draw();
       return changed;
     },

@@ -239,16 +239,14 @@ export function simulateFusionBeam(config: FusionBeamConfig) {
     relativeEnergyResidual:
       beamPowerW + nuclearPowerW > 0 ? energyResidualW / (beamPowerW + nuclearPowerW) : null,
     assumptions: [
-      'This teaching model uses the public D+ → lithium-tritide architecture. It does not give a Marathon operating point or an experimentally validated device model.',
-      'The default current, target column, energy loss, area, efficiency and alpha deposition are example inputs. They are not Marathon measurements.',
-      'The model uses cold stationary tritium and singly charged D+ ions with one energy: Ecm=3/5 Elab. It does not include molecular ions, beam-energy spread, angular scattering or target depletion.',
+      'Current, target column, energy loss, area, efficiency and alpha deposition are example inputs. None is a Marathon measurement, and together they are no Marathon operating point.',
       material
-        ? 'The fixed 1:1 Li/T matrix uses a Bragg-additive stopping estimate from Geant4, with electronic and nuclear contributions. It does not include compound chemistry, straggling or angular scattering. It does not use measured LiT stopping data. Target isotope replacement does not change this matrix.'
-        : 'Energy decreases linearly across a uniform tritium column. This specified stopping law does not use a measured lithium-tritide stopping curve. The model does not include fully stopped ions below the fit limit.',
-      'Target-layer heat includes beam stopping and the specified alpha-deposition fraction. Transmitted beam energy remains a separate output. The model does not include substrate cooling, secondary electrons or sputtering.',
-      'The conditional assembly-heat output adds all transmitted beam energy as heat in a stopping substrate. It does not calculate temperatures, coolant performance or target lifetime.',
-      'Nuclear power uses reaction Q only. Product powers also include incident energy carried into fusion. The energy balance uses approximate mass numbers and isotropic center-of-mass mean product energies.',
-      'The neutron count gives production only. The model does not calculate spatial neutron transport, detector flux, shielding, blanket breeding, transmutation, target lifetime or net electric output.',
+        ? 'Stopping in the 1:1 Li/T layer is a Bragg-additive estimate from Geant4, with no measured LiT data behind it. It leaves out chemistry, straggling and scattering, and it does not change as the target loses tritium.'
+        : 'Energy falls linearly through a uniform tritium column. This slowing law is a choice with no measured LiT curve behind it. Ions that stop below the fit limit are left out.',
+      'Tritium is cold and still. The beam is singly charged D+ at one energy, so Ecm = 3/5 Elab. There are no molecular ions, energy spread, angular scattering or target depletion.',
+      'The neutron count is production only. There is no transport, detector flux, shielding, breeding, transmutation, target lifetime or net electricity.',
+      'Target heat is beam stopping plus the alpha fraction you set. Assembly heat adds all transmitted beam energy. Neither gives a temperature, coolant performance or lifetime, and there is no cooling, secondary-electron loss or sputtering.',
+      'Nuclear power counts reaction Q only. Product powers also carry incoming beam energy. The energy balance uses approximate mass numbers and mean product energies.',
     ],
     sources: [
       'https://www.marathonfusion.com/beam-driven-fusion/',

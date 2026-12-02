@@ -355,12 +355,11 @@ export function simulateTargetLoading(source: LoadingSource, config: TargetLoadi
       },
     ],
     assumptions: [
-      'The model uses a uniform mixture, fixed hydrogen-site capacity and a fixed stopping matrix. The source energy path gives one effective optical depth. D/T/vacancy composition does not change stopping.',
-      'Fusion consumes one incident D and one target T, and creates one vacancy. A D ion that does not fuse makes a random replacement attempt with a specified probability. It can replace T or D, or fill a vacancy.',
-      'An adaptive Dormand–Prince 5(4) method advances the coupled equations together in nonnegative log-survival coordinates. Plot intervals do not set the physical timestep. Global error can exceed the local-error estimate.',
-      'Separate scaled reaction balances keep small fusion channels. The solver reports raw isotope and projectile residuals and compares them with a numerical limit. It does not clip negative populations or project balances onto conservation constraints.',
-      'The replacement probability does not come from measured LiT retention. The model does not calculate implantation, diffusion, permeation, sputtering, target renewal, D–D reactions or thermal feedback. It does not give target lifetime.',
-      'The changing yield remains a separate reference. It does not change the initial steady source or the constant-heat observer.',
+      'The replacement probability is an input with no measured LiT basis. It sets how fast tritium runs out.',
+      'The model leaves out implantation depth, diffusion, permeation, sputtering, target renewal, D–D reactions and heating. It cannot give a target lifetime.',
+      'The film is one uniform mixture with a fixed number of hydrogen sites. Stopping does not change as the D/T/vacancy mix changes.',
+      'The changing yield is shown on its own. It does not feed back into the steady source or the constant-heat calculation.',
+      'The solver controls the error of each step. The error over a whole run can be larger.',
     ],
   };
 }

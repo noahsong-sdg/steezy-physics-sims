@@ -263,3 +263,11 @@ body[data-level='3'] details.model-notes {
     margin-bottom: 16px;
   }
 }
+.caveats-label {
+  margin-block: 12px 4px;
+  color: var(--text);
+  font-weight: 600;
+}
+.caveats-label + ul {
+  margin-top: 0;
+}

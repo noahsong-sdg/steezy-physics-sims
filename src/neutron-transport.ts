@@ -223,12 +223,11 @@ export function simulateFirstFlightNeutrons(config: FirstFlightConfig) {
     sourceEnergyMeV,
     convergence: { angularSamples: 2 * angularSamples, doubledSamplesMaxFractionChange },
     assumptions: [
-      'The on-axis point source emits neutrons with one energy equally in all directions. Layers share the circular entrance radius. Straight paths can leave the cylindrical side wall.',
-      'Specified macroscopic total/absorption cross sections apply at the source energy. Total = nonmultiplying scattering + absorption. The model does not include fission or neutron multiplication.',
-      'The calculation includes first interactions only. Paths after the first scattering event remain unresolved. Those neutrons can later escape, undergo absorption or reach a detector. These outputs do not give total flux or a complete shielding calculation.',
-      'Detection uses a specified probability per first absorption. It does not include scattered-neutron response, background, dead time or electronics.',
-      'The source energy applies to neutrons without collisions. The model does not calculate outgoing energy spectra, secondary photons, deposited heat, activation, dose or displacement damage.',
-      'The doubled midpoint comparison gives an estimate of angular discretization sensitivity. It does not give a certified error bound or nuclear-data uncertainty.',
+      'Only first interactions are counted. A neutron that scatters is not followed, though it could later escape, be absorbed or reach the detector. The results give neither total flux nor a shielding calculation.',
+      'The detector counts a set probability per first absorption. It has no scattered-neutron response, background, dead time or electronics.',
+      'Cross sections are fixed at the source energy. There is no fission or multiplication, and no outgoing spectra, gammas, heating, activation, dose or damage.',
+      'All layers share the entrance radius. Straight paths can leave through the side wall.',
+      'Doubling the angular resolution shows how much the answer moves. It is no guaranteed error bound and says nothing about nuclear-data uncertainty.',
     ],
   };
 }

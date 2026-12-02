@@ -41,8 +41,7 @@ const fields: [keyof FailureBudgetConfig, string, string, number, number, number
 /** Status is attached to the current result; integration success is not validation. */
 /** The model dispatcher pairs the selected mechanism with its accepted result. */
 export function modelValidity(selected: string, settings: unknown, result: unknown) {
-  if (!result)
-    return 'No current result. Examine physical assumptions and numerical convergence separately.';
+  if (!result) return 'No current result.';
   if (selected === 'doublewell-dynamics') {
     const c = settings as Pick<DoublewellConfig, 'collisionMethod'>,
       r = result as Pick<
@@ -61,7 +60,7 @@ export function modelValidity(selected: string, settings: unknown, result: unkno
     return `Bounded magnetic equilibrium · ${r.magneticBoundary} B boundary · Ampère residual ${format(r.maxRelativeAmpereResidual)} · omitted electron-inertia ratio ${format(r.maxElectronInertiaRatio)}. Density and rotation are inputs. Stability and discharge evolution are not calculated.`;
   }
   if (selected === 'centrifuge')
-    return 'Static equilibrium with specified inputs. Inventory enrichment does not give extracted recovery. Relaxation, instability, source and loss accounts are not calculated.';
+    return 'Static equilibrium from the inputs you set. Enrichment inside the plasma is not the same as recovered product. Relaxation, instability, sources and losses are not calculated.';
   if (selected === 'curved') {
     const outside = (result as GeometryResult).metrics.some((m) =>
       m.label.endsWith('rho / curvature radius')
@@ -75,7 +74,7 @@ export function modelValidity(selected: string, settings: unknown, result: unkno
       'Requires rho ≪ R and many gyroperiods. This is not a full-orbit collection calculation.'
     );
   }
-  return 'Specified-field model. Finite-device paths and source sampling do not establish atomic, turbulent or experimental accuracy. See the Section III coverage below.';
+  return 'Prescribed fields. The paths leave out atomic physics and turbulence, and no experiment has checked them.';
 }
 
 export function setupFailureLaboratory() {

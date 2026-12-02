@@ -1,3 +1,4 @@
+import { caveatsLabel } from './caveats.js';
 import type { simulateFusionBeam } from './fusion-reactor.js';
 import {
   DEFAULT_TARGET_EXPOSURE,
@@ -114,8 +115,9 @@ export function setupTargetExposure(
     make('summary', 'Model info'),
     make(
       'p',
-      'This bulk thermal model uses specified properties and a fixed source yield. Cₐ d(T − Tcool)/dt = q″ − h(T − Tcool). τ = Cₐ/h. After the beam stops, q″ = 0. For h = 0, the model gives the exact adiabatic limit: no heat loss. The dashed plot marker shows beam shutoff.',
+      'This model treats the film and backing as one block that the beam heats and the coolant cools: Cₐ d(T − Tcool)/dt = q″ − h(T − Tcool), with time constant τ = Cₐ/h. The beam stays constant while it is on, and the coolant temperature is fixed. When the beam stops, q″ = 0 and no more neutrons are made. With h = 0 nothing is lost: the adiabatic limit. A negative heat-to-coolant value means the coolant warms an assembly that started colder. The dashed marker shows beam shutoff.',
     ),
+    caveatsLabel(),
     list,
   );
   const exportButton = make('button', 'Export exposure calculation ↓');

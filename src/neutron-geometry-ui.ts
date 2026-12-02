@@ -1,3 +1,4 @@
+import { caveatsLabel } from './caveats.js';
 import { isotropicDiskReference } from './neutron-geometry.js';
 import { renderPlots } from './laboratory.js';
 
@@ -28,10 +29,17 @@ export function setupNeutronGeometry(host: HTMLElement) {
   status.setAttribute('role', 'status');
   const note = element(
     'p',
-    'An isotropic point source emits neutrons equally in all directions. This reference calculates direct paths to a circular sample perpendicular to the source-to-sample axis. It does not include the D–T angular spectrum, attenuation, scattering, detector response or isotope yield. The sample area is different from the beam area.',
+    'A point source emits neutrons equally in all directions. This reference counts the straight paths that reach a circular sample facing the source. The sample area is separate from the beam area.',
+  );
+  const caveats = element('ul');
+  caveats.append(
+    element(
+      'li',
+      'It leaves out the D–T angular spectrum, attenuation, scattering, detector response and isotope yield.',
+    ),
   );
   const info = element('details');
-  info.append(element('summary', 'Model info'), note);
+  info.append(element('summary', 'Model info'), note, caveatsLabel(), caveats);
   const rate = element('output', '—'),
     current = element('output', '—');
   for (const [label, out] of [
