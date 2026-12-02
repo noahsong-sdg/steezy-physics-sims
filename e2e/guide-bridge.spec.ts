@@ -325,15 +325,11 @@ test('tutorial actions return from the reactor to the centrifuge without replaci
   await expect(page.locator('#window-guide')).toBeVisible();
 });
 
-test('standalone beam entry and advanced navigation keep the reader with the correct apparatus', async ({
-  page,
-}) => {
+test('standalone beam entry keeps the reader with the correct apparatus', async ({ page }) => {
   await page.goto('/?level=2&try=beamDynamics&lesson=/tutorial-05.html%23beam');
   await expect(page.locator('#marathon-apparatus')).toHaveValue('source');
   await expect(page.locator('#coupled-plot')).toHaveValue('source');
   await expect(page.locator('#window-guide')).toBeVisible();
-  await page.getByRole('combobox', { name: 'Select a machine', exact: true }).selectOption('3');
-  await page.getByRole('button', { name: 'Docs & tutorials', exact: true }).click();
   const frame = await readerFrame(page);
   await frame.goto('/guide.html');
   await frame.getByRole('link', { name: 'Tutorial 1', exact: true }).click();

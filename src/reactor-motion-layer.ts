@@ -10,7 +10,7 @@ import {
 import { E_CHARGE } from './physics.js';
 import { createReactorHeatInset } from './reactor-heat-inset.js';
 
-const COLOURS = { beam: 0x94c9e7, neutrons: 0xd9dea6, reactions: 0xf9dfb1 };
+const COLOURS = { beam: 0x94c9e7, neutrons: 0xd9dea6, heat: 0xe69a59, reactions: 0xf9dfb1 };
 type LayerKey = keyof typeof COLOURS;
 const fmt = (n: number) =>
   n === 0
