@@ -100,7 +100,7 @@ test('styled menus keep selection, keyboard, pointer and label behavior',async({
  await page.goto('/antares-reactor.html');
  const menu=page.getByRole('combobox',{name:'Study a component'}),list=page.getByRole('listbox',{name:'Study a component'});
  await expect(menu).toHaveText('Graphite core and TRISO fuel');
- await expect(page.getByRole('combobox',{name:'Select a machine'})).toHaveText('Antares reactor');
+ await expect(page.getByRole('combobox',{name:'Select a machine'})).toHaveText('Antares reactor (WIP)');
  const names=await page.locator('#reactor-component option').allTextContents();expect(names).toHaveLength(7);
  const seen={equation:new Set<string>(),result:new Set<string>(),plot:new Set<string>(),caption:new Set<string>()};
  for(const name of names){
