@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge} from '../src/fuel-centrifuge.js';
-import {DEFAULT_FUEL_THERMAL,simulateFuelOperation,type FuelOperation} from '../src/fuel-operation.js';
-import {sampleFuelTransport,type FuelTransportResult} from '../src/fuel-transport.js';
+import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge} from '../src/apps/marathon/centrifuge/fuel-centrifuge.js';
+import {DEFAULT_FUEL_THERMAL,simulateFuelOperation,type FuelOperation} from '../src/apps/marathon/centrifuge/fuel-operation.js';
+import {sampleFuelTransport,type FuelTransportResult} from '../src/apps/marathon/centrifuge/fuel-transport.js';
 
 const sum=(a:readonly number[])=>a.reduce((x,y)=>x+y,0);
 function close(a:number,b:number,scale:number,tolerance=3e-10){

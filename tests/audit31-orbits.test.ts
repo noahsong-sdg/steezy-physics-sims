@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {AMU,E_CHARGE,DEFAULT_CONFIG,fields,sourceVelocity,step,simulate,type Particle,type Vec} from '../src/physics.js';
-import {quarticFields,quarticPotential} from '../src/doublewell-orbits.js';
-import {elasticCollision} from '../src/collisions.js';
-import {geometry,DEFAULT_GEOMETRY} from '../src/geometries.js';
+import {AMU,E_CHARGE,DEFAULT_CONFIG,fields,sourceVelocity,step,simulate,type Particle,type Vec} from '../src/apps/marathon/reference/physics.js';
+import {quarticFields,quarticPotential} from '../src/apps/marathon/reference/doublewell-orbits.js';
+import {elasticCollision} from '../src/apps/marathon/reference/collisions.js';
+import {geometry,DEFAULT_GEOMETRY} from '../src/apps/marathon/reference/geometries.js';
 
 const close=(a:number,b:number,tolerance:number)=>assert.ok(Math.abs(a-b)<=tolerance,`${a} != ${b}; tolerance ${tolerance}`);
 

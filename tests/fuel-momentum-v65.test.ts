@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createFuelMomentumGrid,advanceFuelMomentum,fuelRadialCurrentTorques,fuelDopplerCentroid,
- fuelIsotopeLogOddsChange,fuelLithiumNeutralTransport,fuelMomentumState} from '../src/fuel-momentum.js';
+ fuelIsotopeLogOddsChange,fuelLithiumNeutralTransport,fuelMomentumState} from '../src/apps/marathon/centrifuge/fuel-momentum.js';
 const make=(inner:number|null=null,outer:number|null=null)=>createFuelMomentumGrid({edgesM:[0,.25,.5,.75,1],lengthM:2,
  densityKgM3:[1,1,1,1],viscosityPaS:[.1,.1,.1,.1],innerWallRadS:inner,outerWallRadS:outer});
 test('regular-axis stress-free rigid rotation has no shear and conserves angular momentum',()=>{

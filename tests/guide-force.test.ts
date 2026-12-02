@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {JSDOM} from 'jsdom';
-import {forceDiagram,setupForceDiagram,turningReference,turningDensity} from '../src/guide-force.js';
+import {forceDiagram,setupForceDiagram,turningReference,turningDensity} from '../src/apps/marathon/course/guide-force.js';
 const near=(a:number,b:number,tolerance=1e-8)=>assert.ok(Math.abs(a-b)<tolerance,`${a} != ${b}`);
 
 test('inward acceleration bends motion without changing speed; free motion stays tangent',()=>{

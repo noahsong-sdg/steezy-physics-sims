@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {AMU,E_CHARGE,step,type Particle} from '../src/physics.js';
-import {advanceDoublewell,quarticFields,validateDoublewellOrbitSettings} from '../src/doublewell-orbits.js';
+import {AMU,E_CHARGE,step,type Particle} from '../src/apps/marathon/reference/physics.js';
+import {advanceDoublewell,quarticFields,validateDoublewellOrbitSettings} from '../src/apps/marathon/reference/doublewell-orbits.js';
 
 test('ballistic axial contact at the exact step endpoint collects at either surface',()=>{
  const species={massU:40,chargeState:1},model={radius:10,length:2,magneticT:0,voltage:0,quadraticShape:1};

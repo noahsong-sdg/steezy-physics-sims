@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {JSDOM} from 'jsdom';
-import {captureScenario,readScenario,restoreScenario,scenarioLink} from '../src/scenario-state.js';
-import {createBaselineStore} from '../src/baseline-state.js';
+import {readFileSync} from 'node:fs';
+import {captureScenario,readScenario,restoreScenario,scenarioLink} from '../src/apps/marathon/state/scenario-state.js';
 
 const fixture=()=>new JSDOM(`<select id="system"><option value="centrifuge">C</option><option value="doublewell-dynamics">D</option></select><input id="field" type="range" min=".04" max=".25" step=".01" value=".1"><input id="mass-b" type="number" min="20" max="200" value="84"><select id="dw-collisionMethod"><option value="fixed">F</option><option value="axisymmetric">A</option></select><input id="dw-seed" type="number" min="0" max="4294967295" value="42"><input id="fusion-beam-enabled" type="checkbox" checked><input id="fusion-beamEnergyKeV" type="range" min="20" max="500" step="5" value="100"><input id="coupled-time" type="range" min="0" max="0" disabled><select id="replay-case" disabled><option>Loading</option></select><input id="replay-time" type="range" min="0" max="20" disabled>`);
 test('v2 share preserves exact control coordinates, disabled hidden choices and model numerics',()=>{
@@ -90,16 +90,8 @@ test('research hydrates case before validating saved time against that recording
  restoreScenario(d,{version:2,level:'4',controls:{'replay-time':7,'replay-case':'long'}});
  assert.equal(choice.value,'long');assert.equal(time.value,'7','loaded case change must not reset the shared time');
 });
-test('baselines retain immutable seed/configuration/result and reject incompatible axes or observables',()=>{
- const store=createBaselineStore(),value={scenario:{version:2,level:'3',controls:{'dw-seed':42}},identity:{model:'doublewell-dynamics',observable:'outlet-count',xUnit:'s',yUnit:'fraction',version:1},curves:[{label:'A',x:[0,1],y:[0,.2],xLabel:'Time (s)',yLabel:'Count fraction'}]};
- const pin=store.pin(value);value.curves[0].y[1]=1;value.scenario.controls['dw-seed']=77;
- assert.equal(pin.curves[0].y[1],.2);assert.equal(store.scenario().controls['dw-seed'],42);assert.equal(Object.isFrozen(pin.curves[0].y),true);
- assert.equal(store.compare(value).compatible,true);
- assert.equal(store.compare({...value,identity:{...value.identity,observable:'inventory'}}).compatible,false);
- assert.equal(store.compare({...value,curves:[{...value.curves[0],yLabel:'Temperature (K)'}]}).compatible,false);
- assert.throws(()=>store.pin({...value,curves:[{...value.curves[0],x:[NaN,1]}]}));store.clear();assert.equal(store.read(),null);
- assert.throws(()=>store.pin({...value,curves:[{...value.curves[0],x:Array(2)}]}));
-});
+
+
 test('incoming fuel current notifies before reference controls without changing reference-only imports',()=>{
  const {window}=fixture(),d=window.document;
  for(const [id,tag,content]of [['fuel-application','select','<option value="enrichment">Separation</option>'],['fuel-currentA','input','']] as const){

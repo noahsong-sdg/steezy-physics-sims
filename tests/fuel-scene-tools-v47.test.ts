@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import {DEFAULT_FUEL_CENTRIFUGE as defaults,simulateFuelCentrifuge} from '../src/fuel-centrifuge.ts';
-import {createFuelSceneTools,sampleFuelField,visibleFuelHit,FUEL_COMPONENT_CONTROLS} from '../src/fuel-scene-tools.js';
+import {DEFAULT_FUEL_CENTRIFUGE as defaults,simulateFuelCentrifuge} from '../src/apps/marathon/centrifuge/fuel-centrifuge.ts';
+import {createFuelSceneTools,sampleFuelField,visibleFuelHit,FUEL_COMPONENT_CONTROLS} from '../src/apps/marathon/centrifuge/fuel-scene-tools.js';
 
 const close=(a:number,b:number,tol=1e-10)=>assert.ok(Math.abs(a-b)<=tol*Math.max(1,Math.abs(b)),`${a} ≠ ${b}`);
 function fixture(){

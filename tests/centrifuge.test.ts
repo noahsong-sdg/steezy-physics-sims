@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { centrifuge, type CentrifugeConfig } from '../src/centrifuge.js';
-import { AMU, E_CHARGE } from '../src/physics.js';
+import { centrifuge, type CentrifugeConfig } from '../src/apps/marathon/reference/centrifuge.js';
+import { AMU, E_CHARGE } from '../src/apps/marathon/reference/physics.js';
 
 const config: CentrifugeConfig = {
   radius: .2, rotationRadS: 30000, ionTemperatureEV: 10, electronTemperatureEV: 2,

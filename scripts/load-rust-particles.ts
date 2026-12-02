@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {createRustCoulombKernel} from '../src/rust-coulomb.js';
-import {createResidentParticles} from '../src/rust-resident.js';
+import {createRustCoulombKernel} from '../src/core/wasm/rust-coulomb.js';
+import {createResidentParticles} from '../src/core/wasm/rust-resident.js';
 export async function loadRustParticles(resident=false){
  const root=new URL('../scientific/rust-particles/',import.meta.url);
  const bytes=readFileSync(new URL('target/wasm32-unknown-unknown/release/mass_particles.wasm',root));

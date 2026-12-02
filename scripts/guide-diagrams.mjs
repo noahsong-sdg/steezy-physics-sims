@@ -1,5 +1,5 @@
 import {tsImport} from 'tsx/esm/api';
-const {equilibriumPoint}=/** @type {typeof import('../src/fuel-equilibrium.js')} */(await tsImport('../src/fuel-equilibrium.ts',import.meta.url));
+const {equilibriumPoint}=/** @type {typeof import('../src/apps/marathon/centrifuge/fuel-equilibrium.js')} */(await tsImport('../src/apps/marathon/centrifuge/fuel-equilibrium.ts',import.meta.url));
 
 const {conceptDiagram}=/** @type {typeof import('./guide-concepts.js')} */(await tsImport('./guide-concepts.ts',import.meta.url));
 

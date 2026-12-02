@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {JSDOM} from 'jsdom';
-import {renderPlots} from '../src/laboratory.js';
+import {renderPlots} from '../src/ui/plots/laboratory.js';
 
 function fixture(t:any,initialWidth=0){
  const {window}=new JSDOM('<div id="plots"></div>');

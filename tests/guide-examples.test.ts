@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {JSDOM} from 'jsdom';
-import {guideExperiments} from '../src/guide-topics.js';
-import {captureGuideDefaults,guideExample,type GuideExampleKey} from '../src/guide-examples.js';
-import {validateScenario,type Scenario} from '../src/scenario-state.js';
+import {guideExperiments} from '../src/apps/marathon/course/guide-topics.js';
+import {captureGuideDefaults,guideExample,type GuideExampleKey} from '../src/apps/marathon/course/guide-examples.js';
+import {validateScenario,type Scenario} from '../src/apps/marathon/state/scenario-state.js';
 
 const defaults:Scenario={version:2,level:'2',controls:{'fuel-currentA':.03,'fuel-durationS':1,'fuel-gasK':500,'fuel-application':'enrichment','fuel-pair':'lithium','fuel-thermal-enabled':false,'fuel-thermal-model':'lumped','fuel-thermal-gasModel':'lumped','fuel-thermal-resolution':'interactive','fuel-thermal-coolantK':500,'fuel-failure-pressurePa':1000}};
 

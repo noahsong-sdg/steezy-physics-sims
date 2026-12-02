@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 import {JSDOM} from 'jsdom';
 import {understandingPage} from '../scripts/understanding-page.mjs';
-import {numberedTutorials} from '../src/guide-topics.js';
+import {numberedTutorials} from '../src/apps/marathon/course/guide-topics.js';
 
 for(const [number,answer,phrases] of [
  ['04','Check the charge-trajectory answer',['4860','integrated','identifi','not measured confinement','independent study assessment']],

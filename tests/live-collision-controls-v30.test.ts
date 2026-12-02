@@ -2,31 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {JSDOM} from 'jsdom';
-import {setupDoublewellControls,doublewellConfig} from '../src/doublewell-ui.js';
-import {DEFAULT_DOUBLEWELL,simulateDoublewell,validateDoublewell} from '../src/doublewell-dynamics.js';
-import {executeSeed,validateConvergencePlan,type ConvergencePlan} from '../src/convergence.js';
-
-test('actual controls expose cumulative scattering and independent axial cells without losing baseline settings',t=>{
- const page=new JSDOM(readFileSync('archive/retired-web-assets/legacy-index.html','utf8')),prior=Object.getOwnPropertyDescriptor(globalThis,'document');
- Object.defineProperty(globalThis,'document',{configurable:true,value:page.window.document});
- t.after(()=>{page.window.close();if(prior)Object.defineProperty(globalThis,'document',prior);else Reflect.deleteProperty(globalThis,'document');});
- let edits=0;setupDoublewellControls(()=>edits++);
- const select=(key:string)=>page.window.document.getElementById('dw-'+key) as HTMLSelectElement;
- const change=(key:string,value:string)=>{select(key).value=value;select(key).dispatchEvent(new page.window.Event('change'));};
- assert.equal(select('collisionScattering').value,'takizuka-abe');
- assert.equal(doublewellConfig(DEFAULT_DOUBLEWELL.species).collisionScattering,'takizuka-abe','the UI records its legacy baseline explicitly');
- assert.equal(select('collisionAxialCells').disabled,true);
- assert.equal(doublewellConfig(DEFAULT_DOUBLEWELL.species).collisionAxialCells,undefined);
- change('collisionScattering','nanbu');change('collisionMethod','axisymmetric');change('collisionAxialCells','9');
- assert.equal(select('collisionAxialCells').disabled,false);
- const c=doublewellConfig(DEFAULT_DOUBLEWELL.species);
- assert.equal(c.collisionScattering,'nanbu');assert.equal(c.collisionAxialCells,9);assert.equal(edits,3);
- const r=simulateDoublewell({...c,particlesPerSpecies:16,duration:1e-6});
- assert.equal(r.scatteringMethod,'nanbu');assert.equal(r.spatialCollision.nominalAxialCells,9);
- assert.ok(r.assumptions.some(a=>a.includes('Higher angular moments')));
- change('collisionAxialCells','0');assert.equal(doublewellConfig(DEFAULT_DOUBLEWELL.species).collisionAxialCells,undefined);
- change('collisionMethod','fixed');assert.equal(select('collisionAxialCells').disabled,true);
-});
+import {DEFAULT_DOUBLEWELL,simulateDoublewell,validateDoublewell} from '../src/apps/marathon/reference/doublewell-dynamics.js';
+import {executeSeed,validateConvergencePlan,type ConvergencePlan} from '../src/apps/marathon/reference/convergence.js';
 
 test('omitted method retains legacy TA and collision-off dynamics are independent of sampler/locality settings',()=>{
  const base={...DEFAULT_DOUBLEWELL,particlesPerSpecies:32,duration:2e-6};

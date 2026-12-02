@@ -2,8 +2,8 @@ import {readFileSync,writeFileSync,readdirSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {gunzipSync} from 'node:zlib';
 import {pathToFileURL} from 'node:url';
-import {AMU,E_CHARGE,type Vec} from '../src/physics.js';
-import {collideCoulombCell,type CoulombIon} from '../src/coulomb.js';
+import {AMU,E_CHARGE,type Vec} from '../src/apps/marathon/reference/physics.js';
+import {collideCoulombCell,type CoulombIon} from '../src/apps/marathon/reference/coulomb.js';
 
 interface SpeciesSnapshot {massU:number;massKG:number;chargeC:number;weights:number[];velocitiesMS:Vec[]}
 interface Snapshot {timeS:number;maximumFieldAbsSI:Record<string,number>;species:SpeciesSnapshot[]}
@@ -129,7 +129,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
     meanSpeedCDFDistance:mean(selected.map(r=>r.history[i].species[k].speedCDFDistance))};
   })}))};
  });
- const sourceHashes=Object.fromEntries(['src/physics.ts','src/collisions.ts','src/coulomb.ts','scripts/compare-external-collisions.ts'].map(f=>[f,hash(readFileSync(f))]));
+ const sourceHashes=Object.fromEntries(['src/apps/marathon/reference/physics.ts','src/apps/marathon/reference/collisions.ts','src/apps/marathon/reference/coulomb.ts','scripts/compare-external-collisions.ts'].map(f=>[f,hash(readFileSync(f))]));
  writeFileSync(output,JSON.stringify({schemaVersion:1,createdUTC:new Date().toISOString(),sourceHashes,runs,groups,verdict:'UNKNOWN',
   finiteTimeCollisionValidated:false,separatorTransportValidated:false,limitations:[
    'Three whole-run seeds per numerical level are exploratory; intervals are pointwise approximate paired Student-t intervals, not simultaneous bands.',

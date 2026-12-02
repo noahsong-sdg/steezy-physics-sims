@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {JSDOM} from 'jsdom';
-import {ANTARES_COMPONENTS,lessonValue} from '../src/antares-lessons.js';
-import {reactorChapter,reactorChoice,acceleratorChapter,acceleratorChoice,REACTOR_CHAPTERS,materialsTransportReading} from '../src/antares-chapters.js';
-import {ACCELERATOR_CONCEPTS} from '../src/antares-accelerator.js';
+import {ANTARES_COMPONENTS,lessonValue} from '../src/apps/antares/antares-lessons.js';
+import {reactorChapter,reactorChoice,acceleratorChapter,acceleratorChoice,REACTOR_CHAPTERS,materialsTransportReading} from '../src/apps/antares/antares-chapters.js';
+import {ACCELERATOR_CONCEPTS} from '../src/apps/antares/antares-accelerator.js';
 
 test('every chapter leads from a physical problem through mathematics and an example to an experiment',()=>{
  for(const topic of [...ANTARES_COMPONENTS,...ACCELERATOR_CONCEPTS]){

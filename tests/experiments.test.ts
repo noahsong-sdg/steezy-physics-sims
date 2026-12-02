@@ -1,8 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {DEFAULT_CONFIG,simulate} from '../src/physics.js';
-import {runOrbitStudy,studyConfigurations,type Study} from '../src/experiments.js';
-import {studyCurves} from '../src/study-presentation.js';
+import {DEFAULT_CONFIG,simulate} from '../src/apps/marathon/reference/physics.js';
+import {runOrbitStudy,studyConfigurations,type Study} from '../src/apps/marathon/reference/experiments.js';
 const config={...DEFAULT_CONFIG,species:[{massU:40,chargeState:1},{massU:84,chargeState:1}],particlesPerSpecies:2,duration:1e-6};
 const study:Study={kind:'scan',batches:4,parameter:'voltage',minimum:200,maximum:600,points:3};
 
@@ -24,14 +23,15 @@ test('studies pair scan seeds, report completion and cannot publish after cancel
  assert.equal(result.points.length,3);assert.equal(progress.at(-1),12);
  assert.equal(new Set(calls.slice(0,4).map(c=>c.seed)).size,4);
  assert.deepEqual(calls.slice(0,4).map(c=>c.seed),calls.slice(4,8).map(c=>c.seed));
- const curves=studyCurves(result);
- const cold=curves.filter(c=>c.yLabel.startsWith('Cold stability'));
- assert.equal(cold.length,3);
- assert.ok(Math.abs(cold[0].y[2]/cold[0].y[0]-3)<1e-12,'stability ratio scales with voltage');
  assert.ok(result.points.every(p=>p.coldReference?.species.every(s=>s.transitTimeS>0)));
- const recovery=curves.filter(c=>c.yLabel.startsWith('Injected-ion'));
- assert.equal(recovery.length,4);
- assert.ok(recovery.every(c=>c.low!.every((v,i)=>v<=c.y[i]&&c.high![i]>=c.y[i])));
+ for(const i of [0,1]){
+  const ratios=result.points.map(p=>{const s=p.coldReference!.species[i];return 4*s.electricRateSquared/s.cyclotronRadS**2;});
+  assert.ok(Math.abs(ratios[2]/ratios[0]-3)<1e-12,'stability ratio scales with voltage');
+  for(const point of result.points)for(const destination of ['wall','end'] as const){
+   const interval=point.summary.species[i].outcomes[destination];
+   assert.ok(interval.low<=interval.fraction&&interval.high>=interval.fraction);
+  }
+ }
  const controller=new AbortController();let count=0;
  await assert.rejects(runOrbitStudy(config,study,controller.signal,async c=>{
   count++;controller.abort();return simulate(c);

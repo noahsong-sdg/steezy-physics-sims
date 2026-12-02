@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { gaussianCentrifuge, type GaussianCentrifugeConfig } from '../src/gaussian-centrifuge.js';
-import { AMU, E_CHARGE } from '../src/physics.js';
-import { centrifugeDiagnostics } from '../src/centrifuge-diagnostics.js';
-import { solveBinaryBulk } from '../src/centrifuge-bulk.js';
+import { gaussianCentrifuge, type GaussianCentrifugeConfig } from '../src/apps/marathon/reference/gaussian-centrifuge.js';
+import { AMU, E_CHARGE } from '../src/apps/marathon/reference/physics.js';
+import { centrifugeDiagnostics } from '../src/apps/marathon/reference/centrifuge-diagnostics.js';
+import { solveBinaryBulk } from '../src/apps/marathon/reference/centrifuge-bulk.js';
 
 const c: GaussianCentrifugeConfig = { radius: .48, rotationRadS: 10000, ionTemperatureEV: 5,
   electronTemperatureEV: 5, magneticT: .1, densityWidthM: .2, axisDensityM3: 1e17, bins: 1000,

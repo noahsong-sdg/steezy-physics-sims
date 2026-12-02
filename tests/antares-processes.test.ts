@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { JSDOM } from 'jsdom';
-import { ANTARES_COMPONENTS, lessonValue } from '../src/antares-lessons.js';
-import { ANTARES_PROCESSES } from '../src/antares-processes.js';
-import { mountProcessLesson } from '../src/antares-processes-ui.js';
+import { ANTARES_COMPONENTS, lessonValue } from '../src/apps/antares/antares-lessons.js';
+import { ANTARES_PROCESSES } from '../src/apps/antares/antares-processes.js';
+import { mountProcessLesson } from '../src/apps/antares/antares-processes-ui.js';
 test('every component has two valid comparison cases and three process stages',()=>{
  for(const component of ANTARES_COMPONENTS){
   const process=ANTARES_PROCESSES[component.id];

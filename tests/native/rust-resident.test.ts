@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadRustParticles} from '../../scripts/load-rust-particles.js';
-import {DEFAULT_DOUBLEWELL,simulateDoublewell,type DoublewellConfig} from '../../src/doublewell-dynamics.js';
+import {DEFAULT_DOUBLEWELL,simulateDoublewell,type DoublewellConfig} from '../../src/apps/marathon/reference/doublewell-dynamics.js';
 function near(a:unknown,b:unknown,path='root'){
  if(typeof a==='number'&&typeof b==='number'){
   if(!Number.isFinite(a)||!Number.isFinite(b)){assert.ok(Object.is(a,b),path);return;}
@@ -72,9 +72,9 @@ test('resident axisymmetric and Nanbu modes run natively and match TypeScript',a
 });
 
 test('resident cell diagnostics, conservation and random draws match TypeScript',async()=>{
- const {collideCoulombCell}=await import('../../src/coulomb.js');
- const {canonicalMomentum}=await import('../../src/doublewell-orbits.js');
- const {AMU}=await import('../../src/physics.js');
+ const {collideCoulombCell}=await import('../../src/apps/marathon/reference/coulomb.js');
+ const {canonicalMomentum}=await import('../../src/apps/marathon/reference/doublewell-orbits.js');
+ const {AMU}=await import('../../src/apps/marathon/reference/physics.js');
  for(const n of [0,1,2,3,16,127])for(const density of [0,Number.MIN_VALUE,1e-200,1e18,1e22]){
   const initial=Array.from({length:n},(_,i)=>({massU:i%2?84:40,chargeState:i%3?1:2,position:[.001*i,.0002*i,.1] as [number,number,number],velocity:i<2?[0,0,0] as [number,number,number]:[100*i,-150*i,70*i] as [number,number,number],active:true}));
   const a=structuredClone(initial),b=structuredClone(initial),kernel=await loadRustParticles(true);
@@ -118,7 +118,7 @@ test('resident cells reject invalid draws and membership before committing',asyn
 });
 
 test('native partitions preserve cell order, cut volumes, and active membership',async()=>{
- const {adaptiveCollisionCells,circleRectangleArea}=await import('../../src/collision-locality.js');
+ const {adaptiveCollisionCells,circleRectangleArea}=await import('../../src/apps/marathon/reference/collision-locality.js');
  const ions=Array.from({length:160},(_,i)=>{const r=.19*Math.sqrt((i+.5)/160),phi=i*2.399963;return {massU:40,chargeState:1,position:[r*Math.cos(phi),r*Math.sin(phi),.6*(i%17)/16] as [number,number,number],velocity:[0,0,0] as [number,number,number],active:i%7!==0};});
  const kernel=await loadRustParticles(true);
  try{

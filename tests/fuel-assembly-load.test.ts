@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Group} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {loadFuelAssembly} from '../src/fuel-assembly.js';
+import {loadFuelAssembly} from '../src/apps/marathon/centrifuge/fuel-assembly.js';
 
 test('a failed assembly load surfaces its error and allows an explicit retry, while in-flight and successful loads are shared',async t=>{
  const failure=new Error('temporary model download failure'),scene=new Group();

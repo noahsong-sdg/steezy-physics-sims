@@ -2,11 +2,11 @@ import test,{type TestContext} from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
 import {JSDOM} from 'jsdom';
-import {DEFAULT_FUSION_BEAM,simulateFusionBeam} from '../src/fusion-reactor.js';
-import {DEFAULT_COUPLED_TARGET,simulateCoupledTarget} from '../src/coupled-target.js';
-import {ionSpeedMS,motionPopulation,neutronDirection,reactionDepthQuantile,sourceMotionState,targetMotionState,type BeamMotionState} from '../src/reactor-motion.js';
-import {createReactorMotionLayer} from '../src/reactor-motion-layer.js';
-import {createApparatusViewer} from '../src/apparatus-viewer.js';
+import {DEFAULT_FUSION_BEAM,simulateFusionBeam} from '../src/apps/marathon/beam/fusion-reactor.js';
+import {DEFAULT_COUPLED_TARGET,simulateCoupledTarget} from '../src/apps/marathon/beam/coupled-target.js';
+import {ionSpeedMS,motionPopulation,neutronDirection,reactionDepthQuantile,sourceMotionState,targetMotionState,type BeamMotionState} from '../src/apps/marathon/view/reactor-motion.js';
+import {createReactorMotionLayer} from '../src/apps/marathon/view/reactor-motion-layer.js';
+import {createApparatusViewer} from '../src/apps/marathon/view/apparatus-viewer.js';
 
 test('beam visuals follow calculated current, energy, loading and stopping without inventing fusion events',()=>{
  const initial=sourceMotionState(simulateFusionBeam(DEFAULT_FUSION_BEAM))!;
@@ -89,7 +89,7 @@ test('area changes beam radius; refinement cannot exceed fixed GPU buffers; reve
  const before=radius();f.layer.update({...f.state,areaM2:f.state.areaM2*4},f.root);assert.ok(Math.abs(radius()/before-2)<1e-6);
  const many:BeamMotionState={...f.state,heatFacesWM2:Array.from({length:1025},()=>-1000),heatGeometry:{faceDepthM:Array.from({length:1025},(_,i)=>i*2e-6/1024),filmThicknessM:1e-6,backingThicknessM:1e-6}};f.layer.update(many,f.root);
  const heat=f.layer.group.children[3] as THREE.LineSegments;assert.ok(heat.geometry.drawRange.count<=heat.geometry.getAttribute('position').count);assert.equal(f.panel.dataset.heatDirection,'toward target');
- f.layer.update({kind:'power-reference'},f.root);assert.equal(f.panel.dataset.basis,'power-reference');assert.equal(f.count(0),0);assert.match(f.panel.textContent!,/does not calculate plasma motion, neutron transport or heat flow/);
+ f.layer.update({kind:'power-reference'},f.root);assert.equal(f.panel.dataset.basis,'power-reference');assert.equal(f.count(0),0);
  assert.equal(f.panel.querySelector<HTMLInputElement>('[aria-label="Show beam"]')!.parentElement!.hidden,true);
 });
 

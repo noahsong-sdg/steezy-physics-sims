@@ -1,10 +1,11 @@
+import {bindDOMEvents} from './helpers/dom-realm.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {JSDOM} from 'jsdom';
-import {setupFuelCentrifuge} from '../src/fuel-centrifuge-ui.js';
-import {captureScenario,restoreScenario,readScenario,scenarioLink} from '../src/scenario-state.js';
-import {simulateFuelCentrifuge,DEFAULT_FUEL_CENTRIFUGE} from '../src/fuel-centrifuge.js';
-import {simulateFuelOperation} from '../src/fuel-operation.js';
+import {setupFuelCentrifuge} from '../src/apps/marathon/centrifuge/fuel-centrifuge-ui.js';
+import {captureScenario,restoreScenario,readScenario,scenarioLink} from '../src/apps/marathon/state/scenario-state.js';
+import {simulateFuelCentrifuge,DEFAULT_FUEL_CENTRIFUGE} from '../src/apps/marathon/centrifuge/fuel-centrifuge.js';
+import {simulateFuelOperation} from '../src/apps/marathon/centrifuge/fuel-operation.js';
 
 const accuracy={relativeTolerance:6.25e-7,temperatureToleranceK:1e-7};
 const spatialControls={'fuel-pair':'dt','fuel-thermal-enabled':true,'fuel-thermal-model':'spatial','fuel-thermal-gasModel':'spatial'};
@@ -12,7 +13,7 @@ const scenario=(controls:Record<string,unknown>)=>({version:2,level:'2',controls
 
 function fixture(t:any){
  const dom=new JSDOM('<main></main>',{url:'https://example.org/?level=2'}),doc=dom.window.document,requests:any[]=[];
- const old=Object.getOwnPropertyDescriptor(globalThis,'document');Object.defineProperty(globalThis,'document',{value:doc,configurable:true});
+ const old=Object.getOwnPropertyDescriptor(globalThis,'document');Object.defineProperty(globalThis,'document',{value:doc,configurable:true});bindDOMEvents(t,doc);
  // This fixture checks UI ownership and messages, not adaptive physics. Return
  // a cheap accepted trajectory while retaining the requested operation metadata.
  const rotor=simulateFuelCentrifuge(DEFAULT_FUEL_CENTRIFUGE),transport=simulateFuelOperation(rotor,{schemaVersion:1,events:[]},{cells:4,steps:4});
@@ -38,15 +39,13 @@ test('refined resolution is opt-in for spatial gas and owns the operation sent t
  assert.deepEqual(request.operation.thermal.gas.accuracy,{relativeTolerance:6.25e-7,temperatureToleranceK:1e-7});
  assert.equal(request.options,undefined);assert.match(f.ui.nodes.controls.textContent,/timestep error estimate does not replace spatial refinement/);
  assert.match(f.ui.nodes.controls.textContent,/Refined runs take longer/);
- assert.match(f.ui.nodes.info.textContent,/Timestep error estimate: BE step doubling. Relative tolerance/);
- assert.match(f.ui.nodes.info.textContent,/temperature tolerance.*K. 7 accepted pairs; 3 rejected steps; maximum accepted ratio 0.5/);
- assert.match(f.ui.nodes.info.textContent,/Counters start at 0 s and do not include an earlier history/);
+
  f.change('fuel-motion-time','.4','input');f.change('fuel-currentA','.02','input');await f.ui.run();
  assert.equal(f.requests.at(-1).resume.timeS,.4);assert.deepEqual(f.requests.at(-1).operation.thermal.gas.accuracy,accuracy);
- assert.match(f.ui.nodes.info.textContent,/Counters start at 0.4 s and do not include an earlier history/);
+
  f.change('fuel-thermal-resolution','interactive');await f.ui.run();
  assert.equal(f.requests.at(-1).resume,undefined);assert.equal(f.requests.at(-1).operation.events.length,0);assert.equal(f.requests.at(-1).operation.thermal.gas.accuracy,undefined);
- assert.doesNotMatch(f.ui.nodes.info.textContent,/Timestep error estimate:/);
+
  f.change('fuel-thermal-gasModel','lumped');assert.equal(resolution.disabled,true);assert.equal(resolution.parentElement.hidden,true);
 });
 

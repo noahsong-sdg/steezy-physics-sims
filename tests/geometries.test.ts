@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {geometry,DEFAULT_GEOMETRY as defaults} from '../src/geometries.js';
-import {AMU,E_CHARGE} from '../src/physics.js';
+import {geometry,DEFAULT_GEOMETRY as defaults} from '../src/apps/marathon/reference/geometries.js';
+import {AMU,E_CHARGE} from '../src/apps/marathon/reference/physics.js';
 const metric=(mode:Parameters<typeof geometry>[0],label:string,c=defaults)=>geometry(mode,c).metrics.find(m=>m.label===label)!.value;
 const close=(a:number,b:number,tol=1e-10)=>assert.ok(Math.abs(a-b)<=tol*Math.max(1,Math.abs(b)),`${a} != ${b}`);
 

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {DEFAULT_DOUBLEWELL,simulateDoublewell,validateDoublewell,type DoublewellConfig} from '../src/doublewell-dynamics.js';
-import {executeSeed,summarizeConvergence,type ConvergencePlan} from '../src/convergence.js';
+import {DEFAULT_DOUBLEWELL,simulateDoublewell,validateDoublewell,type DoublewellConfig} from '../src/apps/marathon/reference/doublewell-dynamics.js';
+import {executeSeed,summarizeConvergence,type ConvergencePlan} from '../src/apps/marathon/reference/convergence.js';
 
 const config={...DEFAULT_DOUBLEWELL,particlesPerSpecies:8,duration:1e-7};
 const tolerances={fraction:.01,radiusFraction:.01,temperatureEV:.1,timeFraction:.02,

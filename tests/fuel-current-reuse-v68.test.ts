@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {createFuelCurrentSolver,solveFuelCurrent,type FuelCurrentSetup} from '../src/fuel-current.js';
-import {advanceFuelSpatialOperation,createFuelSpatialStepper,type FuelSpatialSetup,type FuelSpatialState} from '../src/fuel-spatial-operation.js';
+import {createFuelCurrentSolver,solveFuelCurrent,type FuelCurrentSetup} from '../src/apps/marathon/centrifuge/fuel-current.js';
+import {advanceFuelSpatialOperation,createFuelSpatialStepper,type FuelSpatialSetup,type FuelSpatialState} from '../src/apps/marathon/centrifuge/fuel-spatial-operation.js';
 
 function annulus():FuelCurrentSetup{
  return {radialEdgesM:[1,1.2,1.6,2],axialEdgesM:[0,.2,1],sigmaPerpSM:[1,2,3,4,5,6],

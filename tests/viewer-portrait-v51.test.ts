@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {JSDOM} from 'jsdom';
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {createApparatusViewer} from '../src/apparatus-viewer.js';
+import {createApparatusViewer} from '../src/apps/marathon/view/apparatus-viewer.js';
 
 const desktop=[0,1,.65],portrait=[1,.65,.45];
 const closeVector=(a:THREE.Vector3,b:THREE.Vector3)=>assert.ok(a.distanceTo(b)<1e-10,`${a.toArray()} ≠ ${b.toArray()}`);

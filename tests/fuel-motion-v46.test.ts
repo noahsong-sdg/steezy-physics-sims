@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import {DEFAULT_FUEL_CENTRIFUGE as defaults,simulateFuelCentrifuge,rotorResponse,rotorPhase,radialCDF} from '../src/fuel-centrifuge.ts';
-import {createFuelMotion,fuelMotionState,radialQuantile} from '../src/fuel-motion.js';
+import {DEFAULT_FUEL_CENTRIFUGE as defaults,simulateFuelCentrifuge,rotorResponse,rotorPhase,radialCDF} from '../src/apps/marathon/centrifuge/fuel-centrifuge.ts';
+import {createFuelMotion,fuelMotionState,radialQuantile} from '../src/apps/marathon/centrifuge/fuel-motion.js';
 
 const result=(overrides={})=>simulateFuelCentrifuge({...defaults,...overrides});
 const close=(a:number,b:number,tol=1e-9)=>assert.ok(Math.abs(a-b)<=tol*Math.max(1,Math.abs(b)),`${a} ≠ ${b}`);

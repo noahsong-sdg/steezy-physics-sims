@@ -42,9 +42,9 @@ An inventory sample does not give an extraction rate.
 | 3D scene | Apparatus and calculated quantities | Each tracer is a display marker for many particles. Some dimensions are assumptions. |
 | Research backend | Axisymmetric density, flow, current and heat transport | Separate from the browser. Numerical differences and differences from measurements continue to occur. |
 
-Browser inputs go through [worker.ts](../src/worker.ts) to the
-[mechanics](../src/fuel-centrifuge.ts), [transport](../src/fuel-transport.ts),
-and [thermal evolution](../src/fuel-operation.ts) calculations. The plots and 3D scene use those results.
+Browser inputs go through [worker.ts](../src/apps/marathon/worker/worker.ts) to the
+[mechanics](../src/apps/marathon/centrifuge/fuel-centrifuge.ts), [transport](../src/apps/marathon/centrifuge/fuel-transport.ts),
+and [thermal evolution](../src/apps/marathon/centrifuge/fuel-operation.ts) calculations. The plots and 3D scene use those results.
 For fixed inputs, the equilibrium reference gives an ideal condition that does not change with time.
 The time simulation calculates how the condition changes.
 

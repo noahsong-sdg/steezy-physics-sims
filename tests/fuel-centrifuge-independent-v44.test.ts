@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {DEFAULT_FUEL_CENTRIFUGE,FUEL_PAIRS,idealCascade,lithiumVaporPressurePa,radialCDF,radialPDF,rotorResponse,simulateFuelCentrifuge,type FuelConfig} from '../src/fuel-centrifuge.js';
+import {DEFAULT_FUEL_CENTRIFUGE,FUEL_PAIRS,idealCascade,lithiumVaporPressurePa,radialCDF,radialPDF,rotorResponse,simulateFuelCentrifuge,type FuelConfig} from '../src/apps/marathon/centrifuge/fuel-centrifuge.js';
 
 const U=1.66053906892e-27,K=1.380649e-23,E=1.602176634e-19;
 function close(actual:number,expected:number,relative=1e-9,absolute=1e-12){

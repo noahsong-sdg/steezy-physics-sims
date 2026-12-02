@@ -282,7 +282,7 @@ At larger S, the necessary upstream pressure and gas load are higher. Effective 
 The inlet then limits the effective speed even if the outer pump becomes much larger.
 Increasing conductance instead reduces the required pressure drop for a specified gas load. This is not flow at fixed upstream pressure or feedback on closed-vessel rotation.
 
-[Routing and pumping implementation](../src/fuel-centrifuge.ts) · [Next: 05 · Fusion fuel cycle](UNDERSTANDING-MASS-SPINNER-05.md)
+[Routing and pumping implementation](../src/apps/marathon/centrifuge/fuel-centrifuge.ts) · [Next: 05 · Fusion fuel cycle](UNDERSTANDING-MASS-SPINNER-05.md)
 
 ## Can a separator deliver useful product at acceptable power?
 
@@ -717,7 +717,7 @@ The comparison record retains the extraction method and limits.
 
 Complete the independent study submission before reading its reviewer criteria.
 
-[Routing and pumping implementation](../src/fuel-centrifuge.ts) · [Next: 05 · Fusion fuel cycle](UNDERSTANDING-MASS-SPINNER-05.md)
+[Routing and pumping implementation](../src/apps/marathon/centrifuge/fuel-centrifuge.ts) · [Next: 05 · Fusion fuel cycle](UNDERSTANDING-MASS-SPINNER-05.md)
 
 
 Some historical study records named in this chapter are no longer distributed with this project. The linked primary sources and current implementation remain available.

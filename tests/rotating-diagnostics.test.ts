@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { AMU, E_CHARGE, DEFAULT_CONFIG, fields, step } from '../src/physics.js';
-import { coldRadialModes, coldRadialGain, coldWallTime, coldOrbitDiagnostics } from '../src/rotating-diagnostics.js';
+import { AMU, E_CHARGE, DEFAULT_CONFIG, fields, step } from '../src/apps/marathon/reference/physics.js';
+import { coldRadialModes, coldRadialGain, coldWallTime, coldOrbitDiagnostics } from '../src/apps/marathon/reference/rotating-diagnostics.js';
 
 const model = { radius: .48, length: 2.8, magneticT: .1, voltage: 400 };
 const relative = (actual: number, expected: number, tolerance = 1e-10) =>

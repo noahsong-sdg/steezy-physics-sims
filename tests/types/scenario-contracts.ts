@@ -2,8 +2,7 @@
 import {
  captureScenario, readScenario, validateScenario,
  type Scenario, type ScenarioDraft, type FuelRunState,
-} from '../../src/scenario-state.js';
-import {createBaselineStore, type BaselineSnapshot} from '../../src/baseline-state.js';
+} from '../../src/apps/marathon/state/scenario-state.js';
 
 declare const document: Document;
 declare const externalValue: unknown;
@@ -53,23 +52,3 @@ if (parsed.scenario) {
   void time;
  }
 }
-
-const snapshot: BaselineSnapshot = {
- scenario: replayable,
- identity: {model: 'centrifuge', observable: 'rotation', xUnit: 's', yUnit: 'rad/s', version: 1},
- curves: [{label: 'Ions', x: [0, 1], y: [0, null], xLabel: 'Time', yLabel: 'Rotation', color: '#abc'}],
-};
-const store = createBaselineStore();
-const pinned = store.pin(snapshot);
-// @ts-expect-error A pinned snapshot cannot be modified after acceptance.
-pinned.identity.model = 'other';
-// @ts-expect-error Curve arrays are deeply immutable too.
-pinned.curves[0].x.push(2);
-// @ts-expect-error Frozen run histories cannot be edited through the baseline.
-if (pinned.scenario.version === 3) pinned.scenario.fuelRun.events.push({timeS: 2, currentA: .1});
-const restored = store.scenario();
-if (restored?.version === 3) restored.fuelRun.events.push({timeS: 2, currentA: .1});
-const compared = store.compare(snapshot);
-const compatible: boolean = compared.compatible;
-const samples: (number | null)[] | undefined = compared.curves[0]?.y;
-void [compatible, samples];

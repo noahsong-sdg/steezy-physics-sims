@@ -2,10 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {parseRecordedArgonReference,loadRecordedArgonReference} from '../src/argon-reference.js';
-import {ARGON_REFERENCE_ASSET} from '../src/argon-reference-identity.js';
+import {parseRecordedArgonReference,loadRecordedArgonReference} from '../src/apps/marathon/reference/argon-reference.js';
+import {ARGON_REFERENCE_ASSET} from '../src/apps/marathon/reference/argon-reference-identity.js';
 
-const bytes=readFileSync(new URL('../archive/retired-web-assets/argon-reference/v98.json',import.meta.url));
+const bytes=readFileSync(new URL('./fixtures/argon-reference.json',import.meta.url));
 const fixture=()=>JSON.parse(bytes.toString());
 
 test('published reference retains all recorded refinements, fixed argon conditions and false qualification',()=>{

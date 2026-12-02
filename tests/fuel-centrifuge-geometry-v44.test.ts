@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import {buildFuelCentrifugeGeometry,FUEL_COMPONENTS} from '../src/fuel-centrifuge-geometry.js';
-import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge} from '../src/fuel-centrifuge.ts';
+import {buildFuelCentrifugeGeometry,FUEL_COMPONENTS} from '../src/apps/marathon/centrifuge/fuel-centrifuge-geometry.js';
+import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge} from '../src/apps/marathon/centrifuge/fuel-centrifuge.ts';
 
 const config={...DEFAULT_FUEL_CENTRIFUGE,radiusM:.15,lengthM:.8,driveInnerFraction:.2,cutFraction:.65,stages:3,feedStage:1};
 const profiles=(radiusM=.15)=>Array.from({length:13},(_,i)=>({radiusM:radiusM*i/12,lightFraction:.8-.5*i/12}));

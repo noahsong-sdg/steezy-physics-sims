@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {DEFAULT_FUEL_CENTRIFUGE,FUEL_PAIRS,simulateFuelCentrifuge} from '../src/fuel-centrifuge.js';
-import {computeFuelOperatingMap} from '../src/fuel-experiments.js';
-import {simulateFuelTransport} from '../src/fuel-transport.js';
+import {DEFAULT_FUEL_CENTRIFUGE,FUEL_PAIRS,simulateFuelCentrifuge} from '../src/apps/marathon/centrifuge/fuel-centrifuge.js';
+import {computeFuelOperatingMap} from '../src/apps/marathon/centrifuge/fuel-experiments.js';
+import {simulateFuelTransport} from '../src/apps/marathon/centrifuge/fuel-transport.js';
 
 test('absent light species has undefined recovery in every static inventory and cascade summary',()=>{
  for(const cutFraction of [0,.65,1]){

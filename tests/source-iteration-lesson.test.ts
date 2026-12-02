@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {JSDOM} from 'jsdom';
 import {understandingPage} from '../scripts/understanding-page.mjs';
-import {numberedTutorials} from '../src/guide-topics.js';
+import {numberedTutorials} from '../src/apps/marathon/course/guide-topics.js';
 
 test('source iteration lesson connects numerical updates, block means and failure evidence',t=>{
  const source=readFileSync('docs/UNDERSTANDING-MASS-SPINNER-07.md','utf8');

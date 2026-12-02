@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {JSDOM} from 'jsdom';
 import {understandingPage} from '../scripts/understanding-page.mjs';
-import {numberedTutorials} from '../src/guide-topics.js';
+import {numberedTutorials} from '../src/apps/marathon/course/guide-topics.js';
 
 for (const lesson of [
  {number:'04',id:'process-study',heading:'Can a separator deliver useful product at acceptable power?',answer:'Check the process answer',prediction:'Predict before reading the process answer',equations:['process-product','ion-loss-floor'],limits:['not a self-consistent discharge result','not establish independent learner mastery']},

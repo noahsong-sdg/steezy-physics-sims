@@ -2,10 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {FUEL_BENCHMARK_SOURCE,fuelBenchmarkObservations,fuelBenchmarkReport,rigidProfileCompatibility,type RigidProfileBox} from '../src/fuel-benchmark.js';
-import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge} from '../src/fuel-centrifuge.js';
-import {simulateFuelTransport} from '../src/fuel-transport.js';
-import {fuelMotionState} from '../src/fuel-motion.js';
+import {FUEL_BENCHMARK_SOURCE,fuelBenchmarkObservations,fuelBenchmarkReport,rigidProfileCompatibility,type RigidProfileBox} from '../src/apps/marathon/centrifuge/fuel-benchmark.js';
+import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge} from '../src/apps/marathon/centrifuge/fuel-centrifuge.js';
+import {simulateFuelTransport} from '../src/apps/marathon/centrifuge/fuel-transport.js';
+import {fuelMotionState} from '../src/apps/marathon/centrifuge/fuel-motion.js';
 
 const fixtureBytes=readFileSync(new URL('./fixtures/wijnakker1979-digitization.json',import.meta.url));
 const fixture=JSON.parse(fixtureBytes.toString('utf8'));

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {ANTARES_COMPONENTS,lessonValue,lessonCurve} from '../src/antares-lessons.js';
+import {ANTARES_COMPONENTS,lessonValue,lessonCurve} from '../src/apps/antares/antares-lessons.js';
 const close=(a:number,b:number)=>assert.ok(Math.abs(a-b)<1e-10);
 test('teaching models recover analytic limits and independent unit conversions',()=>{
  close(lessonValue('shield',0),1);close(lessonValue('shield',2),Math.exp(-2));

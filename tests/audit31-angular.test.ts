@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {writeFileSync} from 'node:fs';
-import {coulombVariance,scatterCoulombPair,collideCoulombCell,sampleNanbuCosine,type CoulombIon} from '../src/coulomb.js';
-import type {Vec} from '../src/physics.js';
+import {coulombVariance,scatterCoulombPair,collideCoulombCell,sampleNanbuCosine,type CoulombIon} from '../src/apps/marathon/reference/coulomb.js';
+import type {Vec} from '../src/apps/marathon/reference/physics.js';
 
 const evidence:Record<string,unknown>={};
 test.after(()=>{if(process.env.AUDIT31_ANGULAR_EVIDENCE)writeFileSync(process.env.AUDIT31_ANGULAR_EVIDENCE,JSON.stringify(evidence,null,2)+'\n');});

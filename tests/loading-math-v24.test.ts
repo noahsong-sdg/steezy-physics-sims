@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {simulateTargetLoading, type LoadingSource} from '../src/target-loading.js';
+import {simulateTargetLoading, type LoadingSource} from '../src/apps/marathon/beam/target-loading.js';
 
 const config={replacementProbability:.8,intervals:40,relativeTolerance:1e-11,absoluteTolerance:1e-13};
 const source:LoadingSource={config:{targetColumnM2:.65,beamAreaM2:1,exposureS:1e7},

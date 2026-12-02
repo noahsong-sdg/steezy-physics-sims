@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {transport,DEFAULT_TRANSPORT,stepIonizationRate,transitCDF,type TransportMode} from '../src/transport.js';
-import {AMU,E_CHARGE} from '../src/physics.js';
+import {transport,DEFAULT_TRANSPORT,stepIonizationRate,transitCDF,type TransportMode} from '../src/apps/marathon/reference/transport.js';
+import {AMU,E_CHARGE} from '../src/apps/marathon/reference/physics.js';
 const close=(a:number,b:number,tolerance=1e-10)=>assert.ok(Math.abs(a-b)<=tolerance*Math.max(Math.abs(b),1e-30),`${a} != ${b}`);
 const metric=(r:ReturnType<typeof transport>,label:string)=>r.metrics.find(m=>m.label===label)!.value;
 

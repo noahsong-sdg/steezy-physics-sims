@@ -4,8 +4,8 @@ import {readFileSync} from 'node:fs';
 import {JSDOM} from 'jsdom';
 import {startPage} from '../scripts/start-page.mjs';
 import {understandingPage} from '../scripts/understanding-page.mjs';
-import {numberedTutorials} from '../src/guide-topics.js';
-import {playgroundSteps} from '../src/playground-guide-steps.js';
+import {numberedTutorials} from '../src/apps/marathon/course/guide-topics.js';
+import {playgroundSteps} from '../src/apps/marathon/course/playground-guide-steps.js';
 
 const read=(part:string)=>readFileSync(`docs/UNDERSTANDING-MASS-SPINNER-${part}.md`,'utf8');
 const revision='94586d71a74c8fc84f0bb505771887f0421413de';

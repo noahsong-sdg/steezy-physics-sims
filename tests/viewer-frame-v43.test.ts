@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {JSDOM} from 'jsdom';
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {createApparatusViewer,screenSpacePointHit,type ApparatusViewer,type ViewerRenderer} from '../src/apparatus-viewer.js';
+import {createApparatusViewer,screenSpacePointHit,type ApparatusViewer,type ViewerRenderer} from '../src/apps/marathon/view/apparatus-viewer.js';
 
 const snapshot=()=>({model:'rotating',domain:{kind:'cylinder',radiusM:.2,lengthM:1},timeS:0,
  fields:[{id:'electric-radial',coordinate:'radius',positionsM:[0,.1,.2],values:[0,1,2],domain:[0,2],unit:'V/m',label:'E',scope:'Prescribed field'}],

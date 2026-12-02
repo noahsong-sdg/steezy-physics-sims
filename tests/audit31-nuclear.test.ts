@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {DEFAULT_FUSION_BEAM,DTCrossSectionDomainError,simulateFusionBeam} from '../src/fusion-reactor.js';
-import {fusionPlaygroundData} from '../src/fusion-playground.js';
-import {isotropicDiskReference} from '../src/neutron-geometry.js';
+import {DEFAULT_FUSION_BEAM,DTCrossSectionDomainError,simulateFusionBeam} from '../src/apps/marathon/beam/fusion-reactor.js';
+import {fusionPlaygroundData} from '../src/apps/marathon/beam/fusion-playground.js';
+import {isotropicDiskReference} from '../src/apps/marathon/beam/neutron-geometry.js';
 import {BLANKET_PAPER_CASE,HG197_HALF_LIFE_HOURS,HG197M_HALF_LIFE_HOURS,
- HG197M_IT_BRANCH,mercury197Batch,blanketOpticalDepth} from '../src/blanket-reference.js';
+ HG197M_IT_BRANCH,mercury197Batch,blanketOpticalDepth} from '../src/apps/marathon/beam/blanket-reference.js';
 
 const close=(a:number,b:number,tolerance=3e-12)=>assert.ok(Math.abs(a-b)<=tolerance*Math.max(Math.abs(b),1e-300),`${a} vs ${b}`);
 const qe=1.602176634e-19;

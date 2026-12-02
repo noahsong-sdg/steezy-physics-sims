@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {JSDOM} from 'jsdom';
-import {sampleAtoms,sampleInventory,sampleDiagram,setupSampleDiagram} from '../src/guide-sample.js';
+import {sampleAtoms,sampleInventory,sampleDiagram,setupSampleDiagram} from '../src/apps/marathon/course/guide-sample.js';
 
 test('sample collection preserves each isotope at every integer cut',()=>{
  assert.equal(sampleAtoms.length,1000);assert.equal(sampleAtoms.filter(a=>a.light).length,76);

@@ -6,12 +6,12 @@ import {mkdirSync,readdirSync,readFileSync,writeFileSync,openSync,closeSync,crea
 import {createHash} from 'node:crypto';
 import {gzipSync,createGunzip} from 'node:zlib';
 import {createInterface} from 'node:readline';
-import {createFuelCurrentSolver} from '../src/fuel-current.js';
-import {advanceFuelGasMass,fuelGasState} from '../src/fuel-gas.js';
-import {advanceFuelMixtureThermal} from '../src/fuel-gas-thermal.js';
-import {createFuelLiner,initialFuelLinerEnergy} from '../src/fuel-thermal.js';
-import {fuelNeutralTransport} from '../src/fuel-neutral-transport.js';
-import {classifySpatialConvergence} from '../src/fuel-spatial-convergence.js';
+import {createFuelCurrentSolver} from '../src/apps/marathon/centrifuge/fuel-current.js';
+import {advanceFuelGasMass,fuelGasState} from '../src/apps/marathon/centrifuge/fuel-gas.js';
+import {advanceFuelMixtureThermal} from '../src/apps/marathon/centrifuge/fuel-gas-thermal.js';
+import {createFuelLiner,initialFuelLinerEnergy} from '../src/apps/marathon/centrifuge/fuel-thermal.js';
+import {fuelNeutralTransport} from '../src/apps/marathon/centrifuge/fuel-neutral-transport.js';
+import {classifySpatialConvergence} from '../src/apps/marathon/centrifuge/fuel-spatial-convergence.js';
 const output=process.argv[2];mkdirSync(output);
 const K=1.380649e-23,M=39.948*1.66053906892e-27,R=.01,L=.1,N=1e19,T0=1000,D=.001;
 const durationS=1e-6,nz=128,levels=[8,16,32,64,128,256];

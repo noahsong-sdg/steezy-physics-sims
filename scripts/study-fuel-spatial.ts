@@ -1,8 +1,8 @@
 /** Execute only in the offline scientific runner. Keep failures and exact states. */
 import {readFileSync,readdirSync,writeFileSync,mkdirSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {simulateFuelSpatialExperiment,validateFuelSpatialExperiment,type FuelSpatialExperimentConfig} from '../src/fuel-spatial-experiment.js';
-import {assessSpatialRefinement,type SpatialRefinementAxis} from '../src/fuel-spatial-convergence.js';
+import {simulateFuelSpatialExperiment,validateFuelSpatialExperiment,type FuelSpatialExperimentConfig} from '../src/apps/marathon/centrifuge/fuel-spatial-experiment.js';
+import {assessSpatialRefinement,type SpatialRefinementAxis} from '../src/apps/marathon/centrifuge/fuel-spatial-convergence.js';
 const sha=(bytes:Buffer|string)=>createHash('sha256').update(bytes).digest('hex');
 const output=process.argv[2]??'study-output';
 const mode=process.argv[3]??'uniform';

@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {DEFAULT_FUSION_BEAM,simulateFusionBeam,dtCrossSectionM2} from '../src/fusion-reactor.js';
-import {litStoppingCrossSection} from '../src/deuteron-stopping.js';
-import {simulateTargetLoading} from '../src/target-loading.js';
-import {DEFAULT_TARGET_EXPOSURE,simulateTargetExposure} from '../src/target-exposure.js';
+import {DEFAULT_FUSION_BEAM,simulateFusionBeam,dtCrossSectionM2} from '../src/apps/marathon/beam/fusion-reactor.js';
+import {litStoppingCrossSection} from '../src/apps/marathon/beam/deuteron-stopping.js';
+import {simulateTargetLoading} from '../src/apps/marathon/beam/target-loading.js';
+import {DEFAULT_TARGET_EXPOSURE,simulateTargetExposure} from '../src/apps/marathon/beam/target-exposure.js';
 
 const close=(actual:number,expected:number,rel=2e-8,abs=2e-11)=>assert.ok(
  Math.abs(actual-expected)<=abs+rel*Math.abs(expected),`${actual} != ${expected}`);

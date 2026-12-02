@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadRustParticles} from '../../scripts/load-rust-particles.js';
-import {collideCoulombCell,type CoulombIon} from '../../src/coulomb.js';
-import {DEFAULT_DOUBLEWELL,simulateDoublewell} from '../../src/doublewell-dynamics.js';
-import {createRustCoulombKernel} from '../../src/rust-coulomb.js';
+import {collideCoulombCell,type CoulombIon} from '../../src/apps/marathon/reference/coulomb.js';
+import {DEFAULT_DOUBLEWELL,simulateDoublewell} from '../../src/apps/marathon/reference/doublewell-dynamics.js';
+import {createRustCoulombKernel} from '../../src/core/wasm/rust-coulomb.js';
 import {readFileSync} from 'node:fs';
 function stream(seed:number){let state=seed,draws=0;return {random(){draws++;state=(Math.imul(1664525,state)+1013904223)>>>0;return state/4294967296;},get draws(){return draws;}};}
 function near(a:unknown,b:unknown,path='root'){

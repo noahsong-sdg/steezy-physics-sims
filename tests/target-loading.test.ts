@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {simulateTargetLoading, type LoadingSource} from '../src/target-loading.js';
+import {simulateTargetLoading, type LoadingSource} from '../src/apps/marathon/beam/target-loading.js';
 
 const fixture=(overrides:Partial<LoadingSource>={}):LoadingSource=>({
  config:{targetColumnM2:1e20,beamAreaM2:.1,exposureS:10},siteColumnM2:1e20,

@@ -5,8 +5,8 @@ import {JSDOM} from 'jsdom';
 import {conceptDiagram,spinReference,spinAngles} from '../scripts/guide-concepts.js';
 import {startPage} from '../scripts/start-page.mjs';
 import {understandingPage} from '../scripts/understanding-page.mjs';
-import {guideTopics,numberedTutorials} from '../src/guide-topics.js';
-import {setupGuideReader} from '../src/guide-reader.js';
+import {guideTopics,numberedTutorials} from '../src/apps/marathon/course/guide-topics.js';
+import {setupGuideReader} from '../src/apps/marathon/course/guide-reader.js';
 import {guideDiagram} from '../scripts/guide-diagrams.mjs';
 
 const near=(a:number,b:number,tolerance=2e-9)=>assert.ok(Math.abs(a-b)<tolerance,`${a} != ${b}`);
@@ -135,7 +135,7 @@ test('tutorial sections use a diagram, a comparison table or a direct explanatio
      case 'limits':
       assert.match(text,/Positive fusion power alone does not show a positive electrical balance/);
       assert.match(text,/not a measured lithium-tritide stopping curve/);
-      assert.ok(nodes.some(node=>node.querySelector('a[href$="/src/fusion-reactor.ts"]')));
+      assert.ok(nodes.some(node=>node.querySelector('a[href$="/src/apps/marathon/beam/fusion-reactor.ts"]')));
       break;
      case 'operating-study':
      case 'test-missing-states-and-charged-decay-heat':

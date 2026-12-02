@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {advanceFuelSpatialOperation,type FuelSpatialSetup,type FuelSpatialState} from '../src/fuel-spatial-operation.js';
+import {advanceFuelSpatialOperation,type FuelSpatialSetup,type FuelSpatialState} from '../src/apps/marathon/centrifuge/fuel-spatial-operation.js';
 
 test('graded wall Newton search resolves unfinished gas rows despite a converged wall roundoff plateau',()=>{
  const {setup,state,dtS}=JSON.parse(readFileSync(new URL('./fixtures/graded-wall-v67-stall.json',import.meta.url),'utf8')) as

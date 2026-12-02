@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge,type FuelConfig} from '../src/fuel-centrifuge.js';
-import {DEFAULT_FUEL_THERMAL,simulateFuelOperation,type FuelOperation} from '../src/fuel-operation.js';
-import {sampleFuelTransport} from '../src/fuel-transport.js';
+import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge,type FuelConfig} from '../src/apps/marathon/centrifuge/fuel-centrifuge.js';
+import {DEFAULT_FUEL_THERMAL,simulateFuelOperation,type FuelOperation} from '../src/apps/marathon/centrifuge/fuel-operation.js';
+import {sampleFuelTransport} from '../src/apps/marathon/centrifuge/fuel-transport.js';
 
 const K=1.380649e-23,U=1.66053906892e-27;
 // Vanishing positive mobility is within the public domain. Frozen species

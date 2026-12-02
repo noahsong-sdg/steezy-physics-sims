@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {litStoppingCrossSection,DEUTERON_STOPPING_PROVENANCE} from '../src/deuteron-stopping.js';
+import {litStoppingCrossSection,DEUTERON_STOPPING_PROVENANCE} from '../src/apps/marathon/beam/deuteron-stopping.js';
 
 const close=(a:number,b:number)=>assert.ok(Math.abs(a-b)<=3e-14*Math.abs(b),`${a} != ${b}`);
 test('adapted stopping matches compiled original pinned Geant4 function bodies in physical units',()=>{

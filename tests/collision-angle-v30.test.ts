@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {AMU,type Vec} from '../src/physics.js';
-import {sampleNanbuCosine,scatterCoulombPair,coulombVariance,collideCoulombCell,type CoulombIon} from '../src/coulomb.js';
+import {AMU,type Vec} from '../src/apps/marathon/reference/physics.js';
+import {sampleNanbuCosine,scatterCoulombPair,coulombVariance,collideCoulombCell,type CoulombIon} from '../src/apps/marathon/reference/coulomb.js';
 
 const ion=(velocity:Vec,massU=40,chargeState=1):CoulombIon=>({velocity,massU,chargeState});
 const norm2=(v:Vec)=>v.reduce((sum,x)=>sum+x*x,0);

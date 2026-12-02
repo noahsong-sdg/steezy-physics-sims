@@ -175,4 +175,4 @@ For constant fuel flow, the equation gives exhaust-processing inventory, not tot
 
 <!-- diagram:scope -->
 
-[Fuel accounting implementation](../src/fuel-centrifuge.ts) · [Next: 06 · Model accuracy](UNDERSTANDING-MASS-SPINNER-06.md)
+[Fuel accounting implementation](../src/apps/marathon/centrifuge/fuel-centrifuge.ts) · [Next: 06 · Model accuracy](UNDERSTANDING-MASS-SPINNER-06.md)

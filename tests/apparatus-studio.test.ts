@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import {createApparatusStudio} from '../src/apparatus-studio.js';
+import {createApparatusStudio} from '../src/apps/marathon/view/apparatus-studio.js';
 
 test('studio uses three reusable reflection cards and releases GPU resources',()=>{
  const studio=createApparatusStudio();

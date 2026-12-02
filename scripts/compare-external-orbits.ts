@@ -1,8 +1,8 @@
 import {readFileSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
-import {AMU,E_CHARGE,type Particle,type Vec} from '../src/physics.js';
-import {advanceDoublewell,canonicalMomentum,doublewellEnergy,validateDoublewellOrbitSettings,type DoublewellModel} from '../src/doublewell-orbits.js';
+import {AMU,E_CHARGE,type Particle,type Vec} from '../src/apps/marathon/reference/physics.js';
+import {advanceDoublewell,canonicalMomentum,doublewellEnergy,validateDoublewellOrbitSettings,type DoublewellModel} from '../src/apps/marathon/reference/doublewell-orbits.js';
 
 interface Checkpoint {timeS:number;state:number[];energyJ:number;canonicalMomentumSI:number}
 interface ReferenceCase {
@@ -91,7 +91,7 @@ export function compareOrbitReference(reference:unknown){
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  const [input,output]=process.argv.slice(2);if(!input||!output)throw new Error('Usage: compare-external-orbits.ts INPUT.json OUTPUT.json');
  const bytes=readFileSync(input),r=compareOrbitReference(JSON.parse(bytes.toString()));
- const sourceHashes=Object.fromEntries(['src/physics.ts','src/collisions.ts','src/doublewell-orbits.ts','scripts/compare-external-orbits.ts'].map(f=>[f,createHash('sha256').update(readFileSync(f)).digest('hex')]));
+ const sourceHashes=Object.fromEntries(['src/apps/marathon/reference/physics.ts','src/apps/marathon/reference/collisions.ts','src/apps/marathon/reference/doublewell-orbits.ts','scripts/compare-external-orbits.ts'].map(f=>[f,createHash('sha256').update(readFileSync(f)).digest('hex')]));
  writeFileSync(output,JSON.stringify({...r,referenceSHA256:createHash('sha256').update(bytes).digest('hex'),sourceHashes},null,2)+'\n');
  console.log(JSON.stringify({verdict:r.verdict,cases:r.cases.map(c=>({name:c.name,finest:c.levels.at(-1),verdict:c.verdict}))},null,2));
 }

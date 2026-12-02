@@ -2,8 +2,8 @@
  * discrete solve arithmetic, not wall constitutive physics or BE truncation. */
 import {mkdirSync,writeFileSync,readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {advanceFuelMixtureThermal} from '../src/fuel-gas-thermal.js';
-import {createFuelLiner,initialFuelLinerEnergy} from '../src/fuel-thermal.js';
+import {advanceFuelMixtureThermal} from '../src/apps/marathon/centrifuge/fuel-gas-thermal.js';
+import {createFuelLiner,initialFuelLinerEnergy} from '../src/apps/marathon/centrifuge/fuel-thermal.js';
 const output=process.argv[2];mkdirSync(output);
 const K=1.380649e-23,N=1e18,R=.01,L=.1,dtS=.01;
 const grid=createFuelLiner({radiusM:R,lengthM:L,thicknessM:.001,cells:3});
@@ -25,7 +25,7 @@ for(const n of [2,8,32])for(const backgroundK of [400,1000,1700])for(const k of 
  }catch(error){native={failure:String(error)};}
  cases.push({n,backgroundK,dtS,capacityJK,conductanceWK,oldEnergyJ,sourceJ,native});
 }
-const sourceFiles=Object.fromEntries(['scripts/probe-fuel-heat-precision.ts','src/fuel-gas-thermal.ts','src/fuel-thermal.ts',
+const sourceFiles=Object.fromEntries(['scripts/probe-fuel-heat-precision.ts','src/apps/marathon/centrifuge/fuel-gas-thermal.ts','src/apps/marathon/centrifuge/fuel-thermal.ts',
  'package-lock.json'].map(path=>[path,createHash('sha256').update(readFileSync(path)).digest('hex')]));
 writeFileSync(output+'/heat-precision-input.json',JSON.stringify({schemaVersion:1,sourceFiles,cases})+'\n');
 console.log(JSON.stringify({cases:cases.length,failures:cases.filter(c=>c.native.failure).map(c=>({n:c.n,backgroundK:c.backgroundK,failure:c.native.failure}))}));

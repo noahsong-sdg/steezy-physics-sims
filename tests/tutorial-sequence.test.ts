@@ -5,7 +5,7 @@ import {JSDOM} from 'jsdom';
 import {startPage} from '../scripts/start-page.mjs';
 import {documentationPage} from '../scripts/documentation-page.mjs';
 import {understandingPage} from '../scripts/understanding-page.mjs';
-import {numberedTutorials} from '../src/guide-topics.js';
+import {numberedTutorials} from '../src/apps/marathon/course/guide-topics.js';
 
 const read=(number:string)=>readFileSync(`docs/UNDERSTANDING-MASS-SPINNER-${number}.md`,'utf8');
 const revision='a'.repeat(40);

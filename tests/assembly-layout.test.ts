@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {JSDOM} from 'jsdom';
 import * as THREE from 'three';
-import {createAssemblyLayout} from '../src/assembly-layout.js';
-import {createApparatusViewer} from '../src/apparatus-viewer.js';
+import {createAssemblyLayout} from '../src/apps/marathon/view/assembly-layout.js';
+import {createApparatusViewer} from '../src/apps/marathon/view/apparatus-viewer.js';
 
 function assembly(){
  const root=new THREE.Group(),module=new THREE.Group();root.rotation.y=.7;root.position.set(-.4,.2,.1);

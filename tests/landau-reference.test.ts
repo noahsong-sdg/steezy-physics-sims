@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {DEFAULT_LANDAU_REFERENCE as d,simulateLandauReference} from '../src/landau-reference.js';
+import {DEFAULT_LANDAU_REFERENCE as d,simulateLandauReference} from '../src/apps/marathon/reference/landau-reference.js';
 
 test('independent isotropic Rosenbluth discretization recovers the SI Maxwellian energy-exchange coefficient',()=>{
  // Closed-form Landau Maxwellian moment, independent of this FV solver.

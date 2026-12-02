@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {advanceLithiumCoating} from '../src/lithium-coating.js';
-import {evolveDecayNetwork} from '../src/decay-network.js';
-import {stoppingDomainForFilm} from '../src/material-realism.js';
+import {advanceLithiumCoating} from '../src/apps/marathon/beam/lithium-coating.js';
+import {evolveDecayNetwork} from '../src/apps/marathon/beam/decay-network.js';
+import {stoppingDomainForFilm} from '../src/apps/marathon/beam/material-realism.js';
 
 const coating={lithiumNumberDensityM3:1e28,heatCapacityPerLiJK:1,referenceK:300,
  depositionFluxM2S:.2,erosionFluxM2S:.2,depositedTritiumPerLi:.14,depositedDeuteriumPerLi:.86,depositionTemperatureK:500};

@@ -1,0 +1,89 @@
+/* The apparatus owns the viewport. Windows sit above it without trapping the scene. */
+body.immersive{overflow:hidden;background:#101614}
+.guide-physics{flex:1;min-height:0;display:flex}.guide-physics iframe{width:100%;flex:1;min-height:0;border:0;background:#111b16}
+.playground-guide p{margin:0 0 16px;font-size:14px;line-height:1.65}
+.playground-guide strong{color:#e7eee4;font-weight:600}
+.guide-experiment{margin:0 0 16px;padding:12px 0;border-block:1px solid #566b5c;font-size:13px;line-height:1.6}
+.guide-experiment p{font-size:13px;margin:8px 0}
+.guide-experiment button{min-height:44px;padding:8px 12px;border:1px solid #708675;border-radius:6px;color:#edbe90}
+.guide-example-actions{display:flex;flex-wrap:wrap;gap:8px;margin-block:8px}
+.fuel-scene-state{flex-basis:100%;grid-column:1/-1;font-size:11px;pointer-events:none;overflow-wrap:anywhere}
+.fuel-result-identity{position:sticky;top:0;z-index:1;margin:0;padding:6px 0;background:var(--panel);font-size:12px;color:var(--muted);line-height:1.5;overflow-wrap:anywhere}
+.guide-experiment [role=status]:empty{display:none}
+.playground-guide #guide-status:empty{display:none}
+.playground-guide #guide-status{flex:none;margin:0;padding:10px 16px;color:#edbe90;font-size:12px}
+.playground-reading-links{display:flex;align-items:center;gap:12px;white-space:nowrap}
+.playground-reading-links a{display:flex;align-items:center;min-height:44px;font-size:12px}
+.advanced-marathon{display:grid;gap:8px;padding:12px;border-top:1px solid var(--line);margin-top:8px}
+.advanced-marathon label{font-size:11px;color:var(--muted)}
+.advanced-marathon select{width:100%;font-size:12px;min-height:40px}
+.fuel-qualification code,.argon-reference code{overflow-wrap:anywhere}
+.argon-reference select{width:100%;max-width:100%;min-width:0;min-height:44px}
+.fuel-spatial-controls{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.fuel-spatial-controls input,.fuel-spatial-controls select{width:100%;min-width:0;min-height:44px;box-sizing:border-box;margin-bottom:10px}
+.fuel-spatial-identity{overflow-wrap:anywhere}
+.fuel-qualification table{width:100%;font-size:12px;border-collapse:collapse}
+.fuel-qualification th,.fuel-qualification td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}
+.field-scale{position:absolute;left:24px;bottom:100px;max-width:calc(100% - 48px);font-size:11px;line-height:1.6;color:#d7ded7;background:#18211df5;padding:6px 10px;pointer-events:none}
+.world-context{position:absolute;top:calc(var(--world-top) + 16px);left:24px;z-index:2}
+.world-context select{font-size:12px;min-height:38px;background:#1a241eee;border:1px solid #4a5a50;box-shadow:0 4px 18px #080f0b40}
+.world-right{order:0}.world-results-split{order:1}
+.world-close{font-size:23px;width:40px;height:40px;color:#b6c6bb}
+.world-component-role{margin-top:20px;font-size:12px}
+.world-component-role>summary{cursor:pointer;color:var(--muted)}
+.immersive:not([data-view=render]) .model-inspect{display:none}
+@keyframes window-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:740px){
+ .world-context{left:16px}.world-context select{max-width:calc(100vw - 32px)}
+ #window-guide:has(.guide-physics:not([hidden])){height:58dvh}.world-layout-reset{display:none}
+}
+@media(max-width:480px){.playground-reading-links a{font-size:11px}
+}
+/* Mode-specific controls and unavailable results retain the native hidden contract. */
+
+/* Keep the reactor chooser above the model scale disclosure. */
+
+@media(max-width:480px){.world-reactor-context select{max-width:calc(100vw - 124px)}}
+
+/* The reader and live scene share one workspace. Result windows stay below the scene. */
+#window-guide{position:absolute;top:var(--world-top);bottom:0;left:0;width:var(--tutorial-width);border-radius:0;border-width:0 1px 0 0;z-index:4}
+#window-guide .guide-physics{display:flex;height:100%}
+.tutorial-drive-stages{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}.tutorial-drive-stages button{min-height:36px;padding:4px 10px;font-size:12px;border:1px solid #526658}.tutorial-drive-stages button[aria-pressed=true]{color:#edbe90;background:#26392e}
+
+/* Marathon uses the shared monograph tokens and a single docked inspector. */
+.marathon-monograph{margin:0;background:var(--ap-bg);color:var(--ap-ink);font:14px/1.5 var(--ap-sans);--bg:var(--ap-bg);--panel:var(--ap-surface);--line:var(--ap-line);--text:var(--ap-ink);--muted:var(--ap-muted);--accent:var(--ap-accent)}
+.marathon-workbench{display:grid;grid-template-columns:minmax(0,1fr) 380px;height:calc(100dvh - var(--ap-shell-height));padding:0;max-width:none;margin:0}
+.marathon-world{position:relative;min-width:0;overflow:hidden;background:var(--ap-bg)}
+#marathon-thesis{position:absolute;z-index:3;top:28px;left:32px;right:24px;pointer-events:none;max-width:640px}
+#marathon-thesis h1{font:400 clamp(20px,2.2vw,30px)/1.25 var(--ap-serif);margin:0 0 10px}
+#marathon-thesis p{color:var(--ap-muted);margin:0;max-width:58ch}
+#marathon-stage{position:absolute;inset:0}
+#marathon-stage .apparatus,#marathon-stage .apparatus-frame{position:absolute;inset:0;width:100%;height:100%;margin:0;border:0;border-radius:0;aspect-ratio:auto;background:var(--ap-bg)}
+#marathon-stage .apparatus-frame{bottom:60px;height:calc(100% - 60px)}
+#marathon-inspector{background:var(--ap-surface);border-left:1px solid var(--ap-line);overflow:auto;min-width:0}
+#marathon-tabs{display:flex;position:sticky;top:0;z-index:5;background:var(--ap-surface);border-bottom:1px solid var(--ap-line)}
+#marathon-tabs button{flex:1;border:0;border-bottom:2px solid transparent;background:none;padding:16px 12px;border-radius:0;color:var(--ap-muted)}
+#marathon-tabs button[aria-selected=true]{color:var(--ap-ink);border-bottom-color:var(--ap-accent)}
+#marathon-inspector>section{padding:20px}
+.marathon-monograph button,.marathon-monograph input,.marathon-monograph select{font-family:var(--ap-sans);font-variant-numeric:tabular-nums}
+.marathon-monograph button,.marathon-monograph select,.marathon-monograph input[type=number]{color:var(--ap-ink);background:var(--ap-surface-2);border:1px solid var(--ap-line);border-radius:var(--ap-radius);padding:7px 10px}
+.marathon-monograph input[type=range]{accent-color:var(--ap-accent);width:100%}
+.marathon-monograph .control{margin:16px 0;display:block}
+#marathon-inspector .control label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;width:100%}
+#marathon-inspector .control output{margin-left:auto;font-weight:500;white-space:nowrap}
+#marathon-stage .apparatus-provenance,#marathon-stage .apparatus-scale-note,#marathon-stage .apparatus-basis,#marathon-stage .fuel-basis{display:none}
+.marathon-monograph output,.marathon-telemetry{font-variant-numeric:tabular-nums}
+.marathon-monograph details{border-top:1px solid var(--ap-line);margin-top:16px;padding-top:12px}
+.marathon-monograph summary{cursor:pointer;color:var(--ap-muted)}
+#marathon-stage .fuel-motion{position:absolute;inset:auto 0 0;display:flex;align-items:center;gap:14px;width:auto;max-width:none;transform:none;padding:10px 20px;height:60px;box-sizing:border-box;border:0;border-top:1px solid var(--ap-line);border-radius:0;background:var(--ap-bg);box-shadow:none}
+#marathon-stage .fuel-motion[hidden]{display:none}
+#marathon-stage .fuel-motion input{flex:1;min-width:40px;order:0}
+#marathon-stage .fuel-motion>#fuel-motion-time-label{display:block;white-space:nowrap}
+.marathon-telemetry{position:absolute;right:28px;bottom:92px;pointer-events:none;text-align:right;z-index:2}
+.marathon-telemetry div{margin-top:14px;display:flex;flex-direction:column}
+.marathon-telemetry span{font-size:12px;color:var(--ap-muted)}
+.marathon-telemetry strong{font:450 23px/1.4 var(--ap-sans);font-variant-numeric:tabular-nums}
+#marathon-stage .fuel-status{position:absolute;bottom:65px;left:20px;max-width:60%;color:var(--ap-muted);font-size:12px}
+.marathon-monograph .fuel-failure{top:120px;left:24px;transform:none;background:var(--ap-surface);border:1px solid var(--ap-line);border-radius:0;box-shadow:none}
+.marathon-monograph .precise-editor{position:static;background:var(--ap-surface-2);border:1px solid var(--ap-line);border-radius:0;box-shadow:none;display:flex;flex-wrap:wrap;gap:6px;padding:10px}
+@media(max-width:800px){.marathon-workbench{grid-template-columns:1fr;height:auto}.marathon-world{height:65dvh;min-height:420px}#marathon-inspector{border-left:0;border-top:1px solid var(--ap-line)}#marathon-thesis{left:20px;top:20px}.marathon-telemetry{right:16px;bottom:85px}.marathon-telemetry strong{font-size:18px}}

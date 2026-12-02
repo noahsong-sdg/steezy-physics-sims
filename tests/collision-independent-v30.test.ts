@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {writeFileSync} from 'node:fs';
-import {AMU,E_CHARGE,type Vec} from '../src/physics.js';
-import {coulombVariance,scatterCoulombPair,sampleNanbuCosine,collideCoulombCell} from '../src/coulomb.js';
-import {collideAxisymmetricCell} from '../src/axisymmetric-collisions.js';
-import {seedInterval,equivalence} from '../src/convergence.js';
+import {AMU,E_CHARGE,type Vec} from '../src/apps/marathon/reference/physics.js';
+import {coulombVariance,scatterCoulombPair,sampleNanbuCosine,collideCoulombCell} from '../src/apps/marathon/reference/coulomb.js';
+import {collideAxisymmetricCell} from '../src/apps/marathon/reference/axisymmetric-collisions.js';
+import {seedInterval,equivalence} from '../src/apps/marathon/reference/convergence.js';
 
 // Independent references: no production inverse-Langevin helper, scattering
 // formula or thermodynamic-moment helper is used to form expected values.

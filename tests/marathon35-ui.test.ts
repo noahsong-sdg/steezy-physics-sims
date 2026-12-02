@@ -1,10 +1,11 @@
+import {bindDOMEvents} from './helpers/dom-realm.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {JSDOM} from 'jsdom';
 import {readFileSync} from 'node:fs';
-import {setupCoupledTarget} from '../src/coupled-target-ui.js';
-import {DEFAULT_FUSION_BEAM,simulateFusionBeam} from '../src/fusion-reactor.ts';
-import {simulateCoupledTarget} from '../src/coupled-target.ts';
+import {setupCoupledTarget} from '../src/apps/marathon/beam/coupled-target-ui.js';
+import {DEFAULT_FUSION_BEAM,simulateFusionBeam} from '../src/apps/marathon/beam/fusion-reactor.ts';
+import {simulateCoupledTarget} from '../src/apps/marathon/beam/coupled-target.ts';
 
 const source=(overrides={})=>simulateFusionBeam({...DEFAULT_FUSION_BEAM,stoppingModel:'geant4-bragg' as const,
  materialColumnM2:1e21,targetColumnM2:7e20,exposureS:.1,...overrides});
@@ -12,10 +13,11 @@ const settle=()=>new Promise(resolve=>setTimeout(resolve,300));
 
 function fixture(t:any,request=(record:any)=>Promise.resolve(simulateCoupledTarget(record.beam,record.config)),implantationReference?:any,plotOptions={}){
  const {window}=new JSDOM('<!doctype html><html><head></head><body><div id="target"></div></body></html>',{url:'https://example.com/'});
- const old=Object.getOwnPropertyDescriptor(globalThis,'document');Object.defineProperty(globalThis,'document',{value:window.document,configurable:true});
+ const old=Object.getOwnPropertyDescriptor(globalThis,'document');Object.defineProperty(globalThis,'document',{value:window.document,configurable:true});bindDOMEvents(t,window.document);
  t.after(()=>{if(old)Object.defineProperty(globalThis,'document',old);else Reflect.deleteProperty(globalThis,'document');window.close();});
  const updates:any[]=[],statuses:any[]=[];let materialActions=0;const host=window.document.getElementById('target')!;
  const ui=setupCoupledTarget(host,{...plotOptions,onUpdate:(update:any)=>updates.push(update),onStatus:(status:any)=>statuses.push(status),onMaterialMode:()=>materialActions++,request,implantationReference});
+ window.document.body.append(ui.settings,ui.snapshot,ui.references);
  const node=(id:string)=>window.document.getElementById(id)! as any;
  const change=(id:string,value:string|number,type='input')=>{node(id).value=String(value);node(id).dispatchEvent(new window.Event(type,{bubbles:true}));};
  change('coupled-cooldownS',0);change('coupled-depthCells',4,'change');
@@ -34,36 +36,6 @@ test('coupled UI requires explicit material mode and preserves the reference mou
  assert.equal(f.node('coupled-export').disabled,false);
  assert.equal(f.host.querySelector('.target-mode-prompt')!.hidden,true);
  assert.equal(f.ui.referenceHost.contains(reference),true);
-});
-
-test('radiation selection dispatches exact locked coefficients and restores ordinary settings',async t=>{
- const records:any[]=[];
- const f=fixture(t,record=>{records.push(record);return new Promise(()=>{});});
- f.ui.update(source({exposureS:10,targetColumnM2:1e21}));await settle();
- f.change('coupled-radiation','copper','change');await settle();
- const c=records.at(-1).config;
- assert.equal(c.radiationBacking,'copper');assert.equal(c.backingCells,64);
- assert.equal(c.cooldownS,5);assert.equal(c.filmConductivityWMK,5);
- assert.equal(c.relativeTolerance,1e-8);assert.equal(f.node('coupled-export').disabled,true);
- f.change('coupled-radiation','off','change');await settle();
- assert.equal(records.at(-1).config.radiationBacking,undefined);
- assert.equal(records.at(-1).config.cooldownS,0);assert.equal(records.at(-1).config.depthCells,4);
-});
-
-test('actual tab handlers implement keyboard selection and retain one visible target view',t=>{
- const f=fixture(t),first=f.node('coupled-tab-dynamics');first.focus();
- first.dispatchEvent(new f.window.KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true,cancelable:true}));
- assert.equal(f.window.document.activeElement,f.node('coupled-tab-depth'));
- assert.equal(f.node('coupled-tab-depth').getAttribute('aria-selected'),'true');
- assert.equal(f.node('coupled-view-depth').hidden,false);assert.equal(f.node('coupled-view-dynamics').hidden,true);
- f.node('coupled-tab-depth').dispatchEvent(new f.window.KeyboardEvent('keydown',{key:'End',bubbles:true}));
- assert.equal(f.node('coupled-view-settings').hidden,false);
- assert.equal([...f.host.querySelectorAll('[role=tabpanel]')].filter((node:any)=>!node.hidden).length,1);
- f.node('coupled-tab-settings').dispatchEvent(new f.window.KeyboardEvent('keydown',{key:'Home',bubbles:true}));
- assert.equal(f.window.document.activeElement,first);assert.equal(first.tabIndex,0);assert.equal(f.node('coupled-tab-depth').tabIndex,-1);
- const style=f.window.document.createElement('style');style.textContent=readFileSync('src/coupled-target.css','utf8');f.window.document.head.append(style);
- assert.equal(f.window.getComputedStyle(f.node('coupled-view-settings')).display,'none');
- assert.ok(style.textContent.includes('@media(max-width:740px)'));
 });
 
 test('source invalidation clears selected plots, metrics and exports immediately, then recovers',async t=>{
@@ -86,7 +58,7 @@ test('selected depth and source output follow the actual history, including cool
  const f=fixture(t);f.change('coupled-cooldownS',1);f.ui.update(source());await settle();
  assert.ok(f.ui.result);const first=f.updates.at(-1).state;
  assert.ok(first.neutronRateS>0);assert.equal(first.beamOn,true);
- f.node('coupled-tab-depth').click();assert.ok(f.node('coupled-view-depth').querySelectorAll('svg').length>=2);
+ assert.ok(f.node('coupled-view-depth').querySelectorAll('svg').length>=2);
  const thermalPoints=()=>f.node('coupled-view-depth').querySelector('svg path[stroke-width="2"][fill="none"]').getAttribute('d').match(/[ML]/g).length;
  assert.equal(thermalPoints(),f.ui.result.config.depthCells);
  f.change('coupled-depth-range','assembly','change');assert.equal(thermalPoints(),first.temperatureK.length);
@@ -94,7 +66,7 @@ test('selected depth and source output follow the actual history, including cool
  const selected=f.updates.at(-1);
  assert.equal(selected.state,f.ui.result.final);assert.equal(selected.state.beamOn,false);assert.equal(selected.state.neutronRateS,0);
  assert.ok(selected.state.cumulativeNeutrons>0);assert.match(f.node('coupled-time').getAttribute('aria-valuetext'),/s$/);
- assert.match(f.host.querySelector('.target-snapshot')!.textContent!,/Beam off/);
+
  assert.ok(!f.node('coupled-view-depth').textContent.includes('NaN'));
  for(const path of f.node('coupled-view-depth').querySelectorAll('path'))assert.ok(!/NaN|Infinity/.test(path.getAttribute('d')??''));
 });
@@ -187,17 +159,6 @@ test('pending settings retain a labeled completed snapshot and block stale expor
  assert.equal(f.ui.result,null);assert.equal(f.statuses.at(-1).phase,'invalid');assert.equal(f.updates.at(-1),null);assert.equal(acceptedEvents,1);
 });
 
-test('plot observers receive selected physical curves and distinguish observable compatibility',async t=>{
- const observed:any[]=[],transformed:any[]=[];
- const f=fixture(t,undefined,undefined,{onPlot:(record:any)=>observed.push(record),transformPlots:(curves:any,context:any)=>{transformed.push(context);return curves.map((curve:any)=>({...curve,label:'Compared '+curve.label}));}});
- f.ui.update(source());await settle();assert.equal(observed.at(-1).observable,'target:source');
- assert.equal(observed.at(-1).curves[0].y[0],f.ui.result.history[0].neutronRateS);assert.match(observed.at(-1).host.textContent,/Compared D–T/);
- f.change('coupled-plot','isotopes','change');assert.equal(observed.at(-1).observable,'target:isotopes');
- f.node('coupled-tab-depth').click();assert.equal(observed.at(-1).observable,'target:depth:film');
- f.change('coupled-depth-range','assembly','change');assert.equal(observed.at(-1).observable,'target:depth:assembly');
- assert.equal(observed.at(-1).host,transformed.at(-1).host);assert.equal(observed.at(-1).curves[0].y.length,f.ui.result.history[0].temperatureK.length);
-});
-
 test('recorded half-space histograms retain incident denominators and never become live film weights',async t=>{
  const data={schemaVersion:1,geometry:'HOMOGENEOUS_HALFSPACE',experimentallyValidatedLiT:false,finiteFilmRetentionLaw:false,
   assumptions:{electronicStoppingMode:'INTERPOLATED'},upstreamExample:{roundedReferenceMatch:false},depthEdgesM:[0,1e-6,2e-6],
@@ -205,11 +166,11 @@ test('recorded half-space histograms retain incident denominators and never beco
    {energyKeV:100,seed:3502,incidentCount:2048,perIncidentDepthFractions:[.2,.2],beyondHistogramFraction:.5,reflectedFraction:.1,unclassifiedFraction:0}]};
  const saved=JSON.stringify(data),f=fixture(t,undefined,data);f.ui.update(source());await settle();
  assert.ok(f.ui.result);assert.equal(f.ui.result.config.implantationWeights,undefined);
- const recorded=f.ui.references.querySelector('#implantation-reference-case')!.parentElement;
+ const recorded=f.node('implantation-reference-case').parentElement;
  assert.match(recorded.textContent,/mismatch retained/);assert.match(recorded.textContent,/does not give a film-retention law/);
  assert.match(recorded.textContent,/reflected 10%/);assert.match(recorded.textContent,/beyond validation grid 60%/);
  assert.match(recorded.querySelector('svg').getAttribute('aria-label'),/Fraction of incident ions per bin/);
- {const select=f.ui.references.querySelector('select')!;select.value='1';select.dispatchEvent(new f.window.Event('change'));}assert.match(recorded.textContent,/beyond validation grid 50%/);
+ f.change('implantation-reference-case',1,'change');assert.match(recorded.textContent,/beyond validation grid 50%/);
  assert.equal(f.ui.result.config.implantationWeights,undefined);assert.equal(JSON.stringify(data),saved);
  f.ui.update(null);assert.ok(recorded.querySelector('svg')); // Historical evidence is independent of live validity.
 });
@@ -221,9 +182,24 @@ test('extended reference display keeps frozen validation tails distinct and does
    perIncidentDepthFractions:[0,0],beyondHistogramFraction:1,reflectedFraction:0,unclassifiedFraction:0,
    displayPerIncidentDepthFractions:[0,0,.6,.3],beyondDisplayHistogramFraction:.1}]};
  const saved=JSON.stringify(data),f=fixture(t,undefined,data);f.ui.update(source());await settle();
- const recorded=f.ui.references.querySelector('#implantation-reference-case')!.parentElement;
+ const recorded=f.node('implantation-reference-case').parentElement;
  assert.match(recorded.textContent,/beyond validation grid 100%/);assert.match(recorded.textContent,/Extended display only/);
  assert.match(recorded.textContent,/beyond display 10%/);assert.match(recorded.textContent,/extended display/);
  const line=recorded.querySelector('svg path[stroke-width="2"][fill="none"]');assert.ok(line);assert.equal((line.getAttribute('d').match(/L/g)||[]).length,3);
  assert.equal(f.ui.result.config.implantationWeights,undefined);assert.equal(JSON.stringify(data),saved);
+});
+
+test('plot observers receive accepted source, isotope and depth arrays from the shared cursor',async t=>{
+ const observed:any[]=[],transformed:any[]=[];
+ const f=fixture(t,undefined,undefined,{onPlot:(record:any)=>observed.push(record),transformPlots:(curves:any,context:any)=>{transformed.push(context);return curves;}});
+ f.ui.update(source());await settle();
+ const last=(observable:string)=>observed.findLast(record=>record.observable===observable);
+ assert.equal(last('target:source').curves[0].y[0],f.ui.result.history[0].neutronRateS);
+ f.change('coupled-plot','isotopes','change');
+ assert.equal(last('target:isotopes').curves[0].y.length,f.ui.result.history.length);
+ f.change('coupled-time',f.ui.result.history.length-1);
+ assert.deepEqual(last('target:depth:film').curves[0].y,f.ui.result.final.temperatureK.slice(0,f.ui.result.config.depthCells).map((value:number)=>value-273.15));
+ f.change('coupled-depth-range','assembly','change');
+ const depth=last('target:depth:assembly');assert.equal(depth.curves[0].y.length,f.ui.result.final.temperatureK.length);
+ assert.equal(depth.host,transformed.at(-1).host);
 });

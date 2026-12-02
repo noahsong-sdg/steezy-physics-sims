@@ -2,13 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {JSDOM} from 'jsdom';
 import * as THREE from 'three';
-import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge,rotorResponse,rotorPhase} from '../src/fuel-centrifuge.js';
-import {simulateFuelTransport,sampleFuelTransport} from '../src/fuel-transport.js';
-import {fuelMotionState,createFuelMotion} from '../src/fuel-motion.js';
-import {sampleFuelField} from '../src/fuel-scene-tools.js';
-import {comparisonDomain,pinFuelExperiment} from '../src/fuel-experiments.js';
-import {setupFuelCentrifuge} from '../src/fuel-centrifuge-ui.js';
-import * as geometry from '../src/fuel-centrifuge-geometry.js';
+import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge,rotorResponse,rotorPhase} from '../src/apps/marathon/centrifuge/fuel-centrifuge.js';
+import {simulateFuelTransport,sampleFuelTransport} from '../src/apps/marathon/centrifuge/fuel-transport.js';
+import {fuelMotionState,createFuelMotion} from '../src/apps/marathon/centrifuge/fuel-motion.js';
+import {sampleFuelField} from '../src/apps/marathon/centrifuge/fuel-scene-tools.js';
+import {comparisonDomain,pinFuelExperiment} from '../src/apps/marathon/centrifuge/fuel-experiments.js';
+import {setupFuelCentrifuge} from '../src/apps/marathon/centrifuge/fuel-centrifuge-ui.js';
+import * as geometry from '../src/apps/marathon/centrifuge/fuel-centrifuge-geometry.js';
 
 const close=(a:number,b:number,tol=2e-10)=>assert.ok(Number.isFinite(a)&&Math.abs(a-b)<=tol*Math.max(1,Math.abs(b)),`${a} != ${b}`);
 function result(){

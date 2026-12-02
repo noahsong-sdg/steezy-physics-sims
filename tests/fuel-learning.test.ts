@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge,type FuelConfig} from '../src/fuel-centrifuge.js';
-import {sampleFuelField} from '../src/fuel-field.js';
-import {fuelCompositionCurves,fuelLearningComparison,fuelDensityCurves,zoomCompositionCurves} from '../src/fuel-learning.js';
+import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge,type FuelConfig} from '../src/apps/marathon/centrifuge/fuel-centrifuge.js';
+import {sampleFuelField} from '../src/apps/marathon/centrifuge/fuel-field.js';
+import {fuelCompositionCurves,fuelLearningComparison,fuelDensityCurves,zoomCompositionCurves} from '../src/apps/marathon/centrifuge/fuel-learning.js';
 
 const K=1.380649e-23,U=1.66053906892e-27;
 const close=(actual:number,expected:number,tolerance=2e-11)=>{

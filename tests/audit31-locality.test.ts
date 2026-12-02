@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {DEFAULT_DOUBLEWELL,simulateDoublewell,type DoublewellConfig} from '../src/doublewell-dynamics.ts';
-import {validateConvergencePlan,type ConvergencePlan} from '../src/convergence.ts';
-import {axisymmetricGrid,axisymmetricCollisionCells} from '../src/axisymmetric-collisions.ts';
-import {collisionDensityDiagnostics} from '../src/collision-locality.ts';
-import type {Vec} from '../src/physics.ts';
+import {DEFAULT_DOUBLEWELL,simulateDoublewell,type DoublewellConfig} from '../src/apps/marathon/reference/doublewell-dynamics.ts';
+import {validateConvergencePlan,type ConvergencePlan} from '../src/apps/marathon/reference/convergence.ts';
+import {axisymmetricGrid,axisymmetricCollisionCells} from '../src/apps/marathon/reference/axisymmetric-collisions.ts';
+import {collisionDensityDiagnostics} from '../src/apps/marathon/reference/collision-locality.ts';
+import type {Vec} from '../src/apps/marathon/reference/physics.ts';
 
 const base:DoublewellConfig={...DEFAULT_DOUBLEWELL,particlesPerSpecies:32,duration:2e-6,
  collisionMethod:'adaptive' as const,collisionScattering:'nanbu' as const};

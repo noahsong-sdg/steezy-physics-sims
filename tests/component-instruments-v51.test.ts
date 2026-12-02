@@ -1,34 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {JSDOM} from 'jsdom';
-import {setupApparatus} from '../src/apparatus-ui.js';
-import {appendComponentActions} from '../src/component-actions.js';
-import {fusionComponents} from '../src/component-catalog.ts';
-import {createFuelComparisonTools} from '../src/fuel-comparison-ui.js';
-import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge} from '../src/fuel-centrifuge.ts';
-import {simulateFuelTransport} from '../src/fuel-transport.ts';
-
-test('component instruments show actions first and preserve part-specific material facts behind a closed disclosure',t=>{
- const dom=new JSDOM('<main></main>'),doc=dom.window.document;
- const prior=Object.getOwnPropertyDescriptor(globalThis,'IntersectionObserver');
- Object.defineProperty(globalThis,'IntersectionObserver',{configurable:true,value:class{observe(){}disconnect(){}}});
- t.after(()=>{if(prior)Object.defineProperty(globalThis,'IntersectionObserver',prior);else Reflect.deleteProperty(globalThis,'IntersectionObserver');dom.window.close();});
- const ui=setupApparatus(doc.querySelector('main'),{components:fusionComponents});t.after(()=>ui.dispose());
- ui.show('beam-target');ui.select('target',true,{materialBasis:'Specific film material',geometryBasis:'Specific film geometry'},'LiT film');
- let changed=0;const actions={parameters:()=>changed++,results:()=>changed++};
- appendComponentActions(ui.readout,actions);appendComponentActions(ui.readout,actions);
- assert.equal(ui.readout.children[0].textContent,'LiT film');
- assert.equal(ui.readout.children[1].className,'component-actions');
- assert.equal(ui.readout.querySelectorAll('.component-actions').length,1);
- const details=ui.readout.querySelector('details');assert.equal(details.open,false);
- assert.equal(details.querySelector('summary').textContent,'Materials & model');
- assert.match(details.textContent,/Specific film material.*Specific film geometry/);
- for(const button of ui.readout.querySelectorAll('button'))button.click();assert.equal(changed,2);
- details.open=true;ui.select('substrate');
- assert.equal(ui.readout.querySelector('details').open,false);
- assert.doesNotMatch(ui.readout.textContent,/Specific film/);
- assert.match(ui.readout.querySelector('details').textContent,/does not specify/);
-});
+import {setupApparatus} from '../src/apps/marathon/view/apparatus-ui.js';
+import {fusionComponents} from '../src/apps/marathon/view/component-catalog.ts';
+import {createFuelComparisonTools} from '../src/apps/marathon/centrifuge/fuel-comparison-ui.js';
+import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge} from '../src/apps/marathon/centrifuge/fuel-centrifuge.ts';
+import {simulateFuelTransport} from '../src/apps/marathon/centrifuge/fuel-transport.ts';
 
 function comparison(t:any){
  const dom=new JSDOM('<main></main>'),doc=dom.window.document;

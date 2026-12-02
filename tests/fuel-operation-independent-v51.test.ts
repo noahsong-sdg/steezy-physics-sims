@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {DEFAULT_FUEL_CENTRIFUGE,rotorResponse,simulateFuelCentrifuge} from '../src/fuel-centrifuge.js';
-import {DEFAULT_FUEL_THERMAL,simulateFuelOperation,type FuelOperation,type FuelThermalOptions} from '../src/fuel-operation.js';
-import {sampleFuelTransport,simulateFuelTransport} from '../src/fuel-transport.js';
-import {fuelMotionState} from '../src/fuel-motion.js';
+import {DEFAULT_FUEL_CENTRIFUGE,rotorResponse,simulateFuelCentrifuge} from '../src/apps/marathon/centrifuge/fuel-centrifuge.js';
+import {DEFAULT_FUEL_THERMAL,simulateFuelOperation,type FuelOperation,type FuelThermalOptions} from '../src/apps/marathon/centrifuge/fuel-operation.js';
+import {sampleFuelTransport,simulateFuelTransport} from '../src/apps/marathon/centrifuge/fuel-transport.js';
+import {fuelMotionState} from '../src/apps/marathon/centrifuge/fuel-motion.js';
 
 const K=1.380649e-23,U=1.66053906892e-27;
 const sum=(a:readonly number[])=>a.reduce((x,y)=>x+y,0);

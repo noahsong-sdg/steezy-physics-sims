@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {simulateTargetLoading, type TargetLoadingConfig} from '../src/target-loading.js';
+import {simulateTargetLoading, type TargetLoadingConfig} from '../src/apps/marathon/beam/target-loading.js';
 
 type Case={id:string;tau:number;eta:number;dose:number;initialT:number};
 type Reference={case:Case;fine:{values:number[]};coarse:{values:number[]};second:{values:number[]}|null};

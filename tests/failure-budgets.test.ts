@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {DEFAULT_FAILURE_BUDGETS,failureBudgets} from '../src/failure-budgets.js';
+import {DEFAULT_FAILURE_BUDGETS,failureBudgets} from '../src/apps/marathon/reference/failure-budgets.js';
 
 test('independent homogeneous failure budgets reproduce dimensional optical depths, diffusion and heat limits',()=>{
  const r=failureBudgets({...DEFAULT_FAILURE_BUDGETS,neutralDensityM3:1e19,cxCrossSectionM2:1e-19,pathLengthM:1,
