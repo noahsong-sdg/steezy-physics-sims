@@ -44,13 +44,8 @@ import {equilibriumConfig} from './equilibrium-controls.js';
 import {setupDoublewellControls,doublewellConfig} from './doublewell-ui.js';
 import {setupStudies} from './study-ui.js';
 import {arrivalCurves,collectionSummary} from './ensemble.js';
-import {setupReferenceAtlas} from './reference-atlas.js';
 import {setupFailureLaboratory,modelValidity} from './limitations-ui.js';
-import {createResearchLoader} from './research-ui.js';
-import {renderConvergenceEvidence} from './convergence-evidence.js';
-import convergenceEvidence from '../web-assets/convergence/display.json' with {type:'json'};
 import type {ConvergenceEvidence} from './convergence-evidence.js';
-import * as THREE from 'three';
 import { DEFAULT_CONFIG, cutoffMassU, E_CHARGE, AMU } from './physics.js';
 
 import {mainElement as $} from './main-elements.js';
@@ -124,11 +119,25 @@ function inspectComponent(id:string){
  const destination=componentDestination(id,{level,model:mode(),closure:$('centrifuge-closure').value});
  appendComponentActions(readout,{parameters:()=>{workspace.focusRelated(destination.panel,destination.selector);if(destination.settings&&destination.selector)marathon.target.focusSetting(destination.selector);},results:()=>workspace.focusRelated(level==='2'&&['target','substrate'].includes(id)?'target':'plots')});
 }
-const loadResearch=createResearchLoader();
+let loadResearch:(() => Promise<unknown>)|undefined;
 async function showResearch(){
  const button=$('replay-retry');button.disabled=true;
- try{const viewer=await loadResearch();button.hidden=!!viewer;}
- finally{button.disabled=false;}
+ try{
+  if(!loadResearch){const {createResearchLoader}=await import('./research-ui.js');loadResearch??=createResearchLoader();}
+  const viewer=await loadResearch();button.hidden=!!viewer;
+ }finally{button.disabled=false;}
+}
+let level3EvidenceLoad:Promise<void>|null=null;
+function ensureLevel3Evidence(){
+ if(level3EvidenceLoad)return;
+ level3EvidenceLoad=Promise.all([
+  import('./reference-atlas.js'),
+  import('./convergence-evidence.js'),
+  import('../web-assets/convergence/display.json',{with:{type:'json'}}),
+ ]).then(([{setupReferenceAtlas},{renderConvergenceEvidence},{default:convergenceEvidence}])=>{
+  setupReferenceAtlas();
+  renderConvergenceEvidence(convergenceEvidence as ConvergenceEvidence);
+ }).catch(()=>{level3EvidenceLoad=null;});
 }
 let latest:AcceptedRun|null = null, revision = 0, busy = false, legacyRenderer:ReturnType<typeof import('./legacy-renderer.js').createLegacyRenderer>|null|undefined;
 let view = 'hardware', gpuReady=false, gpuFailed=false, runController:AbortController|undefined, comparisonController:AbortController|undefined, refinementController:AbortController|undefined, liveTimer:ReturnType<typeof setTimeout>|undefined;
@@ -404,14 +413,14 @@ $('export').addEventListener('click',()=>{
   const blob=new Blob([serializeRun(latest)],{type:'application/json'});
   const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='mass-spinner-run.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
-inspectors=setupComponentInspectors({THREE:{Raycaster:THREE.Raycaster,Vector2:THREE.Vector2},canvas:$('scene'),getHardware:()=>legacyRenderer?.hardware,getCamera:()=>legacyRenderer?.camera,onFusionSelect:id=>fusionApparatus?.syncSelection(id),onInspect:inspectComponent,
+inspectors=setupComponentInspectors({getPickTools:()=>legacyRenderer?.pickTools,canvas:$('scene'),getHardware:()=>legacyRenderer?.hardware,getCamera:()=>legacyRenderer?.camera,onFusionSelect:id=>fusionApparatus?.syncSelection(id),onInspect:inspectComponent,
  canPick:()=>gpuReady&&['rotating','icr'].includes(mode())&&['1','3'].includes(experience?.level??'1')});
 apparatus=setupApparatus($('model-apparatus'),{onInspect:inspectComponent});
 tutorialInsights=setupTutorialInsights($('tutorial-insights'));
 fusionApparatus=setupApparatus($('fusion-apparatus'),{components:fusionComponents,onSelect:id=>inspectors.fusion.select(id,false),onInspect:inspectComponent});fusionApparatus.show('beam-target');
 const blanketExplorer=setupBlanketExplorer($('blanket-explorer'));
 setupApparatus(blanketExplorer.render,{components:blanketComponents,onInspect:()=>workspace?.open('inspect')}).show('blanket');
-setupLaboratory(changed);setupDoublewellControls(changed);setupReferenceAtlas();setupFailureLaboratory();
+setupLaboratory(changed);setupDoublewellControls(changed);setupFailureLaboratory();
 setupHydrogenTracer($('failure-lab'));
 const marathon=setupMarathonModels({active:false,coalesceInputs:true,transformPlots:targetPlots,onSource:value=>fusionApparatus.updateReactorState(sourceMotionState(value)),onState:value=>{
  fusionApparatus.updateSurfaceState(value?surfaceState({model:'beam-target',settings:value.result.config,result:value.result,acceptedModel:'beam-target',acceptedSettings:value.result.config,selectedState:value.state,source:value.source,acceptedSource:value.source}):null);
@@ -422,12 +431,13 @@ const marathon=setupMarathonModels({active:false,coalesceInputs:true,transformPl
 setupMaterialRealism({readSource:()=>marathon.source.read()});
 const fuelCentrifuge=setupFuelCentrifuge({onInspect:()=>workspace?.open('inspect'),onResults:()=>workspace?.open('plots'),onControls:selector=>workspace?.focusRelated('controls',selector)});
 const collectorHost=document.createElement('div');$('orbit-results').after(collectorHost);collector=setupCollectorAcceptance(collectorHost);
-setupPreciseControls(document,{describeRange:range=>range.id==='gaussian-density'?{scale:'log10',unit:'m⁻³',label:'Axis ion density'}:{unit:({'field':'T','voltage':'V','energy':'eV','parallel':'eV','source-radius':'cm','axial-temperature':'eV','rf-amplitude':'V/m','gaussian-field':'T','gaussian-width':'m','rotation':'rad/s','ion-temperature':'eV','electron-temperature':'eV','axis-fraction':'%','play-mass-b':'u'} as Record<string,string>)[range.id]??range.dataset.unit}});renderConvergenceEvidence(convergenceEvidence as ConvergenceEvidence);studyUI=setupStudies(mode,()=>orbitConfig(mode()==='icr'?'icr':'rotating'),(selected,settings,signal)=>calculate(selected as OrbitMode,settings,signal));
+setupPreciseControls(document,{describeRange:range=>range.id==='gaussian-density'?{scale:'log10',unit:'m⁻³',label:'Axis ion density'}:{unit:({'field':'T','voltage':'V','energy':'eV','parallel':'eV','source-radius':'cm','axial-temperature':'eV','rf-amplitude':'V/m','gaussian-field':'T','gaussian-width':'m','rotation':'rad/s','ion-temperature':'eV','electron-temperature':'eV','axis-fraction':'%','play-mass-b':'u'} as Record<string,string>)[range.id]??range.dataset.unit}});studyUI=setupStudies(mode,()=>orbitConfig(mode()==='icr'?'icr':'rotating'),(selected,settings,signal)=>calculate(selected as OrbitMode,settings,signal));
 baseline=setupBaseline($('live-plots'),baselineOptions);
 $('replay-retry').addEventListener('click',()=>{void showResearch();});
+document.querySelector<HTMLDetailsElement>('.convergence-evidence')?.addEventListener('toggle',event=>{if((event.currentTarget as HTMLDetailsElement).open)ensureLevel3Evidence();});
 const guideDefaults=captureGuideDefaults(document);
 workspace=setupWorkspace({examples:{defaults:guideDefaults,capture:()=>experience!.capture({requireAccepted:false}),restore:scenario=>experience!.restore(scenario)},onContextChange:({level,marathon:apparatus})=>{fuelCentrifuge.setActive(level==='2'&&apparatus==='centrifuge');marathon.setActive(level==='2'&&apparatus==='source');}});
-experience=setupExperience({fuelCentrifuge,selectMode,invalidate,showView,showResearch:()=>{void showResearch();},onLevelChange:level=>{workspace.setLevel(level);sceneVisibility();void legacyScene.ensure();}});
+experience=setupExperience({fuelCentrifuge,selectMode,invalidate,showView,showResearch:()=>{void showResearch();},onLevelChange:level=>{workspace.setLevel(level);if(level==='3')ensureLevel3Evidence();sceneVisibility();void legacyScene.ensure();}});
 if(initialGuideAnchor==='#method-guide'&&document.body.dataset.level==='3')workspace.focusRelated('info','#method-guide');
 const lesson=guideQuery.get('lesson');if(lesson)workspace.openTutorial(lesson);
 if(guideAction)workspace.launchTutorialAction(guideAction);

@@ -90,7 +90,7 @@ function release(root:THREE.Object3D){
 /** Actual glTF/PBR display. Injected graphics adapters permit lifecycle tests without claiming GPU verification. */
 export function createApparatusViewer(frame:HTMLElement,options?:ApparatusViewerOptions<string>):ApparatusViewer<string>;
 export function createApparatusViewer<Model>(frame:HTMLElement,options:ApparatusViewerOptions<Model>&{loader:ViewerLoader<Model>}):ApparatusViewer<Model>;
-export function createApparatusViewer(frame:HTMLElement,{onSelect=()=>{},onError=()=>{},onRepresentation=()=>{},onCamera=()=>{},onResize=()=>{},onHover=()=>{},pickFilter=()=>true,onDrag=()=>false,displayFactory:makeDisplay=displayFactory,
+export function createApparatusViewer(frame:HTMLElement,{onSelect=()=>{},onError=()=>{},onRepresentation=()=>{},onCamera=()=>{},onResize=()=>{},onHover,pickFilter=()=>true,onDrag,displayFactory:makeDisplay=displayFactory,
  controlsFactory=(camera,canvas)=>new OrbitControls(camera,canvas),loader=new GLTFLoader()}:ApparatusViewerOptions<unknown>={}):ApparatusViewer<unknown>{
  const doc=frame.ownerDocument,canvas=doc.createElement('canvas'),status=doc.createElement('p');
  canvas.tabIndex=0;canvas.setAttribute('aria-label','3D apparatus. Drag to turn the view. Scroll to zoom. Use the arrow keys to turn, or plus and minus to zoom.');
@@ -223,7 +223,7 @@ export function createApparatusViewer(frame:HTMLElement,{onSelect=()=>{},onError
   });
   radius=bounds.getBoundingSphere(new THREE.Sphere()).radius;
   if(!Number.isFinite(radius)||radius<=0)throw new Error('3D model has no finite geometry.');
-  bounds.getCenter(center);radius=bounds.getBoundingSphere(new THREE.Sphere()).radius;
+  bounds.getCenter(center);
   // Shadow framing follows SI scene bounds, including microscopic targets and
   // large blanket models. Numerical overlays must not cast hardware shadows.
   updateShadows();
@@ -388,8 +388,9 @@ export function createApparatusViewer(frame:HTMLElement,{onSelect=()=>{},onError
   wheel:stopFlight,
   pointermove:event=>{
    if(dragging!==null&&event.pointerId!==dragging)return;
-   if(dragging!==null){const hits=intersections(event);onHover(hits[0]??null);onDrag({phase:'move',ray:ray.ray,hits});render();return;}
+   if(dragging!==null){const hits=intersections(event);onHover?.(hits[0]??null);onDrag?.({phase:'move',ray:ray.ray,hits});render();return;}
    if(pointer?.id===event.pointerId&&Math.hypot(event.clientX-pointer.x,event.clientY-pointer.y)>5)pointer=null;
+   if(!onHover)return;
    hoverEvent=event;
    hoverFrame??=win.requestAnimationFrame(()=>{hoverFrame=null;const latest=hoverEvent;hoverEvent=null;if(latest&&!disposed&&active&&!doc.hidden)onHover(intersections(latest)[0]??null);});
   },
@@ -397,7 +398,7 @@ export function createApparatusViewer(frame:HTMLElement,{onSelect=()=>{},onError
   lostpointercapture:event=>{if(dragging!==null&&event.pointerId===dragging)cancelDrag();},
   pointerup:event=>{
    cancelHover();
-   if(dragging!==null){if(event.pointerId!==dragging)return;dragging=null;controls.enabled=true;pointer=null;onDrag({phase:'end'});return;}
+   if(dragging!==null){if(event.pointerId!==dragging)return;dragging=null;controls.enabled=true;pointer=null;onDrag?.({phase:'end'});return;}
    const start=pointer;pointer=null;
    if(!root||!start||start.id!==event.pointerId||Math.hypot(event.clientX-start.x,event.clientY-start.y)>5)return;
    const hits=intersections(event);
@@ -422,8 +423,8 @@ export function createApparatusViewer(frame:HTMLElement,{onSelect=()=>{},onError
   },
  };
  // Capture handle drags before OrbitControls sees the same pointer event.
- function cancelDrag(){dragging=null;controls.enabled=true;pointer=null;onDrag({phase:'cancel'});render();}
- const dragStart=(event:PointerEvent)=>{if(event.button!==0||event.isPrimary===false||dragging!==null)return;cancelHover();const hits=intersections(event);if(onDrag({phase:'start',ray:ray.ray,hits})){dragging=event.pointerId;controls.enabled=false;canvas.setPointerCapture?.(event.pointerId);}};
+ function cancelDrag(){dragging=null;controls.enabled=true;pointer=null;onDrag?.({phase:'cancel'});render();}
+ const dragStart=(event:PointerEvent)=>{if(!onDrag||event.button!==0||event.isPrimary===false||dragging!==null)return;cancelHover();const hits=intersections(event);if(onDrag({phase:'start',ray:ray.ray,hits})){dragging=event.pointerId;controls.enabled=false;canvas.setPointerCapture?.(event.pointerId);}};
  canvas.addEventListener('pointerdown',dragStart,true);
  for(const [name,handler]of Object.entries(handlers))canvas.addEventListener(name,handler as EventListener);
  controls.addEventListener('change',cameraChanged);

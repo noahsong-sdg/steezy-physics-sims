@@ -5,7 +5,6 @@ import {DEFAULT_COUPLED_TARGET,type CoupledTargetConfig,type simulateCoupledTarg
 import {requestSimulationWithIdentity} from './worker-client.js';
 import {producingCode,type ProducingCodeIdentity} from './producing-code.js';
 import {renderPlots,type PlotCurve} from './laboratory.js';
-import radiationReference from '../web-assets/marathon-reference/salamander-beam-target.json' with {type:'json'};
 
 export type CoupledTargetResult = ReturnType<typeof simulateCoupledTarget> & {producingCode?:ProducingCodeIdentity|null};
 export type CoupledTargetSnapshot = {result:CoupledTargetResult;state:CoupledTargetResult['history'][number];source:FusionBeamConfig};
@@ -195,10 +194,13 @@ export function setupCoupledTarget(host:HTMLElement,{active:enabled=true,deferRe
  function report(){panel.dataset.status=phase;onStatus({phase,revision,snapshot:currentSnapshot()});}
  function cancel(){stopPlayback();playRun.disabled=rewindRun.disabled=true;revision++;controller?.abort();controller=null;clearTimeout(timer??undefined);timer=null;exportButton.disabled=animationExport.disabled=true;}
  function clear(message:string){latest=null;acceptedSource=null;phase='invalid';time.disabled=true;playRun.disabled=rewindRun.disabled=true;timeOutput.textContent='—';beamState.textContent='';metrics.replaceChildren();renderPlots(dynamics,[]);renderPlots(depth,[]);ledgerText.textContent='';infoList.replaceChildren();status.textContent=message;onUpdate(null);report();}
- function readConfig():CoupledTargetConfig{
-  if(radiation.value!=='off')return {...radiationReference.thermal,depthCells:8,backingCells:64,
-   relativeTolerance:1e-8,absoluteTolerance:1e-8,maxAdaptiveAttempts:200000,
-   radiationBacking:radiation.value as NonNullable<CoupledTargetConfig['radiationBacking']>};
+ async function readConfig():Promise<CoupledTargetConfig>{
+  if(radiation.value!=='off'){
+   const {default:radiationReference}=await import('../web-assets/marathon-reference/salamander-beam-target.json',{with:{type:'json'}});
+   return {...radiationReference.thermal,depthCells:8,backingCells:64,
+    relativeTolerance:1e-8,absoluteTolerance:1e-8,maxAdaptiveAttempts:200000,
+    radiationBacking:radiation.value as NonNullable<CoupledTargetConfig['radiationBacking']>};
+  }
   const config={...DEFAULT_COUPLED_TARGET};for(const [key,read]of reads)config[key]=read();config.absoluteTolerance=config.relativeTolerance*.0001;return config;
  }
  function schedule(){
@@ -206,11 +208,13 @@ export function setupCoupledTarget(host:HTMLElement,{active:enabled=true,deferRe
   if(!beam){clear('The source settings are not correct.');return;}
   if(beam.config.stoppingModel!=='geant4-bragg'){clear('Select material stopping.');return;}
   if(radiation.value==='off'&&numericInputs.some(input=>!input.checkValidity()||!Number.isFinite(input.valueAsNumber))){clear('Enter correct material settings.');return;}
-  phase='pending';status.textContent=pendingText();report();timer=setTimeout(calculate,250);
+  phase='pending';status.textContent=pendingText();report();timer=setTimeout(()=>{void calculate();},250);
  }
  async function calculate(){
-  timer=null;const id=revision,current=new AbortController(),source={...beam!.config},config=readConfig();controller=current;
+  timer=null;const id=revision,current=new AbortController(),source={...beam!.config};controller=current;
   try{
+   const config=await readConfig();
+   if(id!==revision)return;
    const result=await request({id,kind:'coupled-target',schemaVersion:1,beam:source,config},current.signal);
    if(id!==revision)return;
    if(result?.model!=='coupled-depth-target-scenario'||!Array.isArray(result.history)||!result.history.length)throw new Error('The coupled-target result has an unsupported format.');
