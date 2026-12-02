@@ -664,7 +664,7 @@ Do not count neutral drag export again as another input requirement.
 
 For the declared 5 s residence scenario, the new calculation gives:
 
-| Current multiplier | Light purity | Light recovery | Product, mg/s | Input at f=0.0001 | Input at f=0.01 |
+| Current multiplier | Light purity | Startup inventory recovery | Product, mg/s | Input at f=0.0001 | Input at f=0.01 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 1 | 7.756% | 36.523% | 0.0517 | 51.86 W | 5061 W |
 | 4 | 9.706% | 10.883% | 0.0123 | 75.64 W | 5067 W |
@@ -719,3 +719,114 @@ The [comparison record](requirements/studies/S-01-SRL-COMPARISON.md) retains the
 </details>
 
 Complete the [independent study submission](requirements/studies/MARATHON-SUBMISSION.md) before reading its reviewer criteria.
+
+<a id="separator-control-volume"></a>
+## Close the startup energy account
+
+A control volume is the region enclosed by a chosen system boundary.
+Choose the neutral gas, drive, and declared charge-maintenance channels together.
+Keep energy storage and every boundary transfer in that same account.
+Use average powers over the same startup interval.
+
+```math-static
+\begin{aligned}
+&P_{\rm input}+P_{\rm feed}+P_{\rm bath}\\
+&=\dot E_n+P_{\rm outlet}+P_{\rm drag}\\
+&\quad+P_{\rm numerical}+P_s+P_e+P_{\rm unused}.
+\end{aligned}
+```
+
+Bath power is positive into the gas. Negative bath power means that the imposed bath removes heat.
+The numerical term records backward-step dissipation. It is not a measured physical loss.
+Neutral drag already uses neutral drive work. Do not add it again to external input.
+Ion slip and electron boundary exports use separate channels in this reduced account.
+The [startup study](reviews/graduate-end-to-end-20261201/README.md) independently checks this equation for all 36 retained rows.
+It also checks angular momentum and the earlier product predictions.
+The energy identity follows conservation; it does not supply a missing collision or discharge law.
+
+The mean drive voltage uses the electrical drive port only:
+
+```math-static
+\begin{aligned}
+\overline V_{\rm drive}&=\frac{P_n+P_s+Q}{I},\\
+e_{\ell}&=\frac{P_{\rm input}}{\dot m_{\ell}}.
+\end{aligned}
+```
+
+Independent electron heating is not an inferred electrode voltage.
+The second relation gives supplied energy per kilogram of light isotope inside the mixed product stream.
+It does not give energy per kilogram of a specified final-purity product.
+For 5 s residence and charge fraction 0.0001, the conditional startup results are:
+
+| Current multiplier | Drive current, A | Mean drive voltage, V | Total input, W | Light mass, µg/s | Energy, GJ/kg light |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | 0.02252 | 77.76 | 51.86 | 3.475 | 14.92 |
+| 4 | 0.09009 | 283.50 | 75.64 | 1.035 | 73.05 |
+
+Increasing current raises purity here, but reduces collected light mass and increases specific energy.
+The assumed ion slip is 1.85 and 7.41 times the neutral thermal speed, respectively.
+Thus neither row establishes the small-slip collision approximation or a supported operating point.
+
+The old inventory recovery includes the initial vessel contents.
+This startup supplies five initial inventories of feed over five residence times.
+Its feed-only collected-light ratio is therefore 6/5 times its inventory recovery.
+At multiplier 1, these quantities are 43.83% and 36.52%, respectively.
+The feed-only ratio still contains light atoms from the initial gas.
+Do not call either quantity stationary feed recovery without a stationary or inventory-resolved comparison.
+
+Predict first: if the initial gas inventory increases, can startup recovery change without improved stationary separation?
+Calculate both recovery definitions for 0.4 collected light units, 0.2 initial light units, and 0.8 supplied light units.
+Then explain why total input divided by drive current does not necessarily give drive voltage.
+
+<details>
+<summary>Check the startup-account investigation</summary>
+
+Yes. The initial inventory changes the startup denominator and can contribute to collected product.
+Inventory recovery is 0.4/(0.2+0.8)=0.4. The feed-only ratio is 0.4/0.8=0.5.
+Neither calculation identifies which atoms came from the feed.
+A stationary study must bound storage changes and initial-inventory effects over its reported collection interval.
+Independent electron heating belongs to another supply port. Dividing it by drive current assigns it to the wrong port.
+A complete account still needs applicable charge transport, electron energy, electrode losses, radiation, excitation, and wall interaction data.
+The no-capture boundary does not predict survival against wall deposition.
+
+</details>
+
+### Test whether the necessary charge ranges overlap
+
+A conserved startup account can still require incompatible physical assumptions.
+Let g=f/(1-f), Pe=A g, and S=(slip/thermal speed)g.
+The retained collision model makes S independent of the selected charge fraction.
+For the generous small-slip screen, require slip/thermal speed no greater than one.
+If resistive heat alone supplies electrons, require Pe no greater than Q.
+
+```math-static
+\begin{aligned}
+g&\geq S &&\text{small-slip screen},\\
+g&\leq Q/A &&\text{resistive-only supply}.
+\end{aligned}
+```
+
+At current multiplier 1, these conditions require f at least 0.0001851 and at most 0.0000000002425.
+At multiplier 4, they require f at least 0.0007401 and at most 0.000000003880.
+The intervals do not overlap at either current.
+The restricted resistive-only model therefore fails this necessary compatibility test.
+This rejects the declared channel partition and coefficients, not Marathon equipment or every possible discharge mechanism.
+
+Separate electron heating would require at least about 92.77 W or 371.06 W within this screen.
+These bounds keep the declared collision frequency, electron temperature, conductivity, and no-recovery energy partition.
+They do not establish a discharge, an electrode design, or a selected operating point.
+Stronger small-slip requirements would increase the required charge inventory in this model.
+Applicable collision data, electron heating, boundaries, and terminal measurements are the next discriminating evidence.
+
+Predict first: does adding neutral mechanical work to electron supply repair these incompatible intervals?
+Use the earlier control-volume equation to identify which output would then lose its supply.
+
+<details>
+<summary>Check the necessary-regime answer</summary>
+
+No. That work already supplies neutral motion and its losses.
+Using it again for electrons counts the same input twice unless another energy transfer is explicitly modeled.
+A separate heating mechanism can change the power account, but must satisfy its own particle and energy balances.
+An overlap of necessary ranges would still not prove physical sufficiency.
+
+</details>

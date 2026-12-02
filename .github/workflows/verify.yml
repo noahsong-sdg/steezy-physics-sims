@@ -29,6 +29,7 @@ jobs:
             npm run typecheck:tests
             npm run lint
             python3 -m unittest discover -s scientific/electron-applicability -p test_screen.py -v
+            python3 -m unittest discover -s scientific/continuous-extraction -p test_end_to_end.py -v
             python3 -m unittest discover -s tests -p test_argon_reference_export.py -v
             python3 -m unittest discover -s tests -p test_dev_snapshot.py -v
             python3 -m unittest discover -s tests -p test_deploy_credentials.py -v
