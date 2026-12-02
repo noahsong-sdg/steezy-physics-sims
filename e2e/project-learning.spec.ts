@@ -3,9 +3,9 @@ import {test,expect} from '@playwright/test';
 test('project route exposes all objects and checks a model boundary without a competence award',async({page})=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  await page.goto('/studies.html');
- await expect(page.locator('#project-route tbody tr')).toHaveCount(8);
+ await expect(page.locator('#project-route tbody tr')).toHaveCount(5);
  await expect(page.locator('#project-route a[href="/antares-reactor.html"]').first()).toBeVisible();
- await expect(page.locator('#project-route a[href="/laurelin.html"]').first()).toBeVisible();
+ await expect(page.locator('#project-route a[href="/smes.html"]').first()).toBeVisible();
  const form=page.locator('#project-practice');
  await form.locator('[data-model-case]').selectOption('unsupported');
  await form.locator('[name=model]').selectOption('gyro');await form.locator('[name=claim]').selectOption('orbit');
@@ -21,21 +21,11 @@ test('project route exposes all objects and checks a model boundary without a co
  expect(errors).toEqual([]);
 });
 
-test('the mechanism route opens its directory inside the model-info window',async({page})=>{
- await page.goto('/?level=3#method-guide');
- await expect(page.locator('#window-info')).toBeVisible();
- await expect(page.locator('#method-guide')).toBeVisible();
- await expect(page.locator('.method-guide-panel')).toHaveAttribute('open','');
-});
-
-
-test('first-task links expose the fuel account and start materials before engineering',async({page})=>{
+test('first-task links open active beam physics and start materials before engineering',async({page})=>{
  await page.goto('/studies.html');
- await page.locator('#project-route tr').filter({hasText:'Fusion plant and fuel'}).getByRole('link',{name:'Open the model'}).click();
- await expect(page.locator('[data-plant-cycle]')).toBeVisible();
- const fuel=page.locator('[data-practice-topic="fuel"]');
- await fuel.locator(':scope > summary').click();
- await expect(fuel.locator('[data-fuel="delayDays"]')).toBeVisible();
+ await page.locator('#project-route tr').filter({hasText:'Marathon beam target'}).getByRole('link',{name:'Open the model'}).click();
+ await expect(page).toHaveURL(/marathon(?:\.html)?\?machine=source$/);
+ await expect(page.locator('#fusion-apparatus canvas')).toBeVisible({timeout:30_000});
  await page.goto('/studies.html');
  await page.locator('#project-route tr').filter({hasText:'Materials to engineering'}).getByRole('link',{name:'Open the model'}).click();
  await expect(page).toHaveURL(/#material-investigation$/);

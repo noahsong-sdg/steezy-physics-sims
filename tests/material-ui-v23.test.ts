@@ -46,7 +46,8 @@ function panel(host:El,name:string){
 test('actual source stopping selector couples formula column and loading, preserving legacy setpoints',t=>{
  const {get,change,box}=dom(t);let source:any;
  const lab=setupFusionLaboratory({onUpdate:(r:any)=>{source=r;}});
- assert.equal(lab.read().stoppingModel,'linear');assert.ok(source.neutronRateS>0);
+ assert.equal(lab.read().stoppingModel,'geant4-bragg');assert.ok(source.neutronRateS>0);
+ change('fusion-stopping-model','linear','change');assert.equal(lab.read().stoppingModel,'linear');
  assert.equal(box('fusion-materialColumnM2').hidden,true);assert.equal(box('fusion-tritiumSiteFraction').hidden,true);
  assert.equal(box('fusion-targetColumnM2').hidden,false);assert.equal(box('fusion-stoppingFraction').hidden,false);
  change('fusion-targetColumnM2',22.3);change('fusion-stoppingFraction',.35);

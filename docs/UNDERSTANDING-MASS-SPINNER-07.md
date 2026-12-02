@@ -112,7 +112,7 @@ The offline model shares each backing-ring area among coolant cells.
 This is a specified channel mapping, not a resolved channel route.
 It uses single-phase pipe correlations and rejects unsupported flow regimes.
 Its zero-flow case is an adiabatic bound; it does not calculate natural convection or boiling.
-The [engineering derivation](REACTOR-ENGINEERING.md#study-derive-the-solidcoolant-balance) gives the resistances and an independent steady-state test.
+The engineering derivation gives the resistances and an independent steady-state test.
 
 Before reading the checks, answer these questions:
 
@@ -131,6 +131,8 @@ Before reading the checks, answer these questions:
 
 ## What does this source tell us about a power plant?
 
+Some historical study records named in this chapter are no longer distributed with this project. The linked primary sources and current implementation remain available.
+
 Neutron output is useful for a neutron source. It does not show that the system supplies net electricity.
 
 The source calculation gives beam energy, fusion output and target heat.
@@ -142,7 +144,7 @@ The source does not calculate neutron shielding, a breeding blanket, a complete 
 
 See [Marathon's source description](https://www.marathonfusion.com/beam-driven-fusion/),
 [the beam calculation](../src/fusion-reactor.ts), and [the coupled target calculation](../src/coupled-target.ts).
-The [target qualification record](COUPLED-TARGET-V35.md) separates numerical checks from measured accuracy.
+The target qualification record separates numerical checks from measured accuracy.
 [Tutorial 5](UNDERSTANDING-MASS-SPINNER-05.md#jobs) explains the different fuel-cycle jobs.
 
 ### Why does a detector score not establish precision?
@@ -191,8 +193,8 @@ Random-ray iteration errors cannot replace independent continuous-energy detecto
 
 </details>
 
-The [steel sampling study](reviews/graduate-steel-splits-20261129/README.md) gives an actual example.
-The [full-energy follow-up](reviews/graduate-steel-energy-20261129/README.md) retains another failed precision test.
+The steel sampling study gives an actual example.
+The full-energy follow-up retains another failed precision test.
 These failures identify an evidence limit. They do not establish a zero detector response or a physical shielding failure.
 
 ### Is an integration ray a physical neutron?
@@ -219,7 +221,7 @@ A numerical ray can also remain alive after reaching a physical vacuum boundary.
 The installed solver reflects that integration track and resets its angular flux to zero.
 This imposes zero incoming physical angular flux while permitting further numerical integration.
 It does not represent a neutron reflected by a vacuum wall.
-The [boundary-path assessment](reviews/graduate-steel-ray-start-20261130/README.md) traces that implementation.
+The boundary-path assessment traces that implementation.
 The [OpenMC ray-source and sampling guide](https://docs.openmc.org/en/stable/usersguide/random_ray.html#ray-source) explains the two source roles.
 
 **Predict before reading the sampling answers:**
@@ -254,7 +256,7 @@ A physical transient calculation needs a time-dependent transport equation, init
 
 A changing detector response during source iteration can indicate an unresolved numerical solution.
 It does not, by itself, show that a physical reactor heats or changes output with time.
-The [forward iteration study](reviews/graduate-steel-iteration-blocks-20261130/README.md) gives an actual example.
+The forward iteration study gives an actual example.
 
 ### Can a stable cumulative mean hide a changing solution?
 
@@ -282,8 +284,8 @@ A negative intermediate transport difference can be part of a valid flux formula
 A negative final estimate of a physically nonnegative neutron flux needs investigation.
 A positive cumulative mean can hide those negative iteration estimates.
 Replacing each negative value with zero changes the estimator and can hide its failure.
-The [native stage trace](reviews/graduate-steel-negative-stages-20261130/README.md) distinguishes these two types of signed quantity.
-The [volume-estimator comparison](reviews/graduate-steel-volume-estimators-20261130/README.md) shows why removing negative samples alone does not establish convergence.
+The native stage trace distinguishes these two types of signed quantity.
+The volume-estimator comparison shows why removing negative samples alone does not establish convergence.
 
 **Predict before reading the answers:**
 
@@ -309,14 +311,14 @@ Other rays can carry this source contribution to the detector in a later iterati
 The physical source can stay constant throughout this numerical sequence.
 A cluster of large detector scores therefore need not represent a physical pulse.
 
-The [source-connected ray study](reviews/graduate-steel-flux-origin-20261130/README.md) traces an actual example:
+The source-connected ray study traces an actual example:
 
 1. At iteration 384, one source-connected ray supplies over 99.999% of the transport sum in three selected upstream regions.
 2. At iteration 385, same-group scattering transfers their previous flux into the local sources.
 3. Other rays carry large incoming flux into the detector at iteration 385.
 
 These observations explain the selected event. They do not establish physical benchmark agreement or general convergence.
-The [source equation audit](reviews/graduate-steel-source-feedback-20261130/README.md) verifies the update that connects the two iterations.
+The source equation audit verifies the update that connects the two iterations.
 Its scattering-to-total coefficient is about 0.5664, so that local update reduces the previous flux.
 A correct local equation can still receive a poorly sampled input.
 
@@ -352,11 +354,11 @@ In this model, the native solver finds the cell and mesh bin that contain the po
 It applies the external source to that region, then normalizes the total source strength.
 Correct total strength does not establish the correct spatial shape.
 
-The [native point-source mapping](reviews/graduate-steel-point-mapping-20261130/README.md) verifies this behavior for the retained steel importance model.
+The native point-source mapping verifies this behavior for the retained steel importance model.
 All 36 source components select one void region below the material boundary.
 This is a result for that numerical model, not a measurement of the physical neutron source.
 
-The [local source-mesh study](reviews/graduate-steel-source-spatial-20261130/README.md) keeps the input point fixed and changes only the mesh in the emitting void cell.
+The local source-mesh study keeps the input point fixed and changes only the mesh in the emitting void cell.
 Its source box has width 2h in x, depth h in y, and width 2h in z.
 Thus, its volume is `V = (2h)(h)(2h) = 4h³`.
 Its center is at y=-h/2, so the box approaches the point from the void side as h decreases.
@@ -370,7 +372,7 @@ Two errors now need separate checks:
 
 A smaller box can improve spatial representation while receiving fewer tracks at fixed ray count.
 A native mapping check can pass even when detector sampling is inadequate.
-The [source-coverage protocol](requirements/studies/S-02-SOURCE-COVERAGE.md) separates these questions.
+The source-coverage protocol separates these questions.
 It counts active track segments; those counts are not independent neutron histories.
 Keep the detector convergence and physical benchmark checks as separate requirements.
 
@@ -397,7 +399,7 @@ Keep the detector convergence and physical benchmark checks as separate requirem
 3. [Check film density and heat capacity together.](#film-consistency)
 4. [Bound prompt heating on the new meshes.](#prompt-maximum-bound)
 
-Use the [two-backing study](reviews/graduate-process-studies-20261130/README.md#target-transport-heat-and-two-backings) as a complete engineering investigation.
+Use the two-backing study as a complete engineering investigation.
 Follow charged-particle delivery, stopping, reactions, deposited heat, solid conduction, contact transfer, and coolant heat removal.
 Keep escaped radiation and unresolved neutral products outside target heat until their deposition is known.
 [Marathon's public description](https://www.marathonfusion.com/beam-driven-fusion/) supports the beam–lithium-tritide architecture, not our assumed dimensions or coefficients.
@@ -507,7 +509,7 @@ Convert barns to square centimetres before calculating rates.
 For the reviewed (n,2n) residual products, compare the sum of ground-state and isomer production with the total reaction rate.
 Define the relative closure difference as abs(sum_j r_j / r_total - 1).
 
-The [source-data audit](reviews/graduate-activation-data-20261130/README.md) checks five tungsten channels in the retained steel spectrum.
+The source-data audit checks five tungsten channels in the retained steel spectrum.
 Independent integration passes for all five channels.
 The original W184 and W186 (n,2n) data retain differences of about 0.261% and 0.193%.
 Both exceed the unchanged 0.1% production-closure criterion.
@@ -540,7 +542,7 @@ State which failure blocks a shutdown-temperature claim.
 
 Use the same delivered beam for the charged and nuclear sources.
 Do not scale a heating map from a different footprint.
-The [combined-heating study](reviews/graduate-study-losses-20261130/README.md) uses fresh neutron/photon transport for copper and stainless steel 316.
+The combined-heating study uses fresh neutron/photon transport for copper and stainless steel 316.
 The source has 100 keV beam energy, about 9.99259 mA delivered current, and 0.00127019 m² footprint.
 Charged-particle heat is about 999.259 W. Unresolved neutral-product energy remains separate.
 
@@ -596,7 +598,7 @@ Do not turn this prompt-heating calculation into an activation, damage, boiling,
 ### What if contact and cooling change together?
 
 A one-at-a-time sensitivity can miss joint effects.
-The [joint operating study](reviews/graduate-decision-closure-20261130/README.md) changes interface resistance, coolant flow, and backing conductivity together.
+The joint operating study changes interface resistance, coolant flow, and backing conductivity together.
 Its input ranges are assumptions, not measured uncertainty distributions.
 Each admitted case has its own thermal refinement check.
 The preceding prompt-nuclear temperature screen used different thermal operators; do not transfer its bound without a new calculation.
@@ -644,7 +646,7 @@ For full credit, report excluded cases, numerical uncertainty, and physical unce
 
 ### Does the nuclear-heating conclusion survive changed cooling and contact?
 
-The [joint nuclear study](reviews/graduate-joint-nuclear-20261130/README.md) recomputes the added response for each admitted thermal operator.
+The joint nuclear study recomputes the added response for each admitted thermal operator.
 It uses the same delivered beam, cold nuclear field, and deliberate secondary-energy overcount.
 It keeps the eight transitional-flow cases excluded.
 This closes a comparison gap between the nuclear study and the joint thermal study.
@@ -685,7 +687,7 @@ State which missing physical evidence can still change the conclusion.
 ### Which result changes the next engineering decision?
 
 Predict first: should the next target effort refine a 0.0019 K prompt increment, or constrain the heat-removal and material assumptions?
-Use the [current evidence review](requirements/GRADUATE-REVIEW-20261130.md) and compare numerical budgets before answering.
+Use the current evidence review and compare numerical budgets before answering.
 Separate the original 2 K input screen from the later strict 0.05 K follow-up.
 
 <details>
@@ -694,7 +696,7 @@ Separate the original 2 K input screen from the later strict 0.05 K follow-up.
 The prompt increment passes its separate numerical check under the frozen source and linear-property assumptions.
 It does not dominate the retained temperature sensitivity to thermal inputs.
 The fresh audit checks both backings, all 36 thermal levels, and all eight flow exclusions.
-The [strict follow-up](reviews/graduate-strict-target-20261130/README.md) now passes 0.05 K across all 18 admitted input cases.
+The strict follow-up now passes 0.05 K across all 18 admitted input cases.
 Its worst full-history difference is 0.0298513 K; all 36 levels pass the energy check.
 The eight excluded flows remain excluded.
 This is new refinement evidence, not promotion of the old 2 K screen.
@@ -817,7 +819,7 @@ Positive heat capacities and nonnegative thermal conductances are necessary.
 The same comparison applies to the declared implicit time step and conservative volume remapping within each material.
 It does not require the old coarse-grid temperature response to match the new grid.
 
-The [declared comparison protocol](requirements/studies/S-02-PROMPT-MAXIMUM-BOUND.md) uses the retained prompt power field.
+The declared comparison protocol uses the retained prompt power field.
 It includes the earlier secondary-power overcount and five-standard-error additions.
 It gives maximum increment bounds of 13.91 K for copper and 14.44 K for steel.
 These are much looser than the earlier calculated increments below 0.002 K.
@@ -861,7 +863,7 @@ Do not replace the stopping or nuclear composition with LiH.
 The new study tests film capacities of 50000 and 100000 J/(m³ K).
 It keeps source histories, film column, thickness, conductivity, and contact fixed.
 The approximate primary peaks remain 398.2 K for copper and 471.7 K for steel at the declared baseline inputs.
-The [retained refinement record](reviews/graduate-study-completion-20261130/README.md) separates peak values from full-history resolution checks.
+The retained refinement record separates peak values from full-history resolution checks.
 These two sensitivity values are not a measured uncertainty interval.
 
 Predict first: if the primary peaks barely change, can we reuse the old prompt-nuclear bound?
@@ -920,7 +922,7 @@ It is not the exact combined peak temperature.
 A changed film capacity requires a new response calculation.
 Do not reuse an increment from the old capacity, even when primary peaks look unchanged.
 
-The [matched-response study](reviews/graduate-capacity-nuclear-response-20261130/README.md) runs both capacities for both backings at two matching levels.
+The matched-response study runs both capacities for both backings at two matching levels.
 All four comparisons pass the unchanged 0.005 K response-history criterion.
 The largest history difference is about 0.00000021 K.
 The finest added maxima stay below 0.000762 K for copper and 0.001246 K for steel.
@@ -947,7 +949,7 @@ A response refinement pass does not validate the film, coolant, source spectrum,
 
 The old inventory and current assembly use different source and geometry definitions.
 Equal alloy composition does not make their local neutron spectra interchangeable.
-The [current-source study](reviews/graduate-current-activation-spectra-20261130/README.md) samples both actual target backings.
+The current-source study samples both actual target backings.
 It separates the beam footprint and outer annulus, with film and backing depth regions.
 
 For source rate S, region volume V, and sampled group track length Lg per source particle:
@@ -979,7 +981,7 @@ Rare capture errors still reach 26.7% for copper and 16.3% for steel.
 Two coarse weighted-versus-analogue controls fail and remain visible.
 A local grouped capture rate also differs from its direct tally by up to 29.8%.
 Agreement within large errors does not establish precise activation rates.
-The [retained report](reviews/graduate-current-activation-spectra-20261130/README.md) separates these failures from the source-moment checks.
+The retained report separates these failures from the source-moment checks.
 
 For one radioactive product with constant production R and decay constant lambda:
 
@@ -1012,7 +1014,7 @@ None alone establishes shutdown temperature or safe target operation.
 <a id="continuous-activation-response"></a>
 ## Remove the energy-group approximation from reaction rates
 
-The [response study](reviews/graduate-activation-response-20261130/README.md) tests the current source for both backing materials.
+The response study tests the current source for both backing materials.
 The earlier grouped calculation assumes a flux shape inside each energy group.
 Capture cross sections change sharply with neutron energy.
 A flat group assumption can therefore bias capture even when total flux is precise.
@@ -1039,7 +1041,7 @@ The first unbounded pilot exceeded the intended memory budget and was stopped.
 Birth-weight normalization made its proposed moderated bounds too small.
 The corrected bounds use a source-energy midpoint of one and bounded splitting.
 A separate MPI finalization error required a tested network provider before clean run admission.
-The [retained report](reviews/graduate-activation-response-20261130/README.md) records failures, extensions, exact checks, and remaining limits.
+The retained report records failures, extensions, exact checks, and remaining limits.
 
 Predict first: a direct tally and response fold agree to 0.12%, but use the same nuclear evaluation. Is capture physically validated?
 
@@ -1066,7 +1068,7 @@ Use their absolute energy significance to select the next investigation.
 <a id="current-target-inventory"></a>
 ## Follow the current target from irradiation to delayed heat
 
-Read the [current-target report](reviews/graduate-current-inventory-20261130/README.md).
+Read the current-target report.
 It follows both backing materials through neutron reactions, material inventories, decay emission, photon transport, and conditional temperature response.
 The new source and inventory controls pass their declared numerical gates.
 This does not establish complete activation coverage or measured device agreement.
@@ -1154,7 +1156,7 @@ Support each conclusion with a result, equation, or published source from the re
 
 </details>
 
-Complete the target task in the [independent study submission](requirements/studies/MARATHON-SUBMISSION.md).
+Complete the target task in the independent study submission.
 Keep predictions, calculations, revised interpretation, and reviewer feedback as separate records.
 No actual learner assessment or independent human review has yet occurred.
 
@@ -1162,7 +1164,7 @@ No actual learner assessment or independent human review has yet occurred.
 <a id="isomer-beta-evidence"></a>
 ## Test missing states and charged decay heat
 
-Read the [isomer and electron report](reviews/graduate-isomer-electron-20261201/README.md).
+Read the isomer and electron report.
 The new study corrects the earlier coverage interpretation and follows tritium beta energy across the film boundary.
 It includes both target backings, both neutron seeds, and both product-energy grids.
 It does not establish complete activation or validate target materials.
@@ -1269,7 +1271,7 @@ Support each claim with the report's retained evidence or a published primary so
 ## Check product data and scattered beta heat
 
 The preceding section records the first isomer and straight-path beta studies.
-The [product-data and scattering study](reviews/graduate-activation-scattering-20261201/README.md) extends them.
+The product-data and scattering study extends them.
 Its physical qualification and app admission remain false.
 
 The new library adds Hf182_m1, Ta182_m2, and Tc100 neutron evaluations.

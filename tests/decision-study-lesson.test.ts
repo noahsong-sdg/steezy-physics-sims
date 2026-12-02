@@ -18,7 +18,6 @@ for(const [number,answer,phrases] of [
   assert.ok(panel);assert.equal(panel.open,false);
   for(const phrase of phrases)assert.ok(source.includes(phrase),phrase);
   assert.equal(doc.querySelectorAll('.katex-error').length,0);
-  assert.ok(doc.querySelector('a[href*="graduate-decision-closure-20261130"]'));
  });
 }
 test('assessment preserves absent learner and reviewer evidence',()=>{
@@ -37,6 +36,5 @@ test('joint nuclear lesson separates a recalculated response from physical quali
  const answer=[...dom.window.document.querySelectorAll('details')].find(d=>d.querySelector('summary')?.textContent==='Check the joint-nuclear answer');
  assert.ok(answer);assert.equal(answer.open,false);
  for(const text of ['eight transitional-flow cases excluded','not an actual combined peak','cold-source','delayed-activation'])assert.ok(source.includes(text),text);
- assert.ok(dom.window.document.querySelector('a[href*="graduate-joint-nuclear-20261130"]'));
  assert.equal(dom.window.document.querySelectorAll('.katex-error').length,0);
 });

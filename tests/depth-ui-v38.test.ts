@@ -18,7 +18,7 @@ test('collector controls update accepted output and reject old unpositioned resu
  viewer.update({config:{radius:.5},species:species.map(s=>({...s,impacts:s.impacts.map(({position,...hit})=>hit)}))});assert.equal(viewer.element.hidden,true);assert.equal(root.querySelector('[role="status"]')!.textContent,'');
 });
 test('research distributions are lazy, retry failure, change exact saved keys and do not retain stale plots',async t=>{
- const window=dom(t),root=window.document.querySelector('main')!,packet=JSON.parse(readFileSync('web-assets/research-depth/recorded-distributions.json','utf8'));let requests=0;
+ const window=dom(t),root=window.document.querySelector('main')!,packet=JSON.parse(readFileSync('archive/retired-web-assets/research-depth/recorded-distributions.json','utf8'));let requests=0;
  const viewer=setupResearchDistributions(async()=>({ok:++requests>1,json:async()=>packet}));root.append(viewer.element);viewer.update(packet.cases[0].id,0);assert.equal(requests,0);
  const button=root.querySelector('button')!;button.click();await new Promise(setImmediate);assert.match(root.textContent!,/could not be loaded/);assert.equal(button.disabled,false);
  button.click();await new Promise(setImmediate);assert.equal(requests,2);assert.equal(root.querySelectorAll('figure').length,2);assert.match(root.textContent!,/Accuracy is not established/);
@@ -31,7 +31,7 @@ test('an unavailable distribution disconnects existing responsive plot observers
  const window=dom(t),root=window.document.querySelector('main')!,observers:{disconnected:boolean}[]=[];
  class Observer{disconnected=false;constructor(_callback:unknown){observers.push(this);}observe(){}disconnect(){this.disconnected=true;}}
  Object.defineProperty(window,'ResizeObserver',{value:Observer});
- const packet=JSON.parse(readFileSync('web-assets/research-depth/recorded-distributions.json','utf8'));
+ const packet=JSON.parse(readFileSync('archive/retired-web-assets/research-depth/recorded-distributions.json','utf8'));
  const viewer=setupResearchDistributions(async()=>({ok:true,json:async()=>packet}));root.append(viewer.element);viewer.update(packet.cases[0].id,0);
  root.querySelector('button')!.click();await new Promise(setImmediate);assert.equal(observers.length,2);
  viewer.update(packet.cases[0].id,0.5);assert.equal(root.querySelectorAll('figure').length,0);assert.ok(observers.every(o=>o.disconnected));

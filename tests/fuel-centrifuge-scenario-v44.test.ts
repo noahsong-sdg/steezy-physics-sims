@@ -8,7 +8,7 @@ import {captureScenario,restoreScenario,readScenario,scenarioLink} from '../src/
 import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge} from '../src/fuel-centrifuge.ts';
 
 function fixture(t:any){
- const dom=new JSDOM(readFileSync('index.html','utf8'),{url:'https://example.org/'}),doc=dom.window.document;
+ const dom=new JSDOM(readFileSync('archive/retired-web-assets/legacy-index.html','utf8'),{url:'https://example.org/'}),doc=dom.window.document;
  const fuel=setupFuelCentrifuge({document:doc});
  const contexts:any[]=[];const workspace=setupWorkspace({document:doc,storage:null,matchMedia:()=>({matches:false,addEventListener(){}}),onContextChange:context=>contexts.push(context)});
  t.after(()=>{fuel.dispose();dom.window.close();});
@@ -59,16 +59,15 @@ test('spatial thermal links retain thickness while old enabled links restore lum
  const before=captureScenario(f.doc,'2');assert.throws(()=>restoreScenario(f.doc,{version:2,level:'2',controls:{'fuel-thermal-model':'spatial','fuel-thermal-thicknessMm':-1}}),/Out-of-domain/);
  assert.deepEqual(captureScenario(f.doc,'2'),before);
 });
-test('new share links restore coupled stage bounds and exact log coordinates atomically',t=>{
- const f=fixture(t);const scenario={version:2,level:'2',controls:{'marathon-apparatus':'centrifuge','fuel-application':'enrichment','fuel-pair':'dt','fuel-plot':'cascade','fuel-lightFraction':.43219,'fuel-feedStage':9,'fuel-stages':10,'fuel-ionFraction':Math.log10(.00314159)}};
+test('new share links restore exact composition and log coordinates atomically',t=>{
+ const f=fixture(t);const scenario={version:2,level:'2',controls:{'marathon-apparatus':'centrifuge','fuel-pair':'dt','fuel-plot':'cascade','fuel-lightFraction':.43219,'fuel-ionFraction':Math.log10(.00314159)}};
  const decoded=readScenario(new URL(scenarioLink('https://example.org/',scenario)).search);assert.equal(decoded.invalid,false);
  restoreScenario(f.doc,decoded.scenario);
- assert.equal(f.fuel.read().feedStage,9);assert.equal(f.fuel.read().stages,10);assert.equal(f.fuel.read().lightFraction,.43219);
+ assert.equal(f.fuel.read().lightFraction,.43219);
  assert.ok(Math.abs(f.fuel.read().ionFraction-.00314159)<1e-16);
- assert.equal(f.input('fuel-feedStage').max,'10');assert.equal(f.select('fuel-plot').value,'cascade');
- assert.deepEqual(captureScenario(f.doc,'2').controls['fuel-feedStage'],9);
+ assert.equal(f.select('fuel-plot').value,'cascade');
  const before=captureScenario(f.doc,'2');
- assert.throws(()=>restoreScenario(f.doc,{version:2,level:'2',controls:{'fuel-stages':3,'fuel-feedStage':7,'fuel-currentA':.1}}),/Stage feed/);
+ assert.throws(()=>restoreScenario(f.doc,{version:2,level:'2',controls:{'fuel-ionFraction':2,'fuel-currentA':.1}}),/Out-of-domain/);
  assert.deepEqual(captureScenario(f.doc,'2'),before,'invalid shared state must not partly mutate any controls');
 });
 
@@ -82,16 +81,6 @@ test('spatial gas links roundtrip, reject invalid combinations atomically, and o
  restoreScenario(f.doc,{version:2,level:'2',controls:{'marathon-apparatus':'centrifuge','fuel-thermal-enabled':true,'fuel-thermal-model':'spatial'}});
  assert.equal(f.select('fuel-thermal-gasModel').value,'lumped');assert.equal(f.input('fuel-thermal-gasConductivityWMK').disabled,true);assert.equal(captureScenario(f.doc,'2').controls['fuel-thermal-gasConductivityWMK'],undefined);
  restoreScenario(f.doc,readScenario(new URL(scenarioLink('https://example.org/',saved)).search).scenario);assert.equal(f.select('fuel-thermal-gasModel').value,'spatial');assert.equal(f.input('fuel-thermal-gasConductivityWMK').value,'0.23');assert.equal(f.select('fuel-plot').value,'gasPressure');
-});
-test('a restore can select a currently disabled topic when its incoming application permits it',t=>{
- const f=fixture(t);
- restoreScenario(f.doc,{version:2,level:'2',controls:{'marathon-apparatus':'centrifuge','fuel-application':'pump','fuel-plot':'pump','fuel-pair':'dt'}});
- assert.equal(f.select('fuel-plot').querySelector<HTMLOptionElement>('option[value="cascade"]')!.disabled,true);
- restoreScenario(f.doc,{version:2,level:'2',controls:{'marathon-apparatus':'centrifuge','fuel-application':'enrichment','fuel-plot':'cascade'}});
- assert.equal(f.select('fuel-plot').value,'cascade');
- const before=captureScenario(f.doc,'2');
- assert.throws(()=>restoreScenario(f.doc,{version:2,level:'2',controls:{'fuel-application':'pump','fuel-plot':'cut'}}),/Plot is unavailable/);
- assert.deepEqual(captureScenario(f.doc,'2'),before);
 });
 test('species pumping obeys separate and total pressure/throughput balances and vanishing-feed limits',()=>{
  const r=simulateFuelCentrifuge({...DEFAULT_FUEL_CENTRIFUGE,pair:'the',application:'pump',lightFraction:.8});

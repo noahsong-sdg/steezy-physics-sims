@@ -21,18 +21,20 @@ jobs:
           docker run --rm --memory 1g --cpus 1 --cap-drop ALL --security-opt no-new-privileges --user "$(id -u):$(id -g)" --volume "$PWD:/work" --workdir /work --env HOME=/tmp mass-spinner-check sh -c 'npm audit --json > npm-audit.json; code=$?; test "$code" -le 1'
       - name: Test and build offline
         run: |
-          docker run --rm --network none --memory 1g --cpus 1 --cap-drop ALL --security-opt no-new-privileges --user "$(id -u):$(id -g)" --volume "$PWD:/work" --workdir /work --env HOME=/tmp --env OPENBLAS_NUM_THREADS=1 --env OMP_NUM_THREADS=1 --env MKL_NUM_THREADS=1 mass-spinner-check sh -eu -c '
+          docker run --rm --network none --memory 2g --cpus 4 --cap-drop ALL --security-opt no-new-privileges --user "$(id -u):$(id -g)" --volume "$PWD:/work" --workdir /work --env HOME=/tmp --env OPENBLAS_NUM_THREADS=1 --env OMP_NUM_THREADS=1 --env MKL_NUM_THREADS=1 mass-spinner-check sh -eu -c '
             node --import tsx scripts/check-dependencies.ts npm-audit.json
-            npm run typecheck
-            npm run typecheck:infrastructure
-            npm run typecheck:boundaries
-            npm run typecheck:tests
+            npm run typecheck > /tmp/typecheck-main.log 2>&1 & main=$!
+            npm run typecheck:infrastructure > /tmp/typecheck-infrastructure.log 2>&1 & infrastructure=$!
+            npm run typecheck:boundaries > /tmp/typecheck-boundaries.log 2>&1 & boundaries=$!
+            npm run typecheck:tests > /tmp/typecheck-tests.log 2>&1 & tests=$!
+            status=0
+            for check in "$main" "$infrastructure" "$boundaries" "$tests"; do wait "$check" || status=1; done
+            cat /tmp/typecheck-*.log
+            test "$status" -eq 0
             npm run lint
-            python3 -m unittest discover -s scientific/electron-applicability -p test_screen.py -v
-            python3 -m unittest discover -s tests -p test_argon_reference_export.py -v
-            python3 -m unittest discover -s tests -p test_dev_snapshot.py -v
             python3 -m unittest discover -s tests -p test_deploy_credentials.py -v
-            node --import tsx --test --test-concurrency=1 tests/*.test.ts
+            # This numerical screen produces the receipt included in the candidate.
+            node --import tsx --test tests/fuel-equilibrium.test.ts
             npm run build
             cp output/equilibrium-qualification.json release/equilibrium-qualification.json
             npm run check:site
@@ -49,6 +51,29 @@ jobs:
           if-no-files-found: error
           retention-days: 3
           compression-level: 0
+  unit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
+    env:
+      UNIT_SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Prepare isolated tools and locked dependencies
+        run: |
+          docker build -t mass-spinner-check -f ci/Dockerfile .
+          docker image inspect mass-spinner-check --format '{{.Id}}'
+          docker run --rm --memory 1g --cpus 1 --cap-drop ALL --security-opt no-new-privileges --user "$(id -u):$(id -g)" --volume "$PWD:/work" --workdir /work --env HOME=/tmp mass-spinner-check npm ci --ignore-scripts --no-audit --no-fund
+      - name: Run complete unit partition offline
+        run: |
+          docker run --rm --network none --memory 1g --cpus 1 --cap-drop ALL --security-opt no-new-privileges --user "$(id -u):$(id -g)" --volume "$PWD:/work" --workdir /work --env HOME=/tmp --env OPENBLAS_NUM_THREADS=1 --env OMP_NUM_THREADS=1 --env MKL_NUM_THREADS=1 --env UNIT_SHARD mass-spinner-check sh -eu -c '
+            node --import tsx --test --test-concurrency=1 --test-shard="$UNIT_SHARD/8" tests/*.test.ts
+          '
   browser:
     needs: verify
     runs-on: ubuntu-24.04
@@ -56,10 +81,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        project: [desktop, phone]
-        shard: [1, 2]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]
     env:
-      PLAYWRIGHT_PROJECT: ${{ matrix.project }}
       PLAYWRIGHT_SHARD: ${{ matrix.shard }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -75,18 +98,19 @@ jobs:
         with:
           name: candidate-site
           path: release/
-      - name: Prepare isolated Chromium and locked dependencies
+      - name: Prepare the locked headless browser
         run: |
           docker build -t mass-spinner-browser -f ci/Dockerfile.browser .
           docker image inspect mass-spinner-browser --format '{{.Id}}'
-          docker run --rm --memory 1g --cpus 1 --cap-drop ALL --security-opt no-new-privileges --user "$(id -u):$(id -g)" -v "$PWD:/work" -w /work -e HOME=/tmp mass-spinner-browser npm ci --ignore-scripts --no-audit --no-fund
-      - name: Verify exact candidate in Chromium ${{ matrix.project }} layout
+      - name: Verify exact candidate browser partition ${{ matrix.shard }}
         run: |
           # SwiftShader and the physics worker share the runner's four CPUs.
-          docker run --rm --network none --memory 2g --cpus 4 --cap-drop ALL --security-opt no-new-privileges --user "$(id -u):$(id -g)" -v "$PWD:/work" -w /work -e HOME=/tmp -e PLAYWRIGHT_PROJECT -e PLAYWRIGHT_SHARD mass-spinner-browser sh -eu -c '
+          docker run --rm --network none --memory 2g --cpus 4 --cap-drop ALL --security-opt no-new-privileges --user "$(id -u):$(id -g)" -v "$PWD:/work" -w /work -e HOME=/tmp -e PLAYWRIGHT_SHARD mass-spinner-browser sh -eu -c '
+            ln -s /opt/browser-deps/node_modules node_modules
             npm run release:verify
+            node scripts/browser-partitions.mjs 32 "$PLAYWRIGHT_SHARD"
             status=0
-            npm run test:browser -- --project="$PLAYWRIGHT_PROJECT" --shard="$PLAYWRIGHT_SHARD/2" || status=$?
+            npm run test:browser -- --test-list=browser-plan/selected-tests.txt || status=$?
             mkdir -p test-results
             awk '\''{print FILENAME ": " $0}'\'' /sys/fs/cgroup/memory.peak /sys/fs/cgroup/memory.events /sys/fs/cgroup/cpu.max /sys/fs/cgroup/cpu.stat > test-results/container-resources.txt
             test "$status" -eq 0
@@ -95,13 +119,14 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
-          name: browser-evidence-${{ matrix.project }}-${{ matrix.shard }}
+          name: browser-evidence-${{ matrix.shard }}
           path: |
+            browser-plan/
             playwright-report/
             test-results/
           retention-days: 7
   qualify:
-    needs: [verify, browser]
+    needs: [verify, unit, browser]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:

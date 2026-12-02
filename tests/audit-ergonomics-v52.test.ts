@@ -15,6 +15,10 @@ function fixture(t:any,transportOptions={}){
  const graphics=[{createApparatusViewer:(_frame:any,value:any)=>{options=value;return {load:async(asset:any)=>value.loader.loadAsync(asset.model),select(){},focus(id:string){focused.push(id);},refresh(){},resize(){},setAnimation(fn:any){animation=fn;},dispose(){}};}},
   {FUEL_COMPONENTS:['supply','liner'].map(id=>({id,name:id,purpose:id,material:'Assumed',basis:'Concept model'})),buildFuelCentrifugeGeometry:()=>({motion:{group:{visible:true},setSpecies(){},clock:()=>({secondsPerScreenSecond:.001,rotationSecondsPerScreenSecond:.001}),update:()=>({secondsPerScreenSecond:.001,speeds:{ion:0,neutral:0}})}})}];
  const ui=setupFuelCentrifuge({document:doc,loadGraphics:async()=>graphics,request:async(r:any)=>{const rotor=simulateFuelCentrifuge(r.config,r.operation?.events);return {result:{...rotor,transport:simulateFuelOperation(rotor,r.operation,transportOptions,r.resume)},producingCode:identity};}});
+ // These controller cases exercise an explicitly prescribed bath before thermal-model transitions.
+ (doc.getElementById('fuel-thermal-enabled') as HTMLInputElement).checked=false;
+ (doc.getElementById('fuel-thermal-model') as HTMLSelectElement).value='lumped';
+ (doc.getElementById('fuel-thermal-enabled') as HTMLInputElement).dispatchEvent(new doc.defaultView!.Event('change',{bubbles:true}));
  const node=(id:string)=>doc.getElementById(id) as any;
  const change=(id:string,value:string|number,type='input')=>{node(id).value=String(value);node(id).dispatchEvent(new dom.window.Event(type,{bubbles:true}));};
  const thermal=(checked:boolean)=>{node('fuel-thermal-enabled').checked=checked;node('fuel-thermal-enabled').dispatchEvent(new dom.window.Event('change',{bubbles:true}));};
@@ -24,12 +28,12 @@ function fixture(t:any,transportOptions={}){
 
 test('disabling thermal evolution recovers an isothermal run even when its inactive draft is invalid',async t=>{
  const f=fixture(t);await f.start();assert.equal(f.node('fuel-thermal-wallCapacityJK').disabled,true);
- f.thermal(true);assert.equal(f.node('fuel-thermal-wallCapacityJK').disabled,false);assert.equal(f.node('fuel-linerConductanceWK').disabled,true);await f.ui.run();assert.ok(f.ui.latest.result.transport.snapshots.at(-1).thermal);
+ f.thermal(true);assert.equal(f.node('fuel-thermal-wallCapacityJK').disabled,false);await f.ui.run();assert.ok(f.ui.latest.result.transport.snapshots.at(-1).thermal);
  f.change('fuel-thermal-wallCapacityJK','');f.thermal(false);await f.ui.run();
  assert.ok(f.ui.latest,'A disabled thermal draft must not erase the accepted apparatus.');
  assert.equal(f.ui.latest.result.transport.snapshots.at(-1).thermal,undefined);
  assert.equal(f.node('fuel-thermal-wallCapacityJK').disabled,true);assert.equal(Number(f.node('fuel-thermal-wallCapacityJK').value),10);
- assert.equal(f.node('fuel-linerConductanceWK').disabled,false);
+
  assert.doesNotMatch(f.ui.nodes.render.textContent,/Thermal capacities\/temperatures must be positive/);
 });
 

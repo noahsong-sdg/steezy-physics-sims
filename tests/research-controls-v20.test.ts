@@ -24,7 +24,7 @@ function dom(t:any){
  t.after(()=>{if(previous)Object.defineProperty(globalThis,'document',previous);else Reflect.deleteProperty(globalThis,'document');});
  return get;
 }
-const packet=()=>JSON.parse(readFileSync('web-assets/research-recordings.json','utf8'));
+const packet=()=>JSON.parse(readFileSync('archive/retired-web-assets/research-recordings.json','utf8'));
 
 test('recording load shares an active request and retries a failed first attempt',async()=>{
  let requests=0,finish!:(value:any)=>void;

@@ -14,7 +14,7 @@ import {setupPreciseControls} from '../src/precise-controls.js';
 const settle=()=>new Promise(resolve=>setTimeout(resolve,400));
 async function microtasks(){for(let i=0;i<8;i++)await Promise.resolve();}
 function deferred(){let resolve!:(value:any)=>void;const promise=new Promise<any>(done=>resolve=done);return {promise,resolve};}
-function documentFixture(t:any,html=readFileSync('index.html','utf8')){
+function documentFixture(t:any,html=readFileSync('archive/retired-web-assets/legacy-index.html','utf8')){
  const dom=new JSDOM(html,{url:'https://example.org/?level=2'}),doc=dom.window.document;
  const previous=Object.getOwnPropertyDescriptor(globalThis,'document');Object.defineProperty(globalThis,'document',{value:doc,configurable:true});
  t.after(()=>{dom.window.close();if(previous)Object.defineProperty(globalThis,'document',previous);else Reflect.deleteProperty(globalThis,'document');});
@@ -63,6 +63,7 @@ test('linked material edits and rejected out-of-domain edits never notify solver
 test('uncommitted precision drafts are not registered target inputs; real invalid solver inputs still clear',async t=>{
  const f=marathonFixture(t);setupPreciseControls(f.doc);f.change('fusion-stopping-model','geant4-bragg','change');await settle();
  assert.equal(f.models.target.status.phase,'accepted',f.node('coupled-status').textContent);
+ (f.node('coupled-replacementProbability').closest('.control')!.querySelector('output') as HTMLElement).click();
  const draft=f.doc.querySelector('.precise-editor input') as HTMLInputElement;assert.ok(draft);draft.value='';
  f.change('coupled-replacementProbability',.25);await settle();assert.equal(f.models.target.status.phase,'accepted');
  f.change('coupled-diffusivityM2S','');assert.equal(f.models.target.status.phase,'invalid');assert.equal(f.models.target.result,null);
@@ -76,9 +77,9 @@ test('real precision commits produce exact target requests and atomic acceptance
  await finish(0);assert.equal(f.models.target.status.phase,'accepted');const accepted=f.models.target.result,acceptedState=states.at(-1);
  const editor=(id:string)=>{
   const control=f.node(id).closest('.control')!;
-  return {output:control.querySelector('output') as HTMLElement,input:control.querySelector('.precise-editor input') as HTMLInputElement,apply:control.querySelector('.precise-editor button') as HTMLButtonElement};
+  return {output:control.querySelector('output') as HTMLElement,get input(){return control.querySelector('.precise-editor input') as HTMLInputElement;},get apply(){return control.querySelector('.precise-editor button') as HTMLButtonElement;}};
  };
- const target=editor('coupled-replacementProbability');assert.equal(target.input.closest<HTMLElement>('.precise-editor')!.hidden,true);
+ const target=editor('coupled-replacementProbability');assert.equal(target.input,null);target.output.click();
  target.input.value='';target.input.dispatchEvent(new f.dom.window.Event('input',{bubbles:true}));assert.equal(f.models.target.status.phase,'accepted');
  target.output.click();target.input.value='-1';target.apply.click();
  assert.equal(target.input.getAttribute('aria-invalid'),'true');assert.equal(f.models.target.status.phase,'accepted');assert.equal(requests.length,1);
@@ -112,7 +113,7 @@ test('late model completion cannot repopulate state or selection after apparatus
  Object.defineProperty(globalThis,'IntersectionObserver',{configurable:true,value:class{constructor(callback:any){visible=callback;}observe(){}disconnect(){}}});
  t.after(()=>{if(previous)Object.defineProperty(globalThis,'IntersectionObserver',previous);else Reflect.deleteProperty(globalThis,'IntersectionObserver');});
  const ui=setupApparatus(f.node('apparatus'),{viewerModuleLoader:async()=>({createApparatusViewer:()=>({load:()=>load.promise,select:()=>calls.push('select'),updateState:()=>calls.push('state'),setPending:()=>calls.push('pending'),dispose:()=>calls.push('dispose')})})});
- ui.show('gyro');visible([{isIntersecting:true}]);await microtasks();ui.select('coils');calls.length=0;ui.dispose();
+ ui.show('centrifuge');visible([{isIntersecting:true}]);await microtasks();ui.select('coils');calls.length=0;ui.dispose();
  load.resolve(false);await microtasks();assert.deepEqual(calls,['dispose']);
 });
 

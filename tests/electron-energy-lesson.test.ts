@@ -38,7 +38,6 @@ test('the derivation keeps changing electron capacity and internal heat transfer
   'live coupled-separation model does not calculate','does not establish independent learner mastery']){
   assert.ok(doc.body.textContent!.includes(phrase),phrase);
  }
- assert.ok(doc.querySelector('a[href*="graduate-reaction-thermal-20261130"]'));
 });
 
 test('the approximation exercise distinguishes numerical evidence from physical validity',t=>{
@@ -49,7 +48,6 @@ test('the approximation exercise distinguishes numerical evidence from physical 
  assert.match(answer.textContent!,/does not bound error in integrated current or heating/);
  assert.match(answer.textContent!,/not measure a real electron distribution/);
  assert.ok(source.indexOf('Predict before reading the electrical-response answer')<source.indexOf('Check the electrical-response answer'));
- assert.ok(doc.querySelector('a[href*="graduate-electrical-power-regime-20261130"]'));
  const accuracy=new JSDOM(understandingPage(readFileSync('docs/UNDERSTANDING-MASS-SPINNER-06.md','utf8'),
   '4ebb3b6481e4a8648665f4dec56ec94795c51ae1',numberedTutorials.find(item=>item.number==='06')!));
  t.after(()=>accuracy.window.close());

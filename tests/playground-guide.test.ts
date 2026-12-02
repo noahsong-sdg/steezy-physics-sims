@@ -9,7 +9,7 @@ import type {GuideExampleAccess} from '../src/guide-examples.js';
 import type {Scenario} from '../src/scenario-state.js';
 
 function fixture(t:any,mobile=false,examples?:GuideExampleAccess){
- const {window}=new JSDOM(readFileSync('index.html','utf8'),{url:'https://example.org/?level=2'}),doc=window.document;
+ const {window}=new JSDOM(readFileSync('archive/retired-web-assets/legacy-index.html','utf8'),{url:'https://example.org/?level=2'}),doc=window.document;
  const workspace=setupWorkspace({examples,document:doc,matchMedia:()=>({matches:mobile,addEventListener(){}}),storage:null});
  const node=(id:string)=>doc.getElementById(id)! as any;
  t.after(()=>window.close());

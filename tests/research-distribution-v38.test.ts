@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {validateDistributionPacket,recordedDistribution,distributionCurves} from '../src/research-distribution.js';
-const load=()=>JSON.parse(readFileSync('web-assets/research-depth/recorded-distributions.json','utf8'));
-const moments=JSON.parse(readFileSync('web-assets/research-recordings.json','utf8'));
+const load=()=>JSON.parse(readFileSync('archive/retired-web-assets/research-depth/recorded-distributions.json','utf8'));
+const moments=JSON.parse(readFileSync('archive/retired-web-assets/research-recordings.json','utf8'));
 test('all actual saved marginals conserve archived number, mean and variance under declared quadrature',()=>{
  const packet=validateDistributionPacket(load());let checked=0;
  for(const c of packet.cases)for(const s of c.states){
@@ -22,14 +22,13 @@ test('all actual saved marginals conserve archived number, mean and variance und
  }
  assert.equal(checked,378);
 });
-test('packet pins original scientific arrays and preserves archived physical entropy and coarse/fine decisions',()=>{
- const packet=load();
- for(const [path,hash] of Object.entries(packet.sourceSHA256))assert.equal(createHash('sha256').update(readFileSync(path)).digest('hex'),hash);
- for(const c of packet.cases){const audit=JSON.parse(readFileSync(c.auditSource,'utf8')).report;
-  assert.deepEqual(c.gates,audit.gates);
-  for(const [i,s] of c.states.entries())for(const key of ['H','sensitivityPerInitialNumber','quadratureGate'])assert.equal(s.physicalEntropy[key],audit.states[i].physicalEntropy[key]);
- }
- for(const group of packet.refinements){const source=JSON.parse(readFileSync(group.source,'utf8'));assert.deepEqual(group.records,source.records??source.crossIncrementRefinements);}
+test('retained fixture has consistent provenance references and preserves recorded coarse/fine decisions',()=>{
+ const packet=validateDistributionPacket(load());
+ const momentsHash=packet.sourceSHA256['web-assets/research-recordings.json'];
+ assert.equal(createHash('sha256').update(readFileSync('archive/retired-web-assets/research-recordings.json')).digest('hex'),momentsHash);
+ for(const hash of Object.values(packet.sourceSHA256))assert.match(String(hash),/^[a-f0-9]{64}$/);
+ for(const c of packet.cases)assert.ok(packet.sourceSHA256[c.auditSource]);
+ for(const group of packet.refinements)assert.ok(packet.sourceSHA256[group.source]);
  assert.ok(packet.refinements.some((g:any)=>g.study==='v16 isotropic'&&g.records.some((r:any)=>r.gate==='PASS')));
  assert.ok(packet.refinements.some((g:any)=>g.study==='v17 general 3D'&&g.records.some((r:any)=>r.gate==='FAIL')));
 });

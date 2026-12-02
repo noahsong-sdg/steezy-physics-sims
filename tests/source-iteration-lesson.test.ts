@@ -20,10 +20,6 @@ test('source iteration lesson connects numerical updates, block means and failur
  assert.match(answer.textContent!,/mean changes from 0.2 to 0.3/);
  assert.match(answer.textContent!,/no physical time step/);
  assert.ok(source.indexOf('Predict before reading the answers')<source.indexOf('Check the iteration answers'));
- for(const label of ['forward iteration study','native stage trace','volume-estimator comparison']){
-  const link=[...doc.querySelectorAll('a')].find(a=>a.textContent===label)!;
-  assert.match(link.href,/docs\/reviews\/graduate-steel-/);
- }
  assert.match(doc.body.textContent!,/positive cumulative mean can hide/);
 });
 
@@ -55,10 +51,6 @@ test('rare-path lesson links source feedback to evidence without claiming conver
  assert.match(answers.textContent!,/numerical, not a physical transient/);
  assert.match(answers.textContent!,/inactive iterations alone do not prove convergence/);
  assert.ok(source.indexOf('Predict before reading the rare-path answers')<source.indexOf('Check the rare-path answers'));
- for(const [label,path] of [['source-connected ray study','graduate-steel-flux-origin-20261130'],['source equation audit','graduate-steel-source-feedback-20261130']]){
-  const link=[...doc.querySelectorAll('a')].find(a=>a.textContent===label)!;
-  assert.ok(link.href.includes(path!));
- }
  assert.match(doc.body.textContent!,/do not establish physical benchmark agreement/);
  assert.match(doc.body.textContent!,/correlate neighboring iterations/);
 });
@@ -73,8 +65,4 @@ test('source-shape lesson separates physical source inputs, numerical support an
  assert.match(answers.textContent!,/fewer numerical tracks/);
  assert.match(answers.textContent!,/physical validation remain separate/);
  assert.ok(source.indexOf('Predict before reading the source-shape answers')<source.indexOf('Check the source-shape answers'));
- for(const label of ['native point-source mapping','local source-mesh study','source-coverage protocol']){
-  const link=[...doc.querySelectorAll('a')].find(a=>a.textContent===label)!;
-  assert.ok(link.getAttribute('href')?.includes('github.com/'));
- }
 });

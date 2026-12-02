@@ -75,7 +75,7 @@ uncertainty. It has no invented pressure acceptance limit or statistical
 rejection. It does not include the separate wall channel beyond 6 cm or the central
 extrapolation, which is not a measured point.
 
-![Retained optical and conditional pressure comparisons](../scientific/public-data-campaign/results/comparison.png)
+![Historical optical and conditional pressure comparisons](../web-assets/qualification-comparison.png)
 
 The largest sampled conditional optical spans are 68.5 m/s between transport
 cases, 37.0 m/s between estimators and 37.0 m/s across diagnostic temperatures.
@@ -87,25 +87,18 @@ an untested cathode footprint. Ion-line temperature and wall thermocouple
 readings are different diagnostics. Prescribed temperature cannot give thermal
 validation.
 
-<h2 id="reproduce-and-inspect">Repeat the calculations</h2>
+<h2 id="reproduce-and-inspect">Historical evidence and reproducibility</h2>
 
-- [Observation inventory and extraction coordinates](../scientific/public-data-campaign/observations.json),
-  [admission review](reviews/public-data-coverage-20261116.md), and
-  [no-fit diagnosis](../scientific/public-data-campaign/results/diagnosis.json).
-- [Component implementation review](reviews/public-components-20261116.md),
-  [independent physics review](reviews/public-components-independent-20261116.md), and
-  [60-metric record](../scientific/public-data-campaign/results/components.json).
-- [FEniCSx fixed protocol](../scientific/public-fenicsx-reference/PROTOCOL.md),
-  [reference review](reviews/public-fenicsx-reference-20261116.md), and
-  [reference results](../scientific/public-fenicsx-reference/results/reference.json).
-- [Live sensitivity execution/lifecycle review](reviews/public-sensitivity-20261116.md).
-- [Exact execution manifest and logs](../scientific/public-data-campaign/results/RUN.md).
-  The workflow `.github/workflows/public-data-qualification.yml` does the isolated
-  checks on explicit dispatch. Its existence does not show a successful CI run.
+This page preserves the summary and comparison figure from the November 2026
+campaign. The campaign inputs, extraction coordinates, independent solver
+protocols, detailed results, reviews and execution logs have been retired from
+this repository. They are not supplied by the current release, so this page
+cannot establish a reproducible campaign or verify its historical numerical
+claims. The [report source](PUBLIC-DATA-QUALIFICATION.md) records the retained summary.
 
-The campaign candidate had successful results for 1,357 tests, 11 targeted
-sensitivity tests, typecheck, build, site and asset checks. RUN.md gives exact
-records and the large-bundle warning. These checks do not show experimental accuracy.
+The historical candidate reported successful results for 1,357 tests, 11 targeted
+sensitivity tests, typecheck, build, site and asset checks. These are historical
+reports, not checks rerun by this release, and do not show experimental accuracy.
 
 <h2 id="what-remains">Next work</h2>
 
@@ -146,14 +139,15 @@ heating, equipotential metal electrodes, sheaths, thermal evolution and meridion
 flow. It does not include the live lithium model. Experimental qualification stays
 false.
 
-Refer to the [fixed protocol](../scientific/finite-contact-reference/PROTOCOL.md),
-[execution and independent-review record](../scientific/finite-contact-reference/results/RUN.md),
-and [complete compressed field/budget record](../scientific/finite-contact-reference/results/campaign.json.gz).
+The fixed protocol, execution and independent-review record, and compressed
+field/budget record for this continuation are no longer included in the
+repository. The numerical claims above are retained historical results, not a
+currently reproducible qualification.
 
 ### Remaining physical identification
 
-The [current-spreading and voltage study](../scientific/voltage-footprint-reference/results/RUN.md)
-independently solves ideal equipotential finite contacts. At prescribed 100 A,
+The historical current-spreading and voltage study independently solved ideal
+equipotential finite contacts; its execution record is no longer included. At prescribed 100 A,
 its narrow/middle/broad supports give port voltages of 21.10/17.47/13.46 V.
 Prescribed uniform current gives 21.86/18.12/14.11 V on the same supports.
 All nine mesh cases give results within the original conservation/refinement limits. The

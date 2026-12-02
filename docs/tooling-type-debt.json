@@ -266,10 +266,6 @@
       "TS2532": 4,
       "TS18047": 11
     },
-    "tests/laurelin-workbench.test.ts": {
-      "TS7053": 2,
-      "TS2345": 1
-    },
     "tests/marathon-integration-v35.test.ts": {
       "TS18047": 2,
       "TS2339": 2,
@@ -356,9 +352,6 @@
     "tests/trajectory-graphics-v28.test.ts": {
       "TS7006": 7
     },
-    "tests/transport-kernel-v33.test.ts": {
-      "TS2345": 4
-    },
     "tests/tutorial-insights.test.ts": {
       "TS2740": 1
     },
@@ -379,10 +372,6 @@
     },
     "tests/workbenches-ui.test.ts": {
       "TS2339": 2
-    },
-    "tests/workspace-inspection-v41.test.ts": {
-      "TS2345": 1,
-      "TS2322": 1
     },
     "tests/workspace-v25.test.ts": {
       "TS2345": 3,

@@ -11,7 +11,7 @@ export function qualificationPage(markdown,revision){
  const parser=new Marked({renderer:{link({href,tokens}){
   return `<a href="${escape(new URL(href,evidenceBase).href)}">${this.parser.parseInline(tokens)}</a>`;
  }}});
- const content=parser.parse(markdown.replace('../scientific/public-data-campaign/results/comparison.png','/qualification-comparison.png'));
+ const content=parser.parse(markdown.replace('../web-assets/qualification-comparison.png','/qualification-comparison.png'));
  return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Public-data qualification · Atom Planetarium</title><link rel="stylesheet" href="/fonts.css">

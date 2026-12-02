@@ -166,7 +166,7 @@ export function setupCoupledTarget(host:HTMLElement,{active:enabled=true,deferRe
   const replacement=doc.getElementById('coupled-replacementProbability') as HTMLInputElement|null;
   // The host may not be attached until setup returns.
   const input=replacement??operating.querySelector<HTMLInputElement>('#coupled-replacementProbability')!;
-  input.value=String(values.replacementProbability);input.dispatchEvent(new Event('input',{bubbles:true}));
+  input.value=String(values.replacementProbability);input.dispatchEvent(new doc.defaultView!.Event('input',{bubbles:true}));
  }
  preset.addEventListener('change',applyPreset);
  for(const [key,title,values]of [['depthCells','Film cells',[4,8,16,32]],['backingCells','Backing cells',[4,8,16,32]],['maxStepS','Maximum step (s)',[.2,.1,.05,.025]],['relativeTolerance','Relative tolerance',[1e-3,1e-4,1e-5,1e-6,1e-7]]] as const){

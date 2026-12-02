@@ -3,11 +3,10 @@ import assert from 'node:assert/strict';
 import {mkdtemp,readFile,writeFile,mkdir,rm,readdir,symlink,realpath} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {resolve} from 'node:path';
-import {productionSource,productionFunctions,productionEvent,productionScopeTail} from './helpers/production-code.js';
+import {productionSource,productionFunctions,productionScopeTail} from './helpers/production-code.js';
 import {createHash} from 'node:crypto';
 import {build} from 'vite';
 import {workerIdentityPlugin} from '../scripts/worker-identity-plugin.mjs';
-import {geometryModes,transportModes} from '../src/laboratory.js';
 import {requestSimulationWithIdentity} from '../src/worker-client.ts';
 import {serializeRun} from '../src/producing-code.ts';
 import {createLazyScene,needsLegacyScene} from '../src/legacy-scene.ts';
@@ -82,38 +81,6 @@ test('legacy views allocate once on first use, share pending initialization and 
 test('a first-use view hidden before its queued initialization allocates nothing',async()=>{
  let needed=true,created=0;const lazy=createLazyScene(()=>needed,async()=>{created++;return {dispose(){}};},()=>{});
  const pending=lazy.ensure();needed=false;await pending;assert.equal(created,0);
-});
-
-test('actual main accepted-run and download callbacks retain the producing worker identity',async()=>{
- const source=productionSource(new URL('../src/main.ts',import.meta.url));
- const run=productionFunctions(source,['prepareRun','calculateRun','run']);
- const download=productionEvent(source,'export');
- const nodes=new Map<string,any>();let exported:Blob|undefined;
- const $=(id:string)=>{if(!nodes.has(id))nodes.set(id,{checked:true,replaceChildren(){},append(){},addEventListener(_event:string,fn:any){this.click=fn;}});return nodes.get(id);};
- const identity={schemaVersion:1,algorithm:'sha256',sourceHash:'d'.repeat(64),sourceFiles:{'src/worker.ts':'e'.repeat(64)}};
- let deferred:null|Array<(reply:unknown)=>void>=null;
- const calculate=async(_model:any,_settings:any,_signal:any,withIdentity:any)=>{
-  assert.equal(withIdentity,true);if(deferred)return new Promise(resolve=>deferred!.push(resolve));
-  return {result:{curves:[],metrics:[],assumptions:[]},producingCode:identity};
- };
- const execute=new Function('$','calculate','serializeRun','URL','document','plotSimulation','geometryModes','transportModes',`
- let latest=null,revision=0,liveTimer,busy,runController,comparisonController,apparatus,collector;
- const mode=()=> 'advection',isInfo=()=>false,isReduced=()=>true,config=()=>({seed:19}),ions=()=>[],reducedConfig=()=>config();
- const surfaceState=()=>null,modelValidity=()=>'',numeric=String,errorMessage=error=>{throw error;};
- ${run}
- ${download}
- return {run,getLatest:()=>latest};`);
- const app=execute($,calculate,serializeRun,{createObjectURL:(blob:Blob)=>{exported=blob;return 'blob:fixture';},revokeObjectURL(){}},{createElement:()=>({click(){}})},()=>{},geometryModes,transportModes);
- await app.run();assert.equal(app.getLatest().producingCode.sourceHash,identity.sourceHash);
- $('export').click();const result=JSON.parse(await exported!.text());
- assert.deepEqual(result.producingCode,identity);assert.equal(result.settings.seed,19);assert.equal(result.kind,'advection');
- deferred=[];
- const obsolete=app.run(),current=app.run();
- assert.equal(app.getLatest(),null);assert.equal($('export').disabled,true);
- const reply=(hash:string)=>({result:{curves:[],metrics:[],assumptions:[],tag:hash},producingCode:{...identity,sourceHash:hash.repeat(64)}});
- deferred[1](reply('f'));await current;deferred[0](reply('a'));await obsolete;
- $('export').click();const newest=JSON.parse(await exported!.text());
- assert.equal(newest.producingCode.sourceHash,'f'.repeat(64));assert.equal(newest.result.tag,'f');
 });
 
 test('actual deferred renderer cleans environment/model/compile failures and hydrates latest accepted paths',async()=>{

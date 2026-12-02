@@ -1,3 +1,11 @@
-FROM node:26.13.1-bookworm@sha256:b7087bc4d973034b30854b378ba107f9fab622b47514cb7e2592e41b8bab8d49
+FROM node:26.13.1-bookworm-slim@sha256:0042e17d232a87a2cd485be1da7900fca4d10a4ad11b29e9285da1d2e54798c9
 ENV PLAYWRIGHT_BROWSERS_PATH=/opt/playwright
-RUN npm exec --yes --package=@playwright/test@1.65.1 -- playwright install --with-deps chromium && chmod -R a+rX /opt/playwright
+RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /opt/browser-deps
+COPY package.json package-lock.json ./
+RUN npm ci --ignore-scripts --no-audit --no-fund \
+ && ./node_modules/.bin/playwright install --with-deps --only-shell chromium \
+ && chmod -R a+rX /opt/playwright \
+ && rm -rf /var/lib/apt/lists/* /root/.npm
+WORKDIR /work

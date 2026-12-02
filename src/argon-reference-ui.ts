@@ -34,6 +34,7 @@ export function mountArgonReference(host: HTMLElement,{fetcher=fetch}: {fetcher?
     const option=el('option',`${s.shape} property profile · Te ${s.electronTemperatureEV} eV · anode z ${Math.round(a*100)} cm`);option.value=`${s.name}/${a}`;select.append(option);
    }
    select.disabled=false;status.textContent='Saved non-rigid reference. Numerical checks passed. Experimental accuracy is not established.';
+   evidence.append(el('p','Historical source archive and member identifiers are retained below for provenance. The original archive is not distributed with this site.'));
    for(const [name,value]of Object.entries(data.origin)){const p=el('p');p.append(el('span',`${name}: `),el('code',value));evidence.append(p);}
    render();return data;
   }).catch(error=>{

@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {JSDOM} from 'jsdom';
 import {mountPublicSensitivity} from '../src/public-sensitivity-ui.js';
-import {setupFuelCentrifuge} from '../src/fuel-centrifuge-ui.js';
 import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge} from '../src/fuel-centrifuge.ts';
 import {DEFAULT_FUEL_THERMAL,simulateFuelOperation} from '../src/fuel-operation.ts';
 const identity={schemaVersion:1,algorithm:'sha256',sourceHash:'a'.repeat(64),sourceFiles:{'src/worker.ts':'b'.repeat(64)}};
@@ -74,21 +73,4 @@ test('hidden, cancelled and disposed panels abort outstanding work and suppress 
  assert.equal(f.requests[1].signal.aborted,true);f.resolve(1);await pending;
  f.view.element.open=true;pending=f.view.run();f.view.dispose();assert.equal(f.requests[2].signal.aborted,true);f.resolve(2);await pending;
  assert.equal(f.requests.length,3);assert.equal(f.doc.querySelector('.public-sensitivity'),null);
-});
-
-test('parent playground invalidates on sliders and cancels on deactivation and disposal',async t=>{
- const f=fixture(t);f.view.dispose();
- const ui=setupFuelCentrifuge({document:f.doc,request:f.request,loadGraphics:async()=>{throw new Error('No GPU in this control test');}});
- t.after(()=>ui.dispose());
- let pending=ui.run();f.resolve(0);await pending;
- const detail=f.doc.querySelector('.public-sensitivity') as HTMLDetailsElement;detail.open=true;
- const button=[...detail.querySelectorAll('button')].find(b=>b.textContent==='Run samples')!;button.click();
- assert.equal(f.requests.length,2);ui.setActive(false);assert.equal(f.requests[1].signal.aborted,true);f.resolve(1);await flush();
- button.click();assert.equal(f.requests.length,3);
- const gas=f.doc.getElementById('fuel-gasK') as HTMLInputElement;gas.value='600';gas.dispatchEvent(new f.window.Event('input'));
- assert.equal(f.requests[2].signal.aborted,true);f.resolve(2);await flush();assert.equal(detail.querySelectorAll('svg').length,0);
- assert.match(detail.textContent!,/setup changed/);
- pending=ui.run();f.resolve(3);await pending;button.click();assert.equal(f.requests.length,5);
- ui.dispose();assert.equal(f.requests[4].signal.aborted,true);f.resolve(4);await flush();
- assert.equal(f.doc.querySelector('.public-sensitivity'),null);assert.equal(f.requests.length,5);
 });

@@ -22,10 +22,10 @@ const conditions={material:'argon' as const,radiusM:R,lengthM:L,groundedDiskRadi
  linerMaterial:'tungsten' as const,coolingWK:0,electricalRadialCells:ne,electricalAxialCells:nz};
 const requests=gasLevels.flatMap(n=>timeLevels.map(steps=>({n,steps})));
 const configAt=(n:number,steps:number)=>({...DEFAULT_SPATIAL_EXPERIMENT,radialCells:n,axialCells:nz,steps,axialSpacingPower:2,currentRelativeTolerance:1e-15});
-const sourcePaths=['scripts/probe-fuel-nested-coupling.ts','package-lock.json','.github/workflows/nested-coupling.yml','.github/workflows/thermal-precision.yml','.github/workflows/liner-storage.yml','.github/workflows/liner-refinement.yml',
+const sourcePaths=['scripts/probe-fuel-nested-coupling.ts','package-lock.json','archive/retired-workflows/nested-coupling.yml','archive/retired-workflows/thermal-precision.yml','archive/retired-workflows/liner-storage.yml','archive/retired-workflows/liner-refinement.yml',
  ...readdirSync('src',{recursive:true}).filter(name=>typeof name==='string'&&name.endsWith('.ts')&&
   !name.split('/').some(part=>part.startsWith('.'))).map(name=>'src/'+name)].sort();
-if(assessmentOnly)sourcePaths.push('.github/workflows/thermal-postprocessing.yml','scripts/merge-fuel-nested-captures.ts');
+if(assessmentOnly)sourcePaths.push('archive/retired-workflows/thermal-postprocessing.yml','scripts/merge-fuel-nested-captures.ts');
 const assessmentSourceFiles=Object.fromEntries(sourcePaths.map(path=>[path,createHash('sha256').update(readFileSync(path)).digest('hex')]));
 const retainedBytes=assessmentOnly?readFileSync(output+'/index.json'):null,retained=retainedBytes?JSON.parse(retainedBytes.toString('utf8')):null;
 if(retained&&(retained.schemaVersion!==1||retained.durationS!==durationS||retained.totalParticles!==N||

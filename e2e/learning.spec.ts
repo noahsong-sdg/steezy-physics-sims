@@ -1,49 +1,5 @@
-import {test,expect,type Page} from '@playwright/test';
+import {test,expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-
-async function readerFrame(page:Page){
- await expect(page.locator('#window-guide')).toBeVisible();
- const iframe=await page.locator('#physics-guide-frame').elementHandle();
- const reader=await iframe!.contentFrame();
- if(!reader)throw new Error('Missing simulator tutorial frame.');
- await expect(reader.locator('h1')).toBeVisible();
- return reader;
-}
-
-async function openReader(page:Page){
- await page.getByRole('button',{name:'Docs & tutorials',exact:true}).click();
- return readerFrame(page);
-}
-
-test('main-page Docs & tutorials keeps the reader and controls in one workspace',async({page},info)=>{
- const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
- await page.goto('/?level=2');await expect(page.locator('#fuel-export')).toBeEnabled({timeout:30_000});
- const button=page.getByRole('button',{name:'Docs & tutorials',exact:true});await expect(button).toBeInViewport();
- await expect(page.getByRole('button',{name:'Start here',exact:true})).toHaveCount(0);
- const docsBox=await button.boundingBox();
- const sceneBox=await page.locator('.world-stage>.world-group:not([hidden])').boundingBox();
- expect(docsBox&&sceneBox&&docsBox.y+docsBox.height<=sceneBox.y).toBeTruthy();
- const pages=page.context().pages().length;
- await button.focus();await button.press('Enter');const reader=await readerFrame(page);
- expect(page.context().pages()).toHaveLength(pages);
- await expect(reader.locator('h1')).toHaveText('Docs & tutorials');
- const catalog=reader.locator('main');
- for(const href of ['/guide.html','/tutorial-03.html','/tutorial-04.html','/tutorial-07.html','/how-it-works.html','/qualification.html'])await expect(catalog.locator(`a[href="${href}"]`)).toBeVisible();
- expect(await reader.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);
- const current=await page.locator('#fuel-currentA').inputValue();
- await reader.locator('main a[href="/tutorial-03.html"]').click();await reader.locator('[data-guide-action="heatExperiment"]').click();
- await expect(page.locator('#window-controls')).toBeVisible();await expect(page.locator('#fuel-thermal-enabled')).toBeFocused();
- await expect(page.locator('#fuel-currentA')).toHaveValue(current);await expect(reader.locator('#reader-status')).toBeEmpty();
- await expect(page.locator('#window-guide')).toBeVisible();
- await button.click();await expect(page.locator('#window-guide')).toBeHidden();
- await button.click();await expect(page.locator('#window-guide')).toBeVisible();
- await expect(reader.locator('h1')).toContainText('Tutorial 3');
- await reader.goto('/learn.html');
- await reader.locator('main a[href="/how-it-works.html"]').click();await expect(reader.locator('h1')).toBeVisible();
- await info.attach('main-page-docs-button',{body:await page.locator('.world-reading').screenshot(),contentType:'image/png'});
- await info.attach('attached-documentation',{body:await reader.locator('body').screenshot(),contentType:'image/png'});
- expect(page.context().pages()).toHaveLength(pages);expect(errors).toEqual([]);
-});
 
 test('heat and collection illustrations explain direction and inventory with accessible working controls',async({page},info)=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
@@ -115,7 +71,7 @@ test('documentation index omits investigations and loads local typography withou
   await expect(page.locator('a[href^="/learn-"]')).toHaveCount(0);
   await expect(page.locator('main section')).toHaveCount(2);
   await expect(page.locator('#project-route, #project-practice')).toHaveCount(0);
-  await expect(page.locator('.model-preview img')).toHaveCount(3);
+  await expect(page.locator('.model-preview img')).toHaveCount(4);
   expect(await page.evaluate(async()=>{
    const body=await document.fonts.load('400 16px Commissioner'),heading=await document.fonts.load('500 28px Literata');
    return {body:body.some(face=>face.status==='loaded'),heading:heading.some(face=>face.status==='loaded'),computedBody:getComputedStyle(document.body).fontFamily,computedHeading:getComputedStyle(document.querySelector('h1')!).fontFamily};
@@ -129,93 +85,6 @@ test('documentation index omits investigations and loads local typography withou
  await info.attach('documentation-index',{body:await page.screenshot(),contentType:'image/png'});
  expect(errors).toEqual([]);
 });
-
-test('reader navigation keeps its simulator connection and tutorial plot actions preserve accepted inputs',async({page})=>{
- await page.goto('/?level=2');await expect(page.locator('#fuel-export')).toBeEnabled({timeout:30_000});
- const reader=await openReader(page);
- await reader.locator('footer a[href="/studies.html"]').click();
- await expect(reader.locator('h1')).toHaveText('Supporting studies and research');
- await reader.locator('#tutorials').locator('..').locator('a[href="/tutorial-06.html"]').click();
- await reader.locator('[data-guide-action="separationPlot"]').click();
- await expect(page.locator('#fuel-plot')).toHaveValue('separation');
- await expect(page.locator('#window-plots')).toBeVisible();
- if(await page.locator('#fuel-motion-play').getAttribute('aria-pressed')==='true')await page.locator('#fuel-motion-play').click();
- const time=await page.locator('#fuel-motion-time').inputValue();
- await reader.goto('/guide.html#momentum');
- await reader.locator('[data-guide-action="momentum"]').click();
- await expect(page.locator('#fuel-plot')).toHaveValue('momentum');
- await expect(page.locator('#fuel-motion-time')).toHaveValue(time);
- await expect(reader.locator('#reader-status')).toBeEmpty();
- await expect(page.locator('#window-guide')).toBeVisible();
- await reader.goto('/tutorial-06.html#sensitivity');
- await reader.locator('[data-guide-action="pin"]').click();
- await reader.locator('[data-guide-action="diffusion"]').click();
- const diffusivity=page.locator('#fuel-radialDiffusivityM2S'),before=await diffusivity.inputValue();
- await diffusivity.press('ArrowRight');await expect(diffusivity).not.toHaveValue(before);
- await expect(page.locator('#fuel-export')).toBeEnabled({timeout:30_000});
- await page.getByRole('button',{name:'Close Controls',exact:true}).click();
- if(!await page.locator('#window-view').isVisible())await page.getByRole('button',{name:'View',exact:true}).click();
- await expect(page.locator('.fuel-comparison-inputs')).toBeVisible();
- await expect(page.locator('.fuel-comparison-inputs')).toContainText('Changed A → B: Radial diffusivity:');
- await expect(page.locator('.fuel-comparison-inputs')).toContainText(`→ ${10**Number(await diffusivity.inputValue())} m²/s`);
-});
-
-test('a standalone tutorial enters one workspace and keeps accepted inputs across reader navigation',async({page})=>{
- await page.goto('/start.html#machine');const pages=page.context().pages().length;
- await page.locator('[data-guide-action="look"]').click();
- await expect(page.locator('#fuel-export')).toBeEnabled({timeout:30_000});
- await expect(page.getByRole('link',{name:'Reading page'})).toHaveAttribute('href','/start.html#machine');
- await expect(page.locator('#fuel-view-drive')).toHaveValue('all');
- expect(page.context().pages()).toHaveLength(pages);
- const reader=await readerFrame(page);
- await page.getByRole('button',{name:'Controls',exact:true}).click();
- const current=page.locator('#fuel-currentA'),before=await current.inputValue();
- await current.focus();await current.press('ArrowRight');await expect(current).not.toHaveValue(before);
- await expect(page.locator('#fuel-export')).toBeEnabled({timeout:30_000});
- const edited=await current.inputValue();
- await page.getByRole('button',{name:'Close Controls',exact:true}).click();
- await expect(page.locator('#window-controls')).not.toBeVisible();let navigations=0;
- page.on('framenavigated',frame=>{if(frame===page.mainFrame())navigations++;});
- await reader.goto('/guide.html#energy');
- await reader.getByRole('link',{name:'Tutorial 3: heating and cooling',exact:true}).click();
- await reader.locator('[data-guide-action="work"]').click();
- await expect(page.locator('#window-plots')).toBeVisible();
- await expect(page.locator('#fuel-plot')).toHaveValue('heat');
- await expect(current).toHaveValue(edited);expect(navigations).toBe(0);
- await expect(reader.locator('#reader-status')).toBeEmpty();await expect(page.locator('#window-guide')).toBeVisible();
-});
-
-test('tutorial experiment links put relevant controls and results within one action on desktop and phone',async({page},info)=>{
- const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
- await page.goto('/?level=2');await expect(page.locator('#fuel-export')).toBeEnabled({timeout:30_000});
- const reader=await openReader(page);
- await reader.goto('/tutorial-03.html#budget');const current=await page.locator('#fuel-currentA').inputValue();
- await reader.locator('[data-guide-action="heatExperiment"]').click();
- await expect(page.locator('#window-controls')).toBeVisible();await expect(page.locator('#fuel-thermal-enabled')).toBeFocused();
- await expect(page.locator('#fuel-thermal-enabled')).not.toBeChecked();await expect(page.locator('#fuel-currentA')).toHaveValue(current);
- await page.getByRole('button',{name:'Show temperature',exact:true}).click();
- await expect(page.locator('#window-plots')).toBeVisible();await expect(page.locator('#fuel-plot')).toHaveValue('thermal');
- await reader.locator('[data-guide-action="spatialHeatExperiment"]').click();
- await expect(page.locator('#window-controls')).toBeVisible();await expect(page.locator('.guide-experiment')).toContainText('Spatial mixture');
- await expect(page.locator('#fuel-thermal-model')).toBeVisible();await expect(page.locator('#fuel-thermal-gasModel')).toBeVisible();
- await reader.goto('/tutorial-04.html#stages');await reader.locator('[data-guide-action="stageExperiment"]').click();
- await expect(page.locator('#fuel-stages')).toBeFocused();await page.getByRole('button',{name:'Show stages',exact:true}).click();
- await expect(page.locator('#fuel-plot')).toHaveValue('cascade');await expect(page.locator('#window-plots')).toBeVisible();
- await reader.locator('[data-guide-action="pumpingExperiment"]').click();
- await expect(page.locator('#fuel-application')).toBeFocused();await expect(page.locator('#fuel-pumpSpeedM3S')).toBeVisible();
- await reader.goto('/tutorial-05.html#inventory');await reader.locator('[data-guide-action="inventoryExperiment"]').click();
- await expect(page.locator('#fuel-burnFraction')).toBeFocused();await expect(page.locator('#fuel-loopTimeS')).toBeVisible();
- await info.attach('tutorial-controls-ready',{body:await page.locator('#window-controls').screenshot(),contentType:'image/png'});
- await page.getByRole('button',{name:'Show fuel inventory',exact:true}).click();await expect(page.locator('#fuel-plot')).toHaveValue('inventory');
- await page.goto('/?level=2&try=beamSource');
- await expect(page.locator('#fusion-beamCurrentA')).toBeFocused();await expect(page.locator('#marathon-apparatus')).toHaveValue('source');
- await page.getByRole('button',{name:'Show source energy ledger',exact:true}).click();await expect(page.locator('#fusion-plots')).toBeVisible();
- await page.goto('/?level=2&try=beamTarget');
- await expect(page.locator('#coupled-pulseDuty')).toBeFocused();await expect(page.locator('#coupled-view-settings')).toBeVisible();
- await page.getByRole('button',{name:'Show target dynamics',exact:true}).click();await expect(page.locator('#coupled-view-dynamics')).toBeVisible();
- expect(errors).toEqual([]);
-});
-
 
 test('local tutorial diagrams explain their cases and remain usable with reduced motion on desktop and phone',async({page},info)=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));

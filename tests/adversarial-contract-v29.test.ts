@@ -12,7 +12,7 @@ import {E_CHARGE} from '../src/physics.js';
 // Production HTML + producers in a synthetic DOM. No page/network requests,
 // browser rendering, worker or GPU are exercised by these source-level tests.
 function dom(t:{after:(fn:()=>void)=>void}){
- const page=new JSDOM(readFileSync('index.html','utf8'));
+ const page=new JSDOM(readFileSync('archive/retired-web-assets/legacy-index.html','utf8'));
  const prior=Object.getOwnPropertyDescriptor(globalThis,'document');
  Object.defineProperty(globalThis,'document',{configurable:true,value:page.window.document});
  t.after(()=>{page.window.close();if(prior)Object.defineProperty(globalThis,'document',prior);else delete (globalThis as {document?:unknown}).document;});
