@@ -22,6 +22,7 @@ test('reference loads on demand, exposes every condition and plots actual stored
  select.value=select.options[7].value;select.dispatchEvent(new window.Event('change'));
  assert.match(view.element.textContent,/Experimental accuracy is not established/);assert.match(view.element.textContent,/not local gas speeds/);
  assert.match(view.element.textContent,/Lithium sliders do not change/);assert.match(view.element.textContent,/ideal ring contacts/);
+ assert.match(view.element.textContent,/original archive is not distributed with this site/);
  assert.equal(doc.querySelector('code')!.textContent,'scientific/nonrigid-v98/evidence.tar.gz');
  await view.load();assert.equal(calls,1);view.dispose();assert.equal(doc.querySelector('.argon-reference'),null);
 });

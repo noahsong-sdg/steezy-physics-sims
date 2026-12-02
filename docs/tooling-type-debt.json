@@ -352,9 +352,6 @@
     "tests/trajectory-graphics-v28.test.ts": {
       "TS7006": 7
     },
-    "tests/transport-kernel-v33.test.ts": {
-      "TS2345": 4
-    },
     "tests/tutorial-insights.test.ts": {
       "TS2740": 1
     },

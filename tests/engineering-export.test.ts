@@ -5,11 +5,12 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
+import {DEFAULT_FUSION_BEAM} from '../src/fusion-reactor.js';
+import {DEFAULT_COUPLED_TARGET} from '../src/coupled-target.js';
 
 test('engineering export preserves defaults and admits explicit independent resolution',t=>{
  const dir=mkdtempSync(join(tmpdir(),'engineering-export-'));t.after(()=>rmSync(dir,{recursive:true,force:true}));
- const frozen=JSON.parse(readFileSync('scientific/reactor-engineering/default-source.json','utf8'));
- frozen.beam.exposureS=.01;frozen.target.cooldownS=0;
+ const frozen={beam:{...DEFAULT_FUSION_BEAM,stoppingModel:'geant4-bragg',targetColumnM2:1e21,materialColumnM2:1e21,exposureS:.01},target:{...DEFAULT_COUPLED_TARGET,cooldownS:0}};
  const input=join(dir,'input.json'),resolution=join(dir,'resolution.json');writeFileSync(input,JSON.stringify(frozen));
  function run(name:string,args:string[],success=true){
   const output=join(dir,name+'.json');

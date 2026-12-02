@@ -97,7 +97,6 @@
     "tests/surface-state.test.ts",
     "tests/surface-viewer-v39.test.ts",
     "tests/trajectory-graphics-v28.test.ts",
-    "tests/transport-kernel-v33.test.ts",
     "tests/tutorial-insights.test.ts",
     "tests/ui-contract.test.ts",
     "tests/understanding-page.test.ts",

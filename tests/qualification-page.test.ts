@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync,existsSync} from 'node:fs';
 import test from 'node:test';
 import {JSDOM} from 'jsdom';
 import {setupGuideReader} from '../src/guide-reader.js';
@@ -22,7 +22,12 @@ test('published report is readable HTML with working evidence links and a local 
  assert.match(text,/Finite-current footprint continuation/);
  assert.match(text,/not independent experimental voltage/);
  assert.match(text,/came from earlier electrical observations/);
- assert.ok([...doc.querySelectorAll('main a')].some(a=>a.getAttribute('href')?.endsWith('/scientific/finite-contact-reference/results/RUN.md')));
+ assert.match(text,/not supplied by the current release/);
+ assert.match(text,/not checks rerun by this release/);
+ assert.equal(doc.querySelector('main a')?.getAttribute('href'),`https://github.com/noahsong-sdg/mass-spinner/blob/${revision}/docs/PUBLIC-DATA-QUALIFICATION.md`);
+ assert.equal(existsSync('web-assets/qualification-comparison.png'),true);
+ assert.equal(doc.querySelector('main a[href*="scientific/"]'),null);
+ assert.equal(doc.querySelector('main a[href*="docs/reviews/"]'),null);
  assert.match(text,/current-spreading and voltage study/);
  assert.match(text,/21.10\/17.47\/13.46 V/);
  assert.match(text,/floating-wall\s+current redistribution/);

@@ -16,7 +16,7 @@ function page(t:any){
 }
 
 test('research UI displays every saved tensor without turning the replay into a live solver',async t=>{
- const p=page(t),data=JSON.parse(readFileSync('web-assets/research-recordings.json','utf8'));
+ const p=page(t),data=JSON.parse(readFileSync('archive/retired-web-assets/research-recordings.json','utf8'));
  let calls=0;
  const viewer=await setupResearchViewer(async()=>{calls++;return {ok:true,json:async()=>data};});
  assert.ok(viewer);
@@ -38,7 +38,7 @@ test('research UI displays every saved tensor without turning the replay into a 
 });
 
 test('frozen convergence display identifies its source and does not claim a live-slider matrix',t=>{
- const p=page(t),evidence=JSON.parse(readFileSync('web-assets/convergence/display.json','utf8'));
+ const p=page(t),evidence=JSON.parse(readFileSync('archive/retired-web-assets/convergence/display.json','utf8'));
  renderConvergenceEvidence(evidence);
  const status=p.window.document.getElementById('convergence-status')!.textContent!;
  assert.match(status,/These are recorded results. Slider changes do not repeat this study/);

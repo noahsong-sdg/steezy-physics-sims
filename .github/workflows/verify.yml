@@ -32,9 +32,6 @@ jobs:
             cat /tmp/typecheck-*.log
             test "$status" -eq 0
             npm run lint
-            python3 -m unittest discover -s scientific/electron-applicability -p test_screen.py -v
-            python3 -m unittest discover -s tests -p test_argon_reference_export.py -v
-            python3 -m unittest discover -s tests -p test_dev_snapshot.py -v
             python3 -m unittest discover -s tests -p test_deploy_credentials.py -v
             # This numerical screen produces the receipt included in the candidate.
             node --import tsx --test tests/fuel-equilibrium.test.ts

@@ -9,8 +9,8 @@ test('the primary machine selector preserves direct study state without accumula
  assert.equal(select.getAttribute('aria-label'),'Select a machine');assert.equal(select.value,'antares');
  assert.deepEqual([...select.options].filter(option=>!option.hidden).map(option=>option.value),['centrifuge','source','smes','antares']);
  select.value='source';select.dispatchEvent(new dom.window.Event('change'));assert.deepEqual(chosen,['source']);
- navigation.select('laurelin');assert.equal(select.value,'laurelin');
- navigation.select('centrifuge');assert.equal(select.value,'centrifuge');assert.equal(select.querySelector<HTMLOptionElement>('option[value=laurelin]')!.hidden,true);assert.deepEqual(chosen,['source']);
+ navigation.select('laurelin');assert.equal(select.value,'');
+ navigation.select('centrifuge');assert.equal(select.value,'centrifuge');assert.equal(select.querySelector('option[value=laurelin]'),null);assert.deepEqual(chosen,['source']);
  for(const machine of STUDY_MACHINES)assert.equal(new URL(machine.href,'https://example.org').origin,'https://example.org');
  dom.window.close();
 });
