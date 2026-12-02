@@ -101,7 +101,7 @@ test('browser runners reuse the exact same-run tools image with locked offline d
  assert.match(tools,/docker build -t mass-spinner-browser -f ci\/Dockerfile.browser/);
  assert.match(tools,/docker save mass-spinner-browser \| zstd -T4 -1/);
  assert.match(tools,/name: browser-tools/);assert.match(tools,/compression-level: 0/);
- assert.match(jobs.browser,/name: browser-tools/);assert.match(jobs.browser,/zstd -dc browser-tools\/image.tar.zst \| docker load/);
+ assert.match(jobs.browser,/pattern: '\{candidate-site,browser-tools\}'/);assert.match(jobs.browser,/zstd -dc ci-inputs\/browser-tools\/image.tar.zst \| docker load/);
  assert.doesNotMatch(jobs.browser,/docker build|npm ci|npm install|run-id:/);
  assert.match(jobs.browser,/ln -s \/opt\/browser-deps\/node_modules node_modules/);
  const image=readFileSync('ci/Dockerfile.browser','utf8');
@@ -109,4 +109,17 @@ test('browser runners reuse the exact same-run tools image with locked offline d
  assert.match(image,/playwright install --with-deps --only-shell chromium/);
  assert.match(image,/COPY package.json package-lock.json \.\//);
  assert.match(image,/RUN npm ci --ignore-scripts --no-audit --no-fund/);
+});
+
+
+test('candidate checkout retains all reviewed web build and scientific fixture inputs',()=>{
+ const patterns=/          sparse-checkout: \|\n((?:            [^\n]+\n)+)/.exec(jobs.verify)?.[1].trim().split(/\n\s*/);
+ assert.ok(patterns);assert.ok(patterns.includes('/*'));assert.ok(patterns.includes('!/*/'));
+ assert.match(jobs.verify,/sparse-checkout-cone-mode: false/);
+ const snapshot=readFileSync('scripts/dev-snapshot.py','utf8');
+ for(const name of ['DIRECTORIES','SCIENCE']){
+  const tuple=new RegExp(`${name} = \\(([\\s\\S]*?)\\)`).exec(snapshot)![1];
+  for(const [,path] of tuple.matchAll(/'([^']+)'/g))assert.ok(patterns.includes('/'+path),`Missing reviewed input ${path}`);
+ }
+ assert.match(jobs.browser,/mv ci-inputs\/candidate-site release/);
 });

@@ -13,6 +13,39 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /src/
+            /scripts/
+            /tests/
+            /e2e/
+            /schemas/
+            /web-assets/
+            /assets/
+            /blender/
+            /ci/
+            /.github/
+            /docs/
+            /security/
+            /scientific/electron-applicability/
+            /scientific/equilibrium-composition/oracle.py
+            /scientific/experimental-v64/metrics.ts
+            /scientific/experimental-v64/data/markers-corrected.json
+            /scientific/field-v70/scaling.ts
+            /scientific/hotwall-boundary-v60/metrics.ts
+            /scientific/loading-independent-v24/reference-v24.json
+            /scientific/neutron-v38/results/decay-oracle.json
+            /scientific/marathon-v35/neutron-independent/independent-first.json
+            /scientific/formulary/plasmapy-reference.json
+            /scientific/transport-v33/performance/original-coulomb.ts
+            /scientific/transport-v33/performance/original-ring.ts
+            /scientific/nonrigid-v98/evidence.tar.gz
+            /scientific/public-data-campaign/results/comparison.png
+            /scientific/general3d-evolution-v17/main-results/
+            /scientific/general3d-review-v17/results/
+            /scientific/evolution-review-v16/reviewed-results/
       - name: Prepare isolated tools and locked dependencies
         run: |
           docker build -t mass-spinner-check -f ci/Dockerfile .
@@ -119,16 +152,13 @@ jobs:
             src
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
-          name: candidate-site
-          path: release/
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
-        with:
-          name: browser-tools
-          path: browser-tools/
+          pattern: '{candidate-site,browser-tools}'
+          path: ci-inputs/
       - name: Load the shared locked browser tools
         run: |
           set -o pipefail
-          zstd -dc browser-tools/image.tar.zst | docker load
+          zstd -dc ci-inputs/browser-tools/image.tar.zst | docker load
+          mv ci-inputs/candidate-site release
           docker image inspect mass-spinner-browser --format '{{.Id}}'
       - name: Verify exact candidate browser partition ${{ matrix.shard }}
         run: |
