@@ -13,8 +13,10 @@ test('material snapshots retain record identity and engineering candidates updat
  await page.locator('#transport-lesson').scrollIntoViewIfNeeded();
  await page.locator('[data-material-record="l12final"]').click();
  await expect(page.locator('#transport-select')).toBeEnabled();
- await expect(page.locator('#material-process-reading')).toContainText('not the selected record');
- await expect(page.locator('#material-process-inspect')).toHaveText('View 480 ps reference atoms');
+ await expect(page.locator('#material-process-reading')).toContainText('No atom trajectory is shipped for this record');
+ await expect(page.locator('#material-process-inspect')).toHaveText('No trajectory for this record');
+ await expect(page.locator('#material-process-inspect')).toBeDisabled();
+ await expect(page.locator('#open-atoms')).toBeDisabled();
  for(const [index,target] of [[1,'transport-energy'],[2,'transport-profile'],[3,'transport-diagnostic'],[4,'transport-verdict']] as const){
   await page.locator(`[data-material-step="${index}"]`).click();
   await page.locator('#material-process-inspect').click();

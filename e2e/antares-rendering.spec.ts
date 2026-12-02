@@ -1,3 +1,4 @@
+import {selectTransportRecord} from './antares-record-ready.js';
 import {openAntaresComponent} from './antares-course.js';
 import {test,expect,type Page} from '@playwright/test';
 
@@ -90,13 +91,12 @@ test('Antares GPU drawing stops when idle and follows selection, camera, flow, s
  await page.locator('#antares-scene').focus();await page.keyboard.press('ArrowLeft');
  await expect.poll(()=>draws(page)).toBeGreaterThan(before);await expectIdle(page);
  before=await draws(page);
- await page.locator('#reactor-sequence>summary').click();
  await page.locator('#flow-play').click();
  await expect.poll(async()=>Number(await page.locator('#flow-position').inputValue())).toBeGreaterThan(.02);
  await expect.poll(()=>draws(page)).toBeGreaterThan(before);
  await expectPlaybackDraw(page,'#flow-play','#flow-position');
  await page.locator('#flow-play').click();await expectIdle(page);
- await page.goto('/antares-materials.html');await expect(page.locator('#open-atoms')).toBeEnabled();await page.locator('#open-atoms').click();await expectIdle(page);
+ await page.goto('/antares-materials.html');await selectTransportRecord(page,'l12extended','antares-sic-transport-l12-480ps.json');await expect(page.locator('#open-atoms')).toBeEnabled();await page.locator('#open-atoms').click();await expectIdle(page);
  await page.locator('#atomic-position').fill('0');await page.locator('#atomic-position').dispatchEvent('input');
  before=await draws(page);await page.locator('#atomic-play').click();
  await expect.poll(async()=>Number(await page.locator('#atomic-position').inputValue())).toBeGreaterThan(1);
@@ -107,7 +107,7 @@ test('Antares GPU drawing stops when idle and follows selection, camera, flow, s
  await page.addInitScript(()=>{(window as unknown as {antaresCaptureFrame:boolean}).antaresCaptureFrame=true;});
  await page.reload();
  await expect(page.locator('#graphics-status')).toHaveText('Drag to orbit · select a component');
- await expect(page.locator('#open-atoms')).toBeEnabled();await expectIdle(page);
+ await expect(page.locator('#transport-select')).toBeEnabled();await expect(page.locator('#open-atoms')).toBeDisabled();await expectIdle(page);
  const canvas=page.locator('#antares-scene'),imageBefore=await canvas.screenshot(),frameBefore=await framebuffer(page);before=await draws(page);
  await canvas.evaluate(async element=>{
   const gl=(element as HTMLCanvasElement).getContext('webgl2')!;

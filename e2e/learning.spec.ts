@@ -84,14 +84,15 @@ test('documentation index omits investigations and loads local typography withou
   await expect(page.locator('a[href^="/learn-"]')).toHaveCount(0);
   await expect(page.locator('main section')).toHaveCount(2);
   await expect(page.locator('#project-route, #project-practice')).toHaveCount(0);
-  await expect(page.locator('.model-preview img')).toHaveCount(4);
+  const tasks=page.getByRole('region',{name:'Choose a task',exact:true});
+  await expect(tasks).toBeVisible();
   expect(await page.evaluate(async()=>{
    const body=await document.fonts.load('400 16px Commissioner'),heading=await document.fonts.load('500 28px Literata');
    return {body:body.some(face=>face.status==='loaded'),heading:heading.some(face=>face.status==='loaded'),computedBody:getComputedStyle(document.body).fontFamily,computedHeading:getComputedStyle(document.querySelector('h1')!).fontFamily};
   })).toMatchObject({body:true,heading:true,computedBody:'Commissioner, sans-serif',computedHeading:'Literata, serif'});
   await expect(page.locator('#learning-mode,[data-learning-controls]')).toHaveCount(0);
-  await page.locator('.model-preview').last().scrollIntoViewIfNeeded();
-  await expect(page.locator('.model-preview').last()).toBeInViewport();
+  await tasks.scrollIntoViewIfNeeded();
+  await expect(tasks).toBeInViewport();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);
   expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);
  }

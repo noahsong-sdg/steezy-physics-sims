@@ -10,11 +10,12 @@ test('reactor recalculation preserves a user-framed hardware view',async({page},
  await page.getByRole('tab',{name:'Plots',exact:true}).click();
  await expect(page.locator('.coupled-target')).toHaveAttribute('data-status','accepted',{timeout:30_000});
  await page.getByRole('tab',{name:'View',exact:true}).click();
- const surfaces=reactor.locator('.apparatus-state');
+ const view=page.getByRole('tabpanel',{name:'View',exact:true});
+ const surfaces=view.locator('.apparatus-state');
  await surfaces.locator(':scope > summary').click();
  await surfaces.getByLabel('3D result layer',{exact:true}).selectOption('hardware');
  await surfaces.locator(':scope > summary').click();
- const processes=reactor.locator('.reactor-processes');
+ const processes=view.locator('.reactor-processes');
  await processes.locator(':scope > summary').click();
  for(const name of ['beam','neutrons','heat','reactions'])await processes.getByLabel(`Show ${name}`,{exact:true}).uncheck();
  await processes.locator(':scope > summary').click();

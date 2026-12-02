@@ -30,7 +30,7 @@ test('first-task links open active beam physics and start materials before engin
  await page.locator('#project-route tr').filter({hasText:'Materials to engineering'}).getByRole('link',{name:'Open the model'}).click();
  await expect(page).toHaveURL(/#material-investigation$/);
  await expect(page.locator('#material-investigation')).toBeVisible();
- await expect(page.getByRole('button',{name:'Examine 30 ps',exact:true})).toBeVisible();
+ await expect(page.getByRole('button',{name:'Examine 480 ps',exact:true})).toBeVisible();
  await expect(page.locator('#material-engineering-boundary')).toContainText('does not use the selected MD estimate');
  await page.getByRole('link',{name:'Continue to the engineering choice',exact:true}).click();
  await expect(page).toHaveURL(/#thermal-tradeoff$/);
