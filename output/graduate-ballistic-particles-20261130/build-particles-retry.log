@@ -1,6 +1,0 @@
-
-> build:particles
-> tsx scripts/build-rust-particles.ts
-
-   Compiling mass-particles v0.1.0 (/Users/noahs/Developer/mass-spinner/scientific/rust-particles)
-    Finished `release` profile [optimized] target(s) in 1.08s

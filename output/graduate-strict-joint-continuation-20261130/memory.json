@@ -1,7 +1,0 @@
-{
-  "running": false,
-  "maximumSampledAggregateRSSKiB": 1204544,
-  "samples": 1613,
-  "intervalS": 1,
-  "scope": "Parent and direct children; sampled RSS is not a strict peak bound."
-}
