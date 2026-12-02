@@ -30,6 +30,7 @@ jobs:
             /docs/
             /security/
             /scientific/electron-applicability/
+            /scientific/expert-v88/electrons/
             /scientific/equilibrium-composition/oracle.py
             /scientific/experimental-v64/metrics.ts
             /scientific/experimental-v64/data/markers-corrected.json
