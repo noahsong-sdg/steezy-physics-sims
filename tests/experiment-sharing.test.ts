@@ -21,7 +21,7 @@ async function accepted(f:any,previous:any){
  assert.fail('No newly accepted centrifuge run.');
 }
 function fixture(t:any){
- const dom=new JSDOM(readFileSync(new URL('../index.html',import.meta.url),'utf8'),{url:'https://example.org/?level=2'}),doc=dom.window.document;
+ const dom=new JSDOM(readFileSync(new URL('../archive/retired-web-assets/legacy-index.html',import.meta.url),'utf8'),{url:'https://example.org/?level=2'}),doc=dom.window.document;
  Object.defineProperty(dom.window,'matchMedia',{value:()=>({matches:true,addEventListener(){},removeEventListener(){}})});
  let copied='',animation:any;
  const globals={document:doc,location:dom.window.location,history:dom.window.history,navigator:{clipboard:{async writeText(value:string){copied=value;}}}};
@@ -65,7 +65,7 @@ test('real power intervention survives Copy link and production restoration at c
  assert.equal(restored.operation.initialCurrentA,.03);assert.deepEqual(restored.operation.events,original.operation.events);
  // Links rerun canonical inputs from rest; they do not serialize the original
  // continuation's retained numerical knots. Compare the same fresh-solve path.
- const expected=simulateFuelOperation(simulateFuelCentrifuge(f.fuel.latest.result.config,original.operation.events),{schemaVersion:1,events:original.operation.events});
+ const expected=simulateFuelOperation(simulateFuelCentrifuge(f.fuel.latest.result.config,original.operation.events),{schemaVersion:1,events:original.operation.events,thermal:original.operation.thermal});
  const worst={speedMS:0,speedAllowanceRatio:0,phaseRad:0,phaseAllowanceRatio:0,fraction:0,fractionAllowanceRatio:0,speciesL1:0};
  for(const timeS of [0,1e-5,1e-4,.01,.5,1,1.00001,1.5,2]){
   const a=sampleFuelTransport(expected,timeS),b=sampleFuelTransport(restored,timeS);

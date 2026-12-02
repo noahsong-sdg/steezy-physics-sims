@@ -7,7 +7,7 @@ import {DEFAULT_DOUBLEWELL,simulateDoublewell,validateDoublewell} from '../src/d
 import {executeSeed,validateConvergencePlan,type ConvergencePlan} from '../src/convergence.js';
 
 test('actual controls expose cumulative scattering and independent axial cells without losing baseline settings',t=>{
- const page=new JSDOM(readFileSync('index.html','utf8')),prior=Object.getOwnPropertyDescriptor(globalThis,'document');
+ const page=new JSDOM(readFileSync('archive/retired-web-assets/legacy-index.html','utf8')),prior=Object.getOwnPropertyDescriptor(globalThis,'document');
  Object.defineProperty(globalThis,'document',{configurable:true,value:page.window.document});
  t.after(()=>{page.window.close();if(prior)Object.defineProperty(globalThis,'document',prior);else Reflect.deleteProperty(globalThis,'document');});
  let edits=0;setupDoublewellControls(()=>edits++);

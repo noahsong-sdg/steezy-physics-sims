@@ -23,7 +23,6 @@ test('isomer and beta lesson connects derivations, evidence, and unresolved phys
   assert.ok(answer);assert.equal(answer.open,false);
   for(const phrase of phrases)assert.ok(answer.textContent?.includes(phrase),phrase);
  }
- assert.ok(doc.querySelector('a[href*="graduate-isomer-electron-20261201"]'));
  assert.equal(doc.querySelectorAll('.katex-error').length,0);
  assert.match(source,/earlier listed-channel bound of 8.81e-10 does not cover/);
 });
@@ -47,7 +46,6 @@ test('scattering extension links state identity, source uncertainty, and unresol
   assert.ok(answer);assert.equal(answer.open,false);
   for(const phrase of phrases)assert.ok(answer.textContent?.includes(phrase),phrase);
  }
- assert.ok(doc.querySelector('a[href*="graduate-activation-scattering-20261201"]'));
  assert.ok(doc.querySelector('a[href*="zenodo.7810951"]'));
  assert.equal(doc.querySelectorAll('.katex-error').length,0);
 });

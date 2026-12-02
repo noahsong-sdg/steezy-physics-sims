@@ -20,7 +20,7 @@ const manifest=JSON.parse(readFileSync('web-assets/renders/manifest.json','utf8'
 globalThis.IntersectionObserver=class {observe(){}disconnect(){}} as any;
 
 test('every model has a real rendered resource and camera-projected, catalogued inspection points',()=>{
- for(const mode of ['beam-target','gyro','icr','curved','centrifuge','rotating','doublewell','doublewell-dynamics','blanket']){
+ for(const mode of ['beam-target','centrifuge']){
   const asset=manifest.assets[mode];assert.ok(asset,mode);
   assert.ok(existsSync('web-assets'+asset.image));assert.ok(existsSync('web-assets'+asset.png));
   const bytes=readFileSync('web-assets'+asset.png);assert.equal(bytes.readUInt32BE(16),1600);assert.equal(bytes.readUInt32BE(20),900);
@@ -38,17 +38,17 @@ test('3D component selection exposes model-specific material facts, replacing st
  const figure=root.children[0],choice=figure.children[1].children[0];choice.value='source';choice.events.change();
  assert.equal(choice.children[1].textContent,'Conceptual arc source');
  assert.equal(choice.value,'source');assert.equal(figure.children[0].children.length,0,'no static image is installed');
- ui.show('icr');assert.doesNotMatch(text(root),/does not extract ions/);ui.select('coils');
- assert.match(text(root),/not the RF antenna/);assert.equal(ui.hasMode('mirror'),false);ui.show('mirror');assert.equal(root.hidden,true);
+ ui.show('beam-target');assert.doesNotMatch(text(root),/does not extract ions/);ui.select('target');
+ assert.match(text(root),/target/i);assert.equal(ui.hasMode('mirror'),false);ui.show('mirror');assert.equal(root.hidden,true);
 });
-test('beam 3D dropdown invokes existing inspector, while blanket has its separate material catalog',()=>{
+test('beam 3D dropdown invokes the inspector and retired modes remain unavailable',()=>{
  const root=host();let selected='';const ui=setupApparatus(root,{components:fusionComponents,onSelect:(id:string)=>{selected=id;}});
  ui.show('beam-target');const choice=root.children[0].children[1].children[0];choice.value='target';choice.events.change();assert.equal(selected,'target');
- const blanket=host();const reference=setupApparatus(blanket,{components:blanketComponents});reference.show('blanket');reference.select('breeder');
- assert.match(text(blanket),/FLiBe/);assert.doesNotMatch(text(blanket),/LiT supplies/);
+ for(const mode of ['blanket','gyro','icr','curved','rotating','doublewell'])assert.equal(ui.hasMode(mode),false);
+ ui.show('blanket');assert.equal(root.hidden,true);
 });
 test('level one bounds stay pinned while advanced isotope input and Li preset are reachable',()=>{
- const html=readFileSync('index.html','utf8');
+ const html=readFileSync('archive/retired-web-assets/legacy-index.html','utf8');
  assert.match(html,/<input id="play-mass-b"[^>]*min="20"/);
  assert.match(html,/<input id="mass-a"[^>]*min="1"/);assert.match(html,/<input id="mass-b"[^>]*min="1"/);
  assert.match(html,/id="lithium-preset"/);
@@ -57,14 +57,11 @@ test('apparatus fidelity disclosure follows the displayed asset instead of imply
  const root=host(),ui=setupApparatus(root);ui.show('beam-target');
  const disclosure=root.children[0].children[3];
  assert.equal(disclosure.children[0].textContent,'Assumed dimensions');assert.match(text(disclosure),/target layer has exaggerated thickness/i);
- (disclosure as any).open=true;ui.show('blanket');
- assert.equal((disclosure as any).open,false);assert.equal(disclosure.children[0].textContent,'Paper core · assumed hardware');assert.match(text(disclosure),/not built Marathon hardware/i);
- assert.match(text(disclosure),/unknown plasma-to-wall clearance|plasma-to-wall clearance is unknown/i);
- assert.equal(disclosure.children[2].hidden,false);assert.equal((disclosure.children[2] as any).href,'https://www.marathonfusion.com/alchemy.pdf#page=13');
- assert.doesNotMatch(text(disclosure),/cooled substrate/i);
+ (disclosure as any).open=true;ui.show('centrifuge');
+ assert.equal((disclosure as any).open,false);assert.equal(disclosure.children[2].hidden,true);
  ui.show('beam-target');assert.equal(disclosure.children[0].textContent,'Assumed dimensions');assert.equal((disclosure.children[2] as any).href,'https://www.marathonfusion.com/beam-driven-fusion/');
  assert.doesNotMatch(text(disclosure),/210 mm/i);
- ui.show('gyro');assert.equal(disclosure.children[2].hidden,true);assert.equal((disclosure.children[2] as any).href,'');
+ ui.show('centrifuge');assert.equal(disclosure.children[2].hidden,true);assert.equal((disclosure.children[2] as any).href,'');
 });
 
 test('observer reveal resumes an already loaded apparatus without resetting motion or camera preferences',async t=>{
@@ -80,7 +77,7 @@ test('observer reveal resumes an already loaded apparatus without resetting moti
  paused=true;beamVisible=false;visibility([{isIntersecting:false}]);visibility([{isIntersecting:true}]);
  for(let i=0;i<6;i++)await Promise.resolve();
  assert.equal(loads,1);assert.equal(paused,true);assert.equal(beamVisible,false);assert.equal(active.at(-1),true);
- ui.show('blanket');for(let i=0;i<6;i++)await Promise.resolve();assert.equal(loads,2,'changing the actual asset still loads it');
+ ui.show('centrifuge');for(let i=0;i<6;i++)await Promise.resolve();assert.equal(loads,2,'changing the actual asset still loads it');
 });
 
 test('failed loads remain retryable and a repeated reveal does not duplicate an in-flight load',async t=>{

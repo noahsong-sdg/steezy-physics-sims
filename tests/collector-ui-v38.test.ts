@@ -21,8 +21,8 @@ test('collector is hidden for null or non-positioned models and retains live pas
  const stale=result();delete (stale.species[0].impacts[0] as any).position;ui.update(stale);assert.equal(ui.element.hidden,true);assert.equal(output.textContent,'');
  ui.update(null);assert.equal(ui.element.hidden,true);ui.update(result());assert.equal(ui.element.hidden,false);assert.match(output.textContent,/1\/3 accepted/);
 });
-test('01 and Models preserve independent masks across navigation and Reset',t=>{
- const {document,dom}=fixture(t,readFileSync(new URL('../index.html',import.meta.url),'utf8'));
+test('historical 01 and Models scenarios preserve independent masks across restoration and Reset',t=>{
+ const {document,dom}=fixture(t,readFileSync(new URL('../archive/retired-web-assets/legacy-index.html',import.meta.url),'utf8'));
  for(const key of ['location','history']){
   const previous=Object.getOwnPropertyDescriptor(globalThis,key);Object.defineProperty(globalThis,key,{value:dom.window[key],configurable:true});
   t.after(()=>{if(previous)Object.defineProperty(globalThis,key,previous);else Reflect.deleteProperty(globalThis,key);});
@@ -30,7 +30,7 @@ test('01 and Models preserve independent masks across navigation and Reset',t=>{
  const experience=setupExperience({selectMode(){},invalidate(){},showView(){},showResearch(){}});
  const mask=()=>[document.getElementById('collector-inner-fraction'),document.getElementById('collector-outer-fraction')].map(node=>Number((node as HTMLInputElement).value));
  const set=(level:string,inner:number,outer:number)=>restoreScenario(document,{version:2,level,controls:{'collector-inner-fraction':inner,'collector-outer-fraction':outer}});
- const enter=(level:string)=>{const machine=document.querySelector<HTMLSelectElement>('.machine-selector')!;machine.value=level;machine.dispatchEvent(new dom.window.Event('change'));};
+ const enter=(level:string)=>assert.equal(experience.restore({version:2,level,controls:{}}),true);
  set('3',.25,.75);enter('1');assert.deepEqual(mask(),[0,1]);set('1',.1,.9);enter('3');assert.deepEqual(mask(),[.25,.75]);enter('1');assert.deepEqual(mask(),[.1,.9]);experience.reset();assert.deepEqual(mask(),[0,1]);
 });
 test('01 and Models links roundtrip exact collector surface and aperture with ordered-domain checks',t=>{

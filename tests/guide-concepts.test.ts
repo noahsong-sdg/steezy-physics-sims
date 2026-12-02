@@ -114,7 +114,6 @@ test('tutorial sections use a diagram, a comparison table or a direct explanatio
      assert.match(text,/Outlet heat need not equal deposited power during a transient/);
      assert.ok(nodes.some(node=>node.querySelector('[data-equation-plot="solid-cell"]')));
      assert.ok(nodes.some(node=>node.querySelector('[data-equation-plot="coolant-balance"]')));
-     assert.ok(nodes.some(node=>node.querySelector('a[href$="REACTOR-ENGINEERING.md#study-derive-the-solidcoolant-balance"]')));
      assert.ok(nodes.some(node=>node.matches('details')));
      continue;
     }
@@ -137,7 +136,7 @@ test('tutorial sections use a diagram, a comparison table or a direct explanatio
       assert.match(text,/Positive fusion power alone does not show a positive electrical balance/);
       assert.match(text,/not a measured lithium-tritide stopping curve/);
       assert.ok(nodes.some(node=>node.querySelector('a[href$="/src/fusion-reactor.ts"]')));
-      assert.ok(nodes.some(node=>node.querySelector('a[href$="/docs/COUPLED-TARGET-V35.md"]')));break;
+      break;
      case 'operating-study':
      case 'test-missing-states-and-charged-decay-heat':
      case 'check-product-data-and-scattered-beta-heat':

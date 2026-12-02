@@ -27,7 +27,7 @@ export function mountProjectPractice(host:HTMLElement){
  <label>Model <select name="model" required><option value="">Choose a model</option><option value="gyro">Specified-field gyro orbit</option><option value="centrifuge">Rotating equilibrium</option><option value="doublewell-dynamics">Collisional double-well pulse</option><option value="none">No available model supports the requested claim</option></select></label>
  <label>Supported output <select name="claim" required><option value="">Choose an output</option><option value="orbit">Conditional orbit radius</option><option value="profile">Conditional radial composition</option><option value="pulse">Finite-pulse transport and conservation</option><option value="missing">The requested performance remains unsupported</option></select></label>
  <button type="submit">Check the model choice</button><p data-model-feedback role="status"></p></form>
- <p><a href="/?level=3#method-guide" target="_top">Open the mechanism directory</a></p>
+ <p><a href="/how-it-works.html" target="_top">Compare the available models</a></p>
  <details><summary>Write a decision record for independent review</summary><p>A decision record states the chosen option, its reason, and the evidence still needed.</p><p>These notes are not graded. A completed form does not establish engineering competence.</p>
  <label>System or component <input data-decision="object"></label><label>Prediction and observed result <textarea data-decision="prediction"></textarea></label>
  <label>Chosen option and competing option <textarea data-decision="choice"></textarea></label><label>Active constraint and failure consequence <textarea data-decision="constraint"></textarea></label>

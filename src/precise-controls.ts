@@ -32,6 +32,7 @@ export function setupPreciseControls(root: ParentNode & Node,{describeRange=()=>
    const commit=()=>{
     if(range.disabled)return;
     const value=entry.valueAsNumber,{physicalMin,physicalMax}=bounds();
+    entry.min=String(physicalMin);entry.max=String(physicalMax);
     if(!Number.isFinite(value)||value<physicalMin||value>physicalMax||(scale==='log10'&&value<=0)||(integer&&!Number.isInteger(value))){
      error.textContent=`Enter ${integer?'an integer':'a number'} from ${physicalMin} to ${physicalMax}${unit?' '+unit:''}.`;entry.setAttribute('aria-invalid','true');entry.focus();return;
     }

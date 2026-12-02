@@ -75,6 +75,8 @@ export function mountSelectMenu(select:HTMLSelectElement){
   const native=Object.getOwnPropertyDescriptor(view.HTMLSelectElement.prototype,key)!;
   Object.defineProperty(select,key,{configurable:true,get(){return native.get!.call(select) as unknown;},set(next:unknown){native.set!.call(select,next);show();}});
  }
+ // Native label activation would open the hidden operating-system picker.
+ for(const associated of select.labels??[])associated.addEventListener('click',event=>{if(menu.contains(event.target as Node))return;event.preventDefault();button.focus();});
  select.addEventListener('change',show);select.addEventListener('focus',()=>button.focus());
  const changes=new view.MutationObserver(build);changes.observe(select,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['disabled','hidden']});
  // Keep focus on the button while the pointer uses the list.

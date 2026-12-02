@@ -24,9 +24,6 @@ test('the existing thermal tutorial explains boundary moments and separates heat
  assert.ok(Math.abs(values[0]!-values[1]!-values[2]!)<1e-5);
  for(const phrase of ['Use density next to the wall','not establish that the separator has a Maxwellian',
   'wall inventory changes','not yet coupled to that model or the live thermal controls'])assert.ok(doc.body.textContent?.includes(phrase));
- for(const evidence of ['graduate-wall-moments-20261130','graduate-surface-thermal-20261130','graduate-lithium-surface-data-20261129']){
-  assert.ok(doc.querySelector(`a[href*="${evidence}"]`));
- }
 });
 
 test('the thermal tutorial distinguishes numerical energy closure from kinetic applicability',t=>{
@@ -47,7 +44,7 @@ test('the thermal tutorial distinguishes numerical energy closure from kinetic a
  assert.equal(Number.parseFloat(rows[0]!.children[1]!.textContent!),8.4339);
  for(const phrase of ['increases by a factor of 100','not a measured separator state','not yet coupled to the live thermal controls',
   'does not establish independent learner mastery','same initial loss slope'])assert.ok(doc.body.textContent?.includes(phrase),phrase);
- for(const evidence of ['graduate-wall-operating-20261130','graduate-ballistic-wall-20261130','jpfr2006_07-217.pdf','1.556019.pdf']){
+ for(const evidence of ['jpfr2006_07-217.pdf','1.556019.pdf']){
   assert.ok(doc.querySelector(`a[href*="${evidence}"]`));
  }
 });

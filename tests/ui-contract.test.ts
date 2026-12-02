@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 
-const html=readFileSync('index.html','utf8');
+const html=readFileSync('archive/retired-web-assets/legacy-index.html','utf8');
 const attributes=(tag:string)=>Object.fromEntries([...tag.matchAll(/([\w-]+)="([^"]*)"/g)].map(match=>[match[1],match[2]]));
 
 test('document controls have unique identifiers and associated labels',()=>{

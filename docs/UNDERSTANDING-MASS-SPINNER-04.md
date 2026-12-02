@@ -168,8 +168,8 @@ It does not generally require half the feed to leave through each localized outl
 
 ### Check the evidence before choosing a design
 
-The [wall-capture study](reviews/graduate-outlet-wall-20261130/README.md) records all 108 cases, numerical criteria, and retained failures.
-The [finite-region continuum comparison](reviews/graduate-outlet-continuum-20261130/README.md) checks a separate numerical method and explains the radial-geometry control.
+The wall-capture study records all 108 cases, numerical criteria, and retained failures.
+The finite-region continuum comparison checks a separate numerical method and explains the radial-geometry control.
 These are project numerical studies, not published device measurements.
 For published separation principles and practical limits, read [Zweben, Gueroult and Fisch, Sections II C, III and IV](https://w3.pppl.gov/~fisch/fischpapers/2018/Zweben_PMF_POP18.pdf).
 That review does not validate our outlet geometry, wall coefficients, or Marathon performance.
@@ -207,10 +207,10 @@ A real outlet needs its local momentum flux; it need not remove every cell at th
 
 </details>
 
-The [open-flow reference](reviews/graduate-continuous-reference-20261129/README.md) tests conditional species accounting.
-The [momentum reference](reviews/graduate-open-momentum-20261129/README.md) and [thermal reference](reviews/graduate-open-thermal-20261129/README.md) test more coupled equations.
+The open-flow reference tests conditional species accounting.
+The momentum reference and thermal reference test more coupled equations.
 Their numerical checks do not establish device throughput.
-The [phase and transport screen](reviews/graduate-neutral-applicability-20261129/README.md) explains unresolved wall transfer and temperature assumptions.
+The phase and transport screen explains unresolved wall transfer and temperature assumptions.
 These studies remain separate from live app outputs.
 
 Graduate investigation: Specify feed, product, and tails measurement procedures for a proposed separator.
@@ -290,8 +290,8 @@ Treat the separator as a complete process boundary.
 Feed and initial inventory enter the account. Product, tails, retained gas, and wall capture must all appear.
 An enriched radius alone does not establish delivered purity, recovery, or throughput.
 
-The [executed separator study](reviews/graduate-process-studies-20261130/README.md) joins drive, radial transport, collection, and a partial electrical account.
-Its [protocol](requirements/studies/S-01-PROCESS-ACCOUNT.md) declares the cases and checks.
+The executed separator study joins drive, radial transport, collection, and a partial electrical account.
+Its protocol declares the cases and checks.
 It is a conditional neutral-gas study, not an admitted Marathon operating point.
 The browser's end-of-run cuts remain inventory cuts. They do not run this offline extraction model.
 
@@ -362,7 +362,7 @@ An attractive animation or a passing conservation check does not establish indep
 
 The previous process study gives a partial electrical account.
 A discharge must also maintain its charged population and transfer torque through ion-neutral slip.
-The [executed loss study](reviews/graduate-study-losses-20261130/README.md) tests these missing demands without claiming a closed discharge.
+The executed loss study tests these missing demands without claiming a closed discharge.
 
 For prescribed collision coupling Gamma, the algebraic ion torque balance gives a speed difference torque/Gamma.
 Its slip heating is torque²/Gamma. The source supplies neutral mechanical work plus this slip heat under the stated assumptions.
@@ -447,7 +447,7 @@ A negative total cannot describe a production-only trajectory. Do not clip it to
 It means the assumed inventory and removal law need another mechanism or different inputs.
 This diagnostic prescribes the neutral trajectory; it does not return reaction changes to the neutral equations.
 
-The [decision study](reviews/graduate-decision-closure-20261130/README.md) checks 4860 joint parameter/resolution rows.
+The decision study checks 4860 joint parameter/resolution rows.
 All 243 finest zero-wall combinations fail the stated resistive electron-supply account.
 Their necessary ion-loss times range from about 937 to 15215 s, well above the tested 0.01–1 s range.
 These are conditional algebraic boundaries, not measured confinement times or a working discharge design.
@@ -495,7 +495,7 @@ Only 1 W remains in this reduced resistive account.
 Even if all 2 W of slip heat returned to electrons, 3 W would remain below the 4 W demand.
 This is a necessary energy test. It does not solve the electron distribution or loss channels.
 
-The [retained port replay](reviews/graduate-separator-port-20261130/README.md) checks 972 finest-grid cases.
+The retained port replay checks 972 finest-grid cases.
 A direct terminal-versus-birth comparison would appear to admit 165 cases.
 The resistive account admits none. A generous slip-return account leaves 45 unresolved.
 Those 45 cases are candidates for further tests, not validated operating points.
@@ -529,7 +529,7 @@ The torque coefficient is B times the squared-radius difference, divided by two:
 Torque is about 0.004722 N m. Only about 0.04017 W remains for other electron losses.
 The 5 s case also passes its final separate numerical checks, but recovers only about 0.06877% of available light atoms.
 
-The [current-driven study](reviews/graduate-current-drive-20261130/README.md) preserves failed convergence comparisons and physical limits.
+The current-driven study preserves failed convergence comparisons and physical limits.
 Its current changes torque before transport runs. Product is not copied from a lower-current trajectory.
 Use delivered light mass and power with purity; do not rank the cases by purity alone.
 
@@ -559,7 +559,7 @@ Lower ion fraction or a justified extra electron-energy source can change the re
 
 Gas temperature also changes the competition between centrifugal transport and thermal motion.
 Returned drag work must enter gas heat and leave the external drag-export account exactly once.
-The [wall-energy and thermal study](reviews/graduate-end-loss-20261130/README.md) tests that balance.
+The wall-energy and thermal study tests that balance.
 Its assumed cooling conductance is not measured.
 At 1 W/K, the refined high-current cases reach 661–986 K as the returned drag fraction changes from zero to one.
 Their light recovery changes from 0.828% to 0.880%; both spatial and time checks pass.
@@ -575,7 +575,7 @@ Explain why a small required h does not prove that axial confinement can produce
 ### Can the prescribed plasma replace its lost charge?
 
 Predict first: can charge fraction, electron temperature, end loss, and current be chosen independently in a stationary plasma?
-Use the [stationary compatibility study](reviews/graduate-stationary-compatibility-20261130/README.md) to test your answer.
+Use the stationary compatibility study to test your answer.
 Its source uses the [published lithium ionization fit](https://doi.org/10.6028/jres.087.006), with an explicit near-threshold limitation.
 Its equations describe an assumed uniform, singly charged reference, not measured Marathon hardware.
 
@@ -670,7 +670,7 @@ These are conditional accounts, not measured efficiencies or facility requiremen
 The product calculation has no radial wall capture and imposes a 500 K bath.
 The collision frequency, conductivity, isotope charge model, and torque transfer remain assumptions.
 Large slip can invalidate the collision law even when all accounts conserve energy.
-The [executed study](reviews/graduate-study-completion-20261130/README.md) retains every level and the physical limits.
+The executed study retains every level and the physical limits.
 
 Predict the shape of input power against g before differentiating.
 In the electron-dominated branch, the stationary minimum occurs at g=sqrt(B/A).
@@ -711,10 +711,13 @@ No. Local isotope ratios do not specify collected isotope inventories.
 The report records less than 1 mg of collected Mg26 on printed page 38.
 Its production-machine power and feed rates on printed page 40 are projections.
 Do not join those projections to measured enrichment and call the combination measured performance.
-The [comparison record](requirements/studies/S-01-SRL-COMPARISON.md) retains the extraction method and limits.
+The comparison record retains the extraction method and limits.
 
 </details>
 
-Complete the [independent study submission](requirements/studies/MARATHON-SUBMISSION.md) before reading its reviewer criteria.
+Complete the independent study submission before reading its reviewer criteria.
 
 [Routing and pumping implementation](../src/fuel-centrifuge.ts) · [Next: 05 · Fusion fuel cycle](UNDERSTANDING-MASS-SPINNER-05.md)
+
+
+Some historical study records named in this chapter are no longer distributed with this project. The linked primary sources and current implementation remain available.

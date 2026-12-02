@@ -1,23 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
 import {JSDOM} from 'jsdom';
-import {setupExperience} from '../src/experience-ui.js';
+import {mountMachineNavigation} from '../src/machine-navigation.js';
 
-test('the native machine selector keeps its value and focus through refresh and resize',t=>{
- const {window}=new JSDOM(readFileSync('index.html','utf8'),{url:'https://example.org/?level=3'}),{document}=window;
- for(const [key,value]of Object.entries({document,location:window.location,history:window.history})){
-  const previous=Object.getOwnPropertyDescriptor(globalThis,key);Object.defineProperty(globalThis,key,{value,configurable:true});
-  t.after(()=>{if(previous)Object.defineProperty(globalThis,key,previous);else Reflect.deleteProperty(globalThis,key);});
- }
- window.HTMLElement.prototype.scrollIntoView=()=>{assert.fail('Navigation must not scroll its ancestors.');};
- const ui=setupExperience({selectMode(){},invalidate(){},showView(){},showResearch(){}});
- t.after(()=>{ui.dispose();window.close();});
- const machine=document.querySelector<HTMLSelectElement>('.machine-selector')!;
- machine.focus();assert.equal(machine.value,'3');
- ui.refresh();window.dispatchEvent(new window.Event('resize'));
- assert.equal(document.activeElement,machine);assert.equal(machine.value,'3');
- machine.value='1';machine.dispatchEvent(new window.Event('change'));
- assert.equal(document.body.dataset.level,'1');assert.equal(document.activeElement,machine);
- assert.equal(document.querySelectorAll('.machine-selector').length,1);
+test('the current machine selector keeps focus through selection refresh and resize',t=>{
+ const {window}=new JSDOM('<nav></nav>'),host=window.document.querySelector('nav')!;
+ t.after(()=>window.close());
+ const chosen:string[]=[];const navigation=mountMachineNavigation(host,'centrifuge',id=>chosen.push(id));
+ const machine=host.querySelector('select')!;machine.focus();
+ navigation.select('centrifuge');window.dispatchEvent(new window.Event('resize'));
+ assert.equal(window.document.activeElement,machine);assert.equal(machine.value,'centrifuge');
+ machine.value='source';machine.dispatchEvent(new window.Event('change'));
+ assert.deepEqual(chosen,['source']);assert.equal(window.document.activeElement,machine);
+ assert.equal(host.querySelectorAll('select').length,1);
 });

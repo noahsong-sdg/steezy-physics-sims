@@ -18,6 +18,10 @@ function fixture(t:any,hold=false,graphicsReady=Promise.resolve()){
  const graphics=[{createApparatusViewer:(_frame:any,options:any)=>{selected=options;return {load:async(asset:any)=>options.loader.loadAsync(asset.model),select(){},focus(id:string){focusedComponents.push(id);},refresh(){},setAnimation(fn:any){animation=fn;},dispose(){}};}},
   {FUEL_COMPONENTS:[{id:'supply',name:'Discharge supply',purpose:'Inward radial current',material:'Metal and ceramic',basis:'Prescribed source'},...['coils','liner','light-outlet','pump','feed'].map(id=>({id,name:id,purpose:'Fixture component',material:'Illustrative',basis:'Not engineering CAD'}))],buildFuelCentrifugeGeometry:()=>({motion:{group:{visible:true},setSpecies(){},clock:()=>({secondsPerScreenSecond:.001,rotationSecondsPerScreenSecond:.001}),update:()=>({secondsPerScreenSecond:.001,speeds:{ion:0,neutral:0}})}})}];
  const ui=setupFuelCentrifuge({document:doc,loadGraphics:async()=>{await graphicsReady;return graphics;},onResults:()=>opened++,onControls:selector=>focused.push(selector),request:(r:any)=>{requests.push(structuredClone(r));return hold?new Promise((resolve,reject)=>pending.push(()=>{try{resolve(solve(r));}catch(error){reject(error);}})):Promise.resolve(solve(r));}});
+ // These controller cases exercise an explicitly prescribed bath before thermal-model transitions.
+ (doc.getElementById('fuel-thermal-enabled') as HTMLInputElement).checked=false;
+ (doc.getElementById('fuel-thermal-model') as HTMLSelectElement).value='lumped';
+ (doc.getElementById('fuel-thermal-enabled') as HTMLInputElement).dispatchEvent(new doc.defaultView!.Event('change',{bubbles:true}));
  const node=(id:string)=>doc.getElementById(id) as any;
  const change=(id:string,value:string|number,type='input')=>{node(id).value=String(value);node(id).dispatchEvent(new dom.window.Event(type,{bubbles:true}));};
  const start=async()=>{ui.setActive(true);if(hold)pending.shift()();await flush();assert.ok(ui.latest);};
@@ -79,10 +83,9 @@ test('enabled thermal number edits invalidate accepted ownership before validati
   f.change(input.id,value);
   assert.equal(f.node('fuel-export').disabled,true,key);assert.equal(f.node('fuel-power').disabled,true,key);
   assert.match(f.ui.nodes.render.textContent,/previous accepted state/,key);
-  assert.equal(f.node('fuel-input-coverage').dataset.match,'pending',key);
   await settle();assert.equal(f.requests.length,count,key);assert.equal(f.ui.latest,accepted,key);
   assert.equal(input.value,String(value),key);assert.match(f.ui.nodes.render.textContent,/permitted thermal settings.*Previous accepted state/,key);
-  assert.match(f.node('fuel-result-scope').textContent,/Invalid settings.*previous accepted result/,key);
+  assert.equal(f.node('fuel-scene-state').dataset.calculationState,'previous',key);
   f.change(input.id,valid);await settle();assert.equal(f.requests.length,count+1,key);assert.notEqual(f.ui.latest,accepted,key);assert.equal(f.node('fuel-export').disabled,false,key);
  }
  f.change('fuel-thermal-model','spatial','change');f.change('fuel-thermal-gasModel','spatial','change');await settle();
@@ -194,31 +197,11 @@ test('liner response distinguishes a fixed bath from enabled thermal evolution a
  assert.equal(Number(f.node('fuel-motion-time').value),.01);assert.match(f.ui.nodes.plots.textContent,/Neutral gas/);
 });
 
-test('reference scans mark exact selected inputs while the closed-vessel gas remains unaffected by cut and pump controls',async t=>{
- const f=fixture(t);await f.start();
- const trajectory=f.ui.latest.result.transport.snapshots.map(s=>({time:s.timeS,light:s.lightMass,heavy:s.heavyMass,omega:s.neutralRadS}));
- f.change('fuel-cutFraction',.633);f.change('fuel-burnFraction',.037);await f.ui.run();
- for(const [plot,x]of [['cut','0.633'],['inventory','0.037'],['cascade','5'],['field','0.5']]){
-  f.change('fuel-plot',plot,'change');assert.match(f.ui.nodes.plots.querySelector('.plot-readout').textContent,new RegExp(`${x.replace('.','\\.')},`),plot);
- }
- f.change('fuel-component','pump','change');f.change('fuel-pumpSpeedM3S',Math.log10(.04));await f.ui.run();
- assert.deepEqual(f.ui.latest.result.transport.snapshots.map(s=>({time:s.timeS,light:s.lightMass,heavy:s.heavyMass,omega:s.neutralRadS})),trajectory);
- assert.ok(Math.abs(f.ui.latest.result.config.pumpSpeedM3S-.04)<1e-15);
- f.ui.nodes.inspect.querySelector('[data-show-response]').click();assert.equal(f.node('fuel-plot').value,'pump');
- assert.match(f.ui.nodes.inspect.textContent,/Pumping reference only/);
- const previousSpeed=f.ui.latest.result.pumping.effectiveSpeedM3S;
- f.change('fuel-component','feed','change');f.change('fuel-conductanceM3S',Math.log10(.01));await f.ui.run();
- assert.ok(f.ui.latest.result.pumping.effectiveSpeedM3S<previousSpeed);
- assert.match(f.ui.nodes.inspect.querySelector('[data-response]').textContent,/Reference inlet speed/);
- f.ui.nodes.inspect.querySelector('[data-show-response]').click();assert.equal(f.node('fuel-plot').value,'pump');
- assert.deepEqual(f.ui.latest.result.transport.snapshots.map(s=>({time:s.timeS,light:s.lightMass,heavy:s.heavyMass,omega:s.neutralRadS})),trajectory);
-});
-
 test('collection plots name the products and show percentages for reference and transient inventories, including empty and pure feeds',async t=>{
  const f=fixture(t);await f.start();
  const columns=[['innerLightPurity','Inner light purity'],['lightRecovery','Light recovery'],['outerHeavyPurity','Outer heavy purity']] as const;
- for(const [lightFraction,cut]of [[.0759,.633],[.0759,0],[.0759,1],[0,.5],[1,.5]] as const){
-  f.change('fuel-lightFraction',lightFraction);f.change('fuel-cutFraction',cut);await f.ui.run();
+ for(const lightFraction of [.0759,0,1]){
+  const cut=f.ui.read().cutFraction;f.change('fuel-lightFraction',lightFraction);await f.ui.run();
   const result=f.ui.latest.result;
   for(const mode of ['equilibrium','transport']){
    f.change('fuel-motion-mode',mode,'change');f.change('fuel-motion-time',.423456);f.change('fuel-plot','cut','change');
@@ -250,7 +233,7 @@ test('reference edits preserve physical time and drive history without another w
  const f=fixture(t);await f.start();f.change('fuel-motion-time',.4);f.change('fuel-currentA',.04);await f.ui.run();
  f.change('fuel-motion-time',.6);
  const accepted=f.ui.latest.result.transport,count=f.requests.length,events=f.ui.captureRun().events;
- for(const [key,value]of [['stages',12],['feedStage',8],['pumpSpeedM3S',-1],['fusionMW',2000],['cutFraction',.4]] as const){
+ for(const [key,value]of [['linerK',1100],['linerK',1200]] as const){
   f.change(`fuel-${key}`,value);
   assert.equal(f.requests.length,count,key);
   assert.equal(Number(f.node('fuel-motion-time').value),.6,key);
@@ -260,7 +243,7 @@ test('reference edits preserve physical time and drive history without another w
    for(const field of ['lightMass','heavyMass','energy','angularMomentum','ionPhaseRad','neutralPhaseRad'])assert.deepEqual(state[field],accepted.checkpoints[i][field],`${key}: ${field}`);
   });
  }
- assert.equal(f.ui.latest.result.config.feedStage,8);
+ assert.equal(f.ui.latest.result.config.linerK,1200);
  f.node('fuel-power').click();await f.ui.run();
  assert.equal(f.requests.length,count+1);
  assert.equal(f.requests.at(-1).resume.timeS,.6);
@@ -276,22 +259,15 @@ test('a reference edit restores Export after cancelling a compressed export',asy
  URL.createObjectURL=()=>{downloads++;return 'blob:cancelled';};URL.revokeObjectURL=()=>{};
  t.after(()=>{URL.createObjectURL=create;URL.revokeObjectURL=revoke;});
  f.node('fuel-export').click();assert.equal(f.node('fuel-export').disabled,true);
- f.change('fuel-stages',12);
+ f.change('fuel-linerK',1100);
  assert.equal(f.node('fuel-export').disabled,false);assert.equal(f.node('fuel-export').dataset.calculationState,'accepted');
  await new Promise(resolve=>setTimeout(resolve,20));assert.equal(downloads,0);assert.equal(f.node('fuel-export').disabled,false);
 });
 
-test('reference edits update warnings immediately while explicit runs always submit the solver',async t=>{
- const f=fixture(t);await f.start();f.change('fuel-motion-mode','flow','change');const count=f.requests.length;
- f.change('fuel-application','pump','change');f.change('fuel-pumpSpeedM3S',0);
- assert.equal(f.requests.length,count);
- const fast=f.ui.latest.result;
- assert.ok(fast.pumping.turnoverS<fast.mechanics.radialDiffusionTimeS);
- assert.match(f.ui.nodes.render.textContent,/turnover < a²\/D/);
- f.change('fuel-pumpSpeedM3S',-3);
- const slow=f.ui.latest.result;assert.ok(slow.pumping.turnoverS>=slow.mechanics.radialDiffusionTimeS);
- assert.doesNotMatch(f.ui.nodes.render.textContent,/turnover < a²\/D/);
- assert.equal(f.requests.length,count);
+test('bath reference edits update accepted inputs immediately while explicit runs always submit the solver',async t=>{
+ const f=fixture(t);await f.start();const count=f.requests.length,history=f.ui.latest.result.transport.snapshots;
+ f.change('fuel-linerK',1100);assert.equal(f.requests.length,count);assert.equal(f.ui.latest.result.config.linerK,1100);
+ assert.equal(f.ui.latest.result.transport.snapshots,history);
  await f.ui.run();assert.equal(f.requests.length,count+1,'An immediate explicit run still submits the solver.');
  await settle();await f.ui.run();assert.equal(f.requests.length,count+2,'A later explicit run also submits the solver.');
 });

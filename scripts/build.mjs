@@ -48,6 +48,5 @@ if(build.status===0){
  copyFileSync(resolve(katexDist,'katex.min.css'),'release/guide-katex/katex.min.css');
  cpSync(resolve(katexDist,'fonts'),'release/guide-katex/fonts',{recursive:true});
  writeFileSync('release/qualification.html',qualificationPage(readFileSync('docs/PUBLIC-DATA-QUALIFICATION.md','utf8'),revision));
- copyFileSync('scientific/public-data-campaign/results/comparison.png','release/qualification-comparison.png');
 }
 process.exit(build.status??1);

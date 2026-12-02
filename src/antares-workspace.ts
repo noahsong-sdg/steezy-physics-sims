@@ -14,7 +14,7 @@ export function legacyAntaresDestination(hash:string){
 export function addAntaresHeading(title:string){
  document.querySelector('h1')!.textContent=title;
  document.querySelectorAll('.wip-note,.project-note').forEach(node=>node.remove());
- {const note=document.createElement('p');note.className='project-note';note.textContent=ANTARES_NOTE;document.querySelector('.intro')!.append(note);}
+ if(antaresPage(location.pathname)==='index'){const note=document.createElement('p');note.className='project-note';note.textContent=ANTARES_NOTE;document.querySelector('.intro')!.append(note);}
  const nav=document.createElement('nav');nav.className='antares-pages';nav.setAttribute('aria-label','Antares subjects');
  nav.innerHTML='<a href="/antares.html">Antares overview</a><a href="/antares-reactor.html">Reactor</a><a href="/antares-materials.html">Materials</a><a href="/antares-accelerator.html">Accelerator</a>';
  for(const link of nav.querySelectorAll('a'))if(antaresPage(new URL(link.href).pathname)===antaresPage(location.pathname))link.setAttribute('aria-current','page');

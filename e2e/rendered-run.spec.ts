@@ -3,10 +3,8 @@ import {readFile} from 'node:fs/promises';
 
 test('calculated run plays in the apparatus and exports the same states for Blender',async({page})=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
- await page.goto('/?level=2');
- await page.getByRole('combobox',{name:'Select a machine',exact:true}).selectOption('source');
- await page.getByRole('button',{name:'Target',exact:true}).click();
- await page.getByRole('button',{name:'Use material model',exact:true}).click();
+ await page.goto('/marathon.html?machine=source');
+ await page.getByRole('tab',{name:'Plots',exact:true}).click();
  await expect(page.locator('.coupled-target')).toHaveAttribute('data-status','accepted',{timeout:30000});
  const play=page.getByRole('button',{name:'Play calculated run',exact:true});
  await page.getByLabel('Run playback speed',{exact:true}).selectOption('4');

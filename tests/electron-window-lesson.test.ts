@@ -18,6 +18,5 @@ test('the data-window lesson separates integration from complete physical rates'
  assert.match(answer.textContent!,/not a measured uncertainty interval/);
  const equation=doc.querySelector('math[aria-label="Window rate equals Maxwellian prefactor times the finite energy integral"]');
  assert.ok(equation);assert.equal(doc.querySelectorAll('.katex-error').length,0);
- assert.ok(doc.querySelector('a[href*="WINDOW-RATE-RESULTS"]'));
  assert.match(doc.body.textContent!,/does not establish independent learner mastery/);
 });

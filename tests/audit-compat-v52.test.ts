@@ -7,7 +7,7 @@ import {simulateFuelOperation} from '../src/fuel-operation.js';
 
 const flush=async()=>{for(let i=0;i<40;i++)await Promise.resolve();};
 
-function fixture(t:any){
+function fixture(t:any,coupledDefault=false){
  const dom=new JSDOM('<main></main>',{url:'https://example.org/?level=2'}),doc=dom.window.document;
  Object.defineProperty(dom.window,'matchMedia',{value:()=>({matches:true,addEventListener(){},removeEventListener(){}})});
  const old=Object.getOwnPropertyDescriptor(globalThis,'document');Object.defineProperty(globalThis,'document',{value:doc,configurable:true});
@@ -16,6 +16,8 @@ function fixture(t:any){
  const ui=setupFuelCentrifuge({document:doc,loadGraphics:async()=>graphics,request:async(r:any)=>{
   const rotor=simulateFuelCentrifuge(r.config);return {result:{...rotor,transport:simulateFuelOperation(rotor,r.operation,{},r.resume)},producingCode:null};
  }});
+ if(!coupledDefault){(doc.getElementById('fuel-thermal-enabled') as HTMLInputElement).checked=false;(doc.getElementById('fuel-thermal-model') as HTMLSelectElement).value='lumped';
+ (doc.getElementById('fuel-thermal-enabled') as HTMLInputElement).dispatchEvent(new doc.defaultView!.Event('change',{bubbles:true}));}
  t.after(()=>{ui.dispose();dom.window.close();if(old)Object.defineProperty(globalThis,'document',old);else Reflect.deleteProperty(globalThis,'document');});
  const change=(id:string,value:number|string)=>{const node=doc.getElementById(id) as HTMLInputElement;node.value=String(value);node.dispatchEvent(new dom.window.Event('input',{bubbles:true}));};
  return {ui,doc,change};
@@ -42,4 +44,12 @@ test('an invalid inactive thermal field cannot destroy the accepted bath result'
  assert.ok(ui.latest,'A disabled thermal model must not send an invalid latent thermal setup and clear the accepted bath result.');
  if(ui.latest===accepted)assert.match(ui.nodes.render.textContent,/permitted thermal settings/,'Invalid supplied settings should retain the old result with an actionable status.');
  else assert.equal(ui.latest.result.config.currentA,.04,'Ignoring disabled thermal values should still apply the valid bath change.');
+});
+
+test('the current machine starts with coupled temperature evolution and a spatial tungsten liner',async t=>{
+ const {ui,doc}=fixture(t,true);ui.setActive(true);await flush();assert.ok(ui.latest);
+ const thermal=ui.latest.result.transport.operation.thermal;assert.ok(thermal?.spatial);
+ assert.equal(thermal.enabled,true);assert.equal(thermal.spatial.material,'tungsten');
+ assert.equal(thermal.spatial.thicknessM,.001);assert.equal(thermal.spatial.cells,16);
+ assert.equal((doc.getElementById('fuel-thermal-wallCapacityJK') as HTMLInputElement).disabled,true);
 });

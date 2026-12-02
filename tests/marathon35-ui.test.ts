@@ -205,11 +205,11 @@ test('recorded half-space histograms retain incident denominators and never beco
    {energyKeV:100,seed:3502,incidentCount:2048,perIncidentDepthFractions:[.2,.2],beyondHistogramFraction:.5,reflectedFraction:.1,unclassifiedFraction:0}]};
  const saved=JSON.stringify(data),f=fixture(t,undefined,data);f.ui.update(source());await settle();
  assert.ok(f.ui.result);assert.equal(f.ui.result.config.implantationWeights,undefined);
- const recorded=f.node('implantation-reference-case').parentElement;
+ const recorded=f.ui.references.querySelector('#implantation-reference-case')!.parentElement;
  assert.match(recorded.textContent,/mismatch retained/);assert.match(recorded.textContent,/does not give a film-retention law/);
  assert.match(recorded.textContent,/reflected 10%/);assert.match(recorded.textContent,/beyond validation grid 60%/);
  assert.match(recorded.querySelector('svg').getAttribute('aria-label'),/Fraction of incident ions per bin/);
- f.change('implantation-reference-case',1,'change');assert.match(recorded.textContent,/beyond validation grid 50%/);
+ {const select=f.ui.references.querySelector('select')!;select.value='1';select.dispatchEvent(new f.window.Event('change'));}assert.match(recorded.textContent,/beyond validation grid 50%/);
  assert.equal(f.ui.result.config.implantationWeights,undefined);assert.equal(JSON.stringify(data),saved);
  f.ui.update(null);assert.ok(recorded.querySelector('svg')); // Historical evidence is independent of live validity.
 });
@@ -221,7 +221,7 @@ test('extended reference display keeps frozen validation tails distinct and does
    perIncidentDepthFractions:[0,0],beyondHistogramFraction:1,reflectedFraction:0,unclassifiedFraction:0,
    displayPerIncidentDepthFractions:[0,0,.6,.3],beyondDisplayHistogramFraction:.1}]};
  const saved=JSON.stringify(data),f=fixture(t,undefined,data);f.ui.update(source());await settle();
- const recorded=f.node('implantation-reference-case').parentElement;
+ const recorded=f.ui.references.querySelector('#implantation-reference-case')!.parentElement;
  assert.match(recorded.textContent,/beyond validation grid 100%/);assert.match(recorded.textContent,/Extended display only/);
  assert.match(recorded.textContent,/beyond display 10%/);assert.match(recorded.textContent,/extended display/);
  const line=recorded.querySelector('svg path[stroke-width="2"][fill="none"]');assert.ok(line);assert.equal((line.getAttribute('d').match(/L/g)||[]).length,3);

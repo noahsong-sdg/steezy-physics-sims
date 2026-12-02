@@ -44,7 +44,11 @@ function mountMachine(){
  const parked=document.getElementById('beam-host')!;
  parked.append(...stage.children);for(const host of hosts.values())parked.append(...host.children);
  if(machine==='centrifuge'){
-  fuel??=setupFuelCentrifuge({onControls:()=>selectTab('controls'),onResults:()=>selectTab('plots'),onInspect:()=>selectTab('view')});
+  fuel??=setupFuelCentrifuge({onControls:selector=>{
+   selectTab('controls');const input=hosts.get('controls')!.querySelector<HTMLElement>(selector);
+   for(let parent=input?.parentElement;parent;parent=parent.parentElement)if(parent instanceof HTMLDetailsElement)parent.open=true;
+   input?.focus();
+  },onResults:()=>selectTab('plots'),onInspect:()=>selectTab('view')});
   stage.append(fuel.nodes.render);hosts.get('controls')!.append(fuel.nodes.controls);hosts.get('plots')!.append(fuel.nodes.plots);hosts.get('view')!.append(fuel.nodes.view,fuel.nodes.inspect);
   document.getElementById('fuel-centrifuge')?.remove();fuel.setActive(true);
   thesis.innerHTML='<h1>A rotating path to isotope separation</h1><p>Separate ⁶Li from ⁷Li through J × B rotation while keeping the tungsten liner below 1,900 K.</p>';

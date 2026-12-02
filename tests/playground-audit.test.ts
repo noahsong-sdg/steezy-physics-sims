@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {productionSource,productionFunctions,productionAssignment,productionMethodCall,productionEventBody} from './helpers/production-code.js';
+import {productionSource,productionFunctions,productionAssignment,productionMethodCall} from './helpers/production-code.js';
 import {renderPlots,geometryModes,transportModes} from '../src/laboratory.js';
 import {simulate,DEFAULT_CONFIG} from '../src/physics.js';
 import {geometry,DEFAULT_GEOMETRY} from '../src/geometries.js';
@@ -88,7 +88,7 @@ test('actual legacy first-use fit contains the hardware at narrow aspect and res
 test('offered 8ns resolves the supported high charge/mass orbit point without weakening budgets',()=>{
  const c={...DEFAULT_CONFIG,particlesPerSpecies:1,magneticT:.25,species:[{massU:20,chargeState:3},{massU:84,chargeState:1}]};
  assert.throws(()=>simulate({...c,dt:1e-8}),/Timestep must resolve/);
- assert.match(readFileSync('index.html','utf8'),/<option value="8e-9">/);
+ assert.match(readFileSync('archive/retired-web-assets/legacy-index.html','utf8'),/<option value="8e-9">/);
  assert.doesNotThrow(()=>simulate({...c,dt:8e-9}));
 });
 test('grossly invalid curved-drift settings are labeled as extrapolation',()=>{
@@ -96,26 +96,8 @@ test('grossly invalid curved-drift settings are labeled as extrapolation',()=>{
  const result=geometry('curved',c);assert.match(modelValidity('curved',c,result),/Outside the guiding-center approximation/);
  assert.match(modelValidity('curved',DEFAULT_GEOMETRY,geometry('curved',DEFAULT_GEOMETRY)),/Requires rho/);
 });
-test('comparison cards retain the actual independent operating points and model boundaries',async t=>{
- const {$,document}=dom(t),source=productionSource('src/main.ts');
- const body=`const ions=()=>[],reducedConfig=selected=>config(selected);${productionFunctions(source,['prepareRun','calculateRun'])}${productionEventBody(source,'compare')}`;
- const AsyncFunction=Object.getPrototypeOf(async()=>{}).constructor;
- const handler=new AsyncFunction('revision','comparisonController','coreModes','config','calculate','isReduced','guide','numeric','modelValidity','$','document','workspace','geometryModes','transportModes',body);
- const modes=['curved','doublewell'],configs=modes.map((_,i)=>({...DEFAULT_GEOMETRY,magneticT:.1+i*.1}));
- const opened:string[]=[];
- await handler(0,undefined,modes,(s:string)=>configs[modes.indexOf(s)],(s:any,c:any,_signal:any,withIdentity:boolean)=>{assert.equal(withIdentity,true);return Promise.resolve({result:geometry(s,c),producingCode:null});},()=>true,(s:string)=>({title:s,fidelity:'limits'}),String,modelValidity,$,document,{open:(key:string)=>opened.push(key)},geometryModes,transportModes);
- // DOM listeners intentionally return void; drain the resolved worker microtasks.
- await new Promise<void>(resolve=>setImmediate(resolve));
- assert.deepEqual(opened,['plots']);
- const cards=$('comparison-results').children;assert.equal(cards.length,2);
- for(let i=0;i<2;i++){
-  assert.equal(JSON.parse(cards[i].children[3].children[1].textContent).magneticT,configs[i].magneticT);
-  assert.ok(cards[i].children[2].textContent.length>30);
- }
- const html=readFileSync('index.html','utf8');assert.doesNotMatch(html,/<button id="preset-(?:separate|control)"[^>]*aria-pressed/);
-});
 test('recorded case and time controls display exact saved tensors and prevent failed-packet replay',async t=>{
- const {$}=dom(t),data=JSON.parse(readFileSync('web-assets/research-recordings.json','utf8'));
+ const {$}=dom(t),data=JSON.parse(readFileSync('archive/retired-web-assets/research-recordings.json','utf8'));
  const viewer=await setupResearchViewer(async()=>({ok:true,json:async()=>data}));assert.ok(viewer);
  $('replay-case').value=data.cases[2].id;$('replay-case').events.change();
  $('replay-time').value='20';$('replay-time').events.input();

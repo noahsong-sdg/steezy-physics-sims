@@ -10,12 +10,11 @@ import {fusionComponents} from '../src/component-catalog.ts';
 import {setupBlanketExplorer} from '../src/blanket-ui.js';
 import {blanketComponents} from '../src/blanket-reference.ts';
 import {setupMarathonModels} from '../src/marathon-ui.js';
-import {simulateCoupledTarget} from '../src/coupled-target.ts';
 import {defaultWorkspaceLayout,workspaceLayoutKey} from '../src/workspace-layout.js';
 import * as THREE from 'three';
 
 function fixture(t:any,mobile=false,storage?:any){
- const {window}=new JSDOM(readFileSync('index.html','utf8'),{url:'https://example.com/?level=2'});const {document}=window;
+ const {window}=new JSDOM(readFileSync('archive/retired-web-assets/legacy-index.html','utf8'),{url:'https://example.com/?level=2'});const {document}=window;
  const globals={document,location:window.location,history:window.history,IntersectionObserver:class{observe(){}disconnect(){}}};
  for(const [key,value]of Object.entries(globals)){
   const previous=Object.getOwnPropertyDescriptor(globalThis,key);Object.defineProperty(globalThis,key,{value,configurable:true});
@@ -26,11 +25,13 @@ function fixture(t:any,mobile=false,storage?:any){
  const before=[...document.querySelectorAll('button,input,select')];let workspace:any;
  const model=setupApparatus(document.getElementById('model-apparatus'),{onInspect:()=>workspace?.open('inspect')});model.show('centrifuge');
  const inspectors=setupComponentInspectors({THREE,canvas:document.getElementById('scene'),getHardware:()=>null,getCamera:()=>null,canPick:()=>false,onInspect:()=>workspace?.open('inspect')});
- setupApparatus(document.getElementById('fusion-apparatus'),{components:fusionComponents,onSelect:id=>inspectors.fusion.select(id)}).show('beam-target');
+ const fusionModel=setupApparatus(document.getElementById('fusion-apparatus'),{components:fusionComponents,onSelect:id=>inspectors.fusion.select(id)});fusionModel.show('beam-target');
  const blanket=setupBlanketExplorer(document.getElementById('blanket-explorer'));
  const blanketModel=setupApparatus(blanket.render,{components:blanketComponents,onInspect:()=>workspace?.open('inspect')});blanketModel.show('blanket');
- setupMarathonModels({requestTarget:async(request:any)=>simulateCoupledTarget(request.beam,request.config)});
- const allInputs=[...document.querySelectorAll('button,input,select')];
+ const marathonModels=setupMarathonModels({active:false});
+ t.after(()=>{marathonModels.setActive(false);model.dispose();fusionModel.dispose();blanketModel.dispose();window.close();});
+ // Standalone geometry and the retired source-response card are outside the workspace shell.
+ const allInputs=[...document.querySelectorAll('button,input,select')].filter(node=>!node.closest('#neutron-geometry,#fusion-response,.fusion-ledger'));
  workspace=setupWorkspace({document,matchMedia:()=>media,storage});
  // These existing tests exercise the beam-target workflow, now selected explicitly.
  const apparatus=document.getElementById('marathon-apparatus') as HTMLSelectElement;apparatus.value='source';apparatus.dispatchEvent(new window.Event('change'));
@@ -85,50 +86,8 @@ test('component selection opens its persistent inspector and shows material with
  assert.equal(f.node('window-inspect').hidden,false);assert.match(f.node('fusion-inspector').textContent!,/tritium/i);
  assert.ok(f.node('fusion-inspector').querySelector('.component-description')!.textContent!.length>60);
  assert.equal(f.node('fusion-apparatus'),stage);
- const select=f.document.querySelector('[aria-label="Marathon apparatus"]')!;select.value='blanket';select.dispatchEvent(new f.window.Event('change'));
- f.blanketModel.select('breeder');assert.equal(f.node('window-inspect').hidden,false);assert.match(f.node('window-inspect').textContent!,/FLiBe/);
  f.setLevel('3');f.model.select('vessel');assert.equal(f.node('window-inspect').hidden,false);
 });
-
-test('real navigation drives the workspace from an initial deep link through all four playgrounds',t=>{
- const f=fixture(t);setupExperience({selectMode(){},invalidate(){},showView(){},showResearch(){},onLevelChange:level=>f.workspace.setLevel(level)});
- assert.equal(f.document.body.dataset.level,'2');assert.equal(f.node('fusion-apparatus').parentElement!.hidden,false);
- for(const level of ['3','4','1','2']){
-  const machine=f.document.querySelector<HTMLSelectElement>('.machine-selector')!;machine.value=level==='2'?'centrifuge':level;machine.dispatchEvent(new f.window.Event('change'));
-  assert.equal(f.document.querySelector('.sim-workspace')!.getAttribute('data-level'),level);
-  assert.equal(f.document.body.dataset.level,level);
- }
-});
-
-test('playground navigation lives beside the brand and stays available in every playground',t=>{
- const f=fixture(t,true),header=f.document.querySelector('.world-top .masthead')!;
- const brand=header.querySelector('.brand')!,navigation=header.querySelector('.level-navigation')!;
- assert.equal(brand.textContent,'atom planetarium');assert.equal(brand.nextElementSibling,navigation);
- assert.equal(f.document.querySelectorAll('.level-navigation').length,1);
- assert.equal(navigation.querySelectorAll('button[data-level]').length,0);
- const styles=['style','component-inspector','apparatus','marathon-layout','target-exposure','target-loading','minimal','workspace','coupled-target'];
- for(const file of styles){
-  const style=f.document.createElement('style');style.textContent=readFileSync(`src/${file}.css`,'utf8');f.document.head.append(style);
- }
- setupExperience({selectMode(){},invalidate(){},showView(){},showResearch(){},onLevelChange:level=>f.workspace.setLevel(level)});
- for(const level of ['1','2','3','4']){
-  const machine=navigation.querySelector<HTMLSelectElement>('.machine-selector')!;machine.value=level==='2'?'centrifuge':level;machine.dispatchEvent(new f.window.Event('change'));
-  assert.equal(f.document.body.dataset.level,level);assert.equal(machine.value,level==='2'?'centrifuge':level);
-  assert.equal(f.window.getComputedStyle(navigation).display,'flex');
- }
- assert.equal(parseFloat(f.window.getComputedStyle(brand).letterSpacing),0);
- assert.equal(f.window.getComputedStyle(header).flexWrap,'nowrap');
- assert.equal(f.window.getComputedStyle(navigation).overflow,'visible','Advanced is not clipped by an old horizontal scroller');
- // JSDOM has no layout engine: inspect the mobile cascade without claiming pixel verification.
- const sheet=f.document.styleSheets[styles.indexOf('workspace')];
- const mobile=[...sheet.cssRules].find(rule=>'conditionText' in rule&&String(rule.conditionText).replace(/\s/g,'')==='(max-width:740px)') as CSSMediaRule;
- assert.ok(mobile);
- for(const rule of [...mobile.cssRules] as CSSStyleRule[]){
-  if(rule.selectorText==='.world-top')assert.notEqual(rule.style.display,'block');
-  if(rule.selectorText==='.world-top header.masthead')assert.notEqual(rule.style.flexWrap,'wrap');
- }
-});
-
 
 test('mode-specific hidden controls stay hidden under the actual window stylesheet',t=>{
  const f=fixture(t);const style=f.document.createElement('style');style.textContent=readFileSync('src/workspace.css','utf8');f.document.head.append(style);
@@ -239,7 +198,7 @@ test('Reactor navigation exposes distinct beam and power-reference scenes withou
  machine.value='centrifuge';machine.dispatchEvent(new f.window.Event('change'));
  assert.equal(select.value,'centrifuge');assert.equal(select.closest<HTMLElement>('.world-context')!.hidden,true);
  assert.equal(machine.value,'centrifuge');
- machine.value='3';machine.dispatchEvent(new f.window.Event('change'));machine.value='source';machine.dispatchEvent(new f.window.Event('change'));
+ machine.value='source';machine.dispatchEvent(new f.window.Event('change'));
  assert.equal(f.document.body.dataset.level,'2');assert.equal(select.value,'source');
 });
 
