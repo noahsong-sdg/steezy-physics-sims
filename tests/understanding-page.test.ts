@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {JSDOM} from 'jsdom';
 import {understandingPage} from '../scripts/understanding-page.mjs';
-import {guideTopics,guideActions,numberedTutorials} from '../src/guide-topics.js';
-import {setupGuideReader} from '../src/guide-reader.js';
+import {guideTopics,guideActions,numberedTutorials} from '../src/apps/marathon/course/guide-topics.js';
+import {setupGuideReader} from '../src/apps/marathon/course/guide-reader.js';
 
 const markdown=readFileSync('docs/UNDERSTANDING-MASS-SPINNER-02.md','utf8');
 const revision='8cab091a3458a050142049f9227238d18e51b53d';
@@ -110,10 +110,10 @@ test('the website renders every guide equation and its derivation, with accessib
   const url=new URL(link.getAttribute('href')!,'https://example.org');
   assert.equal(url.searchParams.get('level'),'2');assert.equal(url.searchParams.get('try'),link.dataset.guideAction);
  }
- assert.equal(doc.querySelector('link[href="/guide-katex/katex.min.css"]')?.getAttribute('rel'),'stylesheet');
- assert.deepEqual([...doc.querySelectorAll('script')].map(node=>node.getAttribute('src')),['/guide-reader.js']);
+ assert.equal(doc.querySelector('link[href="/katex/katex.min.css"]')?.getAttribute('rel'),'stylesheet');
+ assert.deepEqual([...doc.querySelectorAll('script')].map(node=>node.getAttribute('src')),['/src/apps/marathon/course/guide-reader.ts']);
  for(const file of ['fuel-centrifuge.ts','fuel-transport.ts','fuel-operation.ts'])
-  assert.ok(doc.querySelector(`a[href="https://github.com/noahsong-sdg/mass-spinner/blob/${revision}/src/${file}"]`));
+  assert.ok(doc.querySelector(`a[href="https://github.com/noahsong-sdg/mass-spinner/blob/${revision}/src/apps/marathon/centrifuge/${file}"]`));
  assert.ok(doc.querySelector('a[href="https://w3.pppl.gov/~fisch/fischpapers/2018/Zweben_PMF_POP18.pdf"]'));
  assert.ok(!doc.body.innerHTML.includes('/blob/main/'));
 });

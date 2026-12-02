@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {AMU,E_CHARGE} from '../src/physics.js';
-import {circleRectangleArea,DEFAULT_DOUBLEWELL,simulateDoublewell,validateDoublewell,type DoublewellConfig} from '../src/doublewell-dynamics.js';
+import {AMU,E_CHARGE} from '../src/apps/marathon/reference/physics.js';
+import {circleRectangleArea,DEFAULT_DOUBLEWELL,simulateDoublewell,validateDoublewell,type DoublewellConfig} from '../src/apps/marathon/reference/doublewell-dynamics.js';
 
 const base:DoublewellConfig={...DEFAULT_DOUBLEWELL,particlesPerSpecies:64,duration:2e-5};
 const close=(actual:number,expected:number,relative=1e-10)=>assert.ok(Math.abs(actual-expected)<=relative*Math.max(Math.abs(expected),Number.MIN_VALUE),`${actual} != ${expected}`);

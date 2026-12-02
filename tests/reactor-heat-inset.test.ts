@@ -1,8 +1,8 @@
 import test,{type TestContext} from 'node:test';
 import assert from 'node:assert/strict';
 import {JSDOM} from 'jsdom';
-import {createReactorHeatInset} from '../src/reactor-heat-inset.js';
-import type {BeamMotionState} from '../src/reactor-motion.js';
+import {createReactorHeatInset} from '../src/apps/marathon/view/reactor-heat-inset.js';
+import type {BeamMotionState} from '../src/apps/marathon/view/reactor-motion.js';
 
 function selected(overrides:Partial<BeamMotionState>={}):BeamMotionState{
  return {kind:'beam',basis:'selected target state',timeS:1,energyKeV:100,areaM2:.02,

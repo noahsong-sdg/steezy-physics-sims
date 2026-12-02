@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {createFuelMomentumGrid,advanceFuelMomentum,fuelMomentumState} from '../src/fuel-momentum.js';
-import {advanceFuelAdvectedMomentum} from '../src/fuel-spatial-coupling.js';
+import {createFuelMomentumGrid,advanceFuelMomentum,fuelMomentumState} from '../src/apps/marathon/centrifuge/fuel-momentum.js';
+import {advanceFuelAdvectedMomentum} from '../src/apps/marathon/centrifuge/fuel-spatial-coupling.js';
 
 const make=(wall:number|null=null)=>createFuelMomentumGrid({edgesM:[0,.5,Math.sqrt(.5),Math.sqrt(.75),1],lengthM:1,
  densityKgM3:[1,1,1,1],viscosityPaS:[.2,.1,.5,.3],innerWallRadS:null,outerWallRadS:wall});

@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {JSDOM} from 'jsdom';
-import {densityScan,densityScanDiagram,setupDensityScan} from '../src/guide-density.js';
-import {turningDensity} from '../src/guide-force.js';
+import {densityScan,densityScanDiagram,setupDensityScan} from '../src/apps/marathon/course/guide-density.js';
+import {turningDensity} from '../src/apps/marathon/course/guide-force.js';
 
 const near=(a:number,b:number)=>assert.ok(Math.abs(a-b)<1e-9,`${a} != ${b}`);
 

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {advanceOrbit, type Model, type Particle} from '../src/physics.js';
+import {advanceOrbit, type Model, type Particle} from '../src/apps/marathon/reference/physics.js';
 
 const model:Model={radius:1,length:1,magneticT:1,voltage:0};
 const witness:Particle={position:[.99999,0,.5],velocity:[.003,-.5,0]};

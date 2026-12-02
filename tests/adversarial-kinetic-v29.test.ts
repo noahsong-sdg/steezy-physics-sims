@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {AMU,E_CHARGE,type Vec} from '../src/physics.js';
-import {scatterCoulombPair,coulombVariance} from '../src/coulomb.js';
-import {collideAxisymmetricCell,axisymmetricCollisionCells} from '../src/axisymmetric-collisions.js';
-import {canonicalMomentum,type DoublewellModel} from '../src/doublewell-orbits.js';
+import {AMU,E_CHARGE,type Vec} from '../src/apps/marathon/reference/physics.js';
+import {scatterCoulombPair,coulombVariance} from '../src/apps/marathon/reference/coulomb.js';
+import {collideAxisymmetricCell,axisymmetricCollisionCells} from '../src/apps/marathon/reference/axisymmetric-collisions.js';
+import {canonicalMomentum,type DoublewellModel} from '../src/apps/marathon/reference/doublewell-orbits.js';
 
 const close=(a:number,b:number,scale:number,tolerance=2e-12)=>assert.ok(Math.abs(a-b)<=tolerance*scale,`${a} != ${b}`);
 const norm2=(v:Vec)=>v.reduce((s,x)=>s+x*x,0);

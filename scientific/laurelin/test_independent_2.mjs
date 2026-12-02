@@ -1,7 +1,7 @@
 // Independent reviewer controls. Execute only in safe-dev, never on the host.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {simulateLaurelin, ddReactivity} from '../../src/laurelin-physics.js';
+import {simulateLaurelin, ddReactivity} from '../../src/apps/marathon/reference/laurelin-physics.js';
 
 const kev = 1.602176634e-16, md = 3.3435837724e-27;
 const relative = (a,b,tolerance=3e-9) => assert.ok(

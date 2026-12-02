@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {centrifuge} from '../src/centrifuge.js';
-import {centrifugeDiagnostics} from '../src/centrifuge-diagnostics.js';
-import {gaussianCentrifuge} from '../src/gaussian-centrifuge.js';
-import {magneticCentrifuge} from '../src/magnetic-centrifuge.js';
-import {geometry,DEFAULT_GEOMETRY} from '../src/geometries.js';
+import {centrifuge} from '../src/apps/marathon/reference/centrifuge.js';
+import {centrifugeDiagnostics} from '../src/apps/marathon/reference/centrifuge-diagnostics.js';
+import {gaussianCentrifuge} from '../src/apps/marathon/reference/gaussian-centrifuge.js';
+import {magneticCentrifuge} from '../src/apps/marathon/reference/magnetic-centrifuge.js';
+import {geometry,DEFAULT_GEOMETRY} from '../src/apps/marathon/reference/geometries.js';
 
 const U=1.66053906660e-27,E=1.602176634e-19,MU0=1.25663706127e-6;
 const close=(actual:number,expected:number,relative=1e-10)=>assert.ok(

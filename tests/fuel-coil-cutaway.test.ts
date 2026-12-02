@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge} from '../src/fuel-centrifuge.js';
-import {createFuelSceneTools,visibleFuelHit} from '../src/fuel-scene-tools.js';
+import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge} from '../src/apps/marathon/centrifuge/fuel-centrifuge.js';
+import {createFuelSceneTools,visibleFuelHit} from '../src/apps/marathon/centrifuge/fuel-scene-tools.js';
 
 test('chamber cutaway opens the coil covers without changing electrodes, shared originals or physics',()=>{
  const result=simulateFuelCentrifuge(DEFAULT_FUEL_CENTRIFUGE),before=JSON.stringify(result),scene=new THREE.Group();

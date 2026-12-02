@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {neutronHydrogenReference,type HydrogenReferenceData} from '../src/neutron-data.js';
+import {neutronHydrogenReference,type HydrogenReferenceData} from '../src/apps/marathon/beam/neutron-data.js';
 
 const raw=JSON.parse(readFileSync(new URL('../web-assets/marathon-reference/h1-endfb81-v35.json',import.meta.url),'utf8'));
 const copy=()=>structuredClone(raw) as HydrogenReferenceData;

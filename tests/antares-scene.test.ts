@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {DataTexture,Raycaster,Vector3,PerspectiveCamera} from 'three';
-import {buildAntaresAssembly,projectAntaresAnchor} from '../src/antares-scene.js';
+import {buildAntaresAssembly,projectAntaresAnchor} from '../src/apps/antares/antares-scene.js';
 test('assembly and particle modes expose the selected scale without hidden reactor picks',()=>{
  const model=buildAntaresAssembly();assert.equal(model.groups.size,7);
  model.view('particle',false,true);assert.ok([...model.groups.values()].every(g=>!g.visible));
@@ -24,7 +24,7 @@ test('particle cutaway opens toward the initial camera and faces share its shell
 });
 
 test('camera framing contains every bounding corner in portrait and landscape',async()=>{
- const T=await import('three');const {fitAntaresCamera}=await import('../src/antares-scene.js');
+ const T=await import('three');const {fitAntaresCamera}=await import('../src/apps/antares/antares-scene.js');
  const model=buildAntaresAssembly();
  for(const mode of ['assembly','particle'] as const)for(const aspect of [.5,.97,1.9]){
   const bounds=mode==='particle'?new T.Box3().setFromObject(model.particle):new T.Box3().setFromObject(model.root);

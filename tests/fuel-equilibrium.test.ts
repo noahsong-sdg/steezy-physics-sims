@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {readFileSync,mkdirSync,writeFileSync} from 'node:fs';
-import {calculateEquilibrium,equilibriumPoint,equilibriumScenarios,equilibriumModel,type EquilibriumInput} from '../src/fuel-equilibrium.ts';
-import {FUEL_PAIRS} from '../src/fuel-centrifuge.ts';
+import {calculateEquilibrium,equilibriumPoint,equilibriumScenarios,equilibriumModel,type EquilibriumInput} from '../src/apps/marathon/centrifuge/fuel-equilibrium.ts';
+import {FUEL_PAIRS} from '../src/apps/marathon/centrifuge/fuel-centrifuge.ts';
 
 const base:EquilibriumInput={massesU:[6.0151228874,7.0160034366],edgeSpeedMS:1000,temperatureK:500,radiusM:.12,lengthM:.8,totalParticles:5e19,lightFraction:.0759,cutFraction:.65};
 const gates={absolute:2e-12,relative:2e-11,conservation:2e-13,gainAbsolute:2e-14,gainRelative:1e-7,gainRoundingFactor:32};
@@ -48,7 +48,7 @@ test('independent 80-digit direct-integral screen: density, composition, gains a
    if(p.outer.heavyPurity!==null)assert.ok(p.outer.heavyPurity+gates.absolute>=1-x);
   }catch(error){throw new Error(`Case ${i}: ${JSON.stringify(c)}; ${String(error)}`);}
  }
- const files=['src/fuel-equilibrium.ts','src/fuel-centrifuge.ts','scientific/equilibrium-composition/oracle.py','tests/fuel-equilibrium.test.ts'];
+ const files=['src/apps/marathon/centrifuge/fuel-equilibrium.ts','src/apps/marathon/centrifuge/fuel-centrifuge.ts','scientific/equilibrium-composition/oracle.py','tests/fuel-equilibrium.test.ts'];
  mkdirSync('output',{recursive:true});writeFileSync('output/equilibrium-qualification.json',JSON.stringify({schemaVersion:1,status:'pass',scope:'Finite numerical screen, not experimental validation or plot-interpolation qualification',cases:cases.length,gates,
   maxima:{absolute:maxAbsolute,relative:maxRelative,gainAbsolute:maxGainAbsolute,conservation:maxConservation},sourceFiles:Object.fromEntries(files.map(f=>[f,createHash('sha256').update(readFileSync(f)).digest('hex')]))},null,2));
 });

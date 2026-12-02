@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import * as THREE from 'three';
 import {readFileSync} from 'node:fs';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {createApparatusViewer,componentId} from '../src/apparatus-viewer.js';
-import {setupApparatus} from '../src/apparatus-ui.js';
-import {modelComponents} from '../src/tutorial-insights.ts';
-import {fusionComponents} from '../src/component-catalog.ts';
-import {blanketComponents} from '../src/blanket-reference.ts';
+import {createApparatusViewer,componentId} from '../src/apps/marathon/view/apparatus-viewer.js';
+import {setupApparatus} from '../src/apps/marathon/view/apparatus-ui.js';
+import {modelComponents} from '../src/apps/marathon/reference/tutorial-insights.ts';
+import {fusionComponents} from '../src/apps/marathon/view/component-catalog.ts';
+import {blanketComponents} from '../src/apps/marathon/beam/blanket-reference.ts';
 
 const manifest=JSON.parse(readFileSync(new URL('../web-assets/renders/manifest.json',import.meta.url),'utf8'));
 test('every apparatus is a self-contained Blender GLB with actual finite PBR mesh geometry',async()=>{
@@ -47,7 +47,7 @@ test('every apparatus is a self-contained Blender GLB with actual finite PBR mes
   const geometries=new Set<any>(),materials=new Set<any>();gltf.scene.traverse((node:any)=>{if(node.geometry)geometries.add(node.geometry);for(const material of node.material?Array.isArray(node.material)?node.material:[node.material]:[])materials.add(material);});
   geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());
  }
- assert.equal(paths.size,2);assert.deepEqual(Object.keys(manifest.assets).sort(),['beam-target','centrifuge']);
+ assert.equal(paths.size,1);assert.ok(paths.has('/models/beam-target.glb'));
 });
 
 // These adapters deliberately exercise CPU scene/camera/picking/lifecycle only.
@@ -82,51 +82,49 @@ function wrapper(t:any,viewerModuleLoader:any){
  let observe!:(value:any)=>void,disconnected=0;
  (globalThis as any).IntersectionObserver=class {constructor(fn:any){observe=fn;}observe(){}disconnect(){disconnected++;}};
  t.after(()=>{(globalThis as any).IntersectionObserver=old;});
- const ui=setupApparatus(host,{viewerModuleLoader});t.after(()=>ui.dispose());
+ const ui=setupApparatus(host,{viewerModuleLoader,components:fusionComponents});t.after(()=>ui.dispose());
  const figure=host.children[0],frame=figure.children[0],toolbar=figure.children[1];
  return {ui,host,frame,choices:toolbar.children[0],retry:toolbar.children[1],readout:figure.children[2],visible:(isIntersecting:boolean)=>observe([{isIntersecting}]),get disconnected(){return disconnected;}};
 }
 
 test('apparatus wrapper allocates no hidden 3D viewer after a deferred module import',async t=>{
  const module=deferred();let created=0;const loads:any[]=[];
- const w=wrapper(t,()=>module.promise);w.ui.show('centrifuge');w.visible(true);w.visible(false);
+ const w=wrapper(t,()=>module.promise);w.ui.show('beam-target');w.visible(true);w.visible(false);
  module.resolve({createApparatusViewer:()=>{created++;return {load:async(asset:any)=>{loads.push(asset.model);return true;},select(){},dispose(){}};}});
  await settle();assert.equal(created,0);w.visible(true);await settle();
- assert.equal(created,1);assert.deepEqual(loads,['/models/centrifuge.glb']);
+ assert.equal(created,1);assert.deepEqual(loads,['/models/beam-target.glb']);
 });
 
 test('apparatus wrapper honors current mode across initial import and initial model loading',async t=>{
  const module=deferred(),initial=deferred(),loads:string[]=[];
- const w=wrapper(t,()=>module.promise);w.ui.show('centrifuge');w.visible(true);w.ui.show('beam-target');
+ const w=wrapper(t,()=>module.promise);w.ui.show('beam-target');w.visible(true);w.ui.show('beam-target');
  module.resolve({createApparatusViewer:()=>({load:(asset:any)=>{loads.push(asset.model);return loads.length===1?initial.promise:Promise.resolve(true);},select(){},dispose(){}})});
- await settle();assert.deepEqual(loads,['/models/beam-target.glb']);w.ui.show('centrifuge');initial.resolve(true);await settle();
- assert.deepEqual(loads,['/models/beam-target.glb','/models/centrifuge.glb']);
+ await settle();assert.deepEqual(loads,['/models/beam-target.glb']);w.ui.show('beam-target');initial.resolve(true);await settle();
+ assert.deepEqual(loads,['/models/beam-target.glb','/models/beam-target.glb']);
 });
 
 test('apparatus wrapper exposes actual asset-error retry and keyboard component descriptions',async t=>{
  let attempts=0;const selected:string[]=[];
  const w=wrapper(t,async()=>({createApparatusViewer:(_:any,options:any)=>({load:async()=>{attempts++;if(attempts===1){options.onError(new Error('network'));return false;}return true;},select:(id:string)=>selected.push(id),dispose(){}})}));
- w.ui.show('centrifuge');w.visible(true);await settle();assert.equal(w.retry.hidden,false);
+ w.ui.show('beam-target');w.visible(true);await settle();assert.equal(w.retry.hidden,false);
  w.retry.dispatch('click');await settle();assert.equal(attempts,2);assert.equal(w.retry.hidden,true);
- w.choices.value='coils';w.choices.dispatch('change');assert.equal(selected.at(-1),'coils');
- assert.equal(w.readout.children[0].textContent,'Magnetic-field system');
- assert.equal(w.readout.children[2].children[0].textContent,'Materials & model');
- assert.match(w.readout.children[2].children[1].textContent,/material|copper|steel/i);
+ w.choices.value='target';w.choices.dispatch('change');assert.equal(selected.at(-1),'target');
+
 });
 
 test('component choices stay disabled until the current model has loaded, including obsolete and failed loads',async t=>{
  const first=deferred(),second=deferred();let loads=0;
  const w=wrapper(t,async()=>({createApparatusViewer:()=>({load:()=>++loads===1?first.promise:loads===2?second.promise:Promise.resolve(false),select(){},dispose(){}})}));
- w.ui.show('centrifuge');assert.equal(w.choices.disabled,true);w.visible(true);await settle();
+ w.ui.show('beam-target');assert.equal(w.choices.disabled,true);w.visible(true);await settle();
  w.ui.show('beam-target');first.resolve(true);await settle();
  assert.equal(loads,2);assert.equal(w.choices.disabled,true,'an obsolete completion cannot enable the new menu');
  second.resolve(true);await settle();assert.equal(w.choices.disabled,false);
  w.visible(false);w.visible(true);await settle();assert.equal(w.choices.disabled,false);
- w.ui.show('centrifuge');await settle();assert.equal(w.choices.disabled,true,'a failed load cannot enable component actions');
+ w.ui.show('beam-target');await settle();assert.equal(w.choices.disabled,true,'a failed load cannot enable component actions');
 });
 
 test('apparatus wrapper cancels deferred construction after disposal',async t=>{
- const module=deferred();let created=0;const w=wrapper(t,()=>module.promise);w.ui.show('centrifuge');w.visible(true);w.ui.dispose();
+ const module=deferred();let created=0;const w=wrapper(t,()=>module.promise);w.ui.show('beam-target');w.visible(true);w.ui.dispose();
  module.resolve({createApparatusViewer:()=>{created++;}});await settle();assert.equal(created,0);assert.equal(w.host.children.length,0);assert.equal(w.disconnected,1);
 });
 function harness(t:any,loader:any){

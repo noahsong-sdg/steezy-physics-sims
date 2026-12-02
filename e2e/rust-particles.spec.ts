@@ -1,8 +1,8 @@
 import {test,expect,type Page} from '@playwright/test';
 import {readFile,readdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
-import {DEFAULT_DOUBLEWELL,type DoublewellConfig,type simulateDoublewell} from '../src/doublewell-dynamics.js';
-import type {ProducingCodeIdentity} from '../src/producing-code.js';
+import {DEFAULT_DOUBLEWELL,type DoublewellConfig,type simulateDoublewell} from '../src/apps/marathon/reference/doublewell-dynamics.js';
+import type {ProducingCodeIdentity} from '../src/core/provenance/producing-code.js';
 
 type Backend='typescript-reference'|'rust-resident';
 type Result=ReturnType<typeof simulateDoublewell>;

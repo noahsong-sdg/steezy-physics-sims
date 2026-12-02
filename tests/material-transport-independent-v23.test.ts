@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {litStoppingCrossSection} from '../src/deuteron-stopping.js';
-import {DEFAULT_FUSION_BEAM,dtCrossSectionM2,simulateFusionBeam} from '../src/fusion-reactor.js';
-import {simulateTargetLoading,type LoadingSource} from '../src/target-loading.js';
+import {litStoppingCrossSection} from '../src/apps/marathon/beam/deuteron-stopping.js';
+import {DEFAULT_FUSION_BEAM,dtCrossSectionM2,simulateFusionBeam} from '../src/apps/marathon/beam/fusion-reactor.js';
+import {simulateTargetLoading,type LoadingSource} from '../src/apps/marathon/beam/target-loading.js';
 
 function relative(actual:number,expected:number,tolerance:number){
  assert.ok(Math.abs(actual-expected)<=tolerance*Math.max(Math.abs(expected),1e-300),`${actual} versus ${expected}; relative ${Math.abs(actual/expected-1)}`);

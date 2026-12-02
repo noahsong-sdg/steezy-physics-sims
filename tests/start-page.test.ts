@@ -2,12 +2,13 @@ import test,{type TestContext} from 'node:test';
 import assert from 'node:assert/strict';
 import {JSDOM} from 'jsdom';
 import {startPage} from '../scripts/start-page.mjs';
-import {setupGuideReader} from '../src/guide-reader.js';
-import {guideActions} from '../src/guide-topics.js';
+import {setupGuideReader} from '../src/apps/marathon/course/guide-reader.js';
+import {guideActions} from '../src/apps/marathon/course/guide-topics.js';
 
 const origin='https://example.org';
+const actionPage=()=>`<main>${['currentExperiment','look','endSpin','coils'].map(action=>`<section><h2 id="${action==='currentExperiment'?'current':'machine'}"></h2><p class="try-actions"><a data-guide-action="${action}" href="/marathon.html?level=2&try=${action}">Run</a></p></section>`).join('')}<p id="reader-status"></p></main>`;
 type Request={type:string;action?:string;requestId?:string};
-function embedded(t:TestContext,html=startPage()){
+function embedded(t:TestContext,html=actionPage()){
  const dom=new JSDOM(html,{url:`${origin}/start.html`});t.after(()=>dom.window.close());const win=dom.window;
  const sent:{packet:Request;origin:string}[]=[],foreign:Request[]=[];
  const parent={postMessage:(packet:Request,target:string)=>sent.push({packet,origin:target})} as unknown as Window;
@@ -19,7 +20,7 @@ function embedded(t:TestContext,html=startPage()){
  return {win,sent,foreign,parent,opener,result,click,status:()=>win.document.getElementById('reader-status')!};
 }
 function standalone(t:TestContext,stale=false){
- const dom=new JSDOM(startPage(),{url:`${origin}/start.html`});t.after(()=>dom.window.close());const win=dom.window;
+ const dom=new JSDOM(actionPage(),{url:`${origin}/start.html`});t.after(()=>dom.window.close());const win=dom.window;
  let external=0;const navigated:string[]=[];
  if(stale){
   win.name='mass-spinner-start';win.sessionStorage.setItem('mass-spinner:reader-simulator','old-global-window');win.sessionStorage.setItem('mass-spinner:reader-capability','previous-token');
@@ -65,8 +66,8 @@ test('standalone actions navigate this tab with the clicked section and ignore o
   assert.deepEqual(navigated,[]);assert.equal(external(),0);
   for(const [action,section]of [['currentExperiment','current'],['look','machine']] as const){
    win.document.querySelector<HTMLAnchorElement>(`[data-guide-action="${action}"]`)!.click();
-   const target=new URL(navigated.at(-1)!);
-   assert.equal(target.origin,origin);assert.equal(target.pathname,'/');assert.equal(target.searchParams.get('level'),'2');
+   const target:URL=new URL(navigated.at(-1)!);
+   assert.equal(target.origin,origin);assert.equal(target.pathname,'/marathon.html');assert.equal(target.searchParams.get('level'),'2');
    assert.equal(target.searchParams.get('try'),action);assert.equal(target.searchParams.get('lesson'),`/start.html#${section}`);
   }
   assert.equal(navigated.length,2);assert.equal(external(),0);assert.equal(win.document.getElementById('reader-status')!.textContent,'');
@@ -114,7 +115,6 @@ test('action feedback stays inside its ordered instruction and Escape closes onl
  assert.deepEqual(direct.navigated,[]);assert.equal(direct.external(),0);
 });
 
-
 test('embedded web citations open separately while reading links and standalone links stay native',t=>{
  const html='<a id="external" href="https://github.com/noahsong-sdg/mass-spinner" rel="noreferrer">Source</a><a id="local" href="/guide.html">Guide</a><a id="fragment" href="#part">Section</a><a id="email" href="mailto:example@example.org">Email</a>';
  const reader=embedded(t,html),doc=reader.win.document;
@@ -125,7 +125,6 @@ test('embedded web citations open separately while reading links and standalone 
  assert.equal(dom.window.document.querySelector<HTMLAnchorElement>('#external')!.target,'');
  assert.equal(dom.window.document.querySelector<HTMLAnchorElement>('#external')!.rel,'noreferrer');
 });
-
 
 test('Tutorial 1 motivates lithium separation from fusion and keeps controls optional',t=>{
  const dom=new JSDOM(startPage());t.after(()=>dom.window.close());const doc=dom.window.document;

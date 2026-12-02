@@ -2,10 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {JSDOM} from 'jsdom';
-import {plantCycleDiagram,tritiumExtractionDiagram,setupPlantGuide} from '../src/guide-plant.js';
-import {equationPlots} from '../src/equation-plots.js';
+import {plantCycleDiagram,tritiumExtractionDiagram,setupPlantGuide} from '../src/apps/marathon/course/guide-plant.js';
+import {equationPlots} from '../src/apps/marathon/course/equation-plots.js';
 import {understandingPage} from '../scripts/understanding-page.mjs';
-import {numberedTutorials} from '../src/guide-topics.js';
+import {numberedTutorials} from '../src/apps/marathon/course/guide-topics.js';
 
 test('the plant sequence follows startup dependencies and keeps physical locations separate',t=>{
  const dom=new JSDOM(plantCycleDiagram());t.after(()=>dom.window.close());const doc=dom.window.document;

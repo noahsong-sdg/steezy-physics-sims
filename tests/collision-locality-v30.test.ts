@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {axisymmetricCollisionCells,collideAxisymmetricCell,cylindricalVelocity} from '../src/axisymmetric-collisions.ts';
-import {collideCoulombCell,type CoulombScatteringMethod} from '../src/coulomb.ts';
-import {DEFAULT_DOUBLEWELL,simulateDoublewell} from '../src/doublewell-dynamics.ts';
-import {executeSeed} from '../src/convergence.ts';
-import {AMU,type Vec} from '../src/physics.ts';
+import {axisymmetricCollisionCells,collideAxisymmetricCell,cylindricalVelocity} from '../src/apps/marathon/reference/axisymmetric-collisions.ts';
+import {collideCoulombCell,type CoulombScatteringMethod} from '../src/apps/marathon/reference/coulomb.ts';
+import {DEFAULT_DOUBLEWELL,simulateDoublewell} from '../src/apps/marathon/reference/doublewell-dynamics.ts';
+import {executeSeed} from '../src/apps/marathon/reference/convergence.ts';
+import {AMU,type Vec} from '../src/apps/marathon/reference/physics.ts';
 
 const rng=(seed:number)=>()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296;};
 const close=(a:number,b:number,tolerance=1e-11)=>assert.ok(Math.abs(a-b)<=tolerance*Math.max(1,Math.abs(a),Math.abs(b)),`${a} != ${b}`);

@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge} from '../src/fuel-centrifuge.js';
-import {DEFAULT_FUEL_THERMAL,simulateFuelOperation} from '../src/fuel-operation.js';
-import {sampleFuelTransport} from '../src/fuel-transport.js';
-import {fuelLinerState} from '../src/fuel-thermal.js';
+import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge} from '../src/apps/marathon/centrifuge/fuel-centrifuge.js';
+import {DEFAULT_FUEL_THERMAL,simulateFuelOperation} from '../src/apps/marathon/centrifuge/fuel-operation.js';
+import {sampleFuelTransport} from '../src/apps/marathon/centrifuge/fuel-transport.js';
+import {fuelLinerState} from '../src/apps/marathon/centrifuge/fuel-thermal.js';
 
 const config={...DEFAULT_FUEL_CENTRIFUGE,currentA:.01,gasK:500,linerK:1000,durationS:.2};
 const thermal={...DEFAULT_FUEL_THERMAL,enabled:true,spatial:{material:'tungsten' as const,thicknessM:.004,cells:12}};

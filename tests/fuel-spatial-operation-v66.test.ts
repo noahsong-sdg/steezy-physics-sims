@@ -1,10 +1,10 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {advanceFuelSpatialOperation,createFuelSpatialStepper,type FuelSpatialSetup,type FuelSpatialState} from '../src/fuel-spatial-operation.js';
-import {solveFuelCurrent} from '../src/fuel-current.js';
-import {createFuelLiner,initialFuelLinerEnergy,fuelLinerState,tungstenThermalProperties} from '../src/fuel-thermal.js';
-import {fuelArgonNeutralTransport} from '../src/fuel-neutral-transport.js';
-import {advanceFuelGasMass} from '../src/fuel-gas.js';
+import {advanceFuelSpatialOperation,createFuelSpatialStepper,type FuelSpatialSetup,type FuelSpatialState} from '../src/apps/marathon/centrifuge/fuel-spatial-operation.js';
+import {solveFuelCurrent} from '../src/apps/marathon/centrifuge/fuel-current.js';
+import {createFuelLiner,initialFuelLinerEnergy,fuelLinerState,tungstenThermalProperties} from '../src/apps/marathon/centrifuge/fuel-thermal.js';
+import {fuelArgonNeutralTransport} from '../src/apps/marathon/centrifuge/fuel-neutral-transport.js';
+import {advanceFuelGasMass} from '../src/apps/marathon/centrifuge/fuel-gas.js';
 const K=1.380649e-23,sum=(v:readonly number[])=>v.reduce((a,b)=>a+b,0);
 function fixture(){
  const n=4,nz=3,R=.01,L=.1,N=1e19,liner=createFuelLiner({radiusM:R,lengthM:L,thicknessM:.001,cells:3});

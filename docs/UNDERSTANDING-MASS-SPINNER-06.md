@@ -216,4 +216,4 @@ The [public-data assessment](https://fieldwork-plasma-lab.fieldwork-plasma-lab.w
 
 Export the accepted run with its physical time, plot and selected coefficients. Operating maps and saved references do not show an experimentally verified operating range.
 
-[Qualification implementation](../src/fuel-qualification-ui.ts) · [Back to the physics guide](UNDERSTANDING-MASS-SPINNER-02.md)
+[Qualification implementation](../src/apps/marathon/centrifuge/fuel-centrifuge-ui.ts) · [Back to the physics guide](UNDERSTANDING-MASS-SPINNER-02.md)

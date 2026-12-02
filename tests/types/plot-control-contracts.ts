@@ -1,10 +1,10 @@
 /** Compile-only regressions for the shared plot and precision-control APIs. */
-import {renderPlots, reducedConfig, type PlotCurve, type PlotOptions} from '../../src/laboratory.js';
-import {setupPreciseControls, type RangeDescriptor} from '../../src/precise-controls.js';
-import type {IonSpecies} from '../../src/physics.js';
-import type {TransportConfig} from '../../src/transport.js';
-import type {Curve} from '../../src/ensemble.js';
-import type {FuelSceneTools, NumericFuelControlKey} from '../../src/fuel-scene-tools.js';
+import {renderPlots, reducedConfig, type PlotCurve, type PlotOptions} from '../../src/ui/plots/laboratory.js';
+import {setupPreciseControls, type RangeDescriptor} from '../../src/ui/controls/precise-controls.js';
+import type {IonSpecies} from '../../src/apps/marathon/reference/physics.js';
+import type {TransportConfig} from '../../src/apps/marathon/reference/transport.js';
+import type {Curve} from '../../src/apps/marathon/reference/ensemble.js';
+import type {FuelSceneTools, NumericFuelControlKey} from '../../src/apps/marathon/centrifuge/fuel-scene-tools.js';
 
 declare const document: Document;
 declare const host: HTMLElement;

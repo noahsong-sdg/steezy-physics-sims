@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {JSDOM} from 'jsdom';
-import {evaluateNeutronResponse} from '../src/neutron-response.ts';
-import {setupNeutronResponse} from '../src/neutron-response-ui.js';
-import {evolveDecayNetwork} from '../src/decay-network.ts';
+import {evaluateNeutronResponse} from '../src/apps/marathon/beam/neutron-response.ts';
+import {setupNeutronResponse} from '../src/apps/marathon/beam/neutron-response-ui.js';
+import {evolveDecayNetwork} from '../src/apps/marathon/beam/decay-network.ts';
 const packet=JSON.parse(readFileSync(new URL('../web-assets/neutron-response/h1-v38.json',import.meta.url),'utf8'));
 test('actual evaluated OpenMC packet passes all frozen independent holdout gates',()=>{
  assert.equal(packet.qualified,true);assert.equal(packet.nodes.length,6);assert.equal(packet.holdouts.length,5);

@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {renderedRun} from '../src/rendered-run.js';
-import {DEFAULT_COUPLED_TARGET,simulateCoupledTarget} from '../src/coupled-target.js';
-import {DEFAULT_FUSION_BEAM} from '../src/fusion-reactor.js';
+import {renderedRun} from '../src/apps/marathon/beam/rendered-run.js';
+import {DEFAULT_COUPLED_TARGET,simulateCoupledTarget} from '../src/apps/marathon/beam/coupled-target.js';
+import {DEFAULT_FUSION_BEAM} from '../src/apps/marathon/beam/fusion-reactor.js';
 
 test('offline frames retain exact calculated states, shutdown and continuing cooldown',()=>{
  const source={...DEFAULT_FUSION_BEAM,stoppingModel:'geant4-bragg' as const,materialColumnM2:1e22,exposureS:.1};

@@ -29,7 +29,7 @@ test('joins a complete immutable cohort without changing producer receipts',()=>
  assert.equal(result.packet.captureIndexes.length,3);
 });
 test('refuses stale producer cohorts and missing or duplicate capture cases before writing output',()=>{
- for(const change of [(p:typeof fixture,n:number)=>{if(n===2048)p.sourceFiles['src/fuel-gas.ts']='0'.repeat(64);},
+ for(const change of [(p:typeof fixture,n:number)=>{if(n===2048)p.sourceFiles['src/apps/marathon/centrifuge/fuel-gas.ts']='0'.repeat(64);},
   (p:typeof fixture,n:number)=>{if(n===2048)p.conditions.gasWallWK*=2;},
   (p:typeof fixture,n:number)=>{if(n===2048)p.cases.pop();},
   (p:typeof fixture,n:number)=>{if(n===2048)p.cases[1]=p.cases[0];},

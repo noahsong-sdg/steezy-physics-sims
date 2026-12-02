@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {finishFuelHardware} from '../src/fuel-finishes.js';
+import {finishFuelHardware} from '../src/apps/marathon/centrifuge/fuel-finishes.js';
 
 function release(scene:THREE.Object3D){
  const resources=new Set<THREE.BufferGeometry|THREE.Material|THREE.Texture>();

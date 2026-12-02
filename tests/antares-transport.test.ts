@@ -1,10 +1,11 @@
+import {existsSync} from 'node:fs';
 import {test} from 'node:test';
-import {transportFitRegion} from '../src/antares-transport.js';
+import {transportFitRegion} from '../src/apps/antares/antares-transport.js';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {readSicTransport,transportMean} from '../src/antares-transport.js';
+import {readSicTransport,transportMean} from '../src/apps/antares/antares-transport.js';
 
-const record=()=>JSON.parse(readFileSync(new URL('../web-assets/data/antares-sic-transport.json',import.meta.url),'utf8')) as unknown;
+const record=()=>JSON.parse(readFileSync(new URL('./fixtures/antares/antares-sic-transport.json',import.meta.url),'utf8')) as unknown;
 test('the perfect-crystal lesson rejects records with an explicit vacancy',()=>{
  const data=record() as {parameters:Record<string,unknown>};
  data.parameters.vacancy={species:'C',count:1,original_lattice_sites:864};
@@ -30,7 +31,7 @@ test('profile fits preserve the declared excluded bins and reported slopes',()=>
 });
 test('both completed cells retain measured bath conductance and distinct failed screens',()=>{
  const short=readSicTransport(record());
- const long=readSicTransport(JSON.parse(readFileSync(new URL('../web-assets/data/antares-sic-transport-l24.json',import.meta.url),'utf8')));
+ const long=readSicTransport(JSON.parse(readFileSync(new URL('./fixtures/antares/antares-sic-transport-l24.json',import.meta.url),'utf8')));
  assert.equal(long.parameters.atoms,1728);assert.equal(long.analysis.checks.linear_profiles,true);
  assert.equal(long.analysis.checks.branch_agreement,false);assert.equal(long.analysis.checks.block_sampling,false);
  assert.equal(long.profiles.length,short.profiles.length);assert.equal(long.parameters.measurement,short.parameters.measurement);
@@ -63,7 +64,7 @@ test('truncated data, missing scientific screens, and nonfinite values cannot re
 });
 test('the longer record retains the original trajectory prefix and its remaining failed screen',()=>{
  const short=readSicTransport(record());
- const long=readSicTransport(JSON.parse(readFileSync(new URL('../web-assets/data/antares-sic-transport-l12-long.json',import.meta.url),'utf8')));
+ const long=readSicTransport(JSON.parse(readFileSync(new URL('./fixtures/antares/antares-sic-transport-l12-long.json',import.meta.url),'utf8')));
  assert.equal(long.energy.length,1601);assert.equal(long.profiles.length,160);
  assert.ok(Math.abs(long.energy.at(-1)![0]-120)<1e-12);assert.ok(Math.abs(long.profiles.at(-1)!.endTimePs-120)<1e-12);
  assert.deepEqual(long.energy.slice(0,401),short.energy);
@@ -74,7 +75,7 @@ test('the longer record retains the original trajectory prefix and its remaining
 });
 
 test('fourfold extension retains its full 120 ps prefix and unchanged local screens',()=>{
- const load=(name:string)=>readSicTransport(JSON.parse(readFileSync(new URL(`../web-assets/data/${name}`,import.meta.url),'utf8')));
+ const load=(name:string)=>readSicTransport(JSON.parse(readFileSync(antaresRecordPath(`${name}`),'utf8')));
  const prior=load('antares-sic-transport-l12-long.json'),extended=load('antares-sic-transport-l12-480ps.json');
  assert.equal(extended.energy.length,6401);assert.equal(extended.profiles.length,640);
  assert.ok(Math.abs(extended.profiles.at(-1)!.endTimePs-480)<1e-12);
@@ -88,7 +89,7 @@ test('fourfold extension retains its full 120 ps prefix and unchanged local scre
 });
 
 test('completed width and length controls retain their actual geometry and failed screens',()=>{
- const load=(name:string)=>readSicTransport(JSON.parse(readFileSync(new URL(`../web-assets/data/${name}`,import.meta.url),'utf8')));
+ const load=(name:string)=>readSicTransport(JSON.parse(readFileSync(antaresRecordPath(`${name}`),'utf8')));
  const original=load('antares-sic-transport-l24.json'),width=load('antares-sic-transport-l24-fixed-width.json'),length=load('antares-sic-transport-l48.json');
  assert.deepEqual(width.parameters.box_lengths_A,original.parameters.box_lengths_A);
  assert.ok(Math.abs(width.parameters.reservoir_width_A-4.424484495483921)<1e-12);
@@ -103,7 +104,7 @@ test('completed width and length controls retain their actual geometry and faile
 });
 
 test('second seed preserves its failed screens and exposes the shared bath seed',()=>{
- const load=(file:string)=>readSicTransport(JSON.parse(readFileSync(new URL(`../web-assets/data/${file}`,import.meta.url),'utf8')));
+ const load=(file:string)=>readSicTransport(JSON.parse(readFileSync(antaresRecordPath(`${file}`),'utf8')));
  const first=load('antares-sic-transport-l12-long.json'),second=load('antares-sic-transport-l12-seed829174.json');
  assert.deepEqual(first.parameters.random_seeds,{velocity:829173,hot:829174,cold:829175});
  assert.deepEqual(second.parameters.random_seeds,{velocity:829174,hot:829175,cold:829176});
@@ -136,7 +137,7 @@ test('half-record inputs require complete finite data consistent with the displa
 });
 
 test('completed damping control retains matched preparation parameters and both failed screens',()=>{
- const load=(file:string)=>readSicTransport(JSON.parse(readFileSync(new URL(`../web-assets/data/${file}`,import.meta.url),'utf8')));
+ const load=(file:string)=>readSicTransport(JSON.parse(readFileSync(antaresRecordPath(`${file}`),'utf8')));
  const original=load('antares-sic-transport-l12-long.json'),control=load('antares-sic-transport-l12-damping02.json');
  assert.deepEqual(control.parameters.box_lengths_A,original.parameters.box_lengths_A);
  assert.deepEqual(control.parameters.random_seeds,original.parameters.random_seeds);
@@ -150,7 +151,7 @@ test('completed damping control retains matched preparation parameters and both 
 });
 
 test('disjoint-seed repeat preserves its three failed screens and distinct seed identifiers',()=>{
- const data=readSicTransport(JSON.parse(readFileSync(new URL('../web-assets/data/antares-sic-transport-l12-seed929173.json',import.meta.url),'utf8')));
+ const data=readSicTransport(JSON.parse(readFileSync(new URL('./fixtures/antares/antares-sic-transport-l12-seed929173.json',import.meta.url),'utf8')));
  assert.deepEqual(data.parameters.random_seeds,{velocity:929173,hot:929174,cold:929175});
  assert.equal(data.energy.length,1601);assert.equal(data.profiles.length,160);
  assert.deepEqual(Object.entries(data.analysis.checks).filter(([,v])=>!v).map(([k])=>k),['branch_agreement','linear_profiles','block_sampling']);
@@ -161,7 +162,7 @@ test('disjoint-seed repeat preserves its three failed screens and distinct seed 
 });
 
 test('fixed-width L48 retains failed sampling and matches the L12 physical bath width',()=>{
- const data=readSicTransport(JSON.parse(readFileSync(new URL('../web-assets/data/antares-sic-transport-l48-fixed-width.json',import.meta.url),'utf8')));
+ const data=readSicTransport(JSON.parse(readFileSync(new URL('./fixtures/antares/antares-sic-transport-l48-fixed-width.json',import.meta.url),'utf8')));
  const short=readSicTransport(record());
  assert.equal(data.parameters.atoms,3456);assert.equal(data.energy.length,401);assert.equal(data.profiles.length,40);
  assert.ok(Math.abs(data.parameters.reservoir_width_A-short.parameters.reservoir_width_A)<1e-12);
@@ -172,7 +173,7 @@ test('fixed-width L48 retains failed sampling and matches the L12 physical bath 
 });
 
 test('smaller applied temperature difference preserves its failed checks and measured bath response',()=>{
- const data=readSicTransport(JSON.parse(readFileSync(new URL('../web-assets/data/antares-sic-transport-l12-delta100.json',import.meta.url),'utf8')));
+ const data=readSicTransport(JSON.parse(readFileSync(new URL('./fixtures/antares/antares-sic-transport-l12-delta100.json',import.meta.url),'utf8')));
  assert.equal(data.parameters.half_difference,50);
  assert.equal(data.energy.length,1601);assert.equal(data.profiles.length,160);
  assert.deepEqual(Object.entries(data.analysis.checks).filter(([,v])=>!v).map(([k])=>k),['branch_agreement','linear_profiles','block_sampling','half_stability']);
@@ -182,7 +183,7 @@ test('smaller applied temperature difference preserves its failed checks and mea
 });
 
 test('wider transverse record passes unchanged local screens without altering the original failures',()=>{
- const data=readSicTransport(JSON.parse(readFileSync(new URL('../web-assets/data/antares-sic-transport-t4-l12.json',import.meta.url),'utf8')));
+ const data=readSicTransport(JSON.parse(readFileSync(new URL('./fixtures/antares/antares-sic-transport-t4-l12.json',import.meta.url),'utf8')));
  assert.equal(data.parameters.atoms,1536);assert.equal(data.profiles.length,160);assert.equal(data.energy.length,1601);
  assert.equal(Object.keys(data.analysis.checks).length,15);assert.ok(Object.values(data.analysis.checks).every(Boolean));
  assert.ok(Math.abs(data.analysis.result.conductivity_W_per_mK!-3.937134938039595)<1e-10);
@@ -192,7 +193,7 @@ test('wider transverse record passes unchanged local screens without altering th
 });
 
 test('wider-cell repeat retains its complete record and disjoint executed seed block',()=>{
- const data=readSicTransport(JSON.parse(readFileSync(new URL('../web-assets/data/antares-sic-transport-t4-l12-seed929173.json',import.meta.url),'utf8')));
+ const data=readSicTransport(JSON.parse(readFileSync(new URL('./fixtures/antares/antares-sic-transport-t4-l12-seed929173.json',import.meta.url),'utf8')));
  assert.equal(data.parameters.atoms,1536);assert.equal(data.profiles.length,160);assert.equal(data.energy.length,1601);
  assert.deepEqual(data.parameters.random_seeds,{velocity:929173,hot:929174,cold:929175});
  assert.equal(Object.keys(data.analysis.checks).length,15);assert.ok(Object.values(data.analysis.checks).every(Boolean));
@@ -202,7 +203,7 @@ test('wider-cell repeat retains its complete record and disjoint executed seed b
 });
 
 test('five-cell width control preserves local checks and the declared width comparison',()=>{
- const load=(name:string)=>readSicTransport(JSON.parse(readFileSync(new URL(`../web-assets/data/${name}`,import.meta.url),'utf8')));
+ const load=(name:string)=>readSicTransport(JSON.parse(readFileSync(antaresRecordPath(`${name}`),'utf8')));
  const four=load('antares-sic-transport-t4-l12.json'),five=load('antares-sic-transport-t5-l12.json');
  assert.equal(five.parameters.atoms,2400);assert.equal(five.energy.length,1601);assert.equal(five.profiles.length,160);
  assert.equal(Object.keys(five.analysis.checks).length,15);assert.ok(Object.values(five.analysis.checks).every(Boolean));
@@ -215,7 +216,7 @@ test('five-cell width control preserves local checks and the declared width comp
 
 
 test('complete 480 ps bath controls retain failed local checks despite small mean differences',()=>{
- const load=(suffix:string)=>readSicTransport(JSON.parse(readFileSync(new URL(`../web-assets/data/antares-sic-transport-l12-${suffix}.json`,import.meta.url),'utf8')));
+ const load=(suffix:string)=>readSicTransport(JSON.parse(readFileSync(antaresRecordPath(`antares-sic-transport-l12-${suffix}.json`),'utf8')));
  const reference=load('480ps');
  for(const [suffix,failed] of [['damping02-480ps',['half_stability']],['delta100-480ps',['block_sampling','half_stability']]] as const){
   const control=load(suffix);
@@ -230,7 +231,7 @@ test('complete 480 ps bath controls retain failed local checks despite small mea
 
 
 test('complete L24 extension retains its failed shorter prefix and passes local screens',()=>{
- const load=(name:string)=>readSicTransport(JSON.parse(readFileSync(new URL(`../web-assets/data/${name}`,import.meta.url),'utf8')));
+ const load=(name:string)=>readSicTransport(JSON.parse(readFileSync(antaresRecordPath(`${name}`),'utf8')));
  const short=load('antares-sic-transport-l24-fixed-width.json'),long=load('antares-sic-transport-l24-fixed-width-480ps.json');
  assert.equal(long.parameters.atoms,1728);assert.equal(long.energy.length,6401);assert.equal(long.profiles.length,640);
  assert.deepEqual(long.energy.slice(0,short.energy.length),short.energy);
@@ -243,7 +244,7 @@ test('complete L24 extension retains its failed shorter prefix and passes local 
 
 
 test('complete L48 extension preserves its shorter prefix and passes local screens',()=>{
- const load=(name:string)=>readSicTransport(JSON.parse(readFileSync(new URL(`../web-assets/data/${name}`,import.meta.url),'utf8')));
+ const load=(name:string)=>readSicTransport(JSON.parse(readFileSync(antaresRecordPath(`${name}`),'utf8')));
  const short=load('antares-sic-transport-l48-fixed-width.json'),long=load('antares-sic-transport-l48-fixed-width-480ps.json');
  assert.equal(long.parameters.atoms,3456);assert.equal(long.energy.length,6401);assert.equal(long.profiles.length,640);
  assert.deepEqual(long.energy.slice(0,short.energy.length),short.energy);
@@ -261,7 +262,7 @@ test('interactive fit regions match the independent Python diagnostic without ch
   ['antares-sic-transport-l24-fixed-width-480ps.json',[5.226134248983802,5.1057780402968245,4.579405056783369]],
   ['antares-sic-transport-l48-fixed-width-480ps.json',[6.504640051696837,6.718979718609004,6.4133598749393075]],
  ] as const){
-  const data=readSicTransport(JSON.parse(readFileSync(new URL(`../web-assets/data/${name}`,import.meta.url),'utf8'))),before=JSON.stringify(data);
+  const data=readSicTransport(JSON.parse(readFileSync(antaresRecordPath(`${name}`),'utf8'))),before=JSON.stringify(data);
   for(const trim of [0,1,2] as const){
    const fit=transportFitRegion(data,trim);
    assert.ok(Math.abs(fit.mean!-expected[trim])<1e-9);
@@ -275,7 +276,7 @@ test('interactive fit regions match the independent Python diagnostic without ch
 
 
 test('the completed disjoint-seed extension retains its failed shorter prefix',()=>{
- const load=(name:string)=>readSicTransport(JSON.parse(readFileSync(new URL(`../web-assets/data/${name}`,import.meta.url),'utf8')));
+ const load=(name:string)=>readSicTransport(JSON.parse(readFileSync(antaresRecordPath(`${name}`),'utf8')));
  const short=load('antares-sic-transport-l12-seed929173.json');
  const long=load('antares-sic-transport-l12-480ps-seed929173.json');
  assert.equal(long.energy.length,6401);assert.equal(long.profiles.length,640);
@@ -291,3 +292,5 @@ test('the completed disjoint-seed extension retains its failed shorter prefix',(
  const a=reference.analysis.result.conductivity_W_per_mK!,b=long.analysis.result.conductivity_W_per_mK!;
  assert.ok(Math.abs(Math.abs(a-b)/((a+b)/2)-.007090271814395287)<1e-12);
 });
+
+function antaresRecordPath(name:string){const shipped=new URL(`../web-assets/data/${name}`,import.meta.url);return existsSync(shipped)?shipped:new URL(`./fixtures/antares/${name}`,import.meta.url);}

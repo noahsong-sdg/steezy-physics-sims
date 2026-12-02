@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {type Vec} from '../src/physics.js';
-import {DEFAULT_DOUBLEWELL,simulateDoublewell} from '../src/doublewell-dynamics.js';
-import {inspectDoublewellRegime} from '../src/doublewell-regime.js';
-import {DEFAULT_FAILURE_BUDGETS,failureBudgets} from '../src/failure-budgets.js';
-import {section3Coverage} from '../src/failure-catalog.js';
+import {type Vec} from '../src/apps/marathon/reference/physics.js';
+import {DEFAULT_DOUBLEWELL,simulateDoublewell} from '../src/apps/marathon/reference/doublewell-dynamics.js';
+import {inspectDoublewellRegime} from '../src/apps/marathon/reference/doublewell-regime.js';
+import {DEFAULT_FAILURE_BUDGETS,failureBudgets} from '../src/apps/marathon/reference/failure-budgets.js';
+import {section3Coverage} from '../src/apps/marathon/reference/failure-catalog.js';
 
 const qe=1.602176634e-19,eps=8.8541878128e-12,amu=1.66053906660e-27;
 const close=(a:number,b:number)=>assert.ok(Math.abs(a-b)<2e-11*Math.max(Math.abs(a),Math.abs(b),1e-30),`${a} != ${b}`);

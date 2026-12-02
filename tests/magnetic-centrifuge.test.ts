@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {magneticCentrifuge,type MagneticCentrifugeConfig} from '../src/magnetic-centrifuge.js';
-import {gaussianCentrifuge} from '../src/gaussian-centrifuge.js';
-import {AMU,E_CHARGE} from '../src/physics.js';
-import {centrifugeDiagnostics} from '../src/centrifuge-diagnostics.js';
+import {magneticCentrifuge,type MagneticCentrifugeConfig} from '../src/apps/marathon/reference/magnetic-centrifuge.js';
+import {gaussianCentrifuge} from '../src/apps/marathon/reference/gaussian-centrifuge.js';
+import {AMU,E_CHARGE} from '../src/apps/marathon/reference/physics.js';
+import {centrifugeDiagnostics} from '../src/apps/marathon/reference/centrifuge-diagnostics.js';
 
 const MU0=1.25663706127e-6;
 const c:MagneticCentrifugeConfig={radius:.2,densityWidthM:.1,axisDensityM3:1e19,

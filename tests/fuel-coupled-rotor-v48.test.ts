@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge} from '../src/fuel-centrifuge.js';
-import {advanceFuelCoupledStep,sampleFuelTransport,simulateFuelTransport} from '../src/fuel-transport.js';
+import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge} from '../src/apps/marathon/centrifuge/fuel-centrifuge.js';
+import {advanceFuelCoupledStep,sampleFuelTransport,simulateFuelTransport} from '../src/apps/marathon/centrifuge/fuel-transport.js';
 
 const U=1.66053906892e-27;
 function setup(){

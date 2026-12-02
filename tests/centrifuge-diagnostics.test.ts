@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { centrifugeDiagnostics } from '../src/centrifuge-diagnostics.js';
-import { centrifuge, type CentrifugeResult } from '../src/centrifuge.js';
-import { AMU, E_CHARGE } from '../src/physics.js';
+import { centrifugeDiagnostics } from '../src/apps/marathon/reference/centrifuge-diagnostics.js';
+import { centrifuge, type CentrifugeResult } from '../src/apps/marathon/reference/centrifuge.js';
+import { AMU, E_CHARGE } from '../src/apps/marathon/reference/physics.js';
 
 const close = (a: number | null, b: number, tolerance = 1e-12) =>
   assert.ok(a !== null && Math.abs(a - b) < tolerance, `${a} != ${b}`);

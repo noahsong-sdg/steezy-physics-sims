@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge,type FuelConfig} from '../src/fuel-centrifuge.ts';
-import {DEFAULT_FUEL_THERMAL,simulateFuelOperation,type FuelOperation} from '../src/fuel-operation.ts';
-import {sampleFuelTransport} from '../src/fuel-transport.ts';
-import {publicInputCoverage,publicSensitivityPlan,publicSensitivitySample} from '../src/public-sensitivity.ts';
+import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge,type FuelConfig} from '../src/apps/marathon/centrifuge/fuel-centrifuge.ts';
+import {DEFAULT_FUEL_THERMAL,simulateFuelOperation,type FuelOperation} from '../src/apps/marathon/centrifuge/fuel-operation.ts';
+import {sampleFuelTransport} from '../src/apps/marathon/centrifuge/fuel-transport.ts';
+import {publicInputCoverage,publicSensitivityPlan,publicSensitivitySample} from '../src/apps/marathon/reference/public-sensitivity.ts';
 
-const identity={schemaVersion:1 as const,algorithm:'sha256' as const,sourceHash:'a'.repeat(64),sourceFiles:{'src/worker.ts':'b'.repeat(64)}};
+const identity={schemaVersion:1 as const,algorithm:'sha256' as const,sourceHash:'a'.repeat(64),sourceFiles:{'src/apps/marathon/worker/worker.ts':'b'.repeat(64)}};
 const config={...DEFAULT_FUEL_CENTRIFUGE,durationS:.001};
 const operation:FuelOperation={schemaVersion:1,events:[],thermal:{...DEFAULT_FUEL_THERMAL}};
 function reply(c:FuelConfig=config,o=operation){

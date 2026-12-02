@@ -6,28 +6,28 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {performance} from 'node:perf_hooks';
-import {DEFAULT_FUEL_CENTRIFUGE, simulateFuelCentrifuge} from '../../src/fuel-centrifuge.js';
+import {DEFAULT_FUEL_CENTRIFUGE, simulateFuelCentrifuge} from '../../src/apps/marathon/centrifuge/fuel-centrifuge.js';
 import {
  advanceFuelCoupledStep,
  advanceFuelRadialMass,
  simulateFuelTransport,
  type FuelTransportResult,
-} from '../../src/fuel-transport.js';
+} from '../../src/apps/marathon/centrifuge/fuel-transport.js';
 import {
  advanceFuelLiner,
  createFuelLiner,
  initialFuelLinerEnergy,
-} from '../../src/fuel-thermal.js';
+} from '../../src/apps/marathon/centrifuge/fuel-thermal.js';
 import {
  DEFAULT_FUEL_THERMAL,
  simulateFuelOperation,
  type FuelOperation,
-} from '../../src/fuel-operation.js';
+} from '../../src/apps/marathon/centrifuge/fuel-operation.js';
 import {
  createRustFuelTransportKernel,
  type FuelTransportExports,
  type RustFuelTransportKernel,
-} from '../../src/rust-fuel-transport.js';
+} from '../../src/apps/marathon/worker/rust-fuel-transport.js';
 
 const REL_TOL = 1e-11;
 const ABS_FLOOR = 1e-13;

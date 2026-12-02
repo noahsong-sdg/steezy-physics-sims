@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge,type FuelConfig} from '../src/fuel-centrifuge.js';
-import {comparisonDomain,comparisonFrame,computeFuelOperatingMap,FUEL_MAP_METRICS,pinFuelExperiment} from '../src/fuel-experiments.js';
+import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge,type FuelConfig} from '../src/apps/marathon/centrifuge/fuel-centrifuge.js';
+import {comparisonDomain,comparisonFrame,computeFuelOperatingMap,FUEL_MAP_METRICS,pinFuelExperiment} from '../src/apps/marathon/centrifuge/fuel-experiments.js';
 
-const identity={schemaVersion:1 as const,algorithm:'sha256' as const,sourceHash:'a'.repeat(64),sourceFiles:{'src/fuel-centrifuge.ts':'b'.repeat(64)}};
+const identity={schemaVersion:1 as const,algorithm:'sha256' as const,sourceHash:'a'.repeat(64),sourceFiles:{'src/apps/marathon/centrifuge/fuel-centrifuge.ts':'b'.repeat(64)}};
 const accepted=(changes:Partial<FuelConfig>={})=>({result:simulateFuelCentrifuge({...DEFAULT_FUEL_CENTRIFUGE,...changes}),producingCode:structuredClone(identity)});
 const close=(a:number,b:number)=>assert.ok(Math.abs(a-b)<=1e-12*Math.max(1,Math.abs(b)),`${a} != ${b}`);
 
@@ -11,10 +11,10 @@ test('pinning captures only accepted state with immutable nested config, result,
  const original=accepted(),camera={position:[1,2,3],target:[0,0,0],up:[0,1,0]};
  const pin=pinFuelExperiment(original,{camera,timeS:.5,mode:'spin'});
  original.result.config.currentA=.19;original.result.profiles[0].lightDensityRatio=900;
- original.producingCode.sourceFiles['src/fuel-centrifuge.ts']='c'.repeat(64);camera.position[0]=9;
+ original.producingCode.sourceFiles['src/apps/marathon/centrifuge/fuel-centrifuge.ts']='c'.repeat(64);camera.position[0]=9;
  assert.equal(pin.config.currentA,DEFAULT_FUEL_CENTRIFUGE.currentA);
  assert.notEqual(pin.result.profiles[0].lightDensityRatio,900);
- assert.equal(pin.producingCode!.sourceFiles['src/fuel-centrifuge.ts'],'b'.repeat(64));
+ assert.equal(pin.producingCode!.sourceFiles['src/apps/marathon/centrifuge/fuel-centrifuge.ts'],'b'.repeat(64));
  assert.equal(pin.camera!.position[0],1);assert.equal(pin.timeS,.5);assert.equal(pin.mode,'spin');
  assert.equal(pin.config,pin.result.config);
  for(const value of [pin,pin.result,pin.config,pin.result.profiles,pin.result.profiles[0],pin.camera,pin.camera!.position,pin.producingCode!.sourceFiles])

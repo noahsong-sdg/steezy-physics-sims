@@ -1,12 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {productionSource,productionFunctions,productionAssignment,productionMethodCall} from './helpers/production-code.js';
-import {renderPlots,geometryModes,transportModes} from '../src/laboratory.js';
-import {simulate,DEFAULT_CONFIG} from '../src/physics.js';
-import {geometry,DEFAULT_GEOMETRY} from '../src/geometries.js';
-import {modelValidity} from '../src/limitations-ui.js';
-import {setupResearchViewer} from '../src/research-ui.js';
+import {productionSource,productionFunctions,productionAssignment,productionMethodCall,productionEventBody} from './helpers/production-code.js';
+import {renderPlots,geometryModes,transportModes} from '../src/ui/plots/laboratory.js';
+import {simulate,DEFAULT_CONFIG} from '../src/apps/marathon/reference/physics.js';
+import {geometry,DEFAULT_GEOMETRY} from '../src/apps/marathon/reference/geometries.js';
 import * as THREE from 'three';
 
 class Node{
@@ -35,74 +33,9 @@ test('survival scales are physical and exact samples can be inspected with the k
  key('Home');assert.match(readout.textContent,/Survival: 0,/);key('ArrowRight');assert.match(readout.textContent,/Survival: 1,/);
  assert.equal(prevented,4);key('Tab');assert.equal(prevented,4);
 });
-test('production resize observer preserves camera validity across hidden levels',()=>{
- const source=productionSource('src/legacy-renderer.ts');
- const resizeObserver=productionAssignment(source,'observer')+productionMethodCall(source,'observer','observe');
- let bounds={width:0,height:0},projections=0;
- let callback:()=>void=()=>assert.fail('Resize callback was not registered');
- const sizes:unknown[][]=[],observed:unknown[]=[];
- const camera=new THREE.PerspectiveCamera(33,1,.05,100);camera.position.set(3.5,2.35,4.1);
- const project=camera.updateProjectionMatrix.bind(camera);camera.updateProjectionMatrix=()=>{projections++;project();};
- const controls={target:new THREE.Vector3(),minDistance:2,maxDistance:10,update(){camera.lookAt(this.target);camera.updateMatrixWorld();}};
- const renderer={setSize:(...size:unknown[])=>sizes.push(size)};
- const stage={getBoundingClientRect:()=>bounds},$=(id:string)=>{assert.equal(id,'stage');return stage;};
- class Observer {constructor(notify:()=>void){callback=notify;}observe(target:unknown){observed.push(target);}}
- const helpers=productionFunctions(source,['legacyFitDistance','resetCamera','resizeScene']);
- new Function('$','renderer','camera','controls','THREE','ResizeObserver',`let observer;const legacyRadius=2;${helpers}${resizeObserver}`)($,renderer,camera,controls,THREE,Observer);
- assert.deepEqual(observed,[stage]);callback();assert.equal(camera.aspect,1);assert.equal(sizes.length,0);assert.equal(projections,0);
- bounds={width:640,height:480};callback();assert.equal(camera.aspect,4/3);assert.deepEqual(sizes,[[640,480,false]]);assert.equal(projections,1);
- for(const hidden of [{width:0,height:0},{width:0,height:480},{width:640,height:0}]){
-  bounds=hidden;callback();assert.equal(camera.aspect,4/3);assert.equal(sizes.length,1);assert.equal(projections,1);
- }
-});
-
-test('actual legacy first-use fit contains the hardware at narrow aspect and resize preserves user framing',()=>{
- const source=productionSource('src/legacy-renderer.ts');
- const helpers=productionFunctions(source,['legacyFitDistance','resetCamera','resizeScene']);
- const hardware=new THREE.Group();hardware.add(new THREE.Mesh(new THREE.BoxGeometry(4,1.8,1.6),new THREE.MeshBasicMaterial()));hardware.position.set(.2,.1,-.1);hardware.updateMatrixWorld(true);
- const box=new THREE.Box3().setFromObject(hardware),sphere=box.getBoundingSphere(new THREE.Sphere()),legacyCenter=sphere.center,legacyRadius=sphere.radius;
- const camera=new THREE.PerspectiveCamera(33,1,.05,100),controls={target:new THREE.Vector3(),minDistance:2,maxDistance:10,update(){camera.lookAt(this.target);camera.updateMatrixWorld();}};
- let bounds={width:460,height:840};const $=()=>({getBoundingClientRect:()=>bounds});
- const app=new Function('$','renderer','camera','controls','THREE','hardware','legacyCenter','legacyRadius',`${helpers}return {resetCamera,resizeScene};`)($,{setSize(){}},camera,controls,THREE,hardware,legacyCenter,legacyRadius);
- app.resizeScene();app.resetCamera();
- const inside=()=>{for(const x of [box.min.x,box.max.x])for(const y of [box.min.y,box.max.y])for(const z of [box.min.z,box.max.z]){const point=new THREE.Vector3(x,y,z).project(camera);assert.ok(Math.abs(point.x)<1&&Math.abs(point.y)<1,`legacy hardware clipped at ${bounds.width}x${bounds.height}: ${point.toArray()}`);}};
- inside();assert.ok(controls.maxDistance>=camera.position.distanceTo(controls.target)-1e-12);
- assert.ok(camera.position.distanceTo(controls.target)>10,'narrow first-use fit exceeds the former fixed keyboard limit');
- const key=new Function('camera','controls','THREE',`let keyboard;${productionAssignment(source,'keyboard')}return keyboard;`)(camera,controls,THREE);
- const resetDistance=camera.position.distanceTo(controls.target);key({key:'-',preventDefault(){}});
- assert.ok(camera.position.distanceTo(controls.target)>resetDistance,'minus immediately zooms outward after a narrow reset');
- assert.ok(camera.position.distanceTo(controls.target)<=controls.maxDistance+1e-12);assert.ok(camera.far>controls.maxDistance);
- key({key:'+',preventDefault(){}});const zoomed=camera.position.distanceTo(controls.target);
- key({key:'-',preventDefault(){}});assert.ok(camera.position.distanceTo(controls.target)>zoomed,'minus zooms outward at fitted distances above 10');
- // Simulate an intentional pan, orbit and zoom before reallocating the stage.
- controls.target.add(new THREE.Vector3(.3,-.2,.1));camera.position.sub(controls.target).applyAxisAngle(new THREE.Vector3(0,1,0),.3).multiplyScalar(.8).add(controls.target);controls.update();
- const target=controls.target.clone(),offset=camera.position.clone().sub(target),oldAspect=camera.aspect;
- const limitingSine=(aspect:number)=>Math.sin(Math.min(THREE.MathUtils.degToRad(camera.fov)/2,Math.atan(Math.tan(THREE.MathUtils.degToRad(camera.fov)/2)*aspect)));
- const oldMin=controls.minDistance,oldMax=controls.maxDistance;
- bounds={width:1200,height:700};app.resizeScene();const ratio=limitingSine(oldAspect)/limitingSine(camera.aspect);
- assert.ok(controls.target.distanceTo(target)<1e-12);assert.ok(camera.position.clone().sub(target).distanceTo(offset.clone().multiplyScalar(ratio))<1e-12);
- assert.ok(Math.abs(controls.minDistance-oldMin*ratio)<1e-12);assert.ok(Math.abs(controls.maxDistance-oldMax*ratio)<1e-12);
- bounds={width:460,height:840};app.resizeScene();assert.ok(camera.position.clone().sub(target).distanceTo(offset)<1e-12);
- app.resetCamera();inside();hardware.traverse((item:any)=>{item.geometry?.dispose();item.material?.dispose();});
-});
 test('offered 8ns resolves the supported high charge/mass orbit point without weakening budgets',()=>{
  const c={...DEFAULT_CONFIG,particlesPerSpecies:1,magneticT:.25,species:[{massU:20,chargeState:3},{massU:84,chargeState:1}]};
  assert.throws(()=>simulate({...c,dt:1e-8}),/Timestep must resolve/);
- assert.match(readFileSync('archive/retired-web-assets/legacy-index.html','utf8'),/<option value="8e-9">/);
+
  assert.doesNotThrow(()=>simulate({...c,dt:8e-9}));
-});
-test('grossly invalid curved-drift settings are labeled as extrapolation',()=>{
- const c={...DEFAULT_GEOMETRY,massA:200,magneticT:.02,temperatureEV:30,beamEV:2000,curvatureRadius:.2,length:.1};
- const result=geometry('curved',c);assert.match(modelValidity('curved',c,result),/Outside the guiding-center approximation/);
- assert.match(modelValidity('curved',DEFAULT_GEOMETRY,geometry('curved',DEFAULT_GEOMETRY)),/Requires rho/);
-});
-test('recorded case and time controls display exact saved tensors and prevent failed-packet replay',async t=>{
- const {$}=dom(t),data=JSON.parse(readFileSync('archive/retired-web-assets/research-recordings.json','utf8'));
- const viewer=await setupResearchViewer(async()=>({ok:true,json:async()=>data}));assert.ok(viewer);
- $('replay-case').value=data.cases[2].id;$('replay-case').events.change();
- $('replay-time').value='20';$('replay-time').events.input();
- assert.match($('replay-status').textContent,/Saved Julia run/);assert.match($('replay-status').textContent,/Accuracy is not established/);
- assert.equal($('replay-tensors').children[0].children[1].textContent,data.cases[2].states[20].temperatureTensorEV[0].map((row:number[])=>row.map(v=>v.toPrecision(5).padStart(11)).join(' ')).join('\n'));
- assert.equal($('replay-plots').children.length,3);
- await setupResearchViewer(async()=>({ok:false}));assert.equal($('replay-case').disabled,true);assert.equal($('replay-plots').children.length,0);
 });

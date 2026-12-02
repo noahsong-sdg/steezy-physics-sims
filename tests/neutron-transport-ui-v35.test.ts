@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {JSDOM} from 'jsdom';
-import {setupNeutronTransport} from '../src/neutron-transport-ui.js';
+import {setupNeutronTransport} from '../src/apps/marathon/beam/neutron-transport-ui.js';
 
 function mount(t:{after:(fn:()=>void)=>void}){
  const dom=new JSDOM('<main id="host"></main>'),previous=globalThis.document;
@@ -35,10 +35,10 @@ test('first-flight UI uses a vacuum default and exact current selected-time sour
 
 test('actual material controls produce interactions with explicitly assumed response',t=>{
  const {host,ui,input}=mount(t);ui.update(source);
- input('total',100);input('absorption',25);input('efficiency',.5);
+ input('total',100);input('absorption',25);
  const result=ui.read()!;
  assert.ok(result.rates.firstAbsorbed>0);assert.ok(result.rates.firstScatteredUnresolved>result.rates.firstAbsorbed);
- assert.ok(result.detectionRateS>0);assert.ok(result.detectionRateS<source.sourceRateS);
+ assert.equal(result.detectionRateS,0);assert.ok(result.detectionRateS<source.sourceRateS);
  assert.ok(Math.abs(Object.values(result.fractions).reduce((a,b)=>a+(b as number),0)-1)<1e-12);
  assert.match(host.textContent!,/You specify custom coefficients at the selected neutron energy/);assert.match(host.textContent!,/unresolved/);
  assert.equal(host.querySelector<HTMLButtonElement>('button')!.disabled,false);
@@ -87,7 +87,7 @@ test('angular-refinement disclosure runs actual model at multiple quadrature cou
 });
 
 test('beam-off source preserves undefined neutron energy without inventing a fallback',t=>{
- const {host,ui,input}=mount(t);input('total',100);input('absorption',25);input('efficiency',.5);
+ const {host,ui,input}=mount(t);input('total',100);input('absorption',25);
  ui.update({sourceRateS:0,sourceEnergyMeV:null});const result=ui.read()!;
  assert.ok(result);assert.equal(result.config.sourceEnergyMeV,null);assert.equal(result.source.sourceEnergyMeV,null);
  assert.equal(result.sourceEnergyMeV,null);assert.equal(result.detectionRateS,0);

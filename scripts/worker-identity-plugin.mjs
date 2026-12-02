@@ -10,7 +10,7 @@ const hash=value=>createHash('sha256').update(value).digest('hex');
 /** @param {string} root @param {readonly string[]} additionalSources @returns {import("vite").Plugin} */
 export function workerIdentityPlugin(root,additionalSources=[]){
  root=realpathSync(root);
- const identityModule=resolve(root,'src/worker-identity.ts');
+ const identityModule=resolve(root,'src/apps/marathon/worker/worker-identity.ts');
  return {
   name:'worker-producing-code',
   transform(_code,id){

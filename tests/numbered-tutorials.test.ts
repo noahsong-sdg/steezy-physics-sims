@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {JSDOM} from 'jsdom';
-import {numberedTutorials,guideActions} from '../src/guide-topics.js';
+import {numberedTutorials,guideActions} from '../src/apps/marathon/course/guide-topics.js';
 import {understandingPage} from '../scripts/understanding-page.mjs';
-import {setupGuideReader} from '../src/guide-reader.js';
+import {setupGuideReader} from '../src/apps/marathon/course/guide-reader.js';
 
 const revision='8cab091a3458a050142049f9227238d18e51b53d';
 test('03–07 are self-contained readers with rendered math, diagrams, valid control actions and sequential links',t=>{

@@ -1,6 +1,6 @@
-import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge,radialCDF} from '../src/fuel-centrifuge.js';
-import {simulateFuelTransport,sampleFuelTransport} from '../src/fuel-transport.js';
-import type {ViewData} from '../src/guide-views.js';
+import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge,radialCDF} from '../src/apps/marathon/centrifuge/fuel-centrifuge.js';
+import {simulateFuelTransport,sampleFuelTransport} from '../src/apps/marathon/centrifuge/fuel-transport.js';
+import type {ViewData} from '../src/apps/marathon/course/guide-views.js';
 
 /** Use the existing constant-temperature solver for this fixed teaching example. */
 export function viewExampleData():ViewData{

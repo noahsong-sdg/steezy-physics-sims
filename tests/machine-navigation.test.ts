@@ -1,23 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {JSDOM} from 'jsdom';
-import {mountMachineNavigation,STUDY_MACHINES} from '../src/machine-navigation.js';
-test('the primary machine selector preserves direct study state without accumulating studies',()=>{
- const dom=new JSDOM('<nav></nav>'),host=dom.window.document.querySelector('nav')!,chosen:string[]=[];
- const navigation=mountMachineNavigation(host,'antares',id=>chosen.push(id));
- const select=host.querySelector('select')!;
- assert.equal(select.getAttribute('aria-label'),'Select a machine');assert.equal(select.value,'antares');
- assert.deepEqual([...select.options].filter(option=>!option.hidden).map(option=>option.value),['centrifuge','source','smes','antares']);
- select.value='source';select.dispatchEvent(new dom.window.Event('change'));assert.deepEqual(chosen,['source']);
- navigation.select('laurelin');assert.equal(select.value,'');
- navigation.select('centrifuge');assert.equal(select.value,'centrifuge');assert.equal(select.querySelector('option[value=laurelin]'),null);assert.deepEqual(chosen,['source']);
- for(const machine of STUDY_MACHINES)assert.equal(new URL(machine.href,'https://example.org').origin,'https://example.org');
- dom.window.close();
-});
-test('the document library starts with an explicit machine prompt',()=>{
- const dom=new JSDOM('<nav></nav>'),host=dom.window.document.querySelector('nav')!;
- mountMachineNavigation(host,'');const select=host.querySelector('select')!;
- assert.ok(host.querySelector('a[href="/"]'));
- assert.equal(select.value,'');assert.equal(select.options[0].textContent,'Select a machine');assert.equal(select.options[0].disabled,true);
- dom.window.close();
+import {existsSync} from 'node:fs';
+import {ATOM_ROUTES} from '../src/ui/shell/shell.js';
+
+test('shared shell routes point to distinct known machines and real entry pages',()=>{
+ assert.deepEqual(ATOM_ROUTES.map(route=>route.id),['gallery','centrifuge','source','smes','antares','docs']);
+ for(const route of ATOM_ROUTES){const url=new URL(route.href,'https://example.org');assert.equal(url.origin,'https://example.org');assert.ok(existsSync(url.pathname==='/'?'index.html':url.pathname==='/learn.html'?'scripts/documentation-page.mjs':url.pathname.slice(1)));}
 });

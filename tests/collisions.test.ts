@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {elasticCollision,collisionProbability} from '../src/collisions.js';
-import type {Vec} from '../src/physics.js';
+import {elasticCollision,collisionProbability} from '../src/apps/marathon/reference/collisions.js';
+import type {Vec} from '../src/apps/marathon/reference/physics.js';
 
 const close=(actual:number,expected:number,tolerance=1e-12)=>
   assert.ok(Math.abs(actual-expected)<=tolerance*Math.max(1,Math.abs(expected)),`${actual} != ${expected}`);

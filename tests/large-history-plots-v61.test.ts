@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {JSDOM} from 'jsdom';
-import {renderPlots} from '../src/laboratory.js';
+import {renderPlots} from '../src/ui/plots/laboratory.js';
 
 test('six refined-history ledger curves bound display paths and retain exact inspection and plot extrema',t=>{
  const {window}=new JSDOM('<div id="plots"></div>');

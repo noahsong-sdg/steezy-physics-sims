@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadRustParticles} from '../../scripts/load-rust-particles.js';
-import {DEFAULT_DOUBLEWELL} from '../../src/doublewell-dynamics.js';
-import {inspectDoublewellRegime,inspectSampledDoublewellRegime} from '../../src/doublewell-regime.js';
-import {AMU,E_CHARGE,type Vec} from '../../src/physics.js';
+import {DEFAULT_DOUBLEWELL} from '../../src/apps/marathon/reference/doublewell-dynamics.js';
+import {inspectDoublewellRegime,inspectSampledDoublewellRegime} from '../../src/apps/marathon/reference/doublewell-regime.js';
+import {AMU,E_CHARGE,type Vec} from '../../src/apps/marathon/reference/physics.js';
 function thermal(massU:number,temperatureEV:number,drift:Vec=[0,0,0],chargeState=1){
  const speed=Math.sqrt(5*E_CHARGE*temperatureEV/(2*AMU*massU));
  return [0,1,2].flatMap(axis=>[-1,1].map(sign=>({massU,chargeState,active:true,position:[.01,.01,.1] as Vec,
@@ -67,7 +67,7 @@ test('native regime sampling enforces the two physical species boundary',async()
  }finally{kernel.dispose();}
 });
 test('collisionless ring selections retain their existing diagnostic path',async()=>{
- const {simulateDoublewell}=await import('../../src/doublewell-dynamics.js');
+ const {simulateDoublewell}=await import('../../src/apps/marathon/reference/doublewell-dynamics.js');
  const kernel=await loadRustParticles(true);
  try{const result=simulateDoublewell({...DEFAULT_DOUBLEWELL,collisionMethod:'axisymmetric',collisions:false,particlesPerSpecies:16,duration:1e-9},'interactive',kernel);
   assert.equal(result.regimeHistory.length,2);assert.ok(result.regimeHistory.every(h=>h.assessment.observed.occupiedCells>0));

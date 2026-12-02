@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {advanceTargetConduction,type TargetConductionConfig} from '../src/target-conduction.ts';
+import {advanceTargetConduction,type TargetConductionConfig} from '../src/apps/marathon/beam/target-conduction.ts';
 
 const close=(a:number,b:number,tol=1e-11)=>assert.ok(Math.abs(a-b)<=tol*Math.max(1,Math.abs(b)),`${a} != ${b}`);
 const slab=(n:number):TargetConductionConfig=>({cells:Array.from({length:n},()=>({widthM:1/n,conductivityWMK:1,volumetricHeatCapacityJm3K:1})),coolantK:300,backHeatTransferWM2K:0});

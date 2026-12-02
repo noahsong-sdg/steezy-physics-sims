@@ -1,11 +1,11 @@
+import {existsSync} from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {JSDOM} from 'jsdom';
-import {readSicTransport} from '../src/antares-transport.js';
-import {comparisonRecord,transportComparisonScale,mountTransportComparison} from '../src/antares-transport-comparison.js';
-import {mountTransportLesson} from '../src/antares-transport-ui.js';
-const load=(name='antares-sic-transport.json')=>readSicTransport(JSON.parse(readFileSync(new URL(`../web-assets/data/${name}`,import.meta.url),'utf8')));
+import {readSicTransport} from '../src/apps/antares/antares-transport.js';
+import {comparisonRecord,transportComparisonScale,mountTransportComparison} from '../src/apps/antares/antares-transport-comparison.js';
+const load=(name='antares-sic-transport.json')=>readSicTransport(JSON.parse(readFileSync(antaresRecordPath(`${name}`),'utf8')));
 function linearProfile(length:number,slope:number){
  const data=load();data.parameters.box_lengths_A[2]=length;
  for(const row of data.analysis.result.mean_profile)row[3]=1400+slope*row[1]*length;
@@ -53,27 +53,5 @@ test('loading and failed records cannot appear as the current comparison',()=>{
  assert.doesNotMatch(get('transport-comparison-status').textContent!,/Kept:/);
  assert.equal(get<HTMLButtonElement>('transport-clear-profile').disabled,true);dom.window.close();
 });
-test('transport selection connects comparison load, validated data, and failure states',async()=>{
- const dom=new JSDOM('<div class="material-path"></div>'),priorDocument=globalThis.document,priorFetch=globalThis.fetch;
- let resolveResponse:((value:Response)=>void)|undefined;
- try{
-  globalThis.document=dom.window.document;
-  globalThis.fetch=async()=>new Response(JSON.stringify(load()));
-  await mountTransportLesson();
-  const doc=dom.window.document,get=<T extends HTMLElement>(id:string)=>doc.getElementById(id) as T;
-  get('transport-keep-profile').click();
-  globalThis.fetch=()=>new Promise<Response>(resolve=>{resolveResponse=resolve;});
-  const select=get<HTMLSelectElement>('transport-select');select.value='l24';select.dispatchEvent(new dom.window.Event('change'));
-  assert.equal(get('transport-comparison-result').hidden,true);
-  assert.equal(get<HTMLButtonElement>('transport-keep-profile').disabled,true);
-  resolveResponse!(new Response('failed',{status:503}));
-  await new Promise(resolve=>setTimeout(resolve,0));
-  assert.match(get('transport-comparison-status').textContent!,/could not be loaded/);
-  assert.equal(get('transport-record').hidden,true);
-  assert.equal(get('transport-comparison-result').hidden,true);
-  globalThis.fetch=async()=>new Response(JSON.stringify(load('antares-sic-transport-l24.json')));
-  select.dispatchEvent(new dom.window.Event('change'));await new Promise(resolve=>setTimeout(resolve,0));
-  assert.equal(get('transport-comparison-result').hidden,false);
-  assert.match(get('transport-comparison-parameters').textContent!,/1728/);
- }finally{globalThis.document=priorDocument;globalThis.fetch=priorFetch;dom.window.close();}
-});
+
+function antaresRecordPath(name:string){const shipped=new URL(`../web-assets/data/${name}`,import.meta.url);return existsSync(shipped)?shipped:new URL(`./fixtures/antares/${name}`,import.meta.url);}

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {DEFAULT_DOUBLEWELL,simulateDoublewell} from '../src/doublewell-dynamics.js';
+import {DEFAULT_DOUBLEWELL,simulateDoublewell} from '../src/apps/marathon/reference/doublewell-dynamics.js';
 
 test('exported residual scales have physical units and reproduce completed-pulse flux balances',()=>{
  const r=simulateDoublewell({...DEFAULT_DOUBLEWELL,magneticT:0,voltage:0,ionTemperatureEV:.01,

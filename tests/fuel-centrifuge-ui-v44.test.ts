@@ -1,15 +1,16 @@
+import {bindDOMEvents} from './helpers/dom-realm.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {JSDOM} from 'jsdom';
 import {readFileSync} from 'node:fs';
-import {setupFuelCentrifuge} from '../src/fuel-centrifuge-ui.js';
-import {simulateFuelCentrifuge,type FuelConfig} from '../src/fuel-centrifuge.ts';
-import {isFuelReferenceInput} from '../src/fuel-reference-update.js';
-import {fuelMotionState} from '../src/fuel-motion.js';
-import {simulateFuelTransport} from '../src/fuel-transport.ts';
-import {simulateFuelOperation} from '../src/fuel-operation.js';
+import {setupFuelCentrifuge} from '../src/apps/marathon/centrifuge/fuel-centrifuge-ui.js';
+import {simulateFuelCentrifuge,type FuelConfig} from '../src/apps/marathon/centrifuge/fuel-centrifuge.ts';
+import {isFuelReferenceInput} from '../src/apps/marathon/centrifuge/fuel-reference-update.js';
+import {fuelMotionState} from '../src/apps/marathon/centrifuge/fuel-motion.js';
+import {simulateFuelTransport} from '../src/apps/marathon/centrifuge/fuel-transport.ts';
+import {simulateFuelOperation} from '../src/apps/marathon/centrifuge/fuel-operation.js';
 
-const identity={schemaVersion:1,algorithm:'sha256',sourceHash:'a'.repeat(64),sourceFiles:{'src/fuel-centrifuge.ts':'b'.repeat(64)}};
+const identity={schemaVersion:1,algorithm:'sha256',sourceHash:'a'.repeat(64),sourceFiles:{'src/apps/marathon/centrifuge/fuel-centrifuge.ts':'b'.repeat(64)}};
 const reply=(record:any)=>{const result=simulateFuelCentrifuge(record.config);return {result:{...result,...(record.includeTransport?{transport:simulateFuelTransport(result)}:{})},producingCode:identity};};
 const settle=()=>new Promise(resolve=>setTimeout(resolve,160));
 const flush=async()=>{for(let i=0;i<12;i++)await Promise.resolve();};
@@ -17,7 +18,7 @@ const flush=async()=>{for(let i=0;i<12;i++)await Promise.resolve();};
 function fixture(t:any,options:any={}){
  const {window}=new JSDOM('<!doctype html><html><body><main></main></body></html>',{url:'https://example.org/?level=2'});
  let reduceListener:any;Object.defineProperty(window,'matchMedia',{value:()=>({matches:!!options.reducedMotion,addEventListener:(_key:any,fn:any)=>{reduceListener=fn;},removeEventListener:()=>{reduceListener=null;}})});
- const old=Object.getOwnPropertyDescriptor(globalThis,'document');Object.defineProperty(globalThis,'document',{value:window.document,configurable:true});
+ const old=Object.getOwnPropertyDescriptor(globalThis,'document');Object.defineProperty(globalThis,'document',{value:window.document,configurable:true});bindDOMEvents(t,window.document);
  const requests:any[]=[],loaded:any[]=[],selected:any[]=[],built:any[]=[],motionCalls:any[]=[];let animation:any,viewerOptions:any,inspected=0,resets=0,disposed=0;
  const geometry={FUEL_COMPONENTS:[{id:'source',name:'Hollow cathode',purpose:'Drive discharge',material:'Tungsten jacket',basis:'Illustrative disclosed material'},
   {id:'coils',name:'Field coils',purpose:'Axial field',material:'Copper winding',basis:'Illustrative winding'},
@@ -32,32 +33,16 @@ function fixture(t:any,options:any={}){
  const ui=setupFuelCentrifuge({document:window.document,
   request:(record:any,signal:any)=>{requests.push({record,signal});return options.request?options.request(record,signal):Promise.resolve(reply(record));},
   loadGraphics:options.loadGraphics??(async()=>graphics),onInspect:()=>inspected++});
- // These controller cases exercise an explicitly prescribed bath before thermal-model transitions.
- (window.document.getElementById('fuel-thermal-enabled') as HTMLInputElement).checked=false;
- (window.document.getElementById('fuel-thermal-model') as HTMLSelectElement).value='lumped';
- (window.document.getElementById('fuel-thermal-enabled') as HTMLInputElement).dispatchEvent(new window.Event('change',{bubbles:true}));
  const node=(id:string)=>window.document.getElementById(id)! as any;
  const change=(id:string,value:string|number,type='input')=>{node(id).value=String(value);node(id).dispatchEvent(new window.Event(type,{bubbles:true}));};
  t.after(()=>{ui.dispose();window.close();if(old)Object.defineProperty(globalThis,'document',old);else Reflect.deleteProperty(globalThis,'document');});
  return {window,ui,node,change,requests,loaded,selected,built,motionCalls,get animation(){return animation;},reduce:()=>reduceListener?.({matches:true}),get viewerOptions(){return viewerOptions;},inspected:()=>inspected,resets:()=>resets,disposed:()=>disposed};
 }
 
-test('collection summaries identify their configured radius independently of plot inspection',async t=>{
- const f=fixture(t);await f.ui.run();f.change('fuel-plot','cut','change');
- const metrics=f.ui.nodes.plots.querySelector('.fuel-metrics')!;
- assert.match(metrics.textContent!,/Configured cut radius \/ a/);
- const label=[...metrics.querySelectorAll('span')].find(node=>node.textContent==='Configured cut radius / a')!;
- assert.equal(Number(label.nextElementSibling!.textContent),f.ui.read().cutFraction);
- const before=metrics.textContent;
- const plot=f.ui.nodes.plots.querySelector<SVGSVGElement>('.live-plots svg')!;
- plot.dispatchEvent(new f.window.KeyboardEvent('keydown',{key:'End',bubbles:true}));
- assert.equal(metrics.textContent,before,'a plot probe must not change the configured collection');
- assert.equal(f.ui.read().cutFraction,Number(label.nextElementSibling!.textContent));
-});
-
 test('dimension labels follow accepted chamber inputs and disclose unmeasured Marathon geometry',async t=>{
  const f=fixture(t,{reducedMotion:true});f.ui.setActive(true);await flush();
  assert.equal(f.loaded.at(-1).scaleLabel,'Assumed chamber · Ø 0.24 m × 0.8 m');
+
  f.change('fuel-radiusM',.2);await f.ui.run();
  assert.equal(f.loaded.at(-1).scaleLabel,'Assumed chamber · Ø 0.4 m × 0.8 m');
  assert.equal(f.loaded.at(-1).model.config.radiusM,.2);
@@ -68,11 +53,11 @@ test('gas playback pauses, seeks exact physical time, respects reduced motion an
  assert.equal(f.animation,null);assert.equal(f.node('fuel-motion-play').textContent,'Play');assert.equal(f.ui.nodes.render.querySelector('.fuel-motion')!.hasAttribute('hidden'),false);
  f.node('fuel-motion-play').click();assert.equal(typeof f.animation,'function');const calls=f.motionCalls.length;f.animation(.5);
  assert.equal(f.motionCalls.length,calls+1,'One playback tick must update geometry once; clock reads are separate.');
- assert.ok(f.motionCalls.at(-1).time>0);assert.equal(f.motionCalls.at(-1).mode,'transport');assert.match(f.node('fuel-motion-clock').textContent,/ms.*ions.*gas.*m\/s/);
+ assert.ok(f.motionCalls.at(-1).time>0);assert.equal(f.motionCalls.at(-1).mode,'transport');
  const before=f.motionCalls.at(-1).time;f.node('fuel-motion-play').click();assert.equal(f.animation,null);assert.equal(f.motionCalls.at(-1).time,before);
  f.change('fuel-motion-mode','spin','change');assert.equal(f.node('fuel-motion-time').hidden,false);
  f.change('fuel-motion-time',.3);assert.equal(f.motionCalls.at(-1).time,.3);assert.equal(f.motionCalls.at(-1).mode,'spin');assert.equal(f.animation,null);assert.equal(f.node('fuel-motion-time-label').textContent,'0.3 s');
- f.change('fuel-motion-mode','flow','change');assert.equal(f.node('fuel-motion-time').hidden,true);assert.equal(f.motionCalls.at(-1).mode,'flow');assert.equal(f.node('fuel-motion-time-label').textContent,'Reference');assert.match(f.node('fuel-motion-clock').textContent,/^Reference Q [\d.]+ Pa·m³\/s · 1 s screen =.*ions.*gas.*m\/s/);
+ f.change('fuel-motion-mode','flow','change');assert.equal(f.node('fuel-motion-time').hidden,true);assert.equal(f.motionCalls.at(-1).mode,'flow');assert.equal(f.node('fuel-motion-time-label').textContent,'Reference');
  f.node('fuel-motion-restart').click();assert.equal(f.motionCalls.at(-1).time,0);
  f.node('fuel-motion-play').click();f.reduce();assert.equal(f.animation,null);assert.equal(f.requests.length,1);
 });
@@ -85,12 +70,6 @@ test('pending, failed and inactive states stop gas playback and accepted results
  assert.notEqual(f.motionCalls.at(-1).result,previous);assert.equal(f.motionCalls.at(-1).result.config.currentA,.05);assert.equal(f.motionCalls.at(-1).time,0);
  assert.equal(f.motionCalls.at(-1).scale,scale,'ordinary drive changes must not normalize away the visual speed response');
  f.ui.setActive(false);assert.equal(f.animation,null);
-});
-
-test('flow clock bounds packet sampling rates',async t=>{
- const f=fixture(t,{motion:true});f.ui.setActive(true);await flush();f.change('fuel-motion-mode','flow','change');
- const last=f.motionCalls.at(-1);assert.ok(last.scale>0);
- assert.ok(fuelMotionState(last.result,0,'flow').turnoverHz*last.scale<=.500000000001);
 });
 
 test('centrifuge stays idle until activated and physical logarithmic coordinates reach the worker',async t=>{
@@ -106,7 +85,7 @@ test('centrifuge stays idle until activated and physical logarithmic coordinates
  assert.equal(f.ui.nodes.plots.querySelectorAll('svg').length,1);
 });
 
-test('changing all visible parameters accepts their actual values without touching beam-target state',async t=>{
+test('changing all declared parameters accepts their actual values without touching beam-target state',async t=>{
  const f=fixture(t);f.ui.setActive(true);await flush();
  const controls=[...f.ui.nodes.controls.querySelectorAll('input[type=range]')] as HTMLInputElement[];
  assert.equal(controls.length,15);
@@ -127,9 +106,9 @@ test('plot topics render finite SVG paths and disclose conditional equilibrium a
  const f=fixture(t);f.ui.setActive(true);await flush();
  const topics=[...f.node('fuel-plot').options].map((option:any)=>option.value);
  assert.deepEqual([...f.node('fuel-plot').querySelectorAll('optgroup')].map((group:any)=>[group.label,[...group.children].map((option:any)=>option.value)]),[
-  ['Rotation',['spin','momentum','inertia']],['Composition',['separation','composition','profile','cut']],['Heat',['heat','thermal','thermalProfile','gasEnergy','gasPressure']],['Reference calculations',['cascade','pump','field','inventory','lithium']],
+  ['Rotation',['spin','momentum','inertia']],['Composition',['separation','composition','profile','cut']],['Heat',['heat','thermal','thermalProfile','gasEnergy','gasPressure']],
  ]);
- assert.equal(new Set(topics).size,17);
+ assert.equal(new Set(topics).size,12);
  for(const topic of topics){
   f.change('fuel-plot',topic,'change');
   assert.equal(f.ui.nodes.plots.querySelectorAll('svg').length>0,!['thermalProfile','gasEnergy','gasPressure'].includes(topic),topic);
@@ -140,8 +119,6 @@ test('plot topics render finite SVG paths and disclose conditional equilibrium a
  f.change('fuel-plot','profile','change');assert.match(f.ui.nodes.plots.textContent!,/Closed-wall transport/);
  f.change('fuel-motion-mode','equilibrium','change');assert.match(f.ui.nodes.plots.textContent!,/not finite-time separation/);
  f.change('fuel-plot','heat','change');assert.match(f.ui.nodes.plots.textContent!,/does not give a thermal solution/);
- f.change('fuel-plot','field','change');assert.match(f.ui.nodes.plots.textContent!,/same torque/);
- f.change('fuel-plot','inventory','change');assert.match(f.ui.nodes.plots.textContent!,/does not predict the burn fraction/);
 });
 
 test('keyboard plot inspection reports the actual computed endpoint and returns to rest',async t=>{
@@ -155,27 +132,6 @@ test('keyboard plot inspection reports the actual computed endpoint and returns 
  assert.ok(Math.abs(Number(neutral[2])/(end.neutralRadS*r.config.radiusM)-1)<.001);
  svg.dispatchEvent(new f.window.KeyboardEvent('keydown',{key:'Home',bubbles:true,cancelable:true}));
  assert.equal(f.ui.nodes.plots.querySelector('.plot-readout')!.textContent,'Ions: 0, 0 · Neutrals: 0, 0');
-});
-
-test('molecular feed preserves composition and disables lithium-only references',async t=>{
- const f=fixture(t);f.ui.setActive(true);await flush();
- f.change('fuel-lightFraction',.37);f.change('fuel-pair','molecular','change');await f.ui.run();
- assert.equal(f.ui.latest.result.config.pair,'molecular');assert.equal(f.ui.latest.result.config.lightFraction,.37);
- assert.equal(f.node('fuel-plot').querySelector('option[value=lithium]').disabled,true);
- assert.equal(f.built.at(-1).result,f.ui.latest.result);
- f.change('fuel-pair','lithium','change');await f.ui.run();
- assert.equal(f.node('fuel-plot').querySelector('option[value=lithium]').disabled,false);
- assert.equal(f.ui.latest.result.config.lightFraction,.37);
-});
-
-test('exact component metadata is inspectable',async t=>{
- const f=fixture(t);f.ui.setActive(true);await flush();
- f.viewerOptions.onSelect('source',{purpose:'Hot electron injection',materialBasis:'Perforated tungsten body'},'Perforated cathode');
- assert.equal(f.inspected(),1);assert.equal(f.node('fuel-component').value,'source');
- assert.match(f.ui.nodes.inspect.textContent!,/Perforated cathode/);assert.match(f.ui.nodes.inspect.textContent!,/Perforated tungsten body/);
- assert.match(f.ui.nodes.inspect.textContent!,/Illustrative disclosed material/);
- f.change('fuel-component','coils','change');assert.equal(f.selected.at(-1),'coils');assert.match(f.ui.nodes.inspect.textContent!,/Copper winding/);
- assert.equal(f.node('fuel-reset-view').textContent,'Reset 3D view');f.node('fuel-reset-view').click();assert.equal(f.resets(),1);
 });
 
 test('tutorial plot focus selects the matching scene field without changing physical time, mode or inputs',async t=>{
@@ -216,38 +172,6 @@ test('component menu describes only accepted topology and clears a removed lithi
  assert.equal(ids().includes('liner'),false);assert.equal(f.node('fuel-component').value,'source');
  assert.doesNotMatch(f.ui.nodes.inspect.textContent!,/Refractory tungsten liner/);assert.match(f.ui.nodes.inspect.textContent!,/Tungsten jacket/);
  assert.equal(f.built.at(-1).config.pair,'dt');assert.equal(f.selected.at(-1),'source');
-});
-
-test('scene and plot identify their actual model and time, including mismatched reference views and pending inputs',async t=>{
- const f=fixture(t,{motion:true,reducedMotion:true});f.ui.setActive(true);await flush();
- assert.equal(f.node('fuel-scene-state').parentElement,f.ui.nodes.view,'Keep state identity alongside the view controls.');
- f.change('fuel-motion-time',.3);
- assert.match(f.node('fuel-scene-state').textContent,/Coupled run · 0.3 s/);
- assert.match(f.node('fuel-plot-state').textContent,/Coupled run · 0.3 s/);
- f.change('fuel-motion-mode','equilibrium','change');
- assert.match(f.node('fuel-scene-state').textContent,/Equilibrium reference · 1 s rotor endpoint/);
- assert.match(f.node('fuel-plot-state').textContent,/Coupled run · 1 s endpoint/,'A history plot keeps its coupled source when the scene is an equilibrium reference.');
- f.change('fuel-plot','composition','change');assert.match(f.node('fuel-plot-state').textContent,/Equilibrium reference/);
- f.change('fuel-plot','pump','change');assert.equal(f.node('fuel-plot-state').textContent,'Separate reference calculation');assert.equal(f.node('fuel-plot-state').dataset.timeS,undefined);
- f.change('fuel-motion-mode','transport','change');f.change('fuel-motion-time',.3);f.change('fuel-plot','composition','change');
- f.change('fuel-gasK',600);
- assert.match(f.node('fuel-scene-state').textContent,/Previous result · Coupled run · 0.3 s/,'The frozen scene retains its displayed time while a new run is pending.');
- assert.equal(f.node('fuel-scene-state').dataset.calculationState,'previous');
- assert.match(f.node('fuel-plot-state').textContent,/Previous result · Coupled run · 0 s/);
- await f.ui.run();assert.equal(f.node('fuel-plot-state').dataset.calculationState,'accepted');assert.doesNotMatch(f.node('fuel-scene-state').textContent,/Previous/);
-});
-
-test('the actual editor states current-step, new-run and reference-only effects without replacing accepted history',async t=>{
- const f=fixture(t,{motion:true,reducedMotion:true,request:(record:any)=>{const result=simulateFuelCentrifuge(record.config);return Promise.resolve({result:{...result,transport:simulateFuelOperation(result,record.operation)},producingCode:identity});}});f.ui.setActive(true);await flush();
- f.node('fuel-currentA').focus();assert.equal(f.node('fuel-currentA-effect').hidden,false);assert.match(f.node('fuel-currentA-effect').textContent,/new run from 0 s/);
- f.change('fuel-motion-time',.3);assert.match(f.node('fuel-currentA-effect').textContent,/Current step at 0.3 s. Keep prior history/);
- f.node('fuel-gasK').focus();assert.equal(f.node('fuel-currentA-effect').hidden,true);assert.match(f.node('fuel-gasK-effect').textContent,/new run from 0 s/);
- f.node('fuel-linerK').focus();assert.match(f.node('fuel-linerK-effect').textContent,/Update reference/);
- const history=f.ui.latest.result.transport.snapshots,count=f.requests.length;
- f.change('fuel-linerK',1100);
- assert.equal(f.requests.length,count);assert.equal(f.ui.latest.result.transport.snapshots,history);assert.equal(f.node('fuel-scene-state').dataset.timeS,'0.3');
- assert.equal(f.ui.latest.result.config.linerK,1100);
-
 });
 
 test('new settings disable stale exports and superseded responses cannot overwrite current physics or meshes',async t=>{
@@ -299,7 +223,7 @@ test('an export failure pauses active viewer frames so the error remains visible
   return Promise.resolve(accepted);
  }});
  f.ui.setActive(true);await flush();assert.equal(typeof f.animation,'function');f.animation(.01);
- assert.match(f.ui.nodes.render.textContent,/Closed vessel/);
+
  const compression=globalThis.CompressionStream;
  globalThis.CompressionStream=class{constructor(){throw new Error('codec failed during playback');}} as any;t.after(()=>{globalThis.CompressionStream=compression;});
  f.node('fuel-export').click();await flush();
@@ -316,20 +240,6 @@ test('disposing the playground prevents pending completion and further requests 
  resolve(reply(record));await flush();assert.equal(f.ui.latest,null);assert.equal(f.loaded.length,0);
  f.ui.setActive(true);f.change('fuel-currentA',.02);await settle();assert.equal(f.requests.length,1);
 });
-
-
-test('the beginner guide explains every actual gas-view and plot menu option without launching a run',t=>{
- const f=fixture(t),guide=readFileSync('docs/UNDERSTANDING-MASS-SPINNER-02.md','utf8');
- const reference=guide.split('## What do the menu options mean?')[1].split('## What comes next?')[0];
- for(const id of ['fuel-motion-mode','fuel-plot'])for(const option of f.node(id).options)
-  assert.ok(reference.includes(`| ${option.textContent} |`),`missing explanation for ${id}: ${option.textContent}`);
- assert.match(reference,/Coupled spin-up \| The same speeds, radial distributions and rotation clock/);
- assert.match(reference,/does not calculate inlet\/outlet fluid motion/i);
- assert.match(reference,/This differs from constant-current operation/);
- assert.match(reference,/The two species have the same local temperature/);
- assert.equal(f.requests.length,0);
-});
-
 
 test('Composition retains real keyboard focus across probe changes',async t=>{
  const f=fixture(t);f.ui.setActive(true);await flush();

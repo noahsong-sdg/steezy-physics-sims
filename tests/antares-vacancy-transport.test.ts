@@ -1,11 +1,11 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {readSicTransport,readSicVacancyTransport} from '../src/antares-transport.js';
+import {readSicTransport,readSicVacancyTransport} from '../src/apps/antares/antares-transport.js';
 
 // Synthetic reader fixture only. These values do not represent a vacancy calculation.
 function fixture(){
- const data=JSON.parse(readFileSync(new URL('../web-assets/data/antares-sic-transport.json',import.meta.url),'utf8'));
+ const data=JSON.parse(readFileSync(new URL('./fixtures/antares/antares-sic-transport.json',import.meta.url),'utf8'));
  data.run='synthetic-vacancy-reader-fixture';
  Object.assign(data.parameters,{transverse:3,length:12,atoms:863,vacancy:{species:'C',count:1,
   original_lattice_sites:864,fraction_of_original_sites:1/864,removed_atom_id:256,
@@ -22,7 +22,7 @@ test('vacancy records require an explicit reader and retain failed transport scr
  assert.equal(data.analysis.checks.block_sampling,false);
  assert.equal(JSON.stringify(raw),before);
  assert.throws(()=>readSicTransport(raw),/perfect-crystal lesson/);
- assert.throws(()=>readSicVacancyTransport(JSON.parse(readFileSync(new URL('../web-assets/data/antares-sic-transport.json',import.meta.url),'utf8'))),/carbon-site identity/);
+ assert.throws(()=>readSicVacancyTransport(JSON.parse(readFileSync(new URL('./fixtures/antares/antares-sic-transport.json',import.meta.url),'utf8'))),/carbon-site identity/);
 });
 
 test('vacancy reader rejects stale counts, missing provenance, and invalid site identities',()=>{

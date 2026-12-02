@@ -1,18 +1,18 @@
 import test,{beforeEach} from 'node:test';
 import assert from 'node:assert/strict';
-import {DEFAULT_CONFIG} from '../src/physics.js';
-import {DEFAULT_DOUBLEWELL} from '../src/doublewell-dynamics.js';
+import {DEFAULT_CONFIG} from '../src/apps/marathon/reference/physics.js';
+import {DEFAULT_DOUBLEWELL} from '../src/apps/marathon/reference/doublewell-dynamics.js';
 const messages: {id:number;kind?:string;result?:unknown;error?:string}[]=[];
 beforeEach(()=>{messages.length=0;});
 const surface={onmessage:null as null|((event:{data:unknown})=>void),postMessage:(value:typeof messages[number])=>messages.push(value)};
 // A real worker self contains the standard constructors used by module loaders.
 Object.setPrototypeOf(surface,globalThis);
 (globalThis as unknown as {self:typeof surface}).self=surface;
-await import('../src/worker.js');
+await import('../src/apps/marathon/worker/worker.js');
 test('coupled double-well dynamics uses its own typed worker kind and preserves physical inventory',async()=>{
  await surface.onmessage!({data:{id:400,kind:'doublewell-dynamics',backend:'typescript-reference',config:{...DEFAULT_DOUBLEWELL,particlesPerSpecies:16,duration:1e-6}}});
  const reply=messages.at(-1)!;assert.equal(reply.error,undefined);assert.equal(reply.kind,'doublewell-dynamics');
- const r=reply.result as ReturnType<typeof import('../src/doublewell-dynamics.js').simulateDoublewell>;
+ const r=reply.result as ReturnType<typeof import('../src/apps/marathon/reference/doublewell-dynamics.js').simulateDoublewell>;
  assert.equal(r.config.collisions,true);assert.ok(r.collisions.pairs>0);
  assert.ok(r.species.every(s=>s.active+s.wall+s.end+s.source===s.injected));
  assert.ok(r.conservation.maxEnergyResidual<1e-4);
@@ -22,7 +22,7 @@ test('live cumulative scattering and independent axial resolution survive actual
   collisionMethod:'axisymmetric',collisionSourceAligned:true,collisionAxialCells:6};
  await surface.onmessage!({data:{id:401,kind:'doublewell-dynamics',config}});
  const reply=messages.at(-1)!;assert.equal(reply.id,401);assert.equal(reply.error,undefined);
- const result=reply.result as ReturnType<typeof import('../src/doublewell-dynamics.js').simulateDoublewell>;
+ const result=reply.result as ReturnType<typeof import('../src/apps/marathon/reference/doublewell-dynamics.js').simulateDoublewell>;
  assert.equal(result.config.collisionScattering,'nanbu');assert.equal(result.scatteringMethod,'nanbu');
  assert.equal(result.spatialCollision.nominalAxialCells,6);assert.ok(result.collisions.pairs>0);
  assert.equal(result.spatialCollision.sourceInterfacesFitted,true);
@@ -37,8 +37,8 @@ test('worker dispatches orbit and equilibrium contracts and rejects the obsolete
 });
 
 test('every added geometry/transport model dispatches through the real worker and returns finite curves',async()=>{
- const {DEFAULT_GEOMETRY}=await import('../src/geometries.js');
- const {DEFAULT_TRANSPORT}=await import('../src/transport.js');
+ const {DEFAULT_GEOMETRY}=await import('../src/apps/marathon/reference/geometries.js');
+ const {DEFAULT_TRANSPORT}=await import('../src/apps/marathon/reference/transport.js');
  for(const [kind,models,config]of [
   ['geometry',['gyro','curved','doublewell','mirror','azimuthal','poms'],DEFAULT_GEOMETRY],
   ['transport',['advection','diffusion','mobility','ionization','transit'],DEFAULT_TRANSPORT],

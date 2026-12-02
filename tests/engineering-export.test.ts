@@ -5,8 +5,8 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {DEFAULT_FUSION_BEAM} from '../src/fusion-reactor.js';
-import {DEFAULT_COUPLED_TARGET} from '../src/coupled-target.js';
+import {DEFAULT_FUSION_BEAM} from '../src/apps/marathon/beam/fusion-reactor.js';
+import {DEFAULT_COUPLED_TARGET} from '../src/apps/marathon/beam/coupled-target.js';
 
 test('engineering export preserves defaults and admits explicit independent resolution',t=>{
  const dir=mkdtempSync(join(tmpdir(),'engineering-export-'));t.after(()=>rmSync(dir,{recursive:true,force:true}));

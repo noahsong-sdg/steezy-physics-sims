@@ -1,7 +1,7 @@
 import katex from 'katex';
 import {tsImport} from 'tsx/esm/api';
-const {equationGroups,equationPlots}=/** @type {typeof import('../src/equation-plots.js')} */(await tsImport('../src/equation-plots.ts',import.meta.url));
-const {equationDerivations}=/** @type {typeof import('../src/equation-derivations.js')} */(await tsImport('../src/equation-derivations.ts',import.meta.url));
+const {equationGroups,equationPlots}=/** @type {typeof import('../src/apps/marathon/course/equation-plots.js')} */(await tsImport('../src/apps/marathon/course/equation-plots.ts',import.meta.url));
+const {equationDerivations}=/** @type {typeof import('../src/apps/marathon/course/equation-derivations.js')} */(await tsImport('../src/apps/marathon/course/equation-derivations.ts',import.meta.url));
 /** @param {string} text */
 const escape=text=>text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 /** @param {string} text */

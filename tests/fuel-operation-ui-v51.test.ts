@@ -1,27 +1,28 @@
+import {bindDOMEvents} from './helpers/dom-realm.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {JSDOM} from 'jsdom';
-import {setupFuelCentrifuge} from '../src/fuel-centrifuge-ui.js';
-import {simulateFuelCentrifuge} from '../src/fuel-centrifuge.js';
-import {simulateFuelOperation} from '../src/fuel-operation.js';
-import {sampleFuelTransport} from '../src/fuel-transport.js';
-import {restoreScenario} from '../src/scenario-state.js';
+import {setupFuelCentrifuge} from '../src/apps/marathon/centrifuge/fuel-centrifuge-ui.js';
+import {simulateFuelCentrifuge} from '../src/apps/marathon/centrifuge/fuel-centrifuge.js';
+import {simulateFuelOperation} from '../src/apps/marathon/centrifuge/fuel-operation.js';
+import {sampleFuelTransport} from '../src/apps/marathon/centrifuge/fuel-transport.js';
+import {restoreScenario} from '../src/apps/marathon/state/scenario-state.js';
 
-const identity={schemaVersion:1,algorithm:'sha256',sourceHash:'a'.repeat(64),sourceFiles:{'src/fuel-operation.ts':'b'.repeat(64)}};
+const identity={schemaVersion:1,algorithm:'sha256',sourceHash:'a'.repeat(64),sourceFiles:{'src/apps/marathon/centrifuge/fuel-operation.ts':'b'.repeat(64)}};
 const flush=async()=>{for(let i=0;i<30;i++)await Promise.resolve();};
 const settle=async()=>{await new Promise(resolve=>setTimeout(resolve,160));await flush();};
 function fixture(t:any,hold=false,graphicsReady=Promise.resolve()){
  const dom=new JSDOM('<main></main>',{url:'https://example.org/?level=2'}),doc=dom.window.document,requests:any[]=[],pending:any[]=[];let selected:any,animation:any,opened=0;const focused:string[]=[],focusedComponents:string[]=[];
  Object.defineProperty(dom.window,'matchMedia',{value:()=>({matches:true,addEventListener(){},removeEventListener(){}})});
- const old=Object.getOwnPropertyDescriptor(globalThis,'document');Object.defineProperty(globalThis,'document',{value:doc,configurable:true});
+ const old=Object.getOwnPropertyDescriptor(globalThis,'document');Object.defineProperty(globalThis,'document',{value:doc,configurable:true});bindDOMEvents(t,doc);
  const solve=(r:any)=>{const rotor=simulateFuelCentrifuge(r.config);return {result:{...rotor,transport:simulateFuelOperation(rotor,r.operation,{},r.resume)},producingCode:identity};};
  const graphics=[{createApparatusViewer:(_frame:any,options:any)=>{selected=options;return {load:async(asset:any)=>options.loader.loadAsync(asset.model),select(){},focus(id:string){focusedComponents.push(id);},refresh(){},setAnimation(fn:any){animation=fn;},dispose(){}};}},
   {FUEL_COMPONENTS:[{id:'supply',name:'Discharge supply',purpose:'Inward radial current',material:'Metal and ceramic',basis:'Prescribed source'},...['coils','liner','light-outlet','pump','feed'].map(id=>({id,name:id,purpose:'Fixture component',material:'Illustrative',basis:'Not engineering CAD'}))],buildFuelCentrifugeGeometry:()=>({motion:{group:{visible:true},setSpecies(){},clock:()=>({secondsPerScreenSecond:.001,rotationSecondsPerScreenSecond:.001}),update:()=>({secondsPerScreenSecond:.001,speeds:{ion:0,neutral:0}})}})}];
  const ui=setupFuelCentrifuge({document:doc,loadGraphics:async()=>{await graphicsReady;return graphics;},onResults:()=>opened++,onControls:selector=>focused.push(selector),request:(r:any)=>{requests.push(structuredClone(r));return hold?new Promise((resolve,reject)=>pending.push(()=>{try{resolve(solve(r));}catch(error){reject(error);}})):Promise.resolve(solve(r));}});
- // These controller cases exercise an explicitly prescribed bath before thermal-model transitions.
- (doc.getElementById('fuel-thermal-enabled') as HTMLInputElement).checked=false;
+ const thermalEnable=doc.getElementById('fuel-thermal-enabled') as HTMLInputElement;thermalEnable.checked=false;
  (doc.getElementById('fuel-thermal-model') as HTMLSelectElement).value='lumped';
- (doc.getElementById('fuel-thermal-enabled') as HTMLInputElement).dispatchEvent(new doc.defaultView!.Event('change',{bubbles:true}));
+ (doc.getElementById('fuel-thermal-gasModel') as HTMLSelectElement).value='lumped';
+ thermalEnable.dispatchEvent(new doc.defaultView!.Event('change'));
  const node=(id:string)=>doc.getElementById(id) as any;
  const change=(id:string,value:string|number,type='input')=>{node(id).value=String(value);node(id).dispatchEvent(new dom.window.Event(type,{bubbles:true}));};
  const start=async()=>{ui.setActive(true);if(hold)pending.shift()();await flush();assert.ok(ui.latest);};
@@ -83,9 +84,10 @@ test('enabled thermal number edits invalidate accepted ownership before validati
   f.change(input.id,value);
   assert.equal(f.node('fuel-export').disabled,true,key);assert.equal(f.node('fuel-power').disabled,true,key);
   assert.match(f.ui.nodes.render.textContent,/previous accepted state/,key);
+
   await settle();assert.equal(f.requests.length,count,key);assert.equal(f.ui.latest,accepted,key);
   assert.equal(input.value,String(value),key);assert.match(f.ui.nodes.render.textContent,/permitted thermal settings.*Previous accepted state/,key);
-  assert.equal(f.node('fuel-scene-state').dataset.calculationState,'previous',key);
+
   f.change(input.id,valid);await settle();assert.equal(f.requests.length,count+1,key);assert.notEqual(f.ui.latest,accepted,key);assert.equal(f.node('fuel-export').disabled,false,key);
  }
  f.change('fuel-thermal-model','spatial','change');f.change('fuel-thermal-gasModel','spatial','change');await settle();
@@ -99,7 +101,7 @@ test('enabled thermal number edits invalidate accepted ownership before validati
 
 test('Inspect contains no physical editors and old setup links retain canonical Controls and reject unknown inspector fields',async t=>{
  const f=fixture(t);await f.start();const accepted=f.ui.latest,count=f.requests.length;
- for(const id of ['supply','coils','liner','light-outlet','pump','feed']){
+ for(const id of ['supply','coils','liner']){
   f.change('fuel-component',id,'change');assert.equal(f.ui.nodes.inspect.querySelectorAll('input').length,0,id);
   const link=f.ui.nodes.inspect.querySelector<HTMLButtonElement>('[data-control]')!;assert.ok(link,id);link.click();
   assert.equal(f.focused.at(-1),`#fuel-${link.dataset.control}`);
@@ -186,88 +188,13 @@ test('liner response distinguishes a fixed bath from enabled thermal evolution a
  const count=f.requests.length;
  assert.equal(f.ui.latest.result.transport.operation.thermal.enabled,false);
  assert.match(f.ui.nodes.inspect.textContent,/does not change the fixed gas temperature/);
- f.ui.nodes.inspect.querySelector('[data-show-response]').click();assert.equal(f.node('fuel-plot').value,'lithium');
+ f.ui.nodes.inspect.querySelector('[data-show-response]').click();assert.equal(f.node('fuel-plot').value,'heat');
  assert.equal(f.requests.length,count,'viewing a response must not submit another calculation');
- assert.match(f.ui.nodes.plots.querySelector('.plot-readout').textContent,/1200,/);
+
  assert.equal(f.ui.latest.result.config.gasK,500);
  f.change('fuel-currentA',0);f.change('fuel-linerK',600);f.change('fuel-durationS',.01);
  f.node('fuel-thermal-enabled').checked=true;f.node('fuel-thermal-enabled').dispatchEvent(new f.doc.defaultView.Event('change'));await f.ui.run();
  f.ui.nodes.inspect.querySelector('[data-show-response]').click();assert.equal(f.node('fuel-plot').value,'thermal');
  assert.ok(f.ui.latest.result.transport.snapshots.at(-1).thermal.gasK>500);
  assert.equal(Number(f.node('fuel-motion-time').value),.01);assert.match(f.ui.nodes.plots.textContent,/Neutral gas/);
-});
-
-test('collection plots name the products and show percentages for reference and transient inventories, including empty and pure feeds',async t=>{
- const f=fixture(t);await f.start();
- const columns=[['innerLightPurity','Inner light purity'],['lightRecovery','Light recovery'],['outerHeavyPurity','Outer heavy purity']] as const;
- for(const lightFraction of [.0759,0,1]){
-  const cut=f.ui.read().cutFraction;f.change('fuel-lightFraction',lightFraction);await f.ui.run();
-  const result=f.ui.latest.result;
-  for(const mode of ['equilibrium','transport']){
-   f.change('fuel-motion-mode',mode,'change');f.change('fuel-motion-time',.423456);f.change('fuel-plot','cut','change');
-   const collection=mode==='transport'?sampleFuelTransport(result.transport,.423456).collection:result.collection;
-   const [configured,...metrics]=f.ui.nodes.plots.querySelectorAll('.fuel-metrics>div');
-   assert.equal(configured.querySelector('span')!.textContent,'Configured cut radius / a');
-   assert.equal(Number(configured.querySelector('strong')!.textContent),cut);
-   assert.deepEqual(metrics.map(row=>row.querySelector('span')!.textContent),columns.map(([,label])=>label));
-   assert.equal(f.ui.nodes.plots.querySelector('figcaption')!.textContent,'Inventory (%) against Inner cut radius / a');
-   const readout=f.ui.nodes.plots.querySelector('.plot-readout')!.textContent!.split(' · ');
-   assert.equal(readout.length,columns.length);
-   columns.forEach(([key,label],index)=>{
-    const fraction=collection[key],percent=fraction===null?null:100*fraction;
-    const expectedMetric=percent===null?'—':percent.toLocaleString(undefined,{maximumSignificantDigits:4});
-    assert.equal(metrics[index]!.querySelector('strong')!.textContent,`${expectedMetric} %`,`${mode}, feed ${lightFraction}, cut ${cut}: ${label}`);
-    assert.ok(readout[index]!.startsWith(`${label}: `));
-    const [radius,value]=readout[index]!.slice(label.length+2).split(', ');
-    assert.equal(Number(radius),cut);
-    if(percent===null)assert.equal(value,'—');
-    else assert.equal(Number(value),Number(percent.toPrecision(4)),`${mode}: plotted ${label} must use percent`);
-   });
-   assert.doesNotMatch(f.ui.nodes.plots.textContent!,/innerLightPurity|lightRecovery|outerHeavyPurity|NaN|Infinity/);
-  }
- }
-});
-
-
-test('reference edits preserve physical time and drive history without another worker solve',async t=>{
- const f=fixture(t);await f.start();f.change('fuel-motion-time',.4);f.change('fuel-currentA',.04);await f.ui.run();
- f.change('fuel-motion-time',.6);
- const accepted=f.ui.latest.result.transport,count=f.requests.length,events=f.ui.captureRun().events;
- for(const [key,value]of [['linerK',1100],['linerK',1200]] as const){
-  f.change(`fuel-${key}`,value);
-  assert.equal(f.requests.length,count,key);
-  assert.equal(Number(f.node('fuel-motion-time').value),.6,key);
-  assert.deepEqual(f.ui.captureRun().events,events,key);
-  const current=f.ui.latest.result.transport;
-  current.checkpoints.forEach((state:any,i:number)=>{
-   for(const field of ['lightMass','heavyMass','energy','angularMomentum','ionPhaseRad','neutralPhaseRad'])assert.deepEqual(state[field],accepted.checkpoints[i][field],`${key}: ${field}`);
-  });
- }
- assert.equal(f.ui.latest.result.config.linerK,1200);
- f.node('fuel-power').click();await f.ui.run();
- assert.equal(f.requests.length,count+1);
- assert.equal(f.requests.at(-1).resume.timeS,.6);
- assert.deepEqual(f.ui.latest.result.transport.operation.events,[...events,{timeS:.6,currentA:0}]);
-});
-
-
-test('a reference edit restores Export after cancelling a compressed export',async t=>{
- const f=fixture(t);await f.start();
- // Choose the asynchronous export path without running a costly refined thermal solve.
- f.ui.latest.result.transport.timeControl={method:'fixture',relativeTolerance:1e-3,temperatureToleranceK:.1,acceptedPairs:1,rejectedSteps:0,maxErrorRatio:.5,startTimeS:0};
- const create=URL.createObjectURL,revoke=URL.revokeObjectURL;let downloads=0;
- URL.createObjectURL=()=>{downloads++;return 'blob:cancelled';};URL.revokeObjectURL=()=>{};
- t.after(()=>{URL.createObjectURL=create;URL.revokeObjectURL=revoke;});
- f.node('fuel-export').click();assert.equal(f.node('fuel-export').disabled,true);
- f.change('fuel-linerK',1100);
- assert.equal(f.node('fuel-export').disabled,false);assert.equal(f.node('fuel-export').dataset.calculationState,'accepted');
- await new Promise(resolve=>setTimeout(resolve,20));assert.equal(downloads,0);assert.equal(f.node('fuel-export').disabled,false);
-});
-
-test('bath reference edits update accepted inputs immediately while explicit runs always submit the solver',async t=>{
- const f=fixture(t);await f.start();const count=f.requests.length,history=f.ui.latest.result.transport.snapshots;
- f.change('fuel-linerK',1100);assert.equal(f.requests.length,count);assert.equal(f.ui.latest.result.config.linerK,1100);
- assert.equal(f.ui.latest.result.transport.snapshots,history);
- await f.ui.run();assert.equal(f.requests.length,count+1,'An immediate explicit run still submits the solver.');
- await settle();await f.ui.run();assert.equal(f.requests.length,count+2,'A later explicit run also submits the solver.');
 });

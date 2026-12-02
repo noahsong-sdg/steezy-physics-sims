@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge,type FuelConfig} from '../src/fuel-centrifuge.js';
-import {DEFAULT_FUEL_THERMAL,simulateFuelOperation,type FuelOperation} from '../src/fuel-operation.js';
-import {fuelTransportCollection,sampleFuelTransport,simulateFuelTransport,type FuelTransportCheckpoint} from '../src/fuel-transport.js';
-import {isFuelReferenceInput,updateFuelReferences} from '../src/fuel-reference-update.js';
+import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge,type FuelConfig} from '../src/apps/marathon/centrifuge/fuel-centrifuge.js';
+import {DEFAULT_FUEL_THERMAL,simulateFuelOperation,type FuelOperation} from '../src/apps/marathon/centrifuge/fuel-operation.js';
+import {fuelTransportCollection,sampleFuelTransport,simulateFuelTransport,type FuelTransportCheckpoint} from '../src/apps/marathon/centrifuge/fuel-transport.js';
+import {isFuelReferenceInput,updateFuelReferences} from '../src/apps/marathon/centrifuge/fuel-reference-update.js';
 
 const config={...DEFAULT_FUEL_CENTRIFUGE,durationS:.1,currentA:.01,linerK:600};
 const events=[{timeS:.04,currentA:.02},{timeS:.07,currentA:0}];

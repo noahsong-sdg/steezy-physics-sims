@@ -2,15 +2,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
 import {JSDOM} from 'jsdom';
-import {surfaceState,sampleSurfaceField,type SurfaceSnapshot,type SurfaceField} from '../src/surface-state.js';
-import {buildEngineeringGeometry,solverToScene,sceneToSolver} from '../src/engineering-geometry.js';
-import {simulate,DEFAULT_CONFIG} from '../src/physics.js';
-import {simulateDoublewell,DEFAULT_DOUBLEWELL} from '../src/doublewell-dynamics.js';
-import {solveEquilibrium} from '../src/equilibrium-model.js';
-import {simulateCoupledTarget,DEFAULT_COUPLED_TARGET} from '../src/coupled-target.js';
-import {DEFAULT_FUSION_BEAM} from '../src/fusion-reactor.js';
-import {geometry,DEFAULT_GEOMETRY} from '../src/geometries.js';
-import {createSurfaceLayer} from '../src/surface-layer.js';
+import {surfaceState,sampleSurfaceField,type SurfaceSnapshot,type SurfaceField} from '../src/apps/marathon/view/surface-state.js';
+import {buildEngineeringGeometry,solverToScene,sceneToSolver} from '../src/apps/marathon/view/engineering-geometry.js';
+import {simulate,DEFAULT_CONFIG} from '../src/apps/marathon/reference/physics.js';
+import {simulateDoublewell,DEFAULT_DOUBLEWELL} from '../src/apps/marathon/reference/doublewell-dynamics.js';
+import {solveEquilibrium} from '../src/apps/marathon/reference/equilibrium-model.js';
+import {simulateCoupledTarget,DEFAULT_COUPLED_TARGET} from '../src/apps/marathon/beam/coupled-target.js';
+import {DEFAULT_FUSION_BEAM} from '../src/apps/marathon/beam/fusion-reactor.js';
+import {geometry,DEFAULT_GEOMETRY} from '../src/apps/marathon/reference/geometries.js';
+import {createSurfaceLayer} from '../src/apps/marathon/view/surface-layer.js';
 
 const close=(actual:number,expected:number,tolerance=1e-10,scale=Math.abs(expected)||1)=>
  assert.ok(Math.abs(actual-expected)<=tolerance*scale,`${actual} != ${expected}`);

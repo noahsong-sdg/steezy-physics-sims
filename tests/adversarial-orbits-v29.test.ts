@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {AMU,E_CHARGE,DEFAULT_CONFIG,cutoffMassU,fields,step,rfField,simulate,type Particle,type Vec} from '../src/physics.js';
-import {elasticCollision,collisionProbability} from '../src/collisions.js';
+import {AMU,E_CHARGE,DEFAULT_CONFIG,cutoffMassU,fields,step,rfField,simulate,type Particle,type Vec} from '../src/apps/marathon/reference/physics.js';
+import {elasticCollision,collisionProbability} from '../src/apps/marathon/reference/collisions.js';
 
 const close=(a:number,b:number,tol:number)=>assert.ok(Math.abs(a-b)<=tol,`${a} != ${b} (tol ${tol})`);
 const kinetic=(v:Vec)=>v.reduce((sum,x)=>sum+x*x,0);

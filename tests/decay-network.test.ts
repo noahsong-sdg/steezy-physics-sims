@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {evolveDecayNetwork} from '../src/decay-network.ts';
+import {evolveDecayNetwork} from '../src/apps/marathon/beam/decay-network.ts';
 const close=(actual:number,expected:number,tol=1e-9)=>assert.ok(Math.abs(actual-expected)<=tol*Math.max(1,Math.abs(expected)),`${actual} vs ${expected}`);
 test('single decay, stable daughter, source and lost inventory match analytic controls',()=>{
  const network={nodes:[{id:'P',decayRateS:.2,products:[{to:'D',fraction:.75}]},{id:'D',decayRateS:0}],productionAtomsS:[4,0]};

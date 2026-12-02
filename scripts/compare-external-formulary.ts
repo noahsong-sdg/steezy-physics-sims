@@ -1,9 +1,9 @@
 import {readFileSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
-import {AMU,E_CHARGE,sourceVelocity,step} from '../src/physics.js';
-import {coulombVariance,EPSILON_0} from '../src/coulomb.js';
-import {DEFAULT_DOUBLEWELL,doublewellRegime} from '../src/doublewell-dynamics.js';
+import {AMU,E_CHARGE,sourceVelocity,step} from '../src/apps/marathon/reference/physics.js';
+import {coulombVariance,EPSILON_0} from '../src/apps/marathon/reference/coulomb.js';
+import {DEFAULT_DOUBLEWELL,doublewellRegime} from '../src/apps/marathon/reference/doublewell-dynamics.js';
 
 interface Formulary {
  schemaVersion:1;referenceKind:string;versions:{plasmapy:string};sourceHashes:Record<string,string>;
@@ -63,8 +63,8 @@ export function compareFormulary(value:unknown){
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  const [input,output]=process.argv.slice(2);if(!input||!output)throw new Error('Usage: compare-external-formulary.ts INPUT.json OUTPUT.json');
  const bytes=readFileSync(input),r=compareFormulary(JSON.parse(bytes.toString()));
- const files=['src/physics.ts','src/collisions.ts','src/coulomb.ts','src/doublewell-dynamics.ts','src/doublewell-regime.ts',
-  'src/doublewell-orbits.ts','src/collision-locality.ts','src/axisymmetric-collisions.ts','scripts/compare-external-formulary.ts'];
+ const files=['src/apps/marathon/reference/physics.ts','src/apps/marathon/reference/collisions.ts','src/apps/marathon/reference/coulomb.ts','src/apps/marathon/reference/doublewell-dynamics.ts','src/apps/marathon/reference/doublewell-regime.ts',
+  'src/apps/marathon/reference/doublewell-orbits.ts','src/apps/marathon/reference/collision-locality.ts','src/apps/marathon/reference/axisymmetric-collisions.ts','scripts/compare-external-formulary.ts'];
  const sourceHashes=Object.fromEntries(files.map(f=>[f,createHash('sha256').update(readFileSync(f)).digest('hex')]));
  writeFileSync(output,JSON.stringify({...r,referenceSHA256:createHash('sha256').update(bytes).digest('hex'),sourceHashes},null,2)+'\n');
  console.log(JSON.stringify({verdict:r.verdict,checks:r.checks.length,maxRelativeDifference:Math.max(...r.checks.map(c=>c.relativeDifference))}));
