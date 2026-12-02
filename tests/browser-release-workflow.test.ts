@@ -106,6 +106,10 @@ test('browser runners build only the pinned headless runtime and locked dependen
  assert.match(image,/playwright install --with-deps --only-shell chromium/);
  assert.match(image,/COPY package.json package-lock.json \.\//);
  assert.match(image,/RUN npm ci --ignore-scripts --no-audit --no-fund/);
+ assert.doesNotMatch(image,/npm exec|--package=/,'use only the lockfile Playwright installation');
+ assert.equal([...image.matchAll(/npm ci/g)].length,1);
+ const install=image.indexOf('RUN npm ci'),browser=image.indexOf('./node_modules/.bin/playwright install');
+ assert.ok(install>=0&&browser>install,'install the locked browser tool before downloading its matching browser');
 });
 
 test('candidate checkout retains all reviewed web build and scientific fixture inputs',()=>{
@@ -118,4 +122,11 @@ test('candidate checkout retains all reviewed web build and scientific fixture i
   for(const [,path] of tuple.matchAll(/'([^']+)'/g))assert.ok(patterns.includes('/'+path),`Missing reviewed input ${path}`);
  }
  assert.match(jobs.browser,/name: candidate-site\n          path: release\//);
+});
+
+test('source runners check the existing Python runtime without an unnecessary package refresh',()=>{
+ const image=readFileSync('ci/Dockerfile','utf8');
+ assert.match(image,/bookworm@sha256:[a-f0-9]{64}/);
+ assert.match(image,/RUN python3 --version/);
+ assert.doesNotMatch(image,/apt-get|npm install/);
 });
