@@ -39,10 +39,9 @@ test('all seven tutorials render independently with readable diagrams, math and 
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);
   expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);
   // Exercise the shared disclosure behavior once per page, including every worked answer.
-  for(const disclosure of await page.locator('details').all()){
-   if(!await disclosure.isVisible())continue;
-   if(!await disclosure.evaluate(element=>element.hasAttribute('open')))await disclosure.locator(':scope > summary').click();
-   await expect(disclosure).toHaveAttribute('open','');
+  for(const disclosure of await page.getByRole('main').getByRole('button',{expanded:false}).all()){
+   await disclosure.click();
+   await expect(disclosure).toMatchAriaSnapshot('- button [expanded]');
   }
   await expect(page.locator('.katex-error')).toHaveCount(0);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);
