@@ -148,6 +148,7 @@ async function initScene() {
 }
 
 return {initScene,dispose,showView,updateFields,drawPaths,resetCamera,
+ pickTools:{Raycaster:THREE.Raycaster,Vector2:THREE.Vector2},
  get hardware(){return hardware;},get camera(){return camera;},
  get webGPU(){return !!(renderer?.backend&&'isWebGPUBackend' in renderer.backend&&renderer.backend.isWebGPUBackend);}};
 }

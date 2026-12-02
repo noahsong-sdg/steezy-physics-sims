@@ -1,8 +1,6 @@
 import {validateFuelCurrentEvents} from './fuel-centrifuge.js';
 import type {ExperienceLevel} from './experience-state.js';
 import type {FuelCurrentEvent} from './fuel-operation.js';
-import {Ajv} from 'ajv';
-import scenarioSchema from '../schemas/scenario-v2-v3.schema.json' with {type:'json'};
 
 export type ScenarioValue = string | number | boolean;
 export type ScenarioControls = Record<string, ScenarioValue>;
@@ -15,7 +13,28 @@ export type FuelRunState = {
 export type Scenario =
  | {version: 2; level: ExperienceLevel; controls: ScenarioControls}
  | {version: 3; level: '2'; controls: ScenarioControls; fuelRun: FuelRunState};
-const validateShape=new Ajv({strict:true,strictNumbers:true}).compile<Scenario>(scenarioSchema);
+function isFiniteNumber(value: unknown): value is number {
+ return typeof value === 'number' && Number.isFinite(value);
+}
+function isScenarioControlValue(value: unknown): value is ScenarioValue {
+ return typeof value === 'boolean' || isFiniteNumber(value) || typeof value === 'string' && value.length <= 160;
+}
+function isFuelMode(value: unknown): value is FuelRunState['mode'] {
+ return value === 'equilibrium' || value === 'transport' || value === 'spin' || value === 'flow';
+}
+/** Matches schemas/scenario-v2-v3.schema.json without shipping a runtime schema compiler. */
+function validateShape(value: unknown): value is Scenario {
+ if(!isRecord(value)||(value.version!==2&&value.version!==3)||!isLevel(value.level)||!isRecord(value.controls))return false;
+ if(Object.keys(value).sort().join()!==(value.version===3?'controls,fuelRun,level,version':'controls,level,version'))return false;
+ const controlValues=Object.values(value.controls);
+ if(controlValues.length>200||!controlValues.every(isScenarioControlValue))return false;
+ if(value.version===2)return true;
+ const run=value.fuelRun;
+ return value.level==='2'&&isRecord(run)&&Object.keys(run).sort().join()==='events,initialCurrentA,mode,timeS'&&
+  isFiniteNumber(run.initialCurrentA)&&run.initialCurrentA>=0&&run.initialCurrentA<=.2&&
+  isFuelMode(run.mode)&&isFiniteNumber(run.timeS)&&run.timeS>=0&&
+  Array.isArray(run.events)&&run.events.every(e=>isCurrentEvent(e)&&Number.isFinite(e.timeS)&&e.timeS>=0&&Number.isFinite(e.currentA)&&e.currentA>=0&&e.currentA<=.2);
+}
 /** Local edits may contain empty numeric inputs or a history not yet validated for sharing. */
 export type ScenarioDraft = {
  version: 2 | 3;

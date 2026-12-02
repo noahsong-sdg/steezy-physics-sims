@@ -22,6 +22,11 @@ export interface ParticleExports extends WebAssembly.Exports {
  mass_resident_cell:(state:number,len:number,work:number,workLen:number,output:number,outLen:number,members:number,membersLen:number,magnetic:number,stats:number)=>number;
  mass_resident_advance:(state:number,len:number,control:number,controlLen:number,flags:number,flagsLen:number)=>number;
  mass_resident_collide:(state:number,len:number,work:number,workLen:number,output:number,outputLen:number,phase:number)=>number;
+ mass_axisymmetric_partition:(state:number,len:number,control:number,controlLen:number,out:number,outLen:number,scratch:number,scratchLen:number)=>number;
+ mass_axisymmetric_regime_cell:(state:number,len:number,indices:number,count:number,out:number,outLen:number)=>number;
+ mass_resident_collide_mode:(state:number,len:number,work:number,workLen:number,output:number,outputLen:number,phase:number,collisionMethod:number,scatteringMode:number)=>number;
+ mass_resident_prepare_mode:(state:number,len:number,work:number,workLen:number,output:number,outputLen:number,members:number,membersLen:number,collisionMethod:number,scatteringMode:number)=>number;
+ mass_resident_cell_mode:(state:number,len:number,work:number,workLen:number,output:number,outputLen:number,members:number,membersLen:number,magnetic:number,stats:number,collisionMethod:number,scatteringMode:number)=>number;
 }
 export async function instantiateParticles(bytes:Uint8Array,expectedSource:string){
  const {instance}=await WebAssembly.instantiate(bytes as Uint8Array<ArrayBuffer>,{}),e=instance.exports as ParticleExports;
