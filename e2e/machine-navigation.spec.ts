@@ -17,6 +17,8 @@ test('one machine selector opens each workspace with its learning material',asyn
  await page.getByRole('link',{name:'Supporting studies',exact:true}).click();
  await page.getByRole('link',{name:'Laurelin compression study',exact:true}).click();await page.waitForURL(/\/laurelin(?:\.html)?$/);select=await visibleSelector(page,'laurelin');
  await expect(page.locator('.pulse-learning')).toHaveCount(1);
+ await select.selectOption('smes');await page.waitForURL(/\/smes(?:\.html)?$/);select=await visibleSelector(page,'smes');
+ await expect(page.locator('.view.on')).toHaveCount(1);
  await select.selectOption('source');await page.waitForURL('**/?level=2&machine=source');select=await visibleSelector(page,'source');
  await expect(page.locator('#marathon-apparatus')).toHaveValue('source');
  await page.getByRole('button',{name:'Docs & tutorials',exact:true}).click();
