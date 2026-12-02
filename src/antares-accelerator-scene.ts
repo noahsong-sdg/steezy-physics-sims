@@ -1,5 +1,6 @@
 import * as T from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { addClickPicking, addOrbitKeys, fitRendererToCanvas } from './orbit-view.js';
 import { metalStudioEnvironment } from './metal-studio-environment.js';
 import { fitAntaresCamera } from './antares-scene.js';
 import type { AcceleratorConcept } from './antares-accelerator.js';
@@ -129,47 +130,15 @@ export function createAcceleratorScene(
     controls.update();
     dirty = true;
   }
-  const resize = new ResizeObserver(() => {
-    const r = canvas.getBoundingClientRect();
-    if (!r.width || !r.height) return;
-    renderer.setSize(r.width, r.height, false);
-    camera.aspect = r.width / r.height;
-    camera.updateProjectionMatrix();
-    home();
-  });
-  resize.observe(canvas);
+  fitRendererToCanvas(canvas, renderer, camera, home);
   controls.addEventListener('change', () => {
     dirty = true;
   });
-  const ray = new T.Raycaster(),
-    pointer = new T.Vector2();
-  let down = [0, 0];
-  canvas.addEventListener('pointerdown', (e) => {
-    down = [e.clientX, e.clientY];
-  });
-  canvas.addEventListener('pointerup', (e) => {
-    if (Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return;
-    const r = canvas.getBoundingClientRect();
-    pointer.set(((e.clientX - r.left) / r.width) * 2 - 1, 1 - ((e.clientY - r.top) / r.height) * 2);
-    ray.setFromCamera(pointer, camera);
+  addClickPicking(canvas, camera, (ray) => {
     const hit = ray.intersectObjects(model.picks)[0];
     if (hit) onSelect(hit.object.userData.concept as AcceleratorConcept);
   });
-  canvas.addEventListener('keydown', (e) => {
-    if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', '+', '-'].includes(e.key)) return;
-    e.preventDefault();
-    const offset = camera.position.clone().sub(controls.target);
-    if (e.key === '+' || e.key === '-') offset.multiplyScalar(e.key === '+' ? 0.9 : 1.1);
-    else
-      offset.applyAxisAngle(
-        new T.Vector3(
-          e.key === 'ArrowUp' || e.key === 'ArrowDown' ? 1 : 0,
-          e.key === 'ArrowLeft' || e.key === 'ArrowRight' ? 1 : 0,
-          0,
-        ),
-        e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? 0.1 : -0.1,
-      );
-    camera.position.copy(controls.target).add(offset);
+  addOrbitKeys(canvas, camera, controls, () => {
     dirty = true;
   });
   canvas.addEventListener('webglcontextlost', () => environment.dispose());

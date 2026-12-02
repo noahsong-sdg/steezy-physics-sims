@@ -1,5 +1,6 @@
 import * as T from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { addOrbitKeys, fitRendererToCanvas } from './orbit-view.js';
 import { readVacancies, buildStaticStructure, type StaticStructure } from './antares-vacancies.js';
 
 export function vacancyCellReading(structure: StaticStructure, perfect: StaticStructure) {
@@ -102,32 +103,8 @@ export function mountVacancyLesson() {
       get('vacancy-source').textContent = data.source;
       selectors.forEach((control) => control.addEventListener('change', draw));
       get('vacancy-home').addEventListener('click', home);
-      new ResizeObserver(() => {
-        const rect = canvas.getBoundingClientRect();
-        renderer.setSize(rect.width, rect.height, false);
-        camera.aspect = rect.width / rect.height;
-        camera.updateProjectionMatrix();
-        render();
-      }).observe(canvas);
-      canvas.addEventListener('keydown', (event) => {
-        if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', '+', '-'].includes(event.key))
-          return;
-        event.preventDefault();
-        const offset = camera.position.clone().sub(controls.target);
-        if (event.key === '+' || event.key === '-')
-          offset.multiplyScalar(event.key === '+' ? 0.9 : 1.1);
-        else
-          offset.applyAxisAngle(
-            new T.Vector3(
-              event.key === 'ArrowUp' || event.key === 'ArrowDown' ? 1 : 0,
-              event.key === 'ArrowLeft' || event.key === 'ArrowRight' ? 1 : 0,
-              0,
-            ),
-            event.key === 'ArrowLeft' || event.key === 'ArrowUp' ? 0.1 : -0.1,
-          );
-        camera.position.copy(controls.target).add(offset);
-        controls.update();
-      });
+      fitRendererToCanvas(canvas, renderer, camera, render);
+      addOrbitKeys(canvas, camera, controls, () => controls.update());
       for (const control of [...selectors, get<HTMLButtonElement>('vacancy-home')])
         control.disabled = false;
       draw();

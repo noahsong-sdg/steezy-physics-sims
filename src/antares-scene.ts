@@ -2,6 +2,7 @@ import { metalStudioEnvironment } from './metal-studio-environment.js';
 import * as T from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { addClickPicking, addOrbitKeys, fitRendererToCanvas } from './orbit-view.js';
 import { mergeGeometries, toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 import { TRISO_LAYERS, flowFrame, type TrisoLayerId } from './antares-learning.js';
 import { CYCLE_PARTS, type CyclePart } from './antares-equations.js';
@@ -609,18 +610,8 @@ export function createAntaresScene(
   controls.addEventListener('change', () => {
     dirty = true;
   });
-  const ray = new T.Raycaster(),
-    pointer = new T.Vector2();
-  let down: [number, number] = [0, 0];
-  canvas.addEventListener('pointerdown', (e) => {
-    down = [e.clientX, e.clientY];
-  });
-  canvas.addEventListener('pointerup', (e) => {
+  addClickPicking(canvas, camera, (ray) => {
     if (currentView === 'atoms') return;
-    if (Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return;
-    const r = canvas.getBoundingClientRect();
-    pointer.set(((e.clientX - r.left) / r.width) * 2 - 1, 1 - ((e.clientY - r.top) / r.height) * 2);
-    ray.setFromCamera(pointer, camera);
     if (model.particle.visible) {
       const hit = ray.intersectObjects(model.layerMeshes.flat())[0];
       const layer = hit ? model.layerIds.get(hit.object) : undefined;
@@ -633,38 +624,18 @@ export function createAntaresScene(
     const id = hit ? model.componentIds.get(hit.object) : undefined;
     if (id) onSelect(id);
   });
-  canvas.addEventListener('keydown', (e) => {
-    if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', '+', '-'].includes(e.key)) {
-      e.preventDefault();
-      moved = true;
-      const d = camera.position.clone().sub(controls.target);
-      if (e.key === '+' || e.key === '-') d.multiplyScalar(e.key === '+' ? 0.9 : 1.1);
-      else
-        d.applyAxisAngle(
-          new T.Vector3(
-            e.key === 'ArrowUp' || e.key === 'ArrowDown' ? 1 : 0,
-            e.key === 'ArrowLeft' || e.key === 'ArrowRight' ? 1 : 0,
-            0,
-          ),
-          e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? 0.1 : -0.1,
-        );
-      camera.position.copy(controls.target).add(d);
-    }
+  addOrbitKeys(canvas, camera, controls, () => {
+    moved = true;
   });
   // Fit each new frame shape until the viewer moves the camera.
   let moved = false;
   controls.addEventListener('start', () => {
     moved = true;
   });
-  const resize = new ResizeObserver(() => {
-    const r = canvas.getBoundingClientRect();
-    renderer.setSize(r.width, r.height, false);
-    camera.aspect = r.width / r.height;
-    camera.updateProjectionMatrix();
+  fitRendererToCanvas(canvas, renderer, camera, () => {
     dirty = true;
     if (!moved) home();
   });
-  resize.observe(canvas);
   let onFrame: ((time: number) => void) | undefined;
   // Playback and damping still advance each frame. Only changed scenes need GPU work.
   renderer.setAnimationLoop((time) => {
