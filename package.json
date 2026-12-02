@@ -44,6 +44,11 @@
   "dependencies": {
     "three": "0.187.0"
   },
+  "overrides": {
+    "miniflare": {
+      "ws": "8.23.0"
+    }
+  },
   "engines": {
     "node": ">=26.13.1 <27",
     "npm": ">=11.20.0 <12"
