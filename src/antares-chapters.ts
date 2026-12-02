@@ -20,7 +20,7 @@ export const REACTOR_CHAPTERS: Record<AntaresComponentId, Chapter> = {
         mechanism: 'The fuel must retain fission products and release heat',
         model: 'Conductivity connects heat flux to a temperature difference',
         cases: [50, 25],
-        interpretation: 'Halving conductivity doubles the temperature difference, from 0.2 K to 0.4 K. The slab thickness and heat flux set this temperature difference.',
+        interpretation: 'Halving conductivity doubles the temperature difference, from 0.2 K to 0.4 K. These small values follow from the assumed slab and flux. They do not describe a fuel temperature.',
         experiment: 'Set conductivity to 50, then 25 W/(m K). In Figure 2, follow the point toward the steeper part of the curve. Lower conductivity requires a larger temperature difference to carry the same heat flux.',
         choice: 'A coating must meet thermal and retention requirements',
         caption: 'The curve shows the temperature difference across an assumed 1 mm slab at 10,000 W/m². The point follows the conductivity control. The curve becomes steeper at low conductivity.'
@@ -30,7 +30,7 @@ export const REACTOR_CHAPTERS: Record<AntaresComponentId, Chapter> = {
         model: 'Successive generations multiply the same population ratio',
         cases: [1, 1.005],
         interpretation: 'At k = 1, the population stays constant in this model. At k = 1.005, twenty generations give about 1.105 times the initial population. A small change accumulates through repeated multiplication.',
-        experiment: 'Compare k = 1 with k = 1.005. Figure 2 shows a population ratio after twenty generations, not power or a response time. The control sets the multiplication factor k.',
+        experiment: 'Compare k = 1 with k = 1.005. Figure 2 shows a population ratio after twenty generations, not power or a response time. The control changes an assumed k; it does not rotate a calculated drum.',
         choice: 'Population balance alone cannot establish control performance',
         caption: 'The curve gives the neutron population ratio after twenty generations at fixed k. The point follows the assumed multiplication factor. Generation count supplies no elapsed time or drum-angle relation.'
     },
@@ -50,7 +50,7 @@ export const REACTOR_CHAPTERS: Record<AntaresComponentId, Chapter> = {
         interpretation: 'Doubling resistance raises the drop from 5 to 10 K at the same 1,000 W heat rate. The hotter upstream side must supply this difference. Reducing it can preserve temperature for the power cycle.',
         experiment: 'Compare 0.005 and 0.010 K/W. Figure 2 holds heat rate constant, so the temperature difference rises directly with resistance. Area and gas pressure loss remain outside this calculation.',
         choice: 'More heat-transfer area can increase other plant costs',
-        caption: 'The curve gives the temperature drop at a fixed 1,000 W heat rate. The point follows equivalent thermal resistance. Equivalent resistance combines the heat-transfer stages.'
+        caption: 'The curve gives the temperature drop at a fixed 1,000 W heat rate. The point follows equivalent thermal resistance. It does not calculate that resistance from fins, flow, or geometry.'
     },
     cycle: {
         mechanism: 'The turbine must supply compressor work and useful output',

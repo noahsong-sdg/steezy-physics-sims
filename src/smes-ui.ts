@@ -1,6 +1,5 @@
-import './ui/tokens.css';
-import './ui/shell.css';
+import {mountMachineNavigation} from './machine-navigation.js';
+import './machine-navigation.css';
 import './smes.css';
-import {mountAtomShell, DEFAULT_SCOPES} from './ui/shell.js';
 
-mountAtomShell(document.getElementById('atom-shell')!, {active: 'smes', scope: DEFAULT_SCOPES.smes});
+mountMachineNavigation(document.getElementById('machine-navigation')!,'smes');

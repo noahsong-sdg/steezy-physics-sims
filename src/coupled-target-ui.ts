@@ -104,7 +104,7 @@ export function setupCoupledTarget(host:HTMLElement,{active:enabled=true,deferRe
  settings.append(durationHost);
  function section(title:string){const details=make('details'),body=make('div');details.append(make('summary',title),body);body.className='target-settings-grid';settings.append(details);return body;}
  const operating=make('div');operating.className='target-settings-grid';settings.append(operating);
- const thermal=section('Thermal properties'),kinetics=section('Custom transport parameters'),numerics=section('Numerics');
+ const thermal=section('Thermal properties · assumptions'),kinetics=section('Material transport · assumptions'),numerics=section('Numerics');
  const radiationLabel=make('label','Radiation heating'),radiation=make('select'),radiationScope=make('p');
  radiation.id='coupled-radiation';radiationLabel.htmlFor=radiation.id;
  for(const [value,title] of [['off','Off'],['copper','SALAMANDER · copper'],['stainless316','SALAMANDER · stainless steel 316']]){
@@ -127,7 +127,7 @@ export function setupCoupledTarget(host:HTMLElement,{active:enabled=true,deferRe
   const readout=()=>{const physical=read();output.textContent=`${format(physical-(celsius?273.15:0))} ${unit}`.trim();input.setAttribute('aria-valuetext',output.textContent);};
   input.addEventListener('input',()=>{readout();schedule();});readout();return input;
  }
- field(operating,'replacementProbability','D replacement probability','',0,1,.01);
+ field(operating,'replacementProbability','D replacement probability (assumption)','',0,1,.01);
  field(operating,'pulseDuty','Beam duty','',0,1,.05);
  field(operating,'pulsePeriodS','Pulse period','s',-2,1,.05,{log:true});
  field(operating,'cooldownS','Cooldown','s',0,30,1);
@@ -152,29 +152,12 @@ export function setupCoupledTarget(host:HTMLElement,{active:enabled=true,deferRe
   numericInputs.push(input);
   label.htmlFor=input.id;label.textContent=`${title}${unit?' ('+unit+')':''}`;box.append(label,input);kinetics.append(box);reads.set(key,()=>input.valueAsNumber);input.addEventListener('input',schedule);
  }
- const presetLabel=make('label','Transport scenario'),preset=make('select');preset.id='coupled-preset';presetLabel.htmlFor=preset.id;
- const presets:Record<string,Partial<CoupledTargetConfig>>={
-  'Retention-limited':{replacementProbability:.2,diffusivityM2S:0,releaseAttemptRateS:.02,releaseActivationEV:0,renewalRateS:0},
-  'Diffusion-limited':{replacementProbability:.2,diffusivityM2S:1e-14,diffusionActivationEV:0,releaseAttemptRateS:0,surfaceReleaseVelocityMS:1e-8,renewalRateS:0},
-  'Regenerating':{replacementProbability:.2,diffusivityM2S:1e-14,diffusionActivationEV:0,releaseAttemptRateS:.02,releaseActivationEV:0,renewalRateS:.1,renewalTritiumFraction:1},
- };
- for(const name of Object.keys(presets))preset.append(make('option',name));
- header.append(presetLabel,preset);
- function applyPreset(){
-  const values={...DEFAULT_COUPLED_TARGET,...presets[preset.value]};
-  for(const input of numericInputs)input.value=String(values[input.id.replace('coupled-','') as TargetNumberKey]);
-  const replacement=doc.getElementById('coupled-replacementProbability') as HTMLInputElement|null;
-  // The host may not be attached until setup returns.
-  const input=replacement??operating.querySelector<HTMLInputElement>('#coupled-replacementProbability')!;
-  input.value=String(values.replacementProbability);input.dispatchEvent(new Event('input',{bubbles:true}));
- }
- preset.addEventListener('change',applyPreset);
  for(const [key,title,values]of [['depthCells','Film cells',[4,8,16,32]],['backingCells','Backing cells',[4,8,16,32]],['maxStepS','Maximum step (s)',[.2,.1,.05,.025]],['relativeTolerance','Relative tolerance',[1e-3,1e-4,1e-5,1e-6,1e-7]]] as const){
   const label=make('label',title),input=make('select');input.id=`coupled-${key}`;label.htmlFor=input.id;
   for(const value of values){const option=make('option',String(value));option.value=String(value);input.append(option);}input.value=String(DEFAULT_COUPLED_TARGET[key]);label.append(input);numerics.append(label);reads.set(key,()=>Number(input.value));input.addEventListener('change',schedule);
  }
  const ledger=make('details'),ledgerText=make('pre');ledger.append(make('summary','Balances'),ledgerText);
- const infoList=make('ul');
+ const info=make('details'),infoList=make('ul'),link=make('a','Equations & evidence ↗');link.href='/COUPLED-TARGET-V35.md';info.append(make('summary','Model info'),infoList,link);
  const references=make('details'),referenceHost=make('div');references.className='target-references';references.append(make('summary','References'),referenceHost);
  let refreshReference=()=>{};
  if(implantationReference){
@@ -204,7 +187,7 @@ export function setupCoupledTarget(host:HTMLElement,{active:enabled=true,deferRe
  }
  const exportButton=make('button','Export');exportButton.type='button';exportButton.className='text-button';exportButton.id='coupled-export';exportButton.disabled=true;
  const animationExport=make('button','Export animation data');animationExport.type='button';animationExport.className='text-button';animationExport.disabled=true;
- panel.append(header,tabs,prompt,status,snapshot,metrics,...panels.values(),ledger,exportButton,animationExport);host.append(panel);
+ panel.append(header,tabs,prompt,status,snapshot,metrics,...panels.values(),ledger,info,exportButton,animationExport,references);host.append(panel);
  function selectTab(key:TargetTab){active=key;for(const [name,body]of panels){body.hidden=name!==key;buttons.get(name)!.setAttribute('aria-selected',String(name===key));buttons.get(name)!.tabIndex=name===key?0:-1;}if(latest)renderSelected();}
  const currentSnapshot=()=>latest?{result:latest,state:latest.history[selected],source:acceptedSource!}:null;
  const pendingText=()=>latest?`Calculation in progress. The display shows the last completed case at ${format(latest.history[selected].timeS)} s. Its source uses ${format(acceptedSource!.beamEnergyKeV)} keV and ${format(acceptedSource!.beamCurrentA)} A. Balances contains its inputs.`:'Calculation in progress.';
@@ -214,7 +197,7 @@ export function setupCoupledTarget(host:HTMLElement,{active:enabled=true,deferRe
  async function readConfig():Promise<CoupledTargetConfig>{
   if(radiation.value!=='off'){
    const {default:radiationReference}=await import('../web-assets/marathon-reference/salamander-beam-target.json',{with:{type:'json'}});
- return {...radiationReference.thermal,depthCells:8,backingCells:64,
+   return {...radiationReference.thermal,depthCells:8,backingCells:64,
     relativeTolerance:1e-8,absoluteTolerance:1e-8,maxAdaptiveAttempts:200000,
     radiationBacking:radiation.value as NonNullable<CoupledTargetConfig['radiationBacking']>};
   }
@@ -274,7 +257,7 @@ export function setupCoupledTarget(host:HTMLElement,{active:enabled=true,deferRe
   const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'})),a=make('a');
   a.href=url;a.download='mass-spinner-rendered-run.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
  });
- applyPreset();selectTab('dynamics');schedule();return {durationHost,referenceHost,references,setActive(value:boolean){
+ selectTab('dynamics');schedule();return {durationHost,referenceHost,references,setActive(value:boolean){
   if(enabled===value)return;enabled=value;if(!enabled)stopPlayback();
   if(!enabled&&phase==='pending'){dirty=true;cancel();phase=latest?'accepted':'invalid';report();}
   if(enabled&&dirty)schedule();

@@ -15,7 +15,7 @@ const fields:[BeamNumericKey,string,string,number,number,number,boolean?][]=[
  ['stoppingFraction','Specified energy-loss fraction','',0,.9,.01],
  ['beamAreaM2','Beam area on target','m²',-5,-1,.1,true],
  ['alphaDepositedFraction','Alpha energy fraction in target layer','',0,1,.05],
- ['acceleratorEfficiency','Accelerator efficiency','',.1,1,.05],
+ ['acceleratorEfficiency','Accelerator efficiency (assumption)','',.1,1,.05],
  ['exposureS','Exposure duration','s',0,100,1],
  ['materialColumnM2','Li/T formula-unit column density','m⁻²',18,23,.1,true],
  ['tritiumSiteFraction','Initial tritium site fraction','',0,1,.05],
@@ -26,7 +26,7 @@ export function setupFusionLaboratory({onUpdate=()=>{},exposureHost,active=true,
  const reads=new Map<BeamNumericKey,()=>number>(),host=byId('fusion-controls');let latest:FusionBeamResult|null=null;
  const playgroundData=createFusionPlaygroundData();let dirty=true,scheduled:number|null=null;
  const model=element('select'),modelLabel=element('label','Stopping model');model.id='fusion-stopping-model';modelLabel.htmlFor=model.id;
- for(const [value,label]of [['linear','Linear energy loss'],['geant4-bragg','Li/T estimate from Geant4']]){const option=element('option',label);option.value=value;model.append(option);}model.value='geant4-bragg';
+ for(const [value,label]of [['linear','Linear energy loss (assumption)'],['geant4-bragg','Li/T estimate from Geant4']]){const option=element('option',label);option.value=value;model.append(option);}model.value='linear';
  const assumptions=byId('fusion-assumption-controls');assumptions.append(modelLabel,model);
  const boxes=new Map<BeamNumericKey,HTMLDivElement>();
  const readConfig=()=>{
@@ -70,7 +70,7 @@ export function setupFusionLaboratory({onUpdate=()=>{},exposureHost,active=true,
    byId('fusion-notes').replaceChildren(...latest.assumptions.map(note=>element('li',note)));
    byId('fusion-status').textContent=playground.excludedEnergiesKeV.length?`The scan does not include ${playground.excludedEnergiesKeV.length} energies beyond the fit limits. It starts at ${playground.curves[0].x[0]} keV.`:'';
    byId('fusion-energy-label').textContent=`D⁺ · ${format(c.beamEnergyKeV)} keV`;
-   byId('fusion-target-label').textContent=`T column density: ${format(c.targetColumnM2)} m⁻²`;
+   byId('fusion-target-label').textContent=`T column density (assumption): ${format(c.targetColumnM2)} m⁻²`;
    (byId('export-fusion') as HTMLButtonElement).disabled=false;
    onUpdate(latest);
   }catch(error){

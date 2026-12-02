@@ -2,6 +2,7 @@ import {equationButton} from './antares-derivations.js';
 import {REACTOR_READING} from './antares-reading.js';
 import {reactorChapter,reactorChoice,REACTOR_CHAPTERS} from './antares-chapters.js';
 import './machine-navigation.css';
+import {mountMachineNavigation} from './machine-navigation.js';
 import {mountSystemMap} from './antares-system-map.js';
 import './antares-system-map.css';
 import {mountProcessLesson} from './antares-processes-ui.js';
@@ -20,6 +21,7 @@ import {mountAntaresWorkspace} from './antares-workspace.js';
 import {LESSON_MATH,lessonCalculation,LESSON_GOALS,CYCLE_PARTS} from './antares-equations.js';
 import {readSicTransport,readSicVacancyTransport} from './antares-transport.js';
 import {mountTransportLesson} from './antares-transport-ui.js';
+mountMachineNavigation(document.getElementById('machine-navigation')!,'antares');
 const element=<T extends HTMLElement>(id:string)=>document.getElementById(id) as T;
 let selected:AntaresComponentId='core',view:AntaresView='assembly';
 const page=location.pathname.includes('materials')?'materials':'reactor';
@@ -84,7 +86,7 @@ function updateView(){
  for(const id of ['flow-play','flow-reset','flow-position'])element<HTMLInputElement>(id).disabled=view!=='assembly';
  scene?.view(view,element<HTMLInputElement>('exploded').checked,element<HTMLInputElement>('cutaway').checked);
  for(const id of ['exploded','cutaway'])element<HTMLInputElement>(id).disabled=view!=='assembly';
- element('scale-note').textContent=view==='atoms'?'Recorded SiC positions in angstrom. Sphere radii identify species; they are not measured atom sizes.':view==='particle'?'Generic TRISO cutaway. Layer thicknesses are enlarged for inspection; no measured size is assigned.':'Select a component to explore its role in the heat path.';
+ element('scale-note').textContent=view==='atoms'?'Recorded SiC positions in angstrom. Sphere radii identify species; they are not measured atom sizes.':view==='particle'?'Generic TRISO cutaway. Layer thicknesses are enlarged for inspection; no measured size is assigned.':'Dimensions, spacing, and metal finishes are not Antares specifications.';
 }
 element('view-selected-layer').addEventListener('click',()=>{
  const layer=document.querySelector<HTMLButtonElement>('[data-layer][aria-pressed="true"]')!.dataset.layer as TrisoLayerId;
@@ -165,7 +167,7 @@ async function loadPilot(record:AtomicRecord){
   const dimensions=document.getElementById('atomic-dimensions')??document.createElement('p');
   dimensions.id='atomic-dimensions';dimensions.className='note';
   const ratio=record.startsWith('prepared')&&previousCell?.record.startsWith('prepared')?` Volume / previous prepared record: ${format(volume/previousCell.volume)}.`:'';
-  dimensions.textContent=`Recorded cell lengths (x, y, z): ${lengths.map(format).join(' × ')} Å. Volume: ${format(volume)} Å³.${ratio} Each record is fitted to the view.`;
+  dimensions.textContent=`Recorded cell lengths (x, y, z): ${lengths.map(format).join(' × ')} Å. Volume: ${format(volume)} Å³.${ratio} Each record is fitted to the view. Screen size does not show physical size.`;
   previousCell={record,volume};
   element('atomic-context').after(dimensions);
   if(pilot.kind==='sic-transport-snapshots-v1'){
@@ -177,8 +179,8 @@ async function loadPilot(record:AtomicRecord){
   }
   element<HTMLInputElement>('atomic-position').max=String(pilot.frames.length-1);
   element<HTMLAnchorElement>('atomic-download').href=atomicRecords[record];
-  element('atomic-notice').textContent=pilot.kind==='sic-transport-snapshots-v1'?`Recorded reservoir-driven positions, with no interpolation. Snapshots are ${format(pilot.frames[1].timePs-pilot.frames[0].timePs)} ps apart and do not resolve atomic vibrations or phonon propagation. Playback speed is illustrative.`:'These are recorded classical MD snapshots, with no interpolation. The sampling interval does not resolve individual atomic vibrations. Playback speed is illustrative. ';
-  element('atomic-context').textContent=record==='vacancy'?'Complete 1920 ps carbon-vacancy record, seed 829173. This cell contains 432 silicon atoms and 431 carbon atoms. One carbon atom was removed from 864 original sites. No marker tracks the vacancy position. Gold identifies silicon; blue identifies carbon.':record==='transport'?'Complete 480 ps reference, seed 829173. These atoms belong to the 12-cell reference, regardless of the selected transport comparison below. Gold identifies silicon; blue identifies carbon.':record==='original'?'Original pilot: the density, box shape, and time step differ from the prepared pair. Do not interpret this as an isolated time-step comparison.':'Prepared pair: both runs use identical initial atoms, velocities, box, and 30 ps duration. Only the time step changes. The numerical screens do not validate conductivity.';
+  element('atomic-notice').textContent=pilot.kind==='sic-transport-snapshots-v1'?`Recorded reservoir-driven positions, with no interpolation. Snapshots are ${format(pilot.frames[1].timePs-pilot.frames[0].timePs)} ps apart and do not resolve atomic vibrations or phonon propagation. Playback speed is illustrative.`:'These are recorded classical MD snapshots, with no interpolation. The sampling interval does not resolve individual atomic vibrations. Playback speed is illustrative. This pilot does not calculate thermal conductivity.';
+  element('atomic-context').textContent=record==='vacancy'?'Complete 1920 ps carbon-vacancy record, seed 829173. This cell contains 432 silicon atoms and 431 carbon atoms. One carbon atom was removed from 864 original sites. No marker tracks the vacancy position. Gold identifies silicon; blue identifies carbon, not temperature.':record==='transport'?'Complete 480 ps reference, seed 829173. These atoms belong to the 12-cell reference, regardless of the selected transport comparison below. Gold identifies silicon; blue identifies carbon, not temperature.':record==='original'?'Original pilot: the density, box shape, and time step differ from the prepared pair. Do not interpret this as an isolated time-step comparison.':'Prepared pair: both runs use identical initial atoms, velocities, box, and 30 ps duration. Only the time step changes. The numerical screens do not validate conductivity.';
   for(const button of document.querySelectorAll<HTMLButtonElement>('[data-atomic-record]'))button.setAttribute('aria-pressed',String(button.dataset.atomicRecord===record));
   for(const id of ['open-atoms','atomic-play','atomic-position'])element<HTMLInputElement>(id).disabled=!scene;
   const end=pilot.frames.at(-1)!.timePs,temperatures=pilot.temperature.map(p=>p[1]);
