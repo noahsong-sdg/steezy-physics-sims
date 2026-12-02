@@ -17,11 +17,11 @@ test('the primary machine selector preserves direct study state without accumula
   select.value = 'source';
   select.dispatchEvent(new dom.window.Event('change'));
   assert.deepEqual(chosen, ['source']);
-  navigation.select('laurelin');
-  assert.equal(select.value, 'laurelin');
+  navigation.select('smes');
+  assert.equal(select.value, 'smes');
   navigation.select('centrifuge');
   assert.equal(select.value, 'centrifuge');
-  assert.equal(select.querySelector<HTMLOptionElement>('option[value=laurelin]')!.hidden, true);
+  assert.equal(select.querySelector<HTMLOptionElement>('option[value=smes]')!.hidden, true);
   assert.deepEqual(chosen, ['source']);
   for (const machine of STUDY_MACHINES)
     assert.equal(new URL(machine.href, 'https://example.org').origin, 'https://example.org');

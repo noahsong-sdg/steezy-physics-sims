@@ -39,7 +39,6 @@ for (const name of [
   'antares-reactor.html',
   'antares-materials.html',
   'antares-accelerator.html',
-  'laurelin.html',
   'smes.html',
   'systems.html',
   'how-it-works.html',

@@ -46,15 +46,6 @@ export const PROJECT_ROUTES = [
     exit: 'Separate finite-cell evidence from a material property. Defend the input conditions and uncertainty.',
   },
   {
-    id: 'laurelin',
-    name: 'Laurelin pulse',
-    prerequisite: 'Compression work and stored energy',
-    lesson: '/laurelin.html',
-    simulator: '/laurelin.html',
-    first: 'Predict a compression response. Compare the trace and complete energy account.',
-    exit: 'Explain compression, confinement loss, recovery, and why fusion energy is not delivered electricity.',
-  },
-  {
     id: 'mechanisms',
     name: 'Orbit filters and mechanisms',
     prerequisite: 'Mass, charge, fields, and collisions',

@@ -20,9 +20,8 @@ test('the library separates general documentation from three rendered machine en
     0,
   );
   assert.equal(
-    doc.querySelectorAll(
-      'main a[href*="level=1"],main a[href*="level=3"],main a[href*="level=4"],main a[href="/laurelin.html"]',
-    ).length,
+    doc.querySelectorAll('main a[href*="level=1"],main a[href*="level=3"],main a[href*="level=4"]')
+      .length,
     0,
   );
   assert.ok(doc.querySelector('footer a[href="/studies.html"]'));
@@ -38,7 +37,6 @@ test('supporting studies retain specialist destinations and existing assessment 
   const doc = new JSDOM(studiesPage()).window.document;
   for (const href of [
     '/?level=2&machine=blanket',
-    '/laurelin.html',
     '/?level=1',
     '/?level=3#method-guide',
     '/?level=4',
@@ -47,7 +45,7 @@ test('supporting studies retain specialist destinations and existing assessment 
       [...doc.querySelectorAll('a')].some((a) => a.getAttribute('href') === href),
       href,
     );
-  assert.equal(doc.querySelectorAll('#project-route tbody tr').length, 8);
+  assert.equal(doc.querySelectorAll('#project-route tbody tr').length, 7);
   assert.ok(doc.getElementById('project-practice'));
   assert.ok(doc.getElementById('tutorials'));
 });

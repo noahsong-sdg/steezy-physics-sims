@@ -260,16 +260,6 @@
       "TS18047": 4,
       "TS2322": 2
     },
-    "tests/laurelin-physics.test.ts": {
-      "TS2345": 5,
-      "TS2531": 2,
-      "TS2532": 4,
-      "TS18047": 11
-    },
-    "tests/laurelin-workbench.test.ts": {
-      "TS7053": 2,
-      "TS2345": 1
-    },
     "tests/marathon-integration-v35.test.ts": {
       "TS18047": 2,
       "TS2339": 2,

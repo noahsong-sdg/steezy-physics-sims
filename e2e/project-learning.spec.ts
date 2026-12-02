@@ -6,11 +6,10 @@ test('project route exposes all objects and checks a model boundary without a co
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('/studies.html');
-  await expect(page.locator('#project-route tbody tr')).toHaveCount(8);
+  await expect(page.locator('#project-route tbody tr')).toHaveCount(7);
   await expect(
     page.locator('#project-route a[href="/antares-reactor.html"]').first(),
   ).toBeVisible();
-  await expect(page.locator('#project-route a[href="/laurelin.html"]').first()).toBeVisible();
   const form = page.locator('#project-practice');
   await form.locator('[data-model-case]').selectOption('unsupported');
   await form.locator('[name=model]').selectOption('gyro');

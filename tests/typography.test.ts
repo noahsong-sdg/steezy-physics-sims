@@ -36,7 +36,6 @@ test('interface fonts are local WOFF2 resources with pinned provenance and origi
 test('application and standalone readers load shared typography without remote font imports', () => {
   for (const html of [
     readFileSync('index.html', 'utf8'),
-    readFileSync('laurelin.html', 'utf8'),
     readFileSync('smes.html', 'utf8'),
     readFileSync('web-assets/how-it-works.html', 'utf8'),
     documentationPage(),

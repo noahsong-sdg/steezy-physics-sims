@@ -111,7 +111,7 @@ export function setupExperience({
     ? mountMachineNavigation(navigation, 'centrifuge', chooseMachine)
     : undefined;
   function chooseMachine(id: StudyMachine) {
-    if (id === 'antares' || id === 'laurelin' || id === 'smes') {
+    if (id === 'antares' || id === 'smes') {
       location.assign(STUDY_MACHINES.find((item) => item.id === id)!.href);
       return;
     }

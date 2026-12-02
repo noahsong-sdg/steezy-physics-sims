@@ -42,7 +42,6 @@ export default {
         course: resolve('marathon-course.html'),
         main: resolve('index.html'),
         antares: resolve('antares.html'),
-        laurelin: resolve('laurelin.html'),
         smes: resolve('smes.html'),
       },
       output: {

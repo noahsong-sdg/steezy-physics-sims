@@ -85,7 +85,7 @@ for (const mobile of [false, true])
     assert.equal(f.apparatus.closest<HTMLElement>('.world-context')!.hidden, true);
     assert.deepEqual(
       [...f.machine.options].map((option) => option.value),
-      ['centrifuge', 'source', 'antares', 'blanket', 'laurelin', 'smes', '1', '3', '4'],
+      ['centrifuge', 'source', 'antares', 'blanket', 'smes', '1', '3', '4'],
     );
     f.choose('3');
     const field = f.node('field') as HTMLInputElement;

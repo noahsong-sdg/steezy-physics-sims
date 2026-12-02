@@ -30,14 +30,8 @@ test('the library links primary tutorials and preserves deeper study tasks separ
     '/qualification.html',
   ])
     assert.ok(doc.querySelector(`main a[href="${href}"]`), href);
-  assert.equal(deep.querySelectorAll('#project-route tbody tr').length, 8);
-  for (const href of [
-    '/antares-reactor.html',
-    '/laurelin.html',
-    '/smes.html',
-    '/?level=4',
-    '/?level=3#method-guide',
-  ])
+  assert.equal(deep.querySelectorAll('#project-route tbody tr').length, 7);
+  for (const href of ['/antares-reactor.html', '/smes.html', '/?level=4', '/?level=3#method-guide'])
     assert.ok(
       deep.querySelector(`#project-route a[href="${href}"]`) ||
         deep.querySelector(`main a[href="${href}"]`),

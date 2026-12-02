@@ -39,11 +39,6 @@ test('one machine selector opens each workspace with its learning material', asy
     body: await page.screenshot(),
     contentType: 'image/png',
   });
-  await page.getByRole('link', { name: 'Supporting studies', exact: true }).click();
-  await page.getByRole('link', { name: 'Laurelin compression study', exact: true }).click();
-  await page.waitForURL(/\/laurelin(?:\.html)?$/);
-  select = await visibleSelector(page, 'laurelin');
-  await expect(page.locator('.pulse-learning')).toHaveCount(1);
   await select.selectOption('smes');
   await page.waitForURL(/\/smes(?:\.html)?$/);
   select = await visibleSelector(page, 'smes');
