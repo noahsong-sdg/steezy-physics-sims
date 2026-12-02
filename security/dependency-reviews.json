@@ -1,8 +1,8 @@
 {
-  "GHSA-fc5q-39xc-vjpf": {
-    "package": "picomatch",
-    "expires": "2026-12-01",
-    "reason": "No patched npm version published as of 2026-11-17. Development-only glob parser through Vite/ESLint; deployed static application does not import it. Patterns are repository configuration, not visitor input. CI runs in bounded, credential-free containers. This remains an upstream vulnerability, not a remediation claim.",
-    "upstream": "https://github.com/advisories/GHSA-fc5q-39xc-vjpf"
+  "GHSA-37g9-w4hg-h9qr": {
+    "package": "ws",
+    "expires": "2026-12-15",
+    "reason": "No non-breaking patched wrangler/miniflare version available as of 2026-12-01 (wrangler@4.164.0 -> miniflare -> ws@8.21.0). Development/deployment CLI dependency only; deployed static application does not import ws or run a WebSocket server. CI runs in bounded, network-isolated containers. Remains an upstream vulnerability until wrangler/miniflare ships a patched ws.",
+    "upstream": "https://github.com/advisories/GHSA-37g9-w4hg-h9qr"
   }
 }

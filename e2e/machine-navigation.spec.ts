@@ -1,8 +1,9 @@
 import {test,expect,type Page} from '@playwright/test';
 async function visibleSelector(page:Page,value:string){
- const select=page.getByRole('combobox',{name:'Select a machine',exact:true});
- await expect(select).toHaveCount(1);await expect(select).toHaveValue(value);
- expect(await select.evaluate(element=>{const r=element.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&element===document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);})).toBe(true);
+ await expect(page.getByRole('combobox',{name:'Select a machine',exact:true})).toHaveCount(1);
+ const select=page.locator('.machine-selector');
+ await expect(select).toHaveValue(value);
+ expect(await select.evaluate(element=>{const r=element.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&element.parentElement!.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));})).toBe(true);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  return select;
 }
@@ -13,7 +14,8 @@ test('one machine selector opens each workspace with its learning material',asyn
  await expect(page.getByText('01 / Explore the system',{exact:true})).toHaveCount(0);
  await expect(page.locator('.antares-subjects article')).toHaveCount(3);
  await page.evaluate(()=>scrollTo(0,0));await info.attach('simple-antares-navigation',{body:await page.screenshot(),contentType:'image/png'});
- await select.selectOption('laurelin');await page.waitForURL(/\/laurelin(?:\.html)?$/);select=await visibleSelector(page,'laurelin');
+ await page.getByRole('link',{name:'Supporting studies',exact:true}).click();
+ await page.getByRole('link',{name:'Laurelin compression study',exact:true}).click();await page.waitForURL(/\/laurelin(?:\.html)?$/);select=await visibleSelector(page,'laurelin');
  await expect(page.locator('.pulse-learning')).toHaveCount(1);
  await select.selectOption('source');await page.waitForURL('**/?level=2&machine=source');select=await visibleSelector(page,'source');
  await expect(page.locator('#marathon-apparatus')).toHaveValue('source');

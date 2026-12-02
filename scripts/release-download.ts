@@ -1,7 +1,7 @@
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 
-export const RELEASE_ORIGIN='https://fieldwork-plasma-lab.fieldwork-plasma-lab.workers.dev/';
+export const RELEASE_ORIGIN='https://atom-planetarium.pages.dev/';
 const run=promisify(execFile),flags=['--fail','--silent','--show-error','--retry','3','--max-time','60','--proto','=https'];
 
 /** Shared production transport; callers admit paths and independently verify bytes. */
