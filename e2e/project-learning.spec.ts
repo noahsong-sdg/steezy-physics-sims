@@ -2,7 +2,7 @@ import {test,expect} from '@playwright/test';
 
 test('project route exposes all objects and checks a model boundary without a competence award',async({page})=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
- await page.goto('/learn.html');
+ await page.goto('/studies.html');
  await expect(page.locator('#project-route tbody tr')).toHaveCount(8);
  await expect(page.locator('#project-route a[href="/antares-reactor.html"]').first()).toBeVisible();
  await expect(page.locator('#project-route a[href="/laurelin.html"]').first()).toBeVisible();
@@ -30,16 +30,13 @@ test('the mechanism route opens its directory inside the model-info window',asyn
 
 
 test('first-task links expose the fuel account and start materials before engineering',async({page})=>{
- await page.goto('/learn.html');
- const recommended=page.getByRole('navigation',{name:'Recommended first route'});
- await expect(recommended.getByRole('link')).toHaveCount(3);
- await expect(recommended.getByRole('link').first()).toHaveAttribute('href','/antares-reactor.html');
+ await page.goto('/studies.html');
  await page.locator('#project-route tr').filter({hasText:'Fusion plant and fuel'}).getByRole('link',{name:'Open the model'}).click();
  await expect(page.locator('[data-plant-cycle]')).toBeVisible();
  const fuel=page.locator('[data-practice-topic="fuel"]');
  await fuel.locator(':scope > summary').click();
  await expect(fuel.locator('[data-fuel="delayDays"]')).toBeVisible();
- await page.goto('/learn.html');
+ await page.goto('/studies.html');
  await page.locator('#project-route tr').filter({hasText:'Materials to engineering'}).getByRole('link',{name:'Open the model'}).click();
  await expect(page).toHaveURL(/#material-investigation$/);
  await expect(page.locator('#material-investigation')).toBeVisible();

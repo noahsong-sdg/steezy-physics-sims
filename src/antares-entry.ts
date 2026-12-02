@@ -1,9 +1,12 @@
 import './antares.css';
 import './antares-workspace.css';
 import './machine-navigation.css';
+import './select-menu.css';
+import {mountSelectMenus} from './select-menu.js';
 import {mountMachineNavigation} from './machine-navigation.js';
 import {antaresPage,legacyAntaresDestination,addAntaresHeading} from './antares-workspace.js';
 const page=antaresPage(location.pathname);
+mountSelectMenus(document);
 if(page==='index'&&location.hash){location.replace(legacyAntaresDestination(location.hash)!);}
 else if(page==='reactor'||page==='materials')void import('./antares-ui.js');
 else if(page==='accelerator')void import('./antares-accelerator-page.js');

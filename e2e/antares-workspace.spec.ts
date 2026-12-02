@@ -7,8 +7,8 @@ test('Antares overview opens three separate visual subjects without progress con
  await page.locator('#reactor-component').selectOption('cycle');await expect(page.locator('#lesson-equation')).toContainText('η ≤');await expect(page.locator('#lesson-equation')).toContainText('66.67 %');
  await page.getByRole('button',{name:'turbine',exact:true}).first().focus();await expect(page.locator('#lesson-result')).toHaveText('66.67');
  await expect(page.locator('.study-model canvas')).toBeVisible();await expect(page.locator('.study-plots #lesson-plot')).toBeVisible();
- const panels=await page.locator('.study-workspace>section').evaluateAll(nodes=>nodes.map(node=>({x:node.getBoundingClientRect().x,w:node.getBoundingClientRect().width})));
- if(info.project.name==='desktop'){expect(panels[2].w/panels[0].w).toBeCloseTo(2,0);expect(panels[1].x).toBeGreaterThan(panels[0].x);}
+ const panels=await page.locator('.study-model,.study-plots,.study-reading').evaluateAll(nodes=>nodes.map(node=>({x:node.getBoundingClientRect().x,y:node.getBoundingClientRect().y,w:node.getBoundingClientRect().width,h:node.getBoundingClientRect().height})));
+ if(info.project.name==='desktop'){expect(panels[1].x).toBe(panels[0].x);expect(panels[1].w).toBe(panels[0].w);expect(panels[1].y).toBeGreaterThanOrEqual(panels[0].y+panels[0].h);expect(panels[2].x).toBeGreaterThan(panels[0].x+panels[0].w);}
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);expect(errors).toEqual([]);
  await info.attach('reactor-workspace',{body:await page.screenshot(),contentType:'image/png'});
 });
@@ -93,4 +93,64 @@ test('graduate materials study connects theory, block analysis, and report requi
  await expect(page.locator('#graduate-block-result')).toContainText('Supply numeric observations');
  await expect(page.locator('#graduate-transport-study')).toContainText('independent reviewer');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});
+
+test('styled menus keep selection, keyboard, pointer and label behavior',async({page},info)=>{
+ const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+ await page.goto('/antares-reactor.html');
+ const menu=page.getByRole('combobox',{name:'Study a component'}),list=page.getByRole('listbox',{name:'Study a component'});
+ await expect(menu).toHaveText('Graphite core and TRISO fuel');
+ await expect(page.getByRole('combobox',{name:'Select a machine'})).toHaveText('Antares reactor (WIP)');
+ const names=await page.locator('#reactor-component option').allTextContents();expect(names).toHaveLength(7);
+ const seen={equation:new Set<string>(),result:new Set<string>(),plot:new Set<string>(),caption:new Set<string>()};
+ for(const name of names){
+  if(info.project.name==='phone')await menu.tap();else await menu.click();
+  const option=list.getByRole('option',{name,exact:true});
+  if(info.project.name==='phone')await option.tap();else await option.click();
+  await expect(list).toBeHidden();await expect(menu).toHaveText(name);
+  await expect(page.locator('[data-label].is-selected')).toContainText(name);
+  seen.equation.add((await page.locator('#lesson-equation').textContent())!);seen.result.add((await page.locator('#result-label').textContent())!);
+  seen.plot.add(await page.locator('#lesson-plot').innerHTML());seen.caption.add((await page.locator('#response-caption').textContent())!);
+ }
+ for(const values of Object.values(seen))expect(values.size).toBe(7);
+ await menu.focus();await page.keyboard.press('Home');await expect(menu).toHaveAttribute('aria-expanded','true');
+ const activeText=()=>menu.evaluate(node=>document.getElementById(node.getAttribute('aria-activedescendant')!)?.textContent);
+ expect(await activeText()).toBe(names[0]);
+ await page.keyboard.press('ArrowDown');expect(await activeText()).toBe(names[1]);
+ await page.keyboard.press('Escape');await expect(menu).toHaveText(names[6]);await expect(menu).toBeFocused();
+ await page.keyboard.press('s');expect(await activeText()).toBe(names[0]);await page.keyboard.press('s');expect(await activeText()).toBe('Sodium heat pipes');
+ await page.keyboard.press('Enter');await expect(menu).toHaveText('Sodium heat pipes');await expect(page.locator('#reactor-component')).toHaveValue('pipes');
+ expect(await menu.evaluate(node=>getComputedStyle(node).outlineStyle)).toBe('solid');
+ await page.locator('label[for="reactor-component"]').click();await expect(menu).toBeFocused();
+ await page.keyboard.press('Space');await expect(list).toBeVisible();await page.keyboard.press('Escape');
+ // A selection in another control must update the menu text.
+ await page.locator('#reactor-sequence>summary').click();await page.locator('#flow-position').fill('0.5');await expect(menu).toHaveText('Primary heat exchanger');
+ await expect(page.locator('#study-figure-1 figcaption')).toContainText('are not Antares specifications.');
+ for(const path of ['/antares-reactor.html','/antares-materials.html','/antares-accelerator.html']){
+  await page.goto(path);await expect(page.locator('.study-visuals')).toBeVisible();
+  await expect(page.locator('select:not(.select-menu-native)')).toHaveCount(0);
+ }
+ await page.getByRole('combobox',{name:'Select a machine'}).click();await page.locator('#machine-navigation [role=option]').first().click();await expect(page).not.toHaveURL(/antares/);
+ expect(errors).toEqual([]);
+});
+
+test('the assembly fits the frame after a resize and the view controls change it',async({page},info)=>{
+ test.skip(info.project.name!=='desktop');test.setTimeout(180_000);
+ await page.goto('/antares-reactor.html');await expect(page.locator('#graphics-status')).toContainText('Drag to orbit');
+ const read=()=>page.locator('#label-leaders circle').evaluateAll(items=>items.flatMap(item=>[Number(item.getAttribute('cx')),Number(item.getAttribute('cy'))]));
+ // Slow software frames and damping delay the projection. Read it only after it stays constant for three seconds.
+ const anchors=async()=>{let current:number[]=[],steady=0;await expect.poll(async()=>{const next=await read();steady=next.length>0&&next.length===current.length&&next.every((value,index)=>Math.abs(value-current[index])<.5)?steady+1:0;current=next;return steady;},{intervals:[500],timeout:60_000}).toBeGreaterThanOrEqual(6);return current;};
+ const difference=(a:number[],b:number[])=>a.length===b.length?Math.max(...a.map((value,index)=>Math.abs(value-b[index]))):Infinity;
+ for(const width of [1440,900,390]){
+  await page.setViewportSize({width,height:900});
+  const fitted=await anchors();await page.locator('#home').click();expect(difference(await anchors(),fitted),'A resize must fit the same camera as Reset view').toBeLessThan(1);
+ }
+ await page.setViewportSize({width:1440,height:900});const start=await anchors();
+ const frame=(await page.locator('#antares-scene').boundingBox())!;
+ await page.mouse.move(frame.x+20,frame.y+frame.height-20);await page.mouse.down();await page.mouse.move(frame.x+90,frame.y+frame.height-40,{steps:5});await page.mouse.up();
+ expect(difference(await anchors(),start)).toBeGreaterThan(2);
+ await page.locator('#home').click();expect(difference(await anchors(),start)).toBeLessThan(1);
+ await page.locator('#exploded').check();expect(difference(await anchors(),start)).toBeGreaterThan(2);
+ await page.locator('#exploded').uncheck();expect(difference(await anchors(),start)).toBeLessThan(1);
+ await page.locator('#cutaway').uncheck();await expect(page.locator('[data-label="pipes"]')).toHaveClass(/is-internal/);
 });
