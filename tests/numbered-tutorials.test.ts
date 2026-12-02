@@ -37,9 +37,9 @@ test('03–07 are self-contained readers with rendered math, diagrams, valid con
   assert.equal(doc.querySelectorAll('.try-actions').length,0,'readers must not reintroduce automatic chapter shortcut banks');
   assert.ok(doc.querySelector('[data-guide-action]'),'each reader still connects its experiments to the simulator');
   for(const link of doc.querySelectorAll<HTMLAnchorElement>('a[href*="github.com"]')){
-   const path=link.pathname.split(`/blob/${revision}/`)[1];assert.ok(path,'source links use the producing revision');assert.ok(existsSync(path));
+   const path=link.pathname.split(`/blob/${revision}/`)[1];assert.ok(path,'source links use the producing revision');assert.ok(existsSync(path),`Tutorial ${tutorial.number} source target missing: ${path}`);
   }
-  for(const [,href]of source.matchAll(/\]\(([^)]+)\)/g))if(!href.startsWith('/')&&!href.startsWith('https:'))assert.ok(existsSync(resolve('docs',href.split('#')[0])));
+  for(const [,href]of source.matchAll(/\]\(([^)]+)\)/g))if(!href.startsWith('/')&&!href.startsWith('https:'))assert.ok(existsSync(resolve('docs',href.split('#')[0])),`Tutorial ${tutorial.number} local target missing: ${href}`);
   assert.equal(doc.querySelectorAll('a[href*="UNDERSTANDING-MASS-SPINNER-"]').length,0,'website reading links stay in the HTML readers');
   setupGuideReader(dom.window);assert.equal(doc.querySelector('#guide-chapter'),null);
   assert.deepEqual([...doc.querySelectorAll<HTMLAnchorElement>('.guide-contents a')].map(a=>a.hash),tutorial.topics.map(topic=>`#${topic.id}`));

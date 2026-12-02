@@ -9,7 +9,7 @@ test('reactor components and retained cases remain connected',async({page})=>{
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);expect(errors).toEqual([]);
 });
 test('explanatory playback selects the corresponding component and pauses',async({page})=>{
- await page.goto('/antares-reactor.html');await openAntaresComponent(page,'drums');await page.locator('#reactor-sequence>summary').click();
+ await page.goto('/antares-reactor.html');await expect(page.locator('#graphics-status')).toContainText('Drag to orbit');await openAntaresComponent(page,'drums');await page.locator('#reactor-sequence>summary').click();
  await page.locator('#flow-position').fill('0.5');await expect(page.locator('#flow-title')).toHaveText('Heat the nitrogen');await expect(page.locator('#reactor-component')).toHaveValue('exchanger');
  await page.locator('#flow-play').click();await expect.poll(async()=>Number(await page.locator('#flow-position').inputValue())).toBeGreaterThan(.5);
  await page.locator('#flow-play').click();const paused=await page.locator('#flow-position').inputValue();await openAntaresComponent(page,'pipes');await expect(page.locator('#flow-position')).toHaveValue(paused);
@@ -513,7 +513,7 @@ test('recorded transport atoms retain reference identity through playback and st
  await expect(page.locator('#atomic-status')).toContainText('480 ps reservoir-driven reference');
  await expect(page.locator('#atomic-status')).not.toContainText('Stability screen');
  await expect(page.locator('#atomic-context')).toContainText('12-cell reference');
- await expect(page.locator('#atomic-context')).toContainText('not temperature');
+ await expect(page.locator('#atomic-context')).toContainText('regardless of the selected transport comparison');
  await expect(page.locator('#atomic-position')).toHaveAttribute('max','160');
  await page.locator('#atomic-position').fill('160');
  await expect(page.locator('#atomic-time')).toContainText('480 ps / 480 ps');

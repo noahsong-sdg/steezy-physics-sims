@@ -27,6 +27,9 @@ test('assumed failure limits stop the model, show the cause and restore the hard
  await expect(liner).toHaveValue('900');expect(Number(await page.locator('#fuel-linerK').inputValue())).toBeGreaterThan(900);
  await expect(page.locator('#fuel-failure')).toHaveAttribute('data-state','failed');
  await expect(page.locator('#fuel-failure')).toContainText('Thermal limit reached at 0 s');
+ await page.getByRole('tab',{name:'View',exact:true}).click();
+ await page.locator('#fuel-failure').getByRole('button',{name:'Change limits',exact:true}).click();
+ await expect(liner).toBeFocused();
  await liner.fill('1800');await expect(page.locator('#fuel-export')).toBeEnabled({timeout:30_000});
  await expect(page.locator('#fuel-failure')).toBeHidden();
  await pressure.fill('');await expect(page.locator('#fuel-failure')).toContainText('Check failure limits');await expect(page.locator('#fuel-export')).toBeDisabled();

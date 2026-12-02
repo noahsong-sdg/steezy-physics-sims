@@ -267,7 +267,8 @@ export function createAntaresScene(canvas:HTMLCanvasElement,onSelect:(id:Antares
  // Fit each new frame shape until the viewer moves the camera.
  let moved=false;controls.addEventListener('start',()=>{moved=true;});
  const resize=new ResizeObserver(()=>{
-  const r=canvas.getBoundingClientRect();renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix();dirty=true;
+  const r=canvas.getBoundingClientRect();if(r.width<=0||r.height<=0)return;
+  renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix();dirty=true;
   if(!moved)home();
  });resize.observe(canvas);
  let onFrame:((time:number)=>void)|undefined;

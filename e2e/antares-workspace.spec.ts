@@ -154,3 +154,20 @@ test('the assembly fits the frame after a resize and the view controls change it
  await page.locator('#exploded').uncheck();expect(difference(await anchors(),start)).toBeLessThan(1);
  await page.locator('#cutaway').uncheck();await expect(page.locator('[data-label="pipes"]')).toHaveClass(/is-internal/);
 });
+
+
+test('reactor camera survives a hidden canvas and fits again after reveal',async({page})=>{
+ const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
+ await page.goto('/antares-reactor.html');
+ await expect(page.locator('#graphics-status')).toContainText('Drag to orbit');
+ const canvas=page.locator('#antares-scene');await expect(canvas).toBeVisible();
+ await canvas.evaluate(async node=>{
+  node.style.display='none';
+  await new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())));
+  node.style.display='';
+  await new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())));
+ });
+ await expect(canvas).toBeVisible();
+ expect(await canvas.evaluate(node=>node.getBoundingClientRect().width>0&&node.getBoundingClientRect().height>0)).toBe(true);
+ expect(errors).toEqual([]);
+});
