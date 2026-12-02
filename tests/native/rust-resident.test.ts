@@ -59,8 +59,16 @@ test('resident arrays remain shared and failed steps preserve their state',async
  }finally{kernel.dispose();}
  assert.throws(()=>kernel.resident!.advance(1e-7,DEFAULT_DOUBLEWELL,false),/disposed/);
 });
-test('resident unsupported collision coordinates fail before a run',async()=>{
- const kernel=await loadRustParticles(true);try{assert.throws(()=>simulateDoublewell({...DEFAULT_DOUBLEWELL,collisionMethod:'axisymmetric'},'interactive',kernel),/Cartesian/);}finally{kernel.dispose();}
+test('resident axisymmetric and Nanbu modes run natively and match TypeScript',async()=>{
+ for(const extra of [{collisionMethod:'axisymmetric'},{collisionScattering:'nanbu'},{collisionMethod:'axisymmetric',collisionScattering:'nanbu'}] as const){
+  const config={...DEFAULT_DOUBLEWELL,particlesPerSpecies:16,duration:2e-6,samples:4,...extra};
+  const kernel=await loadRustParticles(true);
+  try{
+   const native=simulateDoublewell(config,'interactive',kernel),ref=simulateDoublewell(config,'interactive');
+   assert.equal(native.collisions.pairs,ref.collisions.pairs);
+   assert.deepEqual(native.species.map(s=>[s.active,s.wall,s.end,s.source]),ref.species.map(s=>[s.active,s.wall,s.end,s.source]));
+  }finally{kernel.dispose();}
+ }
 });
 
 test('resident cell diagnostics, conservation and random draws match TypeScript',async()=>{

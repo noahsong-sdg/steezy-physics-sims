@@ -1,7 +1,10 @@
 //! Batched Takizuka–Abe pair rotations. SI inputs, masses in atomic mass units.
+mod axisymmetric_nanbu;
 mod cell;
 mod contact;
 mod contact_poly;
+mod coupled_target;
+mod fuel_transport;
 mod moments;
 mod partition;
 mod random;
@@ -12,6 +15,9 @@ const CHARGE: f64 = 1.602176634e-19;
 const EPSILON: f64 = 8.8541878128e-12;
 const SOURCES: &str = concat!(
     include_str!("lib.rs"),
+    include_str!("axisymmetric_nanbu.rs"),
+    include_str!("coupled_target.rs"),
+    include_str!("fuel_transport.rs"),
     include_str!("resident.rs"),
     include_str!("cell.rs"),
     include_str!("partition.rs"),

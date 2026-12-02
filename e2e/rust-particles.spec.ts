@@ -64,14 +64,15 @@ test('emitted worker uses Rust for supported cells and retains reference results
  matching(await run(page,legacy),await run(page,legacy,'typescript-reference'));
 });
 
-test('emitted worker routes unsupported modes explicitly and reports invalid requests',async({page})=>{
+test('emitted worker runs axisymmetric and Nanbu modes in Rust and reports invalid requests',async({page})=>{
  await page.goto('/learn.html');
- for(const settings of [{collisionMethod:'axisymmetric'},{collisionScattering:'nanbu'}] as Partial<DoublewellConfig>[]){
+ for(const settings of [{collisionMethod:'axisymmetric'},{collisionScattering:'nanbu'},{collisionMethod:'axisymmetric',collisionScattering:'nanbu'}] as Partial<DoublewellConfig>[]){
   const config={...small,...settings},actual=await run(page,config),reference=await run(page,config,'typescript-reference');
-  matching(actual,reference);expect(actual.execution?.backend).toBe('typescript-reference');
-  const rejected=await run(page,config,'rust-resident');expect(rejected.result).toBeUndefined();expect(rejected.error).toMatch(/Cartesian|Takizuka|unsupported|Nanbu/i);
+  matching(actual,reference);expect(actual.execution?.backend).toMatch(/^rust/);
+  expect(reference.execution?.backend).toBe('typescript-reference');
  }
  const invalid=await run(page,{...small,dt:NaN});expect(invalid.result).toBeUndefined();expect(invalid.error).toBeTruthy();
+ const unknown=await run(page,small,'unknown-backend' as 'rust-resident');expect(unknown.result).toBeUndefined();expect(unknown.error).toMatch(/Unknown particle backend/i);
 });
 
 test('missing or corrupt WASM fails without returning a TypeScript result',async({page})=>{
@@ -126,12 +127,9 @@ test('parallel fetch is limited to valid supported Rust requests',async({page})=
  await page.goto('/learn.html');let requests=0;
  await page.route(wasmPattern,async route=>{requests++;await route.abort();});
  try{
-  for(const settings of [{collisionMethod:'axisymmetric'},{collisionScattering:'nanbu'}] as Partial<DoublewellConfig>[]){
-   const reply=await run(page,{...small,...settings});expect(reply.error).toBeUndefined();expect(reply.execution?.backend).toBe('typescript-reference');
-  }
   const reference=await run(page,small,'typescript-reference');expect(reference.error).toBeUndefined();expect(reference.execution?.backend).toBe('typescript-reference');
   const invalid=await run(page,{...small,dt:NaN});expect(invalid.error).toBeTruthy();
-  const unsupported=await run(page,{...small,collisionMethod:'axisymmetric'},'rust-resident');expect(unsupported.error).toBeTruthy();
+  const unknown=await run(page,small,'unknown-backend' as 'rust-resident');expect(unknown.error).toBeTruthy();
   expect(requests).toBe(0);
  }finally{await page.unroute(wasmPattern);}
 });
