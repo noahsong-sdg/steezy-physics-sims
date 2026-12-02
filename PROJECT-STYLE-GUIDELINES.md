@@ -20,18 +20,16 @@ This guide does not replace the scientific acceptance requirements.
 - Add deeper solvers when their missing physics can change the study conclusion.
 - Do not treat more code, more detail, or a professional solver name as evidence of higher fidelity.
 
-## 2. Write plainly and precisely
+## 2. Write like a confident physicist ("One Room for Scope, Zero Inline CYA")
 
-**Explicit feedback:** Continue writing in ASD-STE100 style.
+**Explicit feedback (updated):** Retire ASD-STE100 as a house style. Use one unified brand (**Atom Planetarium**) and adopt the editorial clarity of `smes.html` across the suite.
 
-- Follow the Issue 9 writing guidance in [AGENTS.md](AGENTS.md).
-- Use short, active sentences and familiar words where scientific precision permits.
-- Define technical terms and use the same term consistently.
-- Explain a mechanism before introducing its equation or implementation.
-- Preserve units, source titles, identifiers, and scientific meaning.
-- State the main result early. Explain its evidence and limits next.
-- Keep summaries concise without hiding unresolved work.
-- Do not claim certified ASD-STE100 compliance without a complete independent check.
+- Lead every machine and page with a sharp physical question or thesis before showing controls or caveats.
+- Write clear, active, human scientific prose (reference bar: Bartosz Ciechanowski, Bret Victor, Distill.pub, Stripe Press). Avoid staccato `"Thus, ..."` boilerplate and defensive compliance-bot disclaimers.
+- Quarantine all epistemic boundaries into **one** structured `Scope & Trust` drawer/tab per machine (*What this solves / Numerical verification / What is omitted / What measurements would calibrate it*).
+- Do not repeat `"does not calculate..."`, `"remains unverified"`, `"not temperature"`, `"not particle size"`, or `(assumption)` tags on sliders, legends, playback bars, or plot headers.
+- Never leak raw SHA-256 hashes, internal audit booleans, or agent sandbox logs into public UI or tutorials; keep provenance digests in exported JSON metadata.
+- Define technical terms cleanly and preserve units, equations, and source citations.
 
 ## 3. Make scientific status explicit
 
@@ -171,13 +169,23 @@ Keep comparing correctness, speed, and memory with the existing implementation.
 - Explain the highest-value remaining gaps and why they matter.
 - Include software status only where it affects those conclusions or reproducibility.
 
+## 12. Anti-slop engineering, taste, and repo-hygiene guardrails
+
+**Explicit feedback:** Prevent AI-assisted accretion, multi-agent fragmentation, test cement, and public shipping of internal agent exhaust. Enforce these invariants alongside [AGENTS.md](AGENTS.md):
+
+- **No version-stamped filenames (`*-vN`, `*-final`, `*-attemptN`, `*-verified`).** Git is version history; edit in place or delete superseded files in the same commit.
+- **Delete before adding.** Never bolt a new model, panel, or CSS override beside a dead one and hide the corpse with `[hidden]` or `!important`. Every PR accounts for files added vs. deleted, with a mandatory simplification pass after every 3 feature PRs.
+- **No JSDOM UI-copy cement in unit tests.** `tests/` verifies physics math, conservation invariants, Rust/WASM parity, schemas, and release integrity only. UI behavior is verified by a lean Playwright suite (`<= 30` specs) using semantic roles.
+- **Strict public-vs-process boundary.** Internal AI audit reports, stage memos, and multi-MB raw debug dumps never live in `web-assets/` or get linked from user-facing HTML.
+- **One shared design-token & shell contract.** All labs share one brand (**Atom Planetarium**), one header shell, one typography/color token system, and one Vite build pipeline—no standalone regex-patched HTML monoliths or duplicate font bundles.
+- **1 worktree = 1 active PR.** Auto-delete worktrees and branches after merge; put experiment outputs in gitignored `runs/`, never as dated clones in `~/Developer/`.
+
 ## Quick review before completion
 
-1. Check that the work advances the stated separator or target decision.
-2. Check that the prose explains the physics and its limits clearly.
-3. Check that the learner can find the derivation, investigation, evidence, and answer criteria.
-4. Check that the interface and animation represent the calculated state clearly.
+1. Check that every visible control drives real coupled physics—no slider theater or dead hidden DOM.
+2. Check that prose opens with a clear thesis and keeps caveats inside one `Scope & Trust` room.
+3. Check that no version-stamped files, internal audit docs, or JSDOM copy-cement tests were introduced.
+4. Check visual cohesion against the shared Atom Planetarium design tokens and shell.
 5. Check correctness, speed, and memory when numerical implementation changes.
-6. Check the required numerical gates before app integration.
-7. Preserve results and commit coherent work.
-8. State what is complete and what remains unresolved.
+6. Verify narrow checks while iterating and required build/typechecks at the final gate.
+7. Delete superseded code/files in the same commit and state what changed cleanly.
