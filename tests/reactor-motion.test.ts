@@ -171,17 +171,16 @@ test('live scene moves particles toward target and hides reactions independently
     before = f.positions(0);
   f.layer.tick(0.05);
   assert.notDeepEqual(f.positions(0), before);
-  assert.ok(f.count(0) > 0 && f.count(1) > 0 && f.count(4) > 0);
+  assert.ok(f.count(0) > 0 && f.count(1) > 0 && f.count(3) > 0);
   const beam = (f.layer.group.children[0] as THREE.Points).geometry.getAttribute('position');
   for (let i = 0; i < f.count(0); i++) assert.ok(beam.getX(i) >= -0.29 && beam.getX(i) <= 1e-8);
   f.layer.update({ ...f.state, neutronRateS: 0, neutronEnergyMeV: null }, f.root);
   assert.ok(f.count(0) > 0);
   assert.equal(f.count(1), 0);
-  assert.equal(f.count(4), 0);
+  assert.equal(f.count(3), 0);
   assert.ok(f.panel.querySelector('.reactor-heat path'));
   f.layer.update({ ...f.state, particleRateS: 0, neutronRateS: 0, depositedPowerW: 0 }, f.root);
   assert.equal(f.count(0), 0);
-  assert.equal(f.count(3), 0);
 });
 test('pending, invalid, paused and reduced-motion states never keep moving stale quantitative output', (t) => {
   const f = fixture(t);
@@ -227,20 +226,7 @@ test('area changes beam radius; refinement cannot exceed fixed GPU buffers; reve
     },
   };
   f.layer.update(many, f.root);
-  const heat = f.layer.group.children[3] as THREE.LineSegments;
-  assert.ok(heat.geometry.drawRange.count <= heat.geometry.getAttribute('position').count);
   assert.equal(f.panel.dataset.heatDirection, 'toward target');
-  f.layer.update({ kind: 'power-reference' }, f.root);
-  assert.equal(f.panel.dataset.basis, 'power-reference');
-  assert.equal(f.count(0), 0);
-  assert.match(
-    f.panel.textContent!,
-    /does not calculate plasma motion, neutron transport or heat flow/,
-  );
-  assert.equal(
-    f.panel.querySelector<HTMLInputElement>('[aria-label="Show beam"]')!.parentElement!.hidden,
-    true,
-  );
 });
 
 test('no processes rendered means no animation loop, and toggles can resume it', (t) => {

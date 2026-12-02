@@ -477,7 +477,6 @@ export function setupWorkspace({
   }
   group(stage, ['1', '3'], ['#stage']);
   group(stage, ['2'], ['#fusion-apparatus'], 'source');
-  group(stage, ['2'], ['#blanket-render'], 'blanket');
   group(stage, ['2'], ['#fuel-render'], 'centrifuge');
   for (const key of ['controls', 'plots', 'inspect', 'view', 'info'] as const)
     group(panels[key], ['2'], [`#fuel-${key}`], 'centrifuge');
@@ -530,22 +529,11 @@ export function setupWorkspace({
     doc.querySelector<HTMLElement>('#fusion-inspector')!,
   );
   sourceInspect.append(role);
-  group(
-    panels.inspect,
-    ['2'],
-    ['#blanket-render .apparatus-toolbar', '#blanket-render .component-description'],
-    'blanket',
-  );
   for (const inspector of panels.inspect.querySelectorAll<HTMLDetailsElement>(
     '.component-inspector',
   ))
     inspector.open = true;
   group(panels.info, ['2'], ['.live-schematic', '#fusion-lab>.fusion-model-notes'], 'source');
-  const blanket = doc.querySelector<HTMLDetailsElement>('#blanket-explorer>details');
-  if (blanket) {
-    blanket.open = true;
-    group(panels.plots, ['2'], ['#blanket-explorer'], 'blanket');
-  }
   group(panels.controls, ['4'], ['.replay-controls']);
   group(stage, ['4'], ['.research-bench']);
   // Keep the original chooser and its listeners visible while model settings are closed.
@@ -563,7 +551,6 @@ export function setupWorkspace({
   for (const [value, label] of [
     ['centrifuge', 'Centrifuge'],
     ['source', 'Beam reactor'],
-    ['blanket', 'Power reactor · reference'],
   ]) {
     const option = make('option', '', label);
     option.value = value;

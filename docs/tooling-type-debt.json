@@ -72,10 +72,6 @@
       "TS2740": 1,
       "TS2322": 1
     },
-    "tests/blanket-reference.test.ts": {
-      "TS2740": 1,
-      "TS2339": 1
-    },
     "tests/centrifuge-consolidation.test.ts": {
       "TS2322": 1
     },

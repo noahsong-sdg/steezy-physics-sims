@@ -4,7 +4,6 @@ import { existsSync, readFileSync } from 'node:fs';
 import { setupApparatus } from '../src/apparatus-ui.js';
 import { modelComponents } from '../src/tutorial-insights.js';
 import { fusionComponents } from '../src/component-catalog.js';
-import { blanketComponents } from '../src/blanket-reference.js';
 
 class El {
   children: El[] = [];
@@ -52,7 +51,6 @@ test('every model has a real rendered resource and camera-projected, catalogued 
     'rotating',
     'doublewell',
     'doublewell-dynamics',
-    'blanket',
   ]) {
     const asset = manifest.assets[mode];
     assert.ok(asset, mode);
@@ -61,12 +59,7 @@ test('every model has a real rendered resource and camera-projected, catalogued 
     const bytes = readFileSync('web-assets' + asset.png);
     assert.equal(bytes.readUInt32BE(16), 1600);
     assert.equal(bytes.readUInt32BE(20), 900);
-    const records =
-      mode === 'blanket'
-        ? blanketComponents
-        : mode === 'beam-target'
-          ? fusionComponents
-          : modelComponents(mode);
+    const records = mode === 'beam-target' ? fusionComponents : modelComponents(mode);
     assert.ok(asset.hotspots.length >= 4);
     for (const pin of asset.hotspots) {
       assert.ok(
@@ -99,7 +92,7 @@ test('3D component selection exposes model-specific material facts, replacing st
   ui.show('mirror');
   assert.equal(root.hidden, true);
 });
-test('beam 3D dropdown invokes existing inspector, while blanket has its separate material catalog', () => {
+test('beam 3D dropdown invokes the existing inspector', () => {
   const root = host();
   let selected = '';
   const ui = setupApparatus(root, {
@@ -113,12 +106,6 @@ test('beam 3D dropdown invokes existing inspector, while blanket has its separat
   choice.value = 'target';
   choice.events.change();
   assert.equal(selected, 'target');
-  const blanket = host();
-  const reference = setupApparatus(blanket, { components: blanketComponents });
-  reference.show('blanket');
-  reference.select('breeder');
-  assert.match(text(blanket), /FLiBe/);
-  assert.doesNotMatch(text(blanket), /LiT supplies/);
 });
 test('level one bounds stay pinned while advanced isotope input and Li preset are reachable', () => {
   const html = readFileSync('index.html', 'utf8');
@@ -135,20 +122,10 @@ test('apparatus fidelity disclosure follows the displayed asset instead of imply
   assert.equal(disclosure.children[0].textContent, 'Assumed dimensions');
   assert.match(text(disclosure), /target layer has exaggerated thickness/i);
   (disclosure as any).open = true;
-  ui.show('blanket');
+  ui.show('gyro');
   assert.equal((disclosure as any).open, false);
-  assert.equal(disclosure.children[0].textContent, 'Paper core · assumed hardware');
-  assert.match(text(disclosure), /not built Marathon hardware/i);
-  assert.match(
-    text(disclosure),
-    /unknown plasma-to-wall clearance|plasma-to-wall clearance is unknown/i,
-  );
-  assert.equal(disclosure.children[2].hidden, false);
-  assert.equal(
-    (disclosure.children[2] as any).href,
-    'https://www.marathonfusion.com/alchemy.pdf#page=13',
-  );
-  assert.doesNotMatch(text(disclosure), /cooled substrate/i);
+  assert.equal(disclosure.children[0].textContent, 'Concept model');
+  assert.equal(disclosure.children[2].hidden, true);
   ui.show('beam-target');
   assert.equal(disclosure.children[0].textContent, 'Assumed dimensions');
   assert.equal(
@@ -210,7 +187,7 @@ test('observer reveal resumes an already loaded apparatus without resetting moti
   assert.equal(paused, true);
   assert.equal(beamVisible, false);
   assert.equal(active.at(-1), true);
-  ui.show('blanket');
+  ui.show('gyro');
   for (let i = 0; i < 6; i++) await Promise.resolve();
   assert.equal(loads, 2, 'changing the actual asset still loads it');
 });

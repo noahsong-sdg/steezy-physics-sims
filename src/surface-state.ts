@@ -849,9 +849,7 @@ export function surfaceState(request: SurfaceRequest): SurfaceState {
       ].includes(model)
     )
       reduced(s, c as GeometryConfig | TransportConfig, r as GeometryResult | TransportResult);
-    else if (
-      ['blanket', 'future-blanket', 'research', 'research-replay', 'reference'].includes(model)
-    )
+    else if (['research', 'research-replay', 'reference'].includes(model))
       s.unsupported.push(
         'This view shows reference geometry and recorded evidence only. It does not give a spatial solution or engineering prediction for current inputs.',
       );

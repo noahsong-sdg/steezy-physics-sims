@@ -132,7 +132,6 @@ for (const mode of [
   'rotating',
   'doublewell',
   'doublewell-dynamics',
-  'blanket',
 ]) {
   const asset = apparatus.assets[mode];
   assert.ok(asset, `Missing rendered mechanism: ${mode}`);

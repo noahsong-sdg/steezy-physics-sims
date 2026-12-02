@@ -56,23 +56,17 @@ export function createReactorHeatInset(parent: HTMLElement) {
     arrows = [];
     coolantW = null;
     direction = 'none';
-    if (state.kind === 'power-reference' || !state.heatGeometry) {
-      const reference = state.kind === 'power-reference',
-        power = state.kind === 'beam' ? state.depositedPowerW : 0,
-        area = state.kind === 'beam' ? state.areaM2 : 1;
-      caption.textContent = reference
-        ? 'Heat · reference direction'
-        : 'Heat · conditional stopping balance';
+    if (!state.heatGeometry) {
+      const power = state.depositedPowerW,
+        area = state.areaM2;
+      caption.textContent = 'Heat · conditional stopping balance';
       svg.setAttribute('aria-label', caption.textContent);
-      node('text', { x: 12, y: 20 }, reference ? 'Plasma' : 'Target');
-      node('text', { x: 178, y: 20 }, reference ? 'Blanket' : 'Stopping substrate');
+      node('text', { x: 12, y: 20 }, 'Target');
+      node('text', { x: 178, y: 20 }, 'Stopping substrate');
       node('line', { x1: 18, x2: 270, y1: 42, y2: 42, stroke: '#516356', 'stroke-width': 2 });
-      if (reference || power > 0)
-        for (const x of [65, 130, 195, 260]) arrow(x, reference ? 1e5 : power / area);
-      readout.textContent = reference
-        ? 'Direction only; no heat transport is calculated.'
-        : `If the transmitted beam stops here, the heat input is ${fmt(power)} W. This view gives no depth temperature.`;
-      direction = reference ? 'reference' : power > 0 ? 'stopping budget' : 'none';
+      if (power > 0) for (const x of [65, 130, 195, 260]) arrow(x, power / area);
+      readout.textContent = `If the transmitted beam stops here, the heat input is ${fmt(power)} W. This view gives no depth temperature.`;
+      direction = power > 0 ? 'stopping budget' : 'none';
       tick(0);
       return { direction, coolantW };
     }

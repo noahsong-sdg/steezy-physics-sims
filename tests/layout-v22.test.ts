@@ -13,7 +13,6 @@ test('Marathon component inspection follows the apparatus before controls in key
     'fusion-readouts',
     'fusion-response',
     'target-exposure',
-    'blanket-explorer',
   ];
   let previous = -1;
   for (const id of order) {
@@ -22,7 +21,7 @@ test('Marathon component inspection follows the apparatus before controls in key
     assert.ok(position > previous, id);
     previous = position;
   }
-  for (const id of ['fusion-console', 'fusion-response', 'blanket-explorer'])
+  for (const id of ['fusion-console', 'fusion-response'])
     assert.ok(html.includes(`href="#${id}"`) && html.includes(`id="${id}"`), id);
   assert.ok(
     !html.includes(

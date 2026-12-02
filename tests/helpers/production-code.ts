@@ -141,6 +141,13 @@ function statementName(node: ts.Statement): string | undefined {
     ts.isIdentifier(node.expression.left)
   )
     return node.expression.left.text;
+  // A bare call such as setupLaboratory(changed) is named by its function.
+  if (
+    ts.isExpressionStatement(node) &&
+    ts.isCallExpression(node.expression) &&
+    ts.isIdentifier(node.expression.expression)
+  )
+    return node.expression.expression.text;
   return undefined;
 }
 export function productionStatements(source: ts.SourceFile, first: string, until: string): string {

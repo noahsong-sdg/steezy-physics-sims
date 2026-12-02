@@ -115,7 +115,7 @@ export function setupExperience({
       location.assign(STUDY_MACHINES.find((item) => item.id === id)!.href);
       return;
     }
-    if (id === 'centrifuge' || id === 'source' || id === 'blanket') {
+    if (id === 'centrifuge' || id === 'source') {
       apparatus.value = id;
       if (level !== '2') enter('2');
       apparatus.dispatchEvent(new (view?.Event ?? Event)('change'));
@@ -130,9 +130,7 @@ export function setupExperience({
     $('level-title').textContent = centrifuge
       ? 'Marathon centrifuge'
       : level === '2'
-        ? apparatus?.value === 'blanket'
-          ? 'Fusion power reference'
-          : 'Marathon beam reactor'
+        ? 'Marathon beam reactor'
         : copy[level];
     $('share-playground').hidden = false;
     $('share-playground').title = centrifuge
@@ -310,7 +308,7 @@ export function setupExperience({
     }
   enter(shared.scenario?.level ?? initial.level);
   const machine = requestedMachine;
-  if (!shared.scenario && (machine === 'source' || machine === 'blanket')) chooseMachine(machine);
+  if (!shared.scenario && machine === 'source') chooseMachine(machine);
   if (shared.scenario) restore(shared.scenario);
   if (shared.invalid || initial.invalid)
     $('share-status').textContent =

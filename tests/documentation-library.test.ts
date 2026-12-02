@@ -35,12 +35,7 @@ test('the library separates general documentation from three rendered machine en
 });
 test('supporting studies retain specialist destinations and existing assessment anchors', () => {
   const doc = new JSDOM(studiesPage()).window.document;
-  for (const href of [
-    '/?level=2&machine=blanket',
-    '/?level=1',
-    '/?level=3#method-guide',
-    '/?level=4',
-  ])
+  for (const href of ['/?level=1', '/?level=3#method-guide', '/?level=4'])
     assert.ok(
       [...doc.querySelectorAll('a')].some((a) => a.getAttribute('href') === href),
       href,

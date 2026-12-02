@@ -61,8 +61,8 @@ function fixture(t: TestContext, span = 10, filmThickness = 1e-6) {
 test('reaction sites stay inside films thinner than one micrometre', (t) => {
   const thickness = 1e-7,
     f = fixture(t, 10, thickness);
-  for (let i = 0; i < f.count(4); i++)
-    assert.ok(f.point(4, i).x > 0 && f.point(4, i).x <= thickness);
+  for (let i = 0; i < f.count(3); i++)
+    assert.ok(f.point(3, i).x > 0 && f.point(3, i).x <= thickness);
 });
 
 test('SI particle displacement follows kinetic speed, not the length of the display geometry', (t) => {
@@ -115,7 +115,7 @@ test('equal elapsed time produces the same positions at high and low frame rates
     coarse = fixture(t);
   for (let i = 0; i < 20; i++) fine.layer.tick(0.01);
   for (let i = 0; i < 2; i++) coarse.layer.tick(0.1);
-  for (const index of [0, 1, 2, 4]) {
+  for (const index of [0, 1, 2, 3]) {
     const a = fine.coordinates(index),
       b = coarse.coordinates(index);
     assert.equal(a.length, b.length);
@@ -129,12 +129,12 @@ test('reaction-site coverage spans the beam disk independently of neutron produc
   let reference: number[] | null = null;
   for (const rate of [1, 1e11, 1e30]) {
     f.layer.update({ ...f.state, neutronRateS: rate }, f.root);
-    assert.equal(f.count(4), 12);
-    const positions = f.coordinates(4);
+    assert.equal(f.count(3), 12);
+    const positions = f.coordinates(3);
     if (reference) assert.deepEqual(positions, reference);
     else reference = positions;
-    const radii = Array.from({ length: f.count(4) }, (_, i) => {
-      const p = f.point(4, i);
+    const radii = Array.from({ length: f.count(3) }, (_, i) => {
+      const p = f.point(3, i);
       close(p.x, 0);
       return Math.hypot(p.y, p.z) / radius;
     });
@@ -145,7 +145,7 @@ test('reaction-site coverage spans the beam disk independently of neutron produc
     );
   }
   f.layer.update({ ...f.state, neutronRateS: 0, neutronEnergyMeV: null }, f.root);
-  assert.equal(f.count(4), 0);
+  assert.equal(f.count(3), 0);
 });
 
 /** Recover flight direction and birth position from the actual paired point buffer. */
@@ -275,5 +275,5 @@ test('small and odd requested neutron populations remain balanced, bounded and v
     { ...f.state, particleRateS: 0, neutronRateS: 0, neutronEnergyMeV: null, depositedPowerW: 0 },
     f.root,
   );
-  for (const index of [0, 1, 2, 4]) assert.equal(f.count(index), 0);
+  for (const index of [0, 1, 2, 3]) assert.equal(f.count(index), 0);
 });

@@ -292,9 +292,7 @@ test('Docs opens an attached walkthrough while preserving the running simulator'
   });
 });
 
-test('Marathon reference geometry discloses paper dimensions and unknown hardware size', async ({
-  page,
-}, info) => {
+test('Marathon beam reactor geometry discloses assumed dimensions', async ({ page }, info) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('/?level=2');
@@ -305,42 +303,6 @@ test('Marathon reference geometry discloses paper dimensions and unknown hardwar
     'source',
   );
   await expect(page.locator('#fusion-apparatus canvas')).toBeVisible();
-  await page
-    .getByRole('combobox', { name: 'Select a machine', exact: true })
-    .selectOption('blanket');
-  await expect(page.locator('#blanket-render canvas')).toBeVisible();
-  const blanket = page.locator('#blanket-render');
-  await expect(blanket.locator('.apparatus-scale')).toHaveCount(0);
-  await expect(blanket.locator('.apparatus-scale-note')).toHaveText(
-    'Power reference · R 4.2 m · a 1.2 m · assumed outer hardware Reference hardware and illustrative particle flight.',
-  );
-  await blanket.getByLabel('Geometry and material fidelity', { exact: true }).click();
-  await expect(blanket.locator('.apparatus-provenance')).toContainText(
-    'not built Marathon hardware',
-  );
-  await dimensionLabelsDoNotOverlap(page, '#blanket-render');
-  await expect(blanket.getByRole('link', { name: 'Dimension source ↗' })).toHaveAttribute(
-    'href',
-    'https://www.marathonfusion.com/alchemy.pdf#page=13',
-  );
-  expect(
-    await page.evaluate(
-      () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
-    ),
-  ).toBe(true);
-  await info.attach('blanket-paper-dimensions', {
-    body: await page.screenshot(),
-    contentType: 'image/png',
-  });
-  await page.getByRole('button', { name: 'Examine', exact: true }).click();
-  await page
-    .locator('#window-inspect [aria-label="Select a component"]:visible')
-    .selectOption('tf-coils');
-  await expect(page.locator('#window-inspect')).toContainText('Toroidal-field magnets');
-  await expect(page.locator('#window-inspect')).toContainText('not specified');
-  await page.getByRole('button', { name: 'Close Examine', exact: true }).click();
-  await assemblyControlsDoNotOverlap(page, '#blanket-render');
-  await blanket.getByRole('button', { name: 'Assemble', exact: true }).click();
   await page
     .getByRole('combobox', { name: 'Select a machine', exact: true })
     .selectOption('source');
@@ -366,9 +328,7 @@ test('Marathon reference geometry discloses paper dimensions and unknown hardwar
   expect(errors).toEqual([]);
 });
 
-test('reactor internals respond to source controls and distinguish normalized power reference', async ({
-  page,
-}, info) => {
+test('reactor internals respond to source controls', async ({ page }, info) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('/?level=2');
@@ -430,17 +390,6 @@ test('reactor internals respond to source controls and distinguish normalized po
     body: await page.screenshot(),
     contentType: 'image/png',
   });
-  await page
-    .getByRole('combobox', { name: 'Select a machine', exact: true })
-    .selectOption('blanket');
-  const reference = page.locator('#blanket-render .reactor-processes');
-  await expect(reference).toHaveAttribute('data-basis', 'power-reference');
-  await reference.locator('summary').click();
-  await expect(reference).toContainText(
-    'does not calculate plasma motion, neutron transport or heat flow',
-  );
-  await expect(reference).toHaveAttribute('data-beam-count', '0');
-  await expect(reference.getByLabel('Show beam', { exact: true })).toBeHidden();
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,

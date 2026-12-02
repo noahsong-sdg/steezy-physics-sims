@@ -33,7 +33,6 @@
     "tests/audit31-contract.test.ts",
     "tests/audit31-regimes.test.ts",
     "tests/baseline-capture-v38.test.ts",
-    "tests/blanket-reference.test.ts",
     "tests/centrifuge-consolidation.test.ts",
     "tests/collector-ui-v38.test.ts",
     "tests/collision-independent-v30.test.ts",

@@ -287,40 +287,12 @@ def curved():
       ('vessel','Curved vacuum channel',(-.1,-.65,-.15)),('collectors','Collector',(.5,1.13,.20))])
 
 
-def blanket():
-    reset();R=2.0
-    layers=[('W armor',.43,.49,steel),('Inner V4Cr4Ti structure',.49,.57,dark),('Hg-Li multiplier',.57,.87,lit),('Outer V4Cr4Ti structure',.87,.93,dark),('FLiBe blanket',.93,1.18,teal),('Eurofer97 tank',1.18,1.24,steel)]
-    for name,rin,rout,mat in layers:
-        verts=[];nu=96;nv=48;arc=math.pi*1.5
-        for r in [rin,rout]:
-            for i in range(nu+1):
-                u=arc*i/nu
-                for j in range(nv):
-                    v=math.tau*j/nv;verts.append(((R+r*math.cos(v))*math.cos(u),(R+r*math.cos(v))*math.sin(u),r*math.sin(v)))
-        stride=(nu+1)*nv;faces=[]
-        for k in [0,stride]:
-            for i in range(nu):
-                for j in range(nv):
-                    a=k+i*nv+j;b=k+i*nv+(j+1)%nv;face=(a,b,b+nv,a+nv)
-                    faces.append(face if k==0 else tuple(reversed(face)))
-        for i in [0,nu]:
-            for j in range(nv):
-                a=i*nv+j;b=i*nv+(j+1)%nv;face=(a,b,b+stride,a+stride)
-                faces.append(tuple(reversed(face)) if i==0 else face)
-        mesh=bpy.data.meshes.new(name);mesh.from_pydata(verts,[],faces);mesh.update();o=bpy.data.objects.new(name,mesh);bpy.context.collection.objects.link(o);finish(o,name,mat,.003)
-    studio(scale=8.8,look=(0,0,-.1),camera=(6,-8,6),floor=-1.3)
-    save('blanket','Future power-plant blanket concept','Separate alchemy-paper concept, not the compact source. Paper-model material sequence with both inner/outer V-alloy walls. Relative radial layers only; not to scale, no neutronics/depletion result. Empty core denotes the plasma region; optical finishes are illustrative.',[
-      ('plasma','Plasma source region',(2,0,0)),('armor','Tungsten armor',(2,0,.46)),
-      ('structure','V4Cr4Ti structure',(1.47,0,0)),('multiplier','Hg-Li multiplier',(2,0,-.72)),
-      ('breeder','FLiBe region',(3.06,0,0)),('tank','Eurofer97 tank',(2,0,1.21))])
 
-
-modes=os.environ.get('RENDER_MODES','beam-target,gyro,icr,curved,centrifuge,rotating,doublewell,blanket').split(',')
+modes=os.environ.get('RENDER_MODES','beam-target,gyro,icr,curved,centrifuge,rotating,doublewell').split(',')
 for mode in modes:
     if mode=='beam-target':beam_target()
     elif mode=='gyro':gyro()
     elif mode=='curved':curved()
-    elif mode=='blanket':blanket()
     else:axial(mode)
 if 'doublewell' in ASSETS:ASSETS['doublewell-dynamics']={**ASSETS['doublewell'],'title':'Collisional double-well apparatus'}
 previous=ROOT/'web-assets/renders/manifest.json'

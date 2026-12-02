@@ -242,14 +242,10 @@ export function setupApparatus(
     asset = original
       ? {
           ...original,
-          ...(mode === 'beam-target'
-            ? { reactor: 'beam' as const }
-            : mode === 'blanket'
-              ? { reactor: 'power-reference' as const }
-              : {}),
+          ...(mode === 'beam-target' ? { reactor: 'beam' as const } : {}),
         }
       : null;
-    reactorState = mode === 'blanket' ? { kind: 'power-reference' } : null;
+    reactorState = null;
     host.hidden = !asset?.model;
     if (!asset?.model) return;
     provenanceTitle.textContent = asset.geometryLabel ?? 'Concept model';

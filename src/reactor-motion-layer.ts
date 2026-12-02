@@ -10,7 +10,7 @@ import {
 import { E_CHARGE } from './physics.js';
 import { createReactorHeatInset } from './reactor-heat-inset.js';
 
-const COLOURS = { beam: 0x94c9e7, neutrons: 0xd9dea6, heat: 0xe69a59, reactions: 0xf9dfb1 };
+const COLOURS = { beam: 0x94c9e7, neutrons: 0xd9dea6, reactions: 0xf9dfb1 };
 type LayerKey = keyof typeof COLOURS;
 const fmt = (n: number) =>
   n === 0
@@ -76,9 +76,8 @@ export function createReactorMotionLayer(frame: HTMLElement, changed: () => void
   const beam = batch(COLOURS.beam, 4),
     neutrons = batch(COLOURS.neutrons, 4),
     tracks = batch(COLOURS.neutrons, 1, true),
-    heat = batch(COLOURS.heat, 1, true),
     reactions = batch(COLOURS.reactions, 8);
-  group.add(beam.object, neutrons.object, tracks.object, heat.object, reactions.object);
+  group.add(beam.object, neutrons.object, tracks.object, reactions.object);
   const panel = doc.createElement('details'),
     summary = doc.createElement('summary'),
     body = doc.createElement('div'),
@@ -148,7 +147,7 @@ export function createReactorMotionLayer(frame: HTMLElement, changed: () => void
     const current = state;
     panel.hidden = !current || !root;
     group.visible = !panel.hidden && !pending;
-    for (const b of [beam, neutrons, tracks, heat, reactions]) b.finish(0);
+    for (const b of [beam, neutrons, tracks, reactions]) b.finish(0);
     if (!current || !root) return;
     panel.dataset.pending = String(pending);
     heatInset.element.hidden = pending || !enabled.heat;
@@ -157,21 +156,20 @@ export function createReactorMotionLayer(frame: HTMLElement, changed: () => void
       metrics.textContent = 'The target calculation is in progress.';
       return;
     }
-    const power = current.kind === 'power-reference';
-    const ions = power ? 0 : motionPopulation(current.particleRateS, 6.24e16, 96),
-      count = power ? 48 : 2 * Math.ceil(motionPopulation(current.neutronRateS, 1e11, 64) / 2);
+    const ions = motionPopulation(current.particleRateS, 6.24e16, 96),
+      count = 2 * Math.ceil(motionPopulation(current.neutronRateS, 1e11, 64) / 2);
     if (updateText) {
-      labels.get('beam')!.hidden = power;
+      labels.get('beam')!.hidden = false;
       const transfer = heatInset.update(current);
       panel.dataset.heatDirection = transfer.direction;
       panel.dataset.coolantW = transfer.coolantW === null ? '' : String(transfer.coolantW);
-      summary.textContent = power ? 'Inside · reference' : 'Inside · beam / neutrons / heat';
+      summary.textContent = 'Inside · beam / neutrons / heat';
       pause.disabled = !!reduced?.matches;
-      panel.dataset.basis = power ? 'power-reference' : current.basis;
+      panel.dataset.basis = current.basis;
       panel.dataset.beamCount = String(ions);
       panel.dataset.neutronCount = String(count);
-      panel.dataset.energyKeV = power ? '' : String(current.energyKeV);
-      panel.dataset.heatW = power ? '' : String(current.depositedPowerW);
+      panel.dataset.energyKeV = String(current.energyKeV);
+      panel.dataset.heatW = String(current.depositedPowerW);
     }
     for (let i = 0; i < ions; i++) {
       const distance = (((i + 0.5) / ions) * span + beamTravel) % span,
@@ -188,18 +186,12 @@ export function createReactorMotionLayer(frame: HTMLElement, changed: () => void
     for (let i = 0; i < count; i++) {
       const pair = Math.floor(i / 2),
         sample = neutronSample(i, count),
-        d = sample.direction,
-        a = pair * 2.399963;
-      const depth = power
-        ? 0
-        : reactionDepthQuantile(
-            current.kind === 'beam' ? current.reactionDepthCDF : null,
-            (pair + 0.5) / (count / 2),
-          );
-      const bx = power ? 4.2 * Math.cos(a) : target.x + targetDepth * depth,
-        by = power ? 0 : target.y + radius * sample.birth[0],
-        bz = power ? 4.2 * Math.sin(a) : target.z + radius * sample.birth[1];
-      const reach = power ? 2.4 : span * 0.55,
+        d = sample.direction;
+      const depth = reactionDepthQuantile(current.reactionDepthCDF, (pair + 0.5) / (count / 2));
+      const bx = target.x + targetDepth * depth,
+        by = target.y + radius * sample.birth[0],
+        bz = target.z + radius * sample.birth[1];
+      const reach = span * 0.55,
         distance = (((pair + 0.5) / (count / 2)) * reach + neutronTravel) % reach;
       neutrons.position.setXYZ(i, bx + d[0] * distance, by + d[1] * distance, bz + d[2] * distance);
       for (let j = 0; j < 2; j++) {
@@ -213,40 +205,21 @@ export function createReactorMotionLayer(frame: HTMLElement, changed: () => void
     for (let i = 0; i < 12; i++) {
       const a = i * 2.399963,
         r = radius * Math.sqrt((i + 0.5) / 12),
-        depth = power
-          ? 0
-          : reactionDepthQuantile(
-              current.kind === 'beam' ? current.reactionDepthCDF : null,
-              (i + 0.5) / 12,
-            );
+        depth = reactionDepthQuantile(current.reactionDepthCDF, (i + 0.5) / 12);
       reactions.position.setXYZ(
         i,
-        power ? 4.2 * Math.cos(a) : target.x + targetDepth * depth,
-        power ? 0 : target.y + r * Math.cos(a),
-        power ? 4.2 * Math.sin(a) : target.z + r * Math.sin(a),
+        target.x + targetDepth * depth,
+        target.y + r * Math.cos(a),
+        target.z + r * Math.sin(a),
       );
     }
-    const intensity = power ? 1 : current.neutronRateS / (current.neutronRateS + 1e11);
+    const intensity = current.neutronRateS / (current.neutronRateS + 1e11);
     reactions.material.opacity = intensity * (0.3 + 0.7 * (0.5 + 0.5 * Math.sin(phase * 4)));
     reactions.finish(enabled.reactions && count > 0 ? 12 : 0);
-    // Only the explicitly conceptual power reference has a 3D heat-direction cue.
-    // Beam-target heat uses the expanded, labeled physical-depth inset instead.
-    if (power && enabled.heat) {
-      const tip = 4.2 + ((phase * 0.55) % 1) * 1.6;
-      for (const [i, sign] of [-1, 1].entries()) {
-        heat.position.setXYZ(i * 2, tip - 0.1, 0, sign * 0.1);
-        heat.position.setXYZ(i * 2 + 1, tip, 0, 0);
-      }
-      heat.finish(4);
-    }
     if (panel.open && enabled.heat) heatInset.tick(phase * 0.55);
     if (!updateText) return;
-    metrics.textContent = power
-      ? 'The reference shows a normalized D–T source and heat flow to the blanket. It has no beam source.'
-      : `${current.basis}${current.timeS === null ? '' : ` · ${fmt(current.timeS)} s`} · ${current.particleRateS > 0 ? `D⁺ ${fmt(ionSpeedMS(current))} m/s` : 'beam off'} · ${fmt(current.neutronRateS)} n/s · ${fmt(current.depositedPowerW)} W deposited`;
-    scope.textContent = power
-      ? 'This reference animation does not calculate plasma motion, neutron transport or heat flow. It does not change the published TBR or yields.'
-      : `Markers show weighted angular samples; bright fusion sites sample the solved cumulative reaction-depth profile when it is available. Speeds use nonrelativistic mean energies; ions and neutrons have separate slow-motion factors. Straight paths use isotropic emission without scattering or attenuation. The separate enlarged depth view shows heat flux, not coolant flow. ${si ? 'SI hardware; visual speed factors 2×10⁻⁷ (ions), 10⁻⁸ (neutrons).' : 'The Blender units are illustrative; travel time is not physical. The footprint changes with beam area.'}`;
+    metrics.textContent = `${current.basis}${current.timeS === null ? '' : ` · ${fmt(current.timeS)} s`} · ${current.particleRateS > 0 ? `D⁺ ${fmt(ionSpeedMS(current))} m/s` : 'beam off'} · ${fmt(current.neutronRateS)} n/s · ${fmt(current.depositedPowerW)} W deposited`;
+    scope.textContent = `Markers show weighted angular samples; bright fusion sites sample the solved cumulative reaction-depth profile when it is available. Speeds use nonrelativistic mean energies; ions and neutrons have separate slow-motion factors. Straight paths use isotropic emission without scattering or attenuation. The separate enlarged depth view shows heat flux, not coolant flow. ${si ? 'SI hardware; visual speed factors 2×10⁻⁷ (ions), 10⁻⁸ (neutrons).' : 'The Blender units are illustrative; travel time is not physical. The footprint changes with beam area.'}`;
   }
   return {
     group,
@@ -257,7 +230,7 @@ export function createReactorMotionLayer(frame: HTMLElement, changed: () => void
         !pending &&
         !paused &&
         !reduced?.matches &&
-        ([beam, neutrons, heat, reactions].some((b) => b.geometry.drawRange.count > 0) ||
+        ([beam, neutrons, reactions].some((b) => b.geometry.drawRange.count > 0) ||
           (panel.open && heatInset.running))
       );
     },
@@ -302,7 +275,7 @@ export function createReactorMotionLayer(frame: HTMLElement, changed: () => void
     },
     dispose() {
       reduced?.removeEventListener?.('change', motionPreference);
-      for (const b of [beam, neutrons, tracks, heat, reactions]) {
+      for (const b of [beam, neutrons, tracks, reactions]) {
         b.geometry.dispose();
         b.material.dispose();
       }

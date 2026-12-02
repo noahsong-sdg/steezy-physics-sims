@@ -7,7 +7,6 @@ import { createApparatusViewer, componentId } from '../src/apparatus-viewer.js';
 import { setupApparatus } from '../src/apparatus-ui.js';
 import { modelComponents } from '../src/tutorial-insights.ts';
 import { fusionComponents } from '../src/component-catalog.ts';
-import { blanketComponents } from '../src/blanket-reference.ts';
 
 const manifest = JSON.parse(
   readFileSync(new URL('../web-assets/renders/manifest.json', import.meta.url), 'utf8'),
@@ -67,12 +66,7 @@ test('every apparatus is a self-contained Blender GLB with actual finite PBR mes
       [...new Set([...asset.modelMeshComponentIds, ...asset.modelRegionComponentIds])].sort(),
       [...asset.componentIds].sort(),
     );
-    const catalogue =
-      mode === 'beam-target'
-        ? fusionComponents
-        : mode === 'blanket'
-          ? blanketComponents
-          : modelComponents(mode);
+    const catalogue = mode === 'beam-target' ? fusionComponents : modelComponents(mode);
     for (const id of ids)
       assert.ok(
         catalogue.some((c) => c.id === id),
@@ -101,7 +95,7 @@ test('every apparatus is a self-contained Blender GLB with actual finite PBR mes
     geometries.forEach((g) => g.dispose());
     materials.forEach((m) => m.dispose());
   }
-  assert.equal(paths.size, 8);
+  assert.equal(paths.size, 7);
   assert.equal(manifest.assets.doublewell.model, manifest.assets['doublewell-dynamics'].model);
 });
 

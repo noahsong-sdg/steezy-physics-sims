@@ -8,8 +8,7 @@ export type EngineeringMode =
   | 'gyro'
   | 'icr'
   | 'curved'
-  | 'beam-target'
-  | 'blanket';
+  | 'beam-target';
 export type EngineeringGeometryOptions = {
   mode?: string;
   kind?: string;
@@ -73,7 +72,6 @@ const MODES: readonly EngineeringMode[] = [
   'icr',
   'curved',
   'beam-target',
-  'blanket',
 ];
 function isEngineeringMode(mode: string | undefined): mode is EngineeringMode {
   return MODES.some((candidate) => candidate === mode);
@@ -204,13 +202,12 @@ export function machinedMetal(
 export function buildEngineeringGeometry(options: EngineeringGeometryOptions): EngineeringGeometry {
   const mode = options.mode ?? options.kind;
   if (!isEngineeringMode(mode)) throw new RangeError('Unsupported engineering geometry mode.');
-  const beam = mode === 'beam-target',
-    blanket = mode === 'blanket';
+  const beam = mode === 'beam-target';
   const radius = positive(
     beam ? Math.sqrt(positive(options.beamAreaM2, 'beamAreaM2') / Math.PI) : options.radiusM,
     'radiusM',
   );
-  const length = positive(options.lengthM ?? (beam ? 0.45 : blanket ? 2 : undefined), 'lengthM');
+  const length = positive(options.lengthM ?? (beam ? 0.45 : undefined), 'lengthM');
   if (beam) {
     positive(options.filmThicknessM, 'filmThicknessM');
     positive(options.backingThicknessM, 'backingThicknessM');
@@ -668,31 +665,6 @@ export function buildEngineeringGeometry(options: EngineeringGeometryOptions): E
     );
     end.rotation.y = angle;
     end.position.copy(arc.getPoint(1));
-  } else if (blanket) {
-    Object.assign(domain, {
-      kind: 'blanket-reference',
-      absorbingBoundaries: false,
-      constructionBasis:
-        'Published layer ordering and thickness where specified; major radius and unlisted thickness illustrative.',
-    });
-    const layers: [string, number, keyof typeof materials, string][] = [
-      ['Tungsten armor', 0.005, 'steel', 'armor'],
-      ['Inner V–4Cr–4Ti', 0.01, 'dark', 'structure'],
-      ['Hg/Li channel', 0.21, 'fluid', 'multiplier'],
-      ['Outer V–4Cr–4Ti', 0.03, 'dark', 'structure'],
-      ['FLiBe blanket', 0.35, 'film', 'breeder'],
-      ['Eurofer97 tank', 0.03, 'steel', 'tank'],
-    ];
-    let inner = radius;
-    for (const [name, thickness, mat, id] of layers) {
-      const item = ring(name, length / 2, inner, inner + thickness, length, mat, id, true);
-      item.userData.materialBasis = `${name}; alchemy paper representative materials, not compact beam-target hardware.`;
-      item.userData.geometryBasis =
-        name === 'FLiBe blanket'
-          ? 'Illustrative thickness, not a sourced dimension.'
-          : 'Alchemy paper §4.1 representative layer thickness; cylindrical cutaway is illustrative.';
-      inner += thickness;
-    }
   } else {
     const w = Math.min(radius * 0.055, length * 0.015),
       hasBoundary = ['rotating', 'icr', 'doublewell-dynamics'].includes(mode);

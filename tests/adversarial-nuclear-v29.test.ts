@@ -8,9 +8,7 @@ import {
 } from '../src/fusion-reactor.ts';
 import { litStoppingCrossSection } from '../src/deuteron-stopping.ts';
 import { simulateTargetLoading } from '../src/target-loading.ts';
-import { mercury197GroundStateBatch, HG197_HALF_LIFE_HOURS } from '../src/blanket-reference.ts';
 import { JSDOM } from 'jsdom';
-import { setupBlanketExplorer } from '../src/blanket-ui.js';
 
 const relative = (a: number, b: number) =>
   Math.abs(a - b) / Math.max(Math.abs(a), Math.abs(b), 1e-300);
@@ -76,55 +74,6 @@ test('zero-T loaded target has exactly zero DT yield; this is not a total-neutro
   assert.equal(r.final.neutronRateS, 0);
   assert.equal(r.final.cumulativeNeutrons, 0);
   assert.ok(r.assumptions.some((x) => x.includes('D–D reactions')));
-});
-
-test('quantify declared-paper and NUBASE2020 Hg197 dataset discrepancy without silently changing replay', () => {
-  const current = 64.93,
-    delta = 0.07;
-  const rows = [64.14, 100, 336, 500].map((hours) => {
-    const code = mercury197GroundStateBatch(hours),
-      hg = Math.exp((-Math.LN2 * hours) / current);
-    const au = 1 - hg,
-      lo = 1 - Math.exp((-Math.LN2 * hours) / (current + delta)),
-      hi = 1 - Math.exp((-Math.LN2 * hours) / (current - delta));
-    assert.ok(
-      relative(code.mercury197, Math.exp((-Math.LN2 * hours) / HG197_HALF_LIFE_HOURS)) < 1e-15,
-    );
-    return {
-      hours,
-      codeHalfLifeHours: HG197_HALF_LIFE_HOURS,
-      codeGoldFraction: code.gold197,
-      nubaseGoldFraction: au,
-      goldAbsoluteDifference: code.gold197 - au,
-      goldRelativeDifference: (code.gold197 - au) / au,
-      remainingHgRelativeDifference: (code.mercury197 - hg) / hg,
-      nubaseHalfLifeUncertaintyGoldRange: [lo, hi],
-    };
-  });
-  assert.ok(rows.every((x) => x.goldAbsoluteDifference > 0));
-});
-
-test('decay dataset qualification stays in closed model info and preserves paper values', () => {
-  const dom = new JSDOM('<main></main>');
-  const previous = globalThis.document;
-  globalThis.document = dom.window.document;
-  try {
-    setupBlanketExplorer(document.querySelector('main'));
-    const note = [...document.querySelectorAll('p')].find((p) =>
-      p.textContent?.includes('The inputs combine older paper/ENSDF half-lives'),
-    );
-    assert.ok(note);
-    const details = note.closest('details');
-    assert.ok(details);
-    assert.equal(details.querySelector('summary')?.textContent, 'Model info');
-    assert.equal(details.open, false);
-    assert.match(note.textContent!, /64\.14\(5\).*64\.93\(7\)/);
-    assert.equal(note.querySelectorAll('a').length, 2);
-    assert.equal(HG197_HALF_LIFE_HOURS, 64.14);
-  } finally {
-    globalThis.document = previous;
-    dom.window.close();
-  }
 });
 
 test('opaque fusion-only survivors retain resolved final rate after one target-inventory dose', () => {

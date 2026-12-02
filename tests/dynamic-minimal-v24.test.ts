@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import { setupFusionLaboratory } from '../src/fusion-ui.js';
 import { setupTargetExposure } from '../src/target-exposure-ui.js';
 import { setupNeutronGeometry } from '../src/neutron-geometry-ui.js';
-import { setupBlanketExplorer } from '../src/blanket-ui.js';
 
 // Source-unit DOM: production event handlers and plots, not browser/GPU verification.
 class El {
@@ -231,44 +230,4 @@ test('sample geometry stays quiet only inside its declared point-source regime',
   change('neutron-sample-distance', 1);
   assert.equal(status(h).textContent, '');
   assert.ok(plots(h)[0].children.length > 0);
-});
-
-test('blanket numerical outputs remain live while scope is collapsed and errors remain visible', (t) => {
-  const { host, change } = dom(t),
-    h = host(),
-    { panel } = setupBlanketExplorer(h);
-  assert.equal(panel.children[0].textContent, 'Blanket');
-  assert.equal(status(h).textContent, '');
-  const modelInfo = info(h);
-  assert.equal(modelInfo.length, 2);
-  assert.ok(modelInfo.every((e) => !e.open));
-  const scope = modelInfo.find((e) => /compact LiT beamline/.test(text(e)))!;
-  assert.ok(scope);
-  assert.match(text(scope), /You select the initial mixture/);
-  assert.match(text(scope), /does not calculate product purity, usable yield or a release date/);
-  assert.ok(descendants(scope).some((e) => e.tag === 'a'));
-  assert.ok(
-    !panel.children.some((e: El) => e.tag === 'p' && e.attributes.role !== 'status'),
-    'only real status messages may appear outside disclosures',
-  );
-  const mercury = descendants(h).find((e) => e.children[0]?.textContent === '¹⁹⁷Hg')!,
-    gold = descendants(h).find((e) => e.children[0]?.textContent === '¹⁹⁷Au')!;
-  assert.equal(mercury.children[1].textContent, '100.000%');
-  assert.equal(gold.children[1].textContent, '0.000%');
-  change('blanket-cooldown-hours', 100);
-  assert.notEqual(gold.children[1].textContent, '0.000%');
-  assert.equal(status(h).textContent, '');
-  assert.ok(plots(h)[0].children.length > 0);
-  change('blanket-isomer-fraction', 1.1);
-  assert.match(status(h).textContent, /must lie between zero and one/);
-  assert.equal(plots(h)[0].children.length, 0);
-  change('blanket-isomer-fraction', 0.5);
-  assert.equal(status(h).textContent, '');
-  assert.ok(plots(h)[0].children.length > 0);
-  const opticalStatus = descendants(h).filter((e) => e.attributes.role === 'status')[1];
-  assert.match(opticalStatus.textContent, /Reaction fraction η = .*utilization Ξ/);
-  change('blanket-optical-depth', -1);
-  assert.match(opticalStatus.textContent, /finite nonnegative/);
-  change('blanket-optical-depth', 0);
-  assert.match(opticalStatus.textContent, /0\.000%.*1\.0000/);
 });

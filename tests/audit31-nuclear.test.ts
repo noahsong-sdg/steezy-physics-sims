@@ -7,14 +7,6 @@ import {
 } from '../src/fusion-reactor.js';
 import { fusionPlaygroundData } from '../src/fusion-playground.js';
 import { isotropicDiskReference } from '../src/neutron-geometry.js';
-import {
-  BLANKET_PAPER_CASE,
-  HG197_HALF_LIFE_HOURS,
-  HG197M_HALF_LIFE_HOURS,
-  HG197M_IT_BRANCH,
-  mercury197Batch,
-  blanketOpticalDepth,
-} from '../src/blanket-reference.js';
 
 const close = (a: number, b: number, tolerance = 3e-12) =>
   assert.ok(Math.abs(a - b) <= tolerance * Math.max(Math.abs(b), 1e-300), `${a} vs ${b}`);
@@ -132,56 +124,4 @@ test('finite disk interception matches independent plane-current quadrature and 
     close(b.interceptedFraction, a.interceptedFraction);
     close(b.meanPlaneCurrentM2S, a.meanPlaneCurrentM2S / 1e12);
   }
-});
-
-test('two-parent decay obeys inventory, positivity, initial rates and linear evolution semigroup', () => {
-  const lg = Math.LN2 / HG197_HALF_LIFE_HOURS,
-    lm = Math.LN2 / HG197M_HALF_LIFE_HOURS,
-    b = HG197M_IT_BRANCH;
-  const transfer = (ground: number, meta: number, gold: number, time: number) => {
-    const toGround = (b * lm * meta * (Math.exp(-lg * time) - Math.exp(-lm * time))) / (lm - lg);
-    const nextGround = ground * Math.exp(-lg * time) + toGround,
-      nextMeta = meta * Math.exp(-lm * time);
-    return {
-      mercury197: nextGround,
-      mercury197m: nextMeta,
-      gold197: gold + ground + meta - nextGround - nextMeta,
-    };
-  };
-  for (const f of [0, 0.01, 0.5, 0.99, 1])
-    for (const time of [0, 0.001, 1, 100, 500, 1e5]) {
-      const actual = mercury197Batch(time, f),
-        reference = transfer(1 - f, f, 0, time);
-      close(actual.mercury197, reference.mercury197);
-      close(actual.mercury197m, reference.mercury197m);
-      assert.ok(Math.abs(actual.gold197 - reference.gold197) < 3e-15);
-      assert.ok(Object.values(actual).every((value) => value >= 0 && value <= 1));
-      close(actual.mercury197 + actual.mercury197m + actual.gold197, 1);
-      const halfway = mercury197Batch(time / 2, f),
-        composed = transfer(halfway.mercury197, halfway.mercury197m, halfway.gold197, time / 2);
-      assert.ok(Math.abs(actual.gold197 - composed.gold197) < 3e-15);
-    }
-  const dt = 1e-6,
-    pureMeta = mercury197Batch(dt, 1);
-  close(pureMeta.gold197 / dt, (1 - b) * lm, 3e-7);
-});
-
-test('blanket optical response is bounded and its published transport case stays a separate frozen reference', () => {
-  for (const tau of [0, 1e-12, 0.01, 1, 8, 1000]) {
-    const r = blanketOpticalDepth(tau);
-    assert.ok(r.interceptedFraction >= 0 && r.interceptedFraction <= 1);
-    assert.ok(r.inventoryUtilization > 0 && r.inventoryUtilization <= 1);
-    if (tau > 0) close(tau * r.inventoryUtilization, r.interceptedFraction);
-  }
-  assert.deepEqual(
-    [
-      BLANKET_PAPER_CASE.fusionPowerMWth,
-      BLANKET_PAPER_CASE.channelThicknessMm,
-      BLANKET_PAPER_CASE.tritiumBreedingRatio,
-      BLANKET_PAPER_CASE.transportGoldKgPerYear,
-      BLANKET_PAPER_CASE.depletionGoldKgPerYear,
-    ],
-    [1500, 210, 1.19, 2953, 2909],
-  );
-  assert.ok(Object.isFrozen(BLANKET_PAPER_CASE));
 });

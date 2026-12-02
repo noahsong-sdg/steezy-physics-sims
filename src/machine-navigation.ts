@@ -2,7 +2,6 @@ export const STUDY_MACHINES = [
   { id: 'centrifuge', name: 'Marathon centrifuge', href: '/?level=2' },
   { id: 'source', name: 'Marathon beam reactor', href: '/?level=2&machine=source' },
   { id: 'antares', name: 'Antares reactor (WIP)', href: '/antares.html' },
-  { id: 'blanket', name: 'Fusion plant reference', href: '/?level=2&machine=blanket' },
   { id: 'smes', name: 'SMES storage (WIP)', href: '/smes.html' },
   { id: '1', name: 'Single-particle mass filter', href: '/?level=1' },
   { id: '3', name: 'Separation model comparisons', href: '/?level=3' },

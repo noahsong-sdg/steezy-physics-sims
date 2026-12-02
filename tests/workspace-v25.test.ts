@@ -7,8 +7,6 @@ import { setupExperience } from '../src/experience-ui.js';
 import { setupApparatus } from '../src/apparatus-ui.js';
 import { setupComponentInspectors } from '../src/component-inspector.js';
 import { fusionComponents } from '../src/component-catalog.ts';
-import { setupBlanketExplorer } from '../src/blanket-ui.js';
-import { blanketComponents } from '../src/blanket-reference.ts';
 import { setupMarathonModels } from '../src/marathon-ui.js';
 import { simulateCoupledTarget } from '../src/coupled-target.ts';
 import { defaultWorkspaceLayout, workspaceLayoutKey } from '../src/workspace-layout.js';
@@ -61,12 +59,6 @@ function fixture(t: any, mobile = false, storage?: any) {
     components: fusionComponents,
     onSelect: (id) => inspectors.fusion.select(id),
   }).show('beam-target');
-  const blanket = setupBlanketExplorer(document.getElementById('blanket-explorer'));
-  const blanketModel = setupApparatus(blanket.render, {
-    components: blanketComponents,
-    onInspect: () => workspace?.open('inspect'),
-  });
-  blanketModel.show('blanket');
   setupMarathonModels({
     requestTarget: async (request: any) => simulateCoupledTarget(request.beam, request.config),
   });
@@ -87,7 +79,6 @@ function fixture(t: any, mobile = false, storage?: any) {
     media,
     resize,
     model,
-    blanketModel,
     inspectors,
     setLevel(level: string) {
       document.body.dataset.level = level;
@@ -164,14 +155,11 @@ test('level and Marathon scene changes close incompatible panels and keep separa
   f.workspace.open('target');
   assert.equal(f.node('window-target').hidden, false);
   const select = f.document.querySelector('[aria-label="Marathon apparatus"]')!;
-  select.value = 'blanket';
+  select.value = 'centrifuge';
   select.dispatchEvent(new f.window.Event('change'));
   assert.equal(f.node('window-target').hidden, true);
   assert.equal(f.document.querySelector('[aria-controls="window-target"]')!.hidden, true);
   assert.equal(f.node('fusion-apparatus').parentElement!.hidden, true);
-  assert.equal(f.node('blanket-render').parentElement!.hidden, false);
-  f.workspace.open('plots');
-  assert.equal(f.node('blanket-explorer').parentElement!.hidden, false);
   f.setLevel('4');
   assert.equal(f.node('window-plots').hidden, true);
   assert.equal(f.document.querySelector('.research-bench')!.parentElement!.hidden, false);
@@ -192,12 +180,6 @@ test('component selection opens its persistent inspector and shows material with
     f.node('fusion-inspector').querySelector('.component-description')!.textContent!.length > 60,
   );
   assert.equal(f.node('fusion-apparatus'), stage);
-  const select = f.document.querySelector('[aria-label="Marathon apparatus"]')!;
-  select.value = 'blanket';
-  select.dispatchEvent(new f.window.Event('change'));
-  f.blanketModel.select('breeder');
-  assert.equal(f.node('window-inspect').hidden, false);
-  assert.match(f.node('window-inspect').textContent!, /FLiBe/);
   f.setLevel('3');
   f.model.select('vessel');
   assert.equal(f.node('window-inspect').hidden, false);
@@ -515,10 +497,6 @@ test('Reactor navigation exposes distinct beam and power-reference scenes withou
   assert.equal(f.node('fusion-apparatus').parentElement!.hidden, false);
   assert.equal(select.closest<HTMLElement>('.world-context')!.hidden, true);
   assert.equal(select.closest('#advanced-marathon'), null);
-  select.value = 'blanket';
-  select.dispatchEvent(new f.window.Event('change'));
-  assert.equal(f.node('blanket-render').parentElement!.hidden, false);
-  assert.equal(f.node('level-title').textContent, 'Fusion power reference');
   machine.value = 'centrifuge';
   machine.dispatchEvent(new f.window.Event('change'));
   assert.equal(select.value, 'centrifuge');
@@ -546,7 +524,7 @@ test('a tutorial prompt belongs only to the apparatus and level that presented i
   assert.equal(cue.hidden, true);
   f.workspace.launchTutorialAction('controls');
   assert.equal(cue.hidden, false);
-  select.value = 'blanket';
+  select.value = 'source';
   select.dispatchEvent(new f.window.Event('change'));
   assert.equal(cue.hidden, true);
   f.workspace.launchTutorialAction('controls');

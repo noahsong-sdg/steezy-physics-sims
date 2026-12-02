@@ -289,15 +289,3 @@ test('beamline source and target mate across supported area extremes with accele
     built.dispose();
   }
 });
-
-test('blanket stays a separate reference with sourced and illustrative thickness distinguished', () => {
-  const built = buildEngineeringGeometry({ mode: 'blanket', radiusM: 1, lengthM: 2 });
-  assert.equal(built.surfaces.size, 0);
-  assert.equal(built.domain.kind, 'blanket-reference');
-  assert.match(
-    named(built.group, 'FLiBe blanket').userData.geometryBasis,
-    /Illustrative thickness/,
-  );
-  assert.match(named(built.group, 'Hg/Li channel').userData.geometryBasis, /paper §4.1/);
-  built.dispose();
-});

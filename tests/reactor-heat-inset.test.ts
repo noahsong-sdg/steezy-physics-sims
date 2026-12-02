@@ -247,14 +247,4 @@ test('initial-source conditional budget and power reference do not claim solved 
   assert.equal(f.inset.update({ ...source, depositedPowerW: 0 }).direction, 'none');
   assert.equal(f.paths().length, 0);
   assert.equal(f.inset.running, false);
-  const reference = f.inset.update({ kind: 'power-reference' });
-  assert.equal(reference.direction, 'reference');
-  assert.equal(reference.coolantW, null);
-  assert.match(
-    f.inset.element.textContent!,
-    /reference direction.*Direction only; no heat transport is calculated/,
-  );
-  assert.ok(f.inset.running);
-  f.inset.element.hidden = true;
-  assert.equal(f.inset.running, false);
 });

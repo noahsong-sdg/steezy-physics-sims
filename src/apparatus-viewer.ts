@@ -25,7 +25,7 @@ export interface ViewerAsset<Model = unknown> {
   model: Model;
   modelCamera?: ModelCamera;
   scaleLabel?: string;
-  reactor?: 'beam' | 'power-reference';
+  reactor?: 'beam';
 }
 export interface ViewerLoader<Model = unknown> {
   loadAsync(source: Model): Promise<{ scene: THREE.Object3D }>;

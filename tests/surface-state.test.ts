@@ -307,7 +307,7 @@ test('reference and non-spatial diagnostic modes explicitly decline surface pred
   );
   assert.equal(t.domain.kind, 'reference');
   assert.equal(t.fields.length, 0);
-  for (const model of ['future-blanket', 'research-replay']) {
+  for (const model of ['research-replay']) {
     const s = ready(request(model, {}, {}));
     assert.equal(s.fields.length, 0);
     assert.equal(s.tracks.length, 0);

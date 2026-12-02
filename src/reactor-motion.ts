@@ -20,7 +20,7 @@ export interface BeamMotionState {
   /** Normalized cumulative D–T reaction probability through the modeled slab. */
   reactionDepthCDF: { depthFraction: number; cumulativeFraction: number }[] | null;
 }
-export type ReactorMotionState = BeamMotionState | { kind: 'power-reference' };
+export type ReactorMotionState = BeamMotionState;
 const ATOMIC_MASS_KG = 1.6605390666e-27;
 /** Nonrelativistic speed, consistent with the source model's mass-number kinematics. */
 export const kineticSpeedMS = (energyJ: number, massU: number) =>

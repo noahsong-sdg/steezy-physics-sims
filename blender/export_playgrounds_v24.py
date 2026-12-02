@@ -42,12 +42,6 @@ def identify(mode, obj):
             return 'target'
         if name.startswith(('Cooled substrate', 'Cooling')):
             return 'substrate'
-    elif mode == 'blanket':
-        for prefix, ident in [('W armor', 'armor'), ('Inner V4Cr4Ti', 'structure'),
-                              ('Outer V4Cr4Ti', 'structure'), ('Hg-Li', 'multiplier'),
-                              ('FLiBe', 'breeder'), ('Eurofer97', 'tank')]:
-            if name.startswith(prefix):
-                return ident
     else:
         if name.startswith(('Field-coil', 'Axial-field', 'Solenoid', 'Exposed solenoid', 'Guide magnet')):
             return 'coils'
@@ -66,7 +60,7 @@ def identify(mode, obj):
 
 def orient_toroidal_shell(mode, obj):
     """Repair demonstrated inner/outer source winding and assert orientation."""
-    cx, cy, major = (0, 0, 2) if mode == 'blanket' else (-1.3, .8, 1.8)
+    cx, cy, major = -1.3, .8, 1.8
     bm = bmesh.new()
     bm.from_mesh(obj.data)
     bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
@@ -136,7 +130,7 @@ def inspect_glb(path, expected_ids):
 
 
 reports = {}
-for mode in ['beam-target', 'gyro', 'icr', 'curved', 'centrifuge', 'rotating', 'doublewell', 'blanket']:
+for mode in ['beam-target', 'gyro', 'icr', 'curved', 'centrifuge', 'rotating', 'doublewell']:
     source = ROOT / 'render-editable' / f'{mode}.blend'
     bpy.ops.wm.open_mainfile(filepath=str(source))
     camera = bpy.context.scene.camera
@@ -153,7 +147,7 @@ for mode in ['beam-target', 'gyro', 'icr', 'curved', 'centrifuge', 'rotating', '
             continue
         obj['componentId'] = identify(mode, obj)
         obj['apparatusMode'] = mode
-        if mode == 'blanket' or (mode == 'curved' and obj.name.startswith('Bent cutaway channel')):
+        if mode == 'curved' and obj.name.startswith('Bent cutaway channel'):
             normal_audits[obj.name] = orient_toroidal_shell(mode, obj)
         if obj.type == 'MESH' and any(mod.type == 'WEIGHTED_NORMAL' for mod in obj.modifiers):
             # Blender 3.4 requires this for the source's machined-edge modifier.

@@ -85,13 +85,13 @@ for (const mobile of [false, true])
     assert.equal(f.apparatus.closest<HTMLElement>('.world-context')!.hidden, true);
     assert.deepEqual(
       [...f.machine.options].map((option) => option.value),
-      ['centrifuge', 'source', 'antares', 'blanket', 'smes', '1', '3', '4'],
+      ['centrifuge', 'source', 'antares', 'smes', '1', '3', '4'],
     );
     f.choose('3');
     const field = f.node('field') as HTMLInputElement;
     field.value = '.17';
     f.choose('centrifuge');
-    for (const scene of ['source', 'blanket']) {
+    for (const scene of ['source']) {
       f.machine.focus();
       f.choose(scene);
       assert.equal(f.ui.level, '2');
@@ -176,7 +176,7 @@ test('legacy beam-target links retain their original apparatus while new centrif
   assert.equal(f.contexts.at(-1).marathon, 'centrifuge');
 });
 
-for (const machine of ['source', 'blanket'])
+for (const machine of ['source'])
   test(`direct ${machine} machine links select the matching workspace`, (t) => {
     const f = fixture(t, `?level=2&machine=${machine}`);
     assert.equal(f.apparatus.value, machine);
@@ -193,7 +193,7 @@ test('a shared scenario takes precedence over a conflicting machine shortcut', (
       controls: { 'marathon-apparatus': 'centrifuge' },
     }),
   );
-  href.searchParams.set('machine', 'blanket');
+  href.searchParams.set('machine', 'source');
   const f = fixture(t, href.search);
   assert.equal(f.apparatus.value, 'centrifuge');
   assert.equal(f.machine.value, 'centrifuge');

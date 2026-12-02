@@ -150,7 +150,7 @@ const marathon = [
   ...prefixed('neutron-response-', `thickness rate`),
   ...prefixed('target-', `arealHeatCapacityJm2K heatTransferWM2K coolantK initialK cooldownS`),
   ...ids(
-    `loading-replacement loading-tolerance implantation-reference-case finite-film-reference-case blanket-cooldown-hours blanket-isomer-fraction blanket-optical-depth material-geometry-mode material-number-density coating-deposition coating-erosion coating-incoming-t coating-incoming-d coating-temperature coating-duration`,
+    `loading-replacement loading-tolerance implantation-reference-case finite-film-reference-case material-geometry-mode material-number-density coating-deposition coating-erosion coating-incoming-t coating-incoming-d coating-temperature coating-duration`,
   ),
 ];
 const levels: Record<ExperienceLevel, string[]> = {

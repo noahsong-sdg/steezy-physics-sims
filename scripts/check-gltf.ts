@@ -9,8 +9,6 @@ const files = [
   'release/models/gas-cell.glb',
   'web-assets/models/gas-markers.glb',
   'release/models/gas-markers.glb',
-  'web-assets/models/blanket.glb',
-  'release/models/blanket.glb',
 ];
 const reports = [];
 for (const path of files) {

@@ -318,8 +318,7 @@ body.immersive {
 }
 .world-stage #stage,
 .world-stage #model-apparatus,
-.world-stage #fusion-apparatus,
-.world-stage #blanket-render {
+.world-stage #fusion-apparatus {
   position: absolute !important;
   inset: 0 !important;
   width: 100% !important;
@@ -761,14 +760,6 @@ body.immersive {
 .world-window .beam-schematic {
   min-width: 700px;
 }
-.world-window #blanket-explorer > details {
-  padding: 0;
-  margin: 0;
-  border: 0;
-}
-.world-window #blanket-explorer > details > summary {
-  display: none;
-}
 .immersive:not([data-view='render']) .model-inspect {
   display: none;
 }
@@ -971,11 +962,10 @@ body.immersive .sim-workspace [hidden] {
 }
 
 /* Keep the reactor chooser above the model scale disclosure. */
-.sim-workspace[data-context='blanket'] .apparatus-scale-note,
 .sim-workspace[data-context='source'] .apparatus-scale-note {
   top: 64px;
 }
-.sim-workspace:is([data-context='blanket'], [data-context='source']) .assembly-view {
+.sim-workspace[data-context='source'] .assembly-view {
   top: 104px;
 }
 
@@ -986,14 +976,10 @@ body.immersive .sim-workspace [hidden] {
 }
 
 @media (max-width: 740px) {
-  .sim-workspace[data-context='blanket'] .apparatus-provenance,
   .sim-workspace[data-context='source'] .apparatus-provenance {
     top: 116px;
   }
-  .sim-workspace:is([data-context='blanket'], [data-context='source']):has(
-      .assembly-view:not([hidden])
-    )
-    .apparatus-provenance {
+  .sim-workspace[data-context='source']:has(.assembly-view:not([hidden])) .apparatus-provenance {
     top: 172px;
   }
 }

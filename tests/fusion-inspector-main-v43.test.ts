@@ -32,7 +32,7 @@ test('actual main fusion wiring publishes one action bar after primary part and 
   });
   const source = productionSource(new URL('../src/main.ts', import.meta.url));
   const inspect = productionFunction(source, 'inspectComponent');
-  const wiring = productionStatements(source, 'inspectors', 'blanketExplorer');
+  const wiring = productionStatements(source, 'inspectors', 'setupLaboratory');
   const calls: unknown[] = [];
   const workspace = {
     open: (panel: string) => calls.push(['open', panel]),

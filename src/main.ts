@@ -29,8 +29,6 @@ import { surfaceState } from './surface-state.js';
 import { fusionComponents } from './component-catalog.js';
 import { setupTutorialInsights } from './tutorial-insights-ui.js';
 import { LITHIUM_PRESET_VALUES, LITHIUM_PRESET_NOTE } from './tutorial-insights.js';
-import { setupBlanketExplorer } from './blanket-ui.js';
-import { blanketComponents } from './blanket-reference.js';
 import { setupComponentInspectors } from './component-inspector.js';
 import { setupExperience } from './experience-ui.js';
 import { rendererPresentation } from './view-state.js';
@@ -1080,11 +1078,6 @@ fusionApparatus = setupApparatus($('fusion-apparatus'), {
   onInspect: inspectComponent,
 });
 fusionApparatus.show('beam-target');
-const blanketExplorer = setupBlanketExplorer($('blanket-explorer'));
-setupApparatus(blanketExplorer.render, {
-  components: blanketComponents,
-  onInspect: () => workspace?.open('inspect'),
-}).show('blanket');
 setupLaboratory(changed);
 setupDoublewellControls(changed);
 setupFailureLaboratory();
