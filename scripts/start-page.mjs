@@ -17,8 +17,8 @@ function section(step,heading){
  </section>`;
 }
 export function startPage(){
- return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="darkreader-lock"><title>Tutorial 1 · Fusion and its fuel supply · Mass Spinner</title><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/guide.css"><script type="module" src="/guide-reader.js"></script></head><body class="walkthrough">
- <header><a href="/?level=2" target="_top" data-guide-simulator>Simulator ↗</a><a href="/guide.html">Physics & equations →</a><a href="/learn.html">Docs & tutorials</a></header>
+ return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="darkreader-lock"><title>Tutorial 1 · Fusion and its fuel supply · Atom Planetarium</title><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/guide.css"><script type="module" src="/guide-reader.js"></script></head><body class="walkthrough">
+ <header><a class="brand" href="/" target="_top">atom planetarium</a><a href="/?level=2" target="_top" data-guide-simulator>Simulator ↗</a><a href="/guide.html">Physics & equations →</a><a href="/learn.html">Docs & tutorials</a></header>
  <main><h1>Tutorial 1 · Fusion and its fuel supply</h1><p id="reader-status" role="status" aria-live="polite"></p>
  <p>A fusion power plant needs energy from nuclear reactions and a continuous fuel supply. Marathon develops equipment for this fuel supply and a separate compact neutron source.</p>
  ${guideContents([['fusion','What does fusion do?'],['plant','What does a power plant need?'],['lithium','Why does lithium enter the picture?'],['marathon','Where does Marathon fit?'],['exercises','Centrifuge exercises']])}
