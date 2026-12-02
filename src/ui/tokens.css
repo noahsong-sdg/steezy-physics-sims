@@ -1,0 +1,22 @@
+/* Atom Planetarium — Shared Obsidian Monograph Design Tokens
+ * Typography: Literata (display, prose, italic annotations) + Commissioner (UI, tabular numerals).
+ * Ground: True obsidian (#0a0b0d) so #000 Blender renders and 3D WebGL stages sit without seams.
+ */
+:root {
+  --ap-bg: #0a0b0d;
+  --ap-surface: #121316;
+  --ap-surface-2: #181a1f;
+  --ap-line: #23262c;
+  --ap-line-strong: #343842;
+  --ap-ink: #ecece7;
+  --ap-muted: #9da2ab;
+  --ap-faint: #6c727d;
+  --ap-accent: #d99352;
+  --ap-accent-soft: rgba(217, 147, 82, 0.14);
+  --ap-signal: #74c2d4;
+  --ap-danger: #d96b62;
+  --ap-serif: 'Literata', Georgia, serif;
+  --ap-sans: 'Commissioner', system-ui, -apple-system, sans-serif;
+  --ap-shell-height: 54px;
+  --ap-radius: 2px;
+}

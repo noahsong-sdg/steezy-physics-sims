@@ -2,7 +2,7 @@ import {graduateTransportTheory,graduateTransportStudy,mountGraduateStudy} from 
 import {equationButton,mountAntaresDerivations} from './antares-derivations.js';
 import {materialsIntroduction,materialsTransportReading,materialsEngineeringReading,REACTOR_CHAPTERS,acceleratorCaption} from './antares-chapters.js';
 export type AntaresPage='reactor'|'materials'|'accelerator';
-export const ANTARES_NOTE="note: this is not actually antares's reactor. i just took some things they said about their tech in public, wanted to learn more about it, and asked codex to extrapolate in such a way I could learn about their tech stack and what types of engineering hurdles they face! so its all w a grain of salt";
+export const ANTARES_NOTE="An exploratory cutaway study built from Antares's public R1 descriptions to learn heat-pipe microreactor trade-offs, TRISO fuel coatings, and SiC materials engineering — not Antares hardware specifications.";
 export function antaresPage(path:string):AntaresPage|'index'{
  return /antares-reactor(?:\.html)?\/?$/.test(path)?'reactor':/antares-materials(?:\.html)?\/?$/.test(path)?'materials':/antares-accelerator(?:\.html)?\/?$/.test(path)?'accelerator':'index';
 }
@@ -13,11 +13,12 @@ export function legacyAntaresDestination(hash:string){
 }
 export function addAntaresHeading(title:string){
  document.querySelector('h1')!.textContent=title;
- if(antaresPage(location.pathname)==='index'){const note=document.createElement('p');note.className='project-note';note.textContent=ANTARES_NOTE;document.querySelector('.intro')!.append(note);}
+ document.querySelectorAll('.wip-note,.project-note').forEach(node=>node.remove());
+ {const note=document.createElement('p');note.className='project-note';note.textContent=ANTARES_NOTE;document.querySelector('.intro')!.append(note);}
  const nav=document.createElement('nav');nav.className='antares-pages';nav.setAttribute('aria-label','Antares subjects');
  nav.innerHTML='<a href="/antares.html">Antares overview</a><a href="/antares-reactor.html">Reactor</a><a href="/antares-materials.html">Materials</a><a href="/antares-accelerator.html">Accelerator</a>';
  for(const link of nav.querySelectorAll('a'))if(antaresPage(new URL(link.href).pathname)===antaresPage(location.pathname))link.setAttribute('aria-current','page');
- document.querySelector('.intro')!.after(nav);document.title=`${title} — Mass Spinner`;
+ document.querySelector('.intro')!.after(nav);document.title='Atom Planetarium — Antares microreactor';
 }
 /** Reuse the existing lessons and controls inside one connected three-panel workspace. */
 export function mountAntaresWorkspace(page:AntaresPage){
@@ -58,7 +59,7 @@ export function mountAntaresWorkspace(page:AntaresPage){
   const lesson=section.querySelector('.lesson')!;reading.append(lesson.children[0]);plots.append(lesson.children[0]);reading.prepend(section);lesson.remove();
   const caption=figure(document.getElementById('accelerator-plot')!,2,acceleratorCaption('electric',false).replace('Figure 2. ',''));caption.id='response-caption';
  }
- const modelFigure=document.createElement('figure');modelFigure.id='study-figure-1';modelFigure.append(...model.children);model.append(modelFigure);const modelCaption=document.createElement('figcaption');modelCaption.textContent=page==='reactor'?'Figure 1. Illustrative reactor assembly. Select a component in the model or the list. ':page==='materials'?'Figure 1. Generic fuel particle or selected atomic record. Layer colors identify coating materials. Atomic colors identify silicon and carbon, rather than temperature.':'Figure 1. Illustrative accelerator regions. Electric fields transfer energy; magnets change direction; vacuum reduces gas collisions. Selection updates the chapter and Figure 2.';modelFigure.append(modelCaption);
+ const modelFigure=document.createElement('figure');modelFigure.id='study-figure-1';modelFigure.append(...model.children);model.append(modelFigure);const modelCaption=document.createElement('figcaption');modelCaption.textContent=page==='reactor'?'Figure 1. Illustrative reactor assembly. Select a component in the model or the list. ':page==='materials'?'Figure 1. Generic fuel particle or selected atomic record. Layer colors identify coating materials. Atomic colors identify silicon and carbon.':'Figure 1. Illustrative accelerator regions. Electric fields transfer energy; magnets change direction; vacuum reduces gas collisions. Selection updates the chapter and Figure 2.';modelFigure.append(modelCaption);
  if(page==='reactor')modelCaption.append(document.getElementById('scale-note')!);
  move('sources',reading);mountAntaresDerivations(document);
  // The source template also contains controls for the other subjects. They do not enter this workspace.

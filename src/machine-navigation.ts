@@ -1,31 +1,44 @@
-export const STUDY_MACHINES=[
- {id:'centrifuge',name:'Marathon centrifuge',href:'/?level=2'},
- {id:'source',name:'Marathon beam reactor',href:'/?level=2&machine=source'},
- {id:'antares',name:'Antares reactor (WIP)',href:'/antares.html'},
- {id:'blanket',name:'Fusion plant reference',href:'/?level=2&machine=blanket'},
- {id:'laurelin',name:'Laurelin compression study (WIP)',href:'/laurelin.html'},
- {id:'smes',name:'SMES storage (WIP)',href:'/smes.html'},
- {id:'1',name:'Single-particle mass filter',href:'/?level=1'},
- {id:'3',name:'Separation model comparisons',href:'/?level=3'},
- {id:'4',name:'Numerical research records',href:'/?level=4'},
+export const STUDY_MACHINES = [
+  { id: 'centrifuge', name: 'Marathon Plasma Centrifuge', href: '/marathon.html' },
+  { id: 'source', name: 'Marathon D-T Beam Target', href: '/marathon.html?machine=source' },
+  { id: 'smes', name: 'SMES Energy Storage', href: '/smes.html' },
+  { id: 'antares', name: 'Antares Microreactor', href: '/antares.html' },
 ] as const;
-export type StudyMachine=typeof STUDY_MACHINES[number]['id'];
+// Retain legacy caller IDs while the public collection exposes only active works.
+export type StudyMachine = typeof STUDY_MACHINES[number]['id'] | 'blanket' | 'laurelin' | '1' | '3' | '4';
+
 /** Each destination keeps its simulation and reading in the same workspace. */
-export function mountMachineNavigation(host:HTMLElement,current:StudyMachine|'',onSelect?:(id:StudyMachine)=>void){
- const doc=host.ownerDocument,label=doc.createElement('label'),select=doc.createElement('select');
- if(!current){const option=doc.createElement('option');option.value='';option.textContent='Select a machine';option.disabled=true;select.append(option);}
- label.textContent='Machine ';select.setAttribute('aria-label','Select a machine');select.className='machine-selector';
- for(const machine of STUDY_MACHINES){
-  const option=doc.createElement('option');option.value=machine.id;option.textContent=machine.name;option.hidden=STUDY_MACHINES.indexOf(machine)>2&&machine.id!==current;select.append(option);
- }
- select.value=current;label.append(select);host.append(label);
- const studies=doc.createElement('a');studies.href='/studies.html';studies.textContent='Supporting studies';host.append(studies);
- select.addEventListener('change',()=>{
-  const machine=STUDY_MACHINES.find(item=>item.id===select.value)!;
-  if(onSelect)onSelect(machine.id);else doc.defaultView!.location.assign(machine.href);
- });
- return {select(id:StudyMachine){
-  for(const option of [...select.options])option.hidden=Boolean(option.value)&&option.value!==id&&!STUDY_MACHINES.slice(0,3).some(machine=>machine.id===option.value);
-  select.value=id;
- }};
+export function mountMachineNavigation(host: HTMLElement, current: StudyMachine | '', onSelect?: (id: StudyMachine) => void) {
+  const doc = host.ownerDocument;
+  const collection = doc.createElement('a');
+  collection.href = '/';
+  collection.textContent = 'Collection';
+  const label = doc.createElement('label');
+  label.textContent = 'Machine ';
+  const select = doc.createElement('select');
+  select.setAttribute('aria-label', 'Select a machine');
+  select.className = 'machine-selector';
+  if (!current) {
+    const option = doc.createElement('option');
+    option.value = '';
+    option.textContent = 'Select a machine';
+    option.disabled = true;
+    select.append(option);
+  }
+  for (const machine of STUDY_MACHINES) {
+    const option = doc.createElement('option');
+    option.value = machine.id;
+    option.textContent = machine.name;
+    select.append(option);
+  }
+  select.value = current;
+  label.append(select);
+  host.append(collection, label);
+  select.addEventListener('change', () => {
+    const machine = STUDY_MACHINES.find(item => item.id === select.value);
+    if (!machine) return;
+    if (onSelect) onSelect(machine.id);
+    else doc.defaultView!.location.assign(machine.href);
+  });
+  return { select(id: StudyMachine) { select.value = id; } };
 }
