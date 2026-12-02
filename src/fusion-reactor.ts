@@ -254,7 +254,7 @@ export function simulateFusionBeam(config: FusionBeamConfig) {
       'https://www.marathonfusion.com/beam-driven-fusion/',
       'https://doi.org/10.1088/0029-5515/32/4/I07',
       'https://raw.githubusercontent.com/ascot4fusion/ascot5/main/src/boschhale.c',
-      ...(material ? ['/DEUTERON-STOPPING-LOADING.md', '/GEANT4-LICENSE.txt'] : []),
+      ...(material ? ['/GEANT4-LICENSE.txt'] : []),
     ],
   };
   if (Object.values(result).some((v) => typeof v === 'number' && !Number.isFinite(v)))

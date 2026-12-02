@@ -22,10 +22,8 @@ test('source iteration lesson fits and reveals reasoning on each viewport', asyn
     page.getByText('The earlier sum is 20 and the later sum is 90.', { exact: false }),
   ).toBeVisible();
   await expect(page.getByText('The mean changes from 0.2 to 0.3.', { exact: false })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'native stage trace', exact: true })).toHaveAttribute(
-    'href',
-    /graduate-steel-negative-stages-20261130/,
-  );
+  await expect(page.getByText('native stage trace')).not.toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'native stage trace' })).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   expect(errors).toEqual([]);
 });
@@ -47,9 +45,8 @@ test('integration-ray prediction answers work on each viewport', async ({ page }
   await expect(
     page.getByText('The incoming angular flux must become zero.', { exact: false }),
   ).toBeVisible();
-  await expect(
-    page.getByRole('link', { name: 'boundary-path assessment', exact: true }),
-  ).toHaveAttribute('href', /graduate-steel-ray-start-20261130/);
+  await expect(page.getByText('boundary-path assessment')).not.toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'boundary-path assessment' })).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   expect(errors).toEqual([]);
 });
@@ -68,9 +65,8 @@ test('rare-path evidence and prediction answers fit each viewport', async ({ pag
   await expect(
     page.getByText('The largest-score share is 101/200 = 50.5%.', { exact: false }),
   ).toBeVisible();
-  await expect(
-    page.getByRole('link', { name: 'source-connected ray study', exact: true }),
-  ).toHaveAttribute('href', /graduate-steel-flux-origin-20261130/);
+  await expect(page.getByText('source-connected ray study')).not.toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'source-connected ray study' })).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   expect(errors).toEqual([]);
 });
@@ -87,9 +83,8 @@ test('point-source support predictions fit and reveal on each viewport', async (
   await expect(heading).toBeVisible();
   await page.getByText('Check the source-shape answers', { exact: true }).click();
   await expect(page.getByText('Volume falls by a factor of eight', { exact: false })).toBeVisible();
-  await expect(
-    page.getByRole('link', { name: 'local source-mesh study', exact: true }),
-  ).toHaveAttribute('href', /graduate-steel-source-spatial-20261130/);
+  await expect(page.getByText('local source-mesh study')).not.toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'local source-mesh study' })).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   expect(errors).toEqual([]);
 });

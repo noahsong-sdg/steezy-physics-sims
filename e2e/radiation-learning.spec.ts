@@ -14,9 +14,8 @@ test('radiation prediction exercise fits and opens on each viewport', async ({ p
   await expect(
     page.getByText('The volume mean is 0.1 × 0.2 + 0.9 × 0.6 = 0.56.', { exact: false }),
   ).toBeVisible();
-  await expect(
-    page.getByRole('link', { name: 'surface-grid assessment', exact: true }),
-  ).toHaveAttribute('href', /graduate-two-level-mesh-20261130/);
+  await expect(page.getByText('surface-grid assessment')).not.toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'surface-grid assessment' })).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   expect(errors).toEqual([]);
 });
@@ -37,9 +36,8 @@ test('occupation prediction reveals reasoning and evidence on each viewport', as
   await expect(
     page.getByText('The upper fraction is 3/(1+4) = 0.6.', { exact: false }),
   ).toBeVisible();
-  await expect(
-    page.getByRole('link', { name: 'prescribed-radiation study', exact: true }),
-  ).toHaveAttribute('href', /graduate-prescribed-radiation-20261130/);
+  await expect(page.getByText('prescribed-radiation study')).not.toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'prescribed-radiation study' })).toHaveCount(0);
   await expect(
     page.getByRole('link', { name: 'Einstein-rate derivation', exact: true }),
   ).toHaveAttribute('href', 'https://lweb.cfa.harvard.edu/~avrett/nonltenotes.pdf');
@@ -61,9 +59,8 @@ test('solver balance exercise reveals answers without overflow', async ({ page }
   await expect(summary.locator('..')).toHaveJSProperty('open', false);
   await summary.click();
   await expect(page.getByText('At R=0.943, I/O is about 34.1.', { exact: false })).toBeVisible();
-  await expect(
-    page.getByRole('link', { name: 'bounded three-level reference', exact: true }),
-  ).toHaveAttribute('href', /graduate-three-level-reference-20261130/);
+  await expect(page.getByText('bounded three-level reference')).not.toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'bounded three-level reference' })).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   expect(errors).toEqual([]);
 });
@@ -84,17 +81,15 @@ test('agreement exercise keeps answers closed and evidence visible', async ({ pa
   await expect(
     page.getByText('The solvers can share the same discretization error.', { exact: false }),
   ).toBeVisible();
-  await expect(
-    page.getByRole('link', { name: 'coupled multilevel mesh study', exact: true }),
-  ).toHaveAttribute('href', /graduate-three-level-native-20261130/);
+  await expect(page.getByText('coupled multilevel mesh study')).not.toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'coupled multilevel mesh study' })).toHaveCount(0);
   await expect(
     page.getByText('The local population change is 1.40e−4, above its 1e−4 limit.', {
       exact: false,
     }),
   ).toBeVisible();
-  await expect(
-    page.getByRole('link', { name: '64/128-cell follow-up', exact: true }),
-  ).toHaveAttribute('href', /FINE-RESULT.md/);
+  await expect(page.getByText('64/128-cell follow-up')).not.toHaveCount(0);
+  await expect(page.getByRole('link', { name: '64/128-cell follow-up' })).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   expect(errors).toEqual([]);
 });

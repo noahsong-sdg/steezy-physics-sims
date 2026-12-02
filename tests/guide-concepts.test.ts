@@ -108,14 +108,12 @@ test('reference factors preserve the fixed conditions and distinguish exponent f
 });
 
 test('tutorial sections use a diagram, a comparison table or a direct explanation as needed', (t) => {
-  const revision = '8cab091a3458a050142049f9227238d18e51b53d';
   const readers = [
     startPage(),
-    understandingPage(readFileSync('docs/UNDERSTANDING-MASS-SPINNER-02.md', 'utf8'), revision),
+    understandingPage(readFileSync('docs/UNDERSTANDING-MASS-SPINNER-02.md', 'utf8')),
     ...numberedTutorials.map((part) =>
       understandingPage(
         readFileSync(`docs/UNDERSTANDING-MASS-SPINNER-${part.number}.md`, 'utf8'),
-        revision,
         part,
       ),
     ),
@@ -234,13 +232,6 @@ test('tutorial sections use a diagram, a comparison table or a direct explanatio
           assert.ok(
             nodes.some((node) => node.querySelector('[data-equation-plot="coolant-balance"]')),
           );
-          assert.ok(
-            nodes.some((node) =>
-              node.querySelector(
-                'a[href$="REACTOR-ENGINEERING.md#study-derive-the-solidcoolant-balance"]',
-              ),
-            ),
-          );
           assert.ok(nodes.some((node) => node.matches('details')));
           continue;
         }
@@ -294,12 +285,6 @@ test('tutorial sections use a diagram, a comparison table or a direct explanatio
               /Positive fusion power alone does not show a positive electrical balance/,
             );
             assert.match(text, /not a measured lithium-tritide stopping curve/);
-            assert.ok(
-              nodes.some((node) => node.querySelector('a[href$="/src/fusion-reactor.ts"]')),
-            );
-            assert.ok(
-              nodes.some((node) => node.querySelector('a[href$="/docs/COUPLED-TARGET-V35.md"]')),
-            );
             break;
           case 'operating-study':
           case 'test-missing-states-and-charged-decay-heat':

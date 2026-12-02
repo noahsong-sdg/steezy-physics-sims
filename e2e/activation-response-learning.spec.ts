@@ -22,10 +22,8 @@ test('continuous response lesson separates numerical closure from physical valid
   await expect(answer).toContainText(
     'product branches, daughter paths, depletion, initial inventory, and deposited decay energy',
   );
-  await expect(page.getByRole('link', { name: 'response study', exact: true })).toHaveAttribute(
-    'href',
-    /graduate-activation-response-20261130\/README\.md$/,
-  );
+  await expect(page.getByText('response study')).not.toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'response study' })).toHaveCount(0);
   await expect(page.locator('.katex-error')).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(
     true,

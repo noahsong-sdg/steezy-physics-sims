@@ -24,7 +24,6 @@ const at = (id: EquationPlotId, x: number, parameters: Record<string, number> = 
   equationPlots[id].values(x, { ...defaults(id), ...parameters });
 
 test('every displayed tutorial, calculator and summary equation has an explicit plot', (t) => {
-  const revision = '445eb36aa4b862cf5ef021359206fdb8c2493fe8';
   const sources = [
     { source: readFileSync('docs/UNDERSTANDING-MASS-SPINNER-02.md', 'utf8'), tutorial: undefined },
     ...numberedTutorials.map((tutorial) => ({
@@ -34,7 +33,7 @@ test('every displayed tutorial, calculator and summary equation has an explicit 
   ];
   let count = 0;
   for (const { source, tutorial } of sources) {
-    const dom = new JSDOM(understandingPage(source, revision, tutorial));
+    const dom = new JSDOM(understandingPage(source, tutorial));
     t.after(() => dom.window.close());
     const buttons = dom.window.document.querySelectorAll<HTMLButtonElement>('.equation button');
     assert.equal(buttons.length, [...source.matchAll(/^```math$/gm)].length);
@@ -77,9 +76,9 @@ test('every displayed tutorial, calculator and summary equation has an explicit 
     2,
   );
   assert.ok(summary.window.document.querySelector('link[href="/guide-katex/katex.min.css"]'));
-  assert.throws(() => understandingPage('```math\nx=1\n```', revision), /known plot marker/);
+  assert.throws(() => understandingPage('```math\nx=1\n```'), /known plot marker/);
   assert.throws(
-    () => understandingPage('<!-- equation:missing -->\n\n```math\nx=1\n```', revision),
+    () => understandingPage('<!-- equation:missing -->\n\n```math\nx=1\n```'),
     /known plot marker/,
   );
 });

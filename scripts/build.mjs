@@ -13,11 +13,6 @@ const { numberedTutorials } = /** @type {typeof import('../src/guide-topics.js')
 );
 import { equilibriumPage } from './equilibrium-page.mjs';
 import { withEquationDerivations } from './equation-links.mjs';
-import { pinReleaseLinks, releaseSourceBase } from './release-links.mjs';
-const source = spawnSync('git', ['rev-parse', '--verify', 'HEAD'], { encoding: 'utf8' });
-if (source.status !== 0) throw new Error('Cannot identify the producing release revision.');
-const revision = source.stdout.trim();
-releaseSourceBase(revision);
 const require = createRequire(import.meta.url);
 const vite = dirname(require.resolve('vite/package.json'));
 const build = spawnSync(process.execPath, [resolve(vite, 'bin/vite.js'), 'build'], {
@@ -40,14 +35,13 @@ if (build.status === 0) {
   writeFileSync('release/studies.html', studiesPage());
   writeFileSync(
     'release/guide.html',
-    understandingPage(readFileSync('docs/UNDERSTANDING-MASS-SPINNER-02.md', 'utf8'), revision),
+    understandingPage(readFileSync('docs/UNDERSTANDING-MASS-SPINNER-02.md', 'utf8')),
   );
   for (const tutorial of numberedTutorials)
     writeFileSync(
       `release/tutorial-${tutorial.number}.html`,
       understandingPage(
         readFileSync(`docs/UNDERSTANDING-MASS-SPINNER-${tutorial.number}.md`, 'utf8'),
-        revision,
         tutorial,
       ),
     );
@@ -77,10 +71,7 @@ if (build.status === 0) {
   }
   writeFileSync(
     'release/how-it-works.html',
-    pinReleaseLinks(
-      withEquationDerivations(readFileSync('web-assets/how-it-works.html', 'utf8')),
-      revision,
-    ),
+    withEquationDerivations(readFileSync('web-assets/how-it-works.html', 'utf8')),
   );
   for (const name of [
     'machine-navigation',
@@ -112,7 +103,7 @@ if (build.status === 0) {
   cpSync(resolve(katexDist, 'fonts'), 'release/guide-katex/fonts', { recursive: true });
   writeFileSync(
     'release/qualification.html',
-    qualificationPage(readFileSync('docs/PUBLIC-DATA-QUALIFICATION.md', 'utf8'), revision),
+    qualificationPage(readFileSync('docs/PUBLIC-DATA-QUALIFICATION.md', 'utf8')),
   );
   copyFileSync(
     'scientific/public-data-campaign/results/comparison.png',

@@ -20,9 +20,7 @@ for (const [number, answer, phrases] of [
   test(`tutorial ${number} connects decision limits to a closed assessment`, (t) => {
     const source = readFileSync(`docs/UNDERSTANDING-MASS-SPINNER-${number}.md`, 'utf8');
     const config = numberedTutorials.find((item) => item.number === number)!;
-    const dom = new JSDOM(
-      understandingPage(source, 'd677b5e9d8f62445ed5835fc3e12458c83db17c8', config),
-    );
+    const dom = new JSDOM(understandingPage(source, config));
     t.after(() => dom.window.close());
     const doc = dom.window.document;
     const panel = [...doc.querySelectorAll('details')].find(
@@ -32,7 +30,6 @@ for (const [number, answer, phrases] of [
     assert.equal(panel.open, false);
     for (const phrase of phrases) assert.ok(source.includes(phrase), phrase);
     assert.equal(doc.querySelectorAll('.katex-error').length, 0);
-    assert.ok(doc.querySelector('a[href*="graduate-decision-closure-20261130"]'));
   });
 }
 test('assessment preserves absent learner and reviewer evidence', () => {
@@ -48,9 +45,7 @@ test('assessment preserves absent learner and reviewer evidence', () => {
 test('joint nuclear lesson separates a recalculated response from physical qualification', (t) => {
   const source = readFileSync('docs/UNDERSTANDING-MASS-SPINNER-07.md', 'utf8');
   const config = numberedTutorials.find((item) => item.number === '07')!;
-  const dom = new JSDOM(
-    understandingPage(source, 'd677b5e9d8f62445ed5835fc3e12458c83db17c8', config),
-  );
+  const dom = new JSDOM(understandingPage(source, config));
   t.after(() => dom.window.close());
   const answer = [...dom.window.document.querySelectorAll('details')].find(
     (d) => d.querySelector('summary')?.textContent === 'Check the joint-nuclear answer',
@@ -64,6 +59,5 @@ test('joint nuclear lesson separates a recalculated response from physical quali
     'delayed-activation',
   ])
     assert.ok(source.includes(text), text);
-  assert.ok(dom.window.document.querySelector('a[href*="graduate-joint-nuclear-20261130"]'));
   assert.equal(dom.window.document.querySelectorAll('.katex-error').length, 0);
 });

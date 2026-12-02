@@ -8,9 +8,7 @@ import { numberedTutorials } from '../src/guide-topics.js';
 test('isomer and beta lesson connects derivations, evidence, and unresolved physics', (t) => {
   const source = readFileSync('docs/UNDERSTANDING-MASS-SPINNER-07.md', 'utf8');
   const config = numberedTutorials.find((item) => item.number === '07')!;
-  const dom = new JSDOM(
-    understandingPage(source, '0481faac88124109c152982c805b74962ec0c387', config),
-  );
+  const dom = new JSDOM(understandingPage(source, config));
   t.after(() => dom.window.close());
   const doc = dom.window.document;
   assert.ok(doc.getElementById('isomer-beta-evidence'));
@@ -44,7 +42,6 @@ test('isomer and beta lesson connects derivations, evidence, and unresolved phys
     assert.equal(answer.open, false);
     for (const phrase of phrases) assert.ok(answer.textContent?.includes(phrase), phrase);
   }
-  assert.ok(doc.querySelector('a[href*="graduate-isomer-electron-20261201"]'));
   assert.equal(doc.querySelectorAll('.katex-error').length, 0);
   assert.match(source, /earlier listed-channel bound of 8.81e-10 does not cover/);
 });
@@ -52,9 +49,7 @@ test('isomer and beta lesson connects derivations, evidence, and unresolved phys
 test('scattering extension links state identity, source uncertainty, and unresolved convergence', (t) => {
   const source = readFileSync('docs/UNDERSTANDING-MASS-SPINNER-07.md', 'utf8');
   const config = numberedTutorials.find((item) => item.number === '07')!;
-  const dom = new JSDOM(
-    understandingPage(source, '0481faac88124109c152982c805b74962ec0c387', config),
-  );
+  const dom = new JSDOM(understandingPage(source, config));
   t.after(() => dom.window.close());
   const doc = dom.window.document;
   assert.ok(doc.getElementById('scattered-beta-evidence'));
@@ -88,7 +83,6 @@ test('scattering extension links state identity, source uncertainty, and unresol
     assert.equal(answer.open, false);
     for (const phrase of phrases) assert.ok(answer.textContent?.includes(phrase), phrase);
   }
-  assert.ok(doc.querySelector('a[href*="graduate-activation-scattering-20261201"]'));
   assert.ok(doc.querySelector('a[href*="zenodo.7810951"]'));
   assert.equal(doc.querySelectorAll('.katex-error').length, 0);
 });

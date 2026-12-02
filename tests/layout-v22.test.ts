@@ -48,8 +48,4 @@ test('one source duration belongs to the evolving target and legacy thermal refe
   const link = doc.querySelector('.fusion-navigation a[href="#coupled-target"]')!;
   assert.ok(link);
   assert.ok(doc.querySelector(link.getAttribute('href')!));
-  const notes = readFileSync('web-assets/MARATHON-TARGET-EXPOSURE.md', 'utf8');
-  assert.ok(notes.includes('temperature-to-yield feedback'));
-  assert.ok(notes.includes('fusion-only consumption'));
-  assert.ok(notes.includes('small-Biot'));
 });

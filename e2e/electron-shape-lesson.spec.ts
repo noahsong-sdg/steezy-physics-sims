@@ -18,9 +18,8 @@ test('electron shape lesson separates mean energy from rate evidence', async ({ 
   await expect(answer).toContainText(
     'These are assumed distribution examples, not measured lithium plasma rates or bounds on possible rates.',
   );
-  await expect(
-    page.getByRole('link', { name: 'distribution-shape study', exact: true }),
-  ).toHaveAttribute('href', /graduate-lithium-shape-20261129/);
+  await expect(page.getByText('distribution-shape study')).not.toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'distribution-shape study' })).toHaveCount(0);
   const section = page.locator('main');
   await expect(section.locator('math')).toHaveCount(4);
   await expect(section.locator('math').first()).toBeVisible();

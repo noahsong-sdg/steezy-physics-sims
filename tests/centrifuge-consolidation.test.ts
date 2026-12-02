@@ -86,7 +86,7 @@ for (const mobile of [false, true])
       [...f.machine.options].map((option) => option.value),
       ['centrifuge', 'source', 'antares', 'smes', '1'],
     );
-    f.choose('3');
+    f.choose('1');
     f.choose('centrifuge');
     for (const scene of ['source']) {
       f.machine.focus();

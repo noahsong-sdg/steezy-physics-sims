@@ -11,7 +11,7 @@ const path = 'docs/UNDERSTANDING-MASS-SPINNER-02.md';
 const source = readFileSync(path, 'utf8');
 
 test('the equilibrium reader explains lithium use and checks each assumption against live model scope', (t) => {
-  const dom = new JSDOM(understandingPage(source, 'a'.repeat(40)));
+  const dom = new JSDOM(understandingPage(source));
   t.after(() => dom.window.close());
   const doc = dom.window.document;
   assert.match(source, /Lithium-7 can also make tritium.*high-energy neutrons/);
@@ -131,7 +131,7 @@ test('tutorial prose omits bold label prefixes', () => {
 });
 
 test('the drive explanation connects one-charge force to current, torque and supply energy', (t) => {
-  const dom = new JSDOM(understandingPage(source, 'a'.repeat(40)));
+  const dom = new JSDOM(understandingPage(source));
   t.after(() => dom.window.close());
   const doc = dom.window.document,
     drive = doc.getElementById('drive')!;

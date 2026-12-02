@@ -286,7 +286,7 @@ test('styled menus keep selection, keyboard, pointer and label behavior', async 
     list = page.getByRole('listbox', { name: 'Study a component' });
   await expect(menu).toHaveText('Graphite core and TRISO fuel');
   await expect(page.getByRole('combobox', { name: 'Select a machine' })).toHaveText(
-    'Antares reactor (WIP)',
+    'Antares reactor',
   );
   const names = await page.locator('#reactor-component option').allTextContents();
   expect(names).toHaveLength(7);

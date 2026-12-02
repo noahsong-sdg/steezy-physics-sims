@@ -105,7 +105,6 @@ export function mountMaterialWorkshop(host: HTMLElement) {
  <h4>4 / Reproduce one short transport record</h4>
  <p>The existing runner uses a 0.075 fs step, a periodic 3 × 3 × 12 SiC cell, and seed 829173.</p>
  <ol><li>Verify the potential hash and pinned environment.</li><li>Relax the crystal, equilibrate its volume at 1500 K, then fix that volume.</li><li>Apply the 1600 K and 1400 K reservoirs with 0.1 ps damping.</li><li>Discard the drive stage before measuring.</li><li>Record reservoir energy and spatial temperature for 400,000 steps, equal to 30 ps.</li><li>Analyze both periodic heat paths and keep failed checks.</li></ol>
- <p><a href="https://github.com/noahsong-sdg/steezy-physics-sims/blob/c7a2e421de292689d2fb5dc75ab045c64836011a/scripts/antares/sic_transport.py">Read the exact runner and generated input stages</a>. <a href="https://github.com/noahsong-sdg/steezy-physics-sims/blob/c7a2e421de292689d2fb5dc75ab045c64836011a/scripts/antares/requirements.lock">Read the pinned packages</a>.</p>
  <p><a href="/data/antares-sic-run-recipe.txt" download>Download the annotated run and analysis recipe</a>.</p>
  <p>Compare invariant checks and declared observables. Different machines need not produce bitwise identical trajectories.</p>`;
   host.append(root);

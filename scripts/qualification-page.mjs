@@ -1,5 +1,4 @@
 import { Marked } from 'marked';
-import { releaseSourceBase } from './release-links.mjs';
 
 /** @param {string} value */
 const escape = (value) =>
@@ -10,13 +9,16 @@ const escape = (value) =>
     .replaceAll('>', '&gt;');
 
 /** Build the reviewed repository report. User-supplied Markdown is not an input. */
-/** @param {string} markdown @param {string} revision */
-export function qualificationPage(markdown, revision) {
-  const evidenceBase = releaseSourceBase(revision) + 'docs/';
+/** @param {string} markdown */
+export function qualificationPage(markdown) {
   const parser = new Marked({
     renderer: {
       link({ href, tokens }) {
-        return `<a href="${escape(new URL(href, evidenceBase).href)}">${this.parser.parseInline(tokens)}</a>`;
+        const label = this.parser.parseInline(tokens);
+        // Research notes are private. Keep the words and drop relative links.
+        return /^https?:/.test(href) && !href.includes('github.com/noahsong-sdg/')
+          ? `<a href="${escape(href)}">${label}</a>`
+          : label;
       },
     },
   });

@@ -142,7 +142,7 @@ The source does not calculate neutron shielding, a breeding blanket, a complete 
 
 See [Marathon's source description](https://www.marathonfusion.com/beam-driven-fusion/),
 [the beam calculation](../src/fusion-reactor.ts), and [the coupled target calculation](../src/coupled-target.ts).
-The [target qualification record](COUPLED-TARGET-V35.md) separates numerical checks from measured accuracy.
+A numerical check shows the code solves its equations. Only a measurement shows the equations match the target.
 [Tutorial 5](UNDERSTANDING-MASS-SPINNER-05.md#jobs) explains the different fuel-cycle jobs.
 
 ### Why does a detector score not establish precision?

@@ -85,27 +85,3 @@ test('older or unsupported target reaction metadata cannot publish a generic neu
     assert.match(packet.reason, /reaction scope/);
   }
 });
-
-test('published coverage distinguishes current coupled target, retained references and bounded material studies', () => {
-  const coverage = readFileSync('web-assets/CORE-COVERAGE.md', 'utf8');
-  const rows = coverage.split('\n').filter((line) => line.startsWith('|'));
-  const coupled = rows.find((line) => line.startsWith('| Coupled target evolution |'));
-  assert.ok(coupled);
-  assert.match(coupled, /depth-resolved conduction/);
-  assert.match(coupled, /temperature-dependent diffusion/);
-  assert.match(coupled, /renewal/);
-  assert.match(coupled, /recomputed.*stopping/);
-  assert.match(coupled, /uncalibrated/);
-  const references = rows.find((line) => line.startsWith('| Retained target references |'));
-  assert.ok(references);
-  assert.match(references, /bulk/);
-  assert.match(references, /well-mixed/);
-  assert.match(references, /not the live coupled target/);
-  const film = rows.find((line) => line.startsWith('| Finite-film implantation reference |'));
-  assert.ok(film);
-  assert.match(film, /recorded/);
-  assert.match(film, /not a live retention law/);
-  assert.match(coverage, /D–D branches are omitted/);
-  assert.match(coverage, /H-1 first-capture/);
-  assert.match(coverage, /does not change the generic-ion separator/);
-});

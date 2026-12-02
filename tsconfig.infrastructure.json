@@ -36,7 +36,6 @@
     "scripts/documentation-page.mjs",
     "scripts/qualification-page.mjs",
     "scripts/equilibrium-page.mjs",
-    "scripts/release-links.mjs",
     "scripts/equilibrium-identity-plugin.mjs",
     "scripts/worker-identity-plugin.mjs",
     "vite.config.mjs",

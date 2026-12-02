@@ -18,10 +18,8 @@ test('extraction evidence stays readable with prediction and separate interpreta
   expect(await results.evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
   await page.getByText('Check the wall-capture interpretation', { exact: true }).click();
   await expect(page.getByText(/Light recovery decreases by approximately 44.7%/)).toBeVisible();
-  await expect(page.getByRole('link', { name: 'wall-capture study', exact: true })).toHaveAttribute(
-    'href',
-    /graduate-outlet-wall-20261130/,
-  );
+  await expect(page.getByText('wall-capture study')).not.toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'wall-capture study' })).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(
     true,
   );

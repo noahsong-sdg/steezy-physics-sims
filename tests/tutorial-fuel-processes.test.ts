@@ -8,7 +8,7 @@ import { numberedTutorials } from '../src/guide-topics.js';
 test('the fuel-process comparison gives inputs and outputs without a decorative animation', (t) => {
   const tutorial = numberedTutorials.find((part) => part.number === '05')!;
   const source = readFileSync('docs/UNDERSTANDING-MASS-SPINNER-05.md', 'utf8');
-  const dom = new JSDOM(understandingPage(source, 'a'.repeat(40), tutorial));
+  const dom = new JSDOM(understandingPage(source, tutorial));
   t.after(() => dom.window.close());
   const doc = dom.window.document,
     nodes: Element[] = [];

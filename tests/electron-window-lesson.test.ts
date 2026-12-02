@@ -8,11 +8,7 @@ import { numberedTutorials } from '../src/guide-topics.js';
 test('the data-window lesson separates integration from complete physical rates', (t) => {
   const source = readFileSync('docs/UNDERSTANDING-MASS-SPINNER-06.md', 'utf8');
   const dom = new JSDOM(
-    understandingPage(
-      source,
-      'd677b5e9d8f62445ed5835fc3e12458c83db17c8',
-      numberedTutorials.find((item) => item.number === '06')!,
-    ),
+    understandingPage(source, numberedTutorials.find((item) => item.number === '06')!),
   );
   t.after(() => dom.window.close());
   const doc = dom.window.document;
@@ -36,6 +32,5 @@ test('the data-window lesson separates integration from complete physical rates'
   );
   assert.ok(equation);
   assert.equal(doc.querySelectorAll('.katex-error').length, 0);
-  assert.ok(doc.querySelector('a[href*="WINDOW-RATE-RESULTS"]'));
   assert.match(doc.body.textContent!, /does not establish independent learner mastery/);
 });

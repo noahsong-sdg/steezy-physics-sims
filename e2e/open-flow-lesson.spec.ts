@@ -63,9 +63,8 @@ test('open-flow lesson connects inventory, outlet momentum and evidence', async 
   await dialog.getByRole('button', { name: 'Close equation' }).click();
   await expect(momentum).toBeFocused();
   await page.getByText('Check the outlet-momentum prediction', { exact: true }).click();
-  await expect(
-    page.getByRole('link', { name: 'phase and transport screen', exact: true }),
-  ).toHaveAttribute('href', /graduate-neutral-applicability-20261129/);
+  await expect(page.getByText('phase and transport screen')).not.toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'phase and transport screen' })).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   expect(errors).toEqual([]);
 });

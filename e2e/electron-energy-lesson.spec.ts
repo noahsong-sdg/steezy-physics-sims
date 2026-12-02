@@ -50,9 +50,8 @@ test('changing-capacity equations and power explanation fit each viewport', asyn
     await expect(equation.locator('math')).toHaveCount(1);
     expect(await equation.evaluate((e) => e.scrollWidth <= e.clientWidth)).toBe(true);
   }
-  await expect(
-    page.getByRole('link', { name: 'coupled charge and thermal study', exact: true }),
-  ).toHaveAttribute('href', /graduate-reaction-thermal-20261130/);
+  await expect(page.getByText('coupled charge and thermal study')).not.toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'coupled charge and thermal study' })).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   expect(errors).toEqual([]);
 });
@@ -72,9 +71,8 @@ test('physical-approximation answer retains limits and links back from model acc
   await answer.locator('summary').click();
   await expect(answer).toContainText('1 − A = −0.2');
   await expect(answer).toContainText('does not bound error in integrated current or heating');
-  await expect(
-    answer.getByRole('link', { name: 'electrical power regime study', exact: true }),
-  ).toHaveAttribute('href', /graduate-electrical-power-regime-20261130/);
+  await expect(answer.getByText('electrical power regime study')).not.toHaveCount(0);
+  await expect(answer.getByRole('link', { name: 'electrical power regime study' })).toHaveCount(0);
   await answer.scrollIntoViewIfNeeded();
   await page.screenshot({
     path: `output/graduate-electron-energy-lesson-20261130/${info.project.name}-regime.png`,

@@ -9,7 +9,6 @@ import { numberedTutorials } from '../src/guide-topics.js';
 
 const read = (number: string) =>
   readFileSync(`docs/UNDERSTANDING-MASS-SPINNER-${number}.md`, 'utf8');
-const revision = 'a'.repeat(40);
 
 test('each detailed calculation has one tutorial and keeps its physical limits', () => {
   const sources = new Map(['02', '03', '04', '05', '06'].map((number) => [number, read(number)]));
@@ -59,11 +58,11 @@ test('tutorial handoffs resolve to real sections and leave simulator action cont
   const pages = new Map(
     [
       ['/start.html', startPage()],
-      ['/guide.html', understandingPage(read('02'), revision)],
+      ['/guide.html', understandingPage(read('02'))],
       ['/learn.html', documentationPage()],
       ...numberedTutorials.map((part) => [
         `/tutorial-${part.number}.html`,
-        understandingPage(read(part.number), revision, part),
+        understandingPage(read(part.number), part),
       ]),
     ].map(([path, html]) => {
       const dom = new JSDOM(html, { url: `https://example.org${path}` });

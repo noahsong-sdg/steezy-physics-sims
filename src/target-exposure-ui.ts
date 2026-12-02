@@ -129,7 +129,6 @@ export function setupTargetExposure(
       'Target transport & lifetime',
       'https://www.sandia.gov/research/publications/details/optimization-of-target-lifetime-for-production-of-14-mev-neutrons-2020-12-15/',
     ],
-    ['Model scope', '/MARATHON-TARGET-EXPOSURE.md'],
   ]) {
     const a = make('a', name + ' ↗');
     a.href = url;

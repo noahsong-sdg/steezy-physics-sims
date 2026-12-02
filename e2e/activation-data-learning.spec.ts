@@ -23,11 +23,8 @@ test('activation exercise keeps the data conflict and transfer limits visible', 
     'Normalization can enforce an algebraic sum. It cannot establish physical accuracy.',
   );
   await expect(answer).toContainText('their beam areas and geometries differ');
-  const evidence = page.getByRole('link', { name: 'source-data audit', exact: true });
-  await expect(evidence).toHaveAttribute(
-    'href',
-    /\/blob\/[0-9a-f]{40}\/docs\/reviews\/graduate-activation-data-20261130\/README\.md$/,
-  );
+  await expect(page.getByText('source-data audit')).not.toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'source-data audit' })).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(
     true,
   );

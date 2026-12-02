@@ -92,14 +92,6 @@ export function mountFuelQualification(host: HTMLElement) {
   source.target = '_blank';
   source.rel = 'noopener';
   detail.append(source);
-  const status = el('a', 'Qualification record ↗');
-  status.href =
-    'https://github.com/noahsong-sdg/mass-spinner/blob/main/docs/LIVE-MODEL-QUALIFICATION.md';
-  status.target = '_blank';
-  status.rel = 'noopener';
-  const record = el('p');
-  record.append(status);
-  detail.append(record);
   const identity = el('details');
   identity.append(
     el('summary', 'Source identity'),

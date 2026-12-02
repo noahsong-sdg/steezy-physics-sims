@@ -6,7 +6,6 @@ const { guideTopics, guideActions } = /** @type {typeof import('../src/guide-top
   await tsImport('../src/guide-topics.ts', import.meta.url)
 );
 import { guideDiagram } from './guide-diagrams.mjs';
-import { releaseSourceBase } from './release-links.mjs';
 
 /** @param {string} value */
 const escape = (value) =>
@@ -27,8 +26,8 @@ const DEEP_DIVE_TOPICS = new Set([
 ]);
 
 /** Render the same guide as GitHub. Compile equations during the build. */
-/** @param {string} markdown @param {string} revision @param {{title:string;number:string;topics:readonly import('../src/guide-topics.js').GuideTopic[]}=} tutorial */
-export function understandingPage(markdown, revision, tutorial) {
+/** @param {string} markdown @param {{title:string;number:string;topics:readonly import('../src/guide-topics.js').GuideTopic[]}=} tutorial */
+export function understandingPage(markdown, tutorial) {
   /** @type {readonly import('../src/guide-topics.js').GuideTopic[]} */
   const topics = tutorial?.topics ?? guideTopics;
   const title = tutorial
@@ -37,7 +36,6 @@ export function understandingPage(markdown, revision, tutorial) {
   const ownPath = tutorial ? `/tutorial-${tutorial.number}.html` : '/guide.html';
   let section = '',
     equationPlot = '';
-  const sourceBase = releaseSourceBase(revision) + 'docs/';
   const diagrams = new Set(topics.flatMap((topic) => topic.diagram ?? [])),
     usedDiagrams = new Set();
   const baseRenderer = new Renderer();
@@ -92,7 +90,10 @@ export function understandingPage(markdown, revision, tutorial) {
         if (href.startsWith('/learn')) return `<a href="${escape(href)}">${label}</a>`;
         if (href.startsWith('/tutorial-') || href === '/guide.html')
           return `<a href="${escape(href)}">${label}</a>`;
-        return `<a href="${escape(new URL(href, sourceBase).href)}" target="_blank" rel="noopener">${label}</a>`;
+        // Research notes are private. Keep external sources; drop links into the repository.
+        if (/^https?:/.test(href) && !href.includes('github.com/noahsong-sdg/'))
+          return `<a href="${escape(href)}" target="_blank" rel="noopener">${label}</a>`;
+        return label;
       },
       heading({ tokens, depth }) {
         const text = tokens.map((token) => token.raw).join(''),

@@ -1,8 +1,8 @@
 export const STUDY_MACHINES = [
   { id: 'centrifuge', name: 'Marathon centrifuge', href: '/?level=2' },
   { id: 'source', name: 'Marathon beam reactor', href: '/?level=2&machine=source' },
-  { id: 'antares', name: 'Antares reactor (WIP)', href: '/antares.html' },
-  { id: 'smes', name: 'SMES storage (WIP)', href: '/smes.html' },
+  { id: 'antares', name: 'Antares reactor', href: '/antares.html' },
+  { id: 'smes', name: 'SMES storage', href: '/smes.html' },
   { id: '1', name: 'Single-particle mass filter', href: '/?level=1' },
 ] as const;
 export type StudyMachine = (typeof STUDY_MACHINES)[number]['id'];

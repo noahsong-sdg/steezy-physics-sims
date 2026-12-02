@@ -508,10 +508,8 @@ export function setupCoupledTarget(
     ledgerText = make('pre');
   ledger.append(make('summary', 'Balances'), ledgerText);
   const info = make('details'),
-    infoList = make('ul'),
-    link = make('a', 'Equations & evidence ↗');
-  link.href = '/COUPLED-TARGET-V35.md';
-  info.append(make('summary', 'Model info'), infoList, link);
+    infoList = make('ul');
+  info.append(make('summary', 'Model info'), infoList);
   const references = make('details'),
     referenceHost = make('div');
   references.className = 'target-references';

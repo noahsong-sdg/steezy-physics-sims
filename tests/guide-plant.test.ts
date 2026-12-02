@@ -136,7 +136,7 @@ test('the plant account gives export, break-even, import and converter heat reje
 test('the tutorial includes chronology, extraction, device alternatives and a clickable plant balance', (t) => {
   const source = readFileSync('docs/UNDERSTANDING-MASS-SPINNER-05.md', 'utf8'),
     part = numberedTutorials.find((p) => p.number === '05')!;
-  const dom = new JSDOM(understandingPage(source, 'a'.repeat(40), part));
+  const dom = new JSDOM(understandingPage(source, part));
   t.after(() => dom.window.close());
   const doc = dom.window.document;
   assert.ok(

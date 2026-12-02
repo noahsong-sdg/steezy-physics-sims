@@ -28,9 +28,8 @@ test('thermal tutorial exposes wall prediction and readable boundary equations',
   await answer.locator('summary').click();
   await expect(answer.getByRole('cell', { name: '0.14530 W/m²', exact: true })).toBeVisible();
   await expect(answer).toContainText('not measured lithium wall properties');
-  await expect(
-    page.getByRole('link', { name: 'local wall moment reference', exact: true }),
-  ).toHaveAttribute('href', /graduate-wall-moments-20261130/);
+  await expect(page.getByText('local wall moment reference')).not.toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'local wall moment reference' })).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await answer.scrollIntoViewIfNeeded();
   await info.attach('wall-energy-prediction', {
@@ -75,9 +74,8 @@ test('thermal tutorial explains rarefaction and collisionless wall loss', async 
   expect(
     await answer.locator('table').evaluate((element) => element.scrollWidth <= element.clientWidth),
   ).toBe(true);
-  await expect(
-    page.getByRole('link', { name: 'collisionless reference', exact: true }),
-  ).toHaveAttribute('href', /graduate-ballistic-wall-20261130/);
+  await expect(page.getByText('collisionless reference')).not.toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'collisionless reference' })).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await answer.scrollIntoViewIfNeeded();
   await page.screenshot({

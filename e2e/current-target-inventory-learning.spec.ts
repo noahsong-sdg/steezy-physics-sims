@@ -23,9 +23,8 @@ test('current-target study separates emission, deposition, and physical limits',
     await answer.locator('summary').click();
     await expect(answer).toContainText(text);
   }
-  await expect(
-    page.getByRole('link', { name: 'current-target report', exact: true }),
-  ).toHaveAttribute('href', /graduate-current-inventory-20261130\/README\.md$/);
+  await expect(page.getByText('current-target report')).not.toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'current-target report' })).toHaveCount(0);
   await expect(page.locator('.katex-error')).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(
     true,

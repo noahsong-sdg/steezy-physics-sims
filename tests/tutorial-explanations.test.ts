@@ -8,7 +8,6 @@ import { numberedTutorials } from '../src/guide-topics.js';
 import { playgroundSteps } from '../src/playground-guide-steps.js';
 
 const read = (part: string) => readFileSync(`docs/UNDERSTANDING-MASS-SPINNER-${part}.md`, 'utf8');
-const revision = '94586d71a74c8fc84f0bb505771887f0421413de';
 
 test('the introductory explanations distinguish local fractions, sample counts and speed histories', (t) => {
   const dom = new JSDOM(startPage());
@@ -70,7 +69,7 @@ test('advanced readers explain the experimental conditions and what each plot ax
   const ratio = /inventory ratio is therefore (\d+)\/(\d+), about (\d+\.\d+)/.exec(source05)!;
   assert.ok(Math.abs(Number(ratio[1]) / Number(ratio[2]) - Number(ratio[3])) < 0.005);
   const tutorial = numberedTutorials.find((part) => part.number === '03')!;
-  const dom = new JSDOM(understandingPage(source03, revision, tutorial));
+  const dom = new JSDOM(understandingPage(source03, tutorial));
   t.after(() => dom.window.close());
   const labels = [...dom.window.document.querySelectorAll('[data-heat-select]')].map(
     (node) => node.textContent,

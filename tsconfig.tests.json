@@ -82,7 +82,6 @@
     "tests/playground-guide.test.ts",
     "tests/public-sensitivity-ui.test.ts",
     "tests/random-source-v34.test.ts",
-    "tests/release-links.test.ts",
     "tests/render-finish-v45.test.ts",
     "tests/render-interaction-v50.test.ts",
     "tests/review-workbenches.test.ts",

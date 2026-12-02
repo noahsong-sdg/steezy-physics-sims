@@ -28,9 +28,7 @@ for (const lesson of [
   test(`tutorial ${lesson.number} includes the assessed process study in its contents`, (t) => {
     const source = readFileSync(`docs/UNDERSTANDING-MASS-SPINNER-${lesson.number}.md`, 'utf8');
     const config = numberedTutorials.find((item) => item.number === lesson.number)!;
-    const dom = new JSDOM(
-      understandingPage(source, 'd677b5e9d8f62445ed5835fc3e12458c83db17c8', config),
-    );
+    const dom = new JSDOM(understandingPage(source, config));
     t.after(() => dom.window.close());
     const doc = dom.window.document;
     const heading = doc.getElementById(lesson.id);
@@ -46,11 +44,6 @@ for (const lesson of [
     for (const equation of lesson.equations)
       assert.ok(doc.querySelector(`[data-equation-plot="${equation}"]`));
     assert.equal(doc.querySelectorAll('.katex-error').length, 0);
-    assert.ok(
-      [...doc.querySelectorAll('a')].some((a) =>
-        a.getAttribute('href')?.includes('graduate-process-studies-20261130'),
-      ),
-    );
   });
 }
 
@@ -65,9 +58,7 @@ test('loss assessment preserves demand versus supply and unresolved wall physics
 test('combined target assessment keeps source identity, peak bounds and sampling limits visible', (t) => {
   const source = readFileSync('docs/UNDERSTANDING-MASS-SPINNER-07.md', 'utf8');
   const config = numberedTutorials.find((item) => item.number === '07')!;
-  const dom = new JSDOM(
-    understandingPage(source, 'd677b5e9d8f62445ed5835fc3e12458c83db17c8', config),
-  );
+  const dom = new JSDOM(understandingPage(source, config));
   t.after(() => dom.window.close());
   const answer = [...dom.window.document.querySelectorAll('details')].find(
     (d) => d.querySelector('summary')?.textContent === 'Check the combined-heating answer',
@@ -112,9 +103,7 @@ for (const [number, label, limits] of [
   test(`tutorial ${number} retains the new physical acceptance boundary`, (t) => {
     const source = readFileSync(`docs/UNDERSTANDING-MASS-SPINNER-${number}.md`, 'utf8');
     const config = numberedTutorials.find((item) => item.number === number)!;
-    const dom = new JSDOM(
-      understandingPage(source, '95b1075b1702f3055ad922f30e0fadd4968b5616', config),
-    );
+    const dom = new JSDOM(understandingPage(source, config));
     t.after(() => dom.window.close());
     const answer = [...dom.window.document.querySelectorAll('details')].find(
       (d) => d.querySelector('summary')?.textContent === label,

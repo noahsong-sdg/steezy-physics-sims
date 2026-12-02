@@ -21,9 +21,8 @@ test('product investigation exposes the power account and experimental limits', 
       { exact: false },
     ),
   ).toBeVisible();
-  await expect(
-    page.getByRole('link', { name: 'independent study submission', exact: true }),
-  ).toHaveAttribute('href', /MARATHON-SUBMISSION\.md$/);
+  await expect(page.getByText('independent study submission')).not.toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'independent study submission' })).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(
     true,
   );

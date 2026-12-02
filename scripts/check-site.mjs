@@ -72,7 +72,6 @@ for (const [, font] of readFileSync('release/guide-katex/katex.min.css', 'utf8')
   /url\((fonts\/[^)]+)\)/g,
 ))
   assert.ok(existsSync(`release/guide-katex/${font}`), `Missing guide math font: ${font}`);
-const sourceRevisions = new Set();
 for (const name of [
   'guide.html',
   'tutorial-03.html',
@@ -83,19 +82,12 @@ for (const name of [
   'qualification.html',
   'how-it-works.html',
 ]) {
-  const links = [
-    ...readFileSync(`release/${name}`, 'utf8').matchAll(
-      /href="https:\/\/github.com\/noahsong-sdg\/mass-spinner\/blob\/([^"?#]+)"/g,
-    ),
-  ];
-  assert.ok(links.length, `Missing source links in ${name}`);
-  for (const [, path] of links) {
-    const revision = path.split('/')[0];
-    assert.match(revision, /^[0-9a-f]{40}$/, `Unpinned source link in ${name}: ${path}`);
-    sourceRevisions.add(revision);
-  }
+  // Research notes are private, so published pages must not link into the repository.
+  assert.ok(
+    !readFileSync(`release/${name}`, 'utf8').includes('github.com/noahsong-sdg/'),
+    `Repository link in ${name}`,
+  );
 }
-assert.equal(sourceRevisions.size, 1, 'Published guides must identify the same producing release.');
 for (const name of readdirSync('release/assets').filter((name) => name.endsWith('.js'))) {
   const parsed = spawnSync(process.execPath, ['--check', `release/assets/${name}`], {
     encoding: 'utf8',
@@ -110,12 +102,8 @@ for (const name of [
   'guide-katex/katex.min.css',
   'separator.glb',
   'separator-cutaway.png',
-  'TUTORIAL-REVIEW.md',
-  'VALIDATION.md',
   'qualification.html',
   'qualification-comparison.png',
-  'COUPLED-TARGET-V35.md',
-  'MARATHON-REALISM-V35.md',
   'marathon-reference/neutrons-v35.json',
   'marathon-reference/h1-endfb81-v35.json',
   'marathon-reference/implantation-v35.json',

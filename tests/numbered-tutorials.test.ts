@@ -7,7 +7,6 @@ import { numberedTutorials, guideActions } from '../src/guide-topics.js';
 import { understandingPage } from '../scripts/understanding-page.mjs';
 import { setupGuideReader } from '../src/guide-reader.js';
 
-const revision = '8cab091a3458a050142049f9227238d18e51b53d';
 test('03–07 are self-contained readers with rendered math, diagrams, valid control actions and sequential links', (t) => {
   assert.deepEqual(
     numberedTutorials.map((part) => part.number),
@@ -15,7 +14,7 @@ test('03–07 are self-contained readers with rendered math, diagrams, valid con
   );
   for (const tutorial of numberedTutorials) {
     const source = readFileSync(`docs/UNDERSTANDING-MASS-SPINNER-${tutorial.number}.md`, 'utf8');
-    const dom = new JSDOM(understandingPage(source, revision, tutorial), {
+    const dom = new JSDOM(understandingPage(source, tutorial), {
       url: `https://example.org/tutorial-${tutorial.number}.html`,
     });
     t.after(() => dom.window.close());
@@ -77,11 +76,7 @@ test('03–07 are self-contained readers with rendered math, diagrams, valid con
       doc.querySelector('[data-guide-action]'),
       'each reader still connects its experiments to the simulator',
     );
-    for (const link of doc.querySelectorAll<HTMLAnchorElement>('a[href*="github.com"]')) {
-      const path = link.pathname.split(`/blob/${revision}/`)[1];
-      assert.ok(path, 'source links use the producing revision');
-      assert.ok(existsSync(path));
-    }
+    assert.equal(doc.querySelectorAll('a[href*="github.com/noahsong-sdg/"]').length, 0);
     for (const [, href] of source.matchAll(/\]\(([^)]+)\)/g))
       if (!href.startsWith('/') && !href.startsWith('https:'))
         assert.ok(existsSync(resolve('docs', href.split('#')[0])));
@@ -142,7 +137,6 @@ function reader(number: string) {
   return new JSDOM(
     understandingPage(
       readFileSync(`docs/UNDERSTANDING-MASS-SPINNER-${number}.md`, 'utf8'),
-      revision,
       tutorial,
     ),
     { url: `https://example.org/tutorial-${number}.html` },

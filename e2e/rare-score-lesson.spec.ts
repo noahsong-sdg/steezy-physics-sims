@@ -40,9 +40,8 @@ test('rare-score lesson connects prediction, plot, derivation and evidence', asy
   await expect(
     page.getByText('The mean and estimated standard error both equal 0.2.', { exact: false }),
   ).toBeVisible();
-  await expect(
-    page.getByRole('link', { name: 'steel sampling study', exact: true }),
-  ).toHaveAttribute('href', /graduate-steel-splits-20261129/);
+  await expect(page.getByText('steel sampling study')).not.toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'steel sampling study' })).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   expect(errors).toEqual([]);
 });

@@ -73,10 +73,8 @@ export function setupTargetLoading(
   status.setAttribute('role', 'status');
   ledger.append(make('summary', 'Populations & balances'), budget, numerics, extraPlots);
   const notes = make('details'),
-    list = make('ul'),
-    link = make('a', 'Equations & sources ↗');
-  link.href = '/DEUTERON-STOPPING-LOADING.md';
-  notes.append(make('summary', 'Model info'), list, link);
+    list = make('ul');
+  notes.append(make('summary', 'Model info'), list);
   const exportButton = make('button', 'Export loading calculation ↓');
   exportButton.type = 'button';
   exportButton.className = 'text-button';

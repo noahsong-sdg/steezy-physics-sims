@@ -26,9 +26,8 @@ test('data-window lesson exposes its derivation, prediction, and evidence', asyn
   await answer.locator('summary').click();
   await expect(answer).toHaveAttribute('open', '');
   await expect(answer).toContainText('cannot bound the missing rate');
-  await expect(
-    page.getByRole('link', { name: 'shared-window rate evidence', exact: true }),
-  ).toHaveAttribute('href', /WINDOW-RATE-RESULTS/);
+  await expect(page.getByText('shared-window rate evidence')).not.toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'shared-window rate evidence' })).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   expect(errors).toEqual([]);
 });

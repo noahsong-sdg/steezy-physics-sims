@@ -8,9 +8,7 @@ import { numberedTutorials } from '../src/guide-topics.js';
 test('extraction lesson separates prediction, derived rates, retained evidence and model limits', (t) => {
   const source = readFileSync('docs/UNDERSTANDING-MASS-SPINNER-04.md', 'utf8');
   const tutorial = numberedTutorials.find((t) => t.number === '04')!;
-  const dom = new JSDOM(
-    understandingPage(source, '482624f9649ea7e60031fba3df0d725ebcb5865e', tutorial),
-  );
+  const dom = new JSDOM(understandingPage(source, tutorial));
   t.after(() => dom.window.close());
   const doc = dom.window.document;
   assert.equal(doc.querySelectorAll('.katex-error').length, 0);
@@ -49,9 +47,4 @@ test('extraction lesson separates prediction, derived rates, retained evidence a
   assert.match(interpretation.textContent!, /44.7%/);
   assert.match(doc.body.textContent!, /not published device measurements/);
   assert.match(doc.body.textContent!, /does not run this offline extraction calculation/);
-  const link = [...doc.querySelectorAll('a')].find((a) => a.textContent === 'wall-capture study')!;
-  assert.match(
-    link.href,
-    /blob\/482624f9649ea7e60031fba3df0d725ebcb5865e\/docs\/reviews\/graduate-outlet-wall-20261130\/README.md$/,
-  );
 });

@@ -291,9 +291,6 @@
     "tests/random-source-v34.test.ts": {
       "TS2345": 1
     },
-    "tests/release-links.test.ts": {
-      "TS2345": 1
-    },
     "tests/render-finish-v45.test.ts": {
       "TS2571": 3
     },

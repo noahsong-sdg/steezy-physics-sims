@@ -7,14 +7,13 @@ import { guideTopics, guideActions, numberedTutorials } from '../src/guide-topic
 import { setupGuideReader } from '../src/guide-reader.js';
 
 const markdown = readFileSync('docs/UNDERSTANDING-MASS-SPINNER-02.md', 'utf8');
-const revision = '8cab091a3458a050142049f9227238d18e51b53d';
 
 test('accuracy checks have one detailed explanation and a link from the physics scope', (t) => {
   for (const tutorial of [undefined, numberedTutorials[3]]) {
     const source = tutorial
       ? readFileSync('docs/UNDERSTANDING-MASS-SPINNER-06.md', 'utf8')
       : markdown;
-    const dom = new JSDOM(understandingPage(source, revision, tutorial));
+    const dom = new JSDOM(understandingPage(source, tutorial));
     t.after(() => dom.window.close());
     const doc = dom.window.document,
       heading = doc.getElementById(tutorial ? 'questions' : 'limits')!,
@@ -52,7 +51,7 @@ test('energy readers explain the separation and cooling decision before introduc
     const source = tutorial
       ? readFileSync('docs/UNDERSTANDING-MASS-SPINNER-03.md', 'utf8')
       : markdown;
-    const dom = new JSDOM(understandingPage(source, revision, tutorial));
+    const dom = new JSDOM(understandingPage(source, tutorial));
     t.after(() => dom.window.close());
     const heading = dom.window.document.getElementById(tutorial ? 'budget' : 'energy')!;
     let lead = '';
@@ -79,7 +78,7 @@ test('energy readers explain the separation and cooling decision before introduc
 });
 
 test('the separation reader motivates its factor with equal-volume counts before optional equations', (t) => {
-  const dom = new JSDOM(understandingPage(markdown, revision));
+  const dom = new JSDOM(understandingPage(markdown));
   t.after(() => dom.window.close());
   const doc = dom.window.document,
     heading = doc.getElementById('bias')!,
@@ -155,7 +154,7 @@ test('the heat reader introduces input power before stored energy and retains th
 });
 
 test('the website renders every guide equation and its derivation, with accessible schematic diagrams', (t) => {
-  const dom = new JSDOM(understandingPage(markdown, revision));
+  const dom = new JSDOM(understandingPage(markdown));
   t.after(() => dom.window.close());
   const doc = dom.window.document;
   const count = [...markdown.matchAll(/^```math$/gm)].length;
@@ -212,12 +211,7 @@ test('the website renders every guide equation and its derivation, with accessib
     [...doc.querySelectorAll('script')].map((node) => node.getAttribute('src')),
     ['/guide-reader.js'],
   );
-  for (const file of ['fuel-centrifuge.ts', 'fuel-transport.ts', 'fuel-operation.ts'])
-    assert.ok(
-      doc.querySelector(
-        `a[href="https://github.com/noahsong-sdg/mass-spinner/blob/${revision}/src/${file}"]`,
-      ),
-    );
+  assert.equal(doc.querySelectorAll('a[href*="github.com/noahsong-sdg/"]').length, 0);
   assert.ok(
     doc.querySelector('a[href="https://w3.pppl.gov/~fisch/fischpapers/2018/Zweben_PMF_POP18.pdf"]'),
   );
@@ -225,7 +219,7 @@ test('the website renders every guide equation and its derivation, with accessib
 });
 
 test('the drive illustration separates current, ion rotation and neutral entrainment, with a working motion control', (t) => {
-  const dom = new JSDOM(understandingPage(markdown, revision), {
+  const dom = new JSDOM(understandingPage(markdown), {
     url: 'https://example.org/guide.html',
   });
   t.after(() => dom.window.close());
@@ -268,7 +262,7 @@ test('the drive illustration separates current, ion rotation and neutral entrain
 });
 
 test('reduced motion starts paused, and the full static explanation remains available before scripts run', (t) => {
-  const dom = new JSDOM(understandingPage(markdown, revision), {
+  const dom = new JSDOM(understandingPage(markdown), {
     url: 'https://example.org/guide.html',
   });
   t.after(() => dom.window.close());
@@ -289,7 +283,7 @@ test('reduced motion starts paused, and the full static explanation remains avai
 });
 
 test('the end-view force arrows give the same counterclockwise torque in all four quadrants', (t) => {
-  const dom = new JSDOM(understandingPage(markdown, revision));
+  const dom = new JSDOM(understandingPage(markdown));
   t.after(() => dom.window.close());
   const doc = dom.window.document,
     forces = [...doc.querySelectorAll('.drive-forces path')],
@@ -336,14 +330,13 @@ test('the end-view force arrows give the same counterclockwise torque in all fou
 
 test('a malformed equation fails the build instead of publishing raw or broken mathematics', () => {
   assert.throws(
-    () =>
-      understandingPage('<!-- equation:speed -->\n\n```math\n\\notARealCommand{1}\n```', revision),
+    () => understandingPage('<!-- equation:speed -->\n\n```math\n\\notARealCommand{1}\n```'),
     /Undefined control sequence/,
   );
 });
 
 test('the density-gradient example follows the ideal-gas exponent and keeps the three cases distinct', (t) => {
-  const dom = new JSDOM(understandingPage(markdown, revision), {
+  const dom = new JSDOM(understandingPage(markdown), {
     url: 'https://example.org/guide.html',
   });
   t.after(() => dom.window.close());
@@ -391,7 +384,7 @@ test('the density-gradient example follows the ideal-gas exponent and keeps the 
 });
 
 test('linked contents need no sticky picker and leave room for anchored headings', (t) => {
-  const dom = new JSDOM(understandingPage(markdown, revision));
+  const dom = new JSDOM(understandingPage(markdown));
   t.after(() => dom.window.close());
   const style = dom.window.document.createElement('style');
   style.textContent = readFileSync('web-assets/guide.css', 'utf8');
@@ -407,7 +400,6 @@ test('the embedded reader keeps actions in the parent simulator and Escape exits
   const dom = new JSDOM(
     understandingPage(
       readFileSync('docs/UNDERSTANDING-MASS-SPINNER-03.md', 'utf8'),
-      revision,
       numberedTutorials[0],
     ),
     { url: 'https://example.org/tutorial-03.html#budget' },
@@ -471,7 +463,7 @@ test('the embedded reader keeps actions in the parent simulator and Escape exits
 });
 
 test('standalone reading retains ordinary links and does not impersonate an embedded simulator', (t) => {
-  const dom = new JSDOM(understandingPage(markdown, revision), {
+  const dom = new JSDOM(understandingPage(markdown), {
     url: 'https://example.org/guide.html',
   });
   t.after(() => dom.window.close());
@@ -485,7 +477,7 @@ test('standalone reading retains ordinary links and does not impersonate an embe
 });
 
 test('the rotation chapter motivates one drive-and-coast experiment instead of emitting a shortcut bank', (t) => {
-  const dom = new JSDOM(understandingPage(markdown, revision));
+  const dom = new JSDOM(understandingPage(markdown));
   t.after(() => dom.window.close());
   const doc = dom.window.document;
   assert.equal(doc.querySelectorAll('.try-actions').length, 0);
@@ -555,7 +547,7 @@ test('the rotation chapter motivates one drive-and-coast experiment instead of e
 test('only explicitly authored, allowlisted local actions become simulator links', (t) => {
   const source =
     '## 2. What sets the rotation speed?\n\nFirst explain torque.\n\n[Replay now](/?level=2&try=spin)';
-  const dom = new JSDOM(understandingPage(source, revision));
+  const dom = new JSDOM(understandingPage(source));
   t.after(() => dom.window.close());
   const doc = dom.window.document;
   assert.equal(doc.querySelectorAll('[data-guide-action]').length, 1);
@@ -570,11 +562,11 @@ test('only explicitly authored, allowlisted local actions become simulator links
     'First explain torque.',
   );
   for (const href of ['/?level=2&try=notAnAction', '/?level=3&try=spin', '/?level=2'])
-    assert.throws(() => understandingPage(`[Go](${href})`, revision), /Unknown guide action/);
+    assert.throws(() => understandingPage(`[Go](${href})`), /Unknown guide action/);
 });
 
 test('the model-building order and old deep links survive the guide rewrite', (t) => {
-  const dom = new JSDOM(understandingPage(markdown, revision));
+  const dom = new JSDOM(understandingPage(markdown));
   t.after(() => dom.window.close());
   const doc = dom.window.document;
   assert.deepEqual(
@@ -621,7 +613,7 @@ test('the model-building order and old deep links survive the guide rewrite', (t
 });
 
 test('the reading plan uses the documentation index instead of duplicating its experiment directory', (t) => {
-  const dom = new JSDOM(understandingPage(markdown, revision));
+  const dom = new JSDOM(understandingPage(markdown));
   t.after(() => dom.window.close());
   const doc = dom.window.document;
   const path = doc.getElementById('path')!;
@@ -643,7 +635,7 @@ test('the reading plan uses the documentation index instead of duplicating its e
 });
 
 test('condensed reference tables explain each entry once', (t) => {
-  const dom = new JSDOM(understandingPage(markdown, revision));
+  const dom = new JSDOM(understandingPage(markdown));
   t.after(() => dom.window.close());
   for (const table of dom.window.document.querySelectorAll('table')) {
     const labels = [...table.querySelectorAll('tbody tr')].map((row) =>
@@ -654,7 +646,7 @@ test('condensed reference tables explain each entry once', (t) => {
 });
 
 test('the composition example compares equal atom counts and defines both percentage totals', (t) => {
-  const dom = new JSDOM(understandingPage(markdown, revision));
+  const dom = new JSDOM(understandingPage(markdown));
   t.after(() => dom.window.close());
   const doc = dom.window.document;
   const table = [...doc.querySelectorAll('table')].find((node) =>
@@ -676,7 +668,7 @@ test('the composition example compares equal atom counts and defines both percen
 });
 
 test('explicit diagram markers follow definitions and reject unknown or repeated diagrams', (t) => {
-  const dom = new JSDOM(understandingPage(markdown, revision));
+  const dom = new JSDOM(understandingPage(markdown));
   t.after(() => dom.window.close());
   const section = dom.window.document.getElementById('composition')!;
   let before = '';
@@ -696,13 +688,13 @@ test('explicit diagram markers follow definitions and reject unknown or repeated
     '<!-- diagram:unknown -->',
     '<!-- diagram:drive -->\n\n<!-- diagram:drive -->',
   ])
-    assert.throws(() => understandingPage(text, revision), /Invalid or repeated guide diagram/);
+    assert.throws(() => understandingPage(text), /Invalid or repeated guide diagram/);
 });
 
 test('graduate deep-dive toggle hides optional sections without breaking core tutorial visibility', (t) => {
   const tutorial07 = numberedTutorials.find((part) => part.number === '07')!;
   const source = readFileSync('docs/UNDERSTANDING-MASS-SPINNER-07.md', 'utf8');
-  const dom = new JSDOM(understandingPage(source, revision, tutorial07), {
+  const dom = new JSDOM(understandingPage(source, tutorial07), {
     url: 'https://example.org/tutorial-07.html',
   });
   t.after(() => dom.window.close());

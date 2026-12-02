@@ -18,9 +18,8 @@ test('isomer and beta study keeps physical limits visible', async ({ page }) => 
     await answer.locator('summary').click();
     await expect(answer).toContainText(text);
   }
-  await expect(
-    page.getByRole('link', { name: 'isomer and electron report', exact: true }),
-  ).toHaveAttribute('href', /graduate-isomer-electron-20261201\/README\.md$/);
+  await expect(page.getByText('isomer and electron report')).not.toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'isomer and electron report' })).toHaveCount(0);
   await expect(page.locator('.katex-error')).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(
     true,
@@ -44,9 +43,10 @@ test('scattering extension keeps new evidence and incomplete convergence visible
     await answer.locator('summary').click();
     await expect(answer).toContainText(text);
   }
-  await expect(
-    page.getByRole('link', { name: 'product-data and scattering study', exact: true }),
-  ).toHaveAttribute('href', /graduate-activation-scattering-20261201\/README\.md$/);
+  await expect(page.getByText('product-data and scattering study')).not.toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'product-data and scattering study' })).toHaveCount(
+    0,
+  );
   await expect(page.locator('.katex-error')).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(
     true,

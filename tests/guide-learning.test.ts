@@ -142,10 +142,7 @@ test('the distribution section explains temperature before the comparison and co
   );
   assert.ok(section.querySelector('a[href="/guide.html#composition"]'));
   const detailed = new JSDOM(
-    understandingPage(
-      readFileSync('docs/UNDERSTANDING-MASS-SPINNER-02.md', 'utf8'),
-      'a'.repeat(40),
-    ),
+    understandingPage(readFileSync('docs/UNDERSTANDING-MASS-SPINNER-02.md', 'utf8')),
   );
   t.after(() => detailed.window.close());
   assert.match(
@@ -161,10 +158,7 @@ test('the machine explanation separates the drum, charge force and neutral coupl
     explanation = section.querySelector<HTMLDetailsElement>('[data-learning-explanation]')!;
   assert.ok(section.querySelector('a[href="/guide.html#drive"]'));
   const detailed = new JSDOM(
-    understandingPage(
-      readFileSync('docs/UNDERSTANDING-MASS-SPINNER-02.md', 'utf8'),
-      'a'.repeat(40),
-    ),
+    understandingPage(readFileSync('docs/UNDERSTANDING-MASS-SPINNER-02.md', 'utf8')),
   );
   t.after(() => detailed.window.close());
   const text = detailed.window.document.getElementById('drive')!.parentElement!.textContent!;

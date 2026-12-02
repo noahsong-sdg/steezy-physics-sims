@@ -7,8 +7,7 @@ import { numberedTutorials } from '../src/guide-topics.js';
 
 const source = readFileSync('docs/UNDERSTANDING-MASS-SPINNER-03.md', 'utf8');
 const tutorial = numberedTutorials.find((item) => item.number === '03')!;
-const render = () =>
-  new JSDOM(understandingPage(source, '4ebb3b6481e4a8648665f4dec56ec94795c51ae1', tutorial));
+const render = () => new JSDOM(understandingPage(source, tutorial));
 
 test('electron energy has a contents landmark and a checked charge-change example', (t) => {
   const dom = render();
@@ -66,7 +65,6 @@ test('the derivation keeps changing electron capacity and internal heat transfer
   ]) {
     assert.ok(doc.body.textContent!.includes(phrase), phrase);
   }
-  assert.ok(doc.querySelector('a[href*="graduate-reaction-thermal-20261130"]'));
 });
 
 test('the approximation exercise distinguishes numerical evidence from physical validity', (t) => {
@@ -84,11 +82,9 @@ test('the approximation exercise distinguishes numerical evidence from physical 
     source.indexOf('Predict before reading the electrical-response answer') <
       source.indexOf('Check the electrical-response answer'),
   );
-  assert.ok(doc.querySelector('a[href*="graduate-electrical-power-regime-20261130"]'));
   const accuracy = new JSDOM(
     understandingPage(
       readFileSync('docs/UNDERSTANDING-MASS-SPINNER-06.md', 'utf8'),
-      '4ebb3b6481e4a8648665f4dec56ec94795c51ae1',
       numberedTutorials.find((item) => item.number === '06')!,
     ),
   );

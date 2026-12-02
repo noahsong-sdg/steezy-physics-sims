@@ -40,11 +40,6 @@ export function mountArgonReference(
   );
   const evidence = el('details');
   evidence.append(el('summary', 'Reference identity'));
-  const link = el('a', 'Numerical protocol ↗');
-  link.href = 'https://github.com/noahsong-sdg/mass-spinner/blob/main/NONRIGID-FLOW-V98.md';
-  link.target = '_blank';
-  link.rel = 'noopener';
-  evidence.append(link);
   detail.append(status, label, select, retry, scope, diagnostic, plot, evidence);
   host.append(detail);
   let data: RecordedArgonReference | undefined,
