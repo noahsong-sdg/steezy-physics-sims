@@ -46,13 +46,13 @@ test('isolated browser projects retain all tests and independent evidence within
  assert.deepEqual(projects,['desktop','phone']);
  assert.deepEqual(projects,configured,'every configured browser project must run');
  const shards=/^        shard: \[([^\]]+)\]$/m.exec(browser)?.[1].split(',').map(Number);
- assert.deepEqual(shards,[1,2,3,4],'all partitions must run for both layouts');
+ assert.deepEqual(shards,[1,2,3,4,5,6],'all partitions must run for both layouts');
  assert.match(browser,/PLAYWRIGHT_PROJECT: \$\{\{ matrix.project \}\}/);
  assert.match(browser,/PLAYWRIGHT_SHARD: \$\{\{ matrix.shard \}\}/);
  assert.match(browser,/--network none --memory 2g --cpus 4/);
  assert.match(browser,/-e PLAYWRIGHT_PROJECT -e PLAYWRIGHT_SHARD mass-spinner-browser/);
  const commands=browser.split('mass-spinner-browser sh -eu -c')[1].split("\n          '")[0];
- const before=commands.indexOf('npm run release:verify'),tests=commands.indexOf('npm run test:browser -- --project="$PLAYWRIGHT_PROJECT" --shard="$PLAYWRIGHT_SHARD/4" || status=$?');
+ const before=commands.indexOf('npm run release:verify'),tests=commands.indexOf('npm run test:browser -- --project="$PLAYWRIGHT_PROJECT" --shard="$PLAYWRIGHT_SHARD/6" || status=$?');
  const gate=commands.indexOf('test "$status" -eq 0'),after=commands.lastIndexOf('npm run release:verify');
  assert.ok(before>=0&&before<tests&&tests<gate&&gate<after,'digest verification must surround successful browser tests');
  assert.doesNotMatch(commands,/--(?:grep|retries|timeout|pass-with-no-tests|workers)\b|--project=(?:desktop|phone)\b/);
