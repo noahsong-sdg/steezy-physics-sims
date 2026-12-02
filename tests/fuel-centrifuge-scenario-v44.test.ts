@@ -8,7 +8,7 @@ import {captureScenario,restoreScenario,readScenario,scenarioLink} from '../src/
 import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge} from '../src/fuel-centrifuge.ts';
 
 function fixture(t:any){
- const dom=new JSDOM(readFileSync('archive/retired-web-assets/legacy-index.html','utf8'),{url:'https://example.org/'}),doc=dom.window.document;
+ const dom=new JSDOM(readFileSync('tests/fixtures/retired/legacy-index.html','utf8'),{url:'https://example.org/'}),doc=dom.window.document;
  const fuel=setupFuelCentrifuge({document:doc});
  const contexts:any[]=[];const workspace=setupWorkspace({document:doc,storage:null,matchMedia:()=>({matches:false,addEventListener(){}}),onContextChange:context=>contexts.push(context)});
  t.after(()=>{fuel.dispose();dom.window.close();});

@@ -8,7 +8,7 @@ import {captureScenario,restoreScenario,scenarioLink,readScenario} from '../src/
 
 const exact={'h1-energy':1.23456789,'h1-field':-.0031415926,'h1-pitch':37.25,'h1-neutral-density':9.87654321e17,'h1-radius':.23456789,'h1-length':1.23456789,'h1-particles':16,'h1-seed':314159};
 function fixture(t:any){
- const dom=new JSDOM(readFileSync(new URL('../archive/retired-web-assets/legacy-index.html',import.meta.url),'utf8'),{url:'https://example.org/?level=3'}),document=dom.window.document;
+ const dom=new JSDOM(readFileSync(new URL('../tests/fixtures/retired/legacy-index.html',import.meta.url),'utf8'),{url:'https://example.org/?level=3'}),document=dom.window.document;
  for(const [key,value]of Object.entries({document,location:dom.window.location,history:dom.window.history})){
   const previous=Object.getOwnPropertyDescriptor(globalThis,key);Object.defineProperty(globalThis,key,{value,configurable:true});
   t.after(()=>{if(previous)Object.defineProperty(globalThis,key,previous);else Reflect.deleteProperty(globalThis,key);});

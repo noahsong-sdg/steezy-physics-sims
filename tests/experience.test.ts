@@ -64,7 +64,7 @@ test('playground pins its source, cancels old work and clears stale asynchronous
 
 
 test('tutorial undo validates pending inputs and history before context changes while sharing still requires acceptance',async t=>{
- const dom=new JSDOM(readFileSync('archive/retired-web-assets/legacy-index.html','utf8'),{url:'https://example.org/?level=2'}),doc=dom.window.document;
+ const dom=new JSDOM(readFileSync('tests/fixtures/retired/legacy-index.html','utf8'),{url:'https://example.org/?level=2'}),doc=dom.window.document;
  const controls=doc.createElement('div');controls.innerHTML='<select id="marathon-apparatus"><option value="centrifuge">Centrifuge</option><option value="source">Source</option></select><input id="fuel-currentA" type="number" min="0" max="0.2" value="0.031"><input id="fuel-durationS" type="number" min="0" max="60" value="1"><input id="fuel-thermal-enabled" type="checkbox" checked>';doc.body.append(controls);
  for(const [key,value]of Object.entries({document:doc,location:dom.window.location,history:dom.window.history,navigator:dom.window.navigator})){
   const previous=Object.getOwnPropertyDescriptor(globalThis,key);Object.defineProperty(globalThis,key,{value,configurable:true,writable:true});

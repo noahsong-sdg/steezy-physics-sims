@@ -8,7 +8,7 @@ import {setupFusionLaboratory,type FusionBeamResult} from '../src/fusion-ui.js';
 import {setupMarathonModels} from '../src/marathon-ui.js';
 import {setupNeutronTransport} from '../src/neutron-transport-ui.js';
 
-function fixture(t:{after:(fn:()=>void)=>void},html=readFileSync('archive/retired-web-assets/legacy-index.html','utf8')){
+function fixture(t:{after:(fn:()=>void)=>void},html=readFileSync('tests/fixtures/retired/legacy-index.html','utf8')){
  const dom=new JSDOM(html),previous=Object.getOwnPropertyDescriptor(globalThis,'document');
  Object.defineProperty(globalThis,'document',{value:dom.window.document,configurable:true});
  t.after(()=>{dom.window.close();if(previous)Object.defineProperty(globalThis,'document',previous);else Reflect.deleteProperty(globalThis,'document');});

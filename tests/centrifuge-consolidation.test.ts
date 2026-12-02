@@ -17,7 +17,7 @@ test('help page keeps density linear in centrifugal radial force balance',()=>{
 });
 
 function fixture(t:any,search='',mobile=false){
- const {window}=new JSDOM(readFileSync('archive/retired-web-assets/legacy-index.html','utf8'),{url:'https://example.org/'+search}),doc=window.document;
+ const {window}=new JSDOM(readFileSync('tests/fixtures/retired/legacy-index.html','utf8'),{url:'https://example.org/'+search}),doc=window.document;
  for(const [key,value]of Object.entries({document:doc,location:window.location,history:window.history})){
   const previous=Object.getOwnPropertyDescriptor(globalThis,key);Object.defineProperty(globalThis,key,{value,configurable:true});
   t.after(()=>{if(previous)Object.defineProperty(globalThis,key,previous);else Reflect.deleteProperty(globalThis,key);});

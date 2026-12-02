@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import {parseRecordedArgonReference,loadRecordedArgonReference} from '../src/argon-reference.js';
 import {ARGON_REFERENCE_ASSET} from '../src/argon-reference-identity.js';
 
-const bytes=readFileSync(new URL('../archive/retired-web-assets/argon-reference/v98.json',import.meta.url));
+const bytes=readFileSync(new URL('../tests/fixtures/retired/argon-reference/v98.json',import.meta.url));
 const fixture=()=>JSON.parse(bytes.toString());
 
 test('published reference retains all recorded refinements, fixed argon conditions and false qualification',()=>{

@@ -23,11 +23,10 @@ test('maintained qualification workflows cover source changes after merge and on
 });
 
 
-test('retired campaign workflows remain historical records and are not executable automation',()=>{
+test('retired campaign workflows are not executable automation',()=>{
  const retired=['active-science','fenicsx-qualification','benchmark-identifiability','liner-refinement','liner-storage','nested-coupling','public-data-qualification','publish-evidence','radial-study','rust-engineering','thermal-postprocessing','thermal-precision'];
  for(const name of retired){
   assert.equal(existsSync(`.github/workflows/${name}.yml`),false,`${name}: retired workflow must not execute`);
-  assert.equal(existsSync(`archive/retired-workflows/${name}.yml`),true,`${name}: historical definition retained`);
  }
  const verify=readFileSync('.github/workflows/verify.yml','utf8');
  for(const retired of ['scientific/electron-applicability','test_argon_reference_export.py','test_dev_snapshot.py'])assert.ok(!verify.includes(retired),`${retired}: deleted suite must not execute`);

@@ -12,6 +12,5 @@ export function setupTutorialInsights(host: HTMLElement){
   const failures=document.createElement('details'),heading=document.createElement('summary');heading.textContent='Shared limits: charge, neutrals, fields and useful output';failures.append(heading);
   for(const entry of globalTakeaways){const p=document.createElement('p'),b=document.createElement('strong');b.textContent=entry.title+': ';p.append(b,document.createTextNode(entry.equation+' · '+entry.meaning));failures.append(p);}
   body.append(failures);const link=document.createElement('a');link.href=TUTORIAL_SOURCE;link.textContent='Tutorial: equations, mechanisms and limitations ↗';body.append(link);
-  const coverage=document.createElement('p'),coverageLink=document.createElement('a');coverageLink.href='/CORE-COVERAGE.md';coverageLink.textContent='Coverage: interactive, reference and unresolved physics ↗';coverage.append(coverageLink);body.append(coverage);
  }};
 }

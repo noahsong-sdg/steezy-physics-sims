@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {validateDistributionPacket,recordedDistribution,distributionCurves} from '../src/research-distribution.js';
-const load=()=>JSON.parse(readFileSync('archive/retired-web-assets/research-depth/recorded-distributions.json','utf8'));
-const moments=JSON.parse(readFileSync('archive/retired-web-assets/research-recordings.json','utf8'));
+const load=()=>JSON.parse(readFileSync('tests/fixtures/retired/research-depth/recorded-distributions.json','utf8'));
+const moments=JSON.parse(readFileSync('tests/fixtures/retired/research-recordings.json','utf8'));
 test('all actual saved marginals conserve archived number, mean and variance under declared quadrature',()=>{
  const packet=validateDistributionPacket(load());let checked=0;
  for(const c of packet.cases)for(const s of c.states){
@@ -25,7 +25,7 @@ test('all actual saved marginals conserve archived number, mean and variance und
 test('retained fixture has consistent provenance references and preserves recorded coarse/fine decisions',()=>{
  const packet=validateDistributionPacket(load());
  const momentsHash=packet.sourceSHA256['web-assets/research-recordings.json'];
- assert.equal(createHash('sha256').update(readFileSync('archive/retired-web-assets/research-recordings.json')).digest('hex'),momentsHash);
+ assert.equal(createHash('sha256').update(readFileSync('tests/fixtures/retired/research-recordings.json')).digest('hex'),momentsHash);
  for(const hash of Object.values(packet.sourceSHA256))assert.match(String(hash),/^[a-f0-9]{64}$/);
  for(const c of packet.cases)assert.ok(packet.sourceSHA256[c.auditSource]);
  for(const group of packet.refinements)assert.ok(packet.sourceSHA256[group.source]);

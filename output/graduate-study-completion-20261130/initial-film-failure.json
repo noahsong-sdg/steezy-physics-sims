@@ -1,9 +1,0 @@
-{
-  "status": "RECEIPT_WRITE_FAILED_AFTER_THREE_LEVELS",
-  "reason": "Relative result paths could not be made relative to the absolute repository root. Solver outputs are preserved; this attempt is not admitted as a complete campaign.",
-  "levels": {
-    "output/graduate-study-completion-20261130/film-capacity/copper-50000-32.json": "4ceb64cb3adb70f7547c371305ab62f1e9dc48b17b22e9346958235b147fc4b4",
-    "output/graduate-study-completion-20261130/film-capacity/copper-50000-64.json": "f09b0b4b894d09f25e0b07708bcbed6537287de3662f3997dedbcbaa0d8bedf2",
-    "output/graduate-study-completion-20261130/film-capacity/copper-50000-128.json": "a3de16b143cefa66cd0ff6645e852282fc8db5eb7f7e3cdb6bb62d0977ccfc8f"
-  }
-}

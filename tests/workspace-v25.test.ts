@@ -14,7 +14,7 @@ import {defaultWorkspaceLayout,workspaceLayoutKey} from '../src/workspace-layout
 import * as THREE from 'three';
 
 function fixture(t:any,mobile=false,storage?:any){
- const {window}=new JSDOM(readFileSync('archive/retired-web-assets/legacy-index.html','utf8'),{url:'https://example.com/?level=2'});const {document}=window;
+ const {window}=new JSDOM(readFileSync('tests/fixtures/retired/legacy-index.html','utf8'),{url:'https://example.com/?level=2'});const {document}=window;
  const globals={document,location:window.location,history:window.history,IntersectionObserver:class{observe(){}disconnect(){}}};
  for(const [key,value]of Object.entries(globals)){
   const previous=Object.getOwnPropertyDescriptor(globalThis,key);Object.defineProperty(globalThis,key,{value,configurable:true});

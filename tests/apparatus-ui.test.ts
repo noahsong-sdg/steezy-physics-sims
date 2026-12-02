@@ -48,7 +48,7 @@ test('beam 3D dropdown invokes the inspector and retired modes remain unavailabl
  ui.show('blanket');assert.equal(root.hidden,true);
 });
 test('level one bounds stay pinned while advanced isotope input and Li preset are reachable',()=>{
- const html=readFileSync('archive/retired-web-assets/legacy-index.html','utf8');
+ const html=readFileSync('tests/fixtures/retired/legacy-index.html','utf8');
  assert.match(html,/<input id="play-mass-b"[^>]*min="20"/);
  assert.match(html,/<input id="mass-a"[^>]*min="1"/);assert.match(html,/<input id="mass-b"[^>]*min="1"/);
  assert.match(html,/id="lithium-preset"/);

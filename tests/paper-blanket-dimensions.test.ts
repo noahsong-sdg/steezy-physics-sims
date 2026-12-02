@@ -8,7 +8,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 const manifest=JSON.parse(readFileSync('web-assets/renders/manifest.json','utf8'));
 const blanket=JSON.parse(readFileSync('tests/fixtures/retired-blanket-manifest.json','utf8'));
 test('Blender blanket has the published midplane build in actual SI vertex coordinates',async()=>{
- const bytes=readFileSync('archive/retired-web-assets/models/blanket.glb');
+ const bytes=readFileSync('tests/fixtures/retired/models/blanket.glb');
  assert.equal(createHash('sha256').update(bytes).digest('hex'),blanket.modelSHA256);
  assert.equal(createHash('sha256').update(readFileSync(blanket.geometryBuilder)).digest('hex'),blanket.geometryBuilderSHA256);
  const {scene}=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
@@ -47,7 +47,7 @@ test('Blender blanket has the published midplane build in actual SI vertex coord
 });
 
 test('dimension disclosures distinguish published models, inferred sizes and unknown hardware',()=>{
- const d=JSON.parse(readFileSync('archive/retired-web-assets/marathon-blanket-dimensions.json','utf8'));
+ const d=JSON.parse(readFileSync('tests/fixtures/retired/marathon-blanket-dimensions.json','utf8'));
  assert.deepEqual([d.majorRadiusM,d.minorRadiusM,d.elongation,d.triangularity],[4.2,1.2,1.6,.25]);
  assert.ok(Math.abs(d.inboardBreederM-(.750-(d.channelM-.005)))<1e-12);
  assert.ok(Math.abs(d.outboardBreederM-(1-(d.channelM-.005)))<1e-12);
@@ -61,7 +61,7 @@ test('dimension disclosures distinguish published models, inferred sizes and unk
 
 // These are display counts, not an assertion about Marathon's magnet design.
 test('reactor context has inspectable plasma, magnets, cryostat, supports and service interfaces',async()=>{
- const bytes=readFileSync('archive/retired-web-assets/models/blanket.glb');
+ const bytes=readFileSync('tests/fixtures/retired/models/blanket.glb');
  const {scene}=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
  const counts=new Map<string,number>(),ids=new Set<string>();
  scene.traverse(node=>{

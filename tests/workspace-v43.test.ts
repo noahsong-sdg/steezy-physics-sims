@@ -13,7 +13,7 @@ import {fusionComponents} from '../src/component-catalog.ts';
 import {workspaceLayoutKey} from '../src/workspace-layout.js';
 
 function fixture(t:any,mobile=false,stored:string|null=null){
- const dom=new JSDOM(readFileSync('archive/retired-web-assets/legacy-index.html','utf8'),{url:'https://example.org/?level=3'}),{window}=dom,doc=window.document;
+ const dom=new JSDOM(readFileSync('tests/fixtures/retired/legacy-index.html','utf8'),{url:'https://example.org/?level=3'}),{window}=dom,doc=window.document;
  const globals={document:doc,location:window.location,history:window.history,IntersectionObserver:class{constructor(private callback:any){}observe(){this.callback([{isIntersecting:true}]);}disconnect(){}}};
  for(const [key,value]of Object.entries(globals)){
   const previous=Object.getOwnPropertyDescriptor(globalThis,key);Object.defineProperty(globalThis,key,{value,configurable:true});

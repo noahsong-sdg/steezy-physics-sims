@@ -2,12 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync,readFileSync,readdirSync} from 'node:fs';
 
-test('public asset inventory excludes archived process records and retired render payloads',()=>{
+test('public asset inventory excludes process records and retired render payloads',()=>{
  const paths=readdirSync('web-assets',{recursive:true,encoding:'utf8'});
  assert.equal(paths.some(path=>/^(?:AUDIT|STAGE|STAGES-|NEXT-STAGES).*\.md$/.test(path)),false);
  for(const path of ['convergence','research-recordings.json','RUSTBCA-REFERENCE-V23.json','models/blanket.glb','separator.glb','separator-cutaway.png','reference-atlas','argon-reference','research-depth','systems.html']){
   assert.equal(existsSync(`web-assets/${path}`),false,path);
-  assert.ok(existsSync(`archive/retired-web-assets/${path}`),path);
  }
  const manifest=JSON.parse(readFileSync('web-assets/renders/manifest.json','utf8'));
  assert.deepEqual(Object.keys(manifest.assets).sort(),['beam-target','centrifuge']);

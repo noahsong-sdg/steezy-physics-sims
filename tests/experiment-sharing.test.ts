@@ -21,7 +21,7 @@ async function accepted(f:any,previous:any){
  assert.fail('No newly accepted centrifuge run.');
 }
 function fixture(t:any){
- const dom=new JSDOM(readFileSync(new URL('../archive/retired-web-assets/legacy-index.html',import.meta.url),'utf8'),{url:'https://example.org/?level=2'}),doc=dom.window.document;
+ const dom=new JSDOM(readFileSync(new URL('../tests/fixtures/retired/legacy-index.html',import.meta.url),'utf8'),{url:'https://example.org/?level=2'}),doc=dom.window.document;
  Object.defineProperty(dom.window,'matchMedia',{value:()=>({matches:true,addEventListener(){},removeEventListener(){}})});
  let copied='',animation:any;
  const globals={document:doc,location:dom.window.location,history:dom.window.history,navigator:{clipboard:{async writeText(value:string){copied=value;}}}};

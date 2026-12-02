@@ -72,8 +72,8 @@ test('published convergence table displays the frozen failed case and preserves 
  dom(t);for(const id of ['convergence-status','convergence-identity','convergence-rows','convergence-checks']){
   const e=new Element();e.id=id;
  }
- const evidence=JSON.parse(readFileSync('archive/retired-web-assets/convergence/display.json','utf8'));
- const compact=JSON.parse(readFileSync('archive/retired-web-assets/convergence/convergence-default-200us-v1.summary.json','utf8'));
+ const evidence=JSON.parse(readFileSync('tests/fixtures/retired/convergence/display.json','utf8'));
+ const compact=JSON.parse(readFileSync('tests/fixtures/retired/convergence/convergence-default-200us-v1.summary.json','utf8'));
  assert.equal(evidence.sourceHash,compact.sourceHash);assert.equal(evidence.status,compact.summary.status);
  renderConvergenceEvidence(evidence);
  assert.match(registry.get('convergence-status')!.textContent,/gate FAIL/);

@@ -7,7 +7,7 @@ import {simulateCoupledTarget} from '../src/coupled-target.ts';
 
 const settle=()=>new Promise(resolve=>setTimeout(resolve,400));
 function fixture(t:any,requestTarget=async(request:any)=>simulateCoupledTarget(request.beam,request.config)){
- const {window}=new JSDOM(readFileSync('archive/retired-web-assets/legacy-index.html','utf8'),{url:'https://example.com/?level=2'});
+ const {window}=new JSDOM(readFileSync('tests/fixtures/retired/legacy-index.html','utf8'),{url:'https://example.com/?level=2'});
  const previous=Object.getOwnPropertyDescriptor(globalThis,'document');
  Object.defineProperty(globalThis,'document',{value:window.document,configurable:true});
  const states:any[]=[],sources:any[]=[];const models=setupMarathonModels({onState:state=>states.push(state),onSource:source=>sources.push(source),

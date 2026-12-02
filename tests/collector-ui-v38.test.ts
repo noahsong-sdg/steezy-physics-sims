@@ -22,7 +22,7 @@ test('collector is hidden for null or non-positioned models and retains live pas
  ui.update(null);assert.equal(ui.element.hidden,true);ui.update(result());assert.equal(ui.element.hidden,false);assert.match(output.textContent,/1\/3 accepted/);
 });
 test('historical 01 and Models scenarios preserve independent masks across restoration and Reset',t=>{
- const {document,dom}=fixture(t,readFileSync(new URL('../archive/retired-web-assets/legacy-index.html',import.meta.url),'utf8'));
+ const {document,dom}=fixture(t,readFileSync(new URL('../tests/fixtures/retired/legacy-index.html',import.meta.url),'utf8'));
  for(const key of ['location','history']){
   const previous=Object.getOwnPropertyDescriptor(globalThis,key);Object.defineProperty(globalThis,key,{value:dom.window[key],configurable:true});
   t.after(()=>{if(previous)Object.defineProperty(globalThis,key,previous);else Reflect.deleteProperty(globalThis,key);});

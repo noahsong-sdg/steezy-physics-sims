@@ -7,7 +7,7 @@ import {setupExperience} from '../src/experience-ui.js';
 import {readScenario,scenarioLink} from '../src/scenario-state.js';
 
 test('actual public finite-film case survives02 link restore and Reset; stale native-case names leave it intact',t=>{
- const dom=new JSDOM(readFileSync(new URL('../archive/retired-web-assets/legacy-index.html',import.meta.url),'utf8'),{url:'https://example.org/?level=2'}),document=dom.window.document;
+ const dom=new JSDOM(readFileSync(new URL('../tests/fixtures/retired/legacy-index.html',import.meta.url),'utf8'),{url:'https://example.org/?level=2'}),document=dom.window.document;
  for(const [key,value]of Object.entries({document,location:dom.window.location,history:dom.window.history})){
   const previous=Object.getOwnPropertyDescriptor(globalThis,key);Object.defineProperty(globalThis,key,{value,configurable:true});
   t.after(()=>{if(previous)Object.defineProperty(globalThis,key,previous);else Reflect.deleteProperty(globalThis,key);});

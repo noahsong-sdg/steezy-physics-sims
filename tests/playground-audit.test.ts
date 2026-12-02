@@ -88,7 +88,7 @@ test('actual legacy first-use fit contains the hardware at narrow aspect and res
 test('offered 8ns resolves the supported high charge/mass orbit point without weakening budgets',()=>{
  const c={...DEFAULT_CONFIG,particlesPerSpecies:1,magneticT:.25,species:[{massU:20,chargeState:3},{massU:84,chargeState:1}]};
  assert.throws(()=>simulate({...c,dt:1e-8}),/Timestep must resolve/);
- assert.match(readFileSync('archive/retired-web-assets/legacy-index.html','utf8'),/<option value="8e-9">/);
+ assert.match(readFileSync('tests/fixtures/retired/legacy-index.html','utf8'),/<option value="8e-9">/);
  assert.doesNotThrow(()=>simulate({...c,dt:8e-9}));
 });
 test('grossly invalid curved-drift settings are labeled as extrapolation',()=>{
@@ -97,7 +97,7 @@ test('grossly invalid curved-drift settings are labeled as extrapolation',()=>{
  assert.match(modelValidity('curved',DEFAULT_GEOMETRY,geometry('curved',DEFAULT_GEOMETRY)),/Requires rho/);
 });
 test('recorded case and time controls display exact saved tensors and prevent failed-packet replay',async t=>{
- const {$}=dom(t),data=JSON.parse(readFileSync('archive/retired-web-assets/research-recordings.json','utf8'));
+ const {$}=dom(t),data=JSON.parse(readFileSync('tests/fixtures/retired/research-recordings.json','utf8'));
  const viewer=await setupResearchViewer(async()=>({ok:true,json:async()=>data}));assert.ok(viewer);
  $('replay-case').value=data.cases[2].id;$('replay-case').events.change();
  $('replay-time').value='20';$('replay-time').events.input();

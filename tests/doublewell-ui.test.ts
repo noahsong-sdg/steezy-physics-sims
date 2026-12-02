@@ -27,7 +27,7 @@ const registry=new Map<string,Element>();
 const ions=[{massU:40,chargeState:1},{massU:84,chargeState:1}];
 function harness(t:TestContext){
  const previous=(globalThis as unknown as {document?:unknown}).document;registry.clear();
- const html=readFileSync('archive/retired-web-assets/legacy-index.html','utf8');
+ const html=readFileSync('tests/fixtures/retired/legacy-index.html','utf8');
  for(const id of ['doublewell-controls','doublewell-initial-note','frequency-readout','reduced-controls','system','method-directory','method-guide','diffusion-closure']){
   assert.ok(html.includes(`id="${id}"`),`Missing real UI host ${id}`);const element=new Element();element.id=id;
  }

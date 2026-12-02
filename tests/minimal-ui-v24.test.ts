@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 
-const html=readFileSync('archive/retired-web-assets/legacy-index.html','utf8');
+const html=readFileSync('tests/fixtures/retired/legacy-index.html','utf8');
 
 test('the machine selector replaces the global playground menus',()=>{
  const nav=html.match(/<nav class="level-navigation"[^>]*>([\s\S]*?)<\/nav>/)!;
