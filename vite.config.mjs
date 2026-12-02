@@ -19,7 +19,7 @@ export default {
   ]},
   build:{outDir:'release',emptyOutDir:true,target:'es2022',
     rolldownOptions:{
-      input:{course:resolve('marathon-course.html'),main:resolve('index.html'),antares:resolve('antares.html'),laurelin:resolve('laurelin.html')},
+      input:{course:resolve('marathon-course.html'),main:resolve('index.html'),antares:resolve('antares.html'),laurelin:resolve('laurelin.html'),smes:resolve('smes.html')},
       output:{
         codeSplitting:{
           includeDependenciesRecursively:false,

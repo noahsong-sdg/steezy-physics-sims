@@ -10,7 +10,7 @@ import subprocess
 DIRECTORIES = ('src/', 'scripts/', 'tests/', 'e2e/', 'schemas/', 'web-assets/',
                'assets/', 'blender/', 'ci/', '.github/', 'docs/', 'security/')
 ROOT_FILES = ('package.json', 'package-lock.json', 'vite.config.mjs', 'eslint.config.mjs',
-              'playwright.config.ts', 'wrangler.jsonc', 'index.html', 'laurelin.html',
+              'playwright.config.ts', 'wrangler.jsonc', 'index.html', 'laurelin.html', 'smes.html',
               '.node-version', '.gitignore', 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'README.md',
               'LAURELIN-MODEL.md')
 SCIENCE = (
