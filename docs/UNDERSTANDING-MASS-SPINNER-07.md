@@ -1382,3 +1382,59 @@ The deposited beta energy replaces the earlier beta deposition estimate in a con
 Adding both estimates counts the same source twice.
 
 </details>
+
+<a id="joint-target-uncertainty"></a>
+## Test uncertain inputs together
+
+An uncertainty study must test combinations that could change the engineering decision.
+Separate film-capacity and coolant studies can miss their combined effect.
+Use the same delivered beam, source history, and energy account for both backings.
+Keep each assumed range distinct from measured uncertainty.
+
+The [joint target study](reviews/graduate-target-matched-corner-20261201/README.md) combines these earlier sensitivity inputs:
+
+| Input | Declared hypothesis |
+| --- | ---: |
+| Film heat capacity | 50000 J/(m³ K) |
+| Film/backing contact resistance | 0.0001 m² K/W |
+| Coolant mass flow | 0.075 kg/s |
+| Backing conductivity | 0.8 times the retained value |
+
+These values describe one tested combination. They do not define a probability distribution or physical operating envelope.
+The heat-capacity hypothesis uses a LiH comparison, not a measured LiT property.
+The [NIST JANAF table](https://janaf.nist.gov/tables/H-014.html) identifies crystalline LiH and gives molar heat capacity.
+It does not establish our film density, isotope composition, conductivity, or contact.
+
+The primary charged source and retained prompt envelope enter the same thermal calculation.
+The interface source uses the changed contact and half-cell thermal resistances.
+This preserves total source power while changing its partition between adjacent cells.
+The source envelope overcounts physical secondary power.
+Its calculated temperature is a localization sensitivity, not an exact physical prediction or a confidence limit.
+The audit checks that deposited energy equals stored-energy change plus coolant outlet heat.
+Pump electrical energy stays separate from target deposition.
+
+All six joint levels finish. Both final full-history comparisons pass the unchanged 0.05 K criterion.
+The peak temperatures are about 429.35 K for copper and 523.38 K for stainless steel 316.
+Their final history changes are 0.02962 K and 0.04728 K, respectively.
+The first history changes exceed 0.05 K and remain retained.
+A peak-value change alone cannot replace this complete history comparison.
+
+The combined assumptions change peaks by tens of kelvin relative to the earlier matched baseline.
+The baseline prompt addition remains near 0.001 K.
+For this temperature decision, applicable film and boundary inputs have higher priority than another tiny-increment refinement.
+This does not settle dose, long exposure, activation completeness, or material life.
+
+Predict first: can a backing pass separate film and coolant tests but fail when both assumptions change together?
+Then identify the evidence needed before using the combined temperature to claim a physical operating limit.
+
+<details>
+<summary>Check the joint-target investigation</summary>
+
+Yes. Separate sensitivity passes do not test their intersection.
+Refine the combined calculation and check its complete temperature history before interpreting it.
+Then establish applicable film properties, source deposition, thermal contact, coolant geometry, and support conditions.
+Temperature alone does not establish stress, fatigue life, boiling margin, tritium retention, or activation completeness.
+A numerical pass cannot replace those physical inputs or an independent experiment.
+Keep both backing results and every failed or excluded case visible.
+
+</details>

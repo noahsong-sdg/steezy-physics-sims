@@ -46,3 +46,35 @@ test('current activation lesson separates flux, reaction precision, and deposite
  await expect(page.getByText('The deposited mean energy is not automatically the emitted decay energy.',{exact:false})).toBeVisible();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
 });
+
+
+test('startup account distinguishes inventory recovery and independent power ports',async({page})=>{
+ await page.goto('/tutorial-04.html#separator-control-volume');
+ await expect(page.getByRole('heading',{name:'Close the startup energy account',exact:true})).toBeVisible();
+ const answer=page.locator('details').filter({has:page.getByText('Check the startup-account investigation',{exact:true})});
+ await expect(answer).not.toHaveAttribute('open');await answer.locator('summary').click();
+ await expect(answer).toContainText('Neither calculation identifies which atoms came from the feed.');
+ await expect(page.getByText('Independent electron heating is not an inferred electrode voltage.',{exact:true})).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+});
+
+
+test('joint target uncertainty lesson keeps source and operating limits explicit',async({page})=>{
+ await page.goto('/tutorial-07.html#joint-target-uncertainty');
+ await expect(page.getByRole('heading',{name:'Test uncertain inputs together',exact:true})).toBeVisible();
+ const answer=page.locator('details').filter({has:page.getByText('Check the joint-target investigation',{exact:true})});
+ await expect(answer).not.toHaveAttribute('open');await answer.locator('summary').click();
+ await expect(answer).toContainText('Separate sensitivity passes do not test their intersection.');
+ await expect(page.getByText('The source envelope overcounts physical secondary power.',{exact:true})).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+});
+
+
+test('separator necessary-regime answer rejects double counting without admitting a discharge',async({page})=>{
+ await page.goto('/tutorial-04.html#separator-control-volume');
+ await expect(page.getByRole('heading',{name:'Test whether the necessary charge ranges overlap',exact:true})).toBeVisible();
+ const answer=page.locator('details').filter({has:page.getByText('Check the necessary-regime answer',{exact:true})});
+ await expect(answer).not.toHaveAttribute('open');await answer.locator('summary').click();
+ await expect(answer).toContainText('An overlap of necessary ranges would still not prove physical sufficiency.');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+});
