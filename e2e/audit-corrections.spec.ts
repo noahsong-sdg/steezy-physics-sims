@@ -27,7 +27,10 @@ test('compact playback retains primary controls, usable scene space and focus ac
  await expect(page.locator('#fuel-currentA')).toHaveValue(current);await expect(page.locator('#fuel-motion-time')).toHaveValue(time);
  await page.locator('#fuel-motion-restart').focus();
  await page.setViewportSize({width:1000,height:844});await expect(panel).not.toHaveClass(/fuel-motion-compact/);await expect(details).toHaveAttribute('open','');
- await page.setViewportSize({width:390,height:844});await expect(details).not.toHaveAttribute('open');await expect(summary).toBeFocused();
+ await page.setViewportSize({width:390,height:844});
+ // Wait for the responsive transition before checking its disclosure and focus effects.
+ await expect(panel).toHaveClass(/fuel-motion-compact/);
+ await expect(details).not.toHaveAttribute('open');await expect(summary).toBeFocused();
  await page.setViewportSize({width:1000,height:844});await expect(panel).not.toHaveClass(/fuel-motion-compact/);await expect(page.locator('#fuel-motion-restart')).toBeFocused();
  await page.setViewportSize({width:520,height:390});await expect(panel).toHaveClass(/fuel-motion-compact/);
  await expect.poll(async()=>{const a=(await panel.boundingBox())!,b=(await page.locator('#fuel-render').boundingBox())!;return a.y-b.y;}).toBeGreaterThanOrEqual(7);

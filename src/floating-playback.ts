@@ -9,6 +9,7 @@ export function floatingPlayback(panel:HTMLElement,{details=[]}:{details?:readon
   disclosure.className='fuel-motion-details';summary.textContent='Details';summary.setAttribute('aria-label','Playback details');body.className='fuel-motion-details-body';
   panel.insertBefore(disclosure,details[0]);body.append(...details);disclosure.append(summary,body);
  }
+ const compactViewport=win.matchMedia?.('(max-width:600px)');
  let compact:boolean|undefined;
  const key='mass-spinner-playback-v1';
  type Position={x:number;y:number};
@@ -25,7 +26,7 @@ export function floatingPlayback(panel:HTMLElement,{details=[]}:{details?:readon
  }
  function reservePlayback(){
   let inset=0;
-  const mobile=parent.getBoundingClientRect().width<=520||(win.matchMedia?.('(max-width:600px)').matches??win.innerWidth<=600);
+  const mobile=parent.getBoundingClientRect().width<=520||(compactViewport?.matches??win.innerWidth<=600);
   if(mobile&&!position&&!panel.hidden&&!parent.classList.contains('fuel-comparing')){
    const p=parent.getBoundingClientRect(),b=panel.getBoundingClientRect();
    // Reserve the entire bottom footprint, including the dock below the panel.
@@ -34,7 +35,7 @@ export function floatingPlayback(panel:HTMLElement,{details=[]}:{details?:readon
   const value=`${inset}px`;if(parent.style.getPropertyValue('--fuel-playback-inset')!==value)parent.style.setProperty('--fuel-playback-inset',value);
  }
  function apply(){
-  const p=parent.getBoundingClientRect(),narrow=p.width<=520||(win.matchMedia?.('(max-width:600px)').matches??win.innerWidth<=600);
+  const p=parent.getBoundingClientRect(),narrow=p.width<=520||(compactViewport?.matches??win.innerWidth<=600);
   if(disclosure&&narrow!==compact){
    const summary=disclosure.querySelector('summary')!;
    if(narrow){panel.classList.add('fuel-motion-compact');if(disclosure.contains(doc.activeElement))summary.focus({preventScroll:true});disclosure.open=false;}
@@ -69,8 +70,9 @@ export function floatingPlayback(panel:HTMLElement,{details=[]}:{details?:readon
  grip.addEventListener('pointerdown',down);grip.addEventListener('pointermove',moving);
  for(const type of ['pointerup','pointercancel','lostpointercapture'] as const)grip.addEventListener(type,end);
  grip.addEventListener('keydown',keyboard);grip.addEventListener('dblclick',reset);win.addEventListener('resize',apply);
+ compactViewport?.addEventListener('change',apply);
  disclosure?.addEventListener('toggle',apply);
  const observer=win.ResizeObserver?new win.ResizeObserver(apply):null;observer?.observe(parent);observer?.observe(panel);apply();
  const visibility=new win.MutationObserver(apply);visibility.observe(panel,{attributes:true,attributeFilter:['hidden']});visibility.observe(parent,{attributes:true,attributeFilter:['class']});
- return {refresh:apply,reset,dispose(){observer?.disconnect();visibility.disconnect();win.removeEventListener('resize',apply);disclosure?.removeEventListener('toggle',apply);parent.style.removeProperty('--fuel-playback-inset');panel.classList.remove('fuel-motion-compact');grip.remove();if(disclosure){disclosure.replaceWith(...details);}}};
+ return {refresh:apply,reset,dispose(){observer?.disconnect();visibility.disconnect();win.removeEventListener('resize',apply);compactViewport?.removeEventListener('change',apply);disclosure?.removeEventListener('toggle',apply);parent.style.removeProperty('--fuel-playback-inset');panel.classList.remove('fuel-motion-compact');grip.remove();if(disclosure){disclosure.replaceWith(...details);}}};
 }
