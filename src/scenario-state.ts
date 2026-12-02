@@ -86,7 +86,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return !!value && typeof value === 'object' && !Array.isArray(value);
 }
 function isLevel(value: unknown): value is ExperienceLevel {
-  return value === '1' || value === '2' || value === '3' || value === '4';
+  return value === '1' || value === '2';
 }
 function isSelect(node: Element): node is HTMLSelectElement {
   return node.tagName === 'SELECT';
@@ -105,28 +105,8 @@ function isCurrentEvent(value: unknown): value is FuelCurrentEvent {
 
 /** Shareable inputs and drive history, never raw solver results or executable settings. */
 const ids = (text: string) => text.split(/\s+/).filter(Boolean);
-const separator = ids(
-  `system live-update field voltage energy parallel source-radius distribution axial-temperature particles resolution mass-a mass-b charge-a charge-b neutral-density neutral-cross-section neutral-mass rf-amplitude rf-frequency rf-handedness rotation ion-temperature electron-temperature axis-fraction radial-cut radial-resolution random-seed centrifuge-closure magnetic-boundary composition-boundary gaussian-field gaussian-width gaussian-density diffusion-closure study-batches scan-parameter scan-min scan-max scan-points`,
-);
 const prefixed = (prefix: string, text: string) => ids(text).map((key) => prefix + key);
 const collector = ids('collector-inner-fraction collector-outer-fraction collector-surface');
-const model = [
-  ...separator,
-  ...collector,
-  ...prefixed('h1-', `energy field pitch neutral-density radius length particles seed`),
-  ...prefixed(
-    'parameter-',
-    `magneticT voltage quadraticShape canonicalMomentum plotInnerFraction temperatureEV beamEV radius length curvatureRadius mirrorRatio endRadiusRatio pitchDeg rotationRadS collisionHz electricVM duration densityM3 electronTemperatureEV thresholdAEV thresholdBEV ionizationCrossSectionA ionizationCrossSectionB backgroundMassU coulombLog energySpreadFraction pulseWidthS`,
-  ),
-  ...prefixed(
-    'dw-',
-    `radius length magneticT voltage quadraticShape ionTemperatureEV rotationRadS beamEV sourceRadiusFraction pulseLengthFraction densityM3 electronTemperatureEV coulombLog boundary initialState rotationMode collisions collisionScattering collisionMethod collisionSourceAligned collisionTarget particlesPerSpecies cellsAcross collisionAxialCells dt duration seed`,
-  ),
-  ...prefixed(
-    'failure-',
-    `neutralDensityM3 cxCrossSectionM2 pathLengthM residenceS electronDensityM3 recombinationM3S diffusionM2S ionDensityM3 impurityFraction coolingCoefficientWM3 electronTemperatureEV heatTransmission wallFluxM2S`,
-  ),
-];
 const marathon = [
   'marathon-apparatus',
   ...prefixed(
@@ -156,8 +136,6 @@ const marathon = [
 const levels: Record<ExperienceLevel, string[]> = {
   '1': [...ids('field voltage energy mass-b'), ...collector],
   '2': marathon,
-  '3': model,
-  '4': ids('replay-case replay-time'),
 };
 const selectedTimes = new Set(['coupled-time', 'replay-time']);
 const maxLength = 24000;

@@ -15,23 +15,6 @@ const fixture = () =>
   new JSDOM(
     `<select id="system"><option value="centrifuge">C</option><option value="doublewell-dynamics">D</option></select><input id="field" type="range" min=".04" max=".25" step=".01" value=".1"><input id="mass-b" type="number" min="20" max="200" value="84"><select id="dw-collisionMethod"><option value="fixed">F</option><option value="axisymmetric">A</option></select><input id="dw-seed" type="number" min="0" max="4294967295" value="42"><input id="fusion-beam-enabled" type="checkbox" checked><input id="fusion-beamEnergyKeV" type="range" min="20" max="500" step="5" value="100"><input id="coupled-time" type="range" min="0" max="0" disabled><select id="replay-case" disabled><option>Loading</option></select><input id="replay-time" type="range" min="0" max="20" disabled>`,
   );
-test('v2 share preserves exact control coordinates, disabled hidden choices and model numerics', () => {
-  const dom = fixture(),
-    d = dom.window.document;
-  (d.getElementById('field') as HTMLInputElement).value = '.123456';
-  (d.getElementById('dw-collisionMethod') as HTMLSelectElement).value = 'axisymmetric';
-  (d.getElementById('dw-seed') as HTMLInputElement).value = '314159';
-  const s = captureScenario(d, '3'),
-    url = scenarioLink('https://example.org/?private=old#discard', s),
-    decoded = readScenario(new URL(url).search);
-  assert.deepEqual(decoded, { scenario: s, invalid: false });
-  assert.equal(s.controls.field, 0.123456);
-  assert.equal(new URL(url).hash, '');
-  assert.equal(new URL(url).searchParams.has('private'), false);
-  (d.getElementById('dw-seed') as HTMLInputElement).value = '1';
-  restoreScenario(d, s);
-  assert.equal((d.getElementById('dw-seed') as HTMLInputElement).value, '314159');
-});
 test('fresh linked linear and log controls retain off-grid coordinates and continuous step', () => {
   const dom = fixture(),
     d = dom.window.document,
@@ -151,18 +134,15 @@ test('restore validates every current domain before mutation and uses coherent n
     notifications++;
     assert.equal((d.getElementById('mass-b') as HTMLInputElement).value, '100');
   });
-  restoreScenario(d, { version: 2, level: '3', controls: { field: 0.13579, 'mass-b': 100 } });
+  restoreScenario(d, { version: 2, level: '1', controls: { field: 0.13579, 'mass-b': 100 } });
   assert.equal(notifications, 1);
   assert.equal(Number(field.value), 0.13579);
   assert.throws(() =>
-    restoreScenario(d, { version: 2, level: '3', controls: { field: 0.2, 'mass-b': -1 } }),
+    restoreScenario(d, { version: 2, level: '1', controls: { field: 0.2, 'mass-b': -1 } }),
   );
   assert.equal(Number(field.value), 0.13579);
   assert.throws(() =>
     restoreScenario(d, { version: 2, level: '2', controls: { 'fusion-beam-enabled': 'false' } }),
-  );
-  assert.throws(() =>
-    restoreScenario(d, { version: 2, level: '3', controls: { 'dw-collisionMethod': 'obsolete' } }),
   );
 });
 test('saved target time applies only to new accepted result; cancellation removes pending selection', () => {
@@ -228,43 +208,10 @@ test('linked material mode and density notify before source/target listeners', (
     'fusion-beamEnergyKeV',
   ]);
 });
-test('research hydrates case before validating saved time against that recording', async () => {
-  const { window } = fixture(),
-    d = window.document,
-    choice = d.getElementById('replay-case') as HTMLSelectElement,
-    time = d.getElementById('replay-time') as HTMLInputElement;
-  choice.addEventListener('change', () => {
-    time.max = choice.value === 'short' ? '2' : '8';
-    time.value = '0';
-  });
-  const errors: string[] = [];
-  restoreScenario(
-    d,
-    { version: 2, level: '4', controls: { 'replay-case': 'long', 'replay-time': 6 } },
-    { onDeferredError: (e: string) => errors.push(e) },
-  );
-  choice.innerHTML = '<option value="short">short</option><option value="long">long</option>';
-  choice.disabled = false;
-  time.disabled = false;
-  await new Promise((resolve) => window.queueMicrotask(resolve));
-  assert.equal(choice.value, 'long');
-  assert.equal(time.value, '6');
-  assert.deepEqual(errors, []);
-  choice.value = 'short';
-  choice.dispatchEvent(new window.Event('change'));
-  assert.equal(time.max, '2');
-  restoreScenario(d, {
-    version: 2,
-    level: '4',
-    controls: { 'replay-time': 7, 'replay-case': 'long' },
-  });
-  assert.equal(choice.value, 'long');
-  assert.equal(time.value, '7', 'loaded case change must not reset the shared time');
-});
 test('baselines retain immutable seed/configuration/result and reject incompatible axes or observables', () => {
   const store = createBaselineStore(),
     value = {
-      scenario: { version: 2, level: '3', controls: { 'dw-seed': 42 } },
+      scenario: { version: 2, level: '1', controls: { 'mass-b': 42 } },
       identity: {
         model: 'doublewell-dynamics',
         observable: 'outlet-count',
@@ -278,9 +225,9 @@ test('baselines retain immutable seed/configuration/result and reject incompatib
     };
   const pin = store.pin(value);
   value.curves[0].y[1] = 1;
-  value.scenario.controls['dw-seed'] = 77;
+  value.scenario.controls['mass-b'] = 77;
   assert.equal(pin.curves[0].y[1], 0.2);
-  assert.equal(store.scenario().controls['dw-seed'], 42);
+  assert.equal(store.scenario().controls['mass-b'], 42);
   assert.equal(Object.isFrozen(pin.curves[0].y), true);
   assert.equal(store.compare(value).compatible, true);
   assert.equal(
@@ -297,64 +244,6 @@ test('baselines retain immutable seed/configuration/result and reject incompatib
   store.clear();
   assert.equal(store.read(), null);
   assert.throws(() => store.pin({ ...value, curves: [{ ...value.curves[0], x: Array(2) }] }));
-});
-test('Models retains selected mechanism and source across 01; explicit reset restores initial model', () => {
-  const dom = new JSDOM(readFileSync(new URL('../index.html', import.meta.url), 'utf8'), {
-      url: 'https://example.org/?level=3',
-    }),
-    d = dom.window.document;
-  const saved = {
-    document: globalThis.document,
-    location: globalThis.location,
-    history: globalThis.history,
-  };
-  Object.assign(globalThis, {
-    document: d,
-    location: dom.window.location,
-    history: dom.window.history,
-  });
-  try {
-    const system = d.getElementById('system') as HTMLSelectElement;
-    const choose = (value: string) => {
-      const machine = d.querySelector<HTMLSelectElement>('.machine-selector')!;
-      machine.value = value;
-      machine.dispatchEvent(new dom.window.Event('change'));
-    };
-    const ui = setupExperience({
-      selectMode() {},
-      invalidate() {},
-      showView() {},
-      showResearch() {},
-    });
-    system.value = 'icr';
-    (d.getElementById('mass-a') as HTMLInputElement).value = '190';
-    (d.getElementById('random-seed') as HTMLInputElement).value = '987';
-    choose('1');
-    assert.equal((d.getElementById('mass-a') as HTMLInputElement).value, '40');
-    choose('3');
-    assert.equal(system.value, 'icr');
-    assert.equal((d.getElementById('mass-a') as HTMLInputElement).value, '190');
-    assert.equal((d.getElementById('random-seed') as HTMLInputElement).value, '987');
-    assert.equal(
-      ui.restore({ version: 2, level: '3', controls: { system: 'centrifuge', field: 9 } }),
-      false,
-    );
-    assert.equal(system.value, 'icr');
-    assert.equal((d.getElementById('mass-a') as HTMLInputElement).value, '190');
-    (d.getElementById('mass-a') as HTMLInputElement).value = '';
-    choose('1');
-    choose('3');
-    assert.equal((d.getElementById('mass-a') as HTMLInputElement).value, '');
-    assert.throws(() => ui.capture());
-    (d.getElementById('mass-a') as HTMLInputElement).value = '190';
-    assert.equal((d.getElementById('share-playground') as HTMLButtonElement).hidden, false);
-    ui.reset();
-    assert.equal(system.value, 'centrifuge');
-    assert.equal((d.getElementById('mass-a') as HTMLInputElement).value, '40');
-  } finally {
-    Object.assign(globalThis, saved);
-    dom.window.close();
-  }
 });
 
 test('incoming fuel current notifies before reference controls without changing reference-only imports', () => {

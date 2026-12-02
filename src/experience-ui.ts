@@ -14,7 +14,6 @@ export type SetupExperienceOptions = {
   selectMode: () => void;
   invalidate: () => void;
   showView: (view: string) => void;
-  showResearch?: () => void;
   onLevelChange?: (level: ExperienceLevel) => void;
   fuelCentrifuge?: {
     captureRun: (options?: { validate?: boolean }) => FuelRunState;
@@ -25,7 +24,6 @@ export type SetupExperienceOptions = {
 type ExperienceElements = {
   'marathon-apparatus': HTMLSelectElement;
   system: HTMLSelectElement;
-  'replay-case': HTMLSelectElement;
   field: HTMLInputElement;
   voltage: HTMLInputElement;
   energy: HTMLInputElement;
@@ -43,7 +41,7 @@ const $ = <K extends keyof ExperienceElements>(id: K) =>
   document.getElementById(id) as ExperienceElements[K];
 const valueControl = (id: string) =>
   document.getElementById(id) as HTMLInputElement | HTMLSelectElement;
-const copy = { '1': 'Mass Spinner', '2': 'Marathon', '3': 'Models', '4': 'Research' };
+const copy = { '1': 'Mass Spinner', '2': 'Marathon' };
 const fixedPlay = {
   parallel: '20',
   'source-radius': '4',
@@ -64,7 +62,6 @@ export function setupExperience({
   selectMode,
   invalidate,
   showView,
-  showResearch,
   onLevelChange,
   fuelCentrifuge,
 }: SetupExperienceOptions) {
@@ -79,12 +76,7 @@ export function setupExperience({
     shareRevision = 0,
     hydrating = false,
     cancelDeferred = () => {};
-  const defaults = {
-    '2': captureScenario(document, '2'),
-    '3': captureScenario(document, '3'),
-    '4': captureScenario(document, '4'),
-  };
-  let savedModels: ScenarioDraft = defaults['3'];
+  const defaults = { '2': captureScenario(document, '2') };
   const mask = () =>
     Object.fromEntries(
       Object.entries(captureScenario(document, '1', { validate: false }).controls).filter(([id]) =>
@@ -144,11 +136,10 @@ export function setupExperience({
       savedPlay = read();
       savedMask = mask();
     }
-    if (level === '3' && !reset) savedModels = captureScenario(document, '3', { validate: false });
     cancelDeferred();
     level = next;
     invalidate();
-    $('live-update').checked = level !== '4' && level !== '2';
+    $('live-update').checked = level === '1';
     if (level === '1') {
       for (const [id, value] of Object.entries(fixedPlay)) valueControl(id).value = value;
       for (const [key, value] of Object.entries(savedPlay))
@@ -161,12 +152,7 @@ export function setupExperience({
       $('system').value = 'rotating';
       selectMode();
       showView('render');
-    } else if (level === '3') {
-      $('system').value = String(savedModels.controls.system ?? 'centrifuge');
-      selectMode();
-      // Local editing state may be unfinished; only shared/pinned scenarios require valid domains.
-      restoreScenario(document, savedModels, { validateDomains: false, dispatchEvents });
-    } else if (level === '4') showResearch?.();
+    }
     refresh();
     writeLocation();
   }
@@ -204,19 +190,11 @@ export function setupExperience({
       $('share-status').textContent = 'This scenario format is not supported.';
       return false;
     }
-    const previous = capture({ validate: false }),
-      previousModels = savedModels;
+    const previous = capture({ validate: false });
     hydrating = true;
     try {
       // The incoming batch owns notifications; do not recompute the intermediate saved context.
       enter(scenario.level, false, false);
-      if (scenario.level === '3' && scenario.controls.system !== undefined) {
-        const select = $('system');
-        if (![...select.options].some((option) => option.value === scenario.controls.system))
-          throw new Error('Unsupported model.');
-        select.value = String(scenario.controls.system);
-        selectMode();
-      }
       cancelDeferred = restoreScenario(document, scenario, {
         onDeferredError: (message) => ($('share-status').textContent = message),
       });
@@ -228,12 +206,10 @@ export function setupExperience({
         selectMode();
         showView('render');
       }
-      if (level === '3') savedModels = capture();
       refresh();
       writeLocation();
       return true;
     } catch {
-      savedModels = previousModels;
       enter(previous.level, true, false);
       cancelDeferred = restoreScenario(document, previous, { validateDomains: false });
       if (previous.level === '2' && apparatus?.value === 'centrifuge')
@@ -286,14 +262,6 @@ export function setupExperience({
       savedPlay = { ...PLAY_DEFAULTS };
       savedMask = { ...defaultMask };
       enter('1', true);
-    } else if (level === '4') {
-      const choice = $('replay-case');
-      if (!choice.disabled && choice.options.length)
-        restore({
-          version: 2,
-          level: '4',
-          controls: { 'replay-case': choice.options[0].value, 'replay-time': 0 },
-        });
     } else restore(defaults[level]);
   }
   $('reset-playground').addEventListener('click', reset);

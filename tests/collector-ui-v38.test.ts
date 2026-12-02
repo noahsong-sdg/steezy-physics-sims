@@ -12,7 +12,7 @@ import {
 import { setupExperience } from '../src/experience-ui.js';
 
 function fixture(t: any, html = '<div id="host"></div>') {
-  const dom = new JSDOM(html, { url: 'https://example.org/?level=3' }),
+  const dom = new JSDOM(html, { url: 'https://example.org/?level=1' }),
     document = dom.window.document,
     previous = Object.getOwnPropertyDescriptor(globalThis, 'document');
   Object.defineProperty(globalThis, 'document', { value: document, configurable: true });
@@ -70,53 +70,7 @@ test('collector is hidden for null or non-positioned models and retains live pas
   assert.equal(ui.element.hidden, false);
   assert.match(output.textContent, /1\/3 accepted/);
 });
-test('01 and Models preserve independent masks across navigation and Reset', (t) => {
-  const { document, dom } = fixture(
-    t,
-    readFileSync(new URL('../index.html', import.meta.url), 'utf8'),
-  );
-  for (const key of ['location', 'history']) {
-    const previous = Object.getOwnPropertyDescriptor(globalThis, key);
-    Object.defineProperty(globalThis, key, { value: dom.window[key], configurable: true });
-    t.after(() => {
-      if (previous) Object.defineProperty(globalThis, key, previous);
-      else Reflect.deleteProperty(globalThis, key);
-    });
-  }
-  const experience = setupExperience({
-    selectMode() {},
-    invalidate() {},
-    showView() {},
-    showResearch() {},
-  });
-  const mask = () =>
-    [
-      document.getElementById('collector-inner-fraction'),
-      document.getElementById('collector-outer-fraction'),
-    ].map((node) => Number((node as HTMLInputElement).value));
-  const set = (level: string, inner: number, outer: number) =>
-    restoreScenario(document, {
-      version: 2,
-      level,
-      controls: { 'collector-inner-fraction': inner, 'collector-outer-fraction': outer },
-    });
-  const enter = (level: string) => {
-    const machine = document.querySelector<HTMLSelectElement>('.machine-selector')!;
-    machine.value = level;
-    machine.dispatchEvent(new dom.window.Event('change'));
-  };
-  set('3', 0.25, 0.75);
-  enter('1');
-  assert.deepEqual(mask(), [0, 1]);
-  set('1', 0.1, 0.9);
-  enter('3');
-  assert.deepEqual(mask(), [0.25, 0.75]);
-  enter('1');
-  assert.deepEqual(mask(), [0.1, 0.9]);
-  experience.reset();
-  assert.deepEqual(mask(), [0, 1]);
-});
-test('01 and Models links roundtrip exact collector surface and aperture with ordered-domain checks', (t) => {
+test('level 1 links roundtrip exact collector surface and aperture with ordered-domain checks', (t) => {
   const { ui, document } = fixture(t);
   ui.update(result());
   const expected = {
@@ -124,7 +78,7 @@ test('01 and Models links roundtrip exact collector surface and aperture with or
     'collector-outer-fraction': 0.876543211,
     'collector-surface': 'wall',
   };
-  for (const level of ['1', '3']) {
+  for (const level of ['1']) {
     restoreScenario(document, { version: 2, level, controls: expected });
     const scenario = captureScenario(document, level),
       read = readScenario(new URL(scenarioLink('https://example.org/', scenario)).search);

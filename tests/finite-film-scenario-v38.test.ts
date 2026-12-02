@@ -38,7 +38,6 @@ test('actual public finite-film case survives02 link restore and Reset; stale na
     selectMode() {},
     invalidate() {},
     showView() {},
-    showResearch() {},
   });
   const first = data.cases[0],
     selected = data.cases.at(-1);

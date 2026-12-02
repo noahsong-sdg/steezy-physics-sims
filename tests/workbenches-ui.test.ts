@@ -7,7 +7,6 @@ import { equilibriumPresentation } from '../src/focused-diagnostics.js';
 import { DEFAULT_DOUBLEWELL, simulateDoublewell } from '../src/doublewell-dynamics.js';
 import { magneticCentrifuge } from '../src/magnetic-centrifuge.js';
 import { centrifugeDiagnostics } from '../src/centrifuge-diagnostics.js';
-import { renderConvergenceEvidence } from '../src/convergence-evidence.js';
 import { readFileSync } from 'node:fs';
 
 // Source-unit DOM exercise; no browser, origin request, native worker or GPU.
@@ -184,40 +183,6 @@ test('bulk composition inversion does not reject a valid magnetic mixture becaus
   });
   assert.ok(Math.abs(centrifugeDiagnostics(actual).bulkNumberFractions[0]! - 0.5) < 1e-9);
   assert.equal(actual.model, 'coupled-magnetic-gaussian');
-});
-
-test('published convergence table displays the frozen failed case and preserves withheld intervals', (t) => {
-  dom(t);
-  for (const id of [
-    'convergence-status',
-    'convergence-identity',
-    'convergence-rows',
-    'convergence-checks',
-  ]) {
-    const e = new Element();
-    e.id = id;
-  }
-  const evidence = JSON.parse(readFileSync('web-assets/convergence/display.json', 'utf8'));
-  const compact = JSON.parse(
-    readFileSync('web-assets/convergence/convergence-default-200us-v1.summary.json', 'utf8'),
-  );
-  assert.equal(evidence.sourceHash, compact.sourceHash);
-  assert.equal(evidence.status, compact.summary.status);
-  renderConvergenceEvidence(evidence);
-  assert.match(registry.get('convergence-status')!.textContent, /gate FAIL/);
-  assert.match(
-    registry.get('convergence-status')!.textContent,
-    /These are recorded results. Slider changes do not repeat this study/,
-  );
-  assert.equal(registry.get('convergence-rows')!.children.length, compact.plan.levels.length);
-  assert.match(
-    registry.get('convergence-identity')!.textContent,
-    /not independent-ion|No independent-ion/,
-  );
-  const altered = structuredClone(evidence);
-  altered.levels[0].endA.halfWidth95 = null;
-  renderConvergenceEvidence(altered);
-  assert.match(text(registry.get('convergence-rows')!), /interval withheld/);
 });
 
 test('beam controls drive computed power and curves; invalid settings clear old outputs and export', (t) => {

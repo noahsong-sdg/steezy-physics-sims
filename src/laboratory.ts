@@ -1,6 +1,6 @@
 import { DEFAULT_GEOMETRY, type GeometryConfig } from './geometries.js';
 import { DEFAULT_TRANSPORT, type TransportConfig, type TransportMode } from './transport.js';
-import { METHOD_GUIDES, type MethodGuide } from './methods.js';
+import { METHOD_GUIDES } from './methods.js';
 import type { IonSpecies, SpeciesResult } from './physics.js';
 
 export interface PlotCurve {
@@ -220,58 +220,6 @@ export function setupLaboratory(onInput: () => void) {
     host.append(box);
     elements.set(key, { box, read });
   }
-  const system = document.getElementById('system') as HTMLSelectElement;
-  for (const item of METHOD_GUIDES.filter((item) => coreModes.includes(item.id)))
-    if (![...system.options].some((option) => option.value === item.id)) {
-      const option = document.createElement('option');
-      option.value = item.id;
-      option.textContent = `${item.title} · §${item.section}${isInfo(item.id) ? ' · overview' : ''}`;
-      system.add(option);
-    }
-  const directory = document.getElementById('method-directory')!;
-  for (const g of METHOD_GUIDES.filter((item) => coreModes.includes(item.id))) {
-    const details = document.createElement('details'),
-      summary = document.createElement('summary');
-    summary.textContent = `§${g.section} · ${g.title}`;
-    details.append(summary);
-    appendGuide(details, g);
-    const button = document.createElement('button');
-    button.className = 'text-button';
-    button.textContent = isInfo(g.id) ? 'Read the method description ↗' : 'Open this model ↗';
-    button.addEventListener('click', () => {
-      system.value = g.id;
-      system.dispatchEvent(new Event('change'));
-      system.scrollIntoView({ behavior: 'smooth' });
-    });
-    details.append(button);
-    directory.append(details);
-  }
-}
-function appendGuide(host: HTMLElement, g: MethodGuide) {
-  const mechanism = document.createElement('p');
-  mechanism.textContent = g.mechanism;
-  host.append(mechanism);
-  for (const [title, list] of [
-    ['Advantages', g.advantages],
-    ['Disadvantages', g.disadvantages],
-  ] as const) {
-    const section = document.createElement('div');
-    section.className = 'guide-tradeoff';
-    const h = document.createElement('h3');
-    h.textContent = title;
-    const ul = document.createElement('ul');
-    list.forEach((text) => {
-      const li = document.createElement('li');
-      li.textContent = text;
-      ul.append(li);
-    });
-    section.append(h, ul);
-    host.append(section);
-  }
-  const fidelity = document.createElement('p');
-  fidelity.className = 'fidelity-note';
-  fidelity.textContent = 'Model boundary: ' + g.fidelity;
-  host.append(fidelity);
 }
 export function showLaboratory(mode: string) {
   document.getElementById('frequency-readout')!.hidden =
@@ -297,10 +245,6 @@ export function showLaboratory(mode: string) {
         ? 'Total injection kinetic energy'
         : 'Axial beam energy';
   }
-  const host = document.getElementById('method-guide')!;
-  host.replaceChildren();
-  const g = guide(mode);
-  if (g) appendGuide(host, g);
 }
 export function reducedConfig(mode: TransportMode, ions: readonly IonSpecies[]): TransportConfig;
 export function reducedConfig(

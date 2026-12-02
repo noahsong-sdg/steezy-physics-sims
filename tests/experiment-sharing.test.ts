@@ -114,7 +114,6 @@ function fixture(t: any) {
     selectMode() {},
     invalidate() {},
     showView() {},
-    showResearch() {},
     onLevelChange: (level: string) => workspace.setLevel(level),
   });
   t.after(() => {

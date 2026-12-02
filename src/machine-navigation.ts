@@ -4,8 +4,6 @@ export const STUDY_MACHINES = [
   { id: 'antares', name: 'Antares reactor (WIP)', href: '/antares.html' },
   { id: 'smes', name: 'SMES storage (WIP)', href: '/smes.html' },
   { id: '1', name: 'Single-particle mass filter', href: '/?level=1' },
-  { id: '3', name: 'Separation model comparisons', href: '/?level=3' },
-  { id: '4', name: 'Numerical research records', href: '/?level=4' },
 ] as const;
 export type StudyMachine = (typeof STUDY_MACHINES)[number]['id'];
 /** Each destination keeps its simulation and reading in the same workspace. */

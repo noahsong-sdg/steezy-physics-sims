@@ -177,8 +177,7 @@ test('new target controls stay inside desktop windows and mobile sheets with ref
   assert.equal(f.node('window-target').hidden, true);
   assert.equal(f.node('window-controls').hidden, true);
   assert.equal(f.node('window-plots').hidden, false);
-  workspace.setLevel('3');
-  assert.equal(f.node('window-plots').hidden, true);
+  workspace.setLevel('1');
   workspace.setLevel('2');
   assert.equal(f.node('fusion-exposureS').value, '1');
 });

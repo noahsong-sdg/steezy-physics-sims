@@ -249,9 +249,6 @@
     "tests/hotwall-adaptive-ui-v61.test.ts": {
       "TS2322": 1
     },
-    "tests/hydrogen-tracer-ui-v38.test.ts": {
-      "TS18048": 5
-    },
     "tests/integration-review-v38.test.ts": {
       "TS18047": 4,
       "TS2322": 2
@@ -303,9 +300,6 @@
     "tests/render-interaction-v50.test.ts": {
       "TS18047": 9,
       "TS18048": 4
-    },
-    "tests/research-controls-v20.test.ts": {
-      "TS2345": 4
     },
     "tests/review-workbenches.test.ts": {
       "TS2339": 6,

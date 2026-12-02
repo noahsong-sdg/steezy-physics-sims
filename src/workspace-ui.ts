@@ -475,15 +475,15 @@ export function setupWorkspace({
     groups.push({ wrapper, levels, context });
     return wrapper;
   }
-  group(stage, ['1', '3'], ['#stage']);
+  group(stage, ['1'], ['#stage']);
   group(stage, ['2'], ['#fusion-apparatus'], 'source');
   group(stage, ['2'], ['#fuel-render'], 'centrifuge');
   for (const key of ['controls', 'plots', 'inspect', 'view', 'info'] as const)
     group(panels[key], ['2'], [`#fuel-${key}`], 'centrifuge');
-  group(panels.controls, ['1', '3'], ['.system-bar', '.controls']);
+  group(panels.controls, ['1'], ['.system-bar', '.controls']);
   group(
     panels.plots,
-    ['1', '3'],
+    ['1'],
     [
       '#equilibrium-view',
       '#reduced-view',
@@ -494,26 +494,14 @@ export function setupWorkspace({
       '#comparison',
     ],
   );
-  group(panels.view, ['1', '3'], ['.viewport-tools']);
-  group(panels.inspect, ['1', '3'], ['#separator-inspector']);
+  group(panels.view, ['1'], ['.viewport-tools']);
+  group(panels.inspect, ['1'], ['#separator-inspector']);
   const modelInspect = group(
     panels.inspect,
-    ['1', '3'],
+    ['1'],
     ['#model-apparatus .apparatus-toolbar', '#model-apparatus .component-description'],
   );
   modelInspect.classList.add('model-inspect');
-  group(
-    panels.info,
-    ['3'],
-    [
-      '#tutorial-insights',
-      '.method-guide-panel',
-      '#failure-lab',
-      '#model',
-      '.method-directory',
-      '.reference-atlas',
-    ],
-  );
   group(panels.controls, ['2'], ['.fusion-inputs'], 'source');
   group(panels.plots, ['2'], ['#neutron-transport', '#initial-source-reference'], 'source');
   group(panels.target, ['2'], ['#coupled-target'], 'source');
@@ -534,13 +522,6 @@ export function setupWorkspace({
   ))
     inspector.open = true;
   group(panels.info, ['2'], ['.live-schematic', '#fusion-lab>.fusion-model-notes'], 'source');
-  group(panels.controls, ['4'], ['.replay-controls']);
-  group(stage, ['4'], ['.research-bench']);
-  // Keep the original chooser and its listeners visible while model settings are closed.
-  const mechanism = group(shell, ['3'], ['.system-bar label', '#system']);
-  mechanism.classList.add('world-context');
-  mechanism.querySelector('label')!.classList.add('visually-hidden');
-  mechanism.querySelector('select')!.setAttribute('aria-label', 'Separation mechanism');
   // The recording viewer is data, not a simulated apparatus.
   const context = make('div', 'world-context world-reactor-context'),
     label = make('label', 'visually-hidden', 'Marathon systems'),
@@ -570,17 +551,13 @@ export function setupWorkspace({
     for (const { wrapper, levels, context } of groups)
       wrapper.hidden = !levels.includes(level) || (!!context && context !== marathon);
     const allowed =
-      level === '4'
-        ? ['controls']
-        : level === '2'
-          ? marathon === 'source'
-            ? ['controls', 'plots', 'target', 'inspect', 'info']
-            : marathon === 'centrifuge'
-              ? ['controls', 'plots', 'inspect', 'view', 'info', 'guide']
-              : ['plots', 'inspect']
-          : level === '1'
-            ? ['controls', 'plots', 'inspect', 'view']
-            : ['controls', 'plots', 'inspect', 'view', 'info'];
+      level === '1'
+        ? ['controls', 'plots', 'inspect', 'view']
+        : marathon === 'source'
+          ? ['controls', 'plots', 'target', 'inspect', 'info']
+          : marathon === 'centrifuge'
+            ? ['controls', 'plots', 'inspect', 'view', 'info', 'guide']
+            : ['plots', 'inspect'];
     for (const [key, { button }] of windows) {
       const available =
         (key === 'guide' || allowed.includes(key)) &&

@@ -54,7 +54,6 @@ function fixture(t: any, search = '', mobile = false) {
     selectMode() {},
     invalidate() {},
     showView() {},
-    showResearch() {},
     onLevelChange: (level) => workspace.setLevel(level),
   });
   const node = (id: string) => doc.getElementById(id)!;
@@ -85,11 +84,9 @@ for (const mobile of [false, true])
     assert.equal(f.apparatus.closest<HTMLElement>('.world-context')!.hidden, true);
     assert.deepEqual(
       [...f.machine.options].map((option) => option.value),
-      ['centrifuge', 'source', 'antares', 'smes', '1', '3', '4'],
+      ['centrifuge', 'source', 'antares', 'smes', '1'],
     );
     f.choose('3');
-    const field = f.node('field') as HTMLInputElement;
-    field.value = '.17';
     f.choose('centrifuge');
     for (const scene of ['source']) {
       f.machine.focus();
@@ -102,10 +99,8 @@ for (const mobile of [false, true])
       assert.equal(f.contexts.at(-1).marathon, 'centrifuge');
       assert.equal(f.apparatus.value, 'centrifuge');
     }
-    f.choose('3');
-    assert.equal(f.ui.level, '3');
-    assert.equal(f.node('field'), field);
-    assert.equal(Number(field.value), 0.17);
+    f.choose('1');
+    assert.equal(f.ui.level, '1');
     f.apparatus.value = 'source';
     f.apparatus.dispatchEvent(new f.window.Event('change'));
     assert.equal(f.ui.level, '2');

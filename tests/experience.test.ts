@@ -39,8 +39,9 @@ test('new sessions start at the centrifuge while implicit v1 introductory links 
     settings: { ...PLAY_DEFAULTS, field: 0.15 },
     invalid: false,
   });
-  for (const level of ['1', '2', '3', '4'])
-    assert.equal(readExperience('?level=' + level).level, level);
+  for (const level of ['1', '2']) assert.equal(readExperience('?level=' + level).level, level);
+  // Levels 3 and 4 were removed. Old links open level 2.
+  for (const level of ['3', '4']) assert.equal(readExperience('?level=' + level).level, '2');
 });
 
 test('playground pins its source, cancels old work and clears stale asynchronous share confirmation', async (t) => {

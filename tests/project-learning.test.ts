@@ -16,7 +16,7 @@ test('model choice requires a matching model and supported observable, not an at
   assert.equal(checkModelCase('unsupported', 'gyro', 'orbit').passed, false);
   assert.equal(checkModelCase('equilibrium', 'doublewell-dynamics', 'profile').passed, false);
   assert.throws(() => checkModelCase('missing', 'none', 'missing'), RangeError);
-  assert.equal(new Set(PROJECT_ROUTES.map((route) => route.id)).size, 7);
+  assert.equal(new Set(PROJECT_ROUTES.map((route) => route.id)).size, 6);
   for (const route of PROJECT_ROUTES) assert.ok(route.first && route.exit && route.prerequisite);
 });
 

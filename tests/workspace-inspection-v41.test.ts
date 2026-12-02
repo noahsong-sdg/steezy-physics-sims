@@ -69,7 +69,7 @@ for (const mobile of [false, true])
       null,
       'workspace really moved the readout',
     );
-    for (const level of ['1', '3', '1']) {
+    for (const level of ['1']) {
       f.setLevel(level);
       f.model.select('coils');
       assert.equal(visible(readout), true, `component description is visible in level ${level}`);

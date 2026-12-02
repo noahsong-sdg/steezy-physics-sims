@@ -7,14 +7,13 @@ import { setupWorkspace } from '../src/workspace-ui.js';
 import { setupApparatus } from '../src/apparatus-ui.js';
 import { setupComponentInspectors } from '../src/component-inspector.js';
 import { setupExperience } from '../src/experience-ui.js';
-import { setupResearchViewer } from '../src/research-ui.js';
 import { buildEngineeringGeometry } from '../src/engineering-geometry.js';
 import { fusionComponents } from '../src/component-catalog.ts';
 import { workspaceLayoutKey } from '../src/workspace-layout.js';
 
 function fixture(t: any, mobile = false, stored: string | null = null) {
   const dom = new JSDOM(readFileSync('index.html', 'utf8'), {
-      url: 'https://example.org/?level=3',
+      url: 'https://example.org/?level=1',
     }),
     { window } = dom,
     doc = window.document;
@@ -157,37 +156,6 @@ for (const mobile of [false, true])
     assert.equal(f.fusion.readout, readout);
   });
 
-test('one named mechanism chooser remains visible and preserves its real change listener with Controls closed', (t) => {
-  const f = fixture(t, true);
-  let changes = 0;
-  f.system!.addEventListener('change', () => changes++);
-  setupExperience({
-    selectMode() {},
-    invalidate() {},
-    showView() {},
-    showResearch() {},
-    onLevelChange: (level) => f.workspace.setLevel(level),
-  });
-  for (const value of ['icr', 'centrifuge', 'rotating']) {
-    f.workspace.open('controls');
-    f.workspace.close('controls');
-    const select = f.doc.querySelector<HTMLSelectElement>('[aria-label="Separation mechanism"]')!;
-    assert.equal(select, f.system);
-    assert.equal(f.doc.querySelectorAll('#system').length, 1);
-    assert.equal(select.closest('[hidden]'), null);
-    assert.equal(select.closest('#window-controls'), null);
-    select.value = value;
-    select.dispatchEvent(new f.window.Event('change'));
-    assert.equal(select.value, value);
-  }
-  assert.equal(changes, 3);
-  f.workspace.setLevel('4');
-  assert.ok(f.system!.closest('[hidden]'));
-  f.workspace.setLevel('3');
-  assert.equal(f.system!.value, 'rotating');
-  assert.equal(f.system!.closest('[hidden]'), null);
-});
-
 test('the live workspace exposes one current named main landmark and reuses the existing playground heading', (t) => {
   const f = fixture(t);
   const shell = f.doc.querySelector('.sim-workspace')!;
@@ -207,14 +175,11 @@ test('the live workspace exposes one current named main landmark and reuses the 
     selectMode() {},
     invalidate() {},
     showView() {},
-    showResearch() {},
     onLevelChange: (level) => f.workspace.setLevel(level),
   });
   for (const [level, title] of [
     ['1', 'Mass Spinner'],
     ['2', 'Marathon centrifuge'],
-    ['3', 'Models'],
-    ['4', 'Research'],
   ]) {
     const machine = f.doc.querySelector<HTMLSelectElement>('.machine-selector')!;
     machine.value = level === '2' ? 'centrifuge' : level;
@@ -257,7 +222,7 @@ test('dock footprint is measured after button/context changes and ignores stale 
   const computed = f.window.getComputedStyle.bind(f.window);
   f.window.getComputedStyle = ((node: Element) =>
     node === dock ? { bottom: '12px' } : computed(node)) as typeof f.window.getComputedStyle;
-  f.workspace.setLevel('3');
+  f.workspace.setLevel('1');
   assert.equal(shell.style.getPropertyValue('--world-bottom'), '76px');
   height = 104;
   f.observers.forEach((callback) => callback());
@@ -266,98 +231,7 @@ test('dock footprint is measured after button/context changes and ignores stale 
   f.workspace.close('controls');
   assert.equal(shell.style.getPropertyValue('--world-bottom'), '128px');
   height = 44;
-  f.workspace.setLevel('4');
+  f.workspace.setLevel('2');
   assert.equal(shell.style.getPropertyValue('--world-bottom'), '68px');
   assert.equal(shell.style.getPropertyValue('--world-left-reserve'), '0px');
-});
-
-test('real Research tensors/distribution disclosure use shrinkable tracks, mobile stacking and local numeric scrolling', async (t) => {
-  const f = fixture(t, true);
-  f.workspace.setLevel('4');
-  const packet = JSON.parse(readFileSync('web-assets/research-recordings.json', 'utf8'));
-  const distributions = JSON.parse(
-    readFileSync('web-assets/research-depth/recorded-distributions.json', 'utf8'),
-  );
-  const viewer = await setupResearchViewer(async (path: string) => ({
-    ok: true,
-    json: async () => (path.includes('recorded-distributions') ? distributions : packet),
-  }));
-  assert.ok(viewer);
-  const tensors = f.doc.getElementById('replay-tensors')!;
-  assert.equal(tensors.children.length, 3);
-  assert.equal(tensors.querySelectorAll('pre').length, 2);
-  assert.match(tensors.lastElementChild!.textContent!, /Distributions & convergence/);
-  const disclosure = tensors.lastElementChild as HTMLDetailsElement;
-  disclosure.open = true;
-  (disclosure.querySelector('button') as HTMLButtonElement).click();
-  await new Promise((resolve) => setImmediate(resolve));
-  assert.ok(
-    disclosure.querySelector('table'),
-    'loaded convergence evidence is part of the actual Research DOM',
-  );
-  const choice = f.doc.getElementById('replay-case') as HTMLSelectElement;
-  choice.value = [...choice.options].sort(
-    (a, b) => b.textContent!.length - a.textContent!.length,
-  )[0].value;
-  choice.dispatchEvent(new f.window.Event('change'));
-  const time = f.doc.getElementById('replay-time') as HTMLInputElement;
-  time.value = time.max;
-  time.dispatchEvent(new f.window.Event('input'));
-  assert.equal(tensors.querySelectorAll('pre').length, 2);
-  assert.ok(tensors.querySelector('table'));
-  for (const file of ['style', 'apparatus', 'minimal', 'workspace']) {
-    const style = f.doc.createElement('style');
-    style.textContent = readFileSync(`src/${file}.css`, 'utf8');
-    f.doc.head.append(style);
-  }
-  const track = (value: string) => value.replace(/\s/g, '').replace(/0px/g, '0');
-  assert.equal(
-    track(f.window.getComputedStyle(tensors).gridTemplateColumns),
-    'repeat(2,minmax(0,1fr))',
-  );
-  for (const child of tensors.children)
-    assert.equal(parseFloat(f.window.getComputedStyle(child).minWidth), 0);
-  for (const pre of tensors.querySelectorAll('pre'))
-    assert.equal(f.window.getComputedStyle(pre).overflowX, 'auto');
-  const rules = [...f.doc.styleSheets[0].cssRules];
-  const responsive = rules.filter(
-    (rule) =>
-      'conditionText' in rule &&
-      String(rule.conditionText).replace(/\s/g, '') === '(max-width:740px)',
-  ) as CSSMediaRule[];
-  assert.ok(
-    responsive.some((media) =>
-      [...media.cssRules].some(
-        (rule) =>
-          (rule as CSSStyleRule).selectorText === '.replay-tensors' &&
-          track((rule as CSSStyleRule).style.getPropertyValue('grid-template-columns')) ===
-            'minmax(0,1fr)',
-      ),
-    ),
-  );
-  // JSDOM checks the actual DOM and cascade contracts; root's browser gate checks pixels/zoom.
-  const workspaceRules = [...f.doc.styleSheets[3].cssRules] as CSSStyleRule[];
-  const overlay = workspaceRules.find(
-    (rule) => rule.selectorText === '.world-stage .apparatus-state',
-  )!;
-  assert.equal(overlay.style.bottom, 'var(--world-bottom)');
-  assert.equal(overlay.style.overflow, 'auto');
-  assert.match(overlay.style.getPropertyValue('max-height'), /100dvh.*--world-top.*--world-bottom/);
-  const mobileWorkspace = workspaceRules.find(
-    (rule) =>
-      'conditionText' in rule &&
-      String((rule as any).conditionText).replace(/\s/g, '') === '(max-width:740px)',
-  ) as unknown as CSSMediaRule;
-  assert.ok(
-    [...mobileWorkspace.cssRules].some((rule) => {
-      const style = rule as CSSStyleRule,
-        selector = style.selectorText?.replace(/[\s'"]/g, '') ?? '';
-      return (
-        selector.includes('.apparatus-provenance') &&
-        ['2', '3'].every((level) => selector.includes(`[data-level=${level}]`)) &&
-        style.style.getPropertyValue('top') === '72px'
-      );
-    }),
-    'persistent chooser and provenance use separate mobile bands',
-  );
 });

@@ -49,19 +49,10 @@ export const PROJECT_ROUTES = [
     id: 'mechanisms',
     name: 'Orbit filters and mechanisms',
     prerequisite: 'Mass, charge, fields, and collisions',
-    lesson: '/?level=3#method-guide',
+    lesson: '/?level=1',
     simulator: '/?level=1',
     first: 'Choose a model from the conditions in the practice below.',
     exit: 'Reject an unsuitable model. Name the missing observable or transport calculation.',
-  },
-  {
-    id: 'research',
-    name: 'Research and numerical evidence',
-    prerequisite: 'Sampling, conservation, and convergence',
-    lesson: '/tutorial-06.html',
-    simulator: '/?level=4',
-    first: 'Compare a failed check with a refined or controlled record.',
-    exit: 'Separate numerical checks from experimental accuracy and useful device performance.',
   },
 ] as const;
 
@@ -114,7 +105,6 @@ export function mountProjectPractice(host: HTMLElement) {
  <label>Model <select name="model" required><option value="">Choose a model</option><option value="gyro">Specified-field gyro orbit</option><option value="centrifuge">Rotating equilibrium</option><option value="doublewell-dynamics">Collisional double-well pulse</option><option value="none">No available model supports the requested claim</option></select></label>
  <label>Supported output <select name="claim" required><option value="">Choose an output</option><option value="orbit">Conditional orbit radius</option><option value="profile">Conditional radial composition</option><option value="pulse">Finite-pulse transport and conservation</option><option value="missing">The requested performance remains unsupported</option></select></label>
  <button type="submit">Check the model choice</button><p data-model-feedback role="status"></p></form>
- <p><a href="/?level=3#method-guide" target="_top">Open the mechanism directory</a></p>
  <details><summary>Write a decision record for independent review</summary><p>A decision record states the chosen option, its reason, and the evidence still needed.</p><p>These notes are not graded. A completed form does not establish engineering competence.</p>
  <label>System or component <input data-decision="object"></label><label>Prediction and observed result <textarea data-decision="prediction"></textarea></label>
  <label>Chosen option and competing option <textarea data-decision="choice"></textarea></label><label>Active constraint and failure consequence <textarea data-decision="constraint"></textarea></label>

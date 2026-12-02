@@ -35,12 +35,12 @@ test('the library separates general documentation from three rendered machine en
 });
 test('supporting studies retain specialist destinations and existing assessment anchors', () => {
   const doc = new JSDOM(studiesPage()).window.document;
-  for (const href of ['/?level=1', '/?level=3#method-guide', '/?level=4'])
+  for (const href of ['/?level=1'])
     assert.ok(
       [...doc.querySelectorAll('a')].some((a) => a.getAttribute('href') === href),
       href,
     );
-  assert.equal(doc.querySelectorAll('#project-route tbody tr').length, 7);
+  assert.equal(doc.querySelectorAll('#project-route tbody tr').length, 6);
   assert.ok(doc.getElementById('project-practice'));
   assert.ok(doc.getElementById('tutorials'));
 });

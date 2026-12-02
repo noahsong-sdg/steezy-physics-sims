@@ -121,7 +121,6 @@ for (const name of [
   'marathon-reference/implantation-v35.json',
 ])
   assert.ok(existsSync(`release/${name}`), `Missing deployment asset: ${name}`);
-const atlas = JSON.parse(readFileSync('release/reference-atlas/manifest.json', 'utf8'));
 const apparatus = JSON.parse(readFileSync('release/renders/manifest.json', 'utf8'));
 for (const mode of [
   'beam-target',
@@ -137,14 +136,6 @@ for (const mode of [
   assert.ok(asset, `Missing rendered mechanism: ${mode}`);
   for (const path of [asset.image, asset.png, asset.model])
     assert.ok(path && existsSync(`release${path}`), `Missing apparatus resource: ${path}`);
-}
-assert.ok(atlas.length >= 8);
-for (const entry of atlas) {
-  assert.ok(existsSync(`release${entry.image}`), `Missing reference diagram: ${entry.image}`);
-  assert.ok(
-    entry.alt && entry.pros.length && entry.cons.length && entry.sources.length,
-    `Incomplete reference: ${entry.id}`,
-  );
 }
 assert.ok(
   readdirSync('release/assets').some((name) => name.startsWith('worker-')),

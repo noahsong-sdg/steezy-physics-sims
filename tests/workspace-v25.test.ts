@@ -100,7 +100,7 @@ test('boot moves every existing control into the workspace without replacing con
   let events = 0;
   field.addEventListener('input', () => events++);
   field.value = '0.17';
-  for (const level of ['2', '3', '4', '1']) f.setLevel(level);
+  for (const level of ['2', '1']) f.setLevel(level);
   assert.equal(f.node('field'), field);
   assert.equal(field.value, '0.17');
   field.dispatchEvent(new f.window.Event('input'));
@@ -160,9 +160,6 @@ test('level and Marathon scene changes close incompatible panels and keep separa
   assert.equal(f.node('window-target').hidden, true);
   assert.equal(f.document.querySelector('[aria-controls="window-target"]')!.hidden, true);
   assert.equal(f.node('fusion-apparatus').parentElement!.hidden, true);
-  f.setLevel('4');
-  assert.equal(f.node('window-plots').hidden, true);
-  assert.equal(f.document.querySelector('.research-bench')!.parentElement!.hidden, false);
   f.setLevel('2');
   select.value = 'source';
   select.dispatchEvent(new f.window.Event('change'));
@@ -180,23 +177,22 @@ test('component selection opens its persistent inspector and shows material with
     f.node('fusion-inspector').querySelector('.component-description')!.textContent!.length > 60,
   );
   assert.equal(f.node('fusion-apparatus'), stage);
-  f.setLevel('3');
+  f.setLevel('1');
   f.model.select('vessel');
   assert.equal(f.node('window-inspect').hidden, false);
 });
 
-test('real navigation drives the workspace from an initial deep link through all four playgrounds', (t) => {
+test('real navigation drives the workspace from an initial deep link through both playgrounds', (t) => {
   const f = fixture(t);
   setupExperience({
     selectMode() {},
     invalidate() {},
     showView() {},
-    showResearch() {},
     onLevelChange: (level) => f.workspace.setLevel(level),
   });
   assert.equal(f.document.body.dataset.level, '2');
   assert.equal(f.node('fusion-apparatus').parentElement!.hidden, false);
-  for (const level of ['3', '4', '1', '2']) {
+  for (const level of ['1', '2']) {
     const machine = f.document.querySelector<HTMLSelectElement>('.machine-selector')!;
     machine.value = level === '2' ? 'centrifuge' : level;
     machine.dispatchEvent(new f.window.Event('change'));
@@ -234,10 +230,9 @@ test('playground navigation lives beside the brand and stays available in every 
     selectMode() {},
     invalidate() {},
     showView() {},
-    showResearch() {},
     onLevelChange: (level) => f.workspace.setLevel(level),
   });
-  for (const level of ['1', '2', '3', '4']) {
+  for (const level of ['1', '2']) {
     const machine = navigation.querySelector<HTMLSelectElement>('.machine-selector')!;
     machine.value = level === '2' ? 'centrifuge' : level;
     machine.dispatchEvent(new f.window.Event('change'));
@@ -303,7 +298,7 @@ test('mobile dismissal closes the sheet and returns focus to its dock button', (
 
 test('changing to a model without orbital view controls removes and closes the View action', (t) => {
   const f = fixture(t);
-  f.setLevel('3');
+  f.setLevel('1');
   f.workspace.open('view');
   assert.equal(f.node('window-view').hidden, false);
   f.document.querySelector('.viewport-tools')!.hidden = true;
@@ -468,7 +463,7 @@ test('Escape on a resizer dismisses its rail, and unavailable actions cannot str
     f.document.activeElement,
     f.document.querySelector('[aria-controls="window-target"]'),
   );
-  f.setLevel('3');
+  f.setLevel('1');
   f.workspace.open('view', true);
   f.document.querySelector<HTMLElement>('.viewport-tools')!.hidden = true;
   f.workspace.refreshMode();
@@ -484,7 +479,6 @@ test('Reactor navigation exposes distinct beam and power-reference scenes withou
     selectMode() {},
     invalidate() {},
     showView() {},
-    showResearch() {},
     onLevelChange: (level) => f.workspace.setLevel(level),
   });
   const select = f.node('marathon-apparatus') as HTMLSelectElement;
@@ -502,7 +496,7 @@ test('Reactor navigation exposes distinct beam and power-reference scenes withou
   assert.equal(select.value, 'centrifuge');
   assert.equal(select.closest<HTMLElement>('.world-context')!.hidden, true);
   assert.equal(machine.value, 'centrifuge');
-  machine.value = '3';
+  machine.value = '1';
   machine.dispatchEvent(new f.window.Event('change'));
   machine.value = 'source';
   machine.dispatchEvent(new f.window.Event('change'));
@@ -529,7 +523,7 @@ test('a tutorial prompt belongs only to the apparatus and level that presented i
   assert.equal(cue.hidden, true);
   f.workspace.launchTutorialAction('controls');
   assert.equal(cue.hidden, false);
-  f.setLevel('3');
+  f.setLevel('2');
   assert.equal(cue.hidden, true);
 });
 

@@ -10,7 +10,6 @@ import {
   modelComponents,
   coverage,
 } from '../src/tutorial-insights.js';
-import { setupTutorialInsights } from '../src/tutorial-insights-ui.js';
 
 test('Li-6/7 equilibrium preset follows the exact equal-charge enrichment law without changing the kernel domain', () => {
   assert.equal(p.system, 'centrifuge');
@@ -98,41 +97,4 @@ test('all seven A–D models have distinct observables, boundaries and conceptua
     /does not extract/,
   );
   assert.ok(coverage.some((c) => c.section === 'II E–K' && c.status === 'reference'));
-});
-
-test('context panel replaces mode content and hides itself outside the seven-model scope', (t) => {
-  class El {
-    hidden = false;
-    textContent = '';
-    className = '';
-    href = '';
-    children: El[] = [];
-    append(...items: El[]) {
-      this.children.push(...items);
-    }
-    replaceChildren(...items: El[]) {
-      this.children = items;
-    }
-  }
-  const previous = (globalThis as unknown as { document?: unknown }).document;
-  (globalThis as unknown as { document: unknown }).document = {
-    createElement: () => new El(),
-    createTextNode: (s: string) => Object.assign(new El(), { textContent: s }),
-  };
-  t.after(() => {
-    (globalThis as unknown as { document?: unknown }).document = previous;
-  });
-  const host = new El(),
-    ui = setupTutorialInsights(host),
-    text = (el: El): string => el.textContent + ' ' + el.children.map(text).join(' ');
-  ui.show('curved');
-  assert.match(text(host), /drift speeds are equal/);
-  assert.equal(host.children[0].hidden, false);
-  ui.show('centrifuge');
-  assert.match(text(host), /thermal spreading/);
-  assert.match(text(host), /not natural lithium feed/);
-  assert.doesNotMatch(text(host), /drift speeds are equal/);
-  ui.show('mirror');
-  assert.equal(host.children[0].hidden, true);
-  assert.doesNotMatch(text(host), /thermal spreading/);
 });

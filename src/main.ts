@@ -14,7 +14,6 @@ import './precise-controls.css';
 import { setupPreciseControls } from './precise-controls.js';
 import { setupCollectorAcceptance } from './collector-acceptance-ui.js';
 import { assessCollisionObservableEvidence } from './observable-evidence.js';
-import { setupHydrogenTracer } from './hydrogen-tracer-ui.js';
 import { setupBaseline } from './baseline-ui.js';
 import { setupMaterialRealism } from './material-realism-ui.js';
 import './exploration.css';
@@ -27,7 +26,6 @@ import { setupApparatus } from './apparatus-ui.js';
 import { sourceMotionState, targetMotionState } from './reactor-motion.js';
 import { surfaceState } from './surface-state.js';
 import { fusionComponents } from './component-catalog.js';
-import { setupTutorialInsights } from './tutorial-insights-ui.js';
 import { LITHIUM_PRESET_VALUES, LITHIUM_PRESET_NOTE } from './tutorial-insights.js';
 import { setupComponentInspectors } from './component-inspector.js';
 import { setupExperience } from './experience-ui.js';
@@ -53,8 +51,7 @@ import { equilibriumConfig } from './equilibrium-controls.js';
 import { setupDoublewellControls, doublewellConfig } from './doublewell-ui.js';
 import { setupStudies } from './study-ui.js';
 import { arrivalCurves, collectionSummary } from './ensemble.js';
-import { setupFailureLaboratory, modelValidity } from './limitations-ui.js';
-import type { ConvergenceEvidence } from './convergence-evidence.js';
+import { modelValidity } from './limitations-ui.js';
 import { DEFAULT_CONFIG, cutoffMassU, E_CHARGE, AMU } from './physics.js';
 
 import { mainElement as $ } from './main-elements.js';
@@ -96,7 +93,6 @@ type AcceptedRun = {
 }[ModelMode];
 const errorMessage = (error: unknown) => (error instanceof Error ? error.message : String(error));
 const guideQuery = new URL(location.href).searchParams;
-const initialGuideAnchor = location.hash;
 const guideOnLoad = guideQuery.get('guide'),
   guideTopic = guideQuery.get('topic'),
   guideAction = guideQuery.get('try');
@@ -191,7 +187,6 @@ let studyUI: ReturnType<typeof setupStudies> | undefined,
   experience: ReturnType<typeof setupExperience> | undefined,
   inspectors: ReturnType<typeof setupComponentInspectors>,
   apparatus: ReturnType<typeof setupApparatus> | undefined,
-  tutorialInsights: ReturnType<typeof setupTutorialInsights> | undefined,
   fusionApparatus: ReturnType<typeof setupApparatus> | undefined,
   workspace: ReturnType<typeof setupWorkspace>,
   collector: ReturnType<typeof setupCollectorAcceptance> | undefined,
@@ -257,43 +252,6 @@ function inspectComponent(id: string) {
         level === '2' && ['target', 'substrate'].includes(id) ? 'target' : 'plots',
       ),
   });
-}
-let loadResearch: (() => Promise<unknown>) | undefined;
-async function showResearch() {
-  const button = $('replay-retry');
-  button.disabled = true;
-  try {
-    if (!loadResearch) {
-      const { createResearchLoader } = await import('./research-ui.js');
-      loadResearch ??= createResearchLoader();
-    }
-    const viewer = await loadResearch();
-    button.hidden = !!viewer;
-  } finally {
-    button.disabled = false;
-  }
-}
-let level3EvidenceLoad: Promise<void> | null = null;
-function ensureLevel3Evidence() {
-  if (level3EvidenceLoad) return;
-  level3EvidenceLoad = Promise.all([
-    import('./reference-atlas.js'),
-    import('./convergence-evidence.js'),
-    import('../web-assets/convergence/display.json', { with: { type: 'json' } }),
-  ])
-    .then(
-      ([
-        { setupReferenceAtlas },
-        { renderConvergenceEvidence },
-        { default: convergenceEvidence },
-      ]) => {
-        setupReferenceAtlas();
-        renderConvergenceEvidence(convergenceEvidence as ConvergenceEvidence);
-      },
-    )
-    .catch(() => {
-      level3EvidenceLoad = null;
-    });
 }
 let latest: AcceptedRun | null = null,
   revision = 0,
@@ -848,7 +806,6 @@ function selectMode() {
       ? 'Copper = prescribed RF electric field at t = 0 · sage = axial B.'
       : 'Copper = radial E · sage = axial B · wire cylinder = ideal absorbing wall.';
   apparatus?.show(selected);
-  tutorialInsights?.show(selected);
   showView('render');
   equilibriumControls();
   studyUI?.show(selected);
@@ -1066,12 +1023,9 @@ inspectors = setupComponentInspectors({
   onFusionSelect: (id) => fusionApparatus?.syncSelection(id),
   onInspect: inspectComponent,
   canPick: () =>
-    gpuReady &&
-    ['rotating', 'icr'].includes(mode()) &&
-    ['1', '3'].includes(experience?.level ?? '1'),
+    gpuReady && ['rotating', 'icr'].includes(mode()) && (experience?.level ?? '1') === '1',
 });
 apparatus = setupApparatus($('model-apparatus'), { onInspect: inspectComponent });
-tutorialInsights = setupTutorialInsights($('tutorial-insights'));
 fusionApparatus = setupApparatus($('fusion-apparatus'), {
   components: fusionComponents,
   onSelect: (id) => inspectors.fusion.select(id, false),
@@ -1080,8 +1034,6 @@ fusionApparatus = setupApparatus($('fusion-apparatus'), {
 fusionApparatus.show('beam-target');
 setupLaboratory(changed);
 setupDoublewellControls(changed);
-setupFailureLaboratory();
-setupHydrogenTracer($('failure-lab'));
 const marathon = setupMarathonModels({
   active: false,
   coalesceInputs: true,
@@ -1153,14 +1105,6 @@ studyUI = setupStudies(
   (selected, settings, signal) => calculate(selected as OrbitMode, settings, signal),
 );
 baseline = setupBaseline($('live-plots'), baselineOptions);
-$('replay-retry').addEventListener('click', () => {
-  void showResearch();
-});
-document
-  .querySelector<HTMLDetailsElement>('.convergence-evidence')
-  ?.addEventListener('toggle', (event) => {
-    if ((event.currentTarget as HTMLDetailsElement).open) ensureLevel3Evidence();
-  });
 const guideDefaults = captureGuideDefaults(document);
 workspace = setupWorkspace({
   examples: {
@@ -1178,18 +1122,12 @@ experience = setupExperience({
   selectMode,
   invalidate,
   showView,
-  showResearch: () => {
-    void showResearch();
-  },
   onLevelChange: (level) => {
     workspace.setLevel(level);
-    if (level === '3') ensureLevel3Evidence();
     sceneVisibility();
     void legacyScene.ensure();
   },
 });
-if (initialGuideAnchor === '#method-guide' && document.body.dataset.level === '3')
-  workspace.focusRelated('info', '#method-guide');
 const lesson = guideQuery.get('lesson');
 if (lesson) workspace.openTutorial(lesson);
 if (guideAction) workspace.launchTutorialAction(guideAction);

@@ -439,8 +439,8 @@ test('guide: local links, native action and accessible reading layout', async ({
   expect(errors).toEqual([]);
 });
 
-for (const level of ['1', '3', '4'])
-  test(`Advanced playground ${level} loads its production module`, async ({ page }) => {
+for (const level of ['1'])
+  test(`Playground ${level} loads its production module`, async ({ page }) => {
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
     await page.goto(`/?level=${level}`);

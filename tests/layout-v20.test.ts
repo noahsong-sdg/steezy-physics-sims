@@ -8,7 +8,7 @@ test('compact playground keeps the four original controls, labels and integratio
     assert.equal([...html.matchAll(new RegExp(`id="${id}"`, 'g'))].length, 1);
     assert.match(html, new RegExp(`for="${id}"`));
   }
-  for (const id of ['separator-inspector', 'fusion-inspector', 'neutron-geometry', 'replay-retry'])
+  for (const id of ['separator-inspector', 'fusion-inspector', 'neutron-geometry'])
     assert.equal([...html.matchAll(new RegExp(`id="${id}"`, 'g'))].length, 1);
   assert.match(html, /<details><summary>[^<]+<\/summary><div id="fusion-assumption-controls"/);
   for (const target of ['workspace', 'live-plots', 'method-guide', 'failure-lab', 'model']) {

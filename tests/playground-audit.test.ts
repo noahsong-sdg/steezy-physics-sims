@@ -12,7 +12,6 @@ import { renderPlots, geometryModes, transportModes } from '../src/laboratory.js
 import { simulate, DEFAULT_CONFIG } from '../src/physics.js';
 import { geometry, DEFAULT_GEOMETRY } from '../src/geometries.js';
 import { modelValidity } from '../src/limitations-ui.js';
-import { setupResearchViewer } from '../src/research-ui.js';
 import * as THREE from 'three';
 
 class Node {
@@ -396,26 +395,4 @@ test('comparison cards retain the actual independent operating points and model 
   }
   const html = readFileSync('index.html', 'utf8');
   assert.doesNotMatch(html, /<button id="preset-(?:separate|control)"[^>]*aria-pressed/);
-});
-test('recorded case and time controls display exact saved tensors and prevent failed-packet replay', async (t) => {
-  const { $ } = dom(t),
-    data = JSON.parse(readFileSync('web-assets/research-recordings.json', 'utf8'));
-  const viewer = await setupResearchViewer(async () => ({ ok: true, json: async () => data }));
-  assert.ok(viewer);
-  $('replay-case').value = data.cases[2].id;
-  $('replay-case').events.change();
-  $('replay-time').value = '20';
-  $('replay-time').events.input();
-  assert.match($('replay-status').textContent, /Saved Julia run/);
-  assert.match($('replay-status').textContent, /Accuracy is not established/);
-  assert.equal(
-    $('replay-tensors').children[0].children[1].textContent,
-    data.cases[2].states[20].temperatureTensorEV[0]
-      .map((row: number[]) => row.map((v) => v.toPrecision(5).padStart(11)).join(' '))
-      .join('\n'),
-  );
-  assert.equal($('replay-plots').children.length, 3);
-  await setupResearchViewer(async () => ({ ok: false }));
-  assert.equal($('replay-case').disabled, true);
-  assert.equal($('replay-plots').children.length, 0);
 });

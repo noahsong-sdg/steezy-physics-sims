@@ -145,24 +145,6 @@ test('dynamic sliders reach their advertised numerical models through the actual
   }
 });
 
-test('the workbench selector exposes only the seven Section II A–D models', () => {
-  controls();
-  const dynamic = registry.get('system')!.options.map((option) => option.value);
-  assert.deepEqual(
-    new Set(dynamic),
-    new Set([
-      'centrifuge',
-      'rotating',
-      'doublewell',
-      'doublewell-dynamics',
-      'gyro',
-      'icr',
-      'curved',
-    ]),
-  );
-  assert.ok(!dynamic.includes('mirror'));
-});
-
 test('reduced models never expose the unrelated orbit-field frequency readout', () => {
   controls();
   for (const mode of ['doublewell', 'doublewell-dynamics', 'curved', 'gyro']) {

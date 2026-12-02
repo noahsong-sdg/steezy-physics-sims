@@ -6,7 +6,7 @@ import { setupExperience } from '../src/experience-ui.js';
 
 test('the native machine selector keeps its value and focus through refresh and resize', (t) => {
   const { window } = new JSDOM(readFileSync('index.html', 'utf8'), {
-      url: 'https://example.org/?level=3',
+      url: 'https://example.org/?level=2',
     }),
     { document } = window;
   for (const [key, value] of Object.entries({
@@ -28,7 +28,6 @@ test('the native machine selector keeps its value and focus through refresh and 
     selectMode() {},
     invalidate() {},
     showView() {},
-    showResearch() {},
   });
   t.after(() => {
     ui.dispose();
@@ -36,11 +35,11 @@ test('the native machine selector keeps its value and focus through refresh and 
   });
   const machine = document.querySelector<HTMLSelectElement>('.machine-selector')!;
   machine.focus();
-  assert.equal(machine.value, '3');
+  assert.equal(machine.value, 'centrifuge');
   ui.refresh();
   window.dispatchEvent(new window.Event('resize'));
   assert.equal(document.activeElement, machine);
-  assert.equal(machine.value, '3');
+  assert.equal(machine.value, 'centrifuge');
   machine.value = '1';
   machine.dispatchEvent(new window.Event('change'));
   assert.equal(document.body.dataset.level, '1');

@@ -1,4 +1,4 @@
-export type ExperienceLevel = '1' | '2' | '3' | '4';
+export type ExperienceLevel = '1' | '2';
 export const PLAY_DEFAULTS = { field: 0.1, voltage: 400, energy: 0.5, massB: 84 };
 export type PlaySettings = typeof PLAY_DEFAULTS;
 const bounds = {
@@ -14,7 +14,8 @@ export function readExperience(search: string) {
     candidate = query.get('level');
   // Pre-v2 links could omit level; their coordinates still describe the introductory filter.
   const legacy = query.get('v') === '1' && Object.keys(bounds).some((key) => query.has(key));
-  const level: ExperienceLevel = ['1', '2', '3', '4'].includes(candidate ?? '')
+  // Links to the retired model-comparison (3) and research-record (4) levels open the Marathon workbench.
+  const level: ExperienceLevel = ['1', '2'].includes(candidate ?? '')
     ? (candidate as ExperienceLevel)
     : legacy
       ? '1'

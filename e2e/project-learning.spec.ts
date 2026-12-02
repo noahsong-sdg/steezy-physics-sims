@@ -6,7 +6,7 @@ test('project route exposes all objects and checks a model boundary without a co
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('/studies.html');
-  await expect(page.locator('#project-route tbody tr')).toHaveCount(7);
+  await expect(page.locator('#project-route tbody tr')).toHaveCount(6);
   await expect(
     page.locator('#project-route a[href="/antares-reactor.html"]').first(),
   ).toBeVisible();
@@ -30,13 +30,6 @@ test('project route exposes all objects and checks a model boundary without a co
   expect((await download).suggestedFilename()).toBe('engineering-decision.txt');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   expect(errors).toEqual([]);
-});
-
-test('the mechanism route opens its directory inside the model-info window', async ({ page }) => {
-  await page.goto('/?level=3#method-guide');
-  await expect(page.locator('#window-info')).toBeVisible();
-  await expect(page.locator('#method-guide')).toBeVisible();
-  await expect(page.locator('.method-guide-panel')).toHaveAttribute('open', '');
 });
 
 test('first-task links expose the fuel account and start materials before engineering', async ({

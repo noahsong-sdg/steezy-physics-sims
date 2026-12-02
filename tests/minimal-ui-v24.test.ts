@@ -47,7 +47,6 @@ test('scientific limits remain available while active errors and diagnostics sta
     'plot-status',
     'model-validity',
     'run-status',
-    'replay-status',
     'share-status',
   ]);
   let depth = 0;
@@ -91,7 +90,6 @@ test('original controls keep their units, ranges and unique integration mounts',
     'fusion-readouts',
     'target-exposure',
     'target-loading',
-    'replay-plots',
     'separator-inspector',
   ])
     assert.ok(ids.includes(id), id);
@@ -163,14 +161,8 @@ test('switching all playgrounds changes the accessible title without recreating 
     invalidate() {},
     selectMode() {},
     showView() {},
-    showResearch() {},
   });
-  for (const [index, title] of [
-    'Mass Spinner',
-    'Marathon centrifuge',
-    'Models',
-    'Research',
-  ].entries()) {
+  for (const [index, title] of ['Mass Spinner', 'Marathon centrifuge'].entries()) {
     const machine = dom.window.document.querySelector('select')!;
     machine.value = index === 1 ? 'centrifuge' : String(index + 1);
     machine.dispatchEvent(new dom.window.Event('change'));
