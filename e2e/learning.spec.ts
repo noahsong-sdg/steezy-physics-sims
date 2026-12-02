@@ -38,6 +38,14 @@ test('all seven tutorials render independently with readable diagrams, math and 
   await link.click();await expect(page.locator(target!)).toBeInViewport();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);
   expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);
+  // Exercise the shared disclosure behavior once per page, including every worked answer.
+  for(const disclosure of await page.locator('details').all()){
+   if(!await disclosure.isVisible())continue;
+   if(!await disclosure.evaluate(element=>element.hasAttribute('open')))await disclosure.locator(':scope > summary').click();
+   await expect(disclosure).toHaveAttribute('open','');
+  }
+  await expect(page.locator('.katex-error')).toHaveCount(0);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);
  }
  await info.attach('numbered-evidence-tutorial',{body:await page.screenshot(),contentType:'image/png'});expect(errors).toEqual([]);
 });
