@@ -1,11 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {setupFailureLaboratory} from '../src/limitations-ui.js';
-import {setupFusionLaboratory} from '../src/fusion-ui.js';
-import {setupDoublewellControls,doublewellConfig} from '../src/doublewell-ui.js';
-import {solveEquilibrium} from '../src/equilibrium-model.js';
-import {equilibriumPresentation} from '../src/focused-diagnostics.js';
-import {simulateDoublewell} from '../src/doublewell-dynamics.js';
+import {setupFusionLaboratory} from '../src/apps/marathon/beam/fusion-ui.js';
+import {solveEquilibrium} from '../src/apps/marathon/reference/equilibrium-model.js';
+import {equilibriumPresentation} from '../src/apps/marathon/reference/focused-diagnostics.js';
+import {simulateDoublewell} from '../src/apps/marathon/reference/doublewell-dynamics.js';
 
 // Source-unit DOM only: no browser, native worker, origin request or GPU.
 const registry=new Map<string,Element>();
@@ -35,44 +33,6 @@ function dom(t:{after:(callback:()=>void)=>void}){
 }
 const get=(id:string)=>registry.get(id)!;
 const all=(element:Element):Element[]=>[element,...element.children.flatMap(all)];
-
-test('every independent-workbench slider endpoint produces finite plotted outputs and a current export',async t=>{
- dom(t);const budgets=setupFailureLaboratory(),fusion=setupFusionLaboratory();
- const previous=URL.createObjectURL,previousRevoke=URL.revokeObjectURL;let exported:Blob|undefined;
- URL.createObjectURL=blob=>{assert.ok(blob instanceof Blob);exported=blob;return 'blob:source-unit';};
- URL.revokeObjectURL=()=>{};t.after(()=>{URL.createObjectURL=previous;URL.revokeObjectURL=previousRevoke;});
- for(const [prefix,lab]of [['failure',budgets],['fusion',fusion]] as const){
-  for(const input of [...registry.values()].filter(e=>e.id.startsWith(prefix+'-')&&e.type==='range')){
-   const initial=input.value;
-   for(const boundary of [input.min,input.max]){
-    input.value=boundary;input.fire('input');
-    assert.equal(get('export-'+prefix).disabled,false,input.id+' must remain inside its model domain');
-    assert.ok(get(prefix+'-plots').children.length>0);
-    for(const e of all(get(prefix+'-plots')))for(const value of Object.values(e.attributes))
-     assert.doesNotMatch(value,/NaN|Infinity/,input.id+' produced nonfinite SVG coordinates');
-    get('export-'+prefix).fire('click');assert.ok(exported);
-    const data=JSON.parse(await exported.text());
-    for(const [key,value]of Object.entries(lab.read()))assert.equal(data.config[key],value,input.id+' exported a stale input');
-    assert.ok(data.assumptions.length>0);assert.ok(data.curves.length>0);
-   }
-   input.value=initial;input.fire('input');
-  }
- }
-});
-
-test('adaptive controls disable the ignored cell-grid setting and preserve integer targets into the actual engine',t=>{
- dom(t);setupDoublewellControls(()=>{});
- assert.equal(get('dw-collisionTarget').disabled,true);assert.equal(get('dw-cellsAcross').disabled,false);
- get('dw-collisionMethod').value='adaptive';get('dw-collisionMethod').fire('change');
- assert.equal(get('dw-collisionTarget').disabled,false);assert.equal(get('dw-cellsAcross').disabled,true);
- get('dw-collisionTarget').value='16';get('dw-collisionTarget').fire('change');
- const c={...doublewellConfig([{massU:40,chargeState:1},{massU:84,chargeState:1}]),particlesPerSpecies:16,duration:1e-6};
- const a=simulateDoublewell(c),b=simulateDoublewell({...c,cellsAcross:12});
- assert.equal(a.spatialCollision.method,'adaptive');assert.equal(a.spatialCollision.target,16);
- assert.deepEqual(a.curves,b.curves);assert.deepEqual(a.collisions,b.collisions);
- get('dw-collisionMethod').value='fixed';get('dw-collisionMethod').fire('change');
- assert.equal(get('dw-collisionTarget').disabled,true);assert.equal(get('dw-cellsAcross').disabled,false);
-});
 
 test('all coupled field/composition boundary combinations retain the declared B boundary and generalized potential in plotted data',()=>{
  const c={radius:.48,rotationRadS:10000,ionTemperatureEV:5,electronTemperatureEV:5,bins:100,

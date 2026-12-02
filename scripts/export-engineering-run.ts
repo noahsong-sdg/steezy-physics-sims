@@ -2,8 +2,8 @@
 import {readFileSync,writeFileSync,existsSync,mkdirSync} from 'node:fs';
 import {dirname} from 'node:path';
 import {createHash} from 'node:crypto';
-import {DEFAULT_COUPLED_TARGET,simulateCoupledTarget,targetConductionConfig} from '../src/coupled-target.js';
-import {producingCode} from '../src/producing-code.js';
+import {DEFAULT_COUPLED_TARGET,simulateCoupledTarget,targetConductionConfig} from '../src/apps/marathon/beam/coupled-target.js';
+import {producingCode} from '../src/core/provenance/producing-code.js';
 
 const [input,output,casePath,resolutionPath]=process.argv.slice(2);
 if(!input||!output||existsSync(output))throw new Error('Supply an input JSON and a fresh output JSON.');
@@ -25,6 +25,6 @@ const payload={...result,source,schemaVersion:'target-engineering-input-v1',prod
  caseSHA256:casePath?createHash('sha256').update(readFileSync(casePath)).digest('hex'):null,
  inputSHA256:createHash('sha256').update(bytes).digest('hex'),
  ...(resolutionPath?{resolutionSHA256:createHash('sha256').update(readFileSync(resolutionPath)).digest('hex')}:{}),
- conversionCodeSHA256:Object.fromEntries(['src/coupled-target.ts','src/target-conduction.ts','src/target-material.ts','src/target-isotopes.ts'].map(path=>[path,createHash('sha256').update(readFileSync(path)).digest('hex')]))};
+ conversionCodeSHA256:Object.fromEntries(['src/apps/marathon/beam/coupled-target.ts','src/apps/marathon/beam/target-conduction.ts','src/apps/marathon/beam/target-material.ts','src/apps/marathon/beam/target-isotopes.ts'].map(path=>[path,createHash('sha256').update(readFileSync(path)).digest('hex')]))};
 mkdirSync(dirname(output),{recursive:true});writeFileSync(output,JSON.stringify(payload,null,2)+'\n');
 console.log(`Exported ${result.history.length} samples with depth-resolved deposited power.`);

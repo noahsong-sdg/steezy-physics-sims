@@ -1,7 +1,7 @@
-import {requestSimulation,requestSimulationWithIdentity} from '../../src/worker-client.js';
-import type {SimulationRequest} from '../../src/worker-types.js';
-import type {simulate} from '../../src/physics.js';
-import type {solveEquilibrium} from '../../src/equilibrium-model.js';
+import {requestSimulation,requestSimulationWithIdentity} from '../../src/apps/marathon/worker/worker-client.js';
+import type {SimulationRequest} from '../../src/apps/marathon/worker/worker-types.js';
+import type {simulate} from '../../src/apps/marathon/reference/physics.js';
+import type {solveEquilibrium} from '../../src/apps/marathon/reference/equilibrium-model.js';
 
 declare const orbit:Extract<SimulationRequest,{kind:'orbit'}>;
 declare const equilibrium:Extract<SimulationRequest,{kind:'centrifuge'}>;

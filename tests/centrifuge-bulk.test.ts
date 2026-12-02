@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { centrifuge, type CentrifugeConfig } from '../src/centrifuge.js';
-import { centrifugeDiagnostics } from '../src/centrifuge-diagnostics.js';
-import { fixedBulkCentrifuge, solveBinaryBulk } from '../src/centrifuge-bulk.js';
+import { centrifuge, type CentrifugeConfig } from '../src/apps/marathon/reference/centrifuge.js';
+import { centrifugeDiagnostics } from '../src/apps/marathon/reference/centrifuge-diagnostics.js';
+import { fixedBulkCentrifuge, solveBinaryBulk } from '../src/apps/marathon/reference/centrifuge-bulk.js';
 
 const base: CentrifugeConfig = {
   radius: .48, rotationRadS: 10000, ionTemperatureEV: 5, electronTemperatureEV: 5, bins: 100,

@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {DEFAULT_FUEL_CENTRIFUGE,rotorResponse,simulateFuelCentrifuge} from '../src/fuel-centrifuge.js';
-import {DEFAULT_FUEL_THERMAL,simulateFuelOperation} from '../src/fuel-operation.js';
-import {sampleFuelTransport,simulateFuelTransport} from '../src/fuel-transport.js';
+import {DEFAULT_FUEL_CENTRIFUGE,rotorResponse,simulateFuelCentrifuge} from '../src/apps/marathon/centrifuge/fuel-centrifuge.js';
+import {DEFAULT_FUEL_THERMAL,simulateFuelOperation} from '../src/apps/marathon/centrifuge/fuel-operation.js';
+import {sampleFuelTransport,simulateFuelTransport} from '../src/apps/marathon/centrifuge/fuel-transport.js';
 
 const config={...DEFAULT_FUEL_CENTRIFUGE,radialDiffusivityM2S:1e-30};
 const clocks=[1e-5,3e-5,1e-4,3e-4,1e-3];

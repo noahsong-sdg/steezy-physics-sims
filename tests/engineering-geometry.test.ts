@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import {buildEngineeringGeometry,solverToScene,sceneToSolver} from '../src/engineering-geometry.js';
+import {buildEngineeringGeometry,solverToScene,sceneToSolver} from '../src/apps/marathon/view/engineering-geometry.js';
 
 const close=(a:number,b:number,tol=1e-7)=>assert.ok(Math.abs(a-b)<tol,`${a} != ${b}`);
 const defaults={radiusM:.48,lengthM:2.8};

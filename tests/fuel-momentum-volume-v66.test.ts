@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {createFuelMomentumGrid,advanceFuelMomentum} from '../src/fuel-momentum.js';
-import {advanceFuelAdvectedMomentum} from '../src/fuel-spatial-coupling.js';
+import {createFuelMomentumGrid,advanceFuelMomentum} from '../src/apps/marathon/centrifuge/fuel-momentum.js';
+import {advanceFuelAdvectedMomentum} from '../src/apps/marathon/centrifuge/fuel-spatial-coupling.js';
 
 const rho=2,mu=.3,L=.7,A=3,B=-2,R=1,rate=8*mu*B/rho;
 const close=(a:number,b:number)=>assert.ok(Math.abs(a-b)<2e-11*Math.max(1,Math.abs(a),Math.abs(b)),`${a} != ${b}`);

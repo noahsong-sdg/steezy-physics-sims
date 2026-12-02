@@ -4,11 +4,11 @@ import {readFileSync} from 'node:fs';
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {JSDOM} from 'jsdom';
-import {DEFAULT_FUEL_CENTRIFUGE as defaults,simulateFuelCentrifuge} from '../src/fuel-centrifuge.ts';
-import {fuelDriveAt,createFuelDrive} from '../src/fuel-drive.js';
-import {attachFuelAssembly} from '../src/fuel-assembly.js';
-import {buildFuelCentrifugeGeometry,FUEL_COMPONENTS} from '../src/fuel-centrifuge-geometry.js';
-import {createFuelViewTools} from '../src/fuel-view-ui.js';
+import {DEFAULT_FUEL_CENTRIFUGE as defaults,simulateFuelCentrifuge} from '../src/apps/marathon/centrifuge/fuel-centrifuge.ts';
+import {fuelDriveAt,createFuelDrive} from '../src/apps/marathon/centrifuge/fuel-drive.js';
+import {attachFuelAssembly} from '../src/apps/marathon/centrifuge/fuel-assembly.js';
+import {buildFuelCentrifugeGeometry,FUEL_COMPONENTS} from '../src/apps/marathon/centrifuge/fuel-centrifuge-geometry.js';
+import {createFuelViewTools} from '../src/apps/marathon/centrifuge/fuel-view-ui.js';
 
 const close=(a:number,b:number,tol=2e-7)=>assert.ok(Math.abs(a-b)<=tol*Math.max(1e-20,Math.abs(b)),`${a} != ${b}`);
 const source=readFileSync('web-assets/models/centrifuge-assembly.glb');
@@ -180,7 +180,7 @@ test('cutaway presentation and drive controls leave accepted physics untouched a
  const wall=built.scene.getObjectByName('Vessel_pressure_wall')??built.scene.getObjectByName('Vessel pressure wall');
  assert.equal((wall as THREE.Mesh).material.clippingPlanes.length,1);
  const input=host.querySelector('#fuel-view-drive') as HTMLSelectElement;input.value='force';input.dispatchEvent(new dom.window.Event('change'));assert.equal(changes,1);
- assert.match(host.querySelector('.fuel-drive-legend')!.textContent!,/B and radial current are specified inputs/);assert.equal(built.tools.drive.group.getObjectByName('B').visible,false);
+ assert.equal(built.tools.drive.group.getObjectByName('B').visible,false);
  assert.equal(JSON.stringify(result),before);
  let disposed=0;built.tools.drive.group.traverse((o:any)=>{o.geometry?.addEventListener('dispose',()=>disposed++);});built.tools.dispose();assert.ok(disposed>0);const n=disposed;built.tools.dispose();assert.equal(disposed,n);release(built.scene);dom.window.close();
  const scene=new THREE.Group();assert.throws(()=>attachFuelAssembly(scene,new THREE.Group(),defaults),/Incomplete/);

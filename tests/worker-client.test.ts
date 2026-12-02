@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {requestSimulation} from '../src/worker-client.js';
+import {requestSimulation} from '../src/apps/marathon/worker/worker-client.js';
 function fixture(){
  const sent:unknown[]=[];let terminated=0;
  const worker={onmessage:null as null|((event:{data:unknown})=>void),onerror:null as null|(()=>void),postMessage:(value:unknown)=>sent.push(value),terminate:()=>terminated++};

@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {centrifuge} from '../src/centrifuge.js';
-import {DEFAULT_CONFIG,simulate} from '../src/physics.js';
-import {equilibriumPresentation,rotatingPresentation} from '../src/focused-diagnostics.js';
-import {geometry,DEFAULT_GEOMETRY} from '../src/geometries.js';
-import {AMU,E_CHARGE} from '../src/physics.js';
-import {solveEquilibrium} from '../src/equilibrium-model.js';
+import {centrifuge} from '../src/apps/marathon/reference/centrifuge.js';
+import {DEFAULT_CONFIG,simulate} from '../src/apps/marathon/reference/physics.js';
+import {equilibriumPresentation,rotatingPresentation} from '../src/apps/marathon/reference/focused-diagnostics.js';
+import {geometry,DEFAULT_GEOMETRY} from '../src/apps/marathon/reference/geometries.js';
+import {AMU,E_CHARGE} from '../src/apps/marathon/reference/physics.js';
+import {solveEquilibrium} from '../src/apps/marathon/reference/equilibrium-model.js';
 const c={radius:.48,rotationRadS:10000,ionTemperatureEV:5,electronTemperatureEV:5,bins:400,
  species:[{massU:40,chargeState:1,axisFraction:.5},{massU:84,chargeState:1,axisFraction:.5}]};
 

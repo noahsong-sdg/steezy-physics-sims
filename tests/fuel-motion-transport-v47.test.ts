@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge} from '../src/fuel-centrifuge.js';
-import {simulateFuelTransport} from '../src/fuel-transport.js';
-import {createFuelMotion,fuelMotionState} from '../src/fuel-motion.js';
-import {comparisonDomain} from '../src/fuel-experiments.js';
+import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge} from '../src/apps/marathon/centrifuge/fuel-centrifuge.js';
+import {simulateFuelTransport} from '../src/apps/marathon/centrifuge/fuel-transport.js';
+import {createFuelMotion,fuelMotionState} from '../src/apps/marathon/centrifuge/fuel-motion.js';
+import {comparisonDomain} from '../src/apps/marathon/centrifuge/fuel-experiments.js';
 
 function fixture(overrides={}){
  const rotor=simulateFuelCentrifuge({...DEFAULT_FUEL_CENTRIFUGE,currentA:.06,lightFraction:.5,...overrides});

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {compareWarpReference,validateWarpReference,validateWarpCampaign} from '../scripts/compare-external-collisions.js';
-import {AMU,E_CHARGE,type Vec} from '../src/physics.js';
+import {AMU,E_CHARGE,type Vec} from '../src/apps/marathon/reference/physics.js';
 
 function fixture(){
  const species=[40,84].map((massU,k)=>({massU,massKG:massU*AMU,chargeC:E_CHARGE,

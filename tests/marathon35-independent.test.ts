@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {advanceTargetConduction, type TargetConductionConfig} from '../src/target-conduction.ts';
-import {firstFlightRay,simulateFirstFlightNeutrons} from '../src/neutron-transport.ts';
-import {simulateCoupledTarget,DEFAULT_COUPLED_TARGET} from '../src/coupled-target.ts';
-import {DEFAULT_FUSION_BEAM} from '../src/fusion-reactor.ts';
-import {stoppingForComposition,binImplantationDepths} from '../src/target-material.ts';
-import {E_CHARGE} from '../src/physics.ts';
+import {advanceTargetConduction, type TargetConductionConfig} from '../src/apps/marathon/beam/target-conduction.ts';
+import {firstFlightRay,simulateFirstFlightNeutrons} from '../src/apps/marathon/beam/neutron-transport.ts';
+import {simulateCoupledTarget,DEFAULT_COUPLED_TARGET} from '../src/apps/marathon/beam/coupled-target.ts';
+import {DEFAULT_FUSION_BEAM} from '../src/apps/marathon/beam/fusion-reactor.ts';
+import {stoppingForComposition,binImplantationDepths} from '../src/apps/marathon/beam/target-material.ts';
+import {E_CHARGE} from '../src/apps/marathon/reference/physics.ts';
 import {readFileSync} from 'node:fs';
 
 const close=(actual:number,expected:number,relative=1e-9,absolute=1e-12)=>

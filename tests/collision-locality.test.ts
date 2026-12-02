@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {adaptiveCollisionCells,collisionDensityDiagnostics} from '../src/collision-locality.js';
-import {collideCoulombCell} from '../src/coulomb.js';
-import {AMU,type Vec} from '../src/physics.js';
-import {DEFAULT_DOUBLEWELL,simulateDoublewell,validateDoublewell} from '../src/doublewell-dynamics.js';
+import {adaptiveCollisionCells,collisionDensityDiagnostics} from '../src/apps/marathon/reference/collision-locality.js';
+import {collideCoulombCell} from '../src/apps/marathon/reference/coulomb.js';
+import {AMU,type Vec} from '../src/apps/marathon/reference/physics.js';
+import {DEFAULT_DOUBLEWELL,simulateDoublewell,validateDoublewell} from '../src/apps/marathon/reference/doublewell-dynamics.js';
 
 function cloud(){
  const points:{position:Vec;velocity:Vec;massU:number;chargeState:number}[]=[];

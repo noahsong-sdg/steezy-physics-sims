@@ -1,13 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {surfaceState,sampleSurfaceField,type SurfaceRequest} from '../src/surface-state.js';
-import {simulate,DEFAULT_CONFIG,fields} from '../src/physics.js';
-import {geometry,DEFAULT_GEOMETRY} from '../src/geometries.js';
-import {solveEquilibrium} from '../src/equilibrium-model.js';
-import {simulateDoublewell,DEFAULT_DOUBLEWELL} from '../src/doublewell-dynamics.js';
-import {simulateCoupledTarget,DEFAULT_COUPLED_TARGET} from '../src/coupled-target.js';
-import {DEFAULT_FUSION_BEAM} from '../src/fusion-reactor.js';
-import {transport,DEFAULT_TRANSPORT} from '../src/transport.js';
+import {surfaceState,sampleSurfaceField,type SurfaceRequest} from '../src/apps/marathon/view/surface-state.js';
+import {simulate,DEFAULT_CONFIG,fields} from '../src/apps/marathon/reference/physics.js';
+import {geometry,DEFAULT_GEOMETRY} from '../src/apps/marathon/reference/geometries.js';
+import {solveEquilibrium} from '../src/apps/marathon/reference/equilibrium-model.js';
+import {simulateDoublewell,DEFAULT_DOUBLEWELL} from '../src/apps/marathon/reference/doublewell-dynamics.js';
+import {simulateCoupledTarget,DEFAULT_COUPLED_TARGET} from '../src/apps/marathon/beam/coupled-target.js';
+import {DEFAULT_FUSION_BEAM} from '../src/apps/marathon/beam/fusion-reactor.js';
+import {transport,DEFAULT_TRANSPORT} from '../src/apps/marathon/reference/transport.js';
 
 const request=(model:string,settings:any,result:any,extra:Partial<SurfaceRequest>={}):SurfaceRequest=>
  ({model,settings,result,acceptedModel:model,acceptedSettings:settings,...extra});

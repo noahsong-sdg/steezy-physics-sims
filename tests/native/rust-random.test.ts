@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {loadRustParticles} from '../../scripts/load-rust-particles.js';
-import {instantiateParticles} from '../../src/rust-coulomb.js';
+import {instantiateParticles} from '../../src/core/wasm/rust-coulomb.js';
 import {particleSourceFiles,particleBinaryFile} from '../../scripts/rust-particle-plugin.mjs';
-import {createRandomStream,type Counter128} from '../../src/random-stream.js';
+import {createRandomStream,type Counter128} from '../../src/core/math/random-stream.js';
 
 test('native buffered source and collision streams exactly match TypeScript across attach and refills',async()=>{
  for(const seed of [0,42,0xffffffff]){

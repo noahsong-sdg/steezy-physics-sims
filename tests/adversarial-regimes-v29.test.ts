@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {AMU,E_CHARGE,type Vec} from '../src/physics.js';
-import {EPSILON_0} from '../src/coulomb.js';
-import {DEFAULT_DOUBLEWELL,validateDoublewell,simulateDoublewell} from '../src/doublewell-dynamics.js';
-import {inspectDoublewellRegime} from '../src/doublewell-regime.js';
-import {quarticPotential} from '../src/doublewell-orbits.js';
-import {DEFAULT_FAILURE_BUDGETS,failureBudgets} from '../src/failure-budgets.js';
-import {section3Coverage} from '../src/failure-catalog.js';
+import {AMU,E_CHARGE,type Vec} from '../src/apps/marathon/reference/physics.js';
+import {EPSILON_0} from '../src/apps/marathon/reference/coulomb.js';
+import {DEFAULT_DOUBLEWELL,validateDoublewell,simulateDoublewell} from '../src/apps/marathon/reference/doublewell-dynamics.js';
+import {inspectDoublewellRegime} from '../src/apps/marathon/reference/doublewell-regime.js';
+import {quarticPotential} from '../src/apps/marathon/reference/doublewell-orbits.js';
+import {DEFAULT_FAILURE_BUDGETS,failureBudgets} from '../src/apps/marathon/reference/failure-budgets.js';
+import {section3Coverage} from '../src/apps/marathon/reference/failure-catalog.js';
 
 const close=(a:number,b:number)=>assert.ok(Math.abs(a-b)<=1e-10*Math.max(Math.abs(a),Math.abs(b),1e-20),`${a} != ${b}`);
 function thermal(massU:number,temperatureEV:number){

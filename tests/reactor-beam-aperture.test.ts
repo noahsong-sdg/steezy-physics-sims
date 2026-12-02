@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import {buildEngineeringGeometry} from '../src/engineering-geometry.js';
+import {buildEngineeringGeometry} from '../src/apps/marathon/view/engineering-geometry.js';
 
 for(const area of [1e-5,.01,.1])test(`SI extraction electrodes clear the prescribed ${area} m² beam`,t=>{
  const built=buildEngineeringGeometry({mode:'beam-target',beamAreaM2:area,filmThicknessM:1e-6,backingThicknessM:.001});

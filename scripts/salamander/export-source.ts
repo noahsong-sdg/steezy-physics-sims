@@ -1,9 +1,9 @@
 import {writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
-import {DEFAULT_FUSION_BEAM,simulateFusionBeam} from '../../src/fusion-reactor.js';
-import {DEFAULT_COUPLED_TARGET} from '../../src/coupled-target.js';
-import {E_CHARGE} from '../../src/physics.js';
+import {DEFAULT_FUSION_BEAM,simulateFusionBeam} from '../../src/apps/marathon/beam/fusion-reactor.js';
+import {DEFAULT_COUPLED_TARGET} from '../../src/apps/marathon/beam/coupled-target.js';
+import {E_CHARGE} from '../../src/apps/marathon/reference/physics.js';
 
 const intervals=Number(process.argv[3]??400);
 const frozen=process.argv[4]?JSON.parse(readFileSync(process.argv[4],'utf8')):null;
@@ -25,8 +25,14 @@ const neutronPower=bins.reduce((s,b)=>s+b.probability*b.energyEV*E_CHARGE,0)*bea
 if(Math.abs(neutronPower/result.neutronPowerW-1)>1e-10)throw Error('Source energy does not close.');
 if(Math.abs(bins.reduce((s,b)=>s+b.chargedHeatW,0)/result.targetLayerHeatW-1)>1e-10)
  throw Error('Charged-particle heat does not close.');
-const sources=['fusion-reactor.ts','coupled-target.ts','deuteron-stopping.ts','target-material.ts','physics.ts'];
+const sources:Record<string,string>={
+ 'fusion-reactor.ts':'../../src/apps/marathon/beam/fusion-reactor.ts',
+ 'coupled-target.ts':'../../src/apps/marathon/beam/coupled-target.ts',
+ 'deuteron-stopping.ts':'../../src/apps/marathon/beam/deuteron-stopping.ts',
+ 'target-material.ts':'../../src/apps/marathon/beam/target-material.ts',
+ 'physics.ts':'../../src/apps/marathon/reference/physics.ts',
+};
 writeFileSync(process.argv[2],JSON.stringify({beam,target,result,bins,sourceEVJ:E_CHARGE,
  radiusM:Math.sqrt(beam.beamAreaM2/Math.PI),
  formulaDensityPerM3:beam.materialColumnM2/target.filmThicknessM,
- hashes:Object.fromEntries(sources.map(f=>[f,createHash('sha256').update(readFileSync(new URL('../../src/'+f,import.meta.url))).digest('hex')]))},null,2)+'\n');
+ hashes:Object.fromEntries(Object.entries(sources).map(([f,rel])=>[f,createHash('sha256').update(readFileSync(new URL(rel,import.meta.url))).digest('hex')]))},null,2)+'\n');

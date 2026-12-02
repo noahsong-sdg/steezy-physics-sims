@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {JSDOM} from 'jsdom';
-import {mountSystemMap,SYSTEM_MAP_STAGES} from '../src/antares-system-map.js';
-import type {AntaresComponentId} from '../src/antares-lessons.js';
+import {mountSystemMap,SYSTEM_MAP_STAGES} from '../src/apps/antares/antares-system-map.js';
+import type {AntaresComponentId} from '../src/apps/antares/antares-lessons.js';
 
 test('system stages select real components and the experiment action uses the current selection',t=>{
  const dom=new JSDOM('<main></main>');t.after(()=>dom.window.close());const doc=dom.window.document;

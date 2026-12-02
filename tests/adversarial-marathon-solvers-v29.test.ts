@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {DEFAULT_FUSION_BEAM,simulateFusionBeam,dtCrossSectionM2} from '../src/fusion-reactor.js';
-import {simulateTargetLoading} from '../src/target-loading.js';
-import {simulateTargetExposure,DEFAULT_TARGET_EXPOSURE} from '../src/target-exposure.js';
-import {isotropicDiskReference} from '../src/neutron-geometry.js';
+import {DEFAULT_FUSION_BEAM,simulateFusionBeam,dtCrossSectionM2} from '../src/apps/marathon/beam/fusion-reactor.js';
+import {simulateTargetLoading} from '../src/apps/marathon/beam/target-loading.js';
+import {simulateTargetExposure,DEFAULT_TARGET_EXPOSURE} from '../src/apps/marathon/beam/target-exposure.js';
+import {isotropicDiskReference} from '../src/apps/marathon/beam/neutron-geometry.js';
 
 const close=(a:number,b:number,rel=1e-10,abs=0)=>assert.ok(Math.abs(a-b)<=abs+rel*Math.abs(b),`${a} != ${b}`);
 

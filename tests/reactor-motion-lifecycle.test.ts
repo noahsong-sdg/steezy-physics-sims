@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {JSDOM} from 'jsdom';
 import * as THREE from 'three';
-import {createApparatusViewer} from '../src/apparatus-viewer.js';
-import {sourceMotionState} from '../src/reactor-motion.js';
-import {DEFAULT_FUSION_BEAM,simulateFusionBeam} from '../src/fusion-reactor.js';
+import {createApparatusViewer} from '../src/apps/marathon/view/apparatus-viewer.js';
+import {sourceMotionState} from '../src/apps/marathon/view/reactor-motion.js';
+import {DEFAULT_FUSION_BEAM,simulateFusionBeam} from '../src/apps/marathon/beam/fusion-reactor.js';
 
 test('live updates preserve the RAF clock; document hiding pauses without replaying hidden time',async t=>{
  const dom=new JSDOM('<div id="frame"></div>'),doc=dom.window.document,frame=doc.querySelector<HTMLDivElement>('#frame')!;

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createFuelLiner,tungstenThermalProperties,invertTungstenEnthalpy,initialFuelLinerEnergy,fuelLinerState,advanceFuelLiner,advanceFuelThermal} from '../src/fuel-thermal.js';
+import {createFuelLiner,tungstenThermalProperties,invertTungstenEnthalpy,initialFuelLinerEnergy,fuelLinerState,advanceFuelLiner,advanceFuelThermal} from '../src/apps/marathon/centrifuge/fuel-thermal.js';
 
 // Independent published constitutive oracles, deliberately not differentiated
 // or integrated from production enthalpy/conductivity implementations.

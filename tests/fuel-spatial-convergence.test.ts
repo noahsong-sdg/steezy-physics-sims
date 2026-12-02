@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {assessSpatialRefinement,classifySpatialConvergence,restrictSpatialSnapshot} from '../src/fuel-spatial-convergence.js';
-import {DEFAULT_SPATIAL_EXPERIMENT} from '../src/fuel-spatial-experiment.js';
+import {assessSpatialRefinement,classifySpatialConvergence,restrictSpatialSnapshot} from '../src/apps/marathon/centrifuge/fuel-spatial-convergence.js';
+import {DEFAULT_SPATIAL_EXPERIMENT} from '../src/apps/marathon/centrifuge/fuel-spatial-experiment.js';
 const N=1e19,K=1.380649e-23;
 test('shared scoring preserves exact resolved equality and explicitly represents zero response',()=>{
  assert.equal(classifySpatialConvergence(1,0,0,1e-12,.02).status,'pass');

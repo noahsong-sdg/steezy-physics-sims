@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {AMU,E_CHARGE,type Vec} from '../src/physics.js';
-import {DEFAULT_DOUBLEWELL,doublewellRegime,simulateDoublewell} from '../src/doublewell-dynamics.js';
-import {inspectDoublewellRegime} from '../src/doublewell-regime.js';
+import {AMU,E_CHARGE,type Vec} from '../src/apps/marathon/reference/physics.js';
+import {DEFAULT_DOUBLEWELL,doublewellRegime,simulateDoublewell} from '../src/apps/marathon/reference/doublewell-dynamics.js';
+import {inspectDoublewellRegime} from '../src/apps/marathon/reference/doublewell-regime.js';
 
 function thermal(massU:number,temperatureEV:number,drift:Vec=[0,0,0],chargeState=1){
  // Six axis-aligned samples have exactly the requested unbiased 3D variance.

@@ -2,8 +2,8 @@ import {readFileSync,writeFileSync,existsSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {resolve,dirname,relative} from 'node:path';
 import {cpus,platform,arch,totalmem} from 'node:os';
-import {DEFAULT_DOUBLEWELL} from '../src/doublewell-dynamics.js';
-import {executeSeed,summarizeConvergence,validateConvergencePlan,type ConvergencePlan} from '../src/convergence.js';
+import {DEFAULT_DOUBLEWELL} from '../src/apps/marathon/reference/doublewell-dynamics.js';
+import {executeSeed,summarizeConvergence,validateConvergencePlan,type ConvergencePlan} from '../src/apps/marathon/reference/convergence.js';
 
 const root=resolve(import.meta.dirname,'..');
 const seeds=[101,202,303,404,505,606];
@@ -48,7 +48,7 @@ function collect(file:string){
   collect(existsSync(ts)?ts:path);
  }
 }
-collect(resolve(root,'src/convergence.ts'));collect(resolve(root,'scripts/run-convergence.ts'));
+collect(resolve(root,'src/apps/marathon/reference/convergence.ts'));collect(resolve(root,'scripts/run-convergence.ts'));
 collect(resolve(root,'package.json'));collect(resolve(root,'package-lock.json'));
 const hashes=Object.fromEntries([...sources].map(([file,text])=>[relative(root,file),createHash('sha256').update(text).digest('hex')]).sort(([a],[b])=>a.localeCompare(b)));
 const sourceHash=createHash('sha256').update(JSON.stringify(hashes)).digest('hex');

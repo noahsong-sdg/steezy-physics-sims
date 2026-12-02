@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import * as T from 'three';
-import {readVacancies,buildStaticStructure} from '../src/antares-vacancies.js';
+import {readVacancies,buildStaticStructure} from '../src/apps/antares/antares-vacancies.js';
 const record=()=>JSON.parse(readFileSync(new URL('../web-assets/data/antares-sic-vacancies.json',import.meta.url),'utf8'));
 test('static structures retain actual counts, energies, and separate configurations',()=>{
  const d=readVacancies(record());assert.ok(Object.values(d.checks).every(Boolean));

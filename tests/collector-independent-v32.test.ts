@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { advanceOrbit, AMU, E_CHARGE, firstHit, simulate, sourceVelocity, step, type Model, type Particle, type RunConfig, type Vec } from '../src/physics.ts';
+import { advanceOrbit, AMU, E_CHARGE, firstHit, simulate, sourceVelocity, step, type Model, type Particle, type RunConfig, type Vec } from '../src/apps/marathon/reference/physics.ts';
 
 // Analytic references are independent of the event polynomial and its root solver.
 const model=(magneticT=0,voltage=0):Model=>({radius:1,length:1,magneticT,voltage});

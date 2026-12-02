@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
 import {dirname,resolve} from 'node:path';
 import {documentationPage} from '../scripts/documentation-page.mjs';
-import {guideActions} from '../src/guide-topics.js';
+import {guideActions} from '../src/apps/marathon/course/guide-topics.js';
 import {understandingPage} from '../scripts/understanding-page.mjs';
 import {JSDOM} from 'jsdom';
 

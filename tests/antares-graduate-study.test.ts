@@ -1,8 +1,8 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {JSDOM} from 'jsdom';
-import {blockStudy,graduateTransportStudy,graduateTransportTheory,mountGraduateStudy} from '../src/antares-graduate-study.js';
-import {derivationMarkup} from '../src/antares-derivations.js';
+import {blockStudy,graduateTransportStudy,graduateTransportTheory,mountGraduateStudy} from '../src/apps/antares/antares-graduate-study.js';
+import {derivationMarkup} from '../src/apps/antares/antares-derivations.js';
 test('block averaging preserves the mean and exposes correlated groups',()=>{
  const values=[1,1,1,1,3,3,3,3,1,1,1,1,3,3,3,3];
  const frames=blockStudy(values,1),blocks=blockStudy(values,4);

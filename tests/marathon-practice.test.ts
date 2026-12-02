@@ -1,13 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {JSDOM} from 'jsdom';
-import {fuelAccount,BEAM_PRACTICE_RECORDS,BEAM_REQUIREMENTS,beamPracticeChoices,mountMarathonPractice,type FuelAccountInput} from '../src/marathon-practice.js';
-import {simulateCoupledTarget,DEFAULT_COUPLED_TARGET} from '../src/coupled-target.js';
-import {DEFAULT_FUSION_BEAM} from '../src/fusion-reactor.js';
-import {appendEngineeringDecision,componentDecision} from '../src/component-decisions.js';
-import {separatorComponents,fusionComponents} from '../src/component-catalog.js';
-import {FUEL_COMPONENTS} from '../src/fuel-centrifuge-geometry.js';
-import {setupPlantGuide,plantCycleDiagram} from '../src/guide-plant.js';
+import {fuelAccount,BEAM_PRACTICE_RECORDS,BEAM_REQUIREMENTS,beamPracticeChoices,mountMarathonPractice,type FuelAccountInput} from '../src/apps/marathon/course/marathon-practice.js';
+import {simulateCoupledTarget,DEFAULT_COUPLED_TARGET} from '../src/apps/marathon/beam/coupled-target.js';
+import {DEFAULT_FUSION_BEAM} from '../src/apps/marathon/beam/fusion-reactor.js';
+import {appendEngineeringDecision,componentDecision} from '../src/apps/marathon/view/component-decisions.js';
+import {separatorComponents,fusionComponents} from '../src/apps/marathon/view/component-catalog.js';
+import {FUEL_COMPONENTS} from '../src/apps/marathon/centrifuge/fuel-centrifuge-geometry.js';
+import {setupPlantGuide,plantCycleDiagram} from '../src/apps/marathon/course/guide-plant.js';
 
 const input:FuelAccountInput={burnGDay:1,burnFraction:.05,exhaustRecovery:.99,breedingRatio:1.2,extractionEfficiency:.95,delayDays:5,days:30,initialG:15};
 const close=(a:number,b:number,tolerance=1e-10)=>assert.ok(Math.abs(a-b)<=tolerance*Math.max(1,Math.abs(b)),`${a} != ${b}`);

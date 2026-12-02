@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {DEFAULT_FUSION_BEAM,type FusionBeamConfig} from '../src/fusion-reactor.js';
-import {DEFAULT_COUPLED_TARGET,simulateCoupledTarget,type CoupledTargetConfig} from '../src/coupled-target.js';
+import {DEFAULT_FUSION_BEAM,type FusionBeamConfig} from '../src/apps/marathon/beam/fusion-reactor.js';
+import {DEFAULT_COUPLED_TARGET,simulateCoupledTarget,type CoupledTargetConfig} from '../src/apps/marathon/beam/coupled-target.js';
 
 const beam: FusionBeamConfig={...DEFAULT_FUSION_BEAM,stoppingModel:'geant4-bragg',materialColumnM2:1e21,
  targetColumnM2:7e20,beamCurrentA:0,exposureS:.03};

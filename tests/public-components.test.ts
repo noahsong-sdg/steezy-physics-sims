@@ -16,7 +16,7 @@ test('component receipt audit rejects missing, duplicate, nonfinite, stale, and 
   (r:any)=>{r.rows[0].actual=NaN;},(r:any)=>{r.rows[0].limit=1e9;},
   (r:any)=>{r.rows[0].error=99;},(r:any)=>{r.rows[0].pass=false;},
   (r:any)=>{r.rows[0].gate='power';},(r:any)=>{r.sourceHash='0'.repeat(64);},
-  (r:any)=>{delete r.sourceFiles['src/fuel-current.ts'];},
+  (r:any)=>{delete r.sourceFiles['src/apps/marathon/centrifuge/fuel-current.ts'];},
   (r:any)=>{r.schemaVersion=0;},(r:any)=>{r.numericallyVerified=false;},
   (r:any)=>{r.experimentallyQualified=true;},
  ]){

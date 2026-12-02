@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {resolveMaterialGeometry,stoppingDomainForFilm,DT_ONLY_OUTPUT} from '../src/material-realism.js';
-import {advanceLithiumCoating,COATING_PACKING_ROUNDOFF_BOUND,type LithiumCoatingConfig} from '../src/lithium-coating.js';
-import {DEFAULT_COUPLED_TARGET,simulateCoupledTarget} from '../src/coupled-target.js';
-import {DEFAULT_FUSION_BEAM} from '../src/fusion-reactor.js';
-import {stoppingForComposition} from '../src/target-material.js';
+import {resolveMaterialGeometry,stoppingDomainForFilm,DT_ONLY_OUTPUT} from '../src/apps/marathon/beam/material-realism.js';
+import {advanceLithiumCoating,COATING_PACKING_ROUNDOFF_BOUND,type LithiumCoatingConfig} from '../src/apps/marathon/beam/lithium-coating.js';
+import {DEFAULT_COUPLED_TARGET,simulateCoupledTarget} from '../src/apps/marathon/beam/coupled-target.js';
+import {DEFAULT_FUSION_BEAM} from '../src/apps/marathon/beam/fusion-reactor.js';
+import {stoppingForComposition} from '../src/apps/marathon/beam/target-material.js';
 
 const close=(a:number,b:number,tol=2e-12)=>assert.ok(Math.abs(a-b)<=tol*Math.max(1,Math.abs(a),Math.abs(b)),`${a} != ${b}`);
 const initial={lithiumColumnM2:1e22,tritiumColumnM2:3e21,deuteriumColumnM2:2e21,sensibleEnergyJm2:100};

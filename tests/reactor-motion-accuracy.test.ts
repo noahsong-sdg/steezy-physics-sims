@@ -2,9 +2,9 @@ import test,{type TestContext} from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
 import {JSDOM} from 'jsdom';
-import {DEFAULT_FUSION_BEAM,simulateFusionBeam} from '../src/fusion-reactor.js';
-import {sourceMotionState,type BeamMotionState} from '../src/reactor-motion.js';
-import {createReactorMotionLayer} from '../src/reactor-motion-layer.js';
+import {DEFAULT_FUSION_BEAM,simulateFusionBeam} from '../src/apps/marathon/beam/fusion-reactor.js';
+import {sourceMotionState,type BeamMotionState} from '../src/apps/marathon/view/reactor-motion.js';
+import {createReactorMotionLayer} from '../src/apps/marathon/view/reactor-motion-layer.js';
 
 const CHARGE=1.602176634e-19,ATOMIC_MASS=1.66053906660e-27;
 const close=(actual:number,expected:number,tolerance=5e-6)=>assert.ok(Math.abs(actual-expected)<tolerance,`${actual} ≠ ${expected}`);

@@ -6,9 +6,9 @@ import {homedir,tmpdir} from 'node:os';
 import {spawnSync} from 'node:child_process';
 import {performance} from 'node:perf_hooks';
 import {fileURLToPath} from 'node:url';
-import {DEFAULT_FUSION_BEAM,type FusionBeamConfig} from '../../src/fusion-reactor.js';
-import {DEFAULT_COUPLED_TARGET,simulateCoupledTarget,type CoupledTargetConfig} from '../../src/coupled-target.js';
-import {simulateCoupledTargetWasm,type CoupledTargetResult} from '../../src/rust-coupled-target.js';
+import {DEFAULT_FUSION_BEAM,type FusionBeamConfig} from '../../src/apps/marathon/beam/fusion-reactor.js';
+import {DEFAULT_COUPLED_TARGET,simulateCoupledTarget,type CoupledTargetConfig} from '../../src/apps/marathon/beam/coupled-target.js';
+import {simulateCoupledTargetWasm,type CoupledTargetResult} from '../../src/apps/marathon/worker/rust-coupled-target.js';
 import salamander from '../../web-assets/marathon-reference/salamander-beam-target.json' with {type:'json'};
 
 const REPO_ROOT=fileURLToPath(new URL('../..',import.meta.url));

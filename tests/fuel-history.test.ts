@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {JSDOM} from 'jsdom';
-import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge} from '../src/fuel-centrifuge.js';
-import {simulateFuelTransport,sampleFuelTransport} from '../src/fuel-transport.js';
-import {fuelHistoryCurve} from '../src/fuel-history.js';
-import {renderPlots} from '../src/laboratory.js';
+import {DEFAULT_FUEL_CENTRIFUGE,simulateFuelCentrifuge} from '../src/apps/marathon/centrifuge/fuel-centrifuge.js';
+import {simulateFuelTransport,sampleFuelTransport} from '../src/apps/marathon/centrifuge/fuel-transport.js';
+import {fuelHistoryCurve} from '../src/apps/marathon/centrifuge/fuel-history.js';
+import {renderPlots} from '../src/ui/plots/laboratory.js';
 
 test('revealed energy and speed reconstruct conserved state between knots, including changing inertia',t=>{
  const rotor=simulateFuelCentrifuge({...DEFAULT_FUEL_CENTRIFUGE,currentA:.06,lightFraction:.5});

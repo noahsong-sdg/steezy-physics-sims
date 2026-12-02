@@ -3,22 +3,21 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "test": "tsx --test tests/*.test.ts",
-    "typecheck": "tsc --noEmit --checkers 1 && tsc --noEmit --checkers 1 -p tsconfig.contracts.json",
-    "build": "tsx scripts/qualify-gltf.ts && node scripts/build.mjs",
+    "dev": "node scripts/render-site.mjs && vite",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.tooling.json && npm run typecheck:boundaries",
+    "build": "node scripts/build.mjs",
     "build:particles": "tsx scripts/build-rust-particles.ts",
     "check:assets": "python3 blender/check_assets.py",
     "check:site": "node scripts/check-site.mjs",
     "lint": "eslint src --max-warnings 0",
-    "typecheck:infrastructure": "tsc --noEmit --checkers 1 -p tsconfig.infrastructure.json",
     "test:browser": "playwright test",
     "check:gltf": "tsx scripts/check-gltf.ts",
     "release:seal": "tsx scripts/release-manifest.ts seal",
     "release:verify": "tsx scripts/release-manifest.ts verify",
     "render:assembly": "python3 blender/render.py assembly",
-    "typecheck:tests": "tsc --noEmit --checkers 1 -p tsconfig.tests.json",
-    "typecheck:boundaries": "tsc --noEmit --checkers 1 -p tsconfig.boundaries.json"
+    "qualify:gltf": "tsx scripts/qualify-gltf.ts",
+    "typecheck:boundaries": "tsc --ignoreConfig --noEmit --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --target ES2022 --module NodeNext --allowImportingTsExtensions --types node scripts/types/*.ts"
   },
   "devDependencies": {
     "@types/three": "0.187.0",
@@ -26,9 +25,8 @@
     "katex": "0.19.1",
     "marked": "18.2.1",
     "tsx": "4.23.15",
-    "typescript": "npm:@typescript/typescript6@6.0.2",
+    "typescript": "6.0.3",
     "vite": "8.3.8",
-    "@typescript/native": "npm:typescript@7.0.2",
     "@types/node": "26.6.6",
     "@types/jsdom": "30.0.0",
     "eslint": "10.15.0",
@@ -43,11 +41,6 @@
   },
   "dependencies": {
     "three": "0.187.0"
-  },
-  "overrides": {
-    "miniflare": {
-      "ws": "8.23.0"
-    }
   },
   "engines": {
     "node": ">=26.13.1 <27",

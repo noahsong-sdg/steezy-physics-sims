@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {createFuelRadialProjection} from '../src/fuel-radial-projection.js';
+import {createFuelRadialProjection} from '../src/apps/marathon/centrifuge/fuel-radial-projection.js';
 const sum=(v:readonly number[])=>v.reduce((a,b)=>a+b,0);
 test('nested q projection conserves integrated torque, heat and signed non-rigid work',()=>{
  const p=createFuelRadialProjection(8,2),omega=[3,-1,5,1,-8,2,4,-2],torque=[7,-3];

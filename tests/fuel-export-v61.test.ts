@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {fuelExportBlob,fuelExportGzipBlob} from '../src/fuel-export.js';
+import {fuelExportBlob,fuelExportGzipBlob} from '../src/apps/marathon/centrifuge/fuel-export.js';
 
 test('chunked fuel export has exactly the native JSON bytes, schema and property order',async()=>{
  const cases=[

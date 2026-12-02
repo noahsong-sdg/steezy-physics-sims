@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {simulate,DEFAULT_CONFIG,E_CHARGE,AMU} from '../src/physics.js';
+import {simulate,DEFAULT_CONFIG,E_CHARGE,AMU} from '../src/apps/marathon/reference/physics.js';
 
 test('an absorbing boundary cannot bypass the collision-resolution invariant',()=>{
   assert.throws(()=>simulate({...DEFAULT_CONFIG,magneticT:0,voltage:0,particlesPerSpecies:1,

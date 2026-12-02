@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {DEFAULT_DOUBLEWELL,simulateDoublewell} from '../src/doublewell-dynamics.js';
-import {summarizeConvergence,validateConvergencePlan,seedInterval,equivalence,type ConvergencePlan,type SeedRun} from '../src/convergence.js';
+import {DEFAULT_DOUBLEWELL,simulateDoublewell} from '../src/apps/marathon/reference/doublewell-dynamics.js';
+import {summarizeConvergence,validateConvergencePlan,seedInterval,equivalence,type ConvergencePlan,type SeedRun} from '../src/apps/marathon/reference/convergence.js';
 
 function plan():ConvergencePlan{
  const base={...DEFAULT_DOUBLEWELL,collisions:false,duration:1e-6};

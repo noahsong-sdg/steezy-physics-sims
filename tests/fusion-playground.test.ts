@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {DEFAULT_FUSION_BEAM,simulateFusionBeam} from '../src/fusion-reactor.js';
-import {fusionPlaygroundData} from '../src/fusion-playground.js';
+import {DEFAULT_FUSION_BEAM,simulateFusionBeam} from '../src/apps/marathon/beam/fusion-reactor.js';
+import {fusionPlaygroundData} from '../src/apps/marathon/beam/fusion-playground.js';
 
 test('material energy scan reports unsupported tail points without discarding a valid selected source',()=>{
  const source=simulateFusionBeam({...DEFAULT_FUSION_BEAM,stoppingModel:'geant4-bragg',

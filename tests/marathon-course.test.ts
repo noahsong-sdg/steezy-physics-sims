@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {JSDOM} from 'jsdom';
-import {lessons,evidence,COURSE_EDITION,COURSE_KEY,restoreState,emptyState,calculationPass,lessonPass} from '../src/marathon-course.js';
-import {setupMarathonCourse} from '../src/marathon-course-ui.js';
+import {lessons,evidence,COURSE_EDITION,COURSE_KEY,restoreState,emptyState,calculationPass,lessonPass} from '../src/apps/marathon/course/marathon-course.js';
+import {setupMarathonCourse} from '../src/apps/marathon/course/marathon-course-ui.js';
 
 test('course covers the system and requires distinct evidence and model limits',()=>{
  assert.equal(lessons.length,10);assert.equal(new Set(lessons.map(l=>l.id)).size,10);
@@ -59,7 +59,7 @@ test('unavailable browser storage keeps the course usable and reports its sessio
 });
 
 test('embedded practice preserves saved course answers and keeps tutorial navigation separate',async()=>{
- const {tutorialPractice,practiceDestination}=await import('../src/marathon-course.js');
+ const {tutorialPractice,practiceDestination}=await import('../src/apps/marathon/course/marathon-course.js');
  const ids=tutorialPractice.flatMap(t=>t.ids);assert.equal(new Set(ids).size,11);
  for(const l of lessons)assert.equal(ids.filter(id=>id===l.id).length,1);
  assert.equal(practiceDestination('heat'),'/tutorial-03.html#practice-heat');

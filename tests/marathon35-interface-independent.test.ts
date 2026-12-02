@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {splitInterfaceHeat} from '../src/coupled-target.ts';
-import {advanceTargetConduction} from '../src/target-conduction.ts';
+import {splitInterfaceHeat} from '../src/apps/marathon/beam/coupled-target.ts';
+import {advanceTargetConduction} from '../src/apps/marathon/beam/target-conduction.ts';
 const close=(a:number,b:number)=>assert.ok(Math.abs(a-b)<=2e-12*Math.max(1,Math.abs(b)),`${a} != ${b}`);
 test('independent eliminated heated face obeys its original three-node equations',()=>{
  for(const [rl,rr] of [[.2,.8],[1e-12,.3],[.7,1e-12],[.3,.3],[1e8,.01]]){

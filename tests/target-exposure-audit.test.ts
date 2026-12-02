@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {DEFAULT_FUSION_BEAM,simulateFusionBeam} from '../src/fusion-reactor.js';
-import {DEFAULT_TARGET_EXPOSURE,simulateTargetExposure} from '../src/target-exposure.js';
+import {DEFAULT_FUSION_BEAM,simulateFusionBeam} from '../src/apps/marathon/beam/fusion-reactor.js';
+import {DEFAULT_TARGET_EXPOSURE,simulateTargetExposure} from '../src/apps/marathon/beam/target-exposure.js';
 
 const beam=(overrides={})=>simulateFusionBeam({...DEFAULT_FUSION_BEAM,...overrides});
 function close(actual:number,expected:number,relative=2e-11,absolute=1e-10){

@@ -8,7 +8,7 @@ import {execFileSync} from 'node:child_process';
 test('transport export preserves defaults and accepts the actual delivered source',t=>{
  const dir=mkdtempSync(join(tmpdir(),'delivered-source-'));t.after(()=>rmSync(dir,{recursive:true,force:true}));
  const exportTo=(name:string,frozen?:string)=>{
-  const path=join(dir,name);execFileSync(resolve('node_modules/.bin/tsx'),['scripts/salamander/export-source.ts',path,'400',...(frozen?[frozen]:[])]);
+  const path=join(dir,name);execFileSync(process.execPath,['--import','tsx','scripts/salamander/export-source.ts',path,'400',...(frozen?[frozen]:[])]);
   return JSON.parse(readFileSync(path,'utf8'));
  };
  const defaults=exportTo('default.json');

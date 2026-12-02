@@ -4,8 +4,8 @@ import {mkdtempSync,readFileSync,writeFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
 import {spawnSync} from 'node:child_process';
-import {DEFAULT_DOUBLEWELL} from '../src/doublewell-dynamics.js';
-import {validateConvergencePlan} from '../src/convergence.js';
+import {DEFAULT_DOUBLEWELL} from '../src/apps/marathon/reference/doublewell-dynamics.js';
+import {validateConvergencePlan} from '../src/apps/marathon/reference/convergence.js';
 
 const runner=resolve('scripts/run-convergence.ts');
 const run=(args:string[])=>spawnSync(process.execPath,['--import','tsx',runner,...args],{encoding:'utf8'});

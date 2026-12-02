@@ -41,9 +41,9 @@ test('reference rejects trajectories and coefficients outside its physical domai
 });
 
 import {referenceDeposition} from '../scripts/reference-target-deposition.js';
-import {simulateCoupledTarget,DEFAULT_COUPLED_TARGET} from '../src/coupled-target.js';
-import {DEFAULT_FUSION_BEAM} from '../src/fusion-reactor.js';
-import {E_CHARGE} from '../src/physics.js';
+import {simulateCoupledTarget,DEFAULT_COUPLED_TARGET} from '../src/apps/marathon/beam/coupled-target.js';
+import {DEFAULT_FUSION_BEAM} from '../src/apps/marathon/beam/fusion-reactor.js';
+import {E_CHARGE} from '../src/apps/marathon/reference/physics.js';
 const source=()=>{
  const beam={...DEFAULT_FUSION_BEAM,stoppingModel:'geant4-bragg' as const,beamCurrentA:.01,beamEnergyKeV:100,
   materialColumnM2:1e21,targetColumnM2:5e20,exposureS:1e-5};

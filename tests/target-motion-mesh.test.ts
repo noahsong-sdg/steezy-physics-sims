@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {DEFAULT_COUPLED_TARGET,simulateCoupledTarget} from '../src/coupled-target.js';
-import {DEFAULT_FUSION_BEAM} from '../src/fusion-reactor.js';
-import {targetMotionState} from '../src/reactor-motion.js';
-import {renderedRun} from '../src/rendered-run.js';
+import {DEFAULT_COUPLED_TARGET,simulateCoupledTarget} from '../src/apps/marathon/beam/coupled-target.js';
+import {DEFAULT_FUSION_BEAM} from '../src/apps/marathon/beam/fusion-reactor.js';
+import {targetMotionState} from '../src/apps/marathon/view/reactor-motion.js';
+import {renderedRun} from '../src/apps/marathon/beam/rendered-run.js';
 
 test('motion and new animation exports retain graded backing depths and physical flux',()=>{
  const source={...DEFAULT_FUSION_BEAM,stoppingModel:'geant4-bragg' as const,materialColumnM2:1e21,targetColumnM2:1e21,beamCurrentA:0,exposureS:.01};

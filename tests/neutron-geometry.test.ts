@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {isotropicDiskReference} from '../src/neutron-geometry.js';
-import {setupNeutronGeometry} from '../src/neutron-geometry-ui.js';
-import {setupFusionLaboratory} from '../src/fusion-ui.js';
-import {DEFAULT_FUSION_BEAM,simulateFusionBeam} from '../src/fusion-reactor.js';
+import {isotropicDiskReference} from '../src/apps/marathon/beam/neutron-geometry.js';
+import {setupNeutronGeometry} from '../src/apps/marathon/beam/neutron-geometry-ui.js';
+import {setupFusionLaboratory} from '../src/apps/marathon/beam/fusion-ui.js';
+import {DEFAULT_FUSION_BEAM,simulateFusionBeam} from '../src/apps/marathon/beam/fusion-reactor.js';
 
 const reference=(distanceM:number,sampleAreaM2=1,neutronRateS=1)=>isotropicDiskReference({distanceM,sampleAreaM2,neutronRateS});
 test('disk solid angle has hemisphere, zero-source and stable far-field limits',()=>{

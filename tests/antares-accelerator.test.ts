@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {ACCELERATOR_CONCEPTS,acceleratorValue} from '../src/antares-accelerator.js';
+import {ACCELERATOR_CONCEPTS,acceleratorValue} from '../src/apps/antares/antares-accelerator.js';
 
 test('charge forces vanish for the neutral test particle and scale with the field',()=>{
  for(const concept of ['electric','magnetic'] as const){

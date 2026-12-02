@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createFuelCurrentSolver, type FuelCurrentSetup} from '../src/fuel-current.js';
+import {createFuelCurrentSolver, type FuelCurrentSetup} from '../src/apps/marathon/centrifuge/fuel-current.js';
 const setup:FuelCurrentSetup={radialEdgesM:[0,.03,.06],axialEdgesM:[0,.07,.14],
  sigmaPerpSM:[.03,.03,.03,.03],sigmaParallelSM:[.3,.3,.3,.3],magneticT:.2,
  innerVoltageV:[null,null],outerVoltageV:[4,4],lowerVoltageV:[0,0],upperVoltageV:[0,0]};

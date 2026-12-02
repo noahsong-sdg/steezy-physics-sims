@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {validateOrbitReference,compareOrbitReference} from '../scripts/compare-external-orbits.js';
-import {AMU,E_CHARGE} from '../src/physics.js';
+import {AMU,E_CHARGE} from '../src/apps/marathon/reference/physics.js';
 
 const fixture=()=>({schemaVersion:1,solver:'SciML OrdinaryDiffEqVerner.Vern9',
  constants:{elementaryChargeC:E_CHARGE,atomicMassUnitKG:AMU},sourceHashes:{reference:'a'.repeat(64)},

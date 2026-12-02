@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadRustParticles} from '../../scripts/load-rust-particles.js';
-import {advanceDoublewell,type DoublewellModel} from '../../src/doublewell-orbits.js';
-import {AMU,E_CHARGE,type Particle} from '../../src/physics.js';
+import {advanceDoublewell,type DoublewellModel} from '../../src/apps/marathon/reference/doublewell-orbits.js';
+import {AMU,E_CHARGE,type Particle} from '../../src/apps/marathon/reference/physics.js';
 const species={massU:40,chargeState:1};
 const base:DoublewellModel={radius:1,length:2,magneticT:0,voltage:0,quadraticShape:1};
 function compare(a:ReturnType<typeof advanceDoublewell>,b:ReturnType<typeof advanceDoublewell>,dt:number){
@@ -57,7 +57,7 @@ test('native gyro impact times converge against an independent circular orbit',a
  }finally{kernel.dispose();}
 });
 test('native contacts match randomized near-wall and surface states without changing error decisions',async()=>{
- const {createRandomStream}=await import('../../src/random-stream.js');const random=createRandomStream(20261128,17),kernel=await loadRustParticles(true);
+ const {createRandomStream}=await import('../../src/core/math/random-stream.js');const random=createRandomStream(20261128,17),kernel=await loadRustParticles(true);
  try{for(let i=0;i<3000;i++){
   const angle=2*Math.PI*random(),radius=.2*(1-(i%20===0?0:random()*1e-3));
   const p:Particle={position:[radius*Math.cos(angle),radius*Math.sin(angle),i%50===0?0:2*random()],velocity:[1e5*(random()-.5),1e5*(random()-.5),2e4*(random()-.5)]};

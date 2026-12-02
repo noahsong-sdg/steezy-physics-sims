@@ -1,6 +1,6 @@
 import {strict as assert} from 'node:assert';
 import {test} from 'node:test';
-import {createRandomStream,philox4x32,type Counter128,type PhiloxKey,RANDOM_STREAM_VERSION} from '../src/random-stream.js';
+import {createRandomStream,philox4x32,type Counter128,type PhiloxKey,RANDOM_STREAM_VERSION} from '../src/core/math/random-stream.js';
 
 test('all upstream Philox4x32 ten-round known-answer vectors',()=>{
   // Official tests/kat_vectors at Random123 commit named in the module.

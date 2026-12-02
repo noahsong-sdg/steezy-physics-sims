@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {simulate,DEFAULT_CONFIG,AMU,E_CHARGE,sourceVelocity,step,firstHit,type Particle} from '../src/physics.js';
-import {collisionProbability,elasticCollision} from '../src/collisions.js';
+import {simulate,DEFAULT_CONFIG,AMU,E_CHARGE,sourceVelocity,step,firstHit,type Particle} from '../src/apps/marathon/reference/physics.js';
+import {collisionProbability,elasticCollision} from '../src/apps/marathon/reference/collisions.js';
 
 test('display polylines resolve gyration even at the largest allowed physical step',()=>{
  const omega=E_CHARGE*.1/(40*AMU),c={...DEFAULT_CONFIG,voltage:0,particlesPerSpecies:1,

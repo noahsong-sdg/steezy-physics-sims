@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {AMU,E_CHARGE,type Vec} from '../src/physics.js';
-import {PROTON_MASS_U} from '../src/hydrogen-charge-exchange.js';
-import {DEFAULT_HYDROGEN_TRACER,hydrogenHelix,uninterruptedHydrogenExit,neutralHydrogenExit,traceHydrogenFirstCapture,simulateHydrogenTracer,validateHydrogenTracer} from '../src/hydrogen-tracer.js';
+import {AMU,E_CHARGE,type Vec} from '../src/apps/marathon/reference/physics.js';
+import {PROTON_MASS_U} from '../src/apps/marathon/reference/hydrogen-charge-exchange.js';
+import {DEFAULT_HYDROGEN_TRACER,hydrogenHelix,uninterruptedHydrogenExit,neutralHydrogenExit,traceHydrogenFirstCapture,simulateHydrogenTracer,validateHydrogenTracer} from '../src/apps/marathon/reference/hydrogen-tracer.js';
 
 const mass=PROTON_MASS_U*AMU;
 const norm=(v:Vec)=>Math.hypot(...v);
