@@ -22,7 +22,8 @@ The build creates additional public pages. Start with `scripts/build.mjs` and `v
 
 - Entry and subject routing: `src/antares-entry.ts` → `src/antares-workspace.ts`.
 - Reactor and materials: `src/antares-ui.ts` → lessons, chapters, transport records, and `src/antares-scene.ts`.
-- Accelerator: `src/antares-accelerator-page.ts` → `src/antares-accelerator-ui.ts` → `src/antares-accelerator.ts` and `src/antares-accelerator-scene.ts`.
+- Graduate accelerator transport: `src/beam-study.ts` → `src/beam-transport.ts`, `src/beam-scene.ts`, and `src/beam-reading.ts`. See [model and verification protocol](ANTARES-BEAM-TRANSPORT.md).
+- Accelerator introduction: `src/antares-accelerator-page.ts` → `src/antares-accelerator-ui.ts` → `src/antares-accelerator.ts` and `src/antares-accelerator-scene.ts`.
 - Derivations: `src/antares-derivations.ts` and graduate materials modules.
 - Visual design: `docs/design/3D-RENDERING-STYLE-GUIDELINES.md`.
 

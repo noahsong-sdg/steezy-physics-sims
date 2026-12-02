@@ -68,4 +68,4 @@ Add each only when the learning question needs it. They are outside the first gr
 3. Error scans, engineering comparison, reproducibility bundle, and learner review.
 4. Optional space-charge extension after the independent-particle baseline passes.
 
-This document evaluates the work. It does not implement the graduate upgrade or establish Antares's accelerator requirements.
+The bounded linear beam-transport study is now implemented. See [the implementation and verification protocol](../ANTARES-BEAM-TRANSPORT.md) for its numerical evidence and remaining gates. This study does not establish Antares's accelerator requirements.

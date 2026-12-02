@@ -127,7 +127,7 @@ test('styled menus keep selection, keyboard, pointer and label behavior',async({
  await page.locator('#reactor-sequence>summary').click();await page.locator('#flow-position').fill('0.5');await expect(menu).toHaveText('Primary heat exchanger');
  await expect(page.locator('#study-figure-1 figcaption')).toContainText('are not Antares specifications.');
  for(const path of ['/antares-reactor.html','/antares-materials.html','/antares-accelerator.html']){
-  await page.goto(path);await expect(page.locator('.study-visuals')).toBeVisible();
+  await page.goto(path);const figures=page.locator('.study-visuals');await expect(figures).toHaveCount(path.includes('accelerator')?2:1);for(const figure of await figures.all())await expect(figure).toBeVisible();
   await expect(page.locator('select:not(.select-menu-native)')).toHaveCount(0);
  }
  await page.getByRole('combobox',{name:'Select a machine'}).click();await page.locator('#machine-navigation [role=option]').first().click();await expect(page).not.toHaveURL(/antares/);
