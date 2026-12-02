@@ -1,10 +1,42 @@
-#transport-comparison{margin:24px 0;padding:16px 0;border-block:1px solid var(--line)}
-#transport-comparison summary{font-size:18px}
-#transport-comparison svg{display:block;width:100%;max-width:700px;height:auto}
-#transport-comparison-parameters{max-width:100%;overflow-x:auto}
-#transport-comparison table{width:100%;border-collapse:collapse;font-size:14px}
-#transport-comparison th,#transport-comparison td{padding:10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
-#transport-comparison th{font-weight:500}
-#transport-comparison code{overflow-wrap:anywhere}
-#transport-comparison dd{margin:4px 0 12px}
-#transport-comparison button{min-height:44px}
+#transport-comparison {
+  margin: 24px 0;
+  padding: 16px 0;
+  border-block: 1px solid var(--line);
+}
+#transport-comparison summary {
+  font-size: 18px;
+}
+#transport-comparison svg {
+  display: block;
+  width: 100%;
+  max-width: 700px;
+  height: auto;
+}
+#transport-comparison-parameters {
+  max-width: 100%;
+  overflow-x: auto;
+}
+#transport-comparison table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+#transport-comparison th,
+#transport-comparison td {
+  padding: 10px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+#transport-comparison th {
+  font-weight: 500;
+}
+#transport-comparison code {
+  overflow-wrap: anywhere;
+}
+#transport-comparison dd {
+  margin: 4px 0 12px;
+}
+#transport-comparison button {
+  min-height: 44px;
+}

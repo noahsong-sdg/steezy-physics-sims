@@ -1,18 +1,32 @@
-import {Marked} from 'marked';
-import {releaseSourceBase} from './release-links.mjs';
+import { Marked } from 'marked';
+import { releaseSourceBase } from './release-links.mjs';
 
 /** @param {string} value */
-const escape=value=>value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const escape = (value) =>
+  value
+    .replaceAll('&', '&amp;')
+    .replaceAll('"', '&quot;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;');
 
 /** Build the reviewed repository report. User-supplied Markdown is not an input. */
 /** @param {string} markdown @param {string} revision */
-export function qualificationPage(markdown,revision){
- const evidenceBase=releaseSourceBase(revision)+'docs/';
- const parser=new Marked({renderer:{link({href,tokens}){
-  return `<a href="${escape(new URL(href,evidenceBase).href)}">${this.parser.parseInline(tokens)}</a>`;
- }}});
- const content=parser.parse(markdown.replace('../scientific/public-data-campaign/results/comparison.png','/qualification-comparison.png'));
- return `<!doctype html>
+export function qualificationPage(markdown, revision) {
+  const evidenceBase = releaseSourceBase(revision) + 'docs/';
+  const parser = new Marked({
+    renderer: {
+      link({ href, tokens }) {
+        return `<a href="${escape(new URL(href, evidenceBase).href)}">${this.parser.parseInline(tokens)}</a>`;
+      },
+    },
+  });
+  const content = parser.parse(
+    markdown.replace(
+      '../scientific/public-data-campaign/results/comparison.png',
+      '/qualification-comparison.png',
+    ),
+  );
+  return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Public-data qualification · Mass Spinner</title><link rel="stylesheet" href="/fonts.css">
 <style>

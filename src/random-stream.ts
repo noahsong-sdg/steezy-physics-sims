@@ -38,36 +38,51 @@ export type Counter128 = readonly [number, number, number, number];
 export type PhiloxKey = readonly [number, number];
 export const RANDOM_STREAM_VERSION = 'philox4x32-10-u32-v1' as const;
 const MAX_WORD = 0xffffffff;
-const checkWord = (value:number) => {
+const checkWord = (value: number) => {
   if (!Number.isInteger(value) || value < 0 || value > MAX_WORD)
     throw new Error('Philox seed, tag, counter and key words must be uint32.');
 };
-function checkWords(words:readonly number[], length:number) {
+function checkWords(words: readonly number[], length: number) {
   if (words.length !== length) throw new Error('Invalid Philox word count.');
   for (const word of words) checkWord(word);
 }
 
 // Exact high half of a 32x32-bit product; every intermediate is below 2^53.
-function multiplyHigh(a:number, b:number) {
-  const a0=a&0xffff, a1=a>>>16, b0=b&0xffff, b1=b>>>16;
-  const first=a0*b0, middle=a1*b0+(first>>>16);
-  return (a1*b1+(middle>>>16)+(((middle&0xffff)+a0*b1)>>>16))>>>0;
+function multiplyHigh(a: number, b: number) {
+  const a0 = a & 0xffff,
+    a1 = a >>> 16,
+    b0 = b & 0xffff,
+    b1 = b >>> 16;
+  const first = a0 * b0,
+    middle = a1 * b0 + (first >>> 16);
+  return (a1 * b1 + (middle >>> 16) + (((middle & 0xffff) + a0 * b1) >>> 16)) >>> 0;
 }
-function writeBlock(counter:Counter128, key:PhiloxKey, output:Uint32Array) {
-  let [a,b,c,d]=counter, [k0,k1]=key;
-  for (let round=0; round<10; round++) {
-    const low0=Math.imul(0xd2511f53,a)>>>0, high0=multiplyHigh(0xd2511f53,a);
-    const low1=Math.imul(0xcd9e8d57,c)>>>0, high1=multiplyHigh(0xcd9e8d57,c);
-    a=(high1^b^k0)>>>0; b=low1; c=(high0^d^k1)>>>0; d=low0;
-    k0=(k0+0x9e3779b9)>>>0; k1=(k1+0xbb67ae85)>>>0;
+function writeBlock(counter: Counter128, key: PhiloxKey, output: Uint32Array) {
+  let [a, b, c, d] = counter,
+    [k0, k1] = key;
+  for (let round = 0; round < 10; round++) {
+    const low0 = Math.imul(0xd2511f53, a) >>> 0,
+      high0 = multiplyHigh(0xd2511f53, a);
+    const low1 = Math.imul(0xcd9e8d57, c) >>> 0,
+      high1 = multiplyHigh(0xcd9e8d57, c);
+    a = (high1 ^ b ^ k0) >>> 0;
+    b = low1;
+    c = (high0 ^ d ^ k1) >>> 0;
+    d = low0;
+    k0 = (k0 + 0x9e3779b9) >>> 0;
+    k1 = (k1 + 0xbb67ae85) >>> 0;
   }
-  output[0]=a; output[1]=b; output[2]=c; output[3]=d;
+  output[0] = a;
+  output[1] = b;
+  output[2] = c;
+  output[3] = d;
 }
 /** Stateless official ten-round block, exposed for reference/replay checks. */
-export function philox4x32(counter:Counter128, key:PhiloxKey):number[] {
-  checkWords(counter,4); checkWords(key,2);
-  const output=new Uint32Array(4);
-  writeBlock(counter,key,output);
+export function philox4x32(counter: Counter128, key: PhiloxKey): number[] {
+  checkWords(counter, 4);
+  checkWords(key, 2);
+  const output = new Uint32Array(4);
+  writeBlock(counter, key, output);
   return Array.from(output);
 }
 
@@ -76,21 +91,32 @@ export function philox4x32(counter:Counter128, key:PhiloxKey):number[] {
  * mean individual output values cannot coincide or prove statistical independence.
  * The optional initial block supports explicit replay and counter partitioning.
  */
-export function createRandomStream(seed:number, streamTag:number,
-  initialCounter:Counter128=[0,0,0,0]):()=>number {
-  checkWord(seed); checkWord(streamTag); checkWords(initialCounter,4);
-  const counter:[number,number,number,number]=[...initialCounter];
-  const key:PhiloxKey=[seed,streamTag], output=new Uint32Array(4);
-  let index=4, exhausted=false;
+export function createRandomStream(
+  seed: number,
+  streamTag: number,
+  initialCounter: Counter128 = [0, 0, 0, 0],
+): () => number {
+  checkWord(seed);
+  checkWord(streamTag);
+  checkWords(initialCounter, 4);
+  const counter: [number, number, number, number] = [...initialCounter];
+  const key: PhiloxKey = [seed, streamTag],
+    output = new Uint32Array(4);
+  let index = 4,
+    exhausted = false;
   return () => {
-    if (index===4) {
+    if (index === 4) {
       if (exhausted) throw new Error('Philox 128-bit counter exhausted; stream would repeat.');
-      writeBlock(counter,key,output); index=0;
-      let word=0;
-      while (word<4 && counter[word]===MAX_WORD) {counter[word]=0; word++;}
-      if (word===4) exhausted=true;
+      writeBlock(counter, key, output);
+      index = 0;
+      let word = 0;
+      while (word < 4 && counter[word] === MAX_WORD) {
+        counter[word] = 0;
+        word++;
+      }
+      if (word === 4) exhausted = true;
       else counter[word]++;
     }
-    return output[index++]/4294967296;
+    return output[index++] / 4294967296;
   };
 }

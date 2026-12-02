@@ -1,23 +1,156 @@
-.select-menu{position:relative;display:block;max-width:min(100%,700px);min-width:0;margin:10px 0 20px;font-family:Commissioner,sans-serif}
+.select-menu {
+  position: relative;
+  display: block;
+  max-width: min(100%, 700px);
+  min-width: 0;
+  margin: 10px 0 20px;
+  font-family: Commissioner, sans-serif;
+}
 /* The select stays in the page for its value and label. The button shows its state. */
-.select-menu select.select-menu-native{position:absolute!important;inset:0;width:100%!important;height:100%;min-height:0!important;margin:0!important;padding:0!important;border:0!important;opacity:0;pointer-events:none;appearance:none}
-.select-menu .select-menu-button{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:44px;padding:9px 14px;border:1px solid var(--line);border-radius:4px;background:#191b1e;color:inherit;font:15px/1.5 Commissioner,sans-serif;text-align:left}
-.select-menu .select-menu-button:after{content:'';flex:none;width:8px;height:8px;margin:-4px 2px 0 0;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
-.select-menu .select-menu-button:hover:not(:disabled){border-color:#6b6e73;background:#202226}
-.select-menu .select-menu-button[aria-expanded=true]{border-color:var(--accent);background:#202226}
-.select-menu .select-menu-button[aria-expanded=true]:after{margin-top:4px;transform:rotate(225deg)}
-.select-menu .select-menu-button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.select-menu .select-menu-value{display:block;min-width:0;color:inherit;font-size:inherit;overflow-wrap:anywhere}
-.select-menu .select-menu-list{display:block;position:absolute;z-index:40;top:calc(100% + 6px);left:0;width:100%;overflow-y:auto;overscroll-behavior:contain;padding:5px;border:1px solid #4a4d52;border-radius:6px;background:#1b1d20;box-shadow:0 14px 36px #000a;scrollbar-width:thin}
-.select-menu.is-upward .select-menu-list{top:auto;bottom:calc(100% + 6px)}
-.select-menu-list>[role=option]{display:block;padding:8px 12px 8px 34px;border-radius:3px;color:#cfd1cb;font:15px/1.5 Commissioner,sans-serif;cursor:pointer;position:relative}
-.select-menu-list>[role=option]:hover{background:#25282c}
-.select-menu-list>.is-active{background:#303338;color:#fff}
-.select-menu-list>[aria-selected=true]{color:var(--accent)}
-.select-menu-list>[aria-selected=true]:before{content:'';position:absolute;left:13px;top:13px;width:5px;height:10px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(42deg)}
-.select-menu-list>[aria-disabled=true]{opacity:.5;cursor:default}
-nav[aria-label="Select a machine"] .select-menu{width:240px;margin:0}
-nav[aria-label="Select a machine"] .select-menu-button{font-size:14px}
-@media(pointer:coarse){.select-menu-list>[role=option]{min-height:44px;padding-block:11px}.select-menu-list>[aria-selected=true]:before{top:15px}}
-@media(max-width:600px){nav[aria-label="Select a machine"] .select-menu{flex:1;width:auto}}
-@media(forced-colors:active){.select-menu-list>.is-active{outline:2px solid Highlight;outline-offset:-2px}}
+.select-menu select.select-menu-native {
+  position: absolute !important;
+  inset: 0;
+  width: 100% !important;
+  height: 100%;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  opacity: 0;
+  pointer-events: none;
+  appearance: none;
+}
+.select-menu .select-menu-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #191b1e;
+  color: inherit;
+  font:
+    15px/1.5 Commissioner,
+    sans-serif;
+  text-align: left;
+}
+.select-menu .select-menu-button:after {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin: -4px 2px 0 0;
+  border: solid var(--muted);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.select-menu .select-menu-button:hover:not(:disabled) {
+  border-color: #6b6e73;
+  background: #202226;
+}
+.select-menu .select-menu-button[aria-expanded='true'] {
+  border-color: var(--accent);
+  background: #202226;
+}
+.select-menu .select-menu-button[aria-expanded='true']:after {
+  margin-top: 4px;
+  transform: rotate(225deg);
+}
+.select-menu .select-menu-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.select-menu .select-menu-value {
+  display: block;
+  min-width: 0;
+  color: inherit;
+  font-size: inherit;
+  overflow-wrap: anywhere;
+}
+.select-menu .select-menu-list {
+  display: block;
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 6px);
+  left: 0;
+  width: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 5px;
+  border: 1px solid #4a4d52;
+  border-radius: 6px;
+  background: #1b1d20;
+  box-shadow: 0 14px 36px #000a;
+  scrollbar-width: thin;
+}
+.select-menu.is-upward .select-menu-list {
+  top: auto;
+  bottom: calc(100% + 6px);
+}
+.select-menu-list > [role='option'] {
+  display: block;
+  padding: 8px 12px 8px 34px;
+  border-radius: 3px;
+  color: #cfd1cb;
+  font:
+    15px/1.5 Commissioner,
+    sans-serif;
+  cursor: pointer;
+  position: relative;
+}
+.select-menu-list > [role='option']:hover {
+  background: #25282c;
+}
+.select-menu-list > .is-active {
+  background: #303338;
+  color: #fff;
+}
+.select-menu-list > [aria-selected='true'] {
+  color: var(--accent);
+}
+.select-menu-list > [aria-selected='true']:before {
+  content: '';
+  position: absolute;
+  left: 13px;
+  top: 13px;
+  width: 5px;
+  height: 10px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(42deg);
+}
+.select-menu-list > [aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: default;
+}
+nav[aria-label='Select a machine'] .select-menu {
+  width: 240px;
+  margin: 0;
+}
+nav[aria-label='Select a machine'] .select-menu-button {
+  font-size: 14px;
+}
+@media (pointer: coarse) {
+  .select-menu-list > [role='option'] {
+    min-height: 44px;
+    padding-block: 11px;
+  }
+  .select-menu-list > [aria-selected='true']:before {
+    top: 15px;
+  }
+}
+@media (max-width: 600px) {
+  nav[aria-label='Select a machine'] .select-menu {
+    flex: 1;
+    width: auto;
+  }
+}
+@media (forced-colors: active) {
+  .select-menu-list > .is-active {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

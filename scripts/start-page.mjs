@@ -1,27 +1,48 @@
-import {tsImport} from 'tsx/esm/api';
-import {guideContents} from './guide-contents.mjs';
-import {guideDiagram} from './guide-diagrams.mjs';
-const {playgroundSteps}=/** @type {typeof import('../src/playground-guide-steps.js')} */(await tsImport('../src/playground-guide-steps.ts',import.meta.url));
+import { tsImport } from 'tsx/esm/api';
+import { guideContents } from './guide-contents.mjs';
+import { guideDiagram } from './guide-diagrams.mjs';
+const { playgroundSteps } = /** @type {typeof import('../src/playground-guide-steps.js')} */ (
+  await tsImport('../src/playground-guide-steps.ts', import.meta.url)
+);
 /** @param {string} value */
-const escape=value=>value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-const [machine,current,composition,competition,heat,collection,compare]=playgroundSteps;
-const questions=[[machine,current],[composition,competition],[heat],[collection]];
+const escape = (value) =>
+  value
+    .replaceAll('&', '&amp;')
+    .replaceAll('"', '&quot;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;');
+const [machine, current, composition, competition, heat, collection, compare] = playgroundSteps;
+const questions = [[machine, current], [composition, competition], [heat], [collection]];
 /** @param {typeof playgroundSteps[number]} step @param {'h2'|'h3'} heading */
-function section(step,heading){
- return `<section aria-labelledby="${step.id}" class="walkthrough-step">
- <${heading} id="${step.id}">${escape(step.title)}</${heading}>${step.intro.split('\n\n').map(text=>`<p>${escape(text)}</p>`).join('')}
- <div class="try-actions" role="group" aria-label="Try ${escape(step.title)}">${step.actions.map(([action,label])=>`<a data-guide-action="${action}" target="_top" href="/?level=2&amp;try=${action}&amp;lesson=${encodeURIComponent(`/start.html#${step.id}`)}">${escape(label)} ↗</a>`).join('')}</div>
- ${step.do.map(text=>`<p>${escape(text)}</p>`).join('')}
+function section(step, heading) {
+  return `<section aria-labelledby="${step.id}" class="walkthrough-step">
+ <${heading} id="${step.id}">${escape(step.title)}</${heading}>${step.intro
+   .split('\n\n')
+   .map((text) => `<p>${escape(text)}</p>`)
+   .join('')}
+ <div class="try-actions" role="group" aria-label="Try ${escape(step.title)}">${step.actions.map(([action, label]) => `<a data-guide-action="${action}" target="_top" href="/?level=2&amp;try=${action}&amp;lesson=${encodeURIComponent(`/start.html#${step.id}`)}">${escape(label)} ↗</a>`).join('')}</div>
+ ${step.do.map((text) => `<p>${escape(text)}</p>`).join('')}
  ${guideDiagram(step.diagram)}
- <details data-learning-explanation><summary>Explanation</summary>${step.notice.split('\n\n').map(text=>`<p>${escape(text)}</p>`).join('')}<p>${escape(step.note)}</p><p><a href="${escape(step.reading[0])}">${escape(step.reading[1])} →</a></p></details>
+ <details data-learning-explanation><summary>Explanation</summary>${step.notice
+   .split('\n\n')
+   .map((text) => `<p>${escape(text)}</p>`)
+   .join(
+     '',
+   )}<p>${escape(step.note)}</p><p><a href="${escape(step.reading[0])}">${escape(step.reading[1])} →</a></p></details>
  </section>`;
 }
-export function startPage(){
- return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="darkreader-lock"><title>Tutorial 1 · Fusion and its fuel supply · Mass Spinner</title><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/guide.css"><script type="module" src="/guide-reader.js"></script></head><body class="walkthrough">
+export function startPage() {
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="darkreader-lock"><title>Tutorial 1 · Fusion and its fuel supply · Mass Spinner</title><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/guide.css"><script type="module" src="/guide-reader.js"></script></head><body class="walkthrough">
  <header><a href="/?level=2" target="_top" data-guide-simulator>Simulator ↗</a><a href="/guide.html">Physics & equations →</a><a href="/learn.html">Docs & tutorials</a></header>
  <main><h1>Tutorial 1 · Fusion and its fuel supply</h1><p id="reader-status" role="status" aria-live="polite"></p>
  <p>A fusion power plant needs energy from nuclear reactions and a continuous fuel supply. Marathon develops equipment for this fuel supply and a separate compact neutron source.</p>
- ${guideContents([['fusion','What does fusion do?'],['plant','What does a power plant need?'],['lithium','Why does lithium enter the picture?'],['marathon','Where does Marathon fit?'],['exercises','Centrifuge exercises']])}
+ ${guideContents([
+   ['fusion', 'What does fusion do?'],
+   ['plant', 'What does a power plant need?'],
+   ['lithium', 'Why does lithium enter the picture?'],
+   ['marathon', 'Where does Marathon fit?'],
+   ['exercises', 'Centrifuge exercises'],
+ ])}
  <section aria-labelledby="fusion">
  <h2 id="fusion">What does fusion do?</h2>
  <p>The nucleus is the central part of an atom. It contains protons, which have positive electric charge, and usually neutrons, which have no electric charge. Fusion joins light nuclei and can release energy.</p>
@@ -67,9 +88,12 @@ export function startPage(){
  <p><a href="https://www.marathonfusion.com/fusion-energy/">Marathon: fuel cycle</a> · <a href="https://www.marathonfusion.com/beam-driven-fusion/">Marathon: beam source</a> · <a href="https://arxiv.org/abs/2507.13461">Marathon: blanket proposal</a></p>
  </section>
  <details id="exercises" class="centrifuge-exercises"><summary>Centrifuge exercises</summary>
- ${guideContents(questions.map(([step])=>[step.id,step.title]),'Centrifuge exercises')}
- ${questions.map(steps=>`<div data-core-question="${steps[0].id}">${steps.map((step,i)=>section(step,i?'h3':'h2')).join('')}</div>`).join('')}
- <aside aria-labelledby="compare">${section(compare,'h3')}</aside>
+ ${guideContents(
+   questions.map(([step]) => [step.id, step.title]),
+   'Centrifuge exercises',
+ )}
+ ${questions.map((steps) => `<div data-core-question="${steps[0].id}">${steps.map((step, i) => section(step, i ? 'h3' : 'h2')).join('')}</div>`).join('')}
+ <aside aria-labelledby="compare">${section(compare, 'h3')}</aside>
  </details>
  </main><footer><a href="/guide.html">Physics & equations →</a> · <a href="/learn.html">Docs & tutorials</a></footer></body></html>`;
 }

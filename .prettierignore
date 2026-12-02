@@ -1,0 +1,14 @@
+# Content, data and generated files keep their own formatting.
+*.md
+*.json
+*.html
+web-assets/
+docs/
+scientific/
+release/
+output/
+blender/
+schemas/
+security/
+assets/
+package-lock.json
