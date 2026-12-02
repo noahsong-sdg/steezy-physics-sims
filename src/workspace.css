@@ -223,3 +223,41 @@ body.immersive .sim-workspace [hidden]{display:none!important}
 .world-top .level-navigation label{width:auto;min-width:0}
 .world-top .machine-selector{width:auto;min-width:0;margin:0;max-width:100%}
 @media(max-width:740px){.world-top .learning-path{position:absolute;top:64px;left:12px;height:52px;padding:0}.world-top header.masthead{width:100%;flex:none}.world-top .level-navigation{flex:1;justify-content:flex-end}.world-top .level-navigation label{max-width:100%}.world-top .machine-selector{max-width:calc(100vw - 145px)}}
+
+/* Marathon uses the shared monograph tokens and a single docked inspector. */
+.marathon-monograph{margin:0;background:var(--ap-bg);color:var(--ap-ink);font:14px/1.5 var(--ap-sans);--bg:var(--ap-bg);--panel:var(--ap-surface);--line:var(--ap-line);--text:var(--ap-ink);--muted:var(--ap-muted);--accent:var(--ap-accent)}
+.marathon-workbench{display:grid;grid-template-columns:minmax(0,1fr) 380px;height:calc(100dvh - var(--ap-shell-height));padding:0;max-width:none;margin:0}
+.marathon-world{position:relative;min-width:0;overflow:hidden;background:var(--ap-bg)}
+#marathon-thesis{position:absolute;z-index:3;top:28px;left:32px;right:24px;pointer-events:none;max-width:640px}
+#marathon-thesis h1{font:400 clamp(20px,2.2vw,30px)/1.25 var(--ap-serif);margin:0 0 10px}
+#marathon-thesis p{color:var(--ap-muted);margin:0;max-width:58ch}
+#marathon-stage{position:absolute;inset:0}
+#marathon-stage .apparatus,#marathon-stage .apparatus-frame{position:absolute;inset:0;width:100%;height:100%;margin:0;border:0;border-radius:0;aspect-ratio:auto;background:var(--ap-bg)}
+#marathon-stage .apparatus-frame{bottom:60px;height:calc(100% - 60px)}
+#marathon-inspector{background:var(--ap-surface);border-left:1px solid var(--ap-line);overflow:auto;min-width:0}
+#marathon-tabs{display:flex;position:sticky;top:0;z-index:5;background:var(--ap-surface);border-bottom:1px solid var(--ap-line)}
+#marathon-tabs button{flex:1;border:0;border-bottom:2px solid transparent;background:none;padding:16px 12px;border-radius:0;color:var(--ap-muted)}
+#marathon-tabs button[aria-selected=true]{color:var(--ap-ink);border-bottom-color:var(--ap-accent)}
+#marathon-inspector>section{padding:20px}
+.marathon-monograph button,.marathon-monograph input,.marathon-monograph select{font-family:var(--ap-sans);font-variant-numeric:tabular-nums}
+.marathon-monograph button,.marathon-monograph select,.marathon-monograph input[type=number]{color:var(--ap-ink);background:var(--ap-surface-2);border:1px solid var(--ap-line);border-radius:var(--ap-radius);padding:7px 10px}
+.marathon-monograph input[type=range]{accent-color:var(--ap-accent);width:100%}
+.marathon-monograph .control{margin:16px 0;display:block}
+#marathon-inspector .control label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;width:100%}
+#marathon-inspector .control output{margin-left:auto;font-weight:500;white-space:nowrap}
+#marathon-stage .apparatus-provenance,#marathon-stage .apparatus-scale-note,#marathon-stage .apparatus-basis,#marathon-stage .fuel-basis{display:none}
+.marathon-monograph output,.marathon-telemetry{font-variant-numeric:tabular-nums}
+.marathon-monograph details{border-top:1px solid var(--ap-line);margin-top:16px;padding-top:12px}
+.marathon-monograph summary{cursor:pointer;color:var(--ap-muted)}
+#marathon-stage .fuel-motion{position:absolute;inset:auto 0 0;display:flex;align-items:center;gap:14px;width:auto;max-width:none;transform:none;padding:10px 20px;height:60px;box-sizing:border-box;border:0;border-top:1px solid var(--ap-line);border-radius:0;background:var(--ap-bg);box-shadow:none}
+#marathon-stage .fuel-motion[hidden]{display:none}
+#marathon-stage .fuel-motion input{flex:1;min-width:40px;order:0}
+#marathon-stage .fuel-motion>#fuel-motion-time-label{display:block;white-space:nowrap}
+.marathon-telemetry{position:absolute;right:28px;bottom:92px;pointer-events:none;text-align:right;z-index:2}
+.marathon-telemetry div{margin-top:14px;display:flex;flex-direction:column}
+.marathon-telemetry span{font-size:12px;color:var(--ap-muted)}
+.marathon-telemetry strong{font:450 23px/1.4 var(--ap-sans);font-variant-numeric:tabular-nums}
+#marathon-stage .fuel-status{position:absolute;bottom:65px;left:20px;max-width:60%;color:var(--ap-muted);font-size:12px}
+.marathon-monograph .fuel-failure{top:120px;left:24px;transform:none;background:var(--ap-surface);border:1px solid var(--ap-line);border-radius:0;box-shadow:none}
+.marathon-monograph .precise-editor{position:static;background:var(--ap-surface-2);border:1px solid var(--ap-line);border-radius:0;box-shadow:none;display:flex;flex-wrap:wrap;gap:6px;padding:10px}
+@media(max-width:800px){.marathon-workbench{grid-template-columns:1fr;height:auto}.marathon-world{height:65dvh;min-height:420px}#marathon-inspector{border-left:0;border-top:1px solid var(--ap-line)}#marathon-thesis{left:20px;top:20px}.marathon-telemetry{right:16px;bottom:85px}.marathon-telemetry strong{font-size:18px}}

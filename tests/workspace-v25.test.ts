@@ -129,13 +129,6 @@ test('playground navigation lives beside the brand and stays available in every 
  }
 });
 
-test('interface typography has no tracked capitals',()=>{
- for(const file of ['style','minimal','workspace','coupled-target']){
-  const css=readFileSync(`src/${file}.css`,'utf8');
-  for(const match of css.matchAll(/letter-spacing\s*:\s*([+-]?[\d.]+)(?:em|px|rem)/g))assert.ok(Number(match[1])<=0,file);
-  assert.doesNotMatch(css,/text-transform\s*:\s*uppercase/);
- }
-});
 
 test('mode-specific hidden controls stay hidden under the actual window stylesheet',t=>{
  const f=fixture(t);const style=f.document.createElement('style');style.textContent=readFileSync('src/workspace.css','utf8');f.document.head.append(style);

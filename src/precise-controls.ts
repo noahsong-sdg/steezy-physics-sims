@@ -15,37 +15,36 @@ export function setupPreciseControls(root: ParentNode & Node,{describeRange=()=>
   const unit=descriptor.unit??range.dataset.unit??'',integer=descriptor.integer??range.dataset.integer==='true';
   const name=descriptor.label??box.querySelector('label span')?.textContent??range.getAttribute('aria-label')??range.id;
   const originalStep=range.step||'1',initial=range.value,toPhysical=(value: number)=>scale==='log10'?10**value:value;
-  const editor=doc.createElement('div'),input=doc.createElement('input'),error=doc.createElement('span');
-  editor.className='precise-editor';editor.hidden=true;input.type='number';input.step='any';
-  const bounds=()=>{
-   const min=Number(range.min||0),max=Number(range.max||100),physicalMin=toPhysical(min),physicalMax=toPhysical(max);
-   input.min=String(physicalMin);input.max=String(physicalMax);return {min,max,physicalMin,physicalMax};
-  };bounds();
-  input.setAttribute('aria-label',`${name}${unit?` (${unit})`:''}`);error.className='precise-error';error.setAttribute('role','alert');
-  const errorId=`${range.id}-precision-error`;error.id=errorId;input.setAttribute('aria-describedby',errorId);
-  const button=(text: string,label: string,action: () => void)=>{const node=doc.createElement('button');node.type='button';node.textContent=text;node.setAttribute('aria-label',label);node.addEventListener('click',action);return node;};
-  const close=()=>{editor.hidden=true;output.removeAttribute('aria-expanded');error.textContent='';input.removeAttribute('aria-invalid');output.focus();};
+  const bounds=()=>{const min=Number(range.min||0),max=Number(range.max||100);return {min,max,physicalMin:toPhysical(min),physicalMax:toPhysical(max)};};
   const emit=()=>range.dispatchEvent(new doc.defaultView!.Event('input',{bubbles:true}));
-  const setValue=(value: number)=>{
-   // Native range inputs quantize against step. 'any' deliberately preserves an exact
-   // off-grid value until an explicit slider gesture chooses a stepped value again.
-   range.step='any';range.value=String(value);emit();
-  };
-  const commit=()=>{
+  let editor:HTMLDivElement|null=null,input:HTMLInputElement|null=null;
+  const close=()=>{editor?.remove();editor=null;input=null;output.removeAttribute('aria-expanded');output.focus();};
+  const reset=()=>{range.step=originalStep;range.value=initial;emit();if(input){input.value=String(toPhysical(Number(range.value)));input.removeAttribute('aria-invalid');const error=editor?.querySelector('.precise-error');if(error)error.textContent='';}};
+  const open=()=>{
    if(range.disabled)return;
+   if(input){input.focus();return;}
+   editor=doc.createElement('div');editor.className='precise-editor';
+   const entry=doc.createElement('input'),error=doc.createElement('span');input=entry;
    const {physicalMin,physicalMax}=bounds();
-   const value=input.valueAsNumber;
-   if(!Number.isFinite(value)||value<physicalMin||value>physicalMax||(scale==='log10'&&value<=0)||(integer&&!Number.isInteger(value))){
-    error.textContent=`Enter ${integer?'an integer':'a number'} from ${physicalMin} to ${physicalMax}${unit?' '+unit:''}.`;input.setAttribute('aria-invalid','true');input.focus();return;
-   }
-   setValue(scale==='log10'?Math.log10(value):value);close();
+   entry.type='number';entry.step='any';entry.min=String(physicalMin);entry.max=String(physicalMax);
+   entry.value=String(toPhysical(Number(range.value)));entry.setAttribute('aria-label',`${name}${unit?` (${unit})`:''}`);
+   error.className='precise-error';error.id=`${range.id}-precision-error`;error.setAttribute('role','alert');entry.setAttribute('aria-describedby',error.id);
+   const commit=()=>{
+    if(range.disabled)return;
+    const value=entry.valueAsNumber,{physicalMin,physicalMax}=bounds();
+    if(!Number.isFinite(value)||value<physicalMin||value>physicalMax||(scale==='log10'&&value<=0)||(integer&&!Number.isInteger(value))){
+     error.textContent=`Enter ${integer?'an integer':'a number'} from ${physicalMin} to ${physicalMax}${unit?' '+unit:''}.`;entry.setAttribute('aria-invalid','true');entry.focus();return;
+    }
+    range.step='any';range.value=String(scale==='log10'?Math.log10(value):value);emit();close();
+   };
+   const button=(text:string,action:()=>void)=>{const node=doc.createElement('button');node.type='button';node.textContent=text;node.setAttribute('aria-label',`${text} ${name}`);node.addEventListener('click',action);return node;};
+   editor.append(entry,button('Apply',commit),button('Reset',()=>{if(!range.disabled)reset();}),button('Cancel',close),error);
+   editor.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();event.stopPropagation();close();}else if(event.key==='Enter'&&event.target===entry){event.preventDefault();commit();}});
+   box.append(editor);output.setAttribute('aria-expanded','true');entry.focus();entry.select();
   };
-  const reset=()=>{range.step=originalStep;range.value=initial;emit();if(!editor.hidden){bounds();input.value=String(toPhysical(Number(range.value)));error.textContent='';input.removeAttribute('aria-invalid');}};
-  editor.append(input,button('Apply',`Apply ${name}`,commit),button('Reset',`Reset ${name}`,()=>{if(!range.disabled)reset();}),button('×',`Cancel ${name}`,close),error);box.append(editor);
-  const open=()=>{if(range.disabled)return;bounds();editor.hidden=false;input.value=String(toPhysical(Number(range.value)));output.setAttribute('aria-expanded','true');input.focus();input.select();};
+  box.querySelector('label button')?.addEventListener('click',event=>{event.preventDefault();open();});
   output.tabIndex=0;output.setAttribute('role','button');output.setAttribute('aria-label',`Set the exact value of ${name}`);output.title='Enter the exact value';
   output.addEventListener('click',event=>{event.preventDefault();open();});output.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();open();}});
-  input.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();commit();}else if(event.key==='Escape'){event.preventDefault();event.stopPropagation();close();}});
   const restoreStep=()=>{if(range.disabled)return;const before=range.value;range.step=originalStep;if(range.value!==before)emit();};
   range.addEventListener('pointerdown',restoreStep);
   range.addEventListener('keydown',event=>{
