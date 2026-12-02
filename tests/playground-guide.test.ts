@@ -476,7 +476,7 @@ const examplePlots:Record<keyof typeof guideExperiments,string>={
 };
 for(const mobile of [false,true])for(const key of Object.keys(examplePlots) as (keyof typeof guideExperiments)[]){
  test(`${key} preserves, replaces and restores prior inputs and history in the ${mobile?'phone':'desktop'} DOM`,t=>{
-  const original:Scenario={version:3,level:'2',controls:{...exampleDefaults.controls,'fuel-currentA':.031,'fuel-gasK':700,'fuel-application':'pump','fuel-pair':'dt','fusion-beamCurrentA':-1.5,'fusion-beamEnergyKeV':120},fuelRun:{initialCurrentA:.031,events:[{timeS:.1,currentA:.02}],mode:'transport',timeS:.25}};
+  const original:Scenario={version:3,level:'2',controls:{...exampleDefaults.controls,'fuel-currentA':.02,'fuel-gasK':700,'fuel-application':'pump','fuel-pair':'dt','fusion-beamCurrentA':-1.5,'fusion-beamEnergyKeV':120},fuelRun:{initialCurrentA:.031,events:[{timeS:.1,currentA:.02}],mode:'transport',timeS:.25}};
   const defaults:Scenario={...exampleDefaults,controls:{...exampleDefaults.controls,'fuel-gasK':500,'fusion-beamCurrentA':-2,'fusion-beamEnergyKeV':100}};
   let current=structuredClone(original);const restored:Scenario[]=[];
   const f=fixture(t,mobile,{defaults,capture:()=>structuredClone(current),restore:scenario=>{
