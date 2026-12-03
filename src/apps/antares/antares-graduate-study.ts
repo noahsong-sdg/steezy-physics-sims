@@ -51,6 +51,7 @@ export function mountGraduateStudy(root:HTMLElement){
 /** Uses the same validated selection as the transport plots; it never loads another record. */
 export function mountTransportUncertainty(root:HTMLElement){
  const host=root.querySelector<HTMLElement>('#graduate-record-blocks');if(!host)return;
+ host.setAttribute('role','region');host.setAttribute('aria-label','Selected-record uncertainty');
  const format=(value:number|null)=>value===null?'undefined':value.toPrecision(4);
  const selected=(event:Event)=>{
   const {data,failed}=(event as CustomEvent<{data:SicTransport|null;failed?:boolean}>).detail;
@@ -59,7 +60,7 @@ export function mountTransportUncertainty(root:HTMLElement){
   try{
    const studies=transportBlockSensitivity(data);
    const title=document.createElement('p');title.textContent=`Selected record: ${data.run}. All estimates below use its complete measurement interval.`;host.append(title);
-   const table=document.createElement('table');table.innerHTML='<thead><tr><th>Block duration (ps)</th><th>Blocks</th><th>Mean κ ± SE</th><th>Pooled κ ± jackknife SE</th><th>Second − first half κ</th><th>Direction flags</th></tr></thead>';
+   const table=document.createElement('table');table.innerHTML='<caption>Selected-record matched-block estimates</caption><thead><tr><th>Block duration (ps)</th><th>Blocks</th><th>Mean κ ± SE</th><th>Pooled κ ± jackknife SE</th><th>Second − first half κ</th><th>Direction flags</th></tr></thead>';
    const body=document.createElement('tbody');
    for(const study of studies){const row=document.createElement('tr');for(const value of [format(study.blockDurationPs),String(study.blocks.length),`${format(study.blockMean)} ± ${format(study.standardError)}`,`${format(study.pooledEstimate)} ± ${format(study.jackknifeSE)}`,format(study.halfChange),`${study.blocks.filter(b=>!b.direction.heatFlow).length} bath; ${study.blocks.filter(b=>!b.direction.expectedBranches).length} gradient`]){const cell=document.createElement('td');cell.textContent=value;row.append(cell);}body.append(row);}
    table.append(body);host.append(table);

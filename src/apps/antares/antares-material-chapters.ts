@@ -8,7 +8,7 @@ export function mountMaterialChapters(workspace:HTMLElement,reading:HTMLElement,
  ] as const;
  const contents=document.createElement('nav');contents.className='material-contents';contents.setAttribute('aria-label','Materials chapters');
  const sections=chapters.map(([id,title,ids],index)=>{
-  const section=document.createElement('details');section.className='material-chapter';section.id=id;section.open=index===0;
+  const section=document.createElement('details');section.className='material-chapter';section.setAttribute('aria-label',title);section.id=id;section.open=index===0;
   const summary=document.createElement('summary');summary.textContent=title;section.append(summary);
   for(const nodeId of ids){const node=document.getElementById(nodeId);if(node)section.append(node);}
   reading.insertBefore(section,reading.querySelector('#material-vacancy-appendix'));
@@ -22,7 +22,7 @@ export function mountMaterialChapters(workspace:HTMLElement,reading:HTMLElement,
  for(const node of [...plots.children]){if(node===atomicStart)break;transport.append(node);}
  for(const node of [...plots.children]){if(node.id==='triso-temperature-figure')thermal.append(node);else atomic.append(node);}
  const snapshot=atomic.querySelector('#atomic-plot')!,atomicNodes=[...atomic.children];
- const unavailable=document.createElement('p');unavailable.textContent='No atomic temperature trace is currently available. In the heat-flow chapter, choose a record with snapshots, then inspect its atoms to connect motion with temperature.';atomic.append(unavailable);
+ const unavailable=document.createElement('p');unavailable.setAttribute('role','status');unavailable.setAttribute('aria-label','Atomic temperature availability');unavailable.textContent='No atomic temperature trace is currently available. In the heat-flow chapter, choose a record with snapshots, then inspect its atoms to connect motion with temperature.';atomic.append(unavailable);
  const snapshotState=()=>{const available=snapshot.childElementCount>0;for(const node of atomicNodes)(node as HTMLElement).hidden=!available;unavailable.hidden=available;};
  new MutationObserver(snapshotState).observe(snapshot,{childList:true});snapshotState();
  plots.append(atomic,transport,thermal);

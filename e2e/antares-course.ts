@@ -4,3 +4,7 @@ export async function openAntaresComponent(page:Page,id:string){
  await page.locator('#reactor-component').selectOption(id);
  await expect(page.locator('#reactor-component')).toHaveValue(id);
 }
+
+export async function openMaterialsChapter(page:Page,name:string){
+ await page.getByRole('navigation',{name:'Materials chapters'}).getByRole('link',{name,exact:true}).click();
+}

@@ -15,7 +15,7 @@ test('graduate beam study links dimensional controls, calculated figures, deriva
  const downloaded=page.waitForEvent('download');await page.locator('#beam-export').click();const download=await downloaded;
  const fs=await import('node:fs/promises');const record=JSON.parse(await fs.readFile((await download.path())!,'utf8'));
  expect(record.result.initial).toHaveLength(512);expect(record.result.losses.length).toBeGreaterThan(0);expect(record.model).toBe('linear-hard-edge-v1');expect(record.reference.status).toBe('numerically verified');expect(record.source).toMatch(/^[a-f0-9]{40}$/);
- expect(record.result.parameters.beta).toBe(.5);expect(record.result.parameters.offset).toBe(.0005);expect(record.comparison[0].setting.gradient).toBe(8);expect(record.comparison[1].setting.gradient).toBe(12);
+ expect(record.result.parameters.beta).toBe(.5);expect(record.result.parameters.offset).toBe(.0005);expect(record.pairedComparison).toHaveLength(4);expect(record.comparison[0].setting.gradient).toBe(8);expect(record.comparison[1].setting.gradient).toBe(12);
  await page.locator('#beam-gradient').fill('');await expect(page.locator('#beam-error')).toContainText('Calculation paused');
  await page.locator('#beam-gradient').fill('8');await expect(page.locator('#beam-error')).toBeEmpty();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);expect(errors).toEqual([]);

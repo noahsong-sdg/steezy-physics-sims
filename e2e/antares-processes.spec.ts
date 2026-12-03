@@ -33,7 +33,7 @@ test('plant stages connect selected hardware to heat, fluid and work boundaries'
 });
 
 test('thermal steps change real controls and preserve the engineering reasoning check',async({page})=>{
- await page.goto('/antares-materials.html');
+ await page.goto('/antares-materials.html#material-decision');
  await expect(page.locator('#thermal-process-reading')).toContainText('0.00200 K/W');
  await expect(page.locator('#thermal-process-reading')).toContainText('900.0 K');
  await page.locator('[data-thermal-process="1"]').click();

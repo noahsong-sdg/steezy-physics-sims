@@ -1,4 +1,4 @@
-import {openAntaresComponent} from './antares-course.js';
+import {openAntaresComponent,openMaterialsChapter} from './antares-course.js';
 import {selectTransportRecord} from './antares-record-ready.js';
 import {test,expect} from '@playwright/test';
 test('reactor components connect the selected hardware to physical roles and worked models',async({page})=>{
@@ -25,7 +25,7 @@ test('atomic playback advances and pauses while render callbacks are stopped',as
  await page.goto('/antares-materials.html#material-heat-flow');
  await selectTransportRecord(page,'l12extended','antares-sic-transport-l12-480ps.json');
  await expect(page.locator('#open-atoms')).toBeEnabled();
- await page.locator('.material-contents a[href="#material-coatings"]').click();await page.locator('#open-atoms').click();
+ await openMaterialsChapter(page,'Understand the coatings');await page.locator('#open-atoms').click();
  await page.locator('#atomic-play').click();
  await expect.poll(async()=>Number(await page.locator('#atomic-position').inputValue())).toBeGreaterThan(1);
  await page.locator('#atomic-play').click();
@@ -100,7 +100,7 @@ test('completed carbon vacancy transport and atoms retain their own identity',as
  await expect(page.locator('#transport-material-scope')).toContainText('one carbon vacancy');
  await expect(page.locator('#transport-material-scope')).not.toContainText('no vacancies');
  await expect(page.locator('#transport-verdict')).toContainText('local screens passed');
- await page.locator('.material-contents a[href="#material-coatings"]').click();await page.locator('#open-atoms').click();
+ await openMaterialsChapter(page,'Understand the coatings');await page.locator('#open-atoms').click();
  await expect(page.locator('#atomic-status')).toContainText('863 atoms');
  await expect(page.locator('#atomic-status')).toContainText('1,920 ps');
  await expect(page.locator('#atomic-context')).toContainText('Complete 1920 ps carbon-vacancy record');

@@ -1,3 +1,4 @@
+import {openMaterialsChapter} from './antares-course.js';
 import {test,expect} from '@playwright/test';
 
 test('reactor component selection explains the heat path without scalar experiment controls',async({page})=>{
@@ -35,8 +36,7 @@ test('accelerator connects the charged and neutral schematic to calculated optic
  await segment.focus();await segment.press('ArrowDown');await segment.press('Home');
  for(let i=0;i<3;i++)await segment.press('ArrowDown');
  await segment.press('Enter');
- await expect(page.locator('#beam-part')).toContainText('defocuses x');
- await expect(page.locator('[data-segment="QD"]')).toHaveClass('beam-selected');
+ await expect(page.getByRole('status',{name:'Selected lattice segment',exact:true})).toContainText('defocuses x');
  expect(errors).toEqual([]);
 });
 
@@ -45,7 +45,7 @@ test('materials retain recorded conductivity plots after subject templates are r
  await page.goto('/antares-materials.html#material-heat-flow');
  await expect(page.getByRole('combobox',{name:'Compare completed records',exact:true})).toBeEnabled({timeout:30000});
  await expect(page.getByRole('img',{name:'Recorded spatial temperature profile',exact:true})).toBeVisible();
- await page.locator('.material-contents a[href="#material-coatings"]').click();
+ await openMaterialsChapter(page,'Understand the coatings');
  await page.getByRole('button',{name:'Porous carbon buffer',exact:true}).click();
  await expect(page.getByLabel('Generic TRISO fuel particle. Drag to orbit. Use arrow keys to turn and plus or minus to zoom.',{exact:true})).toBeVisible();
  expect(errors).toEqual([]);
@@ -62,7 +62,7 @@ test('graduate materials study connects theory, block analysis, and report requi
  await page.locator('[data-antares-derivation="graduate-continuity"]').click();
  await expect(page.getByRole('dialog')).toContainText('Conservation is a balance law');
  await page.getByRole('button',{name:'Close derivation'}).click();
- await page.locator('.material-contents a[href="#material-uncertainty"]').click();
+ await openMaterialsChapter(page,'Quantify the uncertainty');
  await page.getByText('Practice block arithmetic on a synthetic scalar series',{exact:true}).click();
  await page.locator('#graduate-block').selectOption('4');
  await expect(page.locator('#graduate-block-result')).toContainText('4 blocks; mean 2.0000');
@@ -97,49 +97,50 @@ test('the assembly fits the frame after a resize and the view controls change it
 
 test('material chapter and figure links reveal their evidence and keep selected uncertainty',async({page})=>{
  await page.goto('/antares-materials.html');
- await expect(page.locator('#material-coatings')).toHaveJSProperty('open',true);
- await expect(page.getByText('No atomic temperature trace is currently available.',{exact:false})).toBeVisible();
- await page.locator('a[href="#study-figure-2"]').first().click();
- await expect(page.locator('#material-heat-flow')).toHaveJSProperty('open',true);
- await expect(page.locator('#transport-profile')).toBeVisible();
- await expect(page.locator('#transport-select')).toBeEnabled({timeout:30000});
- await page.locator('.material-contents a[href="#material-uncertainty"]').click();
- await expect(page.locator('#graduate-record-blocks table')).toBeVisible();
- await expect(page.locator('#graduate-record-blocks')).toContainText('Selected record:');
+ await expect(page.getByRole('group',{name:'Understand the coatings',exact:true})).toHaveJSProperty('open',true);
+ await expect(page.getByRole('status',{name:'Atomic temperature availability',exact:true})).toBeVisible();
+ await page.getByRole('link',{name:'Figure 2',exact:true}).first().click();
+ await expect(page.getByRole('group',{name:'Derive and measure heat flow',exact:true})).toHaveJSProperty('open',true);
+ await expect(page.getByRole('img',{name:'Recorded spatial temperature profile',exact:true})).toBeVisible();
+ await expect(page.getByRole('combobox',{name:'Compare completed records',exact:true})).toBeEnabled({timeout:30000});
+ await openMaterialsChapter(page,'Quantify the uncertainty');
+ await expect(page.getByRole('table',{name:'Selected-record matched-block estimates',exact:true})).toBeVisible();
+ await expect(page.getByRole('region',{name:'Selected-record uncertainty',exact:true})).toContainText('Selected record:');
  const download=page.waitForEvent('download');
  await page.getByRole('button',{name:'Download matched block estimates'}).click();
  expect((await download).suggestedFilename()).toBe('antares-matched-blocks.json');
- await page.locator('.material-contents a[href="#material-heat-flow"]').click();
+ await openMaterialsChapter(page,'Derive and measure heat flow');
  await page.route('**/antares-sic-transport-l12-480ps.json',route=>route.fulfill({status:404,body:'missing'}));
- await page.locator('#transport-select').selectOption('l12extended');
- await page.locator('.material-contents a[href="#material-uncertainty"]').click();
- await expect(page.locator('#graduate-record-blocks')).toHaveText('The selected record is unavailable. No block estimates are shown.');
- await expect(page.locator('#graduate-record-blocks table')).toHaveCount(0);
+ await page.getByRole('combobox',{name:'Compare completed records',exact:true}).click();
+ await page.getByRole('option',{name:'Perfect crystal · 480 ps',exact:true}).click();
+ await openMaterialsChapter(page,'Quantify the uncertainty');
+ await expect(page.getByRole('region',{name:'Selected-record uncertainty',exact:true})).toHaveText('The selected record is unavailable. No block estimates are shown.');
+ await expect(page.getByRole('table',{name:'Selected-record matched-block estimates',exact:true})).toHaveCount(0);
  await page.goto('/antares-materials.html#material-decision');
- await expect(page.locator('#triso-temperature')).toBeVisible();
- const before=await page.locator('#triso-temperature').innerHTML();
- await page.locator('[data-antares-derivation="triso-sphere"]').click();
+ await expect(page.getByRole('img',{name:'Calculated radial temperature through a heated kernel and four coatings',exact:true})).toBeVisible();
+ const before=await page.getByRole('img',{name:'Calculated radial temperature through a heated kernel and four coatings',exact:true}).innerHTML();
+ await page.getByRole('button',{name:'Rlayer = (1/ri − 1/ro)/(4πκ)'}).click();
  await expect(page.getByRole('dialog')).toContainText('spherical');
  await page.getByRole('button',{name:'Close derivation'}).click();
- await page.locator('#triso-contact').fill('0.000001');
- await expect(page.locator('#triso-temperature')).not.toHaveJSProperty('innerHTML',before);
+ await page.getByRole('spinbutton',{name:'Contact resistance at inner SiC surface / m² K W⁻¹',exact:true}).fill('0.000001');
+ await expect(page.getByRole('img',{name:'Calculated radial temperature through a heated kernel and four coatings',exact:true})).not.toHaveJSProperty('innerHTML',before);
  if(test.info().project.name==='desktop'){
-  await expect(page.locator('#antares-scene')).toBeInViewport();
-  await expect(page.locator('#triso-temperature')).toBeInViewport();
+  await expect(page.getByLabel('Generic TRISO fuel particle. Drag to orbit. Use arrow keys to turn and plus or minus to zoom.',{exact:true})).toBeInViewport();
+  await expect(page.getByRole('img',{name:'Calculated radial temperature through a heated kernel and four coatings',exact:true})).toBeInViewport();
  }
  await page.screenshot({path:`output/antares/material-chapters-${test.info().project.name}.png`,fullPage:false});
 });
 
 test('coupled cycle updates all states and clears invalid results',async({page})=>{
  await page.goto('/antares-reactor.html#reactor-cycle');
- const plot=page.locator('#cycle-temperature'),before=await plot.innerHTML();
- await page.locator('[data-antares-derivation="reactor-cycle"]').click();
+ const plot=page.getByRole('img',{name:'Calculated temperature at six nitrogen-cycle states',exact:true}),before=await plot.innerHTML();
+ await page.getByRole('button',{name:'Ẇnet = ṁcp[(T₄ − T₅) − (T₂ − T₁)] = Q̇in − Q̇out',exact:false}).click();
  await expect(page.getByRole('dialog')).toContainText('compressor');
  await page.getByRole('button',{name:'Close derivation'}).click();
- await page.locator('#cycle-ratio').fill('4');
+ await page.getByRole('spinbutton',{name:'Compressor pressure ratio',exact:true}).fill('4');
  await expect(plot).not.toHaveJSProperty('innerHTML',before);
- await expect(page.locator('#reactor-cycle')).toContainText('Balance residual');
- await page.locator('#cycle-ratio').fill('');
+ await expect(page.getByRole('region',{name:'Nitrogen cycle calculation'})).toContainText('Balance residual');
+ await page.getByRole('spinbutton',{name:'Compressor pressure ratio',exact:true}).fill('');
  await expect(plot).toBeEmpty();
- await expect(page.locator('#reactor-cycle [role=alert]')).toHaveText('Supply every cycle input.');
+ await expect(page.getByRole('region',{name:'Nitrogen cycle calculation'}).getByRole('alert')).toHaveText('Supply every cycle input.');
 });
