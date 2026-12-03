@@ -162,7 +162,9 @@ test('Antares subjects open a render-led workspace with a resizable study inspec
   }else{await expect(divider).not.toBeVisible();}
   await page.screenshot({path:`output/antares/inspector-entry-${subject}-${test.info().project.name}.png`});
   const navigation=page.getByRole('navigation',{name:'Inspector sections'});
-  await navigation.getByRole('link',{name:'Plots',exact:true}).click();await expect(page.getByText('Plots and equations',{exact:true})).toBeInViewport();
+  await navigation.getByRole('link',{name:'Plots',exact:true}).click();
+  if(subject==='materials'&&test.info().project.name==='phone')await expect(page.getByRole('region',{name:'Chapter plots',exact:true})).toBeInViewport();
+  else await expect(page.getByText('Plots and equations',{exact:true})).toBeInViewport();
   await navigation.getByRole('link',{name:'Reading',exact:true}).click();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   await page.screenshot({path:`output/antares/inspector-${subject}-${test.info().project.name}.png`});

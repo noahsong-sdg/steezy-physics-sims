@@ -25,6 +25,7 @@ export function mountMaterialChapters(workspace:HTMLElement,reading:HTMLElement,
  const unavailable=document.createElement('p');unavailable.setAttribute('role','status');unavailable.setAttribute('aria-label','Atomic temperature availability');unavailable.textContent='No atomic temperature trace is currently available. In the heat-flow chapter, choose a record with snapshots, then inspect its atoms to connect motion with temperature.';atomic.append(unavailable);
  const snapshotState=()=>{const available=snapshot.childElementCount>0;for(const node of atomicNodes)(node as HTMLElement).hidden=!available;unavailable.hidden=available;};
  new MutationObserver(snapshotState).observe(snapshot,{childList:true});snapshotState();
+ for(const bundle of [atomic,transport,thermal]){bundle.className='material-figures';bundle.setAttribute('role','region');bundle.setAttribute('aria-label','Chapter plots');}
  plots.append(atomic,transport,thermal);
  const bundles=[atomic,transport,transport,thermal];
  const mobile=matchMedia('(max-width:800px)');

@@ -13,7 +13,9 @@ export function mountAntaresInspector(workspace:HTMLElement){
  divider.addEventListener('pointerup',event=>{if(divider.hasPointerCapture(event.pointerId))divider.releasePointerCapture(event.pointerId);});
  resize(width);workspace.append(divider,inspector);workspace.classList.add('render-workspace');visuals.setAttribute('aria-label','Apparatus view');
  inspector.querySelector('.inspector-sections')?.addEventListener('click',event=>{
-  if(matchMedia('(max-width:800px)').matches)return;const link=(event.target as Element).closest('a');if(!link)return;event.preventDefault();const target=document.getElementById(link.hash.slice(1))!;inspector.scrollTo({top:inspector.scrollTop+target.getBoundingClientRect().top-inspector.getBoundingClientRect().top-56});history.replaceState(null,'',link.hash);
+  const link=(event.target as Element).closest('a');if(!link)return;
+  if(matchMedia('(max-width:800px)').matches){const inline=link.hash==='#inspector-plots'?reading.querySelector('.material-chapter[open] .material-figures'):null;if(inline){event.preventDefault();inline.scrollIntoView({block:'start'});}return;}
+  event.preventDefault();const target=document.getElementById(link.hash.slice(1))!;inspector.scrollTo({top:inspector.scrollTop+target.getBoundingClientRect().top-inspector.getBoundingClientRect().top-56});history.replaceState(null,'',link.hash);
  });
  const reveal=()=>{const target=document.getElementById(location.hash.slice(1));if(target&&plots?.contains(target))(plots.closest('details') as HTMLDetailsElement).open=true;};
  window.addEventListener('hashchange',reveal);reveal();
