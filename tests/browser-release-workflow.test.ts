@@ -39,7 +39,7 @@ test('browser checkout includes its runtime imports without copying research res
 test('isolated browser projects retain all tests and independent evidence within existing limits',()=>{
  const browser=jobs.browser;
  const config=readFileSync('playwright.config.ts','utf8');
- assert.match(config,/workers:1,fullyParallel:true,retries:0/,'partition individual tests without concurrent GPU workloads or retries');
+ assert.match(config,/workers:2,fullyParallel:true,retries:0/,'use measured bounded concurrency without retries');
  assert.ok(browser);
  assert.doesNotMatch(browser,/^    needs:/m,'bootstrap must overlap the candidate build');
  assert.match(browser,/run: node scripts\/wait-for-candidate\.mjs/);
@@ -55,7 +55,7 @@ test('isolated browser projects retain all tests and independent evidence within
  assert.match(browser,/PLAYWRIGHT_SHARD: \$\{\{ matrix.shard \}\}/);
  assert.match(browser,/-e PLAYWRIGHT_SHARD mass-spinner-browser/);
  assert.match(browser,/node scripts\/browser-partitions\.mjs 12 "\$PLAYWRIGHT_SHARD"/);
- assert.match(browser,/--network none --memory 2g --cpus 4/);
+ assert.match(browser,/--network none --memory 4g --cpus 4/);
  const commands=browser.split('mass-spinner-browser sh -eu -c')[1].split("\n          '")[0];
  const before=commands.indexOf('npm run release:verify'),tests=commands.indexOf('npm run test:browser -- --test-list=browser-plan/selected-tests.txt || status=$?');
  const gate=commands.indexOf('test "$status" -eq 0'),after=commands.lastIndexOf('npm run release:verify');
@@ -100,7 +100,7 @@ test('unit partitions overlap the build but remain required for artifact admissi
  assert.doesNotMatch(unit,/continue-on-error:|--test-name-pattern|--test-skip-pattern|sparse-checkout:/);
  assert.doesNotMatch(jobs.verify,/tests\/\*\.test\.ts/,'the candidate build must not wait for the full unit suite');
  assert.match(jobs.verify,/node --import tsx --test tests\/fuel-equilibrium\.test\.ts[\s\S]*npm run build[\s\S]*cp output\/equilibrium-qualification\.json/,'regenerate the numerical receipt before sealing the candidate');
- assert.match(jobs.verify,/npm run typecheck[\s\S]*npm run lint[\s\S]*python3 -m unittest[\s\S]*npm run build/);
+ for(const check of ['npm run typecheck','npm run lint','python3 -m unittest','npm run build'])assert.ok(jobs.verify.includes(check),check);
  assert.doesNotMatch(jobs.verify,/typecheck:(?:infrastructure|tests)|scientific\/electron-applicability|test_argon_reference_export|test_dev_snapshot/,'the gate must use maintained commands and Python sources');
  assert.match(jobs.qualify,/^    needs: \[verify, unit, browser\]$/m);
 });
@@ -133,6 +133,11 @@ test('source runners reuse the pinned base without an extra verification layer',
  assert.doesNotMatch(image,/^RUN /m,'the required Python tests already verify the runtime');
  assert.match(jobs.verify,/python3 -m unittest/);
  assert.doesNotMatch(image,/apt-get|npm install/);
+ for(const job of [jobs.verify,jobs.unit]){
+  assert.match(job,/test \"\$\(cat ci\/Dockerfile\)\" = \"FROM \$image\"/,'direct pulls must reject added Dockerfile instructions');
+  assert.match(job,/docker pull \"\$image\"[\s\S]*docker tag \"\$image\" mass-spinner-check/);
+  assert.doesNotMatch(job,/docker build/);
+ }
 });
 
 
@@ -170,17 +175,23 @@ test('compiler graph reuse is lockfile scoped and both parallel source checks re
  const candidate=jobs.verify;
  assert.match(candidate,/path: \.tools\/typecheck/);
  assert.match(candidate,/hashFiles\('package-lock\.json', 'tsconfig\*\.json'\)/);
- assert.match(candidate,/npm run typecheck & typecheck_pid=\$![\s\S]*npm run lint[\s\S]*wait "\$typecheck_pid"[\s\S]*npm run build/);
+ assert.match(candidate,/npm run typecheck & typecheck_pid=\$![\s\S]*npm run lint[\s\S]*wait "\$typecheck_pid"/);
  const scripts=JSON.parse(readFileSync('package.json','utf8')).scripts;
  for(const name of ['app','tooling','boundaries'])assert.ok(Object.values(scripts).some(command=>String(command).includes(`--incremental --tsBuildInfoFile .tools/typecheck/${name}.tsbuildinfo`)));
  assert.doesNotMatch(candidate,/--cache|continue-on-error:/,'typed lint must still examine unchanged callers after type dependencies change');
+ assert.ok(candidate.indexOf('name: candidate-site')<candidate.indexOf('Check source offline'),'browser checks may overlap required source checks');
+ assert.ok(candidate.indexOf('npm run release:verify')<candidate.indexOf('name: candidate-site'),'only sealed and verified bytes may start browser tests');
 });
 
 
 test('phone layout tests avoid overdraw while both renderers retain high-DPI coverage',()=>{
  const config=readFileSync('playwright.config.ts','utf8');
  assert.match(config,/devices\['iPhone 13'\],deviceScaleFactor:1/);
- for(const path of ['e2e/antares-rendering.spec.ts','e2e/reactor-camera.spec.ts'])assert.match(readFileSync(path,'utf8'),/test.use\(\{deviceScaleFactor:2\}\)/);
+ for(const path of ['e2e/antares-rendering.spec.ts','e2e/reactor-camera.spec.ts']){
+  const source=readFileSync(path,'utf8');
+  assert.match(source,/deviceScaleFactor:async\(\{\},use,info\)=>\{await use\(info.project.name==='phone'\?2:1\)/);
+  assert.match(source,/deviceScaleFactor!\)/,'verify the actual drawing buffer at the selected resolution');
+ }
 });
 
 

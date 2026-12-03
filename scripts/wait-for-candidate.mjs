@@ -22,8 +22,15 @@ export function candidateArtifact(pages, producer) {
     .sort((a, b) => b.id - a.id)[0];
 }
 
-/** @param {{repository:string|undefined, runId:string|undefined, output:string|undefined, readPages:(endpoint:string)=>Array<{jobs?:Job[],artifacts?:Artifact[]}>, pause:()=>Promise<void>, attempts?:number}} options */
-export async function waitForCandidate({repository, runId, output, readPages, pause, attempts = 750}) {
+// Twelve shards share a 1,000-request repository quota. Thirty two-endpoint
+// polls normally use 720 requests; pagination after many reruns costs more.
+// Backoff keeps initial feedback quick without continuously spending that quota.
+export const candidatePollLimit = 30;
+/** @param {number} attempt */
+export const candidatePollDelay = attempt => Math.min(2000 * 2 ** attempt, 60000);
+
+/** @param {{repository:string|undefined, runId:string|undefined, output:string|undefined, readPages:(endpoint:string)=>Array<{jobs?:Job[],artifacts?:Artifact[]}>, pause:(attempt:number)=>Promise<void>, attempts?:number}} options */
+export async function waitForCandidate({repository, runId, output, readPages, pause, attempts = candidatePollLimit}) {
   if (!repository || !runId || !output) throw new Error('GITHUB_REPOSITORY, GITHUB_RUN_ID and GITHUB_OUTPUT are required.');
   const base = `repos/${repository}/actions/runs/${runId}`;
   for (let attempt = 0; attempt < attempts; attempt++) {
@@ -38,7 +45,7 @@ export async function waitForCandidate({repository, runId, output, readPages, pa
         return artifact.id;
       }
     }
-    await pause();
+    await pause(attempt);
   }
   throw new Error('Timed out waiting for this run’s candidate artifact.');
 }
@@ -48,7 +55,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     await waitForCandidate({
       repository: process.env.GITHUB_REPOSITORY, runId: process.env.GITHUB_RUN_ID, output: process.env.GITHUB_OUTPUT,
       readPages: endpoint => JSON.parse(execFileSync('gh', ['api', endpoint, '--paginate', '--slurp'], {encoding: 'utf8'})),
-      pause: () => new Promise(resolve => setTimeout(resolve, 2000)),
+      pause: attempt => new Promise(resolve => setTimeout(resolve, candidatePollDelay(attempt))),
     });
   } catch (error) {
     console.error(error instanceof Error ? error.message : String(error));

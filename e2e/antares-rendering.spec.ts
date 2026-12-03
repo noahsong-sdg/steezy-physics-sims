@@ -2,8 +2,8 @@ import {selectTransportRecord} from './antares-record-ready.js';
 import {openAntaresComponent} from './antares-course.js';
 import {test,expect,type Page} from '@playwright/test';
 
-// Keep high-DPI GPU coverage here; layout journeys use one pixel per CSS pixel.
-test.use({deviceScaleFactor:2});
+// Preserve desktop resolution and dedicated high-DPI phone GPU coverage.
+test.use({deviceScaleFactor:async({},use,info)=>{await use(info.project.name==='phone'?2:1);}});
 
 async function trackDraws(page:Page){
  await page.addInitScript(()=>{
@@ -82,7 +82,7 @@ async function expectIdle(page:Page){
  });
 }
 
-test('Antares GPU drawing stops when idle and follows selection, camera, flow, snapshots and context restoration',async({page})=>{
+test('Antares GPU drawing stops when idle and follows selection, camera, flow, snapshots and context restoration',async({page,deviceScaleFactor})=>{
  await trackDraws(page);
  await page.goto('/antares-reactor.html');
  await expect(page.locator('#graphics-status')).toHaveText('Drag to orbit · select a component');
@@ -113,8 +113,8 @@ test('Antares GPU drawing stops when idle and follows selection, camera, flow, s
  await expect(page.locator('#transport-select')).toBeEnabled();await expect(page.locator('#open-atoms')).toBeDisabled();await expectIdle(page);
  const canvas=page.locator('#antares-scene'),imageBefore=await canvas.screenshot(),frameBefore=await framebuffer(page);before=await draws(page);
  const css=await canvas.boundingBox();expect(css).not.toBeNull();
- expect(Math.abs(frameBefore.width-css!.width*2),'Antares must render two physical pixels per CSS pixel').toBeLessThanOrEqual(2);
- expect(Math.abs(frameBefore.height-css!.height*2)).toBeLessThanOrEqual(2);
+ expect(Math.abs(frameBefore.width-css!.width*deviceScaleFactor!),'Antares must render at the selected device pixel ratio').toBeLessThanOrEqual(2);
+ expect(Math.abs(frameBefore.height-css!.height*deviceScaleFactor!)).toBeLessThanOrEqual(2);
  await canvas.evaluate(async element=>{
   const gl=(element as HTMLCanvasElement).getContext('webgl2')!;
   const extension=gl.getExtension('WEBGL_lose_context');

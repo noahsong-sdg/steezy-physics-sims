@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {mkdtempSync, readFileSync, rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {latestVerify, candidateArtifact, waitForCandidate} from '../scripts/wait-for-candidate.mjs';
+import {latestVerify, candidateArtifact, waitForCandidate, candidatePollLimit, candidatePollDelay} from '../scripts/wait-for-candidate.mjs';
 
 const old = {id: 10, name: 'verify', run_attempt: 1, started_at: '2026-12-01T00:00:00Z', status: 'completed', conclusion: 'success'};
 const current = {...old, id: 20, run_attempt: 2, started_at: '2026-12-02T00:00:00Z', status: 'in_progress', conclusion: null};
@@ -64,4 +64,10 @@ test('queued verify blocks stale artifacts and waiting remains bounded', async (
 test('CLI uses raw paginated JSON without gh query filtering', () => {
   const source = readFileSync('scripts/wait-for-candidate.mjs', 'utf8');
   assert.match(source, /'--paginate', '--slurp'/); assert.doesNotMatch(source, /--jq/);
+});
+
+test('candidate backoff budgets normal single-page requests across all shards', () => {
+  assert.equal(candidatePollLimit * 12 * 2, 720);
+  assert.deepEqual([0,1,2,3,4,5,6].map(candidatePollDelay), [2000,4000,8000,16000,32000,60000,60000]);
+  assert.ok(Array.from({length:candidatePollLimit},(_,attempt)=>candidatePollDelay(attempt)).reduce((a,b)=>a+b,0) >= 25*60*1000);
 });

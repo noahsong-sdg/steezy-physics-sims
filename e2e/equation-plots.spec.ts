@@ -3,12 +3,18 @@ import AxeBuilder from '@axe-core/playwright';
 import {equationDerivations} from '../src/apps/marathon/course/equation-derivations.js';
 import type {EquationGroupId} from '../src/apps/marathon/course/equation-plots.js';
 
-test('every displayed equation opens its working plot and derivation on the same page',async({page},info)=>{
+// Keep page-level work independently schedulable without losing the 37-equation inventory.
+const equationPages=[
+ ['/guide.html',12],['/tutorial-03.html',4],['/tutorial-04.html',7],
+ ['/tutorial-05.html',2],['/tutorial-07.html',5],['/equilibrium.html',5],['/how-it-works.html',2],
+] as const;
+expect(equationPages.reduce((sum,[,count])=>sum+count,0)).toBe(37);
+for(const [url,expectedCount] of equationPages)test(`every displayed equation opens its working plot and derivation on ${url}`,async({page})=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  let opened=0;
- for(const url of ['/guide.html','/tutorial-03.html','/tutorial-04.html','/tutorial-05.html','/tutorial-07.html','/equilibrium.html','/how-it-works.html']){
   await page.goto(url);
   const triggers=page.locator('[data-equation-plot]');
+  await expect(triggers).toHaveCount(expectedCount);
   for(let i=0;i<await triggers.count();i++){
    const trigger=triggers.nth(i),closed=trigger.locator('xpath=ancestor::details[not(@open)]/summary');
    if(await closed.count())await closed.click();
@@ -35,8 +41,11 @@ test('every displayed equation opens its working plot and derivation on the same
   }
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   expect((await new AxeBuilder({page}).include('.equation').withRules(['label-content-name-mismatch']).analyze()).violations).toEqual([]);
- }
- expect(opened).toBe(37);expect(errors).toEqual([]);
+ expect(opened).toBe(expectedCount);expect(errors).toEqual([]);
+});
+
+test('composition precision, density sliders and keyboard derivation navigation retain their state',async({page},info)=>{
+ const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  await page.goto('/guide.html#composition');await page.locator('[data-equation-plot="composition"]').click();
  await expect(page.locator('[name="feed"]')).toHaveValue('0.0759');
  await expect(page.locator('[data-equation-controls] label').last().locator('output')).toHaveText('0.0759');
@@ -55,6 +64,7 @@ test('every displayed equation opens its working plot and derivation on the same
  await expect(dialog.getByRole('tabpanel',{name:'Plot',exact:true})).toBeVisible();
  await expect(dialog.getByRole('slider',{name:'Temperature (K)',exact:true})).toHaveValue('1500');
  await dialog.press('Escape');await expect(dialog).not.toBeVisible();
+ expect(errors).toEqual([]);
 });
 
 test('collection and precision equations retain zero-input edge states',async({page})=>{
