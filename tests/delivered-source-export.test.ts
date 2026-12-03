@@ -14,7 +14,7 @@ test('transport export preserves defaults and accepts the actual delivered sourc
  const defaults=exportTo('default.json');
  const explicit=join(dir,'explicit.json');writeFileSync(explicit,JSON.stringify({beam:defaults.beam,target:defaults.target}));
  assert.deepEqual(exportTo('explicit-output.json',explicit),defaults);
- const frozen=resolve('output/graduate-target-joint-20261129/copper-joint-2/frozen.json');
+ const frozen=resolve('tests/fixtures/delivered-source-frozen.json');
  const expected=JSON.parse(readFileSync(frozen,'utf8')),actual=exportTo('delivered.json',frozen);
  assert.deepEqual(actual.beam,expected.beam);
  assert.equal(actual.radiusM,Math.sqrt(expected.beam.beamAreaM2/Math.PI));
