@@ -1,6 +1,5 @@
 import { MAGNET_ARCHITECTURES } from './smes-data.js';
 import { niSupply, type ExplorerScenario } from './smes-model.js';
-import { smesStyles } from './smes-explorer.js';
 
 const families = [
   {name:'Toroid',ids:['rebco-toroid']},
@@ -28,7 +27,7 @@ function drawing(index:number){
 export function mountSmesGallery(host:HTMLElement, initial:ExplorerScenario, onTryDesign:(state:ExplorerScenario)=>void){
   let state={...initial}, family=0, selected=initial.architectureId;
   const abort=new AbortController(), signal=abort.signal;
-  host.innerHTML=`${smesStyles}<section class="smes-live"><h2>One duty, very different magnets.</h2><p>Choose a geometry, then compare its conductor variants.</p><div class="smes-tools" aria-label="Magnet geometry">${families.map((f,i)=>`<button data-family="${i}">${f.name}${i===6?' · feasibility':''}</button>`).join('')}</div><div class="smes-tools"><label>Duty <select aria-label="Gallery duty"><option value="central">Central</option><option value="ercot">ERCOT study duty</option></select></label><label>Magnet cost basis <select aria-label="Gallery magnet cost basis"><option value="bottom-up">Bottom-up</option><option value="built-median">Built-magnet median</option></select></label></div><div data-variants class="smes-tools" aria-label="Conductor variant"></div><article class="smes-family"><div data-drawing></div><h3 data-name></h3><p data-attraction></p><p data-reason></p><p data-spec></p><div data-bar></div><label data-tau>Contact time constant <input aria-label="Contact time constant" type="range" min="0" max="4" step="1" value="2"></label><div data-ni></div><button data-try>Explore this design</button><p><small data-source></small></p></article></section>`;
+  host.innerHTML=`<section class="smes-live"><h2>One duty, very different magnets.</h2><p>Choose a geometry, then compare its conductor variants.</p><div class="smes-tools" aria-label="Magnet geometry">${families.map((f,i)=>`<button data-family="${i}">${f.name}${i===6?' · feasibility':''}</button>`).join('')}</div><div class="smes-tools"><label>Duty <select aria-label="Gallery duty"><option value="central">Central</option><option value="ercot">ERCOT study duty</option></select></label><label>Magnet cost basis <select aria-label="Gallery magnet cost basis"><option value="bottom-up">Bottom-up</option><option value="built-median">Built-magnet median</option></select></label></div><div data-variants class="smes-tools" aria-label="Conductor variant"></div><article class="smes-family"><div data-drawing></div><h3 data-name></h3><p data-attraction></p><p data-reason></p><p data-spec></p><div data-bar></div><label data-tau>Contact time constant <input aria-label="Contact time constant" type="range" min="0" max="4" step="1" value="2"></label><div data-ni></div><button data-try>Explore this design</button><p><small data-source></small></p></article></section>`;
   const q=<T extends Element>(s:string)=>host.querySelector<T>(s)!;
   const duty=q<HTMLSelectElement>('[aria-label="Gallery duty"]'), basis=q<HTMLSelectElement>('[aria-label="Gallery magnet cost basis"]');
   duty.value=state.fcHz===.05?'ercot':'central';basis.value=state.costBasis;

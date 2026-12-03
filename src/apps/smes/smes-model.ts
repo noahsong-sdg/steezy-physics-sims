@@ -203,3 +203,8 @@ export function evaluateExplorerScenario(s: ExplorerScenario) {
   const supercapCosts = { totalM: scConverter + scStorage + scOperations, converterM: scConverter, storageM: scStorage, operationsM: scOperations };
   return { trace, costs: { smes: smesCosts, supercap: supercapCosts, lfp: { totalM: 9.4 * powerRatio, converterM: 0, storageM: 0, operationsM: 9.4 * powerRatio } }, magneticPressureMPa: knownGeometry ? magneticPressureMPa(s.fieldT) : null, coldLossW: toroid ? coldLossW : null, wallPowerKW: toroid ? coldLossW * carnotWallPowerFactor(20, 315, .2) / 1000 : null, storageSideRatingMVA, requiredStoredEnergyMJ: requiredStoredEnergyMJ(duty.energyRangeMJ, s.sMin, 1.5), usableFraction: fraction, limitations: limits, modelMetadata: { controller: 'source', economics: 'fixed-shape sensitivity', derived: true } };
 }
+
+/** Pulse work in MJ for power in MW and duration in seconds. */
+export function pulseEnergyMJ(powerMW: number, durationS: number): number { positive(powerMW, "Power"); positive(durationS, "Duration"); return powerMW * durationS; }
+export function filterTimeConstantS(fcHz: number): number { positive(fcHz, "Corner"); return 1 / (2 * Math.PI * fcHz); }
+export function shallowCycleMultiplier(depth: number, exponent: number): number { positive(depth, "Depth"); positive(exponent, "Exponent"); if (depth > 1) throw new RangeError("Depth must be at most one"); return depth ** -exponent; }
