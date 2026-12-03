@@ -92,7 +92,6 @@ test('material evidence distinguishes source sampling and transport methods',asy
 test('completed carbon vacancy transport and atoms retain their own identity',async({page})=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  await page.goto('/antares-materials.html');
- await expect(page.locator('#transport-select')).toBeEnabled();
  await selectTransportRecord(page,'l12vacancy1920','antares-sic-transport-l12-carbon-vacancy-1920ps.json');
  await expect(page.locator('#transport-parameters')).toContainText('863 atoms');
  await expect(page.locator('#transport-time')).toContainText('1,920 ps');

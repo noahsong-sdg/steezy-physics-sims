@@ -1,3 +1,4 @@
+import {selectTransportRecord} from './antares-record-ready.js';
 import {test,expect} from '@playwright/test';
 
 test('material snapshots retain record identity and engineering candidates update the real controls',async({page})=>{
@@ -39,7 +40,7 @@ test('material snapshots retain record identity and engineering candidates updat
 
 test('material qualification and altered engineering cases require the stated evidence and mandatory constraints',async({page})=>{
  await page.goto('/antares-materials.html');
- await expect(page.locator('#transport-select')).toBeEnabled();
+ await selectTransportRecord(page,'l12final','antares-sic-transport-l12-1920ps.json');
  await page.locator('#material-workshop > summary').click();
  await page.locator('#material-qualified-record').selectOption('coupon');
  await page.locator('#material-qualified-reason').selectOption('conditions');

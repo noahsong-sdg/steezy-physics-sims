@@ -131,16 +131,20 @@ test('candidate checkout retains the full scientific source required by the curr
  assert.match(jobs.browser,/scientific\/rust-particles/);
 });
 
-test('source runners reuse the pinned base without an extra verification layer',()=>{
+test('source tools cache only the pinned runtime and exact locked dependencies',()=>{
  const image=readFileSync('ci/Dockerfile','utf8');
  assert.match(image,/bookworm@sha256:[a-f0-9]{64}/);
- assert.doesNotMatch(image,/^RUN /m,'the required Python tests already verify the runtime');
- assert.match(jobs.verify,/python3 -m unittest/);
+ assert.match(image,/COPY package.json package-lock.json/);
+ assert.match(image,/RUN npm ci --ignore-scripts --no-audit --no-fund/);
  assert.doesNotMatch(image,/apt-get|npm install/);
+ assert.match(jobs.verify,/python3 -m unittest/);
  for(const job of [jobs.verify,jobs.unit]){
-  assert.match(job,/test \"\$\(cat ci\/Dockerfile\)\" = \"FROM \$image\"/,'direct pulls must reject added Dockerfile instructions');
-  assert.match(job,/docker pull \"\$image\"[\s\S]*docker tag \"\$image\" mass-spinner-check/);
-  assert.doesNotMatch(job,/docker build/);
+  assert.match(job,/source-tools-\$\{\{ hashFiles\('ci\/Dockerfile', 'package.json', 'package-lock.json'\) \}\}/);
+  assert.doesNotMatch(job.split('Prepare isolated tools')[0],/restore-keys:/);
+  assert.match(job,/docker image load -i \.tools\/ci\/source-image.tar/);
+  assert.match(job,/docker build -t mass-spinner-check -f ci\/Dockerfile/);
+  assert.match(job,/ln -s \/opt\/source-deps\/node_modules node_modules/);
+  assert.doesNotMatch(job,/mass-spinner-check npm ci/);
  }
 });
 
@@ -155,11 +159,11 @@ test('PR branches verify once while main retains post-merge qualification',()=>{
  }
 });
 
-test('only viewport-independent worker and release lifecycle suites run once',()=>{
+test('viewport-independent worker, release, URL and reference checks run once',()=>{
  const config=readFileSync('playwright.config.ts','utf8');
  const exclusions=[...config.matchAll(/testIgnore:\[([^\]]+)\]/g)];
  assert.equal(exclusions.length,1);
- assert.equal(exclusions[0][1],"'**/rust-particles.spec.ts','**/release-lifecycle.spec.ts'");
+ assert.equal(exclusions[0][1],"'**/rust-particles.spec.ts','**/release-lifecycle.spec.ts','**/documentation-library.spec.ts','**/salamander-reference.spec.ts'");
  assert.match(config,/name:'phone',testIgnore:/);
  assert.match(config,/name:'desktop',use:/);
 });
@@ -203,4 +207,11 @@ test('bootstrap and qualification consume the admitted immutable artifact IDs',(
  assert.match(jobs.verify,/candidate_artifact_id: \$\{\{ steps.candidate.outputs.artifact-id \}\}/);
  assert.match(jobs.browser,/artifact-ids: \$\{\{ steps.candidate.outputs.artifact_id \}\}/);
  assert.match(jobs.qualify,/artifact-ids: \$\{\{ needs.verify.outputs.candidate_artifact_id \}\}/);
+});
+
+test('dependency audit overlaps browsers but remains required before source admission',()=>{
+ const source=jobs.verify;
+ const upload=source.indexOf('Save candidate site'),audit=source.indexOf('npm audit --json'),check=source.indexOf('scripts/check-dependencies.ts');
+ assert.ok(upload>=0&&upload<audit&&audit<check);
+ assert.doesNotMatch(source,/continue-on-error:/);
 });

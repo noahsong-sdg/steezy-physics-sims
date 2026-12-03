@@ -27,15 +27,22 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Restore locked source tools
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: .tools/ci/source-image.tar
+          key: ${{ runner.os }}-${{ runner.arch }}-source-tools-${{ hashFiles('ci/Dockerfile', 'package.json', 'package-lock.json') }}
       - name: Prepare isolated tools and locked dependencies
         run: |
-          image=$(sed -n 's/^FROM //p' ci/Dockerfile)
-          test "$(cat ci/Dockerfile)" = "FROM $image"
-          docker pull "$image"
-          docker tag "$image" mass-spinner-check
+          if test -f .tools/ci/source-image.tar; then
+            docker image load -i .tools/ci/source-image.tar
+          else
+            docker build -t mass-spinner-check -f ci/Dockerfile .
+            mkdir -p .tools/ci
+            docker image save mass-spinner-check -o .tools/ci/source-image.tar
+          fi
           docker image inspect mass-spinner-check --format '{{.Id}}'
-          docker run --rm --memory 1g --cpus 4 --cap-drop ALL --security-opt no-new-privileges --user "$(id -u):$(id -g)" --volume "$PWD:/work" --workdir /work --env HOME=/tmp mass-spinner-check npm ci --ignore-scripts --no-audit --no-fund
-          docker run --rm --memory 1g --cpus 4 --cap-drop ALL --security-opt no-new-privileges --user "$(id -u):$(id -g)" --volume "$PWD:/work" --workdir /work --env HOME=/tmp mass-spinner-check sh -c 'npm audit --json > npm-audit.json; code=$?; test "$code" -le 1'
+          ln -s /opt/source-deps/node_modules node_modules
       - name: Restore compiler graph cache
         uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25
         with:
@@ -45,7 +52,6 @@ jobs:
       - name: Test and build offline
         run: |
           docker run --rm --network none --memory 2g --cpus 4 --cap-drop ALL --security-opt no-new-privileges --user "$(id -u):$(id -g)" --volume "$PWD:/work" --workdir /work --env HOME=/tmp --env OPENBLAS_NUM_THREADS=1 --env OMP_NUM_THREADS=1 --env MKL_NUM_THREADS=1 mass-spinner-check sh -eu -c '
-            node --import tsx scripts/check-dependencies.ts npm-audit.json
             python3 -m unittest discover -s tests -p test_deploy_credentials.py -v
             # This numerical screen produces the receipt included in the candidate.
             node --import tsx --test tests/fuel-equilibrium.test.ts
@@ -68,7 +74,9 @@ jobs:
           compression-level: 0
       - name: Check source offline while browsers verify the candidate
         run: |
+          docker run --rm --memory 1g --cpus 4 --cap-drop ALL --security-opt no-new-privileges --user "$(id -u):$(id -g)" --volume "$PWD:/work" --workdir /work --env HOME=/tmp mass-spinner-check sh -c 'npm audit --json > npm-audit.json; code=$?; test "$code" -le 1'
           docker run --rm --network none --memory 2g --cpus 4 --cap-drop ALL --security-opt no-new-privileges --user "$(id -u):$(id -g)" --volume "$PWD:/work" --workdir /work --env HOME=/tmp mass-spinner-check sh -eu -c '
+            node --import tsx scripts/check-dependencies.ts npm-audit.json
             npm run typecheck & typecheck_pid=$!
             npm run lint
             wait "$typecheck_pid"
@@ -86,14 +94,22 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Restore locked source tools
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: .tools/ci/source-image.tar
+          key: ${{ runner.os }}-${{ runner.arch }}-source-tools-${{ hashFiles('ci/Dockerfile', 'package.json', 'package-lock.json') }}
       - name: Prepare isolated tools and locked dependencies
         run: |
-          image=$(sed -n 's/^FROM //p' ci/Dockerfile)
-          test "$(cat ci/Dockerfile)" = "FROM $image"
-          docker pull "$image"
-          docker tag "$image" mass-spinner-check
+          if test -f .tools/ci/source-image.tar; then
+            docker image load -i .tools/ci/source-image.tar
+          else
+            docker build -t mass-spinner-check -f ci/Dockerfile .
+            mkdir -p .tools/ci
+            docker image save mass-spinner-check -o .tools/ci/source-image.tar
+          fi
           docker image inspect mass-spinner-check --format '{{.Id}}'
-          docker run --rm --memory 1g --cpus 4 --cap-drop ALL --security-opt no-new-privileges --user "$(id -u):$(id -g)" --volume "$PWD:/work" --workdir /work --env HOME=/tmp mass-spinner-check npm ci --ignore-scripts --no-audit --no-fund
+          ln -s /opt/source-deps/node_modules node_modules
       - name: Run complete unit partition offline
         run: |
           docker run --rm --network none --memory 2g --cpus 4 --cap-drop ALL --security-opt no-new-privileges --user "$(id -u):$(id -g)" --volume "$PWD:/work" --workdir /work --env HOME=/tmp --env OPENBLAS_NUM_THREADS=1 --env OMP_NUM_THREADS=1 --env MKL_NUM_THREADS=1 --env UNIT_SHARD --env NODE_COMPILE_CACHE=/tmp/node-compile-cache mass-spinner-check sh -eu -c '
