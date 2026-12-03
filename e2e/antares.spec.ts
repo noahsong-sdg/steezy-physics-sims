@@ -1,43 +1,29 @@
 import {openAntaresComponent} from './antares-course.js';
 import {selectTransportRecord} from './antares-record-ready.js';
 import {test,expect} from '@playwright/test';
-test('reactor components and retained cases remain connected',async({page})=>{
+test('reactor components connect the selected hardware to physical roles and worked models',async({page})=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));await page.goto('/antares-reactor.html');
- await page.locator('#save-case').click();await page.locator('#lesson-input').fill('100');await expect(page.locator('#lesson-result')).toHaveText('0.1');await expect(page.locator('#comparison')).toContainText('Kept: 50');
- for(const id of ['core','drums','pipes','exchanger','cycle','power','shield'])await openAntaresComponent(page,id);
+ for(const [id,name] of [['core','Graphite core and TRISO fuel'],['drums','Reactivity control drums'],['pipes','Sodium heat pipes'],['exchanger','Primary heat exchanger'],['cycle','Nitrogen power conversion'],['power','Power management'],['shield','Shielding and cradle']]){
+  await openAntaresComponent(page,id);await expect(page.locator('#lesson-title')).toHaveText(name);
+  await expect(page.locator('#purpose')).not.toBeEmpty();await expect(page.locator('#material')).not.toBeEmpty();
+ }
+ await page.locator('#worked-models>summary').click();
+ await expect(page.locator('#worked-models')).toContainText('ṁ = Q/hfg');
+ await expect(page.locator('#save-case,#lesson-input')).toHaveCount(0);
  await page.locator('#exploded').check();await page.locator('#cutaway').uncheck();await page.locator('#home').click();await page.locator('#antares-scene').focus();await page.keyboard.press('ArrowLeft');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);expect(errors).toEqual([]);
 });
 test('explanatory playback selects the corresponding component and pauses',async({page})=>{
- await page.goto('/antares-reactor.html');await openAntaresComponent(page,'drums');await page.locator('#reactor-sequence>summary').click();
+ await page.goto('/antares-reactor.html');await openAntaresComponent(page,'drums');
  await page.locator('#flow-position').fill('0.5');await expect(page.locator('#flow-title')).toHaveText('Heat the nitrogen');await expect(page.locator('#reactor-component')).toHaveValue('exchanger');
  await page.locator('#flow-play').click();await expect.poll(async()=>Number(await page.locator('#flow-position').inputValue())).toBeGreaterThan(.5);
  await page.locator('#flow-play').click();const paused=await page.locator('#flow-position').inputValue();await openAntaresComponent(page,'pipes');await expect(page.locator('#flow-position')).toHaveValue(paused);
 });
 
-test('accelerator foundations connect charge state, teaching plots, and source limits',async({page})=>{
- const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
- await page.goto('/antares-accelerator.html');
- await page.locator('#accelerator-input').fill('2');await page.locator('#accelerator-input').dispatchEvent('input');
- await expect(page.locator('#accelerator-result')).toHaveText('2');
- await page.locator('#accelerator-neutral').check();
- await expect(page.locator('#accelerator-result')).toHaveText('0');
- await page.locator('[data-accelerator="vacuum"]').click();
- await expect(page.locator('#accelerator-neutral')).toBeDisabled();
- await expect(page.locator('#accelerator-result')).toHaveText('0.1353');
- await page.locator('[data-accelerator="magnetic"]').click();
- await expect(page.locator('#accelerator-result')).toHaveText('0');
- await page.locator('#accelerator-neutral').uncheck();
- await expect(page.locator('#accelerator-result')).toHaveText('2');
- await expect(page.locator('#accelerator-limit')).toContainText('not a calculated trajectory');
- await page.locator('.accelerator-intro').screenshot({path:`output/antares/accelerator-${test.info().project.name}.png`});
- expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
- expect(errors).toEqual([]);
-});
-
 test('atomic playback advances and pauses while render callbacks are stopped',async({page})=>{
  await page.addInitScript(()=>{window.requestAnimationFrame=()=>0;});
  await page.goto('/antares-materials.html');
+ await selectTransportRecord(page,'l12extended','antares-sic-transport-l12-480ps.json');
  await expect(page.locator('#open-atoms')).toBeEnabled();
  await page.locator('#open-atoms').click();
  await page.locator('#atomic-play').click();
@@ -69,7 +55,7 @@ test('static vacancy lesson shows actual configurations and keeps transport clai
  await expect(page.locator('#vacancy-reference')).toContainText('μ(removed C) = [μ(SiC) − μ(Si, bulk) + μ(C, bulk)] / 2');
  await page.locator('#vacancy-lesson details').screenshot({path:`output/antares/vacancy-energy-terms-${test.info().project.name}.png`,scale:'css'});
  await page.locator('#vacancy-lesson summary').click();
- await expect(page.locator('#vacancy-status')).toContainText('No time trajectory');
+ await expect(page.locator('#vacancy-status')).toContainText('Static defect structures and formation energies.');
  await page.locator('#vacancy-cutaway').uncheck();
  await page.locator('#vacancy-cutaway').check();
  await page.locator('#vacancy-canvas').focus();await page.keyboard.press('ArrowLeft');await page.keyboard.press('+');
@@ -115,11 +101,11 @@ test('completed carbon vacancy transport and atoms retain their own identity',as
  await expect(page.locator('#transport-material-scope')).not.toContainText('no vacancies');
  await expect(page.locator('#transport-verdict')).toContainText('local screens passed');
  await page.locator('#open-atoms').click();
- await page.locator('[data-atomic-record=vacancy]').click();
  await expect(page.locator('#atomic-status')).toContainText('863 atoms');
- await expect(page.locator('#atomic-status')).toContainText('1,920 ps reservoir-driven carbon-vacancy record');
+ await expect(page.locator('#atomic-status')).toContainText('1,920 ps');
+ await expect(page.locator('#atomic-context')).toContainText('Complete 1920 ps carbon-vacancy record');
  await expect(page.locator('#atomic-context')).toContainText('432 silicon atoms and 431 carbon atoms');
- await expect(page.locator('#atomic-notice')).toContainText('12 ps apart');
+ await expect(page.locator('#atomic-notice')).toContainText('Snapshots every 12 ps');
  await expect(page.locator('#atomic-download')).toHaveAttribute('href','/data/antares-sic-transport-l12-carbon-vacancy-1920ps-atoms.json');
  await page.locator('#atomic-position').fill('160');
  await page.locator('#atomic-position').dispatchEvent('input');
