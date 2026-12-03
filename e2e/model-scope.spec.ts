@@ -1,20 +1,5 @@
 import {test,expect} from '@playwright/test';
 
-test('scope dialog traps keyboard focus, closes with Escape, and restores its trigger',async({page})=>{
- await page.goto('/marathon.html');
- const trigger=page.getByRole('button',{name:'Scope & trust',exact:true});
- await trigger.click();
- const dialog=page.getByRole('dialog',{name:'Scope and trust',exact:true});
- await expect(dialog).toBeVisible();
- await dialog.getByRole('button',{name:'Close',exact:true}).focus();
- await page.keyboard.press('Shift+Tab');
- await expect(dialog.getByRole('link',{name:'Tungsten thermal properties',exact:true})).toBeFocused();
- await page.keyboard.press('Tab');
- await expect(dialog.getByRole('button',{name:'Close',exact:true})).toBeFocused();
- await page.keyboard.press('Escape');
- await expect(dialog).not.toBeVisible();await expect(trigger).toBeFocused();
-});
-
 test('transport selection offers atoms only for the matching recorded trajectory',async({page})=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  await page.goto('/antares-materials.html');

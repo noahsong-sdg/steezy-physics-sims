@@ -87,9 +87,9 @@ test('documentation index omits investigations and loads local typography withou
   const tasks=page.getByRole('region',{name:'Choose a task',exact:true});
   await expect(tasks).toBeVisible();
   expect(await page.evaluate(async()=>{
-   const body=await document.fonts.load('400 16px Commissioner'),heading=await document.fonts.load('500 28px Literata');
+   const body=await document.fonts.load('400 16px "Space Grotesk"'),heading=await document.fonts.load('400 28px Michroma');
    return {body:body.some(face=>face.status==='loaded'),heading:heading.some(face=>face.status==='loaded'),computedBody:getComputedStyle(document.body).fontFamily,computedHeading:getComputedStyle(document.querySelector('h1')!).fontFamily};
-  })).toMatchObject({body:true,heading:true,computedBody:'Commissioner, sans-serif',computedHeading:'Literata, serif'});
+  })).toMatchObject({body:true,heading:true,computedBody:'"Space Grotesk", sans-serif',computedHeading:'Michroma, "Space Grotesk", sans-serif'});
   await expect(page.locator('#learning-mode,[data-learning-controls]')).toHaveCount(0);
   await tasks.scrollIntoViewIfNeeded();
   await expect(tasks).toBeInViewport();

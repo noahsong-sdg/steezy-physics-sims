@@ -1,4 +1,4 @@
-:root { --ap-bg: #0a0b0d; --ap-surface: #121316; --ap-line: #23262c; --ap-ink: #ecece7; --ap-muted: #9da2ab; --ap-accent: #d99352; --ap-radius: 2px; --ap-serif: 'Literata', Georgia, serif; --ap-sans: 'Commissioner', system-ui, sans-serif; }
+:root { --ap-bg: #0a0b0d; --ap-surface: #121316; --ap-line: #23262c; --ap-ink: #ecece7; --ap-muted: #9da2ab; --ap-accent: #d99352; --ap-radius: 2px; --ap-serif: 'Space Grotesk',system-ui,sans-serif; --ap-sans: 'Space Grotesk', system-ui, sans-serif; }
 
 nav[aria-label="Select a machine"] { display: flex; align-items: center; flex-wrap: wrap; min-width: 0; gap: 1rem; color: var(--ap-ink); font-family: var(--ap-sans); }
 nav[aria-label="Select a machine"] label { display: flex; align-items: center; gap: .6rem; min-width: 0; font-size: .8rem; color: var(--ap-muted); }
@@ -7,7 +7,7 @@ nav[aria-label="Select a machine"] > a:hover { border-color: var(--ap-accent); }
 .machine-selector { font: inherit; font-variant-numeric: tabular-nums; color: var(--ap-ink); background: var(--ap-surface); border: 1px solid var(--ap-line); border-radius: var(--ap-radius); min-height: 44px; max-width: 100%; padding: .5rem 2rem .5rem .7rem; }
 .machine-selector:focus-visible, .study-header a:focus-visible { outline: 2px solid var(--ap-accent); outline-offset: 3px; }
 .study-header { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; padding: 1rem max(1rem, 4vw); background: var(--ap-bg); color: var(--ap-ink); border-bottom: 1px solid var(--ap-line); font-family: var(--ap-sans); }
-.study-header > a:first-child { font-family: var(--ap-serif); }
+.study-header > a:first-child { font-family: 'Michroma', 'Space Grotesk', sans-serif; }
 .study-header > a:last-child { margin-left: auto; }
 .study-header a { color: inherit; }
 .study-header nav { flex: 1; }

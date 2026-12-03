@@ -4,7 +4,7 @@ import '../../ui/shell/tokens.css';
 import '../../ui/shell/shell.css';
 import '../../ui/controls/select-menu.css';
 import {mountSelectMenus} from '../../ui/controls/select-menu.js';
-import {mountAtomShell, DEFAULT_SCOPES} from '../../ui/shell/shell.js';
+import {mountAtomShell} from '../../ui/shell/shell.js';
 import {antaresPage,legacyAntaresDestination,addAntaresHeading} from './antares-workspace.js';
 const page=antaresPage(location.pathname);
 let subjectTemplate:HTMLTemplateElement|null;
@@ -15,7 +15,7 @@ function mountShell(){
  const oldHeader=document.querySelector('body > header');
  const host=document.createElement('div');host.id='atom-shell';
  if(oldHeader)oldHeader.replaceWith(host);else document.body.prepend(host);
- mountAtomShell(host,{active:'antares',scope:DEFAULT_SCOPES.antares});
+ mountAtomShell(host,{active:'antares'});
 }
 mountSelectMenus(document);
 if(page==='index'&&location.hash){location.replace(legacyAntaresDestination(location.hash)!);}
