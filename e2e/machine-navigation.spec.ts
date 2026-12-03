@@ -16,7 +16,7 @@ test('the shared shell opens active machines, preserves each run, and follows br
  await page.goBack();await expect(page.locator('#fusion-apparatus canvas')).toBeVisible();
  await page.goBack();await expect(page.locator('#fuel-render canvas')).toBeVisible();await expect(page.locator('#fuel-currentA')).toHaveValue(current);
  await nav.getByRole('link',{name:'SMES',exact:true}).click();await expect(page).toHaveURL(/\/smes(?:\.html)?(?:#explorer)?$/);
- await expect(page.getByRole('navigation',{name:'SMES views',exact:true})).toBeVisible();
+ await expect(page.locator('.smes-stage canvas')).toBeVisible();
  await expect(page.getByRole('slider',{name:'Smoothing corner',exact:true})).toBeVisible();
  await nav.getByRole('link',{name:'Antares',exact:true}).click();await expect(page.locator('.antares-subjects article')).toHaveCount(3);
  await page.getByRole('link',{name:'Reactor',exact:true}).click();await expect(page.locator('.study-model canvas')).toBeVisible();
