@@ -16,7 +16,21 @@ test('heat and collection illustrations explain direction and inventory with acc
  await page.emulateMedia({reducedMotion:'reduce'});await page.reload();await expect(heat.locator('[data-heat-motion]')).toBeEnabled();
  await expect(heat).toHaveAttribute('data-motion','paused');await expect(heat.locator('[data-heat-motion]')).toHaveText('Play motion');
  await page.goto('/tutorial-04.html#sample');const cut=page.locator('[data-collection-example]'),radius=cut.getByRole('slider');
- await expect(radius).toBeEnabled();await radius.press('Home');
+ await expect(radius).toBeEnabled();
+ const samples=JSON.parse((await cut.getAttribute('data-cut-values'))!) as [number,number,number|null,number][];
+ for(const index of [0,1,25,65,100,0]){
+  await radius.fill(String(index));
+  const [light,heavy,purity,recovery]=samples[index];
+  await expect(cut.locator('[data-cut-area]')).toHaveAttribute('r',String(110*(index/100)));
+  await expect(cut.locator('[data-cut-boundary]')).toHaveAttribute('r',String(110*(index/100)));
+  await expect(cut.locator('[data-cut-light]')).toHaveText(index===1?'<0.1':light.toFixed(1));
+  await expect(cut.locator('[data-cut-heavy]')).toHaveText(index===1?'<0.1':heavy.toFixed(1));
+  await expect(cut.locator('[data-cut-purity]')).toHaveText(purity===null?'undefined':`${(purity*100).toFixed(1)}%`);
+  await expect(cut.locator('[data-cut-recovery]')).toHaveText(index===1?'<0.1%':`${(recovery*100).toFixed(1)}%`);
+  expect(await cut.locator('[data-cut-particle]').evaluateAll((dots,fraction)=>dots.every(dot=>dot.classList.contains('cut-outside')===(Number((dot as SVGElement).dataset.cutParticle)>fraction)),index/100)).toBe(true);
+  await expect(cut.locator('[data-cut-reading]')).toHaveAttribute('aria-live','polite');
+ }
+ await radius.press('Home');
  await expect(cut.locator('[data-cut-purity]')).toHaveText('undefined');await expect(cut.locator('[data-cut-recovery]')).toHaveText('0.0%');
  await radius.press('ArrowRight');await expect(cut.locator('[data-cut-light]')).toHaveText('<0.1');await expect(cut.locator('[data-cut-heavy]')).toHaveText('<0.1');
  await expect(cut.locator('[data-cut-recovery]')).toHaveText('<0.1%');await expect(cut.locator('[data-cut-purity]')).not.toHaveText('undefined');

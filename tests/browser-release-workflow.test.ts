@@ -41,6 +41,10 @@ test('isolated browser projects retain all tests and independent evidence within
  const config=readFileSync('playwright.config.ts','utf8');
  assert.match(config,/workers:2,fullyParallel:true,retries:0/,'use measured bounded concurrency without retries');
  assert.ok(browser);
+ assert.match(browser,/key: \$\{\{ runner.os \}\}-\$\{\{ runner.arch \}\}-browser-tools-\$\{\{ hashFiles\('ci\/Dockerfile.browser', 'package.json', 'package-lock.json'\) \}\}/);
+ assert.doesNotMatch(browser,/restore-keys:/,'browser images must match the complete locked toolchain');
+ assert.match(browser,/docker image load -i \.tools\/ci\/browser-image\.tar/);
+ assert.match(browser,/docker image save mass-spinner-browser -o \.tools\/ci\/browser-image\.tar/);
  assert.doesNotMatch(browser,/^    needs:/m,'bootstrap must overlap the candidate build');
  assert.match(browser,/run: node scripts\/wait-for-candidate\.mjs/);
  assert.ok(browser.indexOf('Prepare the locked headless browser')<browser.indexOf('Wait for this run'));
@@ -109,7 +113,7 @@ test('unit partitions overlap the build but remain required for artifact admissi
 test('browser runners build only the pinned headless runtime and locked dependencies',()=>{
  assert.equal(jobs['browser-tools'],undefined,'large image artifacts must not precede browser execution');
  assert.match(jobs.browser,/docker build -t mass-spinner-browser -f ci\/Dockerfile.browser/);
- assert.doesNotMatch(jobs.browser,/browser-tools|zstd|npm ci|npm install|run-id:/);
+ assert.doesNotMatch(jobs.browser,/zstd|npm ci|npm install|run-id:/);
  assert.match(jobs.browser,/ln -s \/opt\/browser-deps\/node_modules node_modules/);
  const image=readFileSync('ci/Dockerfile.browser','utf8');
  assert.match(image,/bookworm-slim@sha256:[a-f0-9]{64}/);

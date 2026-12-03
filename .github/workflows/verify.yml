@@ -118,9 +118,21 @@ jobs:
             scripts
             scientific/rust-particles
             src
+      - name: Restore locked browser tools
+        id: browser-tools
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: .tools/ci/browser-image.tar
+          key: ${{ runner.os }}-${{ runner.arch }}-browser-tools-${{ hashFiles('ci/Dockerfile.browser', 'package.json', 'package-lock.json') }}
       - name: Prepare the locked headless browser
         run: |
-          docker build -t mass-spinner-browser -f ci/Dockerfile.browser .
+          if test -f .tools/ci/browser-image.tar; then
+            docker image load -i .tools/ci/browser-image.tar
+          else
+            docker build -t mass-spinner-browser -f ci/Dockerfile.browser .
+            mkdir -p .tools/ci
+            docker image save mass-spinner-browser -o .tools/ci/browser-image.tar
+          fi
           docker image inspect mass-spinner-browser --format '{{.Id}}'
       - name: Wait for this run's immutable candidate
         id: candidate
