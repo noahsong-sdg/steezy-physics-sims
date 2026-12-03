@@ -32,5 +32,5 @@ test('legacy simulator links reach the active machine and the scope drawer remai
  await page.keyboard.press('Escape');await expect(dialog).toBeHidden();
  await page.goto('/antares.html#thermal-tradeoff');await expect(page).toHaveURL(/antares-materials(?:\.html)?#thermal-tradeoff$/);
  await expect(page.locator('.study-reading #thermal-tradeoff')).toBeVisible();
- await page.goto('/antares.html#accelerator-foundations');await expect(page.locator('#accelerator-scene')).toBeVisible();
+ await page.goto('/antares.html#accelerator-foundations');await expect(page.getByRole('img',{name:'Schematic: charged particles bend; neutral particles continue straight',exact:true})).toBeVisible();
 });

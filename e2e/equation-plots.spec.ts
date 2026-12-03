@@ -6,7 +6,7 @@ import type {EquationGroupId} from '../src/apps/marathon/course/equation-plots.j
 test('every displayed equation opens its working plot and derivation on the same page',async({page},info)=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  let opened=0;
- for(const url of ['/guide.html','/tutorial-03.html','/tutorial-04.html','/tutorial-05.html','/equilibrium.html','/how-it-works.html']){
+ for(const url of ['/guide.html','/tutorial-03.html','/tutorial-04.html','/tutorial-05.html','/tutorial-07.html','/equilibrium.html','/how-it-works.html']){
   await page.goto(url);
   const triggers=page.locator('[data-equation-plot]');
   for(let i=0;i<await triggers.count();i++){
@@ -36,7 +36,7 @@ test('every displayed equation opens its working plot and derivation on the same
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   expect((await new AxeBuilder({page}).include('.equation').withRules(['label-content-name-mismatch']).analyze()).violations).toEqual([]);
  }
- expect(opened).toBe(32);expect(errors).toEqual([]);
+ expect(opened).toBe(37);expect(errors).toEqual([]);
  await page.goto('/guide.html#composition');await page.locator('[data-equation-plot="composition"]').click();
  await expect(page.locator('[name="feed"]')).toHaveValue('0.0759');
  await expect(page.locator('[data-equation-controls] label').last().locator('output')).toHaveText('0.0759');
@@ -55,4 +55,21 @@ test('every displayed equation opens its working plot and derivation on the same
  await expect(dialog.getByRole('tabpanel',{name:'Plot',exact:true})).toBeVisible();
  await expect(dialog.getByRole('slider',{name:'Temperature (K)',exact:true})).toHaveValue('1500');
  await dialog.press('Escape');await expect(dialog).not.toBeVisible();
+});
+
+test('collection and precision equations retain zero-input edge states',async({page})=>{
+ for(const [url,id,control,reading] of [
+  ['/tutorial-04.html','open-inventory','Feed rate (atoms/s)','Vessel inventory: undefined'],
+  ['/tutorial-04.html','outlet-momentum','Drag frequency (s⁻¹)','Without outlet: undefined'],
+  ['/tutorial-07.html','batch-precision',null,'undefined'],
+ ] as const){
+  await page.goto(url);
+  await page.locator(`[data-equation-plot="${id}"]`).click();
+  const dialog=page.getByRole('dialog');
+  const slider=control?dialog.getByRole('slider',{name:control,exact:true}):dialog.getByRole('slider');
+  await slider.press('Home');
+  await expect(dialog.locator('[data-equation-reading]')).toContainText(reading);
+  expect(await dialog.locator('[data-equation-chart]').innerHTML()).not.toMatch(/NaN|Infinity/);
+  await dialog.getByRole('button',{name:'Close equation'}).click();
+ }
 });

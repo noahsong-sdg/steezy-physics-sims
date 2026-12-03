@@ -44,25 +44,24 @@ test('isolated browser projects retain all tests and independent evidence within
  assert.match(browser,/^    needs: verify$/m);
  assert.match(browser,/^    timeout-minutes: 25$/m);
  assert.match(browser,/^      fail-fast: false$/m,'one failed layout must not cancel the other layout');
- const projects=/^        project: \[([^\]]+)\]$/m.exec(browser)?.[1].split(',').map(name=>name.trim());
- const configured=[...readFileSync('playwright.config.ts','utf8').matchAll(/\{name:'([^']+)',use:/g)].map(match=>match[1]);
- assert.deepEqual(projects,['desktop','phone']);
- assert.deepEqual(projects,configured,'every configured browser project must run');
+ const configured=[...config.matchAll(/\{name:'([^']+)',(?:testIgnore:\[[^\]]+\],)?use:/g)].map(match=>match[1]);
+ assert.deepEqual(configured,['desktop','phone']);
  const shards=/^        shard: \[([^\]]+)\]$/m.exec(browser)?.[1].split(',').map(Number);
- assert.deepEqual(shards,[1,2,3,4],'all partitions must run for both layouts');
- assert.match(browser,/PLAYWRIGHT_PROJECT: \$\{\{ matrix.project \}\}/);
+ assert.deepEqual(shards,Array.from({length:12},(_,i)=>i+1));
  assert.match(browser,/PLAYWRIGHT_SHARD: \$\{\{ matrix.shard \}\}/);
+ assert.match(browser,/-e PLAYWRIGHT_SHARD mass-spinner-browser/);
+ assert.match(browser,/node scripts\/browser-partitions\.mjs 12 "\$PLAYWRIGHT_SHARD"/);
  assert.match(browser,/--network none --memory 2g --cpus 4/);
- assert.match(browser,/-e PLAYWRIGHT_PROJECT -e PLAYWRIGHT_SHARD mass-spinner-browser/);
  const commands=browser.split('mass-spinner-browser sh -eu -c')[1].split("\n          '")[0];
- const before=commands.indexOf('npm run release:verify'),tests=commands.indexOf('npm run test:browser -- --project="$PLAYWRIGHT_PROJECT" --shard="$PLAYWRIGHT_SHARD/4" || status=$?');
+ const before=commands.indexOf('npm run release:verify'),tests=commands.indexOf('npm run test:browser -- --test-list=browser-plan/selected-tests.txt || status=$?');
  const gate=commands.indexOf('test "$status" -eq 0'),after=commands.lastIndexOf('npm run release:verify');
  assert.ok(before>=0&&before<tests&&tests<gate&&gate<after,'digest verification must surround successful browser tests');
  assert.doesNotMatch(commands,/--(?:grep|retries|timeout|pass-with-no-tests|workers)\b|--project=(?:desktop|phone)\b/);
- assert.equal([...commands.matchAll(/--shard=/g)].length,1,'use only the complete matrix partition');
+ assert.doesNotMatch(commands,/--shard=|--project=/,'the complete inventory planner owns assignment');
+ assert.match(commands,/node scripts\/browser-partitions\.mjs 12/);
  assert.doesNotMatch(browser,/continue-on-error:/);
  assert.match(browser,/if: always\(\)/);
- assert.match(browser,/name: browser-evidence-\$\{\{ matrix.project \}\}-\$\{\{ matrix.shard \}\}/);
+ assert.match(browser,/name: browser-evidence-\$\{\{ matrix.shard \}\}/);
  assert.match(browser,/playwright-report\/[\s\S]*test-results\//);
  assert.doesNotMatch(browser,/name: verified-site/);
 });
@@ -89,12 +88,73 @@ test('unit partitions overlap the build but remain required for artifact admissi
  assert.ok(unit);assert.doesNotMatch(unit,/^    needs:/m);
  assert.match(unit,/shard: \[1, 2\]/);
  assert.match(unit,/UNIT_SHARD: \$\{\{ matrix.shard \}\}/);
- assert.match(unit,/node --import tsx --test --test-concurrency=1 --test-shard="\$UNIT_SHARD\/2" tests\/\*\.test\.ts/);
- assert.match(unit,/--network none --memory 1g --cpus 1/);
+ assert.match(unit,/node --import tsx --test --test-concurrency=2 --test-shard="\$UNIT_SHARD\/2" tests\/\*\.test\.ts/);
+ assert.match(unit,/--network none --memory 2g --cpus 2/);
  assert.match(unit,/fail-fast: false/);
  assert.doesNotMatch(unit,/continue-on-error:|--test-name-pattern|--test-skip-pattern|sparse-checkout:/);
  assert.doesNotMatch(jobs.verify,/tests\/\*\.test\.ts/,'the candidate build must not wait for the full unit suite');
  assert.match(jobs.verify,/node --import tsx --test tests\/fuel-equilibrium\.test\.ts[\s\S]*npm run build[\s\S]*cp output\/equilibrium-qualification\.json/,'regenerate the numerical receipt before sealing the candidate');
  assert.match(jobs.verify,/npm run typecheck[\s\S]*npm run lint[\s\S]*python3 -m unittest[\s\S]*npm run build/);
+ assert.doesNotMatch(jobs.verify,/typecheck:(?:infrastructure|tests)|scientific\/electron-applicability|test_argon_reference_export|test_dev_snapshot/,'the gate must use maintained commands and Python sources');
  assert.match(jobs.qualify,/^    needs: \[verify, unit, browser\]$/m);
+});
+
+
+test('browser runners build only the pinned headless runtime and locked dependencies',()=>{
+ assert.equal(jobs['browser-tools'],undefined,'large image artifacts must not precede browser execution');
+ assert.match(jobs.browser,/docker build -t mass-spinner-browser -f ci\/Dockerfile.browser/);
+ assert.doesNotMatch(jobs.browser,/browser-tools|zstd|npm ci|npm install|run-id:/);
+ assert.match(jobs.browser,/ln -s \/opt\/browser-deps\/node_modules node_modules/);
+ const image=readFileSync('ci/Dockerfile.browser','utf8');
+ assert.match(image,/bookworm-slim@sha256:[a-f0-9]{64}/);
+ assert.match(image,/playwright install --with-deps --only-shell chromium/);
+ assert.match(image,/COPY package.json package-lock.json \.\//);
+ assert.match(image,/RUN npm ci --ignore-scripts --no-audit --no-fund/);
+ assert.doesNotMatch(image,/npm exec|--package=/,'use only the lockfile Playwright installation');
+ assert.equal([...image.matchAll(/npm ci/g)].length,1);
+ const install=image.indexOf('RUN npm ci'),browser=image.indexOf('./node_modules/.bin/playwright install');
+ assert.ok(install>=0&&browser>install,'install the locked browser tool before downloading its matching browser');
+});
+
+test('candidate checkout retains the full scientific source required by the current Rust build',()=>{
+ assert.doesNotMatch(jobs.verify,/sparse-checkout:/);
+ assert.match(jobs.browser,/scientific\/rust-particles/);
+});
+
+test('source runners check the existing Python runtime without an unnecessary package refresh',()=>{
+ const image=readFileSync('ci/Dockerfile','utf8');
+ assert.match(image,/bookworm@sha256:[a-f0-9]{64}/);
+ assert.match(image,/RUN python3 --version/);
+ assert.doesNotMatch(image,/apt-get|npm install/);
+});
+
+
+test('PR branches verify once while main retains post-merge qualification',()=>{
+ for(const path of ['.github/workflows/verify.yml','.github/workflows/kernels.yml']){
+  const source=readFileSync(path,'utf8');
+  assert.match(source,/^  push:\n    branches: \[main\]/m);
+  assert.match(source,/^  pull_request:/m);
+  const pullRequest=source.split('  pull_request:')[1].split('permissions:')[0];
+  assert.doesNotMatch(pullRequest,/branches:/,'all PR targets retain verification');
+ }
+});
+
+test('only viewport-independent worker and release lifecycle suites run once',()=>{
+ const config=readFileSync('playwright.config.ts','utf8');
+ const exclusions=[...config.matchAll(/testIgnore:\[([^\]]+)\]/g)];
+ assert.equal(exclusions.length,1);
+ assert.equal(exclusions[0][1],"'**/rust-particles.spec.ts','**/release-lifecycle.spec.ts'");
+ assert.match(config,/name:'phone',testIgnore:/);
+ assert.match(config,/name:'desktop',use:/);
+});
+
+
+test('optional camera diagnostics retain the pinned tools without qualifying releases',()=>{
+ const camera=jobs.camera;
+ assert.ok(camera);
+ assert.match(workflow,/workflow_dispatch:/);
+ assert.match(camera,/inputs\.candidate_run_id != ''/);
+ assert.match(camera,/npm run test:browser -- e2e\/reactor-camera\.spec\.ts/);
+ assert.match(camera,/ln -s \/opt\/browser-deps\/node_modules node_modules/);
+ assert.doesNotMatch(camera,/npm ci|npm install|name: verified-site/);
 });

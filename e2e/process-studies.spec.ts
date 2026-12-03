@@ -25,23 +25,5 @@ test('process studies expose predictions, plots, derivations, and limits',async(
   await answer.locator('summary').click();await expect(answer).toHaveAttribute('open','');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  }
- for(const [url,label] of [
-  ['/tutorial-04.html','Check the discharge and wall answer'],
-  ['/tutorial-07.html','Check the combined-heating answer'],
-  ['/tutorial-04.html','Check the charge-trajectory answer'],
-  ['/tutorial-04.html','Check the power-port answer'],
-  ['/tutorial-04.html','Check the current-drive answer'],
-  ['/tutorial-04.html','Check the wall-energy and temperature answer'],
-  ['/tutorial-04.html','Check the stationary compatibility answer'],
-  ['/tutorial-07.html','Check the target evidence-priority answer'],
-  ['/tutorial-07.html','Check the joint-operating answer'],
-  ['/tutorial-07.html','Check the joint-nuclear answer'],
- ]){
-  await page.goto(url);
-  const answer=page.locator('details').filter({has:page.getByText(label,{exact:true})});
-  await expect(answer).not.toHaveAttribute('open','');
-  await answer.locator('summary').click(); await expect(answer).toHaveAttribute('open','');
-  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
- }
  expect(errors).toEqual([]);
 });

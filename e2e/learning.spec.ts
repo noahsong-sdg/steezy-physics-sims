@@ -38,6 +38,19 @@ test('all seven tutorials render independently with readable diagrams, math and 
   await link.click();await expect(page.locator(target!)).toBeInViewport();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);
   expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);
+  // Exercise the shared disclosure behavior once per page, including every worked answer.
+  let checked=0;
+  // Native details expose a group, not an ARIA button, in Playwright.
+  for(const disclosure of await page.getByRole('main').getByRole('group',{includeHidden:true}).all()){
+   const state=await disclosure.evaluate(element=>element instanceof HTMLDetailsElement?{label:element.firstElementChild!.textContent!.trim(),open:element.open}:null);
+   if(!state||!await disclosure.isVisible())continue;
+   if(!state.open)await disclosure.getByText(state.label,{exact:true}).first().click();
+   await expect(disclosure).toHaveAttribute('open','');
+   checked++;
+  }
+  expect(checked).toBeGreaterThan(0);
+  await expect(page.locator('.katex-error')).toHaveCount(0);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);
  }
  await info.attach('numbered-evidence-tutorial',{body:await page.screenshot(),contentType:'image/png'});expect(errors).toEqual([]);
 });
@@ -71,14 +84,15 @@ test('documentation index omits investigations and loads local typography withou
   await expect(page.locator('a[href^="/learn-"]')).toHaveCount(0);
   await expect(page.locator('main section')).toHaveCount(2);
   await expect(page.locator('#project-route, #project-practice')).toHaveCount(0);
-  await expect(page.locator('.model-preview img')).toHaveCount(4);
+  const tasks=page.getByRole('region',{name:'Choose a task',exact:true});
+  await expect(tasks).toBeVisible();
   expect(await page.evaluate(async()=>{
    const body=await document.fonts.load('400 16px Commissioner'),heading=await document.fonts.load('500 28px Literata');
    return {body:body.some(face=>face.status==='loaded'),heading:heading.some(face=>face.status==='loaded'),computedBody:getComputedStyle(document.body).fontFamily,computedHeading:getComputedStyle(document.querySelector('h1')!).fontFamily};
   })).toMatchObject({body:true,heading:true,computedBody:'Commissioner, sans-serif',computedHeading:'Literata, serif'});
   await expect(page.locator('#learning-mode,[data-learning-controls]')).toHaveCount(0);
-  await page.locator('.model-preview').last().scrollIntoViewIfNeeded();
-  await expect(page.locator('.model-preview').last()).toBeInViewport();
+  await tasks.scrollIntoViewIfNeeded();
+  await expect(tasks).toBeInViewport();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);
   expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);
  }
