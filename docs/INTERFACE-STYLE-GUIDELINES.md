@@ -25,7 +25,7 @@ A portable brief for agents designing scientific interfaces, plots, documentatio
 
 For the centrifuge workspace, these are explicit layout requirements:
 
-- Move the title, thesis, and description into a fourth right-hand tab named **Goal**, after Controls, Plots, and View.
+- Use a fourth right-hand tab named **Learn**, after Controls, Plots, and View, to read the existing machine documentation and tutorials beside the simulation.
 - Keep one coupled transport simulation as the live run. Retain equilibrium references only where they help interpret a plot; remove the primary gas-mode selector.
 - Show the gas field and tracers together. Remove the gas-display selector and redundant probe-radius widget/readout.
 - Let users resize the right-hand inspector horizontally. Provide sensible bounds, keyboard operation, and a usable phone layout.
@@ -75,7 +75,7 @@ For another application, translate these into a clear place for the objective, o
 
 These are current project applications of the preferences, rather than additional user requirements:
 
-- Atom Planetarium uses shared design tokens, Literata for expressive prose/actions, Commissioner for UI/numerals, a dark ground, and restrained copper accents. Reuse the project's existing fonts and tokens; another project can satisfy the same preferences with its own coherent system.
+- Atom Planetarium uses shared design tokens, Michroma for headings, Space Grotesk for prose, UI, and numerals, a dark ground, and restrained copper accents. Reuse the project's existing fonts and tokens; another project can satisfy the same preferences with its own coherent system.
 - Transparent secondary buttons, tonal primary actions, and soft corners are ways to reduce repetitive boxed controls. Choose exact radii, weights, and contrast after seeing the real interface.
 - A desktop separator can use pointer dragging, arrow-key steps, and minimum/maximum width controls. A stacked phone inspector can be clearer than squeezing the desktop split onto a small screen.
 - Footer height should follow its content so telemetry and controls remain readable when they wrap. Specific pixel values are implementation details, not style rules.

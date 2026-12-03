@@ -26,7 +26,7 @@ For a concise, self-contained brief to give another agent, use [Interface style 
 
 **Explicit feedback (updated):** Retire ASD-STE100 as a house style. Use one unified brand (**Atom Planetarium**) and adopt the editorial clarity of `smes.html` across the suite.
 
-- Give every machine and page a sharp physical question or thesis. In the immersive centrifuge workspace, place it in the fourth inspector tab, **Goal**, rather than over the scene.
+- Give every machine and page a sharp physical question or thesis. In the immersive centrifuge workspace, explain it in the existing tutorial under the fourth inspector tab, **Learn**, rather than over the scene.
 - Write clear, active, human scientific prose (reference bar: Bartosz Ciechanowski, Bret Victor, Distill.pub, Stripe Press). Avoid staccato `"Thus, ..."` boilerplate and defensive compliance-bot disclaimers.
 - Quarantine all epistemic boundaries into **one** structured `Scope & Trust` drawer/tab per machine (*What this solves / Numerical verification / What is omitted / What measurements would calibrate it*).
 - Do not repeat `"does not calculate..."`, `"remains unverified"`, `"not temperature"`, `"not particle size"`, or `(assumption)` tags on sliders, legends, playback bars, or plot headers.
