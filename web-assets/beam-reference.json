@@ -1,0 +1,126 @@
+{
+  "status": "numerically verified",
+  "version": "0.119.4",
+  "dependencies": {
+    "xobjects": "0.8.0",
+    "xdeps": "0.11.2",
+    "numpy": "2.4.6"
+  },
+  "source": "scripts/antares/beam-reference.py",
+  "scriptSHA256": "62c82b3e5ff53bf5e4f82d34b5a7ff2f4a7fdde96279d04b19ac599fe6c418f0",
+  "method": "Xtrack CPU; expanded drifts; mat-kick-mat quadrupoles; px=px/p0 equals slope at delta=0 in the paraxial comparison.",
+  "scope": "Five lossless, monoenergetic, zero-offset probes. No apertures, errors, self-fields or measurements.",
+  "units": [
+    "m",
+    "rad",
+    "m",
+    "rad"
+  ],
+  "energyMeV": 10,
+  "gradientTm": 8,
+  "lattice": [
+    [
+      "D1",
+      0.25,
+      0
+    ],
+    [
+      "QF",
+      0.15,
+      1
+    ],
+    [
+      "D2",
+      0.5,
+      0
+    ],
+    [
+      "QD",
+      0.15,
+      -1
+    ],
+    [
+      "D3",
+      0.25,
+      0
+    ]
+  ],
+  "probes": [
+    {
+      "initial": [
+        0.0001,
+        0,
+        0,
+        0
+      ],
+      "final": [
+        -0.00019195978433145467,
+        -0.0004109735064067291,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "initial": [
+        0,
+        0.0001,
+        0,
+        0
+      ],
+      "final": [
+        9.301925208776016e-05,
+        0.00014705396910165577,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "initial": [
+        0,
+        0,
+        0.0001,
+        0
+      ],
+      "final": [
+        0.0,
+        0.0,
+        0.00014705396910165577,
+        -0.00041097350640672913
+      ]
+    },
+    {
+      "initial": [
+        0,
+        0,
+        0,
+        0.0001
+      ],
+      "final": [
+        0.0,
+        0.0,
+        9.301925208776014e-05,
+        -0.00019195978433145467
+      ]
+    },
+    {
+      "initial": [
+        0.0001,
+        -0.0002,
+        -0.0001,
+        0.0002
+      ],
+      "final": [
+        -0.000377998288506975,
+        -0.0007050814446100405,
+        3.898453507386456e-05,
+        2.7053937743819723e-05
+      ]
+    }
+  ],
+  "tolerances": {
+    "positionM": 1e-09,
+    "slopeRad": 1e-09
+  },
+  "maxPositionError": 1.0842021724855044e-19,
+  "maxSlopeError": 2.168404344971009e-19
+}
