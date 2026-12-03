@@ -67,7 +67,8 @@ test('CLI uses raw paginated JSON without gh query filtering', () => {
 });
 
 test('candidate backoff budgets normal single-page requests across all shards', () => {
-  assert.equal(candidatePollLimit * 12 * 2, 720);
-  assert.deepEqual([0,1,2,3,4,5,6].map(candidatePollDelay), [2000,4000,8000,16000,32000,60000,60000]);
+  assert.equal(candidatePollLimit * 12 * 2, 840);
+  assert.deepEqual(Array.from({length:8},(_,attempt)=>candidatePollDelay(attempt)),Array(8).fill(4000));
+  assert.deepEqual([8,9,10,11,12].map(candidatePollDelay),[8000,16000,32000,60000,60000]);
   assert.ok(Array.from({length:candidatePollLimit},(_,attempt)=>candidatePollDelay(attempt)).reduce((a,b)=>a+b,0) >= 25*60*1000);
 });

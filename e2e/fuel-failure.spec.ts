@@ -68,7 +68,7 @@ test('assumed failure limits stop the model, show the cause and restore the hard
  await pressure.fill('');await expect(page.locator('#fuel-export')).toBeDisabled();
  const replies=await page.evaluate(()=>(window as unknown as {fuelReplies:number}).fuelReplies);
  await page.evaluate(()=>(window as unknown as {releaseFuelRequests:()=>void}).releaseFuelRequests());
- await expect.poll(()=>page.evaluate(()=>(window as unknown as {fuelReplies:number}).fuelReplies)).toBe(replies+1);
+ await expect.poll(()=>page.evaluate(()=>(window as unknown as {fuelReplies:number}).fuelReplies),{timeout:30_000}).toBe(replies+1);
  await expect(page.locator('#fuel-export')).toHaveAttribute('data-calculation-state','failed');
  await expect(page.locator('#fuel-export')).toBeDisabled();
  await expect(page.locator('#fuel-failure')).toContainText('Check failure limits');

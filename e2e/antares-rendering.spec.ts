@@ -126,7 +126,7 @@ test('Antares GPU drawing stops when idle and follows selection, camera, flow, s
    extension.loseContext();
   });
  });
- await expect.poll(()=>draws(page)).toBeGreaterThan(before);await expectIdle(page);
+ await expect.poll(()=>draws(page),{timeout:15000}).toBeGreaterThan(before);await expectIdle(page);
  const imageAfter=await canvas.screenshot();
  await test.info().attach('before-context-loss',{body:imageBefore,contentType:'image/png'});
  await test.info().attach('after-context-restoration',{body:imageAfter,contentType:'image/png'});

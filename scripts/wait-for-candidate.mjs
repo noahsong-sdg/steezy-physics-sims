@@ -22,12 +22,12 @@ export function candidateArtifact(pages, producer) {
     .sort((a, b) => b.id - a.id)[0];
 }
 
-// Twelve shards share a 1,000-request repository quota. Thirty two-endpoint
-// polls normally use 720 requests; pagination after many reruns costs more.
-// Backoff keeps initial feedback quick without continuously spending that quota.
-export const candidatePollLimit = 30;
+// Twelve shards share a 1,000-request repository quota. At most thirty-five
+// two-endpoint polls use 840 requests; pagination after many reruns costs more.
+// Poll promptly during normal builds, then back off for unusually long waits.
+export const candidatePollLimit = 35;
 /** @param {number} attempt */
-export const candidatePollDelay = attempt => Math.min(2000 * 2 ** attempt, 60000);
+export const candidatePollDelay = attempt => Math.min(4000 * 2 ** Math.max(0, attempt - 7), 60000);
 
 /** @param {{repository:string|undefined, runId:string|undefined, output:string|undefined, readPages:(endpoint:string)=>Array<{jobs?:Job[],artifacts?:Artifact[]}>, pause:(attempt:number)=>Promise<void>, attempts?:number}} options */
 export async function waitForCandidate({repository, runId, output, readPages, pause, attempts = candidatePollLimit}) {
