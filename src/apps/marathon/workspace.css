@@ -55,7 +55,7 @@ body.immersive{overflow:hidden;background:#101614}
 .marathon-workbench{display:grid;grid-template-columns:minmax(0,1fr) 380px;height:calc(100dvh - var(--ap-shell-height));padding:0;max-width:none;margin:0}
 .marathon-world{position:relative;min-width:0;overflow:hidden;background:var(--ap-bg)}
 #marathon-thesis{position:absolute;z-index:3;top:28px;left:32px;right:24px;pointer-events:none;max-width:640px}
-#marathon-thesis h1{font:400 clamp(20px,2.2vw,30px)/1.25 var(--ap-serif);margin:0 0 10px}
+#marathon-thesis h1{font:400 clamp(20px,2.2vw,30px)/1.25 var(--ap-display);margin:0 0 10px}
 #marathon-thesis p{color:var(--ap-muted);margin:0;max-width:58ch}
 #marathon-stage{position:absolute;inset:0}
 #marathon-stage .apparatus,#marathon-stage .apparatus-frame{position:absolute;inset:0;width:100%;height:100%;margin:0;border:0;border-radius:0;aspect-ratio:auto;background:var(--ap-bg)}

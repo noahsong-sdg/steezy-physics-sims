@@ -1,8 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
-import {ATOM_TABS,STUDIES} from '../src/ui/shell/shell.js';
-import {shuffle} from '../src/apps/gallery/shuffle.js';
+import {ATOM_TABS,STUDIES,WHY_PAGE} from '../src/ui/shell/shell.js';
 
 const entry=(href:string)=>{const url=new URL(href,'https://example.org');assert.equal(url.origin,'https://example.org');return url.pathname==='/'?'index.html':url.pathname==='/learn.html'?'scripts/documentation-page.mjs':url.pathname.slice(1);};
 
@@ -22,8 +21,8 @@ test('the collection links every study once, each with its own colour',()=>{
  assert.equal(new Set(colours).size,colours.length);
 });
 
-test('shuffle deals a permutation of the panels',()=>{
- const items=['a','b','c','d'];let seed=7;const random=()=>((seed=(seed*16807)%2147483647)/2147483647);
- const dealt=shuffle(items,random);
- assert.deepEqual([...dealt].sort(),items);assert.deepEqual(items,['a','b','c','d']);
+test('the why page exists and keeps the author\'s note word for word',()=>{
+ assert.equal(WHY_PAGE.href,'/why.html');
+ const html=readFileSync(entry(WHY_PAGE.href),'utf8');
+ assert.ok(html.includes('i am interested in how 20th century physics can be applied to modernity. a number of really cool companies are building really cool things, and i wanted to learn more about each one! i had agents slop up some renders and simulative experiments to get a modicum of intuition about what is happening, in addition to papers i read.'));
 });
