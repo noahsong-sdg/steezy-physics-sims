@@ -102,7 +102,7 @@ test('Antares GPU drawing stops when idle and follows selection, camera, flow, s
  await page.goto('/antares-materials.html');await selectTransportRecord(page,'l12extended','antares-sic-transport-l12-480ps.json');await expect(page.locator('#open-atoms')).toBeEnabled();await page.locator('#open-atoms').click();await expectIdle(page);
  await page.locator('#atomic-position').fill('0');await page.locator('#atomic-position').dispatchEvent('input');
  before=await draws(page);await page.locator('#atomic-play').click();
- await expect.poll(async()=>Number(await page.locator('#atomic-position').inputValue()),{timeout:15000}).toBeGreaterThan(1);
+ await expect.poll(async()=>Number(await page.locator('#atomic-position').inputValue())).toBeGreaterThan(1);
  await expect.poll(()=>draws(page),{timeout:15000}).toBeGreaterThan(before);
  await expectPlaybackDraw(page,'#atomic-play','#atomic-position');
  await page.locator('#atomic-play').click();await expectIdle(page);

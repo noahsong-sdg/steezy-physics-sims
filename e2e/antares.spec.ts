@@ -27,7 +27,7 @@ test('atomic playback advances and pauses while render callbacks are stopped',as
  await expect(page.locator('#open-atoms')).toBeEnabled();
  await page.locator('#open-atoms').click();
  await page.locator('#atomic-play').click();
- await expect.poll(async()=>Number(await page.locator('#atomic-position').inputValue()),{timeout:15000}).toBeGreaterThan(1);
+ await expect.poll(async()=>Number(await page.locator('#atomic-position').inputValue())).toBeGreaterThan(1);
  await page.locator('#atomic-play').click();
  const paused=await page.locator('#atomic-position').inputValue();
  await page.waitForTimeout(300);
