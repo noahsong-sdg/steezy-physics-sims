@@ -62,7 +62,7 @@ export async function mountTransportLesson(){
  average.addEventListener('change',()=>{slider.disabled=average.checked;draw();});slider.addEventListener('input',draw);
  el('transport-reference-atoms').addEventListener('click',()=>document.dispatchEvent(new Event('antares-open-selected-atoms')));
  const load=async()=>{
- document.dispatchEvent(new CustomEvent('antares-transport-selected',{detail:{trajectory:null}}));
+ document.dispatchEvent(new CustomEvent('antares-transport-selected',{detail:{trajectory:null,data:null}}));
  comparison.loading();
  el('transport-worked-terms').replaceChildren();
  select.disabled=true;materialPath.setLoading(true);el('transport-record').hidden=true;el('transport-status').textContent='Loading the completed transport record…';
@@ -75,7 +75,7 @@ export async function mountTransportLesson(){
   const raw:unknown=await response.json();
   const data=select.value==='l12vacancy1920'?readSicVacancyTransport(raw):readSicTransport(raw),p=data.parameters,a=data.analysis,result=a.result;
   el('transport-material-scope').textContent=select.value==='l12vacancy1920'?'This run contains one carbon vacancy: 863 atoms from 864 original sites. The vacancy fraction is 1/864, not an irradiation dose. Block estimates describe one trajectory. They do not establish statistical significance, bulk conductivity, or a vacancy effect.':'Block estimates describe variation in this record. Correlated blocks do not provide an independent experimental confidence interval. This run contains no vacancies. It does not establish bulk conductivity or defect effects.';
-  document.dispatchEvent(new CustomEvent('antares-transport-selected',{detail:{trajectory:select.value==='l12vacancy1920'?'vacancy':select.value==='l12extended'?'transport':null}}));
+  document.dispatchEvent(new CustomEvent('antares-transport-selected',{detail:{trajectory:select.value==='l12vacancy1920'?'vacancy':select.value==='l12extended'?'transport':null,data}}));
   current=data;fitSelect.value='0';drawFit();average.checked=true;slider.value='0';slider.disabled=true;
   el('transport-checks').replaceChildren();el('transport-failures').replaceChildren();
   el<HTMLAnchorElement>('transport-download').href=selectedUrl;
@@ -106,7 +106,7 @@ export async function mountTransportLesson(){
   slider.max=String(data.profiles.length-1);
   draw();drawEnergy(data,el('transport-energy'));drawHalves(data,el('transport-half-profiles'));
   comparison.ready(data,selectedLabel,selectedUrl);
- }catch{el('transport-reference-atoms').hidden=true;comparison.failed();current=null;el('transport-record').hidden=true;el('transport-status').textContent='The selected transport record could not be loaded. No transport result is shown.';}
+ }catch{document.dispatchEvent(new CustomEvent('antares-transport-selected',{detail:{trajectory:null,data:null,failed:true}}));el('transport-reference-atoms').hidden=true;comparison.failed();current=null;el('transport-record').hidden=true;el('transport-status').textContent='The selected transport record could not be loaded. No transport result is shown.';}
  finally{select.disabled=false;materialPath.setLoading(false);}
  };
  for(const [id,value] of [['transport-compare-perfect','l12final'],['transport-compare-vacancy','l12vacancy1920']]){

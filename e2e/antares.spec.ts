@@ -22,10 +22,10 @@ test('explanatory playback selects the corresponding component and pauses',async
 
 test('atomic playback advances and pauses while render callbacks are stopped',async({page})=>{
  await page.addInitScript(()=>{window.requestAnimationFrame=()=>0;});
- await page.goto('/antares-materials.html');
+ await page.goto('/antares-materials.html#material-heat-flow');
  await selectTransportRecord(page,'l12extended','antares-sic-transport-l12-480ps.json');
  await expect(page.locator('#open-atoms')).toBeEnabled();
- await page.locator('#open-atoms').click();
+ await page.locator('.material-contents a[href="#material-coatings"]').click();await page.locator('#open-atoms').click();
  await page.locator('#atomic-play').click();
  await expect.poll(async()=>Number(await page.locator('#atomic-position').inputValue())).toBeGreaterThan(1);
  await page.locator('#atomic-play').click();
@@ -36,7 +36,7 @@ test('atomic playback advances and pauses while render callbacks are stopped',as
 
 test('static vacancy lesson shows actual configurations and keeps transport claims separate',async({page})=>{
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
- await page.goto('/antares-materials.html');
+ await page.goto('/antares-materials.html#material-heat-flow');
  await page.locator('#material-vacancy-appendix>summary').click();
  await expect(page.locator('#vacancy-status')).toContainText('1000 atoms');
  await expect(page.locator('#vacancy-checks')).toContainText('8 of 8');
@@ -68,7 +68,7 @@ test('static vacancy lesson shows actual configurations and keeps transport clai
 
 test('missing static vacancy data leaves the result unavailable',async({page})=>{
  await page.route('**/data/antares-sic-vacancies.json',route=>route.fulfill({status:404,body:'missing'}));
- await page.goto('/antares-materials.html');
+ await page.goto('/antares-materials.html#material-heat-flow');
  await page.locator('#material-vacancy-appendix>summary').click();
  await expect(page.locator('#vacancy-status')).toContainText('No vacancy result is shown');
  await expect(page.locator('#vacancy-species')).toBeDisabled();
@@ -78,7 +78,7 @@ test('missing static vacancy data leaves the result unavailable',async({page})=>
 });
 
 test('material evidence distinguishes source sampling and transport methods',async({page})=>{
- await page.goto('/antares-materials.html');
+ await page.goto('/antares-materials.html#material-heat-flow');
  const evidence=page.locator('#material-evidence');
  await evidence.locator('summary').click();
  await expect(evidence).toContainText('at least 9.6 ns per calculation');
@@ -91,7 +91,7 @@ test('material evidence distinguishes source sampling and transport methods',asy
 
 test('completed carbon vacancy transport and atoms retain their own identity',async({page})=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
- await page.goto('/antares-materials.html');
+ await page.goto('/antares-materials.html#material-heat-flow');
  await expect(page.locator('#transport-select')).toBeEnabled();
  await selectTransportRecord(page,'l12vacancy1920','antares-sic-transport-l12-carbon-vacancy-1920ps.json');
  await expect(page.locator('#transport-parameters')).toContainText('863 atoms');
@@ -100,7 +100,7 @@ test('completed carbon vacancy transport and atoms retain their own identity',as
  await expect(page.locator('#transport-material-scope')).toContainText('one carbon vacancy');
  await expect(page.locator('#transport-material-scope')).not.toContainText('no vacancies');
  await expect(page.locator('#transport-verdict')).toContainText('local screens passed');
- await page.locator('#open-atoms').click();
+ await page.locator('.material-contents a[href="#material-coatings"]').click();await page.locator('#open-atoms').click();
  await expect(page.locator('#atomic-status')).toContainText('863 atoms');
  await expect(page.locator('#atomic-status')).toContainText('1,920 ps');
  await expect(page.locator('#atomic-context')).toContainText('Complete 1920 ps carbon-vacancy record');
@@ -127,7 +127,7 @@ test('vacancy comparison links raw evidence and both complete calculations',asyn
  expect(report.records.map((record:{atoms:number})=>record.atoms)).toEqual([864,863]);
  expect(report.records.every((record:{failed_local_checks:string[]})=>record.failed_local_checks.length===0)).toBe(true);
  expect(report.relative_change).toBeCloseTo(.037651669870346405,12);
- await page.goto('/antares-materials.html');
+ await page.goto('/antares-materials.html#material-heat-flow');
  const comparison=page.locator('#transport-vacancy-comparison');
  await comparison.locator('summary').click();
  await expect(comparison).toContainText('3.765% above');
@@ -174,7 +174,7 @@ test('component inspection preserves the learner camera and reset remains explic
 });
 
 test('thermal decision links material margin to an ideal work bound',async({page})=>{
- await page.goto('/antares-materials.html');
+ await page.goto('/antares-materials.html#material-decision');
  await expect(page.locator('#thermal-result')).toContainText('Margin: 200.0 K');
  await page.locator('#thermal-predict').selectOption('cooler');
  await expect(page.locator('#thermal-feedback')).toContainText('margin falls');

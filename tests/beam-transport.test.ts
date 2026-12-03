@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {DEFAULT_BEAM,LATTICE,apply,lens,moments,rigidity,trackBeam} from '../src/apps/antares/beam-transport.js';
+import {DEFAULT_BEAM,LATTICE,APERTURE_TOLERANCE,apertureCrossing,transmissionInterval,pairedTransmission,apply,lens,moments,rigidity,trackBeam} from '../src/apps/antares/beam-transport.js';
 const close=(a:number,b:number,tolerance=1e-12)=>assert.ok(Math.abs(a-b)<tolerance,`${a} != ${b}`);
 test('relativistic proton rigidity and drift limit have dimensional values',()=>{
  close(rigidity(10),Math.sqrt(10*(10+2*938.27208816))/.299792458/1000);
@@ -49,4 +49,80 @@ test('browser transport recovers independently recorded Xtrack probe coordinates
   for(const e of LATTICE){[x,xp]=apply(lens(e.sign*8/rigidity(10),e.length),x,xp);[y,yp]=apply(lens(-e.sign*8/rigidity(10),e.length),y,yp);}
   for(const [i,value] of [x,xp,y,yp].entries())close(value,probe.final[i],1e-9);
  }
+});
+
+test('Wilson intervals remain informative at zero and full transmission',()=>{
+ const zero=transmissionInterval(0,32),full=transmissionInterval(32,32);
+ assert.equal(zero.low,0);assert.equal(full.high,1);close(zero.high,.1071791982550706);close(full.low,.8928208017449294);
+ const middle=transmissionInterval(4,20);close(middle.low,.080657662579798);close(middle.high,.4160174322518936);
+ assert.throws(()=>transmissionInterval(33,32),RangeError);
+});
+test('paired differences count discordant outcomes on the shared prefix',()=>{
+ assert.deepEqual(pairedTransmission([true,false,true,false],[false,true,true,true,false]),{count:4,gained:2,lost:1,difference:.25});
+ assert.equal(pairedTransmission([true,false],[true,false]).difference,0);
+});
+test('continuous aperture detects drift crossings and exit-and-reentry between samples',()=>{
+ const drift=apertureCrossing({x:0,xp:.002,y:0,yp:0,delta:0},0,0,1,.001)!;
+ close(drift.distance,.5,1e-8);close(drift.particle.x,.001,1e-8);
+ const w=2*Math.PI,slope=.02,radius=.001;
+ const oscillating=apertureCrossing({x:0,xp:slope,y:0,yp:0,delta:0},w*w,0,1,radius)!;
+ close(oscillating.distance,Math.asin(radius*w/slope)/w,1e-6);
+ assert.equal(apertureCrossing({x:0,xp:.0001,y:0,yp:0,delta:0},0,0,1,.001),null);
+});
+test('offset magnetic centers and momentum errors obey analytic orbit boundaries',()=>{
+ const offset=.0005,k=25,aperture=.001;
+ assert.equal(apertureCrossing({x:offset,xp:0,y:0,yp:0,delta:0},k,offset,1,aperture),null);
+ // A negative gradient gives x = offset + (x0-offset) cosh(sqrt(|k|) s).
+ for(const delta of [-.1,.1]){
+  const strength=k/(1+delta),w=Math.sqrt(strength),x0=.0007;
+  const crossing=apertureCrossing({x:x0,xp:0,y:0,yp:0,delta},-strength,offset,1,aperture)!;
+  close(crossing.distance,Math.acosh((aperture-offset)/(x0-offset))/w,1e-5);
+ }
+});
+
+test('bounded aperture separates near-wall clear orbits and reports its conservative band',()=>{
+ const w=2*Math.PI,a=.001;
+ assert.equal(apertureCrossing({x:0,xp:(a-2*APERTURE_TOLERANCE)*w,y:0,yp:0,delta:0},w*w,0,1,a),null);
+ const tangent=apertureCrossing({x:0,xp:a*w,y:0,yp:0,delta:0},w*w,0,1,a)!;
+ assert.ok(tangent);assert.ok(Math.abs(Math.hypot(tangent.particle.x,tangent.particle.y)-a)<=APERTURE_TOLERANCE);
+ const p={...DEFAULT_BEAM,gradient:20,spread:.05,offset:.001,aperture:.001,count:32};
+ assert.deepEqual(trackBeam({...p,steps:2}).alive,trackBeam({...p,steps:64}).alive);
+});
+
+test('oblique drift uses a circular aperture rather than separate coordinate limits',()=>{
+ const q={x:.0001,xp:.0007,y:.0002,yp:.0006,delta:0},a=.001;
+ const A=q.xp*q.xp+q.yp*q.yp,B=2*(q.x*q.xp+q.y*q.yp),C=q.x*q.x+q.y*q.y-a*a;
+ const distance=(-B+Math.sqrt(B*B-4*A*C))/(2*A);
+ assert.ok(q.x+q.xp<a&&q.y+q.yp<a);assert.ok(Math.hypot(q.x+q.xp,q.y+q.yp)>a);
+ const crossing=apertureCrossing(q,0,0,1,a)!;assert.ok(crossing);
+ const radialSpeed=(A*distance+B/2)/a;
+ close(crossing.distance,distance,APERTURE_TOLERANCE/radialSpeed);close(crossing.particle.x,q.x+q.xp*distance,APERTURE_TOLERANCE);close(crossing.particle.y,q.y+q.yp*distance,APERTURE_TOLERANCE);
+ assert.ok(crossing.particle.x<a&&crossing.particle.y<a);close(Math.hypot(crossing.particle.x,crossing.particle.y),a,APERTURE_TOLERANCE);
+});
+test('vertical defocusing crosses the circular wall with an offset horizontal equilibrium',()=>{
+ const k=25,w=Math.sqrt(k),offset=.0006,y0=.0002,a=.001;
+ // x remains at its magnetic center, while y = y0 cosh(w s).
+ const expected=Math.acosh(Math.sqrt(a*a-offset*offset)/y0)/w;
+ const crossing=apertureCrossing({x:offset,xp:0,y:y0,yp:0,delta:0},k,offset,1,a)!;assert.ok(crossing);
+ close(crossing.distance,expected,5e-6);close(crossing.particle.x,offset);close(crossing.particle.y,y0*Math.cosh(w*crossing.distance));
+ close(crossing.particle.yp,y0*w*Math.sinh(w*crossing.distance));close(Math.hypot(crossing.particle.x,crossing.particle.y),a,APERTURE_TOLERANCE);
+});
+
+test('expanded Xtrack probes recover offset and momentum transport and sliced circular losses',()=>{
+ const record=JSON.parse(readFileSync('web-assets/beam-reference.json','utf8')),expanded=record.expanded;
+ assert.ok(expanded);let survived=0,lost=0;
+ for(const probe of expanded.probes){
+  let q={x:probe.initial[0],xp:probe.initial[1],y:probe.initial[2],yp:probe.initial[3],delta:probe.delta},position=0,loss:number|null=null;
+  for(const element of LATTICE){
+   const k=element.sign*record.gradientTm/rigidity(record.energyMeV)/(1+q.delta),offset=element.sign?expanded.offsetM:0;
+   const crossing=apertureCrossing(q,k,offset,element.length,expanded.apertureM);
+   if(crossing){loss=position+crossing.distance;break;}
+   const [x,xp]=apply(lens(k,element.length),q.x-offset,q.xp),[y,yp]=apply(lens(-k,element.length),q.y,q.yp);
+   q={x:x+offset,xp,y,yp,delta:q.delta};position+=element.length;
+  }
+  assert.equal(loss===null,probe.survived);
+  if(loss===null){survived++;for(const [i,value] of [q.x,q.xp,q.y,q.yp].entries())close(value,probe.final[i],1e-9);}
+  else{lost++;assert.ok(loss>=probe.lossBracketM[0]-1e-5&&loss<=probe.lossBracketM[1]+1e-5);}
+ }
+ assert.ok(survived>0&&lost>0);
 });

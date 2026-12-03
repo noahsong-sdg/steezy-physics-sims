@@ -96,7 +96,7 @@ test('Antares GPU drawing stops when idle and follows selection, camera, flow, s
  await expect.poll(()=>draws(page)).toBeGreaterThan(before);
  await expectPlaybackDraw(page,'#flow-play','#flow-position');
  await page.locator('#flow-play').click();await expectIdle(page);
- await page.goto('/antares-materials.html');await selectTransportRecord(page,'l12extended','antares-sic-transport-l12-480ps.json');await expect(page.locator('#open-atoms')).toBeEnabled();await page.locator('#open-atoms').click();await expectIdle(page);
+ await page.goto('/antares-materials.html#material-heat-flow');await selectTransportRecord(page,'l12extended','antares-sic-transport-l12-480ps.json');await expect(page.locator('#open-atoms')).toBeEnabled();await page.locator('.material-contents a[href="#material-coatings"]').click();await page.locator('#open-atoms').click();await expectIdle(page);
  await page.locator('#atomic-position').fill('0');await page.locator('#atomic-position').dispatchEvent('input');
  before=await draws(page);await page.locator('#atomic-play').click();
  await expect.poll(async()=>Number(await page.locator('#atomic-position').inputValue())).toBeGreaterThan(1);

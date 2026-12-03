@@ -13,6 +13,37 @@ export function lens(k:number,length:number):Matrix{
  return [c,s,-k*s,c];
 }
 export function apply(m:Matrix,x:number,p:number):[number,number]{return [m[0]*x+m[1]*p,m[2]*x+m[3]*p];}
+/** 95% Wilson score interval for independent draws from the declared population. */
+export function transmissionInterval(passed:number,count:number){
+ if(!Number.isInteger(count)||count<1||!Number.isInteger(passed)||passed<0||passed>count)throw new RangeError('Invalid survivor count.');
+ const z=1.959963984540054,f=passed/count,d=1+z*z/count,c=(f+z*z/(2*count))/d,h=z*Math.sqrt(f*(1-f)/count+z*z/(4*count*count))/d;
+ return {low:passed===0?0:c-h,high:passed===count?1:c+h,level:.95,method:'Wilson score'};
+}
+/** Common random numbers couple A/B particles; no independence is assumed between settings. */
+export function pairedTransmission(a:readonly boolean[],b:readonly boolean[]){
+ const count=Math.min(a.length,b.length);if(!count)throw new RangeError('A paired comparison needs particles.');
+ let gained=0,lost=0;for(let i=0;i<count;i++){if(b[i]&&!a[i])gained++;if(a[i]&&!b[i])lost++;}
+ return {count,gained,lost,difference:(gained-lost)/count};
+}
+function advance(q:Particle,k:number,offset:number,length:number):Particle{
+ const [x,xp]=apply(lens(k,length),q.x-offset,q.xp),[y,yp]=apply(lens(-k,length),q.y,q.yp);
+ return {x:x+offset,xp,y,yp,delta:q.delta};
+}
+export const APERTURE_TOLERANCE=1e-8;
+/** Exact maps, conservative continuous-aperture enclosure; unresolved 10 nm bands count as lost. */
+export function apertureCrossing(q:Particle,k:number,offset:number,length:number,aperture:number):{distance:number;particle:Particle}|null{
+ const end=advance(q,k,offset,length),r0=Math.hypot(q.x,q.y),r1=Math.hypot(end.x,end.y);
+ if(r0>=aperture)return {distance:0,particle:q};
+ // |x''| and |y''| bounds follow from the absolute hyperbolic majorant of the map.
+ const w=Math.sqrt(Math.abs(k)),u=w*length,c=Math.cosh(u),t=w?Math.sinh(u)/w:length;
+ const ax=Math.abs(k)*(Math.abs(q.x-offset)*c+Math.abs(q.xp)*t),ay=Math.abs(k)*(Math.abs(q.y)*c+Math.abs(q.yp)*t);
+ const error=Math.hypot(ax,ay)*length*length/8;
+ if(Math.max(r0,r1)+error<aperture)return null;
+ if(length<=1e-9||Math.abs(r1-aperture)+error<=APERTURE_TOLERANCE)return {distance:length,particle:end};
+ const half=length/2,first=apertureCrossing(q,k,offset,half,aperture);if(first)return first;
+ const second=apertureCrossing(advance(q,k,offset,half),k,offset,half,aperture);
+ return second?{distance:half+second.distance,particle:second.particle}:null;
+}
 export function beamInput(p:BeamInput){
  const bounds:Record<keyof BeamInput,readonly [number,number]>={energy:[1,100],gradient:[0,20],spread:[0,.05],offset:[-.001,.001],aperture:[.0002,.01],beta:[.05,2],alpha:[-3,3],count:[32,2048],seed:[1,4294967295],steps:[2,64]};
  for(const key of Object.keys(bounds) as (keyof BeamInput)[]){const [lo,hi]=bounds[key];if(!Number.isFinite(p[key])||p[key]<lo||p[key]>hi)throw new RangeError(`Invalid beam input: ${key}`);}
@@ -43,6 +74,8 @@ export function trackBeam(parameters:BeamInput,method:'exact'|'split'='exact'){
   beam.forEach((q,i)=>{
    if(!alive[i])return;
    const k=element.sign*p.gradient/rigidity(p.energy)/(1+q.delta),dx=element.sign?p.offset:0;
+   const crossing=method==='exact'?apertureCrossing(q,k,dx,h,p.aperture):null;
+   if(crossing){Object.assign(q,crossing.particle);alive[i]=false;losses.push({s:s+crossing.distance,x:q.x,y:q.y});if(i<paths.length)paths[i].push({s:s+crossing.distance,x:q.x,y:q.y});return;}
    for(const [axis,slope,sign,center] of [['x','xp',1,dx],['y','yp',-1,0]] as const){
     let x=q[axis]-center,v=q[slope];
     if(method==='exact')[x,v]=apply(lens(sign*k,h),x,v);
@@ -55,6 +88,6 @@ export function trackBeam(parameters:BeamInput,method:'exact'|'split'='exact'){
  }
  const survivors=beam.filter((_,i)=>alive[i]),fraction=survivors.length/p.count;
  const margin=samples.some(q=>q.survivors<2)?NaN:Math.min(...samples.map(q=>p.aperture-Math.max(Math.abs(q.x.mean)+3*q.x.sigma,Math.abs(q.y.mean)+3*q.y.sigma)));
- return {parameters:{...p},initial,particles:beam,alive,survivors,samples,paths,losses,fraction,margin,standardError:Math.sqrt(fraction*(1-fraction)/p.count),rigidity:rigidity(p.energy)};
+ return {parameters:{...p},initial,particles:beam,alive,survivors,samples,paths,losses,fraction,margin,interval:transmissionInterval(survivors.length,p.count),apertureTolerance:APERTURE_TOLERANCE,standardError:Math.sqrt(fraction*(1-fraction)/p.count),rigidity:rigidity(p.energy)};
 }
 export type BeamResult=ReturnType<typeof trackBeam>;
