@@ -1,9 +1,0 @@
-{
-  "status": "NATIVE_FAILURE_POSTMORTEM",
-  "nativeExit": 15,
-  "completedBatches": 40,
-  "error": "MPI OFI finalization referenced unavailable bridge101",
-  "rawSHA256": "6bd9b593021a7457a6cc20dc646e5e9b8c58c11675339d7c6c68128643e45b0b",
-  "resultSHA256": "419084e2ed62f0ee9a7476aa6a6c675e3534baae4fab55da9cd364b3044c4232",
-  "qualified": false
-}
