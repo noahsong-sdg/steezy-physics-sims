@@ -123,6 +123,10 @@ test('material chapter and figure links reveal their evidence and keep selected 
  await page.getByRole('button',{name:'Close derivation'}).click();
  await page.locator('#triso-contact').fill('0.000001');
  await expect(page.locator('#triso-temperature')).not.toHaveJSProperty('innerHTML',before);
+ if(test.info().project.name==='desktop'){
+  await expect(page.locator('#antares-scene')).toBeInViewport();
+  await expect(page.locator('#triso-temperature')).toBeInViewport();
+ }
  await page.screenshot({path:`output/antares/material-chapters-${test.info().project.name}.png`,fullPage:false});
 });
 
