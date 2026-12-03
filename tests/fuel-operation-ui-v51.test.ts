@@ -66,12 +66,11 @@ test('late worker replies cannot overwrite newer intervention histories',async t
 test('invalid thermal input retains accepted state and cutaway does not advertise hidden tracers',async t=>{
  const f=fixture(t);await f.start();const accepted=f.ui.latest,count=f.requests.length;
  assert.match(f.doc.querySelector('.fuel-motion-legend')!.textContent!,/weighted/);
- f.change('fuel-view-representation','field','change');
- assert.doesNotMatch(f.doc.querySelector('.fuel-motion-legend')!.textContent!,/weighted/);
+
  f.node('fuel-thermal-enabled').checked=true;f.change('fuel-thermal-wallCapacityJK','');await f.ui.run();
  assert.equal(f.ui.latest,accepted);assert.equal(f.requests.length,count);assert.match(f.ui.nodes.render.textContent,/permitted thermal settings/);
  f.change('fuel-thermal-wallCapacityJK',10);await f.ui.run();assert.ok(f.ui.latest.result.transport.snapshots.at(-1).thermal);
- f.change('fuel-view-representation','tracers','change');assert.match(f.doc.querySelector('.fuel-motion-legend')!.textContent!,/weighted/);
+ assert.match(f.doc.querySelector('.fuel-motion-legend')!.textContent!,/weighted/);
 });
 
 test('enabled thermal number edits invalidate accepted ownership before validation and recover through input events',async t=>{
@@ -156,15 +155,7 @@ test('spatial mixture controls reach the solver and accepted gas profiles follow
  f.change('fuel-plot','spin','change');f.selected.onSelect('slice',{},'Gas');assert.equal(f.node('fuel-plot').value,'thermalProfile','A resolved temperature surface opens its accepted radial profile.');
  const solvedCount=f.requests.length;
  f.node('fuel-plot').dispatchEvent(new f.doc.defaultView!.Event('mass-spinner:focus-plot',{bubbles:true}));
- assert.equal(f.node('fuel-motion-mode').value,'transport');assert.equal(Number(f.node('fuel-motion-time').value),.025);assert.equal(f.focusedComponents.at(-1),'slice');
- for(const mode of ['equilibrium','flow']){
-  f.change('fuel-motion-mode',mode,'change');f.change('fuel-plot','thermalProfile','change');assert.equal(f.ui.nodes.plots.querySelector('.fuel-metrics strong').textContent,'0.05 s');
-  const time=f.node('fuel-motion-time').value;
-  f.node('fuel-plot').dispatchEvent(new f.doc.defaultView!.Event('mass-spinner:focus-plot',{bubbles:true}));
-  assert.equal(f.node('fuel-motion-mode').value,mode);assert.equal(f.node('fuel-motion-time').value,time);assert.equal(f.focusedComponents.at(-1),'liner','A reference mode cannot show a finite-time gas temperature surface.');
-  f.node('fuel-locate-plot').click();assert.equal(f.node('fuel-motion-mode').value,'transport');assert.equal(Number(f.node('fuel-motion-time').value),.05);assert.equal(f.node('fuel-motion-play').textContent,'Play');assert.equal(f.ui.nodes.plots.querySelector('.fuel-metrics strong').textContent,'0.05 s');
-  assert.equal(f.requests.length,solvedCount,'Locating an accepted profile must not recompute physics.');
- }
+ assert.equal(f.ui.captureRun({validate:false}).mode,'transport');assert.equal(Number(f.node('fuel-motion-time').value),.025);assert.equal(f.focusedComponents.at(-1),'slice');
  const accepted=f.ui.latest,count=f.requests.length;f.change('fuel-thermal-gasConductivityWMK','');await f.ui.run();assert.equal(f.ui.latest,accepted);assert.equal(f.requests.length,count);assert.match(f.ui.nodes.render.textContent,/permitted thermal settings/);
 });
 

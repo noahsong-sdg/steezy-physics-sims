@@ -41,9 +41,9 @@ test('actual Blender hardware gains owned finite texture coordinates, distinct f
  assert.equal(foreground?.object.parent?.name,built.tools.circuit.name,`source sightline is clear of vessel/base hardware; hit ${foreground?.object.name}`);
  const dom=new JSDOM('<main></main>'),host=dom.window.document.querySelector('main')!,view=createFuelViewTools({document:dom.window.document,host,onChange:()=>view.apply(built.tools)});
  const change=(id:string,value:string)=>{const select=host.querySelector(id) as HTMLSelectElement;select.value=value;select.dispatchEvent(new dom.window.Event('change'));};
- change('#fuel-view-representation','field');assert.equal(built.motion.group.visible,false);assert.equal(built.tools.group.visible,true);
+ view.apply(built.tools);assert.equal(built.motion.group.visible,true);assert.equal(built.tools.group.visible,true);
  change('#fuel-view-layer','speed');assert.equal(built.tools.legend.unit,'m/s');
  const circuit=host.querySelector('#fuel-view-circuit') as HTMLInputElement;circuit.checked=true;circuit.dispatchEvent(new dom.window.Event('change'));assert.equal(built.tools.circuit.visible,true);assert.match(built.tools.circuit.userData.purpose,/supply \+/);
- change('#fuel-view-representation','both');assert.equal(built.motion.group.visible,true);assert.equal(built.tools.group.visible,true);assert.equal(JSON.stringify(result),before);
+ assert.equal(built.motion.group.visible,true);assert.equal(built.tools.group.visible,true);assert.equal(JSON.stringify(result),before);
  built.tools.dispose();const resources=new Set<any>();built.scene.traverse((o:any)=>{if(o.geometry)resources.add(o.geometry);for(const m of o.material?[o.material]:[]){resources.add(m);for(const value of Object.values(m))if((value as any)?.isTexture)resources.add(value);}});for(const resource of resources)resource.dispose();dom.window.close();
 });

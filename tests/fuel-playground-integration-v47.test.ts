@@ -83,22 +83,8 @@ test('native range serialization preserves exact log defaults without masking ge
  }
 });
 
-test('mode selection reveals its diagnostic geometry without rerunning physics or replacing the user camera',async t=>{
- const f=fixture(t);await f.start();const result=f.ui.latest.result,requests=f.requests.length,v=f.viewers[0],pose=clone(v.pose);
- for(const [mode,representation,reading]of [['equilibrium','both','Ideal equilibrium'],['spin','tracers','Blue arrows show ions'],['flow','tracers','Dashed routes'],['transport','both','slower display clock']] as const){
-  f.change('fuel-motion-mode',mode,'change');
-  assert.equal(f.node('fuel-view-representation').value,representation);assert.equal(v.built.motion.group.visible,true);
-  assert.equal(v.built.tools.group.getObjectByName('Axially uniform gas field').visible,representation==='both');
-  assert.match(f.node('fuel-mode-reading').textContent,new RegExp(reading));
-  assert.equal(f.node('fuel-mode-reading').hidden,false);
-  f.change('fuel-view-representation','field','change');assert.equal(f.node('fuel-mode-reading').hidden,true);
-  f.change('fuel-view-representation',representation,'change');assert.equal(f.node('fuel-mode-reading').hidden,false);
-  assert.equal(f.requests.length,requests);assert.equal(f.ui.latest.result,result);assert.deepEqual(v.pose,pose);
- }
-});
-
 test('a stronger drive keeps resolved rotation within the shared angular sampling budget',async t=>{
- const f=fixture(t);await f.start();f.change('fuel-motion-mode','spin','change');
+ const f=fixture(t);await f.start();
  const oldScale=fuelMotionState(f.ui.latest.result,0,'spin').secondsPerScreenSecond;
  f.change('fuel-currentA',.12);await f.ui.run();await flush();
  const rotationClock=fuelMotionState(f.ui.latest.result,0,'spin').secondsPerScreenSecond;
@@ -122,7 +108,7 @@ test('composition plot, precise radius, physical-time sampling and 3D ring share
  close(tools.group.getObjectByName('Composition probe').userData.radiusM,r.config.radiusM);
  graph.dispatchEvent(new f.window.KeyboardEvent('keydown',{key:'Home',bubbles:true,cancelable:true}));
  close(Number(readout.dataset.radiusM),0);assert.equal(tools.group.getObjectByName('Composition probe axis').visible,true);
- f.change('fuel-view-radius',.637);
+ f.change('fuel-sample-radius',.637);
  const state=sampleFuelTransport(r.transport,.37),expected=sampleFuelField(r,r.config.radiusM*.637,state);
  close(Number(readout.dataset.lightFraction),expected.lightFraction!);close(Number(readout.dataset.radiusM),expected.radiusM);
  close(tools.sampleAt(expected.radiusM).lightFraction!,expected.lightFraction!);
@@ -135,7 +121,7 @@ test('touch-style slice selection retains radius and opens composition without c
  const f=fixture(t);await f.start();f.change('fuel-motion-time',.4);const v=f.viewers[0],r=f.ui.latest.result,count=f.requests.length;
  const point=v.built.scene.localToWorld(new THREE.Vector3(.6*r.config.radiusM,0,.3*r.config.lengthM));
  v.options.onSelect('slice',{},'Gas',{point});
- assert.equal(f.node('fuel-plot').value,'composition');close(Number(f.node('fuel-view-radius').value),.6);
+ assert.equal(f.node('fuel-plot').value,'composition');close(Number(f.node('fuel-sample-radius').value),.6);
  close(Number(f.node('fuel-composition-readout').dataset.radiusM),.6*r.config.radiusM);
  close(Number(f.node('fuel-motion-time').value),.4);assert.equal(f.requests.length,count);assert.equal(v.animation,null);
 });
@@ -159,10 +145,10 @@ test('beginner sample controls explain the exact accepted fraction without rerun
 test('pinned vessels probe the same physical radius and disclose a probe beyond A',async t=>{
  const f=fixture(t);await f.start();const originalRadius=f.ui.latest.result.config.radiusM;
  (f.ui.nodes.view.querySelector('button[aria-label="Pin accepted experiment as comparison A"]') as HTMLButtonElement).click();await flush();
- f.change('fuel-radiusM',.2);await f.ui.run();await flush();f.change('fuel-plot','composition','change');f.change('fuel-view-radius',.4);
+ f.change('fuel-radiusM',.2);await f.ui.run();await flush();f.change('fuel-plot','composition','change');f.change('fuel-sample-radius',.4);
  const probe=(index:number)=>f.viewers[index].built.tools.group.getObjectByName('Composition probe').userData.radiusM;
  close(probe(0),.08);close(probe(1),.08);
- f.change('fuel-view-radius',.8);close(probe(0),.16);close(probe(1),originalRadius);
+ f.change('fuel-sample-radius',.8);close(probe(0),.16);close(probe(1),originalRadius);
  assert.match(f.node('fuel-composition-readout').textContent,/A probe at wall; selected radius is outside A/);
  f.change('fuel-view-layer','density','change');close(probe(1),originalRadius);
 });
@@ -188,7 +174,7 @@ test('centimetre conversion preserves right-continuous cell-edge probing',async 
  const f=fixture(t);await f.start();f.change('fuel-motion-time',.8);f.change('fuel-plot','composition','change');
  const r=f.ui.latest.result,state=sampleFuelTransport(r.transport,.8),n=state.lightMass.length;
  for(const i of [1,6,17,63]){
-  const cm=100*r.config.radiusM*Math.sqrt(i/n);f.change('fuel-view-radius',cm/(100*r.config.radiusM));
+  const cm=100*r.config.radiusM*Math.sqrt(i/n);f.change('fuel-sample-radius',cm/(100*r.config.radiusM));
   const light=r.config.lightFraction*state.lightMass[i],heavy=(1-r.config.lightFraction)*state.heavyMass[i];
   close(Number(f.node('fuel-composition-readout').dataset.lightFraction),light/(light+heavy));
  }
@@ -196,7 +182,7 @@ test('centimetre conversion preserves right-continuous cell-edge probing',async 
 
 test('real apparatus initially keeps the viewer fit and preserves the user SI pose after a physical change',async t=>{
  const f=fixture(t);await f.start();const v=f.viewers[0];
- assert.equal(f.node('fuel-motion-mode').value,'transport');assert.equal(f.node('fuel-motion-time').hidden,false);
+ assert.equal(f.ui.captureRun({validate:false}).mode,'transport');assert.equal(f.node('fuel-motion-time').hidden,false);
  assert.deepEqual(v.asset.modelCamera.position,[.55,1.25,.8]);assert.equal(v.built.tools.group.userData.staging.cutaway,.62);
  assert.equal(v.cameraSets.length,0,'first load must not restore the pre-fit origin');assert.ok(Math.hypot(...v.pose.position)>0);
  const pose={position:[.8,.5,-.7],target:[.03,.01,0],up:[0,1,0]};v.userCamera(pose);
@@ -209,24 +195,24 @@ test('plot location reveals accepted SI fields without recomputing or changing s
  const f=fixture(t);await f.start();f.change('fuel-motion-time',.6);const count=f.requests.length,tools=f.viewers[0].built.tools;
  f.change('fuel-plot','inertia','change');f.node('fuel-locate-plot').click();assert.equal(f.requests.length,count);assert.equal(Number(f.node('fuel-motion-time').value),.6);
  assert.equal(tools.group.visible,true);assert.equal(tools.legend.layer,'density');assert.equal(tools.sampleAt(.06).timeS,.6);
- assert.equal(f.viewers[0].selection,'slice');assert.equal(f.node('fuel-view-representation').value,'both');
+ assert.equal(f.viewers[0].selection,'slice');
 });
 
 test('keyboard time-plot endpoints synchronize physical seek time, gas mode and real diagnostic fields',async t=>{
  const f=fixture(t);await f.start();const r=f.ui.latest.result,v=f.viewers[0],count=f.requests.length;
  const endpoint=(topic:string,key='End')=>{f.change('fuel-plot',topic,'change');f.ui.nodes.plots.querySelector('svg')!.dispatchEvent(new f.window.KeyboardEvent('keydown',{key,bubbles:true,cancelable:true}));};
  for(const topic of ['spin','heat']){
-  endpoint(topic);assert.equal(f.node('fuel-motion-mode').value,topic==='spin'?'spin':'transport');close(Number(f.node('fuel-motion-time').value),r.config.durationS);
+  endpoint(topic);assert.equal(f.ui.captureRun({validate:false}).mode,'transport');close(Number(f.node('fuel-motion-time').value),r.config.durationS);
   const expected=r.transport.snapshots.at(-1).neutralRadS;
   close(v.built.tools.sampleAt(r.config.radiusM*.5).speedMS,expected*r.config.radiusM*.5);
  }
- endpoint('separation','Home');assert.equal(f.node('fuel-motion-mode').value,'transport');assert.equal(Number(f.node('fuel-motion-time').value),0);assert.equal(v.built.tools.sampleAt(0).timeS,0);
- endpoint('separation');assert.equal(f.node('fuel-motion-mode').value,'transport');close(Number(f.node('fuel-motion-time').value),r.config.durationS);assert.match(v.built.tools.legend.scope,/Coupled rotor and radial transport/);
+ endpoint('separation','Home');assert.equal(f.ui.captureRun({validate:false}).mode,'transport');assert.equal(Number(f.node('fuel-motion-time').value),0);assert.equal(v.built.tools.sampleAt(0).timeS,0);
+ endpoint('separation');assert.equal(f.ui.captureRun({validate:false}).mode,'transport');close(Number(f.node('fuel-motion-time').value),r.config.durationS);assert.match(v.built.tools.legend.scope,/Coupled rotor and radial transport/);
  assert.equal(f.requests.length,count,'plot inspection is display-only');
 });
 
 test('pinned real apparatus stays immutable while both viewers share camera, physical time and color domains',async t=>{
- const f=fixture(t);await f.start();f.change('fuel-motion-mode','transport','change');f.change('fuel-motion-time',.4);
+ const f=fixture(t);await f.start();f.change('fuel-motion-time',.4);
  const pin=f.ui.nodes.view.querySelector('button[aria-label="Pin accepted experiment as comparison A"]') as HTMLButtonElement;assert.equal(pin.disabled,false);pin.click();await flush();assert.equal(f.viewers.length,2);
  const a=f.viewers[1],b=f.viewers[0],original=a.asset.model.result,config=clone(original.config);
  assert.ok(Object.isFrozen(original));assert.ok(Object.isFrozen(original.config));
@@ -241,8 +227,8 @@ test('pinned real apparatus stays immutable while both viewers share camera, phy
   const expected=comparisonDomain([a.asset.model.result,b.asset.model.result],layer as any);
   assert.deepEqual(a.built.tools.legend.domain,expected);assert.deepEqual(b.built.tools.legend.domain,expected);
  }
- for(const mode of ['transport','flow'] as const){
-  f.change('fuel-motion-mode',mode,'change');
+ {
+
   f.node('fuel-motion-play').click();b.animation(.1);
   const current=b.built.motion.group.children.find((o:THREE.Object3D)=>o.userData.tracers&&o.userData.ion);
   const baseline=a.built.motion.group.children.find((o:THREE.Object3D)=>o.userData.tracers&&o.userData.ion);
@@ -269,8 +255,8 @@ test('presentation controls move only diagnostic/display geometry and never disp
 
 test('transport seek updates the plotted profiles, cellwise probes and actual neutral cloud radii from the same snapshot',async t=>{
  const f=fixture(t);await f.start();const v=f.viewers[0],r=f.ui.latest.result,R=r.config.radiusM;
- f.change('fuel-view-representation','both','change');assert.equal(v.built.motion.group.visible,true);
- f.change('fuel-motion-mode','transport','change');f.change('fuel-plot','profile','change');f.change('fuel-motion-time',0);
+ assert.equal(v.built.motion.group.visible,true);
+ f.change('fuel-plot','profile','change');f.change('fuel-motion-time',0);
  const curve=()=>f.ui.nodes.plots.querySelector('svg path[stroke-width="2"]')!.getAttribute('d'),initialCurve=curve();
  const clouds=v.built.motion.group.children.filter((o:any)=>o.userData.tracers&&!o.userData.ion) as THREE.Group[];
  const first=(clouds[0].children[0] as THREE.InstancedMesh).geometry.attributes.samplePosition,initialRadius=Math.hypot(first.getX(0),first.getY(0));
@@ -304,7 +290,7 @@ test('Clear remains safe after a failed current computation with a pinned accept
  [...f.ui.nodes.view.querySelectorAll('button')].find(button=>button.textContent==='Clear comparison')!.click();assert.deepEqual(errors,[]);assert.equal(f.ui.nodes.render.querySelector('.fuel-baseline')!.hasAttribute('hidden'),true);
 });
 test('Transport cut plots show the current inventory rather than the final equilibrium cut',async t=>{
- const f=fixture(t);await f.start();f.change('fuel-motion-mode','transport','change');f.change('fuel-plot','cut','change');f.change('fuel-motion-time',0);
+ const f=fixture(t);await f.start();f.change('fuel-plot','cut','change');f.change('fuel-motion-time',0);
  const metric=()=>parseFloat([...f.ui.nodes.plots.querySelectorAll('.fuel-metrics > div')].find(row=>row.querySelector('span')!.textContent==='Inner light purity')!.querySelector('strong')!.textContent!);close(metric(),100*f.ui.latest.result.config.lightFraction,.001);
  f.change('fuel-motion-time',1);close(metric(),100*sampleFuelTransport(f.ui.latest.result.transport,1).collection.innerLightPurity!,.001);
  assert.match(f.ui.nodes.plots.querySelector('.fuel-explanation')!.textContent!,/Closed-wall inventory at the selected time/);
@@ -314,7 +300,7 @@ test('replayed histories draw only through shared physical time, including pinne
  const f=fixture(t);await f.start();const count=f.requests.length,accepted=f.ui.latest.result;
  const history=()=>f.ui.nodes.plots.querySelector<SVGSVGElement>('svg')!;
  const paths=()=>[...history().querySelectorAll('g[data-series] path')].map(p=>p.getAttribute('d'));
- f.change('fuel-motion-mode','transport','change');
+
  for(const topic of ['spin','heat','thermal','separation','momentum','inertia']){
   f.change('fuel-plot',topic,'change');f.change('fuel-motion-time',0);
   const svg=history(),initial=paths();assert.equal(svg.dataset.visibleUntil,'0');
@@ -349,7 +335,7 @@ test('comparison color bounds update on pin, result acceptance and clear without
  for(const tools of [current,baseline]){
   const setDomains=tools.setDomains;tools.setDomains=(domains:any)=>{domainUpdates++;setDomains(domains);};
  }
- f.change('fuel-motion-mode','spin','change');f.change('fuel-view-layer','speed','change');f.node('fuel-motion-play').click();
+ f.change('fuel-view-layer','speed','change');f.node('fuel-motion-play').click();
  assert.equal(typeof f.viewers[0].animation,'function');
  for(let i=0;i<5;i++)f.viewers[0].animation(.01);
  assert.equal(domainUpdates,0,'accepted color domains must not rescan/repaint during playback');
@@ -362,8 +348,8 @@ test('comparison color bounds update on pin, result acceptance and clear without
 
 test('Play at the end restarts each finite coupled run without rerunning the solver',async t=>{
  const f=fixture(t);await f.start();const requests=f.requests.length,result=f.ui.latest.result;
- for(const mode of ['transport','spin']){
-  f.change('fuel-motion-mode',mode,'change');
+ {
+
   f.change('fuel-motion-time',result.config.durationS);
   f.node('fuel-motion-play').click();
   assert.equal(f.node('fuel-motion-play').getAttribute('aria-pressed'),'true');
@@ -389,8 +375,7 @@ test('an exceeded load limit stops the shared timeline and bursts actual assembl
  assert.equal(built.burst.group.visible,true);assert.equal(built.burst.group.userData.elapsedS,1.6,'Reduced motion shows the final state without animation.');
  assert.equal(built.scene.getObjectByName('construction').visible,false);
  assert.equal(f.viewers[0].options.pickFilter({object:new THREE.Object3D()}),false);
- f.change('fuel-motion-mode','equilibrium','change');assert.equal(panel.hidden,true);assert.equal(built.burst.group.visible,false);assert.equal(built.scene.getObjectByName('construction').visible,true);
- f.change('fuel-motion-mode','transport','change');assert.equal(panel.hidden,false);
+ assert.equal(panel.hidden,false);
  f.change('fuel-failure-pressurePa',1000);await f.ui.run();assert.equal(panel.hidden,true);assert.equal(f.builds.at(-1).burst.group.visible,false);
  const count=f.requests.length;f.change('fuel-failure-pressurePa','');await f.ui.run();
  assert.equal(f.requests.length,count);assert.match(panel.textContent,/Check failure limits/);assert.equal(f.node('fuel-export').disabled,true);
@@ -433,7 +418,7 @@ for(const version of [2,3] as const)test(`v${version} inactive restoration at th
  const result=f.ui.latest.result,{currentA,durationS,...setup}=result.config;
  // Supply the production operating metadata omitted by this test's fast transport request.
  result.transport.operation={schemaVersion:1,events:[],thermal:{...DEFAULT_FUEL_THERMAL},setup,initialCurrentA:currentA};
- f.change('fuel-motion-mode','transport','change');f.change('fuel-motion-time',durationS);f.ui.setActive(false);
+ f.change('fuel-motion-time',durationS);f.ui.setActive(false);
  assert.equal(f.ui.latest.result.config.currentA,.031);const requests=f.requests.length;
  const controls={'fuel-pair':'lithium','fuel-gasK':500,'fuel-durationS':.5,'fuel-currentA':.03};
  const scenario:Scenario=version===2?{version:2,level:'2',controls}:{version:3,level:'2',controls:{...controls,'marathon-apparatus':'centrifuge'},fuelRun:{initialCurrentA:.03,events:[],mode:'transport',timeS:.25}};
@@ -444,4 +429,11 @@ for(const version of [2,3] as const)test(`v${version} inactive restoration at th
  f.ui.restoreRun(scenario.version===3?scenario.fuelRun:undefined);
  const restored=f.ui.captureRun({validate:false});assert.equal(restored.initialCurrentA,.03);assert.equal(restored.timeS,version===3?.25:0);
  assert.equal(f.ui.read().durationS,.5);assert.equal(f.requests.length,requests,'inactive restoration does not run a solver to correct the input');
+});
+
+for(const mode of ['equilibrium','spin','flow','transport'] as const)test(`saved ${mode} run restores into coupled transport with history and physical time`,async t=>{
+ const f=fixture(t);await f.start();f.ui.setActive(false);
+ const saved={initialCurrentA:.03,events:[{timeS:.1,currentA:0}],mode,timeS:.25};
+ f.ui.restoreRun(saved);
+ assert.deepEqual(f.ui.captureRun({validate:false}),{...saved,mode:'transport'});
 });

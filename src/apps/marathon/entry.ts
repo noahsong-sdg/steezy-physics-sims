@@ -34,7 +34,7 @@ function selectTab(key:string){
  for(const [name,host]of hosts)host.hidden=name!==key;
  rail.dispatchEvent(new Event('mass-spinner:panel-visibility',{bubbles:true}));
 }
-for(const [key,label]of [['controls','Controls'],['plots','Plots'],['view','View']]){
+for(const [key,label]of [['controls','Controls'],['plots','Plots'],['view','View'],['goal','Goal']]){
  const button=document.createElement('button');button.type='button';button.textContent=label;button.dataset.panel=key;button.setAttribute('role','tab');
  button.addEventListener('click',()=>selectTab(key));button.addEventListener('keydown',event=>{const choices=[...tabs.querySelectorAll<HTMLButtonElement>('button')],index=choices.indexOf(button);const next=event.key==='ArrowRight'?choices[(index+1)%choices.length]:event.key==='ArrowLeft'?choices[(index+choices.length-1)%choices.length]:null;if(next){event.preventDefault();selectTab(next.dataset.panel!);next.focus();}});tabs.append(button);
  const host=document.createElement('section');host.setAttribute('role','tabpanel');host.setAttribute('aria-label',label);hosts.set(key,host);rail.append(host);
@@ -75,6 +75,7 @@ function mountMachine(){
   beam.setActive(true);
   thesis.innerHTML='<h1>A beam meets an evolving target</h1><p>Follow deuterons into a tritium film as stopping, isotope transport and heat flow reshape neutron production.</p>';
  }
+ hosts.get('goal')!.append(thesis);
  setupPreciseControls(rail);selectTab(selected);
  document.title=`Atom Planetarium — Marathon ${machine==='source'?'beam target':'plasma centrifuge'}`;
 }
@@ -85,3 +86,26 @@ const shell=mountAtomShell(shellHost,{active:machine,siblings:['centrifuge','sou
 }});
 window.addEventListener('popstate',()=>{machine=new URL(location.href).searchParams.get('machine')==='source'?'source':'centrifuge';mountMachine();shell.setActive(machine);});
 mountMachine();
+
+// Keep enough room for the apparatus while allowing wider plots and long labels.
+const workbench=document.querySelector<HTMLElement>('.marathon-workbench')!;
+const separator=document.createElement('div');separator.className='marathon-resizer';
+separator.setAttribute('role','separator');separator.setAttribute('aria-label','Inspector width');separator.setAttribute('aria-orientation','vertical');separator.setAttribute('aria-controls',rail.id);separator.tabIndex=0;
+rail.before(separator);
+let inspectorWidth=380;
+function resizeInspector(width:number){
+ const maximum=Math.max(280,Math.min(720,workbench.clientWidth-360));
+ inspectorWidth=Math.max(280,Math.min(maximum,width));
+ workbench.style.setProperty('--inspector-width',`${inspectorWidth}px`);
+ separator.setAttribute('aria-valuemin','280');separator.setAttribute('aria-valuemax',String(maximum));separator.setAttribute('aria-valuenow',String(Math.round(inspectorWidth)));
+ separator.setAttribute('aria-valuetext',`${Math.round(inspectorWidth)} pixels`);
+}
+separator.addEventListener('keydown',event=>{
+ const width=event.key==='ArrowLeft'?inspectorWidth+20:event.key==='ArrowRight'?inspectorWidth-20:event.key==='Home'?280:event.key==='End'?720:null;
+ if(width!==null){event.preventDefault();resizeInspector(width);}
+});
+separator.addEventListener('pointerdown',event=>{if(event.button!==0)return;separator.setPointerCapture(event.pointerId);event.preventDefault();});
+separator.addEventListener('pointermove',event=>{if(separator.hasPointerCapture(event.pointerId))resizeInspector(workbench.getBoundingClientRect().right-event.clientX);});
+separator.addEventListener('pointerup',event=>{if(separator.hasPointerCapture(event.pointerId))separator.releasePointerCapture(event.pointerId);});
+const inspectorObserver=new ResizeObserver(()=>resizeInspector(inspectorWidth));inspectorObserver.observe(workbench);
+resizeInspector(inspectorWidth);
