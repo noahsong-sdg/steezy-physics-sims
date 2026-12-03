@@ -28,9 +28,9 @@ test('heat and collection illustrations explain direction and inventory with acc
  expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);expect(errors).toEqual([]);
 });
 
-test('all seven tutorials render independently with readable diagrams, math and mobile navigation',async({page},info)=>{
- const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
- for(const [number,route]of [[1,'/start.html'],[2,'/guide.html'],[3,'/tutorial-03.html'],[4,'/tutorial-04.html'],[5,'/tutorial-05.html'],[6,'/tutorial-06.html'],[7,'/tutorial-07.html']] as const){
+for(const [number,route]of [[1,'/start.html'],[2,'/guide.html'],[3,'/tutorial-03.html'],[4,'/tutorial-04.html'],[5,'/tutorial-05.html'],[6,'/tutorial-06.html'],[7,'/tutorial-07.html']] as const){
+ test(`tutorial ${number} renders independently with readable diagrams, math and navigation`,async({page},info)=>{
+  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
   await page.goto(route);await expect(page.locator('h1')).toContainText(`Tutorial ${number}`);
   await expect(page.locator('figure svg')).not.toHaveCount(0);
   await expect(page.locator('.katex-error')).toHaveCount(0);
@@ -51,9 +51,10 @@ test('all seven tutorials render independently with readable diagrams, math and 
   expect(checked).toBeGreaterThan(0);
   await expect(page.locator('.katex-error')).toHaveCount(0);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);
- }
- await info.attach('numbered-evidence-tutorial',{body:await page.screenshot(),contentType:'image/png'});expect(errors).toEqual([]);
-});
+  if(number===7)await info.attach('numbered-evidence-tutorial',{body:await page.screenshot(),contentType:'image/png'});
+  expect(errors).toEqual([]);
+ });
+}
 
 test('concise tutorials have linked contents and keyboard access to optional explanations',async({page},info)=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));

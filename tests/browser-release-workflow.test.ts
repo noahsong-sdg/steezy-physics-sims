@@ -92,7 +92,7 @@ test('unit partitions overlap the build but remain required for artifact admissi
  assert.ok(unit);assert.doesNotMatch(unit,/^    needs:/m);
  assert.match(unit,/shard: \[1, 2, 3, 4\]/);
  assert.match(unit,/UNIT_SHARD: \$\{\{ matrix.shard \}\}/);
- assert.match(unit,/node --import tsx --test --test-concurrency=4 --test-shard="\$UNIT_SHARD\/4" tests\/\*\.test\.ts/);
+ assert.match(unit,/node scripts\/unit-partitions\.mjs 4 "\$UNIT_SHARD"/);
  assert.match(unit,/--network none --memory 2g --cpus 4/);
  assert.match(unit,/fail-fast: false/);
  assert.match(unit,/--env NODE_COMPILE_CACHE=\/tmp\/node-compile-cache/);

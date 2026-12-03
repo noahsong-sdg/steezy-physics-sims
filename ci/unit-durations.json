@@ -1,0 +1,26 @@
+{
+  "run": 47010767699,
+  "aggregation": "Top 20 file sums of passing case wall times matched by unique literal test titles. 1636 cases matched, 46 unmatched; startup and loader time excluded. Hosted CPUs differed, so weights estimate scheduling cost rather than CPU time. Every other current file defaults to one second; history never determines membership.",
+  "seconds": {
+    "tests/fuel-operation-ui-v51.test.ts": 39.769,
+    "tests/marathon35-ui.test.ts": 29.906,
+    "tests/coupled-target.test.ts": 27.64,
+    "tests/engineering-export.test.ts": 19.253,
+    "tests/audit-ergonomics-v52.test.ts": 17.962,
+    "tests/coupled-identity-v43.test.ts": 17.889,
+    "tests/coulomb.test.ts": 16.322,
+    "tests/hotwall-time-audit-v59.test.ts": 13.287,
+    "tests/marathon-integration-v35.test.ts": 11.035,
+    "tests/realism.test.ts": 10.206,
+    "tests/fuel-playground-integration-v47.test.ts": 9.679,
+    "tests/integration-review-v38.test.ts": 9.575,
+    "tests/fuel-worker-v47.test.ts": 9.298,
+    "tests/hotwall-large-history-v60.test.ts": 9.103,
+    "tests/audit-scene-v52.test.ts": 8.807,
+    "tests/fuel-centrifuge-ui-v44.test.ts": 8.201,
+    "tests/fuel-coupled-convergence-v48.test.ts": 7.774,
+    "tests/understanding-page.test.ts": 7.576,
+    "tests/target-radiation.test.ts": 6.716,
+    "tests/coupled-target-adversarial-v35.test.ts": 6.357
+  }
+}

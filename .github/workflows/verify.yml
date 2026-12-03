@@ -97,7 +97,7 @@ jobs:
       - name: Run complete unit partition offline
         run: |
           docker run --rm --network none --memory 2g --cpus 4 --cap-drop ALL --security-opt no-new-privileges --user "$(id -u):$(id -g)" --volume "$PWD:/work" --workdir /work --env HOME=/tmp --env OPENBLAS_NUM_THREADS=1 --env OMP_NUM_THREADS=1 --env MKL_NUM_THREADS=1 --env UNIT_SHARD --env NODE_COMPILE_CACHE=/tmp/node-compile-cache mass-spinner-check sh -eu -c '
-            node --import tsx --test --test-concurrency=4 --test-shard="$UNIT_SHARD/4" tests/*.test.ts
+            node scripts/unit-partitions.mjs 4 "$UNIT_SHARD"
           '
   browser:
     runs-on: ubuntu-24.04

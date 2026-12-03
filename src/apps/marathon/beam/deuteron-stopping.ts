@@ -58,9 +58,16 @@ const NUCLEAR_TABLE=[
 function nuclearAtom(energyKeV:number,z:1|3,targetMassU:number){
  const rm=(2+targetMassU)*Math.cbrt(z),reduced=32.536*targetMassU*energyKeV/(z*rm);
  let value:number=NUCLEAR_TABLE[0][1];
- if(reduced<NUCLEAR_TABLE[0][0])for(let i=NUCLEAR_TABLE.length-2;i>=0;i--){
+ if(reduced<NUCLEAR_TABLE[0][0]){
+  let low=0,high=NUCLEAR_TABLE.length-2;
+  while(low<high){
+   const middle=(low+high+1)>>1;
+   if(reduced<=NUCLEAR_TABLE[middle][0])low=middle;
+   else high=middle-1;
+  }
+  const i=low;
   const [highX,highY]=NUCLEAR_TABLE[i], [lowX,lowY]=NUCLEAR_TABLE[i+1];
-  if(reduced<=highX){value=(highY-lowY)*(reduced-lowX)/(highX-lowX)+lowY;break;}
+  value=(highY-lowY)*(reduced-lowX)/(highX-lowX)+lowY;
  }
  return value*8.462*z*2/rm*UNIT_KEV_M2;
 }
