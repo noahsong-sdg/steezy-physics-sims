@@ -61,20 +61,19 @@ test('gas cutaway: live density, radial probe and slow-rotation samples',async({
  if(await page.locator('#fuel-motion-play').getAttribute('aria-pressed')==='true')await page.locator('#fuel-motion-play').click();
  await page.locator('#fuel-motion-time').press('End');
  await page.getByRole('tab',{name:'View',exact:true}).click();
- await page.locator('#fuel-view-representation').selectOption('both');
- await page.locator('#fuel-view-layer').selectOption('density');
- const probe=page.getByRole('slider',{name:'Probe radius / vessel radius',exact:true});
- await probe.fill('0.25');await probe.dispatchEvent('input');
- await expect(probe).toHaveValue('0.25');
  await page.locator('#fuel-view details').getByText('Assembly',{exact:true}).click();
- await page.getByRole('button',{name:'Cutaway',exact:true}).click();
- await expect(page.locator('#fuel-view .fuel-probe')).not.toContainText('NaN');
+ await page.getByRole('button',{name:'Side',exact:true}).click();
+ await expect(page.getByRole('heading',{name:'Read the scene',exact:true})).toBeVisible();
+ for(const name of ['Highlight','Field'])await expect(page.getByRole('combobox',{name,exact:true})).toHaveCount(0);
+ await expect(page.getByRole('checkbox',{name:'Discharge circuit',exact:true})).toHaveCount(0);
+ await expect(page.getByRole('slider',{name:'Exploded view',exact:true})).toHaveCount(0);
+ await expect(page.getByRole('button',{name:'Cutaway',exact:true})).toHaveCount(0);
 
  await info.attach('gas-density-cutaway',{body:await page.screenshot(),contentType:'image/png'});
  await page.getByRole('tab',{name:'View',exact:true}).click();
- await page.locator('#fuel-view-representation').selectOption('tracers');
 
- await expect(page.locator('.fuel-gas-2')).toContainText('rotation slowed');
+ await page.getByText('Motion timing',{exact:true}).click();
+ await expect(page.locator('#fuel-mode-reading')).toBeVisible();
  await info.attach('gas-density-samples',{body:await page.screenshot(),contentType:'image/png'});
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);
  expect(errors).toEqual([]);
@@ -103,28 +102,45 @@ test('component selection separates the assembly and Assemble restores the live 
  expect(errors).toEqual([]);
 });
 
-test('four gas modes reveal their geometry and explain their physical scope',async({page},info)=>{
- const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
- await page.goto('/marathon.html');await expect(page.locator('#fuel-render canvas')).toBeVisible({timeout:30_000});
- for(const [mode,representation,reading]of [['equilibrium','both','Ideal equilibrium'],['spin','tracers','Blue arrows show ions'],['flow','tracers','Dashed routes'],['transport','both','slower display clock']] as const){
-  await page.getByRole('tab',{name:'View',exact:true}).click();
-  await page.locator('#fuel-motion-mode').selectOption(mode);
-  if(mode==='spin'||mode==='transport')await page.locator('#fuel-motion-time').press('End');
-  await expect(page.locator('#fuel-mode-reading')).toContainText(reading);
-  await page.getByRole('tab',{name:'View',exact:true}).click();
-  await expect(page.locator('#fuel-view-representation')).toHaveValue(representation);
-
-  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);
-  await info.attach(`gas-mode-${mode}`,{body:await page.screenshot(),contentType:'image/png'});
- }
- expect(errors).toEqual([]);
+test('the Learn tab and inspector resize keep the coupled scene in one workspace',async({page},info)=>{
+ await page.goto('/marathon.html');
+ await expect(page.getByRole('button',{name:'Play',exact:true})).toBeVisible({timeout:30_000});
+ await expect(page.getByRole('combobox',{name:'Gas view',exact:true})).toHaveCount(0);
+ await page.getByRole('tab',{name:'Learn',exact:true}).click();
+ await expect(page.frameLocator('iframe[title="Docs and tutorials"]').getByRole('heading',{name:'Tutorial 2 · Rotation and separation',exact:true})).toBeVisible();
+ const separator=page.getByRole('separator',{name:'Inspector width',exact:true});
+ if(info.project.name==='desktop'){
+  await expect(separator).toBeVisible();await separator.focus();
+  const initial=Number(await separator.getAttribute('aria-valuenow'));
+  await separator.press('ArrowLeft');await expect(separator).toHaveAttribute('aria-valuenow',String(initial+20));
+  await separator.press('Home');await expect(separator).toHaveAttribute('aria-valuenow','280');
+  const bounds=await separator.boundingBox();if(!bounds)throw new Error('Missing inspector separator');
+  await page.mouse.move(bounds.x+bounds.width/2,bounds.y+30);await page.mouse.down();await page.mouse.move(bounds.x-100,bounds.y+30);await page.mouse.up();
+  expect(Number(await separator.getAttribute('aria-valuenow'))).toBeGreaterThan(350);
+ }else await expect(separator).toBeHidden();
+ await expect.poll(()=>page.locator('#fuel-render .apparatus-frame').first().evaluate(frame=>{const footer=document.querySelector('.fuel-motion')!.getBoundingClientRect();return frame.getBoundingClientRect().bottom<=footer.top+1;})).toBe(true);
+ await page.locator('#fuel-motion-time').press('End');
+ const timeline=page.getByRole('slider',{name:'Physical time',exact:true}),stamp=page.locator('#fuel-motion-time-label');
+ await expect.poll(async()=>{const slider=await timeline.boundingBox(),time=await stamp.boundingBox();return !!slider&&!!time&&Math.abs(slider.y+slider.height/2-time.y-time.height/2)<2;}).toBe(true);
+ const footerHeight=await page.locator('.fuel-motion').evaluate(node=>node.getBoundingClientRect().height);
+ await timeline.press('Home');
+ await expect.poll(()=>page.locator('.fuel-motion').evaluate(node=>node.getBoundingClientRect().height)).toBe(footerHeight);
+ await page.getByRole('tab',{name:'View',exact:true}).click();
+ const scaleNote=await page.locator('#fuel-view .apparatus-scale-note').boundingBox(),inspector=await page.locator('#marathon-inspector').boundingBox();
+ expect(scaleNote).not.toBeNull();expect(inspector).not.toBeNull();
+ expect(scaleNote!.x).toBeGreaterThanOrEqual(inspector!.x);expect(scaleNote!.y).toBeGreaterThanOrEqual(inspector!.y);
+ await expect(page.getByRole('combobox',{name:'Gas display',exact:true})).toHaveCount(0);
+ await expect(page.getByRole('slider',{name:'Probe radius / vessel radius',exact:true})).toHaveCount(0);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ await info.attach('coupled-workspace',{body:await page.screenshot(),contentType:'image/png'});
 });
 
 test('Play restarts completed coupled runs and advances their physical time',async({page})=>{
  await page.goto('/marathon.html');await expect(page.locator('#fuel-render canvas')).toBeVisible({timeout:30_000});
- for(const mode of ['transport','spin']){
+ {
   await page.getByRole('tab',{name:'View',exact:true}).click();
-  await page.locator('#fuel-motion-mode').selectOption(mode);
+  await expect(page.locator('#fuel-export')).toBeEnabled({timeout:30_000});
+  await expect(page.getByRole('button',{name:'Play',exact:true})).toBeVisible({timeout:30_000});
   await page.locator('#fuel-motion-time').press('End');
   const end=Number(await page.locator('#fuel-motion-time').inputValue());expect(end).toBeGreaterThan(0);
   await page.locator('#fuel-motion-play').click();
@@ -178,5 +194,7 @@ for(const currentA of [0,.03])test(`precise current control exports ${currentA} 
  const speed=run.result.transport!.snapshots.at(-1)!.neutralRadS;
  if(currentA===0)expect(speed).toBe(0);else expect(speed).toBeGreaterThan(0);
  expect(run.result.config.durationS).toBe(Number(duration));
+ await page.getByRole('tab',{name:'View',exact:true}).click();
+ await expect(page.locator('.fuel-drive-legend').getByText('Discharge current',{exact:true}).locator('+ dd')).toHaveText(currentA===0?'0.00 A':'0.0300 A');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });

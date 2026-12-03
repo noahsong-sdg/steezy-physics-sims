@@ -37,7 +37,7 @@ export function setupGuideReader(win:Pick<Window,'document'|'parent'|'opener'|'l
  const projectPractice=doc.getElementById('project-practice');if(projectPractice)mountProjectPractice(projectPractice);
  for(const figure of doc.querySelectorAll<HTMLElement>('[data-view-example]'))setupViewsDiagram(figure);
  const origin=win.location.origin,status=doc.getElementById('reader-status'),browser=doc.defaultView!;
- if(embedded)for(const link of doc.querySelectorAll<HTMLAnchorElement>('a[href]'))if(['http:','https:'].includes(link.protocol)&&link.origin!==origin){link.target='_blank';link.relList.add('noopener');}
+ if(embedded)for(const link of doc.querySelectorAll<HTMLAnchorElement>('a[href]'))if(['http:','https:'].includes(link.protocol)&&(link.origin!==origin||['/','/smes.html','/antares.html','/antares-reactor.html','/antares-materials.html','/antares-accelerator.html'].includes(link.pathname)&&!link.dataset.guideAction&&!link.dataset.guideSimulator&&!link.dataset.guideView)){link.target='_blank';link.relList.add('noopener');}
  let requestId='';
  win.addEventListener('message',event=>{
   if(!embedded||event.origin!==origin||event.source!==win.parent)return;
@@ -139,13 +139,17 @@ export function setupGuideReader(win:Pick<Window,'document'|'parent'|'opener'|'l
   motion.addEventListener('click',()=>pause(drive.dataset.motion!=='paused'));
  }
  doc.addEventListener('click',event=>{
+  if(embedded){
+   const link=(event.target as Element).closest<HTMLAnchorElement>('a[href]');
+   if(link&&link.origin===origin&&link.pathname==='/marathon.html'&&!link.dataset.guideAction&&!link.dataset.guideSimulator&&event.button===0&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey){event.preventDefault();win.parent.postMessage({type:'mass-spinner:guide-machine',machine:new URL(link.href).searchParams.get('machine')==='source'?'source':'centrifuge'},origin);return;}
+  }
   const link=(event.target as Element).closest<HTMLAnchorElement>('a[data-guide-action],a[data-guide-view],a[data-guide-simulator]');if(!link)return;
   if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
   event.preventDefault();
   if(!embedded){
    const section=[...doc.querySelectorAll('h2[id],h3[id]')].filter(heading=>heading.compareDocumentPosition(link)&browser.Node.DOCUMENT_POSITION_FOLLOWING).at(-1)?.id;
    const lesson=new URL(browser.location.href);if(section)lesson.hash=section;
-   const target=new URL(link.href);target.searchParams.set('lesson',lesson.pathname+lesson.hash);
+   const target=new URL(link.href);if(target.pathname==='/')target.pathname='/marathon.html';target.searchParams.set('lesson',lesson.pathname+lesson.hash);
    browser.location.assign(target.href);return;
   }
   const instruction=link.closest('p,li,.try-actions')??link;

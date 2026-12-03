@@ -55,9 +55,8 @@ test('gas playback pauses, seeks exact physical time, respects reduced motion an
  assert.equal(f.motionCalls.length,calls+1,'One playback tick must update geometry once; clock reads are separate.');
  assert.ok(f.motionCalls.at(-1).time>0);assert.equal(f.motionCalls.at(-1).mode,'transport');
  const before=f.motionCalls.at(-1).time;f.node('fuel-motion-play').click();assert.equal(f.animation,null);assert.equal(f.motionCalls.at(-1).time,before);
- f.change('fuel-motion-mode','spin','change');assert.equal(f.node('fuel-motion-time').hidden,false);
- f.change('fuel-motion-time',.3);assert.equal(f.motionCalls.at(-1).time,.3);assert.equal(f.motionCalls.at(-1).mode,'spin');assert.equal(f.animation,null);assert.equal(f.node('fuel-motion-time-label').textContent,'0.3 s');
- f.change('fuel-motion-mode','flow','change');assert.equal(f.node('fuel-motion-time').hidden,true);assert.equal(f.motionCalls.at(-1).mode,'flow');assert.equal(f.node('fuel-motion-time-label').textContent,'Reference');
+ assert.equal(f.node('fuel-motion-time').hidden,false);
+ f.change('fuel-motion-time',.3);assert.equal(f.motionCalls.at(-1).time,.3);assert.equal(f.motionCalls.at(-1).mode,'transport');assert.equal(f.animation,null);assert.equal(f.node('fuel-motion-time-label').textContent,'0.3 s');
  f.node('fuel-motion-restart').click();assert.equal(f.motionCalls.at(-1).time,0);
  f.node('fuel-motion-play').click();f.reduce();assert.equal(f.animation,null);assert.equal(f.requests.length,1);
 });
@@ -117,7 +116,6 @@ test('plot topics render finite SVG paths and disclose conditional equilibrium a
   assert.doesNotMatch(f.ui.nodes.plots.querySelector('.fuel-metrics')!.textContent!,/NaN|Infinity/,topic);
  }
  f.change('fuel-plot','profile','change');assert.match(f.ui.nodes.plots.textContent!,/Closed-wall transport/);
- f.change('fuel-motion-mode','equilibrium','change');assert.match(f.ui.nodes.plots.textContent!,/not finite-time separation/);
  f.change('fuel-plot','heat','change');assert.match(f.ui.nodes.plots.textContent!,/does not give a thermal solution/);
 });
 
@@ -134,18 +132,18 @@ test('keyboard plot inspection reports the actual computed endpoint and returns 
  assert.equal(f.ui.nodes.plots.querySelector('.plot-readout')!.textContent,'Ions: 0, 0 · Neutrals: 0, 0');
 });
 
-test('tutorial plot focus selects the matching scene field without changing physical time, mode or inputs',async t=>{
+test('tutorial plot focus selects the related scene component without changing physical time, mode or inputs',async t=>{
  const f=fixture(t,{motion:true,reducedMotion:true});f.ui.setActive(true);await flush();
  f.change('fuel-motion-time',.3);const accepted=f.ui.latest,count=f.requests.length;
- for(const [topic,layer]of [['spin','speed'],['momentum','speed'],['inertia','density'],['composition','composition'],['profile','density']]){
+ for(const [topic,component]of [['spin','electrodes'],['momentum','electrodes'],['inertia','slice'],['composition','slice'],['profile','slice']]){
   f.change('fuel-plot',topic,'change');f.node('fuel-plot').dispatchEvent(new f.window.Event('mass-spinner:focus-plot',{bubbles:true}));
-  assert.equal(f.node('fuel-view-layer').value,layer);assert.equal(f.node('fuel-view-representation').value,'both');assert.equal(f.selected.at(-1),'slice');
-  assert.equal(f.node('fuel-motion-mode').value,'transport');assert.equal(Number(f.node('fuel-motion-time').value),.3);
+  assert.equal(f.selected.at(-1),component);
+  assert.equal(f.ui.captureRun({validate:false}).mode,'transport');assert.equal(Number(f.node('fuel-motion-time').value),.3);
   assert.equal(f.ui.latest,accepted);assert.equal(f.requests.length,count);
  }
- f.change('fuel-motion-mode','equilibrium','change');f.change('fuel-plot','spin','change');
+ f.change('fuel-plot','spin','change');
  f.node('fuel-plot').dispatchEvent(new f.window.Event('mass-spinner:focus-plot',{bubbles:true}));
- assert.equal(f.node('fuel-motion-mode').value,'equilibrium');assert.equal(Number(f.node('fuel-motion-time').value),0);
+ assert.equal(f.ui.captureRun({validate:false}).mode,'transport');assert.equal(Number(f.node('fuel-motion-time').value),.3);
  assert.equal(f.requests.length,count);
 });
 
