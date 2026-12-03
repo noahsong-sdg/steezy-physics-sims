@@ -22,6 +22,12 @@ export function setupInspectorLearning(host:HTMLElement,{showTab,showMachine}:Le
   frame=doc.createElement('iframe');frame.title='Docs and tutorials';frame.src='/guide.html';
   frame.addEventListener('load',()=>{
    const reader=frame!.contentWindow!,url=reader.location;separate.href=url.pathname+url.search+url.hash;toolbar.hidden=false;
+   reader.document.addEventListener('click',event=>{
+    const link=(event.target as Element).closest<HTMLAnchorElement>('a[href]');
+    if(!link||link.origin!==win.location.origin||link.target==='_blank'||link.dataset.guideAction||link.dataset.guideSimulator||link.dataset.guideView||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    request++;
+    const status=reader.document.getElementById('reader-status');if(status)status.textContent='';
+   });
    let previous=reader.scrollY;
    reader.addEventListener('scroll',()=>{
     const position=reader.scrollY;

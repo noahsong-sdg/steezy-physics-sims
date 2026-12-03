@@ -119,3 +119,23 @@ test('end-of-run lesson actions use the accepted timeline before graphics finish
   await expect(page.locator('#fuel-motion-time')).toHaveValue('2');
  }finally{release();}
 });
+
+test('ordinary lesson navigation cancels a pending plot without cancelling reference completion',async({page})=>{
+ await page.goto('/marathon.html');await expect(page.locator('#fuel-export')).toBeEnabled({timeout:30_000});
+ await expect(page.locator('#fuel-motion-play')).toHaveCSS('font-family','"Space Grotesk", system-ui, -apple-system, sans-serif');
+ const plot=await page.locator('#fuel-plot').inputValue();
+ await page.getByRole('tab',{name:'Learn',exact:true}).click();
+ const reader=page.frameLocator('iframe[title="Docs and tutorials"]');
+ await reader.getByRole('heading',{name:'Tutorial 2 · Rotation and separation',exact:true}).waitFor();
+ await page.locator('#fuel-export').evaluate((button:HTMLButtonElement)=>{button.disabled=true;});
+ await reader.getByRole('link',{name:'Show angular momentum',exact:true}).click();
+ await expect(reader.locator('#reader-status')).toHaveText('Waiting for the calculated run and controls…');
+ await reader.getByRole('link',{name:'04 · collection',exact:true}).click();
+ await expect(reader.getByRole('heading',{name:'Tutorial 4 · Purity and recovery',exact:true})).toBeVisible();
+ await page.locator('#fuel-export').evaluate((button:HTMLButtonElement)=>{button.disabled=false;});
+ await expect(page.getByRole('tab',{name:'Learn',exact:true})).toHaveAttribute('aria-selected','true');
+ await expect(page.locator('#fuel-plot')).toHaveValue(plot);
+ await reader.locator('[data-guide-action=stageExperiment]').first().click();
+ await expect(reader.getByRole('heading',{name:'Why use more than one stage?',exact:true})).toBeVisible();
+ await expect(reader.locator('#reader-status')).toBeEmpty();
+});
