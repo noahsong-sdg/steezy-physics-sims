@@ -18,6 +18,8 @@ async function route() {
   const hash = location.hash.slice(1);
   const view = hash.startsWith('win-') ? 'economics' : hash === 'gallery' ? 'gallery' : hash.startsWith('course') ? 'course' : hash === 'explorer' || !hash ? 'explorer' : 'reference';
   if (view === active) return;
+  document.body.dataset.smesMode = view === 'explorer' ? 'workbench' : 'doc';
+  document.querySelectorAll<HTMLElement>('.smes-sections, .smes-footer').forEach(el => { el.hidden = view === 'explorer'; });
   active = view; const current = ++generation;
   cleanup?.(); cleanup = undefined; host.replaceChildren();
   document.querySelectorAll<HTMLAnchorElement>('.smes-sections a').forEach(a => {
@@ -48,5 +50,4 @@ async function route() {
   }
 }
 window.addEventListener('hashchange', () => {void route();});
-if (!location.hash) history.replaceState(null, '', progress.lastView === 'economics' ? '#win-1' : `#${progress.lastView}`);
 void route();
