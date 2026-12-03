@@ -43,9 +43,9 @@ test('isolated browser projects retain all tests and independent evidence within
  assert.ok(browser);
  assert.match(browser,/^    needs: verify$/m);
  assert.match(browser,/^    timeout-minutes: 25$/m);
- assert.match(browser,/^      fail-fast: false$/m,'one failed layout must not cancel the other layout');
+ assert.match(browser,/^      fail-fast: false$/m,'one failed partition must not cancel other partitions');
  const configured=[...config.matchAll(/\{name:'([^']+)',(?:testIgnore:\[[^\]]+\],)?use:/g)].map(match=>match[1]);
- assert.deepEqual(configured,['desktop','phone']);
+ assert.deepEqual(configured,['desktop']);
  const shards=/^        shard: \[([^\]]+)\]$/m.exec(browser)?.[1].split(',').map(Number);
  assert.deepEqual(shards,Array.from({length:12},(_,i)=>i+1));
  assert.match(browser,/PLAYWRIGHT_SHARD: \$\{\{ matrix.shard \}\}/);
@@ -139,12 +139,9 @@ test('PR branches verify once while main retains post-merge qualification',()=>{
  }
 });
 
-test('only viewport-independent worker and release lifecycle suites run once',()=>{
+test('desktop qualification includes every suite without mobile emulation or exclusions',()=>{
  const config=readFileSync('playwright.config.ts','utf8');
- const exclusions=[...config.matchAll(/testIgnore:\[([^\]]+)\]/g)];
- assert.equal(exclusions.length,1);
- assert.equal(exclusions[0][1],"'**/rust-particles.spec.ts','**/release-lifecycle.spec.ts'");
- assert.match(config,/name:'phone',testIgnore:/);
+ assert.doesNotMatch(config,/testIgnore:|name:'phone'|iPhone|isMobile:|hasTouch:/);
  assert.match(config,/name:'desktop',use:/);
 });
 

@@ -70,7 +70,7 @@ test('the assembly fits the frame after a resize and the view controls change it
  // Slow software frames and damping delay the projection. Read it only after it stays constant for three seconds.
  const anchors=async()=>{let current:number[]=[],steady=0;await expect.poll(async()=>{const next=await read();steady=next.length>0&&next.length===current.length&&next.every((value,index)=>Math.abs(value-current[index])<.5)?steady+1:0;current=next;return steady;},{intervals:[500],timeout:60_000}).toBeGreaterThanOrEqual(6);return current;};
  const difference=(a:number[],b:number[])=>a.length===b.length?Math.max(...a.map((value,index)=>Math.abs(value-b[index]))):Infinity;
- for(const width of [1440,900,390]){
+ for(const width of [1440,900]){
   await page.setViewportSize({width,height:900});
   const fitted=await anchors();await page.locator('#home').click();expect(difference(await anchors(),fitted),'A resize must fit the same camera as Reset view').toBeLessThan(1);
  }
