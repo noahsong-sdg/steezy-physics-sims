@@ -28,7 +28,7 @@ For the centrifuge workspace, these are explicit layout requirements:
 - Use a fourth right-hand tab named **Learn**, after Controls, Plots, and View, to read the existing machine documentation and tutorials beside the simulation.
 - Keep one coupled transport simulation as the live run. Retain equilibrium references only where they help interpret a plot; remove the primary gas-mode selector.
 - Show the gas field and tracers together. Remove the gas-display selector and redundant probe-radius widget/readout.
-- Let users resize the right-hand inspector horizontally. Provide sensible bounds, keyboard operation, and a usable phone layout.
+- Let users resize the right-hand inspector horizontally. Provide sensible bounds, keyboard operation, and a usable desktop layout.
 - Put gas rim speed, axis light-species fraction, and tungsten liner temperature in the playback footer next to Play and Cut power.
 
 For another application, translate these into a clear place for the objective, one coherent live state, an adjustable analysis area, and relevant telemetry beside playback.
@@ -77,17 +77,17 @@ These are current project applications of the preferences, rather than additiona
 
 - Atom Planetarium uses shared design tokens, Michroma for headings, Space Grotesk for prose, UI, and numerals, a dark ground, and restrained copper accents. Reuse the project's existing fonts and tokens; another project can satisfy the same preferences with its own coherent system.
 - Transparent secondary buttons, tonal primary actions, and soft corners are ways to reduce repetitive boxed controls. Choose exact radii, weights, and contrast after seeing the real interface.
-- A desktop separator can use pointer dragging, arrow-key steps, and minimum/maximum width controls. A stacked phone inspector can be clearer than squeezing the desktop split onto a small screen.
+- A desktop separator can use pointer dragging, arrow-key steps, and minimum/maximum width controls.
 - Footer height should follow its content so telemetry and controls remain readable when they wrap. Specific pixel values are implementation details, not style rules.
 
 ## Review the actual experience
 
-- Check the interface on desktop and phone with real content and accepted simulation results.
-- Operate it with a pointer, touch-sized targets, and keyboard focus. Verify tab order, accessible names, selected states, resizing, and visible focus.
+- Check the interface on desktop with real content and accepted simulation results. Mobile is not a supported target; do not add phone CI coverage.
+- Operate it with a pointer and keyboard focus. Verify tab order, accessible names, selected states, resizing, and visible focus.
 - Check overflow, long labels, small species signals, wrapped footers, plots, equations, navigation, and failure recovery.
 - Confirm that the visible scene, plots, controls, and telemetry describe the same accepted physical state.
 - Distinguish what was implemented, exercised, visually inspected, and scientifically validated when reporting completion.
 
 ## Copy-and-paste agent prompt
 
-> Follow this interface brief: make the experience calm, readable, and distinctive, with considered typography, softer buttons, restrained color, and purposeful lines. Keep prose out of the simulation scene; give the objective a clear home. Present one coherent coupled run, meaningful controls, complementary visual layers, readable plots with honest scales, and relevant telemetry beside playback. Make the analysis area adaptable and keyboard accessible. Integrate lessons into existing documentation with a clear table of contents. Keep scientific limitations in one Scope & Trust location, preserve exact provenance in exports, and distinguish inference from validation. Reuse the host project's design system; specific fonts, colors, and centrifuge labels are examples unless explicitly requested. Check the real interaction on desktop and phone, and report what was actually verified.
+> Follow this interface brief: make the experience calm, readable, and distinctive, with considered typography, softer buttons, restrained color, and purposeful lines. Keep prose out of the simulation scene; give the objective a clear home. Present one coherent coupled run, meaningful controls, complementary visual layers, readable plots with honest scales, and relevant telemetry beside playback. Make the analysis area adaptable and keyboard accessible. Integrate lessons into existing documentation with a clear table of contents. Keep scientific limitations in one Scope & Trust location, preserve exact provenance in exports, and distinguish inference from validation. Reuse the host project's design system; specific fonts, colors, and centrifuge labels are examples unless explicitly requested. Check the real interaction on desktop, and report what was actually verified.
