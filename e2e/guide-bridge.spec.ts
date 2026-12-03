@@ -44,6 +44,7 @@ test('Learn reuses the existing reader and keeps actions, references and reading
  await page.locator('#fuel-export').evaluate((button:HTMLButtonElement)=>{button.disabled=true;});
  await reader.getByRole('link',{name:'Show angular momentum',exact:true}).click();
  await expect(reader.locator('#reader-status')).toHaveText('Waiting for the calculated run and controls…');
+ await reader.locator('body').evaluate(()=>window.scrollTo(0,0));
  await page.getByRole('button',{name:'Contents',exact:true}).click();
  await page.locator('#fuel-export').evaluate((button:HTMLButtonElement)=>{button.disabled=false;});
  await expect(page.getByRole('tab',{name:'Learn',exact:true})).toHaveAttribute('aria-selected','true');
@@ -51,6 +52,7 @@ test('Learn reuses the existing reader and keeps actions, references and reading
  await reader.locator('[data-guide-action=stageExperiment]').first().click();
  await expect(reader.getByRole('heading',{name:'Why use more than one stage?',exact:true})).toBeVisible();
  await expect(page.locator('#fuel-plot')).toHaveValue('momentum');
+ await reader.locator('body').evaluate(()=>window.scrollTo(0,0));
  await page.getByRole('button',{name:'Contents',exact:true}).click();
  await reader.locator('a[href="/tutorial-07.html"]').click();
  await reader.getByRole('link',{name:'Open the source example',exact:true}).first().click();
@@ -68,4 +70,25 @@ test('saved tutorial links restore the lesson and select the requested live plot
  await expect(page.locator('#fuel-plot')).toHaveValue('momentum',{timeout:30_000});
  await page.getByRole('tab',{name:'Learn',exact:true}).click();
  await expect(page.frameLocator('iframe[title="Docs and tutorials"]').getByRole('heading',{name:'2. What sets the rotation speed?',exact:true})).toBeVisible();
+});
+
+test('Learn navigation folds down, returns up and resets on a new page',async({page})=>{
+ await page.goto('/marathon.html');
+ await page.getByRole('tab',{name:'Learn',exact:true}).click();
+ const reader=page.frameLocator('iframe[title="Docs and tutorials"]');
+ const navigation=page.getByRole('navigation',{name:'Reading navigation'});
+ await expect(reader.getByRole('heading',{name:'Tutorial 2 · Rotation and separation',exact:true})).toBeVisible();
+ await expect(navigation).toBeVisible();
+ await reader.locator('body').evaluate(()=>window.scrollTo(0,600));
+ await expect(navigation).toBeHidden();
+ await expect(page.getByRole('tab',{name:'Learn',exact:true})).toBeVisible();
+ await reader.locator('body').evaluate(()=>window.scrollTo(0,400));
+ await expect(navigation).toBeVisible();
+ await reader.locator('body').evaluate(async()=>{window.scrollTo(0,document.documentElement.scrollHeight);for(let i=0;i<3;i++)await new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()));});
+ await expect(navigation).toBeHidden();
+ await reader.locator('body').evaluate(()=>window.scrollTo(0,0));
+ await expect(navigation).toBeVisible();
+ await page.getByRole('button',{name:'Contents',exact:true}).click();
+ await expect(reader.getByRole('heading',{name:'Docs & tutorials',exact:true})).toBeVisible();
+ await expect(navigation).toBeVisible();
 });

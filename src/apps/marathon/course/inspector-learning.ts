@@ -20,7 +20,18 @@ export function setupInspectorLearning(host:HTMLElement,{showTab,showMachine}:Le
  function ensure(){
   if(frame)return;
   frame=doc.createElement('iframe');frame.title='Docs and tutorials';frame.src='/guide.html';
-  frame.addEventListener('load',()=>{const url=frame!.contentWindow!.location;separate.href=url.pathname+url.search+url.hash;});host.append(frame);
+  frame.addEventListener('load',()=>{
+   const reader=frame!.contentWindow!,url=reader.location;separate.href=url.pathname+url.search+url.hash;toolbar.hidden=false;
+   let previous=reader.scrollY;
+   reader.addEventListener('scroll',()=>{
+    const position=reader.scrollY;
+    const delta=position-previous;if(Math.abs(delta)<8&&position>32)return;
+    if(position<=32||delta<0)toolbar.hidden=false;
+    else if(position>64&&!toolbar.contains(doc.activeElement))toolbar.hidden=true;
+    // Read after layout changes so bottom-of-page clamping is not treated as upward motion.
+    previous=reader.scrollY;
+   },{passive:true});
+  });host.append(frame);
  }
  function control(id:string){
   showTab('controls');const input=doc.getElementById(id);if(!input)throw new Error('This setting is not available for the selected model.');
@@ -72,7 +83,7 @@ export function setupInspectorLearning(host:HTMLElement,{showTab,showMachine}:Le
   receipt('waiting');void act(data.action,id).then(()=>{if(id===request)receipt('executed');},error=>{if(id===request)receipt('rejected',error instanceof Error?error.message:String(error));});
  });
  function report(error:unknown){const status=doc.createElement('p');status.setAttribute('role','status');status.textContent=error instanceof Error?error.message:String(error);toolbar.after(status);showTab('learn');}
- return {show:ensure,cancel(){request++;},restoreLink(){
+ return {show(){ensure();toolbar.hidden=false;},cancel(){request++;},restoreLink(){
   const params=new URLSearchParams(win.location.search),lesson=params.get('lesson'),action=params.get('try');
   try{if(lesson)open(lesson);if(action&&guideActions.has(action)){const id=++request;void act(action,id).catch(report);}}catch(error){report(error);}
  }};

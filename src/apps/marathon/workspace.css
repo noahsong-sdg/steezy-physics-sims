@@ -131,3 +131,5 @@ body.immersive{overflow:hidden;background:#101614}
 .inspector-learning-toolbar a:hover{color:var(--ap-ink);text-decoration:underline}
 #marathon-inspector iframe{flex:1;width:100%;min-height:0;border:0;background:var(--ap-bg)}
 @media(max-width:800px){#marathon-inspector>section[aria-label=Learn]{height:75dvh;min-height:480px}}
+
+.inspector-learning-toolbar[hidden]{display:none}
