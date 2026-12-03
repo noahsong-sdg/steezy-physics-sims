@@ -37,10 +37,10 @@ main:has(.render-workspace)>.antares-pages{padding:8px 0 12px;gap:8px 24px}
 .render-workspace .study-model{padding:0}.render-workspace .study-model canvas{height:clamp(360px,calc(100dvh - var(--ap-shell-height) - 250px),900px)}
 .render-workspace .study-model .canvas-wrap{border:0;border-radius:12px;background:var(--ap-bg)}
 .render-workspace .study-model figcaption{max-width:80ch;font-size:12px}.render-workspace .study-model #graphics-status{font-size:12px;margin:8px 0}
-.study-inspector{position:sticky;top:calc(var(--ap-shell-height) + 12px);max-height:calc(100dvh - var(--ap-shell-height) - 24px);overflow:auto;scrollbar-width:thin;min-width:0;padding:20px 24px;background:var(--ap-surface);border-radius:12px}
+.study-inspector{position:sticky;top:calc(var(--ap-shell-height) + 12px);max-height:calc(100dvh - var(--ap-shell-height) - 130px);overflow:auto;scrollbar-width:thin;min-width:0;padding:20px 24px;background:var(--ap-surface);border-radius:12px}
 .render-workspace .study-reading{border:0;padding:0;max-width:none}.render-workspace .study-reading> :first-child{margin-top:0}
 .inspector-figures{padding-bottom:20px;margin-bottom:24px;border-bottom:1px solid var(--line)}.inspector-figures>summary{cursor:pointer;font:500 17px/1.5 var(--ap-sans)}.inspector-figures[open]>summary{margin-bottom:18px}
-.inspector-divider{position:sticky;top:calc(var(--ap-shell-height) + 12px);height:calc(100dvh - var(--ap-shell-height) - 24px);cursor:col-resize;touch-action:none;border-inline:5px solid transparent;background:var(--line);background-clip:content-box}
+.inspector-divider{position:sticky;top:calc(var(--ap-shell-height) + 12px);height:calc(100dvh - var(--ap-shell-height) - 130px);cursor:col-resize;touch-action:none;border-inline:5px solid transparent;background:var(--line);background-clip:content-box}
 .inspector-divider:hover,.inspector-divider:focus-visible{background-color:var(--accent);outline:none}
 @media(max-width:800px){main:has(.render-workspace){padding-inline:16px}.render-workspace.study-workspace{grid-template-columns:minmax(0,1fr);gap:20px}.render-workspace .study-visuals{position:relative;top:0;padding:0}.render-workspace .study-model canvas{height:360px}.inspector-divider{display:none}.study-inspector{padding:20px 16px}.inspector-figures:has(.study-plots:empty){display:none}}
 

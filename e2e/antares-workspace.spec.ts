@@ -158,6 +158,7 @@ test('Antares subjects open a render-led workspace with a resizable study inspec
    expect(sceneBox.width).toBeGreaterThan(panelBox.width);expect(sceneBox.x+sceneBox.width).toBeLessThanOrEqual(panelBox.x);
    await divider.focus();await divider.press('ArrowLeft');await expect(divider).toHaveAttribute('aria-valuenow','40');
    await divider.press('Home');await expect(divider).toHaveAttribute('aria-valuenow','30');
+   await expect(page.getByRole('heading',{level:1})).toBeInViewport();
   }else{await expect(divider).not.toBeVisible();}
   await page.screenshot({path:`output/antares/inspector-entry-${subject}-${test.info().project.name}.png`});
   const navigation=page.getByRole('navigation',{name:'Inspector sections'});
