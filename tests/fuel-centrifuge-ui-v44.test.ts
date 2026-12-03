@@ -132,12 +132,12 @@ test('keyboard plot inspection reports the actual computed endpoint and returns 
  assert.equal(f.ui.nodes.plots.querySelector('.plot-readout')!.textContent,'Ions: 0, 0 · Neutrals: 0, 0');
 });
 
-test('tutorial plot focus selects the matching scene field without changing physical time, mode or inputs',async t=>{
+test('tutorial plot focus selects the related scene component without changing physical time, mode or inputs',async t=>{
  const f=fixture(t,{motion:true,reducedMotion:true});f.ui.setActive(true);await flush();
  f.change('fuel-motion-time',.3);const accepted=f.ui.latest,count=f.requests.length;
- for(const [topic,layer]of [['spin','speed'],['momentum','speed'],['inertia','density'],['composition','composition'],['profile','density']]){
+ for(const [topic,component]of [['spin','electrodes'],['momentum','electrodes'],['inertia','slice'],['composition','slice'],['profile','slice']]){
   f.change('fuel-plot',topic,'change');f.node('fuel-plot').dispatchEvent(new f.window.Event('mass-spinner:focus-plot',{bubbles:true}));
-  assert.equal(f.node('fuel-view-layer').value,layer);assert.equal(f.selected.at(-1),'slice');
+  assert.equal(f.selected.at(-1),component);
   assert.equal(f.ui.captureRun({validate:false}).mode,'transport');assert.equal(Number(f.node('fuel-motion-time').value),.3);
   assert.equal(f.ui.latest,accepted);assert.equal(f.requests.length,count);
  }

@@ -137,8 +137,6 @@ test('beginner sample controls explain the exact accepted fraction without rerun
  }
  f.change('fuel-sample-radius',.32);close(Number(readout.dataset.radiusM),.32*r.config.radiusM);close(Number(readout.dataset.timeS),.37);assert.equal(f.requests.length,requests);
  assert.match(f.ui.nodes.plots.querySelector('svg')!.getAttribute('aria-label')!,/zoomed/);
- f.change('fuel-view-species','heavy','change');
- assert.equal(f.ui.nodes.plots.querySelector('svg path[stroke="#94d9cd"]')!.getAttribute('stroke-opacity'),'1','a 3D highlight must not obscure the sole light-percentage curve');
  f.change('fuel-plot','profile','change');assert.equal(f.node('fuel-sample-controls').hidden,true);assert.equal(f.node('fuel-density-reading').hidden,false);assert.match(f.node('fuel-density-reading').textContent,/axis.*average.*wall/);
 });
 
@@ -150,7 +148,7 @@ test('pinned vessels probe the same physical radius and disclose a probe beyond 
  close(probe(0),.08);close(probe(1),.08);
  f.change('fuel-sample-radius',.8);close(probe(0),.16);close(probe(1),originalRadius);
  assert.match(f.node('fuel-composition-readout').textContent,/A probe at wall; selected radius is outside A/);
- f.change('fuel-view-layer','density','change');close(probe(1),originalRadius);
+ close(probe(1),originalRadius);
 });
 
 test('a pinned larger vessel cannot send the composition probe outside the current vessel',async t=>{
@@ -223,7 +221,7 @@ test('pinned real apparatus stays immutable while both viewers share camera, phy
  const reverse={position:[.9,.8,.5],target:[0,0,0],up:[0,1,0]};a.userCamera(reverse);assert.deepEqual(b.pose,reverse);
  const axial=[...f.ui.nodes.view.querySelectorAll('button')].find(button=>button.textContent==='Axial')!;axial.click();assert.deepEqual(a.pose,b.pose);assert.equal(a.pose.position[1],a.pose.target[1]);assert.equal(a.pose.position[2],a.pose.target[2]);
  for(const layer of ['composition','density','speed']){
-  f.change('fuel-view-layer',layer,'change');f.change('fuel-motion-time',.7);
+  a.built.tools.setLayer(layer);b.built.tools.setLayer(layer);f.change('fuel-motion-time',.7);
   const expected=comparisonDomain([a.asset.model.result,b.asset.model.result],layer as any);
   assert.deepEqual(a.built.tools.legend.domain,expected);assert.deepEqual(b.built.tools.legend.domain,expected);
  }
@@ -235,7 +233,6 @@ test('pinned real apparatus stays immutable while both viewers share camera, phy
   close(current.userData.rotationPhaseScale,baseline.userData.rotationPhaseScale);
   const expected=current.userData.physicalPhaseRad/baseline.userData.physicalPhaseRad;
   close(current.rotation.z/baseline.rotation.z,expected);
-  assert.match(f.node('fuel-motion-clock').textContent,/rotation: [\d.]+ (?:µs|ms)\/screen s/);
   f.node('fuel-motion-play').click();
  }
  assert.match(f.ui.nodes.render.querySelector('.fuel-comparison-label')!.textContent!,/shared SI camera\/colors/);
@@ -246,7 +243,7 @@ test('presentation controls move only diagnostic/display geometry and never disp
  const f=fixture(t);await f.start();const v=f.viewers[0],r=f.ui.latest.result,before=JSON.stringify(r),count=f.requests.length;
  const cloud=v.built.motion.group.children.find((o:any)=>o.userData.tracers&&!o.userData.ion) as THREE.Group;
  const positions=(cloud.children[0] as THREE.InstancedMesh).geometry.attributes.samplePosition.array.slice();
- f.change('fuel-view-cutaway',.8);f.change('fuel-view-explode',.7);f.check('fuel-view-ghost',true);f.change('fuel-view-layer','density','change');f.change('fuel-view-species','heavy','change');
+ f.change('fuel-view-cutaway',.8);f.check('fuel-view-ghost',true);
  assert.equal(f.requests.length,count);assert.equal(JSON.stringify(f.ui.latest.result),before);assert.deepEqual((cloud.children[0] as THREE.InstancedMesh).geometry.attributes.samplePosition.array,positions);
  assert.equal(v.built.tools.group.visible,true);close(v.built.tools.group.position.z,r.config.lengthM*.5);
  const wall=v.built.scene.getObjectByName('Vessel pressure wall') as THREE.Mesh<any,THREE.Material>;assert.equal(wall.material.opacity,.14);assert.equal(wall.material.clippingPlanes!.length,1);
@@ -323,26 +320,26 @@ test('replayed histories draw only through shared physical time, including pinne
 });
 
 test('comparison color bounds update on pin, result acceptance and clear without repainting every frame',async t=>{
- const f=fixture(t);await f.start();f.change('fuel-view-layer','speed','change');
+ const f=fixture(t);await f.start();
  const a=f.ui.latest.result;
  f.window.document.querySelector<HTMLButtonElement>('[aria-label="Pin accepted experiment as comparison A"]')!.click();await flush();
  assert.equal(f.viewers.length,2);
  f.change('fuel-currentA',.001);await f.ui.run();await flush();
- const b=f.ui.latest.result,shared=comparisonDomain([a,b],'speed');
+ const b=f.ui.latest.result,shared=comparisonDomain([a,b],'density');
  const current=f.viewers[0].built.tools,baseline=f.viewers[1].built.tools;
  assert.deepEqual(current.legend.domain,shared);assert.deepEqual(baseline.legend.domain,shared);
  let domainUpdates=0;
  for(const tools of [current,baseline]){
   const setDomains=tools.setDomains;tools.setDomains=(domains:any)=>{domainUpdates++;setDomains(domains);};
  }
- f.change('fuel-view-layer','speed','change');f.node('fuel-motion-play').click();
+ f.node('fuel-motion-play').click();
  assert.equal(typeof f.viewers[0].animation,'function');
  for(let i=0;i<5;i++)f.viewers[0].animation(.01);
  assert.equal(domainUpdates,0,'accepted color domains must not rescan/repaint during playback');
  f.node('fuel-motion-play').click();
  f.window.document.querySelector<HTMLButtonElement>('.fuel-comparison-bar button:nth-child(2)')!.click();await flush();
  assert.equal(domainUpdates,1,'clear applies the single-run domain once');
- assert.deepEqual(current.legend.domain,comparisonDomain([b],'speed'));
+ assert.deepEqual(current.legend.domain,comparisonDomain([b],'density'));
  assert.ok(current.legend.domain[1]<shared[1],'clearing the faster pin must remove its color-range contribution');
 });
 

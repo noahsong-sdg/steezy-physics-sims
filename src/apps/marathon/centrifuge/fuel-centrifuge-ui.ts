@@ -119,15 +119,18 @@ export function setupFuelCentrifuge({document:doc=document,request=requestSimula
  const play=el('button','Pause'),restart=el('button','Rewind'),clock=el('output'),seek=el('input'),legend=el('span'),power=el('button','Drive on'),newRun=el('button','New run');legend.className='fuel-motion-legend';
  power.id='fuel-power';newRun.id='fuel-new-run';power.setAttribute('aria-label','Toggle discharge power');
  const driveKey=el('span');driveKey.className='fuel-drive-key';driveKey.setAttribute('aria-label','Prescribed drive directions');
- for(const [key,text]of [['B','B'],['J','J'],['force','J × B']]){const label=el('span',text);label.dataset.layer=key;driveKey.append(label);}
+ for(const [key,text]of [['B','B · axial field'],['J','J · inward current'],['force','J × B · turning force']]){const label=el('span',text);label.dataset.layer=key;driveKey.append(label);}
  play.id='fuel-motion-play';restart.id='fuel-motion-restart';clock.id='fuel-motion-clock';seek.id='fuel-motion-time';seek.type='range';seek.min='0';seek.max='1';seek.step='any';seek.value='0';seek.setAttribute('aria-label','Physical time');seek.hidden=true;
- motionBar.append(play,power,telemetry,restart,newRun,seek,legend,driveKey,clock);
+ const timeline=el('div');timeline.className='fuel-timeline';
+ const timeLabel=el('output');timeLabel.id='fuel-motion-time-label';timeLabel.setAttribute('aria-live','off');
+ timeline.append(seek,timeLabel);motionBar.append(play,power,telemetry,timeline);
  const footerObserver=doc.defaultView?.ResizeObserver?new doc.defaultView.ResizeObserver(()=>nodes.render.style.setProperty('--fuel-footer-height',`${motionBar.offsetHeight}px`)):null;footerObserver?.observe(motionBar);
- const modeReading=el('p');modeReading.id='fuel-mode-reading';modeReading.className='fuel-mode-reading';motionBar.append(modeReading);
- const modeDescription='Rotation uses a slower display clock. Radii and plots use physical time. Straight arrows show gas-shell displacement from the initial radii.';
- const timeLabel=el('output');timeLabel.id='fuel-motion-time-label';timeLabel.setAttribute('aria-live','off');motionBar.insertBefore(timeLabel,legend);
- const viewTools=el('div');viewTools.className='fuel-view-tools';
- viewTools.append(restart,newRun,legend,driveKey,clock,modeReading,sceneIdentity);nodes.view.append(viewTools);
+ const modeReading=el('p');modeReading.id='fuel-mode-reading';modeReading.className='fuel-mode-reading';
+ const modeDescription='The timeline and plots use physical time. Particle rotation is slowed for inspection. Straight arrows track radial displacement from each starting shell.';
+ const viewTools=el('section');viewTools.className='fuel-view-tools';
+ const runActions=el('div');runActions.className='fuel-run-actions';runActions.append(restart,newRun);
+ const timing=el('details');timing.append(el('summary','Motion timing'),modeReading,clock,sceneIdentity);
+ viewTools.append(runActions,timing);nodes.view.append(viewTools);
 
  clock.setAttribute('aria-live','off');
  const pair=makeSelect(nodes.controls,'fuel-pair','Feed',Object.entries(FUEL_PAIRS).map(([id,p])=>[id,p.label]));
@@ -190,22 +193,15 @@ export function setupFuelCentrifuge({document:doc=document,request=requestSimula
  metrics.className='fuel-metrics';plotHost.className='live-plots';explanation.className='fuel-explanation';exportButton.id='fuel-export';exportButton.disabled=true;exportButton.dataset.calculationState='pending';
  nodes.plots.append(metrics,explanation,compositionReadout,probeControls,densityReading,plotHost,exportButton);selector.addEventListener('change',draw);
  const locate=el('button','Show in 3D');locate.id='fuel-locate-plot';nodes.plots.insertBefore(locate,metrics);
- function locatePlot(preserveTime=false){
-  const layer={separation:'composition',composition:'composition',profile:'density',spin:'speed',momentum:'speed',inertia:'density'}[selector.value];
-  if(layer){for(const [key,value]of [['layer',layer]]){const input=nodes.view.querySelector<HTMLSelectElement>(`#fuel-view-${key}`)!;input.value=value;input.dispatchEvent(new doc.defaultView!.Event('change'));}viewer?.select('slice');viewer?.focus?.('slice',{animate:true});}
-  else if(['thermalProfile','gasEnergy','gasPressure'].includes(selector.value)&&latest?.result.transport?.operation?.thermal?.gas&&(!preserveTime||['spin','transport'].includes(motionMode.value))){
-   if(!preserveTime){
-    if(!['spin','transport'].includes(motionMode.value))elapsed=pinned?Math.min(latest.result.config.durationS,pinned.config.durationS):latest.result.config.durationS;
-    motionMode.value='transport';playing=false;
-   }
-   for(const [key,value]of [['layer','temperature']]){const input=nodes.view.querySelector<HTMLSelectElement>(`#fuel-view-${key}`)!;input.value=value;input.dispatchEvent(new doc.defaultView!.Event('change'));}
-   draw();playback();viewer?.select('slice');viewer?.focus?.('slice',{animate:true});
-  }
-  else{const wall=latest?.result.config.pair==='lithium'?'liner':'vessel',id={heat:'electrodes',thermal:wall,thermalProfile:wall,gasEnergy:preserveTime?wall:undefined,gasPressure:preserveTime?wall:undefined,cut:'light-outlet',cascade:'stages',pump:'pump',field:'coils',inventory:'pump',lithium:'liner'}[selector.value];if(id){viewer?.select(id);viewer?.focus?.(id,{animate:true});}}
+ function locatePlot(){
+  const wall=latest?.result.config.pair==='lithium'?'liner':'vessel';
+  const id={separation:'slice',composition:'slice',profile:'slice',inertia:'slice',spin:'electrodes',momentum:'electrodes',heat:'electrodes',thermal:wall,thermalProfile:wall,gasEnergy:wall,gasPressure:wall,cut:'light-outlet',cascade:'stages',pump:'pump',field:'coils',inventory:'pump',lithium:'liner'}[selector.value];
+  if(id){viewer?.select(id);viewer?.focus?.(id,{animate:true});}
+
  }
  locate.addEventListener('click',()=>locatePlot());
- nodes.plots.addEventListener('mass-spinner:focus-plot',()=>locatePlot(true));
- nodes.inspect.append(el('p','Select a component to see its materials and response. Use Controls to change physical inputs.'));
+ nodes.plots.addEventListener('mass-spinner:focus-plot',()=>locatePlot());
+ nodes.inspect.append(el('h2','Inspect a component'),el('p','Select a component to see its materials and response. Use Controls to change physical inputs.'));
  const inspectSelect=makeSelect(nodes.inspect,'fuel-component','Component',[]),description=el('div'),reset=el('button','Reset 3D view');nodes.inspect.append(reset,description);
  reset.id='fuel-reset-view';reset.addEventListener('click',()=>viewer?.reset());inspectSelect.addEventListener('change',()=>describe(inspectSelect.value));
  const focus=el('button','Show component');focus.id='fuel-focus-component';focus.addEventListener('click',()=>viewer?.focus?.(inspectSelect.value,{animate:true}));nodes.inspect.insertBefore(focus,description);
@@ -234,6 +230,7 @@ export function setupFuelCentrifuge({document:doc=document,request=requestSimula
  }
  function clearFailure(){burst?.update(null);baselineBurst?.update(null);activeFailure=null;failureAge=0;failureUI.show(null);delete frame.dataset.failureState;}
  const views=createFuelViewTools({document:doc,host:nodes.view,onChange:()=>{applyViews();draw();playback();viewer?.refresh();baselineViewer?.refresh();},onCamera:direction=>{const pose=viewer?.cameraPose?.();if(!pose)return;const distance=Math.hypot(...pose.position.map((v,i)=>v-pose.target[i])),norm=Math.hypot(...direction),next:CameraPose={...pose,position:direction.map((v,i)=>pose.target[i]+v*distance/norm) as CameraVector};viewer!.setCamera(next);baselineViewer?.setCamera?.(next);}});
+ const sceneGuide=nodes.view.querySelector('.fuel-scene-guide')!;sceneGuide.insertBefore(legend,sceneGuide.children[1]);sceneGuide.append(driveKey);
  let comparison:ReturnType<typeof comparisonFrame>|null=null,colorDomains:FuelColorDomains={};
  function refreshComparison(){
   comparison=pinned&&latest?comparisonFrame(pinned,latest,0):null;
@@ -243,11 +240,12 @@ export function setupFuelCentrifuge({document:doc=document,request=requestSimula
   for(const value of [tools,baselineTools])value?.setDomains(colorDomains);
   views.updateLegend(tools);
  }
- const comparisons=createFuelComparisonTools({document:doc,host:nodes.view,request,onApply:applyConfig,onPin:value=>{pinned=value;refreshComparison();void showBaseline();draw();},onClear:()=>{pinned=null;baselineBurst?.dispose();baselineBurst=null;baselineTools?.dispose();baselineTools=null;baselineViewer?.dispose();baselineViewer=null;baselineMotion=null;baselineFrame.hidden=true;comparisonLabel.hidden=true;nodes.render.classList.remove('fuel-comparing');refreshComparison();viewer?.resize();draw();playback();}});
+ const comparisonPanel=el('details');comparisonPanel.className='fuel-comparison-panel';comparisonPanel.append(el('summary','Compare two runs'),el('p','Pin the current result as A, change a physical input, then compare the new run B at the same time.'));nodes.view.append(comparisonPanel);
+ const comparisons=createFuelComparisonTools({document:doc,host:comparisonPanel,request,onApply:applyConfig,onPin:value=>{pinned=value;refreshComparison();void showBaseline();draw();},onClear:()=>{pinned=null;baselineBurst?.dispose();baselineBurst=null;baselineTools?.dispose();baselineTools=null;baselineViewer?.dispose();baselineViewer=null;baselineMotion=null;baselineFrame.hidden=true;comparisonLabel.hidden=true;nodes.render.classList.remove('fuel-comparing');refreshComparison();viewer?.resize();draw();playback();}});
  function acceptComparison(){comparisons.accept(latest?{...latest,camera:viewer?.cameraPose?.(),timeS:Math.min(elapsed,latest.result.config.durationS),mode:motionMode.value}:null);}
  function applyConfig(config:FuelConfig){for(const [key,c]of controls){if(c.input.dataset.integer!=='true')c.input.step='any';c.input.value=String(c.input.dataset.rangeScale==='log10'?Math.log10(config[key]):config[key]);}pair.value=config.pair;application.value=config.application;seed.checked=config.lithiumSeed;changed();}
  function syncProbes(){const radius=views.state.radius*(latest?.result.config.radiusM??tools?.radiusM??0);tools?.setProbe?.(views.state.radius);if(baselineTools)baselineTools.setProbe(Math.min(1,radius/baselineTools.radiusM));}
- function applyViews(){burst?.update(null);baselineBurst?.update(null);if(hasSelection)viewer?.select(null);for(const value of [tools,baselineTools])views.apply(value);syncProbes();if(hasSelection)viewer?.select(inspectSelect.value);for(const value of [motion,baselineMotion])value?.setSpecies?.(views.state.species);for(const label of driveKey.querySelectorAll<HTMLElement>('[data-layer]'))label.hidden=views.state.drive!=='all'&&views.state.drive!==label.dataset.layer;refreshGasLegend();}
+ function applyViews(){burst?.update(null);baselineBurst?.update(null);if(hasSelection)viewer?.select(null);for(const value of [tools,baselineTools])views.apply(value);syncProbes();if(hasSelection)viewer?.select(inspectSelect.value);for(const value of [motion,baselineMotion])value?.setSpecies?.('all');for(const label of driveKey.querySelectorAll<HTMLElement>('[data-layer]'))label.hidden=views.state.drive!=='all'&&views.state.drive!==label.dataset.layer;refreshGasLegend();}
  function refreshComposition(state?:DiagnosticState){
   if(!latest||selector.value!=='composition'||!plotsVisible())return;
   const r=latest.result,s=sampleFuelField(r,views.state.radius*r.config.radiusM,state??diagnosticState(r));
@@ -287,11 +285,9 @@ export function setupFuelCentrifuge({document:doc=document,request=requestSimula
  }
  function refreshGasLegend(){
   if(!latest)return;
-  const l=tools?.legend;
-  const labels=[`● ${latest.result.pair.light}`,`● ${latest.result.pair.heavy}`,'○ ions · weighted · rotation slowed'];
-  if(l)labels.push(`Section · ${l.label}: ${l.domain.map(n=>Number(n.toPrecision(3))).join(' → ')} ${l.unit}`);
+  const labels=[`● ${latest.result.pair.light} · light species`,`● ${latest.result.pair.heavy} · heavy species`];
   const key=JSON.stringify(labels);if(legend.dataset.key===key)return;legend.dataset.key=key;
-  legend.replaceChildren(...labels.map((text,i)=>{const node=el('span',text);if(i===3&&l){node.style.borderBottom='3px solid';node.style.borderImage=`linear-gradient(to right,${l.colors.join(',')}) 1`;}else node.className=`fuel-gas-${i}`;return node;}));
+  legend.replaceChildren(...labels.map((text,i)=>{const node=el('span',text);node.className=`fuel-gas-${i}`;return node;}));
  }
  async function showBaseline(){
   if(!pinned||!graphics||!active)return;const accepted=pinned;
@@ -347,7 +343,7 @@ export function setupFuelCentrifuge({document:doc=document,request=requestSimula
   setStatus(transient?((latest.result.transport?.maxCellExponent??0)>1?'Wall layer finer than radial grid':''):status.dataset.reference??'');
   const rotationScale=Math.min(scale,state.rotationSecondsPerScreenSecond);
   const rotationUnit=rotationScale>=.001?`${fmt(rotationScale*1000)} ms`:`${fmt(rotationScale*1e6)} µs`;
-  clock.textContent=`ions ${fmt(state.speeds.ion*c.radiusM)} / gas ${fmt(state.speeds.neutral*c.radiusM)} m/s${diagnostic.thermal?` · ${fmt(diagnostic.thermal.gasK)} K`:''}${transient||mode==='flow'?` · rotation: ${rotationUnit}/screen s`:''}`;
+  clock.textContent=`Ion rim speed: ${fmt(state.speeds.ion*c.radiusM)} m/s. One second of displayed rotation represents ${rotationUnit} of physical rotation.`;
   const event=transient?failureFor(latest.result):null,pinnedEvent=transient&&pinned?failureFor(pinned.result):null;
   const failed=event&&elapsed>=event.timeS?event:pinnedEvent&&elapsed>=pinnedEvent.timeS?pinnedEvent:null;
   if(failed){
@@ -502,7 +498,7 @@ export function setupFuelCentrifuge({document:doc=document,request=requestSimula
     if(event.phase==='move'&&dragCut!==null){const next=tools!.projectCut(event.ray);if(next!==null){dragCut=next;tools!.setCut(next);}return true;}
    if(event.phase==='cancel'){dragCut=null;tools?.setCut(latest!.result.config.cutFraction);return false;}
    if(event.phase==='end'&&dragCut!==null){controls.get('cutFraction')!.input.value=String(dragCut);dragCut=null;changed();}return false;
-   },onSelect:(id,part,name,hit)=>{if(id==='slice'){const sample=hit&&tools?.sampleWorld(hit.point);if(sample)selectProbe(sample.radiusM/latest!.result.config.radiusM);playing=false;selector.value=views.state.layer==='temperature'?(latest?.result.transport?.operation?.thermal?.gas?'thermalProfile':'thermal'):'composition';draw();playback();onResults();return;}describe(id,part,name);onInspect();},onError:error=>{status.textContent=`3D unavailable: ${message(error)}`;}});
+   },onSelect:(id,part,name,hit)=>{if(id==='slice'){const sample=hit&&tools?.sampleWorld(hit.point);if(sample)selectProbe(sample.radiusM/latest!.result.config.radiusM);playing=false;selector.value='composition';draw();playback();onResults();return;}describe(id,part,name);onInspect();},onError:error=>{status.textContent=`3D unavailable: ${message(error)}`;}});
   }
   const pose=tools?viewer.cameraPose?.():null;if(tools)viewer.select(null);burst?.dispose();burst=null;tools?.dispose();tools=null;
   await viewer.load({model:{config:snapshot.result.config,result:snapshot.result},scaleLabel:geometryScale(snapshot.result.config),modelCamera:{position:[.55,1.25,.8],portraitPosition:[1,.65,.45],target:[0,0,0],up:[0,1,0],fitScale:.85}},{preserveOwnership:!!pose});
@@ -612,7 +608,7 @@ export function setupFuelCentrifuge({document:doc=document,request=requestSimula
   if(topic==='field'){const scan=[...new Set([...Array.from({length:40},(_,i)=>.05+i*.05),c.magneticT])].sort((a,b)=>a-b).map(field=>({field,power:m.ohmicW*(c.magneticT/field)**2}));curves=[curve('Matched torque · resistive only',scan,'field','power','Magnetic field (T)','Ohmic power (W)')];values=[['Applied torque',m.torque,'N m']];}
   if(topic==='inventory'){const scan=[...new Set([...Array.from({length:100},(_,i)=>(i+1)/100),c.burnFraction])].sort((a,b)=>a-b).map(burn=>{const scale=r.fuelCycle.grossTritiumKg*c.burnFraction*1000;return {burn,gross:scale/burn,exhaust:scale*(1/burn-1)};});curves=(['gross','exhaust'] as const).map(k=>curve(k,scan,'burn',k,'Burned / injected tritium','Processing inventory (g)'));values=[['Unburned exhaust inventory',r.fuelCycle.exhaustTritiumKg*1000,'g'],['Gross circulation inventory',r.fuelCycle.grossTritiumKg*1000,'g']];}
   if(topic==='lithium'){const scan=[...new Set([...Array.from({length:81},(_,i)=>298.14+(1599.99-298.14)*i/80),c.linerK])].sort((a,b)=>a-b).map(temperature=>({temperature,pressure:lithiumVaporPressurePa(temperature)}));curves=[curve('NIST equilibrium vapor pressure',scan,'temperature','pressure','Temperature (K)','Equilibrium vapor pressure (Pa)')];values=[['Reference outer gas pressure',r.pumping.wallPa,'Pa'],['Initial liner saturation pressure',r.lithium.wallVaporPressurePa,'Pa'],['Reference gas / initial saturation',r.lithium.wallSaturationRatio,'']];}
-  curves=curves.map((curve,i)=>({...curve,color:['#94d9cd','#e5ab70','#95b3d4','#d1bc87','#c2a5d4','#dc9292'][i%6],muted:topic!=='composition'&&views.state.species!=='all'&&curve.label===(views.state.species==='light'?r.pair.heavy:r.pair.light)}));
+  curves=curves.map((curve,i)=>({...curve,color:['#94d9cd','#e5ab70','#95b3d4','#d1bc87','#c2a5d4','#dc9292'][i%6]}));
   if(capture)return curves;
   if(pinned){const baseline=draw({result:pinned.result},true)!;curves=[...baseline.map(curve=>({...curve,label:`A · ${curve.label}`,dash:'5 4'})),...curves.map(curve=>({...curve,label:`B · ${curve.label}`}))];curves=curves.map(curve=>{if(curve.xLabel!=='Time (s)')return curve;const n=curve.x.findIndex(t=>t>limit);if(n<0)return {...curve,xDomain:[0,limit] as const};const x=curve.x.slice(0,n),y=curve.y.slice(0,n);if(n&&x.at(-1)!<limit){const f=(limit-x.at(-1)!)/(curve.x[n]-x.at(-1)!);y.push(curve.sampleAt?curve.sampleAt(limit):y.at(-1)===null||curve.y[n]===null?null:y.at(-1)!+(curve.y[n]-y.at(-1)!)*f);x.push(limit);}return {...curve,x,y,xDomain:[0,limit] as const};});}
   if(topic==='composition')curves=zoomCompositionCurves(curves);
