@@ -150,6 +150,11 @@
   outline-offset: 4px;
 }
 
+/* The sticky header must not cover what anchor links, focus or scrollIntoView bring into view. */
+html {
+  scroll-padding-top: var(--ap-shell-height, 54px);
+}
+
 /* Narrow windows: the wordmark and study on one row, the tabs and the why link on a second. */
 @media (max-width: 860px) {
   :root {
