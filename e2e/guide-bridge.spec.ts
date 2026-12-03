@@ -51,6 +51,7 @@ test('Learn reuses the existing reader and keeps actions, references and reading
  await reader.getByRole('link',{name:'Collection',exact:true}).click();
  await reader.locator('[data-guide-action=stageExperiment]').first().click();
  await expect(reader.getByRole('heading',{name:'Why use more than one stage?',exact:true})).toBeVisible();
+ await expect(reader.locator('#reader-status')).toBeEmpty();
  await expect(page.locator('#fuel-plot')).toHaveValue('momentum');
  await reader.locator('body').evaluate(()=>window.scrollTo(0,0));
  await page.getByRole('button',{name:'Contents',exact:true}).click();
@@ -59,7 +60,7 @@ test('Learn reuses the existing reader and keeps actions, references and reading
  await expect(page).toHaveURL(/machine=source/);await expect(page.locator('#fusion-beamCurrentA')).toBeFocused();
  await page.getByRole('tab',{name:'Learn',exact:true}).click();
  await expect(reader.getByRole('heading',{name:'Tutorial 7 · Beam-driven neutron source',exact:true})).toBeVisible();
- await page.getByRole('link',{name:'Centrifuge',exact:true}).click();
+ await page.getByRole('link',{name:'Plasma Centrifuge',exact:true}).click();
  await expect(page.locator('#fuel-motion-time')).toHaveValue(time);await expect(page.locator('#fuel-currentA')).toHaveValue(current);
  expect(await reader.locator('body').evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  expect(context.pages()).toHaveLength(pages);expect(errors).toEqual([]);
@@ -91,4 +92,12 @@ test('Learn navigation folds down, returns up and resets on a new page',async({p
  await page.getByRole('button',{name:'Contents',exact:true}).click();
  await expect(reader.getByRole('heading',{name:'Docs & tutorials',exact:true})).toBeVisible();
  await expect(navigation).toBeVisible();
+});
+
+test('Learn evidence actions open the existing qualification page with the current shell',async({page})=>{
+ await page.goto('/marathon.html?lesson=%2Ftutorial-06.html');
+ const reader=page.frameLocator('iframe[title="Docs and tutorials"]');
+ await reader.locator('[data-guide-action=modelInfo]').first().click();
+ await expect(reader.getByRole('heading',{name:'Public-data qualification campaign',exact:true})).toBeVisible();
+ await expect(page.getByRole('tab',{name:'Learn',exact:true})).toHaveAttribute('aria-selected','true');
 });

@@ -194,5 +194,7 @@ for(const currentA of [0,.03])test(`precise current control exports ${currentA} 
  const speed=run.result.transport!.snapshots.at(-1)!.neutralRadS;
  if(currentA===0)expect(speed).toBe(0);else expect(speed).toBeGreaterThan(0);
  expect(run.result.config.durationS).toBe(Number(duration));
+ await page.getByRole('tab',{name:'View',exact:true}).click();
+ await expect(page.locator('.fuel-drive-legend').getByText('Discharge current',{exact:true}).locator('+ dd')).toHaveText(currentA===0?'0.00 A':'0.0300 A');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });

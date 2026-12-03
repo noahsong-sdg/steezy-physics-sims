@@ -15,8 +15,8 @@ export function setupInspectorLearning(host:HTMLElement,{showTab,showMachine}:Le
  const separate=doc.createElement('a');separate.textContent='Open separately ↗';separate.target='_blank';separate.rel='noopener';separate.href='/guide.html';
  separate.addEventListener('click',()=>{if(frame)separate.href=frame.contentWindow!.location.href;});
  toolbar.append(contents,separate);host.append(toolbar);
- function open(path:string){request++;const url=new URL(path,win.location.origin);if(url.origin!==win.location.origin||!readingPages.has(url.pathname))throw new Error('Choose a page from Docs and tutorials.');ensure();showTab('learn');frame!.src=url.pathname+url.search+url.hash;}
- contents.addEventListener('click',()=>open('/learn.html'));
+ function open(path:string){const url=new URL(path,win.location.origin);if(url.origin!==win.location.origin||!readingPages.has(url.pathname))throw new Error('Choose a page from Docs and tutorials.');ensure();showTab('learn');frame!.src=url.pathname+url.search+url.hash;}
+ contents.addEventListener('click',()=>{request++;open('/learn.html');});
  function ensure(){
   if(frame)return;
   frame=doc.createElement('iframe');frame.title='Docs and tutorials';frame.src='/guide.html';
@@ -54,7 +54,7 @@ export function setupInspectorLearning(host:HTMLElement,{showTab,showMachine}:Le
   if(action==='temperature'||action==='rotation')throw new Error('The automatic 2× comparison is not available in this workspace. Use the equilibrium derivation in Contents to calculate this comparison.');
   if(references[action]){open(references[action]);return;}
   if(action==='collectionExperiment'){showMachine('centrifuge');await ready();if(id===request)plot('cut');return;}
-  if(action==='modelInfo'){click('.ap-shell-scope-trigger');return;}
+  if(action==='modelInfo'){open('/qualification.html');return;}
   if(action==='beamLedger'||action==='beamDynamics'){showMachine('source');showTab('plots');if(action==='beamLedger'){const summary=[...doc.querySelectorAll<HTMLElement>('#coupled-target summary')].find(item=>item.textContent==='Balances');if(summary){(summary.parentElement as HTMLDetailsElement).open=true;summary.scrollIntoView({block:'nearest'});}}return;}
   if(Object.hasOwn(guideExperiments,action)){
    const example=guideExperiments[action as keyof typeof guideExperiments];showMachine('apparatus' in example?example.apparatus:'centrifuge');control(example.control.slice(1));return;
