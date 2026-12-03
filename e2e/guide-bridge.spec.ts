@@ -22,3 +22,50 @@ test('machine navigation preserves the accepted centrifuge state and inspector k
  await expect(page.locator('#fuel-export')).toBeEnabled();
  expect(context.pages()).toHaveLength(pages);expect(errors).toEqual([]);
 });
+
+test('Learn reuses the existing reader and keeps actions, references and reading state beside the simulator',async({page,context})=>{
+ const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
+ await page.goto('/marathon.html');await expect(page.locator('#fuel-export')).toBeEnabled({timeout:30_000});
+ await expect(page.getByRole('tab',{name:'Goal',exact:true})).toHaveCount(0);
+ await expect(page.locator('iframe')).toHaveCount(0);
+ await page.locator('#fuel-motion-time').press('End');const time=await page.locator('#fuel-motion-time').inputValue(),current=await page.locator('#fuel-currentA').inputValue(),pages=context.pages().length;
+ await page.getByRole('tab',{name:'Learn',exact:true}).click();
+ const reader=page.frameLocator('iframe[title="Docs and tutorials"]');
+ await reader.getByRole('link',{name:'Rotation and separation',exact:true}).click();
+ await expect(reader.getByRole('heading',{name:'Tutorial 2 · Rotation and separation',exact:true})).toBeVisible();
+ await reader.getByRole('link',{name:'Show angular momentum',exact:true}).click();
+ await expect(page.getByRole('tab',{name:'Plots',exact:true})).toHaveAttribute('aria-selected','true');
+ await expect(page.locator('#fuel-plot')).toHaveValue('momentum');
+ await expect(page.locator('#fuel-motion-time')).toHaveValue(time);await expect(page.locator('#fuel-currentA')).toHaveValue(current);
+ await page.evaluate(()=>window.postMessage({type:'mass-spinner:guide-action',action:'current',requestId:'forged'},location.origin));
+ await expect(page.getByRole('tab',{name:'Plots',exact:true})).toHaveAttribute('aria-selected','true');
+ await page.getByRole('tab',{name:'Learn',exact:true}).click();
+ await expect(reader.getByRole('heading',{name:'Tutorial 2 · Rotation and separation',exact:true})).toBeVisible();
+ await page.locator('#fuel-export').evaluate((button:HTMLButtonElement)=>{button.disabled=true;});
+ await reader.getByRole('link',{name:'Show angular momentum',exact:true}).click();
+ await expect(reader.locator('#reader-status')).toHaveText('Waiting for the calculated run and controls…');
+ await page.getByRole('button',{name:'Contents',exact:true}).click();
+ await page.locator('#fuel-export').evaluate((button:HTMLButtonElement)=>{button.disabled=false;});
+ await expect(page.getByRole('tab',{name:'Learn',exact:true})).toHaveAttribute('aria-selected','true');
+ await reader.getByRole('link',{name:'Collection',exact:true}).click();
+ await reader.locator('[data-guide-action=stageExperiment]').first().click();
+ await expect(reader.getByRole('heading',{name:'Why use more than one stage?',exact:true})).toBeVisible();
+ await expect(page.locator('#fuel-plot')).toHaveValue('momentum');
+ await page.getByRole('button',{name:'Contents',exact:true}).click();
+ await reader.locator('a[href="/tutorial-07.html"]').click();
+ await reader.getByRole('link',{name:'Open the source example',exact:true}).first().click();
+ await expect(page).toHaveURL(/machine=source/);await expect(page.locator('#fusion-beamCurrentA')).toBeFocused();
+ await page.getByRole('tab',{name:'Learn',exact:true}).click();
+ await expect(reader.getByRole('heading',{name:'Tutorial 7 · Beam-driven neutron source',exact:true})).toBeVisible();
+ await page.getByRole('link',{name:'Centrifuge',exact:true}).click();
+ await expect(page.locator('#fuel-motion-time')).toHaveValue(time);await expect(page.locator('#fuel-currentA')).toHaveValue(current);
+ expect(await reader.locator('body').evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ expect(context.pages()).toHaveLength(pages);expect(errors).toEqual([]);
+});
+
+test('saved tutorial links restore the lesson and select the requested live plot',async({page})=>{
+ await page.goto('/marathon.html?lesson=%2Fguide.html%23momentum&try=momentum');
+ await expect(page.locator('#fuel-plot')).toHaveValue('momentum',{timeout:30_000});
+ await page.getByRole('tab',{name:'Learn',exact:true}).click();
+ await expect(page.frameLocator('iframe[title="Docs and tutorials"]').getByRole('heading',{name:'2. What sets the rotation speed?',exact:true})).toBeVisible();
+});

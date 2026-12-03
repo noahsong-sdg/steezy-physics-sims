@@ -102,12 +102,12 @@ test('component selection separates the assembly and Assemble restores the live 
  expect(errors).toEqual([]);
 });
 
-test('the Goal tab and inspector resize keep the coupled scene in one workspace',async({page},info)=>{
+test('the Learn tab and inspector resize keep the coupled scene in one workspace',async({page},info)=>{
  await page.goto('/marathon.html');
  await expect(page.getByRole('button',{name:'Play',exact:true})).toBeVisible({timeout:30_000});
  await expect(page.getByRole('combobox',{name:'Gas view',exact:true})).toHaveCount(0);
- await page.getByRole('tab',{name:'Goal',exact:true}).click();
- await expect(page.getByRole('tabpanel',{name:'Goal',exact:true}).getByRole('heading',{name:'A rotating path to isotope separation',exact:true})).toBeVisible();
+ await page.getByRole('tab',{name:'Learn',exact:true}).click();
+ await expect(page.frameLocator('iframe[title="Docs and tutorials"]').getByRole('heading',{name:'Docs & tutorials',exact:true})).toBeVisible();
  const separator=page.getByRole('separator',{name:'Inspector width',exact:true});
  if(info.project.name==='desktop'){
   await expect(separator).toBeVisible();await separator.focus();
