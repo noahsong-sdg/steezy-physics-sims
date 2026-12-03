@@ -14,7 +14,7 @@ test('machine navigation preserves the accepted centrifuge state and inspector k
  await page.getByRole('link',{name:'Beam Target',exact:true}).click();
  await expect(page).toHaveURL(/marathon\.html\?machine=source$/);
  await expect(page.locator('#fusion-apparatus canvas')).toBeVisible();
- await page.getByRole('link',{name:'Plasma Centrifuge',exact:true}).click();
+ await page.getByRole('navigation',{name:'Machine',exact:true}).locator('a[data-study=centrifuge]').click();
  await expect(page.locator('#fuel-render canvas')).toBeVisible();
  await expect(page.locator('#fuel-currentA')).toHaveValue(current);
  await expect(page.locator('#fuel-durationS')).toHaveValue(duration);
@@ -60,7 +60,7 @@ test('Learn reuses the existing reader and keeps actions, references and reading
  await expect(page).toHaveURL(/machine=source/);await expect(page.locator('#fusion-beamCurrentA')).toBeFocused();
  await page.getByRole('tab',{name:'Learn',exact:true}).click();
  await expect(reader.getByRole('heading',{name:'Tutorial 7 · Beam-driven neutron source',exact:true})).toBeVisible();
- await page.getByRole('link',{name:'Plasma Centrifuge',exact:true}).click();
+ await page.getByRole('navigation',{name:'Machine',exact:true}).locator('a[data-study=centrifuge]').click();
  await expect(page.locator('#fuel-motion-time')).toHaveValue(time);await expect(page.locator('#fuel-currentA')).toHaveValue(current);
  expect(await reader.locator('body').evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  expect(context.pages()).toHaveLength(pages);expect(errors).toEqual([]);
@@ -100,4 +100,22 @@ test('Learn evidence actions open the existing qualification page with the curre
  await reader.locator('[data-guide-action=modelInfo]').first().click();
  await expect(reader.getByRole('heading',{name:'Public-data qualification campaign',exact:true})).toBeVisible();
  await expect(page.getByRole('tab',{name:'Learn',exact:true})).toHaveAttribute('aria-selected','true');
+});
+
+test('end-of-run lesson actions use the accepted timeline before graphics finish loading',async({page})=>{
+ let release!:()=>void;const graphics=new Promise<void>(resolve=>{release=resolve;});
+ await page.route('**/assets/fuel-centrifuge-geometry-*.js',async route=>{await graphics;await route.continue();});
+ try{
+  await page.goto('/marathon.html');
+  await expect(page.locator('#fuel-export')).toBeEnabled({timeout:30_000});
+  await page.locator('#fuel-durationS').evaluate((input:HTMLInputElement)=>{input.value='2';input.dispatchEvent(new Event('input',{bubbles:true}));});
+  await expect(page.locator('#fuel-export')).toBeEnabled({timeout:30_000});
+  await expect(page.locator('#fuel-motion-time')).toHaveAttribute('max','2');
+  await expect(page.locator('#fuel-render canvas')).toHaveCount(0);
+  await page.getByRole('tab',{name:'Learn',exact:true}).click();
+  await page.frameLocator('iframe[title="Docs and tutorials"]').locator('[data-guide-action=composition]').click();
+  await expect(page.locator('#fuel-motion-time')).toHaveValue('2');
+  release();await expect(page.locator('#fuel-render canvas')).toBeVisible({timeout:30_000});
+  await expect(page.locator('#fuel-motion-time')).toHaveValue('2');
+ }finally{release();}
 });

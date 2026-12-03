@@ -539,7 +539,10 @@ export function setupFuelCentrifuge({document:doc=document,request=requestSimula
   try{
    const operation={schemaVersion:1 as const,events:structuredClone(currentEvents),thermal:thermalRead()};
    const reply=await request({kind:'fuel-centrifuge',schemaVersion:1,id,config:operatingConfig??read(),includeTransport:true,operation,...(resume?{resume}:{} )},controller.signal);
-   if(disposed||id!==revision)return;updating=false;latest={result:reply.result,producingCode:producingCode(reply.producingCode)};refreshComparison();exportButton.dataset.calculationState='accepted';exportButton.disabled=false;
+   if(disposed||id!==revision)return;updating=false;latest={result:reply.result,producingCode:producingCode(reply.producingCode)};refreshComparison();
+   // Tutorial actions can seek as soon as the result is accepted, before graphics load.
+   seek.max=String(timelineLimit(latest.result));seek.value=String(Math.min(elapsed,Number(seek.max)));
+   exportButton.dataset.calculationState='accepted';exportButton.disabled=false;
    refreshAcceptedDescription(latest.result);draw();
   }catch(error){if(disposed||id!==revision||(error instanceof Error?error.name:undefined)==='AbortError')return;updating=false;latest=null;frame.hidden=true;motion=null;exportButton.disabled=true;renderPlots(plotHost,[]);metrics.replaceChildren();compositionReadout.hidden=true;probeControls.hidden=true;densityReading.hidden=true;status.textContent=message(error);exportButton.dataset.calculationError=status.textContent;exportButton.dataset.calculationState='failed';}
   refreshResultIdentity();refreshControlEffect();
