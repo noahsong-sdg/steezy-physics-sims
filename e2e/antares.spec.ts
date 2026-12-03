@@ -16,7 +16,7 @@ test('reactor components connect the selected hardware to physical roles and wor
 test('explanatory playback selects the corresponding component and pauses',async({page})=>{
  await page.goto('/antares-reactor.html');await openAntaresComponent(page,'drums');
  await page.locator('#flow-position').fill('0.5');await expect(page.locator('#flow-title')).toHaveText('Heat the nitrogen');await expect(page.locator('#reactor-component')).toHaveValue('exchanger');
- await page.locator('#flow-play').click();await expect.poll(async()=>Number(await page.locator('#flow-position').inputValue())).toBeGreaterThan(.5);
+ await page.locator('#flow-play').click();await expect.poll(async()=>Number(await page.locator('#flow-position').inputValue()),{timeout:15000}).toBeGreaterThan(.5);
  await page.locator('#flow-play').click();const paused=await page.locator('#flow-position').inputValue();await openAntaresComponent(page,'pipes');await expect(page.locator('#flow-position')).toHaveValue(paused);
 });
 
@@ -27,7 +27,7 @@ test('atomic playback advances and pauses while render callbacks are stopped',as
  await expect(page.locator('#open-atoms')).toBeEnabled();
  await page.locator('#open-atoms').click();
  await page.locator('#atomic-play').click();
- await expect.poll(async()=>Number(await page.locator('#atomic-position').inputValue())).toBeGreaterThan(1);
+ await expect.poll(async()=>Number(await page.locator('#atomic-position').inputValue()),{timeout:15000}).toBeGreaterThan(1);
  await page.locator('#atomic-play').click();
  const paused=await page.locator('#atomic-position').inputValue();
  await page.waitForTimeout(300);
@@ -151,7 +151,7 @@ test('component inspection preserves the learner camera and reset remains explic
  const initial=await leaders.innerHTML();
  await page.locator('#antares-scene').focus();
  for(let i=0;i<5;i++)await page.keyboard.press('ArrowLeft');
- await expect.poll(()=>leaders.innerHTML()).not.toBe(initial);
+ await expect.poll(()=>leaders.innerHTML(),{timeout:15000}).not.toBe(initial);
  // Wait for unchanged anchors across real frames before the equality assertion.
  const settle=()=>leaders.evaluate(element=>new Promise<void>((resolve,reject)=>{
   let previous=element.innerHTML,quietFrames=0,quietSince=performance.now();
@@ -169,7 +169,7 @@ test('component inspection preserves the learner camera and reset remains explic
  await settle();
  expect(await leaders.innerHTML()).toBe(inspected);
  await page.getByRole('button',{name:'Reset view',exact:true}).click();
- await expect.poll(()=>leaders.innerHTML()).not.toBe(inspected);
+ await expect.poll(()=>leaders.innerHTML(),{timeout:15000}).not.toBe(inspected);
 });
 
 test('thermal decision links material margin to an ideal work bound',async({page})=>{

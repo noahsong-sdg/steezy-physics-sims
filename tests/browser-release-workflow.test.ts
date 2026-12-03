@@ -131,20 +131,18 @@ test('candidate checkout retains the full scientific source required by the curr
  assert.match(jobs.browser,/scientific\/rust-particles/);
 });
 
-test('source tools cache only the pinned runtime and exact locked dependencies',()=>{
+test('source dependency cache matches the pinned runtime and exact lock without archiving the base image',()=>{
  const image=readFileSync('ci/Dockerfile','utf8');
- assert.match(image,/bookworm@sha256:[a-f0-9]{64}/);
- assert.match(image,/COPY package.json package-lock.json/);
- assert.match(image,/RUN npm ci --ignore-scripts --no-audit --no-fund/);
- assert.doesNotMatch(image,/apt-get|npm install/);
+ assert.match(image,/^FROM node:26\.13\.1-bookworm@sha256:[a-f0-9]{64}\n$/);
  assert.match(jobs.verify,/python3 -m unittest/);
  for(const job of [jobs.verify,jobs.unit]){
-  assert.match(job,/source-tools-\$\{\{ hashFiles\('ci\/Dockerfile', 'package.json', 'package-lock.json'\) \}\}/);
+  assert.match(job,/source-dependencies-\$\{\{ hashFiles\('ci\/Dockerfile', 'package.json', 'package-lock.json'\) \}\}/);
   assert.doesNotMatch(job.split('Prepare isolated tools')[0],/restore-keys:/);
-  assert.match(job,/docker image load -i \.tools\/ci\/source-image.tar/);
-  assert.match(job,/docker build -t mass-spinner-check -f ci\/Dockerfile/);
-  assert.match(job,/ln -s \/opt\/source-deps\/node_modules node_modules/);
-  assert.doesNotMatch(job,/mass-spinner-check npm ci/);
+  assert.match(job,/tar -xf \.tools\/ci\/source-dependencies.tar/);
+  assert.match(job,/tar -cf \.tools\/ci\/source-dependencies.tar node_modules/);
+  assert.match(job,/docker pull "\$image"/);
+  assert.match(job,/mass-spinner-check npm ci --ignore-scripts --no-audit --no-fund/);
+  assert.doesNotMatch(job,/docker (?:build|image load|image save)/);
  }
 });
 
