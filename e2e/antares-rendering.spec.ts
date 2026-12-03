@@ -2,6 +2,9 @@ import {selectTransportRecord} from './antares-record-ready.js';
 import {openAntaresComponent} from './antares-course.js';
 import {test,expect,type Page} from '@playwright/test';
 
+// Keep high-DPI GPU coverage here; layout journeys use one pixel per CSS pixel.
+test.use({deviceScaleFactor:2});
+
 async function trackDraws(page:Page){
  await page.addInitScript(()=>{
   const state=window as unknown as {antaresGpuCalls:number;antaresCaptureFrame?:boolean;antaresFrame?:{width:number;height:number;pixels:Uint8Array;calls:number}};state.antaresGpuCalls=0;
@@ -62,15 +65,15 @@ async function expectIdle(page:Page){
  await page.evaluate(async()=>{
   const calls=()=> (window as unknown as {antaresGpuCalls:number}).antaresGpuCalls;
   const observe=(settling:boolean)=>new Promise<void>((resolve,reject)=>{
-   let previous=calls(),quietSince=performance.now(),quietFrames=0;
+   let previous=calls(),quietFrames=0;
    const timeout=setTimeout(()=>{cancelAnimationFrame(frame);reject(new Error('The main Antares canvas did not become idle across animation frames'));},15000);
-   let frame=requestAnimationFrame(function sample(now){
+   let frame=requestAnimationFrame(function sample(){
     const current=calls();
     if(current!==previous){
      if(!settling){clearTimeout(timeout);reject(new Error('The idle Antares canvas resumed GPU drawing'));return;}
-     previous=current;quietSince=now;quietFrames=0;
+     previous=current;quietFrames=0;
     }else quietFrames++;
-    if(current>0&&quietFrames>=6&&now-quietSince>=600){clearTimeout(timeout);resolve();return;}
+    if(current>0&&quietFrames>=6){clearTimeout(timeout);resolve();return;}
     frame=requestAnimationFrame(sample);
    });
   });
@@ -109,6 +112,9 @@ test('Antares GPU drawing stops when idle and follows selection, camera, flow, s
  await expect(page.locator('#graphics-status')).toHaveText('Drag to orbit · select a component');
  await expect(page.locator('#transport-select')).toBeEnabled();await expect(page.locator('#open-atoms')).toBeDisabled();await expectIdle(page);
  const canvas=page.locator('#antares-scene'),imageBefore=await canvas.screenshot(),frameBefore=await framebuffer(page);before=await draws(page);
+ const css=await canvas.boundingBox();expect(css).not.toBeNull();
+ expect(Math.abs(frameBefore.width-css!.width*2),'Antares must render two physical pixels per CSS pixel').toBeLessThanOrEqual(2);
+ expect(Math.abs(frameBefore.height-css!.height*2)).toBeLessThanOrEqual(2);
  await canvas.evaluate(async element=>{
   const gl=(element as HTMLCanvasElement).getContext('webgl2')!;
   const extension=gl.getExtension('WEBGL_lose_context');

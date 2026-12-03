@@ -1,4 +1,5 @@
 import {test,expect,type Page} from '@playwright/test';
+import assert from 'node:assert/strict';
 import {readFile,readdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {DEFAULT_DOUBLEWELL,type DoublewellConfig,type simulateDoublewell} from '../src/apps/marathon/reference/doublewell-dynamics.js';
@@ -25,14 +26,14 @@ async function run(page:Page,config:DoublewellConfig,backend?:Backend){
 }
 function compare(a:unknown,b:unknown,path='result'){
  if(typeof a==='number'&&typeof b==='number'){
-  if(!Number.isFinite(a)||!Number.isFinite(b)){expect(Object.is(a,b),path).toBe(true);return;}
-  expect(Math.abs(a-b),path).toBeLessThanOrEqual(1e-12+1e-10*Math.max(Math.abs(a),Math.abs(b)));return;
+  if(!Number.isFinite(a)||!Number.isFinite(b)){assert.ok(Object.is(a,b),path);return;}
+  assert.ok(Math.abs(a-b)<=1e-12+1e-10*Math.max(Math.abs(a),Math.abs(b)),`${path}: ${a} differs from ${b}`);return;
  }
- if(Array.isArray(a)&&Array.isArray(b)){expect(a.length,path).toBe(b.length);a.forEach((v,i)=>compare(v,b[i],`${path}.${i}`));return;}
+ if(Array.isArray(a)&&Array.isArray(b)){assert.equal(a.length,b.length,path);a.forEach((v,i)=>compare(v,b[i],`${path}.${i}`));return;}
  if(a&&b&&typeof a==='object'&&typeof b==='object'){
-  expect(Object.keys(a),path).toEqual(Object.keys(b));for(const key of Object.keys(a))compare((a as Record<string,unknown>)[key],(b as Record<string,unknown>)[key],`${path}.${key}`);return;
+  assert.deepEqual(Object.keys(a),Object.keys(b),path);for(const key of Object.keys(a))compare((a as Record<string,unknown>)[key],(b as Record<string,unknown>)[key],`${path}.${key}`);return;
  }
- expect(a,path).toEqual(b);
+ assert.deepEqual(a,b,path);
 }
 function matching(native:Reply,reference:Reply){
  expect(native.error).toBeUndefined();expect(reference.error).toBeUndefined();

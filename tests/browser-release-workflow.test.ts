@@ -41,7 +41,11 @@ test('isolated browser projects retain all tests and independent evidence within
  const config=readFileSync('playwright.config.ts','utf8');
  assert.match(config,/workers:1,fullyParallel:true,retries:0/,'partition individual tests without concurrent GPU workloads or retries');
  assert.ok(browser);
- assert.match(browser,/^    needs: verify$/m);
+ assert.doesNotMatch(browser,/^    needs:/m,'bootstrap must overlap the candidate build');
+ assert.match(browser,/run: node scripts\/wait-for-candidate\.mjs/);
+ assert.ok(browser.indexOf('Prepare the locked headless browser')<browser.indexOf('Wait for this run'));
+ assert.ok(browser.indexOf('Wait for this run')<browser.indexOf('artifact-ids:'));
+ assert.match(browser,/GH_TOKEN: \$\{\{ github.token \}\}/);
  assert.match(browser,/^    timeout-minutes: 25$/m);
  assert.match(browser,/^      fail-fast: false$/m,'one failed layout must not cancel the other layout');
  const configured=[...config.matchAll(/\{name:'([^']+)',(?:testIgnore:\[[^\]]+\],)?use:/g)].map(match=>match[1]);
@@ -71,7 +75,7 @@ test('deployment artifact is admitted only after both browser projects and sourc
  assert.ok(qualify);
  assert.match(qualify,/^    needs: \[verify, unit, browser\]$/m);
  assert.doesNotMatch(qualify,/^    if:|continue-on-error:|if: always\(\)/m,'artifact admission must retain the default all-needs-success gate');
- const candidate=qualify.indexOf('name: candidate-site'),download=qualify.indexOf('actions/download-artifact@');
+ const candidate=qualify.indexOf('artifact-ids: ${{ needs.verify.outputs.candidate_artifact_id }}'),download=qualify.indexOf('actions/download-artifact@');
  const upload=qualify.indexOf('actions/upload-artifact@'),verified=qualify.indexOf('name: verified-site');
  assert.ok(download>=0&&download<candidate&&candidate<upload&&upload<verified);
  assert.equal([...qualify.matchAll(/path: release\//g)].length,2,'publish the original immutable candidate without a rebuild');
@@ -86,11 +90,13 @@ test('deployment artifact is admitted only after both browser projects and sourc
 test('unit partitions overlap the build but remain required for artifact admission',()=>{
  const unit=jobs.unit;
  assert.ok(unit);assert.doesNotMatch(unit,/^    needs:/m);
- assert.match(unit,/shard: \[1, 2\]/);
+ assert.match(unit,/shard: \[1, 2, 3, 4\]/);
  assert.match(unit,/UNIT_SHARD: \$\{\{ matrix.shard \}\}/);
- assert.match(unit,/node --import tsx --test --test-concurrency=2 --test-shard="\$UNIT_SHARD\/2" tests\/\*\.test\.ts/);
- assert.match(unit,/--network none --memory 2g --cpus 2/);
+ assert.match(unit,/node --import tsx --test --test-concurrency=4 --test-shard="\$UNIT_SHARD\/4" tests\/\*\.test\.ts/);
+ assert.match(unit,/--network none --memory 2g --cpus 4/);
  assert.match(unit,/fail-fast: false/);
+ assert.match(unit,/--env NODE_COMPILE_CACHE=\/tmp\/node-compile-cache/);
+ assert.doesNotMatch(unit,/--test-isolation=none|--experimental-test-isolation=none/);
  assert.doesNotMatch(unit,/continue-on-error:|--test-name-pattern|--test-skip-pattern|sparse-checkout:/);
  assert.doesNotMatch(jobs.verify,/tests\/\*\.test\.ts/,'the candidate build must not wait for the full unit suite');
  assert.match(jobs.verify,/node --import tsx --test tests\/fuel-equilibrium\.test\.ts[\s\S]*npm run build[\s\S]*cp output\/equilibrium-qualification\.json/,'regenerate the numerical receipt before sealing the candidate');
@@ -121,10 +127,11 @@ test('candidate checkout retains the full scientific source required by the curr
  assert.match(jobs.browser,/scientific\/rust-particles/);
 });
 
-test('source runners check the existing Python runtime without an unnecessary package refresh',()=>{
+test('source runners reuse the pinned base without an extra verification layer',()=>{
  const image=readFileSync('ci/Dockerfile','utf8');
  assert.match(image,/bookworm@sha256:[a-f0-9]{64}/);
- assert.match(image,/RUN python3 --version/);
+ assert.doesNotMatch(image,/^RUN /m,'the required Python tests already verify the runtime');
+ assert.match(jobs.verify,/python3 -m unittest/);
  assert.doesNotMatch(image,/apt-get|npm install/);
 });
 
@@ -157,4 +164,28 @@ test('optional camera diagnostics retain the pinned tools without qualifying rel
  assert.match(camera,/npm run test:browser -- e2e\/reactor-camera\.spec\.ts/);
  assert.match(camera,/ln -s \/opt\/browser-deps\/node_modules node_modules/);
  assert.doesNotMatch(camera,/npm ci|npm install|name: verified-site/);
+});
+
+test('compiler graph reuse is lockfile scoped and both parallel source checks remain required',()=>{
+ const candidate=jobs.verify;
+ assert.match(candidate,/path: \.tools\/typecheck/);
+ assert.match(candidate,/hashFiles\('package-lock\.json', 'tsconfig\*\.json'\)/);
+ assert.match(candidate,/npm run typecheck & typecheck_pid=\$![\s\S]*npm run lint[\s\S]*wait "\$typecheck_pid"[\s\S]*npm run build/);
+ const scripts=JSON.parse(readFileSync('package.json','utf8')).scripts;
+ for(const name of ['app','tooling','boundaries'])assert.ok(Object.values(scripts).some(command=>String(command).includes(`--incremental --tsBuildInfoFile .tools/typecheck/${name}.tsbuildinfo`)));
+ assert.doesNotMatch(candidate,/--cache|continue-on-error:/,'typed lint must still examine unchanged callers after type dependencies change');
+});
+
+
+test('phone layout tests avoid overdraw while both renderers retain high-DPI coverage',()=>{
+ const config=readFileSync('playwright.config.ts','utf8');
+ assert.match(config,/devices\['iPhone 13'\],deviceScaleFactor:1/);
+ for(const path of ['e2e/antares-rendering.spec.ts','e2e/reactor-camera.spec.ts'])assert.match(readFileSync(path,'utf8'),/test.use\(\{deviceScaleFactor:2\}\)/);
+});
+
+
+test('bootstrap and qualification consume the admitted immutable artifact IDs',()=>{
+ assert.match(jobs.verify,/candidate_artifact_id: \$\{\{ steps.candidate.outputs.artifact-id \}\}/);
+ assert.match(jobs.browser,/artifact-ids: \$\{\{ steps.candidate.outputs.artifact_id \}\}/);
+ assert.match(jobs.qualify,/artifact-ids: \$\{\{ needs.verify.outputs.candidate_artifact_id \}\}/);
 });

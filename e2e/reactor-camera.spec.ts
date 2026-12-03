@@ -1,5 +1,8 @@
 import {test,expect} from '@playwright/test';
 
+// Keep high-DPI GPU coverage here; layout journeys use one pixel per CSS pixel.
+test.use({deviceScaleFactor:2});
+
 // The numerical model is allowed to change. With its overlays hidden, the same
 // SI hardware viewed from the same user pose must produce the same GPU frame.
 test('reactor recalculation preserves a user-framed hardware view',async({page},info)=>{
@@ -24,6 +27,12 @@ test('reactor recalculation preserves a user-framed hardware view',async({page},
  // Hide HTML overlays during capture. Keep the layout and camera unchanged.
  const capture={style:'#fusion-apparatus *,.world-context,.world-dock{visibility:hidden!important}#fusion-apparatus canvas{visibility:visible!important;outline:none!important}'};
  const before=await canvas.screenshot(capture);
+ const resolution=await canvas.evaluate(element=>{
+  const size=element.getBoundingClientRect(),gl=(element as HTMLCanvasElement).getContext('webgl2')!;
+  return {width:gl.drawingBufferWidth,height:gl.drawingBufferHeight,cssWidth:size.width,cssHeight:size.height};
+ });
+ expect(Math.abs(resolution.width-resolution.cssWidth*2),'Marathon must render two physical pixels per CSS pixel').toBeLessThanOrEqual(2);
+ expect(Math.abs(resolution.height-resolution.cssHeight*2)).toBeLessThanOrEqual(2);
  await page.getByRole('tab',{name:'Controls',exact:true}).click();
  const current=page.locator('#fusion-beamCurrentA'),oldCurrent=await current.inputValue();
  await current.press('ArrowRight');await expect(current).not.toHaveValue(oldCurrent);

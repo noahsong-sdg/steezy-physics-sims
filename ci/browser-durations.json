@@ -4,7 +4,7 @@
     46997909199,
     46998889914
   ],
-  "aggregation": "Maximum successful case duration across two complete green browser runs (123 passed, one existing phone resize skip each); rounded list-reporter seconds. Timing history affects balancing only, never membership.",
+  "aggregation": "Maximum successful case duration across two complete green browser runs (123 passed, one existing phone resize skip each); rounded list-reporter seconds. Timing history affects balancing only, never membership. Three optimized desktop cases updated from paired isolated-guest measurements: unchanged full-result parity assertions and frame-driven camera checks.",
   "seconds": {
     "[desktop] \u203a antares-comparison.spec.ts \u203a selected transport calculation exposes both paths and updates with the record": 5.6,
     "[desktop] \u203a antares-onboarding.spec.ts \u203a material qualification and altered engineering cases require the stated evidence and mandatory constraints": 6.0,
@@ -17,7 +17,7 @@
     "[desktop] \u203a antares-workspace.spec.ts \u203a materials retain recorded conductivity plots after subject templates are removed": 4.4,
     "[desktop] \u203a antares-workspace.spec.ts \u203a old Antares lesson links open the corresponding subpage": 4.8,
     "[desktop] \u203a antares-workspace.spec.ts \u203a reactor component selection explains the heat path without scalar experiment controls": 4.6,
-    "[desktop] \u203a antares-workspace.spec.ts \u203a the assembly fits the frame after a resize and the view controls change it": 84.0,
+    "[desktop] \u203a antares-workspace.spec.ts \u203a the assembly fits the frame after a resize and the view controls change it": 13,
     "[desktop] \u203a antares.spec.ts \u203a atomic playback advances and pauses while render callbacks are stopped": 4.7,
     "[desktop] \u203a antares.spec.ts \u203a completed carbon vacancy transport and atoms retain their own identity": 4.9,
     "[desktop] \u203a antares.spec.ts \u203a component inspection preserves the learner camera and reset remains explicit": 7.7,
@@ -63,8 +63,8 @@
     "[desktop] \u203a release-lifecycle.spec.ts \u203a open A/B/C tabs can first load their modules after C deployment and rollback to A": 0.864,
     "[desktop] \u203a rendered-run.spec.ts \u203a calculated run plays in the apparatus and exports the same states for Blender": 6.6,
     "[desktop] \u203a rust-particles.spec.ts \u203a WASM fetch starts while the resident loader module is still pending": 0.34500000000000003,
-    "[desktop] \u203a rust-particles.spec.ts \u203a emitted worker runs axisymmetric and Nanbu modes in Rust and reports invalid requests": 22.4,
-    "[desktop] \u203a rust-particles.spec.ts \u203a emitted worker uses Rust for supported cells and retains reference results and identity": 52.9,
+    "[desktop] \u203a rust-particles.spec.ts \u203a emitted worker runs axisymmetric and Nanbu modes in Rust and reports invalid requests": 0.65,
+    "[desktop] \u203a rust-particles.spec.ts \u203a emitted worker uses Rust for supported cells and retains reference results and identity": 0.94,
     "[desktop] \u203a rust-particles.spec.ts \u203a loader-module failure returns an error and permits a new request": 0.355,
     "[desktop] \u203a rust-particles.spec.ts \u203a missing or corrupt WASM fails without returning a TypeScript result": 3.3,
     "[desktop] \u203a rust-particles.spec.ts \u203a parallel fetch is limited to valid supported Rust requests": 0.268,
