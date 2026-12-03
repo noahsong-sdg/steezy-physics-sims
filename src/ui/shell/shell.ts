@@ -62,6 +62,8 @@ export function mountAtomShell(host: HTMLElement, options: AtomShellOptions) {
         rest.className = 'ap-shell-long';
         rest.textContent = label.slice(0, -short.length);
         a.append(rest, short);
+        // Narrow headers hide part of the label; the link keeps its full name.
+        a.setAttribute('aria-label', label);
       } else a.textContent = label;
       a.dataset.study = id;
       a.addEventListener('click', (e) => {

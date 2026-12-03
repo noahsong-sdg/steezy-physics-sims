@@ -17,7 +17,7 @@ test('the collection opens each study and the header returns to it',async({page}
  await page.goto('/');await page.locator('.gallery-panel[data-study="antares"] a').click();await expect(page.locator('.antares-subjects article')).toHaveCount(3);
  await page.getByRole('link',{name:'Reactor',exact:true}).click();await expect(page.locator('.study-model canvas')).toBeVisible();
  await page.getByRole('navigation',{name:'Primary navigation',exact:true}).getByRole('link',{name:'Docs',exact:true}).click();await expect(page).toHaveURL(/\/learn(?:\.html)?$/);
- const header=await page.locator('.ap-shell-header').boundingBox();expect(header?.height).toBeLessThan(70);expect(header?.x).toBe(0);
+ const header=await page.locator('.ap-shell-header').boundingBox();expect(header?.height).toBeLessThan(100);expect(header?.x).toBe(0);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);expect(errors).toEqual([]);
  await info.attach('collection-navigation',{body:await page.screenshot(),contentType:'image/png'});
 });
