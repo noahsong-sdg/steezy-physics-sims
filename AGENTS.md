@@ -41,3 +41,16 @@ These rules govern every AI and human contribution to **Atom Planetarium**. Foll
 - **Rust/WASM where profiled hotspots warrant it:** keep the zero-dependency `scientific/rust-particles` crate clean, parity-tested to `<1e-11`, and source-hash-verified by the build plugin.
 
 See [PROJECT-STYLE-GUIDELINES.md](PROJECT-STYLE-GUIDELINES.md) for the full product, scientific, and workflow principles.
+
+---
+
+## 4. Multi-Model Subagent Orchestration
+
+Agents working on **Atom Planetarium** should delegate heavy work to CLI subagents, matching each model family to its strength:
+
+- **Codex CLI (`codex exec`) — Always use light thinking mode (`-c model_reasoning_effort="low"`):**
+  - **`sol` line (`-m gpt-6.1-sol`) — Implementation subagents:** Use for TypeScript/Rust/WASM implementation, refactoring, build/CI plumbing, test suites, and mechanical codebase migrations.
+  - **`astra` line (`-m gpt-6-astra`) — Major design & directional consultations:** Use when evaluating major architectural choices, product direction, pedagogical structure, or cross-repo audits before committing to an implementation path.
+- **Claude Code CLI (`claude -p --model sonnet`) — Editorial, visual & interactive presentation craft:**
+  - Best used for **human editorial voice** (rewriting stiff/robotic prose into clear scientific writing), **interactive visual presentations & scrollytelling exhibits** (slide-deck narratives, interactive SVG diagrams), **frontend aesthetic/typography polish**, and **UX taste critiques**.
+- **Workspace discipline:** Subagents run against the active release checkout (never modify unrelated worktrees), and parent agents always run full host verification (`typecheck`, `lint`, `build`, `npm test`, Playwright) before committing or merging.
