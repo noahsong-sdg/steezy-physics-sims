@@ -1,73 +1,117 @@
-/* Atom Planetarium — Unified Navigation Bar & Scope Drawer */
+/* atom planetarium — shared header: wordmark, the current study, and the Collection / Docs tabs.
+ * Selectors are doubled (.ap-shell-header .x) so page stylesheets that style bare header, nav or a
+ * (the docs reader's guide.css does) cannot reach inside the header. */
 .ap-shell-header {
   position: sticky;
   top: 0;
   z-index: 60;
+  box-sizing: border-box;
   height: var(--ap-shell-height, 54px);
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: space-between;
   gap: 20px;
-  padding: 0 clamp(18px, 3vw, 40px);
+  margin: 0;
+  padding: 0 clamp(16px, 3vw, 40px);
   background: rgba(10, 11, 13, 0.94);
+  backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--ap-line, #23262c);
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--ap-accent, #d99352) 22%, transparent);
   font-family: var(--ap-sans, 'Commissioner', sans-serif);
   color: var(--ap-ink, #ecece7);
 }
 
-.ap-shell-brand {
-  font-family: var(--ap-serif, 'Literata', Georgia, serif);
-  font-size: 17px;
+.ap-shell-header .ap-shell-lead {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.ap-shell-header a {
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.ap-shell-header .ap-shell-brand {
+  font-family: var(--ap-display, 'Literata', Georgia, serif);
+  font-size: 18px;
   font-weight: 500;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.01em;
   color: var(--ap-ink, #ecece7);
   text-decoration: none;
   white-space: nowrap;
 }
 
-.ap-shell-nav {
-  display: flex;
+.ap-shell-header .ap-shell-study {
+  display: inline-flex;
   align-items: center;
-  gap: clamp(14px, 2vw, 28px);
-  overflow-x: auto;
-  scrollbar-width: none;
+  gap: 8px;
+  padding-left: 14px;
+  border-left: 1px solid var(--ap-line-strong, #343842);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ap-accent, #d99352);
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.ap-shell-nav::-webkit-scrollbar {
+.ap-shell-header .ap-shell-study[hidden] {
   display: none;
 }
 
-.ap-shell-nav a {
-  position: relative;
+.ap-shell-header .ap-shell-study::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 10px currentColor;
+}
+
+.ap-shell-header .ap-shell-nav {
+  display: flex;
+  align-items: stretch;
+  gap: clamp(18px, 2.4vw, 32px);
+  margin: 0;
+  padding: 0;
+}
+
+.ap-shell-header .ap-shell-nav a {
   display: inline-flex;
   align-items: center;
-  height: var(--ap-shell-height, 54px);
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 450;
   color: var(--ap-muted, #9da2ab);
   text-decoration: none;
   white-space: nowrap;
-  border-bottom: 1.5px solid transparent;
+  border-bottom: 2px solid transparent;
   transition: color 0.15s ease, border-color 0.15s ease;
 }
 
-.ap-shell-nav a:hover {
+.ap-shell-header .ap-shell-nav a:hover {
   color: var(--ap-ink, #ecece7);
 }
 
-.ap-shell-nav a[aria-current="page"] {
+.ap-shell-header .ap-shell-nav a[aria-current] {
   color: var(--ap-ink, #ecece7);
-  border-bottom-color: var(--ap-accent, #d99352);
+  border-bottom-color: var(--ap-ink, #ecece7);
 }
 
-.ap-shell-actions {
+.ap-shell-header .ap-shell-actions {
   display: flex;
   align-items: center;
   gap: 14px;
   white-space: nowrap;
 }
 
-.ap-shell-link {
+.ap-shell-header .ap-shell-link {
   font-size: 13px;
   color: var(--ap-muted, #9da2ab);
   text-decoration: none;
@@ -75,151 +119,73 @@
   border: 0;
   padding: 6px 0;
   cursor: pointer;
-  transition: color 0.15s ease;
 }
 
-.ap-shell-link:hover {
+.ap-shell-header .ap-shell-link:hover {
   color: var(--ap-ink, #ecece7);
 }
 
-.ap-shell-scope-trigger {
-  font-family: var(--ap-sans, 'Commissioner', sans-serif);
-  font-size: 13px;
-  color: var(--ap-ink, #ecece7);
-  background: transparent;
-  border: 1px solid var(--ap-line-strong, #343842);
-  border-radius: var(--ap-radius, 2px);
-  padding: 6px 12px;
-  cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease;
+.ap-shell-header a:focus-visible {
+  outline: 2px solid var(--ap-accent, #d99352);
+  outline-offset: 4px;
 }
 
-.ap-shell-scope-trigger:hover {
-  border-color: var(--ap-accent, #d99352);
-  color: var(--ap-accent, #d99352);
-}
-
-/* Unified Scope & Trust Slide-Out Drawer ("One Room for Scope") */
-.ap-scope-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  margin: 0 0 0 auto;
-  width: min(516px, 100vw);
-  height: 100dvh;
-  max-height: 100dvh;
-  max-width: 100vw;
-  padding: 0;
-  border: 0;
-  background: var(--ap-surface);
-}
-
-.ap-scope-backdrop::backdrop { background: rgba(4, 5, 7, 0.68); }
-
-.ap-scope-drawer {
-  box-sizing: border-box;
-  width: 100%;
-  height: 100%;
-  overflow-y: auto;
-  background: var(--ap-surface, #121316);
-  color: var(--ap-ink, #ecece7);
-  border-left: 1px solid var(--ap-line, #23262c);
-  padding: 28px 28px 48px;
-  font-family: var(--ap-sans, 'Commissioner', sans-serif);
-}
-
-.ap-scope-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--ap-line, #23262c);
-  margin-bottom: 18px;
-}
-
-.ap-scope-head h2 {
-  font-family: var(--ap-serif, 'Literata', Georgia, serif);
-  font-size: 22px;
-  font-weight: 500;
-  margin: 0;
-  color: var(--ap-ink, #ecece7);
-}
-
-.ap-scope-close {
-  background: none;
-  border: 1px solid var(--ap-line-strong, #343842);
-  border-radius: var(--ap-radius, 2px);
-  color: var(--ap-muted, #9da2ab);
-  font-size: 12.5px;
-  padding: 5px 10px;
-  cursor: pointer;
-}
-
-.ap-scope-close:hover {
-  color: var(--ap-ink, #ecece7);
-  border-color: var(--ap-accent, #d99352);
-}
-
-.ap-scope-intro {
-  font-family: var(--ap-serif, 'Literata', Georgia, serif);
-  font-style: italic;
-  font-size: 14px;
-  line-height: 1.6;
-  color: var(--ap-muted, #9da2ab);
-  margin: 0 0 20px;
-}
-
-.ap-scope-tier {
-  padding: 15px 0;
-  border-top: 1px solid var(--ap-line, #23262c);
-}
-
-.ap-scope-tier h3 {
-  font-family: var(--ap-sans, 'Commissioner', sans-serif);
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--ap-accent, #d99352);
-  margin: 0 0 7px;
-  letter-spacing: 0.01em;
-}
-
-.ap-scope-tier p {
-  font-size: 14px;
-  line-height: 1.6;
-  color: var(--ap-ink, #ecece7);
-  margin: 0;
-  opacity: 0.9;
-}
-
-.ap-scope-footer {
-  margin-top: 22px;
-  padding-top: 16px;
-  border-top: 1px solid var(--ap-line, #23262c);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  font-size: 13px;
-}
-
-.ap-scope-footer a {
-  color: var(--ap-accent, #d99352);
-  text-decoration: none;
-}
-
-.ap-scope-footer a:hover {
-  text-decoration: underline;
-}
-
-@media (max-width: 780px) {
+@media (max-width: 560px) {
   .ap-shell-header {
-    padding: 0 14px;
     gap: 12px;
   }
-  .ap-shell-nav {
+  .ap-shell-header .ap-shell-brand {
+    font-size: 16px;
+  }
+  .ap-shell-header .ap-shell-study {
+    padding-left: 10px;
+    font-size: 11.5px;
+  }
+  .ap-shell-header .ap-shell-nav {
     gap: 14px;
   }
-  .ap-shell-brand {
-    font-size: 15.5px;
+  .ap-shell-header .ap-shell-nav a {
+    font-size: 13px;
   }
+}
+
+/* The docs reader sets body { max-width: 780px; padding: 24px }. Let its header span the window. */
+html:has(body.walkthrough) {
+  overflow-x: clip;
+}
+body.walkthrough:not(.embedded) .ap-shell-header {
+  margin: -24px calc(50% - 50vw) 0;
+}
+@media (max-width: 480px) {
+  body.walkthrough:not(.embedded) .ap-shell-header {
+    margin-top: -16px;
+  }
+}
+
+/* Two machines on one page (Marathon): a small switch in place of the study name. */
+.ap-shell-header .ap-shell-siblings {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-left: 14px;
+  border-left: 1px solid var(--ap-line-strong, #343842);
+}
+.ap-shell-header .ap-shell-siblings a {
+  padding: 5px 10px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ap-muted, #9da2ab);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.ap-shell-header .ap-shell-siblings a:hover { color: var(--ap-ink, #ecece7); }
+.ap-shell-header .ap-shell-siblings a[data-study="centrifuge"][aria-current] { color: var(--ap-centrifuge); border-color: color-mix(in srgb, var(--ap-centrifuge) 45%, transparent); }
+.ap-shell-header .ap-shell-siblings a[data-study="source"][aria-current] { color: var(--ap-source); border-color: color-mix(in srgb, var(--ap-source) 45%, transparent); }
+@media (max-width: 560px) {
+  .ap-shell-header .ap-shell-siblings { padding-left: 8px; gap: 0; }
+  .ap-shell-header .ap-shell-siblings a { padding: 4px 7px; font-size: 10.5px; }
 }

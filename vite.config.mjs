@@ -10,7 +10,7 @@ const require=createRequire(import.meta.url);
 const three=resolve(dirname(require.resolve('three')),'..');
 export default defineConfig(({command})=>({
   define:{__BEAM_SOURCE_REVISION__:JSON.stringify(execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim())},
-  plugins:[{
+  plugins:[{...rustParticlePlugin(process.cwd()),apply:'serve'},{
     name:'qualified-assembly',
     async generateBundle(){
       this.emitFile({type:'asset',fileName:'asset-qualification.json',source:JSON.stringify(await checkAssembly(process.cwd()))});

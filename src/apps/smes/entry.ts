@@ -1,11 +1,11 @@
 import '../../ui/shell/tokens.css';
 import '../../ui/shell/shell.css';
 import './smes.css';
-import { mountAtomShell, DEFAULT_SCOPES } from '../../ui/shell/shell.js';
+import { mountAtomShell } from '../../ui/shell/shell.js';
 import { loadSmesProgress, saveSmesProgress } from './smes-progress.js';
 import type { ExplorerScenario } from './smes-model.js';
 
-mountAtomShell(document.getElementById('atom-shell')!, {active: 'smes', scope: DEFAULT_SCOPES.smes});
+mountAtomShell(document.getElementById('atom-shell')!, {active: 'smes'});
 const host = document.getElementById('smes-view')!;
 let progress = loadSmesProgress(), scenario = progress.scenario;
 let cleanup: (() => void) | undefined, active = '', generation = 0;
@@ -41,9 +41,6 @@ async function route() {
     const {default: reference} = await import('./smes-reference.html?raw');
     if (current !== generation) return;
     host.innerHTML = `<article class="smes-live smes-reference">${reference}</article>`;
-    host.querySelectorAll('a[href="#scope"]').forEach(a => a.addEventListener('click', e => {
-      e.preventDefault(); document.querySelector<HTMLButtonElement>('.ap-shell-scope-trigger')!.click();
-    }));
     if (hash !== 'reference') document.getElementById(hash)?.scrollIntoView();
   }
 }
