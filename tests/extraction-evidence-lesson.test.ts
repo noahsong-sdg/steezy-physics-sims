@@ -22,7 +22,7 @@ test('extraction lesson separates prediction, derived rates, retained evidence a
  assert.ok(source.indexOf('Predict before opening the results')<source.indexOf('Show the retained wall-capture results'));
  const interpretation=[...doc.querySelectorAll('details')].find(d=>d.querySelector('summary')?.textContent==='Check the wall-capture interpretation')!;
  assert.equal(interpretation.open,false);
- const evidence=JSON.parse(readFileSync('output/graduate-outlet-wall-20261130/evidence.json','utf8'));
+ const evidence=JSON.parse(readFileSync('tests/fixtures/extraction-wall-evidence.json','utf8'));
  const cases=evidence.finest.filter((r:{tau_s:number;width:number;wall_tau:number})=>r.tau_s===.5&&r.width===.125&&[0,1].includes(r.wall_tau));
  assert.equal(cases.length,2);
  for(const row of cases){

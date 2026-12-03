@@ -21,11 +21,15 @@ test('reactor component selection explains the heat path without scalar experime
  await expect(canvas).toBeVisible();expect(errors).toEqual([]);
 });
 
-test('accelerator offers a static charged and neutral schematic',async({page})=>{
+test('accelerator connects the charged and neutral schematic to calculated optics',async({page})=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  await page.goto('/antares-accelerator.html');
  await expect(page.getByRole('img',{name:'Schematic: charged particles bend; neutral particles continue straight',exact:true})).toBeVisible();
- await expect(page.getByRole('slider')).toHaveCount(0);await expect(page.getByRole('checkbox')).toHaveCount(0);
+ const envelope=page.locator('#beam-envelope');
+ const before=await envelope.innerHTML(),summary=await page.locator('#beam-summary').textContent();
+ await page.getByRole('spinbutton',{name:'Quadrupole gradient magnitude / T m⁻¹',exact:true}).fill('12');
+ await expect(envelope).not.toHaveJSProperty('innerHTML',before);
+ await expect(page.locator('#beam-summary')).not.toHaveText(summary!);
  expect(errors).toEqual([]);
 });
 

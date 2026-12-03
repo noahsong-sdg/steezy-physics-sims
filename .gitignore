@@ -45,3 +45,5 @@ test-results/
 /scientific/rust-particles/target/
 
 .site/
+
+output/

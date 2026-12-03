@@ -1,3 +1,4 @@
+import {execFileSync} from 'node:child_process';
 import {defineConfig} from 'vite';
 import {checkAssembly} from './scripts/check-assembly.mjs';
 import {readdirSync} from 'node:fs';
@@ -8,6 +9,7 @@ import {rustParticlePlugin,particleSourceFiles,particleBinaryFile} from './scrip
 const require=createRequire(import.meta.url);
 const three=resolve(dirname(require.resolve('three')),'..');
 export default defineConfig(({command})=>({
+  define:{__BEAM_SOURCE_REVISION__:JSON.stringify(execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim())},
   plugins:[{
     name:'qualified-assembly',
     async generateBundle(){

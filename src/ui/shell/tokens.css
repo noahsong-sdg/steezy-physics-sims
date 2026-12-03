@@ -19,4 +19,10 @@
   --ap-sans: 'Commissioner', system-ui, -apple-system, sans-serif;
   --ap-shell-height: 54px;
   --ap-radius: 2px;
+  --bg: var(--ap-bg);
+  --surface: var(--ap-surface);
+  --ink: var(--ap-ink);
+  --copper: var(--ap-accent);
+  --font-serif: var(--ap-serif);
+  --font-sans: var(--ap-sans);
 }

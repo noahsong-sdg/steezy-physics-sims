@@ -29,6 +29,6 @@ else{
  cards.innerHTML=[
   ['reactor','Reactor','Inspect the core, heat pipes, heat exchanger, and power equipment. Follow heat from fuel through structure and heat pipes to conversion and rejection.'],
   ['materials','Materials','Inspect TRISO layers and recorded SiC atoms. Calculate conductivity from reservoir energy and temperature gradients. Test the limits of each record.'],
-  ['accelerator','Accelerator','Compare charged and neutral particles in a static magnetic-field schematic.'],
- ].map(([id,title,text])=>`<article><a class="canvas-wrap preview-link" href="/antares-${id}.html" aria-label="Open the ${id} lesson"><img src="/renders/antares.png" alt="Illustrative Antares reactor assembly" width="1600" height="900" loading="lazy"></a><h2><a href="/antares-${id}.html">${title}</a></h2><p>${text}</p></article>`).join('');main.append(cards);
+  ['accelerator','Accelerator','Transport a proton distribution through quadrupoles and drifts. Compare calculated trajectories, beam envelopes, emittance, and aperture losses.'],
+ ].map(([id,title,text])=>`<article><a class="canvas-wrap preview-link" href="/antares-${id}.html" aria-label="Open the ${id} lesson"><img src="/renders/${id==='reactor'?'antares.png':`antares-${id}.svg`}" alt="${title==='Materials'?'TRISO fuel particle cutaway and SiC lattice':title==='Accelerator'?'Quadrupole doublet and paraxial beam envelope':'Illustrative Antares reactor assembly'}" width="1600" height="900" loading="lazy"></a><h2><a href="/antares-${id}.html">${title}</a></h2><p>${text}</p></article>`).join('');main.append(cards);
 }
