@@ -107,7 +107,7 @@ test('the Learn tab and inspector resize keep the coupled scene in one workspace
  await expect(page.getByRole('button',{name:'Play',exact:true})).toBeVisible({timeout:30_000});
  await expect(page.getByRole('combobox',{name:'Gas view',exact:true})).toHaveCount(0);
  await page.getByRole('tab',{name:'Learn',exact:true}).click();
- await expect(page.frameLocator('iframe[title="Docs and tutorials"]').getByRole('heading',{name:'Docs & tutorials',exact:true})).toBeVisible();
+ await expect(page.frameLocator('iframe[title="Docs and tutorials"]').getByRole('heading',{name:'Tutorial 2 · Rotation and separation',exact:true})).toBeVisible();
  const separator=page.getByRole('separator',{name:'Inspector width',exact:true});
  if(info.project.name==='desktop'){
   await expect(separator).toBeVisible();await separator.focus();

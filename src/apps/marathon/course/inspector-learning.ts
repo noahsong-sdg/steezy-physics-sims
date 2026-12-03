@@ -12,14 +12,14 @@ export function setupInspectorLearning(host:HTMLElement,{showTab,showMachine}:Le
  let frame:HTMLIFrameElement|undefined,request=0;
  const toolbar=doc.createElement('nav');toolbar.className='inspector-learning-toolbar';toolbar.setAttribute('aria-label','Reading navigation');
  const contents=doc.createElement('button');contents.type='button';contents.textContent='Contents';
- const separate=doc.createElement('a');separate.textContent='Open separately ↗';separate.target='_blank';separate.rel='noopener';separate.href='/learn.html';
+ const separate=doc.createElement('a');separate.textContent='Open separately ↗';separate.target='_blank';separate.rel='noopener';separate.href='/guide.html';
  separate.addEventListener('click',()=>{if(frame)separate.href=frame.contentWindow!.location.href;});
  toolbar.append(contents,separate);host.append(toolbar);
  function open(path:string){request++;const url=new URL(path,win.location.origin);if(url.origin!==win.location.origin||!readingPages.has(url.pathname))throw new Error('Choose a page from Docs and tutorials.');ensure();showTab('learn');frame!.src=url.pathname+url.search+url.hash;}
  contents.addEventListener('click',()=>open('/learn.html'));
  function ensure(){
   if(frame)return;
-  frame=doc.createElement('iframe');frame.title='Docs and tutorials';frame.src='/learn.html';
+  frame=doc.createElement('iframe');frame.title='Docs and tutorials';frame.src='/guide.html';
   frame.addEventListener('load',()=>{const url=frame!.contentWindow!.location;separate.href=url.pathname+url.search+url.hash;});host.append(frame);
  }
  function control(id:string){

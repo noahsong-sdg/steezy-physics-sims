@@ -31,7 +31,7 @@ test('Learn reuses the existing reader and keeps actions, references and reading
  await page.locator('#fuel-motion-time').press('End');const time=await page.locator('#fuel-motion-time').inputValue(),current=await page.locator('#fuel-currentA').inputValue(),pages=context.pages().length;
  await page.getByRole('tab',{name:'Learn',exact:true}).click();
  const reader=page.frameLocator('iframe[title="Docs and tutorials"]');
- await reader.getByRole('link',{name:'Rotation and separation',exact:true}).click();
+ await expect(page.locator('iframe')).toHaveAttribute('src','/guide.html');
  await expect(reader.getByRole('heading',{name:'Tutorial 2 · Rotation and separation',exact:true})).toBeVisible();
  await reader.getByRole('link',{name:'Show angular momentum',exact:true}).click();
  await expect(page.getByRole('tab',{name:'Plots',exact:true})).toHaveAttribute('aria-selected','true');
