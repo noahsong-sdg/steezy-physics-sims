@@ -15,6 +15,7 @@
   --ap-accent-soft: rgba(217, 147, 82, 0.14);
   --ap-signal: #74c2d4;
   --ap-danger: #d96b62;
+  /* --ap-serif and --font-serif are older names kept for existing rules; both mean the text face. */
   --ap-serif: 'Space Grotesk', system-ui, sans-serif;
   --ap-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
   --ap-shell-height: 54px;
