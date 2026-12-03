@@ -14,7 +14,7 @@ test('machine navigation preserves the accepted centrifuge state and inspector k
  await page.getByRole('link',{name:'Beam Target',exact:true}).click();
  await expect(page).toHaveURL(/marathon\.html\?machine=source$/);
  await expect(page.locator('#fusion-apparatus canvas')).toBeVisible();
- await page.getByRole('link',{name:'Centrifuge',exact:true}).click();
+ await page.getByRole('link',{name:'Plasma Centrifuge',exact:true}).click();
  await expect(page.locator('#fuel-render canvas')).toBeVisible();
  await expect(page.locator('#fuel-currentA')).toHaveValue(current);
  await expect(page.locator('#fuel-durationS')).toHaveValue(duration);

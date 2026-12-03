@@ -12,38 +12,38 @@
         {
           "id": "rf-source",
           "label": "RF ion source",
-          "xPct": 23.07,
-          "yPct": 55.51
+          "xPct": 19.29,
+          "yPct": 58.56
         },
         {
           "id": "accelerator",
           "label": "Acceleration gap",
-          "xPct": 40.26,
-          "yPct": 48.95
+          "xPct": 35.58,
+          "yPct": 53.88
         },
         {
           "id": "beam",
           "label": "Beam path - vacuum space",
-          "xPct": 56.88,
-          "yPct": 42.86
+          "xPct": 56.27,
+          "yPct": 42.76
         },
         {
           "id": "target",
           "label": "LiT target",
-          "xPct": 70.32,
-          "yPct": 38.64
+          "xPct": 77.7,
+          "yPct": 32.73
         },
         {
           "id": "substrate",
           "label": "Cooled substrate",
-          "xPct": 70.31,
-          "yPct": 28.25
+          "xPct": 75.87,
+          "yPct": 35.76
         },
         {
           "id": "neutrons",
           "label": "Reaction region",
-          "xPct": 70.81,
-          "yPct": 51.27
+          "xPct": 75.95,
+          "yPct": 34.35
         }
       ],
       "model": "/models/beam-target.glb",
@@ -114,16 +114,15 @@
       "dimensionSource": "https://www.marathonfusion.com/beam-driven-fusion/"
     }
   },
-  "sourceSHA256": "db29e522f560f3ffdeb02eb811c162a810a4d574f5e2eb3d25a1cbef189e2969",
   "renderSettings": {
     "width": 1600,
     "height": 900,
     "samples": 192,
     "device": "CPU",
-    "threads": 4,
-    "denoising": false,
-    "viewTransform": "Filmic",
-    "look": "Medium High Contrast",
+    "threads": 2,
+    "denoising": true,
+    "viewTransform": "AgX",
+    "look": "AgX - Medium High Contrast",
     "exposure": -0.3
   },
   "modelFormat": "glTF 2.0 binary, PBR metallic roughness, Y up",
