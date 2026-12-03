@@ -126,7 +126,8 @@ test('material chapter and figure links reveal their evidence and keep selected 
  await expect(page.getByRole('img',{name:'Calculated radial temperature through a heated kernel and four coatings',exact:true})).not.toHaveJSProperty('innerHTML',before);
  if(test.info().project.name==='desktop'){
   await expect(page.getByLabel('Generic TRISO fuel particle. Drag to orbit. Use arrow keys to turn and plus or minus to zoom.',{exact:true})).toBeInViewport();
-  await expect(page.getByRole('img',{name:'Calculated radial temperature through a heated kernel and four coatings',exact:true})).toBeInViewport();
+  await page.getByRole('navigation',{name:'Inspector sections'}).getByRole('link',{name:'Plots',exact:true}).click();
+  await expect(page.getByRole('img',{name:'Calculated radial temperature through a heated kernel and four coatings',exact:true})).toBeVisible();
  }
  await page.screenshot({path:`output/antares/material-chapters-${test.info().project.name}.png`,fullPage:false});
 });
@@ -143,4 +144,26 @@ test('coupled cycle updates all states and clears invalid results',async({page})
  await page.getByRole('spinbutton',{name:'Compressor pressure ratio',exact:true}).fill('');
  await expect(plot).toBeEmpty();
  await expect(page.getByRole('region',{name:'Nitrogen cycle calculation'}).getByRole('alert')).toHaveText('Supply every cycle input.');
+});
+
+test('Antares subjects open a render-led workspace with a resizable study inspector',async({page})=>{
+ for(const subject of ['reactor','materials','accelerator']){
+  await page.goto('/antares.html');
+  await page.getByRole('link',{name:`Open the ${subject} lesson`,exact:true}).click();
+  const inspector=page.getByRole('complementary',{name:'Study inspector'}),apparatus=page.getByLabel('Apparatus view',{exact:true});
+  await expect(inspector).toBeVisible();await expect(apparatus).toBeInViewport();
+  const divider=page.getByRole('separator',{name:'Resize study inspector'});
+  if(test.info().project.name==='desktop'){
+   const sceneBox=(await apparatus.boundingBox())!,panelBox=(await inspector.boundingBox())!;
+   expect(sceneBox.width).toBeGreaterThan(panelBox.width);expect(sceneBox.x+sceneBox.width).toBeLessThanOrEqual(panelBox.x);
+   await divider.focus();await divider.press('ArrowLeft');await expect(divider).toHaveAttribute('aria-valuenow','40');
+   await divider.press('Home');await expect(divider).toHaveAttribute('aria-valuenow','30');
+  }else{await expect(divider).not.toBeVisible();}
+  await page.screenshot({path:`output/antares/inspector-entry-${subject}-${test.info().project.name}.png`});
+  const navigation=page.getByRole('navigation',{name:'Inspector sections'});
+  await navigation.getByRole('link',{name:'Plots',exact:true}).click();await expect(page.getByText('Plots and equations',{exact:true})).toBeInViewport();
+  await navigation.getByRole('link',{name:'Reading',exact:true}).click();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  await page.screenshot({path:`output/antares/inspector-${subject}-${test.info().project.name}.png`});
+ }
 });

@@ -1,3 +1,4 @@
+import {mountAntaresInspector} from './antares-inspector.js';
 import {mountMaterialChapters} from './antares-material-chapters.js';
 import {mountReactorCycle,mountTrisoThermal} from './reactor-cycle-ui.js';
 import {ANTARES_COMPONENTS} from './antares-lessons.js';
@@ -79,5 +80,6 @@ export function mountAntaresWorkspace(page:AntaresPage){
  const revealFragment=()=>{const target=document.getElementById(location.hash.slice(1));if(!target)return;for(let parent:HTMLElement|null=target;parent;parent=parent.parentElement)if(parent.tagName==='DETAILS')(parent as HTMLDetailsElement).open=true;target.scrollIntoView({block:'start'});};
  document.defaultView!.addEventListener('hashchange',revealFragment);
  document.defaultView!.requestAnimationFrame(()=>{if(location.hash)revealFragment();else document.defaultView!.scrollTo(0,0);});
+ if(page!=='accelerator')mountAntaresInspector(workspace);
  return {model,plots,reading};
 }

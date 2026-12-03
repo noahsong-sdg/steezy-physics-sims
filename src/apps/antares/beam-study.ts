@@ -1,3 +1,4 @@
+import {mountAntaresInspector} from './antares-inspector.js';
 import {BEAM_MODEL,DEFAULT_BEAM,LATTICE,PROTON_MEV,trackBeam,pairedTransmission,type BeamInput,type BeamResult} from './beam-transport.js';
 import {beamReading} from './beam-reading.js';
 import {mountBeamScene} from './beam-scene.js';
@@ -8,7 +9,7 @@ export function mountBeamStudy(){
  const foundations=previous.querySelector('#accelerator-foundations'),sources=previous.querySelector('#sources');
  const root=document.createElement('section');root.id='graduate-beam-study';root.className='study-workspace beam-study';
  root.innerHTML=`<div class="study-visuals"><section class="study-model"><figure id="beam-geometry"><canvas id="beam-canvas" tabindex="0" aria-label="Calculated focusing-channel paths. Drag to orbit; arrow keys rotate; plus and minus zoom."></canvas><figcaption>Figure 1. Calculated paths in a generic focusing channel. Transverse dimensions ×80; longitudinal dimensions in metres. Copper: first 24 sampled trajectories. Pink: up to 128 bounded aperture losses; export retains every loss. Cutaway housings show the aperture.</figcaption></figure><label for="beam-segment">Inspect a lattice segment</label><select id="beam-segment">${LATTICE.map(e=>`<option>${e.name}</option>`).join('')}</select><p id="beam-part" role="status" aria-label="Selected lattice segment">Select a housing to identify its lattice segment.</p><p id="beam-graphics" role="status"></p></section><section class="study-plots" aria-label="Calculated beam figures"><h3>Beam envelope along the channel</h3><svg id="beam-envelope" viewBox="0 0 520 260" role="img"></svg><p>Figure 2. Copper: x; steel: y. Lines show centroid ±3σ of the particles still present at each position. Dashed lines: ±aperture radius.</p><h3>Exit phase space</h3><svg id="beam-phase" viewBox="0 0 520 260" role="img"></svg><p>Figure 3. Copper dots: surviving exit particles in x–x′. Steel dots: injection sample. Axes: mm and mrad.</p><p id="beam-summary" role="status"></p></section></div><article class="study-reading chapter-reading">${beamReading()}</article>`;
- previous.replaceWith(root);
+ previous.replaceWith(root);mountAntaresInspector(root);
  if(foundations){const prerequisite=document.createElement('details');prerequisite.innerHTML='<summary>Prerequisite: electric and magnetic forces</summary>';prerequisite.append(foundations);root.querySelector('.study-reading')!.prepend(prerequisite);}
  if(sources)root.querySelector('.study-reading')!.append(sources);
  const get=<T extends HTMLElement>(id:string)=>root.querySelector<T>(`#${id}`)!;
