@@ -124,6 +124,9 @@ test('ordinary lesson navigation cancels a pending plot without cancelling refer
  await page.goto('/marathon.html');await expect(page.locator('#fuel-export')).toBeEnabled({timeout:30_000});
  await expect(page.locator('#fuel-motion-play')).toHaveCSS('font-family','"Space Grotesk", system-ui, -apple-system, sans-serif');
  const plot=await page.locator('#fuel-plot').inputValue();
+ await page.getByRole('tab',{name:'View',exact:true}).click();
+ await expect(page.getByRole('heading',{name:'Density slice',exact:true})).toHaveCSS('font-family',/Michroma/);
+ await expect(page.getByRole('heading',{name:'What drives the rotation',exact:true})).toHaveCSS('font-family',/Michroma/);
  await page.getByRole('tab',{name:'Learn',exact:true}).click();
  const reader=page.frameLocator('iframe[title="Docs and tutorials"]');
  await reader.getByRole('heading',{name:'Tutorial 2 · Rotation and separation',exact:true}).waitFor();

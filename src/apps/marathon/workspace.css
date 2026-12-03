@@ -117,7 +117,7 @@ body.immersive{overflow:hidden;background:#101614}
 #fuel-inspect{border-top:1px solid var(--ap-line);padding-top:24px;margin-top:24px}
 @container(max-width:900px){#marathon-stage .fuel-motion{grid-template-columns:auto auto minmax(120px,1fr);grid-template-areas:"play power time" "metrics metrics metrics"}#marathon-stage .fuel-motion>.marathon-telemetry{justify-content:flex-start}}
 @container(max-width:520px){#marathon-stage .fuel-motion{grid-template-columns:1fr 1fr;grid-template-areas:"play power" "metrics metrics" "time time"}#marathon-stage .fuel-motion>.marathon-telemetry{gap:12px}#marathon-stage .fuel-timeline output{font-size:12px}}
-#fuel-view h3{font:500 12px/1.5 var(--ap-sans);text-transform:uppercase;letter-spacing:.08em;margin:22px 0 6px;color:var(--ap-ink)}
+#fuel-view h3{font:500 12px/1.5 var(--ap-display);text-transform:uppercase;letter-spacing:.08em;margin:22px 0 6px;color:var(--ap-ink)}
 #fuel-view .fuel-drive-legend{display:grid;grid-template-columns:1fr auto;gap:6px 16px;margin:12px 0 20px;font-size:12px;color:var(--ap-muted)}
 #fuel-view .fuel-drive-legend dd{margin:0;color:var(--ap-ink);font-variant-numeric:tabular-nums}
 #marathon-inspector .apparatus-scale-note,#marathon-inspector .assembly-view{position:static;max-width:none;margin-top:16px;background:var(--ap-surface-2);color:var(--ap-muted)}
