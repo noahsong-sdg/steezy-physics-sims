@@ -213,3 +213,7 @@ test('dependency audit overlaps browsers but remains required before source admi
  assert.ok(upload>=0&&upload<audit&&audit<check);
  assert.doesNotMatch(source,/continue-on-error:/);
 });
+
+test('optional playback measurements retain their original CPU and memory contract',()=>{
+ assert.match(jobs.profile,/--network none --memory 1g --cpus 1/);
+});

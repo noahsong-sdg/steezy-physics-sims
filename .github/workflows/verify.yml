@@ -242,7 +242,7 @@ jobs:
       - name: Prepare isolated pinned browser tooling
         run: |
           docker build -t camera-browser -f ci/Dockerfile.browser .
-          docker run --rm --memory 1g --cpus 4 --cap-drop ALL --security-opt no-new-privileges --user "$(id -u):$(id -g)" -v "$PWD:/work" -w /work -e HOME=/tmp camera-browser ln -s /opt/browser-deps/node_modules node_modules
+          docker run --rm --memory 1g --cpus 1 --cap-drop ALL --security-opt no-new-privileges --user "$(id -u):$(id -g)" -v "$PWD:/work" -w /work -e HOME=/tmp camera-browser ln -s /opt/browser-deps/node_modules node_modules
       - name: Exercise camera only against the admitted artifact offline
         env:
           SOURCE_SHA: ${{ steps.candidate.outputs.sha }}
@@ -286,10 +286,10 @@ jobs:
       - name: Install pinned tools without study credentials
         run: |
           docker build -t playback-study -f ci/Dockerfile .
-          docker run --rm --memory 1g --cpus 4 --cap-drop ALL --security-opt no-new-privileges --user "$(id -u):$(id -g)" -v "$PWD:/work" -w /work -e HOME=/tmp playback-study npm ci --ignore-scripts --no-audit --no-fund
+          docker run --rm --memory 1g --cpus 1 --cap-drop ALL --security-opt no-new-privileges --user "$(id -u):$(id -g)" -v "$PWD:/work" -w /work -e HOME=/tmp playback-study npm ci --ignore-scripts --no-audit --no-fund
       - name: Profile both history sizes offline within one GiB and one CPU
         run: |
-          docker run --rm --network none --memory 1g --cpus 4 --cap-drop ALL --security-opt no-new-privileges --user "$(id -u):$(id -g)" -v "$PWD:/work" -w /work -e HOME=/tmp playback-study sh -eu -c '
+          docker run --rm --network none --memory 1g --cpus 1 --cap-drop ALL --security-opt no-new-privileges --user "$(id -u):$(id -g)" -v "$PWD:/work" -w /work -e HOME=/tmp playback-study sh -eu -c '
             status=0
             for history in 129 10000; do
               node --import tsx scripts/study-playback-performance.ts --baseline-dir playback-baseline --history "$history" > "playback-study-results/history-$history.json" 2> "playback-study-results/history-$history.log" || status=$?
