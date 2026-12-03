@@ -1,4 +1,4 @@
-import {selectTransportRecord} from './antares-record-ready.js';
+import {selectTransportRecord,waitForTransportRecord} from './antares-record-ready.js';
 import {openAntaresComponent} from './antares-course.js';
 import {test,expect,type Page} from '@playwright/test';
 
@@ -110,7 +110,7 @@ test('Antares GPU drawing stops when idle and follows selection, camera, flow, s
  await page.addInitScript(()=>{(window as unknown as {antaresCaptureFrame:boolean}).antaresCaptureFrame=true;});
  await page.reload();
  await expect(page.locator('#graphics-status')).toHaveText('Drag to orbit · select a component');
- await expect(page.locator('#transport-select')).toBeEnabled();await expect(page.locator('#open-atoms')).toBeDisabled();await expectIdle(page);
+ await waitForTransportRecord(page,'l12final','antares-sic-transport-l12-1920ps.json');await expect(page.locator('#open-atoms')).toBeDisabled();await expectIdle(page);
  const canvas=page.locator('#antares-scene'),imageBefore=await canvas.screenshot(),frameBefore=await framebuffer(page);before=await draws(page);
  const css=await canvas.boundingBox();expect(css).not.toBeNull();
  expect(Math.abs(frameBefore.width-css!.width*deviceScaleFactor!),'Antares must render at the selected device pixel ratio').toBeLessThanOrEqual(2);
