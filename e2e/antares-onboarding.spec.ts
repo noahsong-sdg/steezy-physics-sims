@@ -1,18 +1,19 @@
+import {waitForTransportRecord} from './antares-record-ready.js';
 import {test,expect} from '@playwright/test';
 
 test('material snapshots retain record identity and engineering candidates update the real controls',async({page})=>{
  await page.goto('/antares-materials.html');
- await expect(page.locator('#transport-select')).toBeEnabled();
+ await waitForTransportRecord(page,'l12final','antares-sic-transport-l12-1920ps.json');
  await page.locator('[data-material-question="defects"]').click();
  await page.locator('[data-material-record="l12vacancy1920"]').click();
- await expect(page.locator('#transport-select')).toBeEnabled();
+ await waitForTransportRecord(page,'l12vacancy1920','antares-sic-transport-l12-carbon-vacancy-1920ps.json');
  await expect(page.locator('#material-process-reading')).toContainText('selected 1920 ps carbon-vacancy record');
  await page.locator('#material-process-inspect').click();
  await expect(page.locator('[data-atomic-record="vacancy"]')).toHaveAttribute('aria-pressed','true');
  await expect(page.locator('#atomic-context')).toContainText('431 carbon atoms');
  await page.locator('#transport-lesson').scrollIntoViewIfNeeded();
  await page.locator('[data-material-record="l12final"]').click();
- await expect(page.locator('#transport-select')).toBeEnabled();
+ await waitForTransportRecord(page,'l12final','antares-sic-transport-l12-1920ps.json');
  await expect(page.locator('#material-process-reading')).toContainText('No atom trajectory is shipped for this record');
  await expect(page.locator('#material-process-inspect')).toHaveText('No trajectory for this record');
  await expect(page.locator('#material-process-inspect')).toBeDisabled();
@@ -39,7 +40,7 @@ test('material snapshots retain record identity and engineering candidates updat
 
 test('material qualification and altered engineering cases require the stated evidence and mandatory constraints',async({page})=>{
  await page.goto('/antares-materials.html');
- await expect(page.locator('#transport-select')).toBeEnabled();
+ await waitForTransportRecord(page,'l12final','antares-sic-transport-l12-1920ps.json');
  await page.locator('#material-workshop > summary').click();
  await page.locator('#material-qualified-record').selectOption('coupon');
  await page.locator('#material-qualified-reason').selectOption('conditions');

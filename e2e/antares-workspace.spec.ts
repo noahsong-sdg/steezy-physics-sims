@@ -66,10 +66,21 @@ test('graduate materials study connects theory, block analysis, and report requi
 test('the assembly fits the frame after a resize and the view controls change it',async({page},info)=>{
  test.skip(info.project.name!=='desktop');test.setTimeout(180_000);
  await page.goto('/antares-reactor.html');await expect(page.locator('#graphics-status')).toContainText('Drag to orbit');
- const read=()=>page.locator('#label-leaders circle').evaluateAll(items=>items.flatMap(item=>[Number(item.getAttribute('cx')),Number(item.getAttribute('cy'))]));
- // Slow software frames and damping delay the projection. Read it only after it stays constant for three seconds.
- const anchors=async()=>{let current:number[]=[],steady=0;await expect.poll(async()=>{const next=await read();steady=next.length>0&&next.length===current.length&&next.every((value,index)=>Math.abs(value-current[index])<.5)?steady+1:0;current=next;return steady;},{intervals:[500],timeout:60_000}).toBeGreaterThanOrEqual(6);return current;};
+ // Wait for projected camera frames, not a fixed wall-clock delay. The tight drift
+ // tolerance keeps residual OrbitControls damping below the comparisons below.
+ const anchors=()=>page.locator('#label-leaders').evaluate(async leaders=>{
+  let current:number[]=[],steady=0;const deadline=performance.now()+60_000;
+  while(steady<6){
+   if(performance.now()>deadline)throw new Error('Camera projection did not settle.');
+   await new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()));
+   const next=[...leaders.querySelectorAll('circle')].flatMap(item=>[Number(item.getAttribute('cx')),Number(item.getAttribute('cy'))]);
+   steady=next.length>0&&next.length===current.length&&next.every((value,index)=>Math.abs(value-current[index])<.01)?steady+1:0;
+   current=next;
+  }
+  return current;
+ });
  const difference=(a:number[],b:number[])=>a.length===b.length?Math.max(...a.map((value,index)=>Math.abs(value-b[index]))):Infinity;
+ const read=()=>page.locator('#label-leaders circle').evaluateAll(items=>items.flatMap(item=>[Number(item.getAttribute('cx')),Number(item.getAttribute('cy'))]));
  for(const width of [1440,900,390]){
   await page.setViewportSize({width,height:900});
   const fitted=await anchors();await page.locator('#home').click();expect(difference(await anchors(),fitted),'A resize must fit the same camera as Reset view').toBeLessThan(1);
@@ -77,7 +88,8 @@ test('the assembly fits the frame after a resize and the view controls change it
  await page.setViewportSize({width:1440,height:900});const start=await anchors();
  const frame=(await page.locator('#antares-scene').boundingBox())!;
  await page.mouse.move(frame.x+20,frame.y+frame.height-20);await page.mouse.down();await page.mouse.move(frame.x+90,frame.y+frame.height-40,{steps:5});await page.mouse.up();
- expect(difference(await anchors(),start)).toBeGreaterThan(2);
+ // Observe the drag response while inertia is active; Reset view must cancel it.
+ await expect.poll(async()=>{const current=await read();return current.length===start.length?difference(current,start):0;}).toBeGreaterThan(2);
  await page.locator('#home').click();expect(difference(await anchors(),start)).toBeLessThan(1);
  await page.locator('#exploded').check();expect(difference(await anchors(),start)).toBeGreaterThan(2);
  await page.locator('#exploded').uncheck();expect(difference(await anchors(),start)).toBeLessThan(1);

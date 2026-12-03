@@ -29,6 +29,11 @@ test('coupled material path rejects legacy stopping and invalid physical boundar
   assert.throws(()=>simulateCoupledTarget(beam,c),RangeError);
 });
 
+test('coupled target rejects out-of-domain engineering resolution',()=>{
+ for(const resolution of [{samples:1001},{backingCells:65},{depthCells:2.5}])
+  assert.throws(()=>simulateCoupledTarget(beam,config(resolution)),RangeError);
+});
+
 test('closed zero-beam target preserves populations and temperatures',()=>{
  const r=simulateCoupledTarget({...beam,beamCurrentA:0,targetColumnM2:3e21},config());
  for(const s of r.history){

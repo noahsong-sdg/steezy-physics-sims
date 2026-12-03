@@ -226,8 +226,30 @@ export function setupFuelCentrifuge({document:doc=document,request=requestSimula
  const eventHistory=el('details');eventHistory.append(el('summary','Drive history'));nodes.plots.append(eventHistory);
  let motion:Geometry['motion']|null=null,tools:Geometry['tools']|null=null,baselineViewer:ApparatusViewer<FuelModel>|null=null,baselineMotion:Geometry['motion']|null=null,baselineTools:Geometry['tools']|null=null,pinned:PinnedFuelSnapshot|null=null,plotCursor:ReturnType<typeof renderPlots>|null=null,lastProfileTime=-Infinity,plotsDirty=false,dragCut:number|null=null,elapsed=0,playing=!doc.defaultView!.matchMedia?.('(prefers-reduced-motion: reduce)').matches;const timeScales:Record<string,number>={};
  let burst:Geometry['burst']|null=null,baselineBurst:Geometry['burst']|null=null,failureAge=0,activeFailure:FuelFailure|null=null;
+ let failureError:string|undefined;
  let failureLimits={...DEFAULT_FUEL_FAILURE},failureCache=new WeakMap<FuelResult,FuelFailure|null>();
- const failureUI=createFuelFailureUI(doc,nodes.controls,nodes.render,()=>changed(),()=>{elapsed=0;playing=false;playback();draw();},onControls);
+ const failureUI=createFuelFailureUI(doc,nodes.controls,nodes.render,failureLimitsChanged,()=>{elapsed=0;playing=false;playback();draw();},onControls);
+ function readFailureLimits(){
+  try{failureLimits=failureUI.read();failureCache=new WeakMap();failureError=undefined;return true;}
+  catch(error){failureError=message(error);return false;}
+ }
+ function failureLimitsChanged(){
+  if(disposed)return;
+  cancelExport();
+  // Limits assess the accepted trajectory; they do not change its equations or drive history.
+  if(!readFailureLimits()){
+   playing=false;playback();
+   failureUI.show(null,failureError);status.textContent=failureError!;
+   exportButton.disabled=true;exportButton.dataset.calculationState='failed';return;
+  }
+  clearFailure();
+  if(latest&&!dirty&&!updating)delete exportButton.dataset.calculationError;
+  else if(!latest&&!dirty&&!updating&&exportButton.dataset.calculationError)status.textContent=exportButton.dataset.calculationError;
+  exportButton.disabled=dirty||updating||!latest;
+  if(dirty||updating)exportButton.dataset.calculationState='pending';else if(latest)exportButton.dataset.calculationState='accepted';
+  if(!exportButton.disabled){draw();playback();}
+  else if(active&&dirty&&!updating){clearTimeout(timer);timer=setTimeout(run,120);}
+ }
  function failureFor(result:FuelResult){
   if(!failureCache.has(result))failureCache.set(result,firstFuelFailure(result,failureLimits));
   return failureCache.get(result)!;
@@ -311,6 +333,7 @@ export function setupFuelCentrifuge({document:doc=document,request=requestSimula
  }
  const reducedMotion=doc.defaultView!.matchMedia?.('(prefers-reduced-motion: reduce)');
  function animateGas(dt=0){
+  if(failureError){playing=false;play.textContent='Play';play.setAttribute('aria-pressed','false');failureUI.show(null,failureError);power.disabled=true;viewer?.setAnimation(null);return;}
   if(!motion||!latest||dirty||updating)return;
   const mode=motionMode.value as FuelMotionMode,transient=mode==='spin'||mode==='transport';
   if(modeReading.dataset.mode!==mode){modeReading.dataset.mode=mode;modeReading.textContent=modeDescriptions[mode];}
@@ -366,7 +389,7 @@ export function setupFuelCentrifuge({document:doc=document,request=requestSimula
   if(!playing&&(!activeFailure||failureAge>=1.6))viewer?.setAnimation(null);
  }
  function playback(){
-  animateGas();viewer?.refresh();viewer?.setAnimation(active&&!dirty&&!updating&&(playing||activeFailure&&failureAge<1.6)&&motion?animateGas:null);
+  animateGas();viewer?.refresh();viewer?.setAnimation(active&&!dirty&&!updating&&!failureError&&(playing||activeFailure&&failureAge<1.6)&&motion?animateGas:null);
  }
  play.addEventListener('click',()=>{
   if(!playing&&latest){
@@ -527,8 +550,7 @@ export function setupFuelCentrifuge({document:doc=document,request=requestSimula
   if(thermalEnable.checked&&thermalModel.value==='spatial'){
    activeThermalInputs.push(thickness);if(gasModel.value==='spatial')activeThermalInputs.push(gasConductivity);
   }
-  try{failureLimits=failureUI.read();failureCache=new WeakMap();}
-  catch(error){updating=false;failureUI.show(null,message(error));status.textContent=message(error);exportButton.disabled=true;exportButton.dataset.calculationState='failed';return;}
+  if(!readFailureLimits()){updating=false;failureUI.show(null,failureError);status.textContent=failureError!;exportButton.disabled=true;exportButton.dataset.calculationState='failed';return;}
   const invalidThermal=activeThermalInputs.some(invalid);
   if(invalidThermal){
    if(!dirty){changed();clearTimeout(timer);}
@@ -543,7 +565,7 @@ export function setupFuelCentrifuge({document:doc=document,request=requestSimula
   try{
    const operation={schemaVersion:1 as const,events:structuredClone(currentEvents),thermal:thermalRead()};
    const reply=await request({kind:'fuel-centrifuge',schemaVersion:1,id,config:operatingConfig??read(),includeTransport:true,operation,...(resume?{resume}:{} )},controller.signal);
-   if(disposed||id!==revision)return;updating=false;latest={result:reply.result,producingCode:producingCode(reply.producingCode)};refreshComparison();exportButton.dataset.calculationState='accepted';exportButton.disabled=false;
+   if(disposed||id!==revision)return;updating=false;latest={result:reply.result,producingCode:producingCode(reply.producingCode)};refreshComparison();exportButton.dataset.calculationState=failureError?'failed':'accepted';exportButton.disabled=!!failureError;
    refreshAcceptedDescription(latest.result);draw();
   }catch(error){if(disposed||id!==revision||(error instanceof Error?error.name:undefined)==='AbortError')return;updating=false;latest=null;frame.hidden=true;motion=null;exportButton.disabled=true;renderPlots(plotHost,[]);metrics.replaceChildren();compositionReadout.hidden=true;probeControls.hidden=true;densityReading.hidden=true;status.textContent=message(error);exportButton.dataset.calculationError=status.textContent;exportButton.dataset.calculationState='failed';}
   refreshResultIdentity();refreshControlEffect();
@@ -639,11 +661,11 @@ export function setupFuelCentrifuge({document:doc=document,request=requestSimula
    if(exportController===preparation&&exportURL){URL.revokeObjectURL(exportURL);exportURL=null;}
    if(!disposed&&!preparation.signal.aborted&&latest===accepted&&id===revision){playing=false;playback();setStatus(`Export failed: ${message(error)}`);}
   }finally{
-   if(exportController===preparation){exportController=null;exportButton.textContent='Export';exportButton.disabled=disposed||dirty||latest!==accepted||id!==revision;}
+   if(exportController===preparation){exportController=null;exportButton.textContent='Export';exportButton.disabled=disposed||dirty||!!failureError||latest!==accepted||id!==revision;}
   }
  })();});
  function captureRun({validate=true}:{validate?:boolean}={}):FuelRunState{
-  if(validate&&(dirty||updating||!latest))throw new Error('Wait for an accepted centrifuge run before sharing.');
+  if(validate&&(dirty||updating||failureError||!latest))throw new Error('Wait for an accepted centrifuge run before sharing.');
   return {initialCurrentA:operatingConfig?.currentA??read().currentA,events:structuredClone(currentEvents),mode:motionMode.value as FuelRunState['mode'],timeS:['spin','transport'].includes(motionMode.value)?elapsed:0};
  }
  function restoreRun(saved?:FuelRunState|null){

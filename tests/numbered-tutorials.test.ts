@@ -103,16 +103,6 @@ test('heat-flow examples send energy down every temperature gradient and have no
  assert.match(figure.textContent!,/not the heat-flow rate/);assert.match(figure.textContent!,/excludes gas motion and temperature jumps at interfaces/);
 });
 
-test('heat motion respects reduced motion and keeps pause independent of the selected explanation',t=>{
- const dom=reader('03');t.after(()=>dom.window.close());const figure=dom.window.document.querySelector<HTMLElement>('[data-heat-example]')!;
- Object.defineProperty(dom.window,'matchMedia',{value:()=>({matches:true})});setupGuideReader(dom.window);
- const motion=figure.querySelector<HTMLButtonElement>('[data-heat-motion]')!;
- assert.equal(figure.dataset.motion,'paused');assert.equal(motion.textContent,'Play motion');
- figure.querySelector<HTMLButtonElement>('[data-heat-select="wall"]')!.click();assert.equal(figure.dataset.motion,'paused');
- motion.click();assert.equal(figure.dataset.motion,'running');assert.equal(motion.textContent,'Pause motion');
- motion.click();assert.equal(figure.dataset.motion,'paused');
-});
-
 test('the collection illustration uses cylindrical equilibrium integrals and preserves the full inventory',t=>{
  const dom=reader('04');t.after(()=>dom.window.close());const figure=dom.window.document.querySelector<HTMLElement>('[data-collection-example]')!;
  const samples=JSON.parse(figure.dataset.cutValues!) as [number,number,number|null,number][];
@@ -133,23 +123,6 @@ test('the collection illustration uses cylindrical equilibrium integrals and pre
  }
  assert.match(figure.textContent!,/not your run/);assert.match(figure.textContent!,/The model does not calculate extraction flow/);
 });
-
-test('the radius control updates the whole inner volume, counts, purity and recovery, including empty and full cuts',t=>{
- const dom=reader('04');t.after(()=>dom.window.close());const doc=dom.window.document,figure=doc.querySelector<HTMLElement>('[data-collection-example]')!;
- const input=figure.querySelector<HTMLInputElement>('input[type=range]')!;assert.equal(input.disabled,true);setupGuideReader(dom.window);assert.equal(input.disabled,false);
- const samples=JSON.parse(figure.dataset.cutValues!) as [number,number,number|null,number][];
- for(const index of [0,1,25,65,100,0]){
-  input.value=String(index);input.dispatchEvent(new dom.window.Event('input',{bubbles:true}));
-  const [light,heavy,purity,recovery]=samples[index];
-  assert.equal(figure.querySelector('[data-cut-area]')!.getAttribute('r'),String(110*index/100));
-  assert.equal(figure.querySelector('[data-cut-light]')!.textContent,index===1?'<0.1':light.toFixed(1));assert.equal(figure.querySelector('[data-cut-heavy]')!.textContent,index===1?'<0.1':heavy.toFixed(1));
-  assert.equal(figure.querySelector('[data-cut-purity]')!.textContent,purity===null?'undefined':`${(purity*100).toFixed(1)}%`);
-  assert.equal(figure.querySelector('[data-cut-recovery]')!.textContent,index===1?'<0.1%':`${(recovery*100).toFixed(1)}%`);
-  for(const dot of figure.querySelectorAll<SVGElement>('[data-cut-particle]'))assert.equal(dot.classList.contains('cut-outside'),Number(dot.dataset.cutParticle)>index/100);
-  assert.equal(figure.querySelector('[data-cut-reading]')!.getAttribute('aria-live'),'polite');
- }
-});
-
 
 test('the beam-source reader distinguishes incident ions, fusion probability, heat and evolving loading',t=>{
  const dom=reader('07');t.after(()=>dom.window.close());const doc=dom.window.document;

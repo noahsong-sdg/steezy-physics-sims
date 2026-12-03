@@ -27,7 +27,8 @@ test('engineering export preserves defaults and admits explicit independent reso
  assert.equal(refined.config.depthCells,16);assert.equal(refined.config.backingCells,64);assert.equal(refined.config.samples,320);
  assert.equal(refined.history[0].cellDepositedPowerW.length,80);
  assert.equal(refined.resolutionSHA256,createHash('sha256').update(readFileSync(resolution)).digest('hex'));
- for(const value of [{samples:1001},{backingCells:65},{depthCells:2.5},{filmConductivityWMK:9},null,[]]){
+ // Numeric resolution bounds are exercised directly in coupled-target.test.ts.
+ for(const value of [{filmConductivityWMK:9},null,[]]){
   writeFileSync(resolution,JSON.stringify(value));run('invalid',[scenario,resolution],false);
  }
  // A completed pre-option export retains its actual mesh and samples.

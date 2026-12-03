@@ -13,3 +13,13 @@ test('browser build accepts the retained binary and rejects changed source or co
  await assert.rejects(checkParticleBinary(root),/stale/);await writeFile(source,old);
  await writeFile(join(root,particleBinaryFile),'broken');await assert.rejects(checkParticleBinary(root),WebAssembly.CompileError);
 });
+
+test('kernel CI builds existing manifests and retains native and browser parity checks',async()=>{
+ const workflow=await readFile('.github/workflows/kernels.yml','utf8');
+ const manifests=[...workflow.matchAll(/--manifest-path ([^\s]+)/g)].map(match=>match[1]);
+ assert.ok(manifests.length>0);
+ for(const manifest of manifests)await readFile(manifest);
+ assert.match(workflow,/cargo \+1\.100\.1 test --locked --manifest-path scientific\/rust-particles\/Cargo\.toml/);
+ assert.match(workflow,/tests\/native\/\*\.test\.ts tests\/rust-particle-build\.test\.ts/);
+ assert.doesNotMatch(workflow,/scientific\/(?:rust-engineering|reactor-engineering)/);
+});

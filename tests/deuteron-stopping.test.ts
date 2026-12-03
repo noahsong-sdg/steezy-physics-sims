@@ -1,9 +1,38 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {litStoppingCrossSection,DEUTERON_STOPPING_PROVENANCE} from '../src/apps/marathon/beam/deuteron-stopping.js';
+import {atomicStoppingCrossSection,litStoppingCrossSection,DEUTERON_STOPPING_PROVENANCE} from '../src/apps/marathon/beam/deuteron-stopping.js';
 
 const close=(a:number,b:number)=>assert.ok(Math.abs(a-b)<=3e-14*Math.abs(b),`${a} != ${b}`);
+test('nuclear table lookup preserves the original linear interpolation across its public domain',()=>{
+ const source=readFileSync('src/apps/marathon/beam/deuteron-stopping.ts','utf8');
+ const tableSource=source.match(/const NUCLEAR_TABLE=\[([\s\S]*?)\] as const;/)![1];
+ const table=[...tableSource.matchAll(/\[([^\]]+)\]/g)].map(row=>row[1].split(',').map(Number));
+ assert.equal(table.length,104);
+ // Independent original bottom-up scan; share data, never the lookup algorithm.
+ const original=(energy:number,z:1|3,mass:number)=>{
+  const rm=(2+mass)*Math.cbrt(z),reduced=32.536*mass*energy/(z*rm);
+  let value=table[0][1];
+  if(reduced<table[0][0])for(let i=table.length-2;i>=0;i--){
+   const [highX,highY]=table[i],[lowX,lowY]=table[i+1];
+   if(reduced<=highX){value=(highY-lowY)*(reduced-lowX)/(highX-lowX)+lowY;break;}
+  }
+  return value*8.462*z*2/rm*1e-22;
+ };
+ const {minimumEnergyKeV:min,maximumEnergyKeV:max}=DEUTERON_STOPPING_PROVENANCE;
+ for(const z of [1,3] as const)for(const mass of [1e-300,.001,1,2,3,7,1e300,Number.MAX_VALUE]){
+  const energies=[min,max,...Array.from({length:201},(_,i)=>min*(max/min)**(i/200))];
+  for(let i=0;i<table.length-1;i++)for(const reduced of [table[i][0],(table[i][0]+table[i+1][0])/2]){
+   const energy=reduced*z*((2+mass)*Math.cbrt(z))/(32.536*mass);
+   if(energy>=min&&energy<=max)energies.push(energy*(1-Number.EPSILON),energy,energy*(1+Number.EPSILON));
+  }
+  for(const energy of energies.filter(e=>e>=min&&e<=max))
+   assert.equal(atomicStoppingCrossSection(energy,z,mass).nuclearKeVM2,original(energy,z,mass));
+ }
+ for(const energy of [NaN,Infinity,-1,0,min-Number.EPSILON,max+1])
+  assert.throws(()=>atomicStoppingCrossSection(energy,1,2),RangeError);
+ for(const mass of [NaN,Infinity,-1,0])assert.throws(()=>atomicStoppingCrossSection(100,1,mass),RangeError);
+});
 test('adapted stopping matches compiled original pinned Geant4 function bodies in physical units',()=>{
  const reference=JSON.parse(readFileSync('tests/fixtures/geant4-stopping-v23.json','utf8'));
  for(const row of reference){

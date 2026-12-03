@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "node scripts/render-site.mjs && vite",
     "test": "node --import tsx --test tests/*.test.ts",
-    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.tooling.json && npm run typecheck:boundaries",
+    "typecheck": "tsc --noEmit --incremental --tsBuildInfoFile .tools/typecheck/app.tsbuildinfo && tsc --noEmit -p tsconfig.tooling.json --incremental --tsBuildInfoFile .tools/typecheck/tooling.tsbuildinfo && npm run typecheck:boundaries",
     "build": "node scripts/build.mjs",
     "build:particles": "tsx scripts/build-rust-particles.ts",
     "check:assets": "python3 blender/check_assets.py",
@@ -17,7 +17,7 @@
     "release:verify": "tsx scripts/release-manifest.ts verify",
     "render:assembly": "python3 blender/render.py assembly",
     "qualify:gltf": "tsx scripts/qualify-gltf.ts",
-    "typecheck:boundaries": "tsc --ignoreConfig --noEmit --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --target ES2022 --module NodeNext --allowImportingTsExtensions --types node scripts/types/*.ts"
+    "typecheck:boundaries": "tsc --ignoreConfig --noEmit --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --target ES2022 --module NodeNext --allowImportingTsExtensions --types node scripts/types/*.ts --incremental --tsBuildInfoFile .tools/typecheck/boundaries.tsbuildinfo"
   },
   "devDependencies": {
     "@types/three": "0.187.0",

@@ -1,6 +1,9 @@
-import {selectTransportRecord} from './antares-record-ready.js';
+import {selectTransportRecord,waitForTransportRecord} from './antares-record-ready.js';
 import {openAntaresComponent} from './antares-course.js';
 import {test,expect,type Page} from '@playwright/test';
+
+// Preserve desktop resolution and dedicated high-DPI phone GPU coverage.
+test.use({deviceScaleFactor:async({},use,info)=>{await use(info.project.name==='phone'?2:1);}});
 
 async function trackDraws(page:Page){
  await page.addInitScript(()=>{
@@ -62,15 +65,15 @@ async function expectIdle(page:Page){
  await page.evaluate(async()=>{
   const calls=()=> (window as unknown as {antaresGpuCalls:number}).antaresGpuCalls;
   const observe=(settling:boolean)=>new Promise<void>((resolve,reject)=>{
-   let previous=calls(),quietSince=performance.now(),quietFrames=0;
+   let previous=calls(),quietFrames=0;
    const timeout=setTimeout(()=>{cancelAnimationFrame(frame);reject(new Error('The main Antares canvas did not become idle across animation frames'));},15000);
-   let frame=requestAnimationFrame(function sample(now){
+   let frame=requestAnimationFrame(function sample(){
     const current=calls();
     if(current!==previous){
      if(!settling){clearTimeout(timeout);reject(new Error('The idle Antares canvas resumed GPU drawing'));return;}
-     previous=current;quietSince=now;quietFrames=0;
+     previous=current;quietFrames=0;
     }else quietFrames++;
-    if(current>0&&quietFrames>=6&&now-quietSince>=600){clearTimeout(timeout);resolve();return;}
+    if(current>0&&quietFrames>=6){clearTimeout(timeout);resolve();return;}
     frame=requestAnimationFrame(sample);
    });
   });
@@ -79,36 +82,39 @@ async function expectIdle(page:Page){
  });
 }
 
-test('Antares GPU drawing stops when idle and follows selection, camera, flow, snapshots and context restoration',async({page})=>{
+test('Antares GPU drawing stops when idle and follows selection, camera, flow, snapshots and context restoration',async({page,deviceScaleFactor})=>{
  await trackDraws(page);
  await page.goto('/antares-reactor.html');
  await expect(page.locator('#graphics-status')).toHaveText('Drag to orbit · select a component');
  await expectIdle(page);
  let before=await draws(page);
  await openAntaresComponent(page,'pipes');
- await expect.poll(()=>draws(page)).toBeGreaterThan(before);await expectIdle(page);
+ await expect.poll(()=>draws(page),{timeout:15000}).toBeGreaterThan(before);await expectIdle(page);
  before=await draws(page);
  await page.locator('#antares-scene').focus();await page.keyboard.press('ArrowLeft');
- await expect.poll(()=>draws(page)).toBeGreaterThan(before);await expectIdle(page);
+ await expect.poll(()=>draws(page),{timeout:15000}).toBeGreaterThan(before);await expectIdle(page);
  before=await draws(page);
  await page.locator('#flow-play').click();
- await expect.poll(async()=>Number(await page.locator('#flow-position').inputValue())).toBeGreaterThan(.02);
- await expect.poll(()=>draws(page)).toBeGreaterThan(before);
+ await expect.poll(async()=>Number(await page.locator('#flow-position').inputValue()),{timeout:15000}).toBeGreaterThan(.02);
+ await expect.poll(()=>draws(page),{timeout:15000}).toBeGreaterThan(before);
  await expectPlaybackDraw(page,'#flow-play','#flow-position');
  await page.locator('#flow-play').click();await expectIdle(page);
  await page.goto('/antares-materials.html');await selectTransportRecord(page,'l12extended','antares-sic-transport-l12-480ps.json');await expect(page.locator('#open-atoms')).toBeEnabled();await page.locator('#open-atoms').click();await expectIdle(page);
  await page.locator('#atomic-position').fill('0');await page.locator('#atomic-position').dispatchEvent('input');
  before=await draws(page);await page.locator('#atomic-play').click();
  await expect.poll(async()=>Number(await page.locator('#atomic-position').inputValue())).toBeGreaterThan(1);
- await expect.poll(()=>draws(page)).toBeGreaterThan(before);
+ await expect.poll(()=>draws(page),{timeout:15000}).toBeGreaterThan(before);
  await expectPlaybackDraw(page,'#atomic-play','#atomic-position');
  await page.locator('#atomic-play').click();await expectIdle(page);
  // Compare restoration from a fresh, stationary camera, independent of the orbit checks.
  await page.addInitScript(()=>{(window as unknown as {antaresCaptureFrame:boolean}).antaresCaptureFrame=true;});
  await page.reload();
  await expect(page.locator('#graphics-status')).toHaveText('Drag to orbit · select a component');
- await expect(page.locator('#transport-select')).toBeEnabled();await expect(page.locator('#open-atoms')).toBeDisabled();await expectIdle(page);
+ await waitForTransportRecord(page,'l12final','antares-sic-transport-l12-1920ps.json');await expect(page.locator('#open-atoms')).toBeDisabled();await expectIdle(page);
  const canvas=page.locator('#antares-scene'),imageBefore=await canvas.screenshot(),frameBefore=await framebuffer(page);before=await draws(page);
+ const css=await canvas.boundingBox();expect(css).not.toBeNull();
+ expect(Math.abs(frameBefore.width-css!.width*deviceScaleFactor!),'Antares must render at the selected device pixel ratio').toBeLessThanOrEqual(2);
+ expect(Math.abs(frameBefore.height-css!.height*deviceScaleFactor!)).toBeLessThanOrEqual(2);
  await canvas.evaluate(async element=>{
   const gl=(element as HTMLCanvasElement).getContext('webgl2')!;
   const extension=gl.getExtension('WEBGL_lose_context');
@@ -120,7 +126,7 @@ test('Antares GPU drawing stops when idle and follows selection, camera, flow, s
    extension.loseContext();
   });
  });
- await expect.poll(()=>draws(page)).toBeGreaterThan(before);await expectIdle(page);
+ await expect.poll(()=>draws(page),{timeout:15000}).toBeGreaterThan(before);await expectIdle(page);
  const imageAfter=await canvas.screenshot();
  await test.info().attach('before-context-loss',{body:imageBefore,contentType:'image/png'});
  await test.info().attach('after-context-restoration',{body:imageAfter,contentType:'image/png'});

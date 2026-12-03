@@ -43,12 +43,6 @@ python3 scripts/check-project-evidence.py output/fresh-acceptance-report.json
 
 Use the native scientific Python environment with NumPy and SciPy for target campaigns. Docker is not required. Run scientific cases serially to limit memory.
 
-The plastic structural and thermal models use [Rust numerical kernels](scientific/rust-engineering/README.md). Build this library before engineering tests or target campaigns:
-
-```sh
-~/.cargo/bin/cargo +1.100.1 build --release --locked --manifest-path scientific/rust-engineering/Cargo.toml
-```
-
 The [Rust particle kernel](scientific/rust-particles/README.md) is the default for supported Cartesian-cell browser runs with Takizuka–Abe scattering.
 TypeScript remains the reference and handles unsupported modes. Loading errors do not silently change solvers.
 The [latest comparison](docs/reviews/rust-fixed-scan-20261128/README.md) records correctness, speed, and memory results.

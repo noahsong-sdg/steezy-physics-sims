@@ -16,7 +16,21 @@ test('heat and collection illustrations explain direction and inventory with acc
  await page.emulateMedia({reducedMotion:'reduce'});await page.reload();await expect(heat.locator('[data-heat-motion]')).toBeEnabled();
  await expect(heat).toHaveAttribute('data-motion','paused');await expect(heat.locator('[data-heat-motion]')).toHaveText('Play motion');
  await page.goto('/tutorial-04.html#sample');const cut=page.locator('[data-collection-example]'),radius=cut.getByRole('slider');
- await expect(radius).toBeEnabled();await radius.press('Home');
+ await expect(radius).toBeEnabled();
+ const samples=JSON.parse((await cut.getAttribute('data-cut-values'))!) as [number,number,number|null,number][];
+ for(const index of [0,1,25,65,100,0]){
+  await radius.fill(String(index));
+  const [light,heavy,purity,recovery]=samples[index];
+  await expect(cut.locator('[data-cut-area]')).toHaveAttribute('r',String(110*(index/100)));
+  await expect(cut.locator('[data-cut-boundary]')).toHaveAttribute('r',String(110*(index/100)));
+  await expect(cut.locator('[data-cut-light]')).toHaveText(index===1?'<0.1':light.toFixed(1));
+  await expect(cut.locator('[data-cut-heavy]')).toHaveText(index===1?'<0.1':heavy.toFixed(1));
+  await expect(cut.locator('[data-cut-purity]')).toHaveText(purity===null?'undefined':`${(purity*100).toFixed(1)}%`);
+  await expect(cut.locator('[data-cut-recovery]')).toHaveText(index===1?'<0.1%':`${(recovery*100).toFixed(1)}%`);
+  expect(await cut.locator('[data-cut-particle]').evaluateAll((dots,fraction)=>dots.every(dot=>dot.classList.contains('cut-outside')===(Number((dot as SVGElement).dataset.cutParticle)>fraction)),index/100)).toBe(true);
+  await expect(cut.locator('[data-cut-reading]')).toHaveAttribute('aria-live','polite');
+ }
+ await radius.press('Home');
  await expect(cut.locator('[data-cut-purity]')).toHaveText('undefined');await expect(cut.locator('[data-cut-recovery]')).toHaveText('0.0%');
  await radius.press('ArrowRight');await expect(cut.locator('[data-cut-light]')).toHaveText('<0.1');await expect(cut.locator('[data-cut-heavy]')).toHaveText('<0.1');
  await expect(cut.locator('[data-cut-recovery]')).toHaveText('<0.1%');await expect(cut.locator('[data-cut-purity]')).not.toHaveText('undefined');
@@ -28,9 +42,9 @@ test('heat and collection illustrations explain direction and inventory with acc
  expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);expect(errors).toEqual([]);
 });
 
-test('all seven tutorials render independently with readable diagrams, math and mobile navigation',async({page},info)=>{
- const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
- for(const [number,route]of [[1,'/start.html'],[2,'/guide.html'],[3,'/tutorial-03.html'],[4,'/tutorial-04.html'],[5,'/tutorial-05.html'],[6,'/tutorial-06.html'],[7,'/tutorial-07.html']] as const){
+for(const [number,route]of [[1,'/start.html'],[2,'/guide.html'],[3,'/tutorial-03.html'],[4,'/tutorial-04.html'],[5,'/tutorial-05.html'],[6,'/tutorial-06.html'],[7,'/tutorial-07.html']] as const){
+ test(`tutorial ${number} renders independently with readable diagrams, math and navigation`,async({page},info)=>{
+  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
   await page.goto(route);await expect(page.locator('h1')).toContainText(`Tutorial ${number}`);
   await expect(page.locator('figure svg')).not.toHaveCount(0);
   await expect(page.locator('.katex-error')).toHaveCount(0);
@@ -51,9 +65,10 @@ test('all seven tutorials render independently with readable diagrams, math and 
   expect(checked).toBeGreaterThan(0);
   await expect(page.locator('.katex-error')).toHaveCount(0);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);
- }
- await info.attach('numbered-evidence-tutorial',{body:await page.screenshot(),contentType:'image/png'});expect(errors).toEqual([]);
-});
+  if(number===7)await info.attach('numbered-evidence-tutorial',{body:await page.screenshot(),contentType:'image/png'});
+  expect(errors).toEqual([]);
+ });
+}
 
 test('concise tutorials have linked contents and keyboard access to optional explanations',async({page},info)=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));

@@ -1,5 +1,5 @@
 import {openAntaresComponent} from './antares-course.js';
-import {selectTransportRecord} from './antares-record-ready.js';
+import {selectTransportRecord,waitForTransportRecord} from './antares-record-ready.js';
 import {test,expect} from '@playwright/test';
 test('reactor components connect the selected hardware to physical roles and worked models',async({page})=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));await page.goto('/antares-reactor.html');
@@ -16,7 +16,7 @@ test('reactor components connect the selected hardware to physical roles and wor
 test('explanatory playback selects the corresponding component and pauses',async({page})=>{
  await page.goto('/antares-reactor.html');await openAntaresComponent(page,'drums');
  await page.locator('#flow-position').fill('0.5');await expect(page.locator('#flow-title')).toHaveText('Heat the nitrogen');await expect(page.locator('#reactor-component')).toHaveValue('exchanger');
- await page.locator('#flow-play').click();await expect.poll(async()=>Number(await page.locator('#flow-position').inputValue())).toBeGreaterThan(.5);
+ await page.locator('#flow-play').click();await expect.poll(async()=>Number(await page.locator('#flow-position').inputValue()),{timeout:15000}).toBeGreaterThan(.5);
  await page.locator('#flow-play').click();const paused=await page.locator('#flow-position').inputValue();await openAntaresComponent(page,'pipes');await expect(page.locator('#flow-position')).toHaveValue(paused);
 });
 
@@ -92,7 +92,6 @@ test('material evidence distinguishes source sampling and transport methods',asy
 test('completed carbon vacancy transport and atoms retain their own identity',async({page})=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  await page.goto('/antares-materials.html');
- await expect(page.locator('#transport-select')).toBeEnabled();
  await selectTransportRecord(page,'l12vacancy1920','antares-sic-transport-l12-carbon-vacancy-1920ps.json');
  await expect(page.locator('#transport-parameters')).toContainText('863 atoms');
  await expect(page.locator('#transport-time')).toContainText('1,920 ps');
@@ -134,9 +133,10 @@ test('vacancy comparison links raw evidence and both complete calculations',asyn
  await expect(comparison).toContainText('does not establish that vacancies increase conductivity');
  await expect(comparison).toContainText('not an irradiation dose');
  await page.locator('#transport-compare-vacancy').click();
+ await waitForTransportRecord(page,'l12vacancy1920','antares-sic-transport-l12-carbon-vacancy-1920ps.json');
  await expect(page.locator('#transport-parameters')).toContainText('863 atoms');
- await expect(page.locator('#transport-select')).toBeEnabled();
  await page.locator('#transport-compare-perfect').click();
+ await waitForTransportRecord(page,'l12final','antares-sic-transport-l12-1920ps.json');
  await expect(page.locator('#transport-parameters')).toContainText('864 atoms');
  await expect(page.locator('#transport-diagnostic')).toContainText('4.227 W/(m K)');
  await page.locator('#transport-vacancy-atoms').click();
@@ -152,7 +152,7 @@ test('component inspection preserves the learner camera and reset remains explic
  const initial=await leaders.innerHTML();
  await page.locator('#antares-scene').focus();
  for(let i=0;i<5;i++)await page.keyboard.press('ArrowLeft');
- await expect.poll(()=>leaders.innerHTML()).not.toBe(initial);
+ await expect.poll(()=>leaders.innerHTML(),{timeout:15000}).not.toBe(initial);
  // Wait for unchanged anchors across real frames before the equality assertion.
  const settle=()=>leaders.evaluate(element=>new Promise<void>((resolve,reject)=>{
   let previous=element.innerHTML,quietFrames=0,quietSince=performance.now();
@@ -170,7 +170,7 @@ test('component inspection preserves the learner camera and reset remains explic
  await settle();
  expect(await leaders.innerHTML()).toBe(inspected);
  await page.getByRole('button',{name:'Reset view',exact:true}).click();
- await expect.poll(()=>leaders.innerHTML()).not.toBe(inspected);
+ await expect.poll(()=>leaders.innerHTML(),{timeout:15000}).not.toBe(inspected);
 });
 
 test('thermal decision links material margin to an ideal work bound',async({page})=>{
