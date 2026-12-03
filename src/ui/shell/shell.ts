@@ -1,5 +1,5 @@
-export type AtomRouteId = 'gallery' | 'centrifuge' | 'source' | 'smes' | 'antares' | 'docs';
-export type StudyId = Exclude<AtomRouteId, 'gallery' | 'docs'>;
+export type AtomRouteId = 'gallery' | 'centrifuge' | 'source' | 'smes' | 'antares' | 'docs' | 'why';
+export type StudyId = Exclude<AtomRouteId, 'gallery' | 'docs' | 'why'>;
 
 export interface AtomShellOptions {
   active: AtomRouteId;
@@ -9,14 +9,18 @@ export interface AtomShellOptions {
   onSelectStudy?: (id: StudyId) => boolean;
 }
 
+/** The page that says why the site exists. It sits at the top right on every page. */
+export const WHY_PAGE = { label: 'why this project?', href: '/why.html' } as const;
+
 /** The two top-level tabs. Every study lives inside the collection. */
 export const ATOM_TABS: readonly { id: 'gallery' | 'docs'; label: string; href: string }[] = [
   { id: 'gallery', label: 'Collection', href: '/' },
   { id: 'docs', label: 'Docs', href: '/learn.html' },
 ];
 
-export const STUDIES: Record<StudyId, { label: string; href: string }> = {
-  centrifuge: { label: 'Plasma Centrifuge', href: '/marathon.html' },
+/** `short` ends `label`; narrow headers drop the rest. */
+export const STUDIES: Record<StudyId, { label: string; href: string; short?: string }> = {
+  centrifuge: { label: 'Plasma Centrifuge', href: '/marathon.html', short: 'Centrifuge' },
   source: { label: 'Beam Target', href: '/marathon.html?machine=source' },
   smes: { label: 'SMES', href: '/smes.html' },
   antares: { label: 'Antares', href: '/antares.html' },
@@ -52,7 +56,13 @@ export function mountAtomShell(host: HTMLElement, options: AtomShellOptions) {
     for (const id of options.siblings) {
       const a = doc.createElement('a');
       a.href = STUDIES[id].href;
-      a.textContent = STUDIES[id].label;
+      const { label, short } = STUDIES[id];
+      if (short && label.endsWith(short) && short !== label) {
+        const rest = doc.createElement('span');
+        rest.className = 'ap-shell-long';
+        rest.textContent = label.slice(0, -short.length);
+        a.append(rest, short);
+      } else a.textContent = label;
       a.dataset.study = id;
       a.addEventListener('click', (e) => {
         if (options.onSelectStudy?.(id) === true) e.preventDefault();
@@ -78,14 +88,21 @@ export function mountAtomShell(host: HTMLElement, options: AtomShellOptions) {
   const actions = doc.createElement('div');
   actions.className = 'ap-shell-actions';
   for (const el of options.extraActions ?? []) actions.append(el);
+  const why = doc.createElement('a');
+  why.className = 'ap-shell-why';
+  why.href = WHY_PAGE.href;
+  why.textContent = WHY_PAGE.label;
+  actions.append(why);
 
   const setActive = (id: AtomRouteId) => {
     applyStudyTheme(doc, id);
-    const tab = id === 'docs' ? 'docs' : 'gallery';
+    const tab = id === 'docs' ? 'docs' : id === 'why' ? null : 'gallery';
     for (const [tabId, link] of tabs) {
       if (tabId === tab) link.setAttribute('aria-current', id === tab ? 'page' : 'true');
       else link.removeAttribute('aria-current');
     }
+    if (id === 'why') why.setAttribute('aria-current', 'page');
+    else why.removeAttribute('aria-current');
     for (const [studyId, link] of switches) {
       if (studyId === id) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
@@ -102,8 +119,7 @@ export function mountAtomShell(host: HTMLElement, options: AtomShellOptions) {
     }
   };
 
-  header.append(lead, nav);
-  if (actions.childElementCount) header.append(actions);
+  header.append(lead, nav, actions);
   host.replaceChildren(header);
   setActive(options.active);
 

@@ -53,18 +53,10 @@
 .gallery-panel a:hover img, .gallery-panel a:focus-visible img { transform: scale(1.04); }
 .gallery-panel a:focus-visible { outline: 2px solid var(--c); outline-offset: 3px; }
 
-/* Deal-in: panels rest visible; the animation only plays once the script has shuffled them. */
-.gallery-grid.is-dealt .gallery-panel { animation: gallery-deal .6s cubic-bezier(.2,.7,.2,1) both; }
-.gallery-grid.is-dealt .gallery-panel:nth-child(2) { animation-delay: .07s; }
-.gallery-grid.is-dealt .gallery-panel:nth-child(3) { animation-delay: .14s; }
-.gallery-grid.is-dealt .gallery-panel:nth-child(4) { animation-delay: .21s; }
-@keyframes gallery-deal { from { opacity: 0; transform: translateY(14px) scale(.985); } }
-
 @media (max-width: 760px) {
   .gallery-grid { grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(340px, auto); min-height: 0; }
   .gallery-question { font-size: 13.5px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .gallery-grid.is-dealt .gallery-panel { animation: none; }
   .gallery-panel img, .gallery-panel a::before { transition: none; }
 }

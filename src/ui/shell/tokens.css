@@ -1,5 +1,5 @@
 /* Atom Planetarium — Shared Obsidian Monograph Design Tokens
- * Typography: Literata (display, prose, italic annotations) + Commissioner (UI, tabular numerals).
+ * Typography: Michroma (brand and headings) + Space Grotesk (UI, prose, tabular numerals).
  * Ground: True obsidian (#0a0b0d) so #000 Blender renders and 3D WebGL stages sit without seams.
  */
 :root {
@@ -15,8 +15,8 @@
   --ap-accent-soft: rgba(217, 147, 82, 0.14);
   --ap-signal: #74c2d4;
   --ap-danger: #d96b62;
-  --ap-serif: 'Literata', Georgia, serif;
-  --ap-sans: 'Commissioner', system-ui, -apple-system, sans-serif;
+  --ap-serif: 'Space Grotesk', system-ui, sans-serif;
+  --ap-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
   --ap-shell-height: 54px;
   --ap-radius: 2px;
   --bg: var(--ap-bg);
@@ -25,7 +25,7 @@
   --copper: var(--ap-accent);
   --font-serif: var(--ap-serif);
   --font-sans: var(--ap-sans);
-  --ap-display: var(--ap-serif);
+  --ap-display: 'Michroma', 'Space Grotesk', sans-serif;
   /* Each study owns one colour. The gallery uses all four; a study page takes its own as --ap-accent. */
   --ap-centrifuge: #e8924a;
   --ap-source: #45c8ec;

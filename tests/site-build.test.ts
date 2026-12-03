@@ -12,7 +12,7 @@ test('all rendered routes bundle through Vite with complete module, stylesheet a
  const site=join(root,'site'),out=join(root,'release');
  await mkdir(site);await writeFile(join(site,'stale.html'),'retired pre-rendered output');
  const pages=await renderSite(site);
- assert.deepEqual(pages.slice().sort(),['index','marathon','marathon-course','smes','antares','antares-reactor','antares-materials','antares-accelerator','equilibrium','start','learn','studies','guide','tutorial-03','tutorial-04','tutorial-05','tutorial-06','tutorial-07','how-it-works','qualification'].map(name=>`${name}.html`).sort());
+ assert.deepEqual(pages.slice().sort(),['index','why','marathon','marathon-course','smes','antares','antares-reactor','antares-materials','antares-accelerator','equilibrium','start','learn','studies','guide','tutorial-03','tutorial-04','tutorial-05','tutorial-06','tutorial-07','how-it-works','qualification'].map(name=>`${name}.html`).sort());
  assert.equal((await readdir(site)).includes('stale.html'),false);
  // Loading preview configuration must work without reading a generated input directory.
  const config=await loadConfigFromFile({command:'serve',mode:'production',isPreview:true});
