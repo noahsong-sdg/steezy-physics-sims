@@ -6,7 +6,7 @@ import './centrifuge/fuel-playground.css';
 import './beam/coupled-target.css';
 import '../../ui/controls/precise-controls.css';
 import './workspace.css';
-import {mountAtomShell,DEFAULT_SCOPES} from '../../ui/shell/shell.js';
+import {mountAtomShell,STUDIES} from '../../ui/shell/shell.js';
 import {setupPreciseControls} from '../../ui/controls/precise-controls.js';
 import {setupFuelCentrifuge} from './centrifuge/fuel-centrifuge-ui.js';
 import {setupMarathonModels} from './beam/marathon-ui.js';
@@ -78,9 +78,10 @@ function mountMachine(){
  setupPreciseControls(rail);selectTab(selected);
  document.title=`Atom Planetarium — Marathon ${machine==='source'?'beam target':'plasma centrifuge'}`;
 }
-const shell=mountAtomShell(shellHost,{active:machine==='source'?'source':'centrifuge',scope:DEFAULT_SCOPES[machine],onSelectRoute(id){
+const shell=mountAtomShell(shellHost,{active:machine,siblings:['centrifuge','source'],onSelectStudy(id){
  if(id!=='source'&&id!=='centrifuge')return false;
- machine=id;history.pushState(null,'',id==='source'?'/marathon.html?machine=source':'/marathon.html');mountMachine();shell.setActive(id);shell.setScope(DEFAULT_SCOPES[id]);return true;
+ if(id!==machine){machine=id;history.pushState(null,'',STUDIES[id].href);mountMachine();shell.setActive(id);}
+ return true;
 }});
-window.addEventListener('popstate',()=>{machine=new URL(location.href).searchParams.get('machine')==='source'?'source':'centrifuge';mountMachine();shell.setActive(machine);shell.setScope(DEFAULT_SCOPES[machine]);});
+window.addEventListener('popstate',()=>{machine=new URL(location.href).searchParams.get('machine')==='source'?'source':'centrifuge';mountMachine();shell.setActive(machine);});
 mountMachine();

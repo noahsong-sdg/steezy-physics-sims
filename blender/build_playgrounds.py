@@ -167,37 +167,109 @@ def feet(xs):
             cylinder('Isolation foot',(x,y,-1.08),.10,.09,dark,(0,0,1))
 
 
+def glow(name,colour,strength,halo=False):
+    """Illustrative beam glow. It marks where the beam runs; it is not computed emission."""
+    m=bpy.data.materials.new(name);m.use_nodes=True;nodes=m.node_tree.nodes;links=m.node_tree.links
+    nodes.clear();out=nodes.new('ShaderNodeOutputMaterial');em=nodes.new('ShaderNodeEmission')
+    em.inputs['Color'].default_value=(*colour,1);em.inputs['Strength'].default_value=strength
+    if halo:
+        mix=nodes.new('ShaderNodeMixShader');tr=nodes.new('ShaderNodeBsdfTransparent')
+        lw=nodes.new('ShaderNodeLayerWeight');lw.inputs['Blend'].default_value=.35
+        # Face-on the halo glows; at grazing angles it fades out, so it reads as a soft column.
+        links.new(lw.outputs['Facing'],mix.inputs['Fac']);links.new(em.outputs['Emission'],mix.inputs[1])
+        links.new(tr.outputs['BSDF'],mix.inputs[2]);links.new(mix.outputs['Shader'],out.inputs['Surface'])
+    else:
+        links.new(em.outputs['Emission'],out.inputs['Surface'])
+    return m
+
+
+def bolt_circle(name,x,radius,count,mat,length=.07,size=.022):
+    for i in range(count):
+        a=i*math.tau/count;cylinder(name,(x,radius*math.cos(a),radius*math.sin(a)),size,length,mat)
+
+
+def stand(x,top,width=.55):
+    box('Beamline stand cradle',(x,0,top-.05),(.22,width,.1),steel)
+    for y in [-width*.36,width*.36]:
+        box('Beamline stand post',(x,y,(top-.1-1.02)/2),(.12,.12,top-.1+1.02),dark)
+    box('Beamline stand foot',(x,0,-1.06),(.42,width+.2,.06),dark)
+
+
 def beam_target():
-    reset();base_top=-.86+.15/2
-    box('Vacuum beamline base',(0,0,-.86),(6.7,1.55,.15),dark)
-    ring('Cutaway source chamber',-2.5,.49,.44,1.05,steel,math.pi)
-    ring('Ceramic RF tube',-2.5,.30,.26,.88,ceramic,math.pi)
-    for i in range(8):ring('RF winding',-2.88+i*.105,.39,.34,.045,copper,math.pi)
-    ring('Source flange',-2.5+1.05/2+.09/2,.49,.21,.09,steel)
-    cylinder('Deuterium gas feed',(-2.88,0,.35),.065,.42,steel,(0,0,1))
-    box('Mounting support - source',(-2.5,0,(base_top-.49)/2),(.32,.55,-.49-base_top),dark)
-    for x in [-1.48,-.98,-.48]:
-        ring('Accelerator electrode',x,.40,.12,.075,steel)
-        for y in [-.32,.32]:
-            cylinder('Ceramic high voltage standoff',(x,y,base_top+.58/2),.065,.58,ceramic,(0,0,1))
-    ring('Downstream vacuum tube cutaway',.44,.28,.24,1.23,steel,math.pi)
-    substrate_front=1.63-.30/2;target_thickness=.035
-    box('Cooled substrate',(1.63,0,0),(.30,1.15,1.18),steel)
-    box('LiT layer - exaggerated thickness',(substrate_front-target_thickness/2,0,0),(target_thickness,.86,.86),lit,.004)
-    box('Mounting support - substrate',(1.63,0,(base_top-.59)/2),(.30,.85,-.59-base_top),dark)
-    # Illustrative external plumbing meets the backing; no channel flow is solved.
-    cooling_x=substrate_front+.30-.02
-    for z in [-.39,-.13,.13,.39]:
-        cylinder('Cooling connection',(cooling_x,-.30,z),.035,.45,teal,(0,1,0))
-    pipe('Cooling supply',[(cooling_x,-.30-.45/2,-.39),(cooling_x,-.6,-.39),(cooling_x,-.6,-.76),(2.8,-.6,-.76)],teal,.035)
-    pipe('Cooling return',[(cooling_x,-.30-.45/2,.39),(cooling_x,-.82,.39),(2.8,-.82,.39)],teal,.035)
-    for x in [-2.7,-1.0,.5,2.7]:
-        for y in [-.65,.65]:cylinder('Base fastener',(x,y,base_top+.035/2),.035,.035,steel,(0,0,1))
-    studio(scale=7.5,look=(-.15,0,-.05),floor=-1.12)
-    save('beam-target','Compact beam–target source','Conceptual RF source, acceleration electrodes and LiT on a cooled substrate. Hardware only; layer thickness exaggerated. Unspecified alloys and dimensions are illustrative.',[
-      ('rf-source','RF ion source',(-2.5,0,.25)),('accelerator','Acceleration gap',(-1.0,0,.2)),
-      ('beam','Beam path - vacuum space',(.45,0,.14)),('target','LiT target',(substrate_front-target_thickness,-.30,.22)),
-      ('substrate','Cooled substrate',(1.80,.30,.38)),('neutrons','Reaction region',(1.38,-.48,-.28))])
+    """A compact D-T beam-target source laid out as one vacuum beamline:
+    RF ion source, graded acceleration column, focusing drift tube and a target chamber
+    with a LiT layer on a water-cooled copper backing. Upper halves are cut away."""
+    reset()
+    beam_colour=(.06,.58,.83)
+    core=glow('Illustrative beam core',beam_colour,9)
+    halo=glow('Illustrative beam halo',beam_colour,1.1,halo=True)
+    spot=glow('Illustrative reaction glow',(.3,.75,1),8)
+    glass=bpy.data.materials.new('Viewport glass');glass.use_nodes=True
+    g=glass.node_tree.nodes.get('Principled BSDF');g.inputs['Transmission Weight'].default_value=1;g.inputs['Roughness'].default_value=.04
+    g.inputs['Base Color'].default_value=(.8,.92,1,1)
+    backing=material('Illustrative copper target backing',(.55,.25,.12),.95,.18)
+
+    # 1  RF ion source
+    sx=-2.75
+    ring('Cutaway source chamber',sx,.50,.45,1.0,steel,math.pi)
+    ring('Ceramic RF discharge tube',sx,.31,.27,.86,ceramic,math.pi)
+    for i in range(9):ring('RF antenna winding',sx-.40+i*.1,.40,.35,.045,copper,math.pi)
+    ring('Source back plate',sx-.52,.50,.0001,.05,steel)
+    ring('Source flange',sx+.53,.58,.20,.07,steel);bolt_circle('Flange bolt',sx+.53,.535,16,steel)
+    cylinder('Deuterium gas feed',(sx-.25,0,-.75),.05,.5,steel,(0,0,1))
+    cylinder('RF feedthrough',(sx+.15,-.62,-.25),.055,.34,ceramic,(0,1,0))
+
+    # 2  Graded acceleration column: ceramic insulators between steel grading rings
+    c0,c1=-2.16,-.74;n=7
+    for i in range(n+1):
+        x=c0+(c1-c0)*i/n
+        ring('Grading ring',x,.50,.36,.05,steel)
+        ring('Acceleration electrode',x,.34,.07,.025,steel,math.pi)
+        if i<n:
+            for k in range(3):
+                ring('Corrugated ceramic insulator',x+(c1-c0)/n*(.25+.25*k),.46 if k!=1 else .43,.38,.055,ceramic,math.pi)
+    ring('Column exit flange',c1+.06,.58,.17,.07,steel);bolt_circle('Flange bolt',c1+.06,.535,16,steel)
+
+    # 3  Drift tube with two focusing solenoids
+    d0,d1=-.66,1.05
+    ring('Cutaway drift tube',(d0+d1)/2,.19,.165,d1-d0,steel,math.pi)
+    for x in [-.18,.55]:
+        ring('Focusing solenoid former',x,.36,.21,.30,dark,math.pi)
+        for i in range(6):ring('Focusing solenoid winding',x-.125+i*.05,.39,.31,.035,copper,math.pi)
+    ring('Drift flange',d1-.03,.34,.16,.06,steel);bolt_circle('Flange bolt',d1-.03,.29,12,steel,.06,.018)
+
+    # 4  Target chamber, LiT on cooled copper
+    tx=1.62
+    ring('Cutaway target chamber',tx,.66,.61,1.1,steel,math.pi)
+    ring('Chamber entrance plate',d1+.03,.66,.16,.06,steel)
+    ring('Chamber back flange',tx+.58,.74,.0001,.07,steel);bolt_circle('Flange bolt',tx+.58,.69,20,steel)
+    face=tx+.18
+    ring('Copper target backing',face+.09,.44,.0001,.16,backing)
+    ring('LiT layer - exaggerated thickness',face-.008,.40,.0001,.018,lit)
+    for z in [-.2,.2]:
+        cylinder('Coolant line',(tx+.75,0,z),.04,.35,teal)
+        pipe('Coolant loop',[(tx+.92,0,z),(tx+1.0,0,z),(tx+1.0,0,-1.02)],teal,.04)
+    cylinder('Viewport neck',(tx-.15,-.66,-.15),.13,.22,steel,(0,1,0))
+    ring_vp=cylinder('Viewport window',(tx-.15,-.78,-.15),.10,.02,glass,(0,1,0))
+    cylinder('Pump port',(tx-.1,0,-.85),.16,.5,steel,(0,0,1))
+    ring('Pump flange',0,.24,.14,.05,steel)
+    bpy.context.object.location=(tx-.1,0,-1.0);bpy.context.object.rotation_euler=(0,math.pi/2,0)
+
+    # 5  Beam: from the extraction electrode to the LiT face, plus the reaction spot
+    bx0,bx1=sx+.35,face-.02
+    cylinder('Illustrative beam core',((bx0+bx1)/2,0,0),.012,bx1-bx0,core)
+    cylinder('Illustrative beam halo',((bx0+bx1)/2,0,0),.045,bx1-bx0,halo)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=.06,location=(face-.03,0,0),segments=32,ring_count=16)
+    finish(bpy.context.object,'Illustrative reaction region',spot,0)
+    bpy.ops.object.light_add(type='POINT',location=(face-.25,0,.05));l=bpy.context.object
+    l.data.energy=12;l.data.color=(.45,.8,1);l.data.shadow_soft_size=.15
+
+    for x,top in [(sx,-.5),(-1.45,-.5),(.2,-.39),(tx,-.66)]:stand(x,top)
+    studio(scale=7.0,look=(-.3,0,-.2),camera=(-5.0,-8.6,4.6))
+    save('beam-target','Compact beam–target source','Conceptual beamline: RF ion source, graded acceleration column, focusing drift tube and a LiT layer on a cooled copper backing. Upper halves cut away; layer thickness exaggerated; beam glow is illustrative. Unspecified alloys and dimensions are assumptions.',[
+      ('rf-source','RF ion source',(sx,0,.0)),('accelerator','Acceleration column',((c0+c1)/2,0,-.1)),
+      ('beam','Beam path - vacuum space',(.2,0,0)),('target','LiT target',(face,-.2,.15)),
+      ('substrate','Cooled substrate',(face+.1,.25,-.2)),('neutrons','Reaction region',(face-.03,0,0))])
 
 
 def gyro():

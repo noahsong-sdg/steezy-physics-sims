@@ -178,12 +178,13 @@ Keep comparing correctness, speed, and memory with the existing implementation.
 - **No JSDOM UI-copy cement in unit tests.** `tests/` verifies physics math, conservation invariants, Rust/WASM parity, schemas, and release integrity only. UI behavior is verified by a lean Playwright suite (`<= 30` specs) using semantic roles.
 - **Strict public-vs-process boundary.** Internal AI audit reports, stage memos, and multi-MB raw debug dumps never live in `web-assets/` or get linked from user-facing HTML.
 - **One shared design-token & shell contract.** All labs share one brand (**Atom Planetarium**), one header shell, one typography/color token system, and one Vite build pipeline—no standalone regex-patched HTML monoliths or duplicate font bundles.
+- **Two typefaces only.** Michroma sets the wordmark and headings (`--ap-display`). Space Grotesk sets everything else: tabs, labels, prose, numbers and plot text (`--ap-sans`). Both are self-hosted from `web-assets/fonts` with pinned hashes. Use the tokens or name these two faces; add no other family. KaTeX keeps its own math fonts. `tests/typography.test.ts` fails on any other font declaration.
 - **1 worktree = 1 active PR.** Auto-delete worktrees and branches after merge; put experiment outputs in gitignored `runs/`, never as dated clones in `~/Developer/`.
 
 ## Quick review before completion
 
 1. Check that every visible control drives real coupled physics—no slider theater or dead hidden DOM.
-2. Check that prose opens with a clear thesis and keeps caveats inside one `Scope & Trust` room.
+2. Check that prose opens with a clear thesis and keeps caveats in one place.
 3. Check that no version-stamped files, internal audit docs, or JSDOM copy-cement tests were introduced.
 4. Check visual cohesion against the shared Atom Planetarium design tokens and shell.
 5. Check correctness, speed, and memory when numerical implementation changes.

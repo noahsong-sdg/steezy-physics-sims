@@ -23,8 +23,8 @@ not manufacturer CAD or verified engineering dimensions.
   Q22 values and explicit pi multiplier from Mutation++ v1.0.5's
   [collision database](https://github.com/mutationpp/Mutationpp/blob/v1.0.5/data/transport/collisions.xml),
   attributed there to Wright 2005. No Mutation++ solver is bundled.
-- Commissioner and Literata: variable fonts distributed by Fontsource 5.3.0
-  under SIL OFL 1.1. Original licenses and asset hashes are retained in
+- Michroma and Space Grotesk: fonts distributed by Fontsource 5.3.0 (Space
+  Grotesk as a variable font) under SIL OFL 1.1. Original licenses and asset hashes are retained in
   [fonts](web-assets/fonts/provenance.json).
 - **Research literature:** Source papers are cited in the model documentation.
   Full downloaded papers and extracted article text are excluded from this
