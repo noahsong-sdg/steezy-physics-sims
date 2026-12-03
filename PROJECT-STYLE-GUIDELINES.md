@@ -8,6 +8,8 @@ Use [AGENTS.md](AGENTS.md) for the project writing rules.
 Follow the working instructions supplied for the active task.
 This guide does not replace the scientific acceptance requirements.
 
+For a concise, self-contained brief to give another agent, use [Interface style guidelines](docs/INTERFACE-STYLE-GUIDELINES.md). It distinguishes user preferences from project-specific design choices and includes a copy-and-paste prompt.
+
 ## 1. Keep the original objective clear
 
 **Explicit feedback:** Develop graduate-level understanding of Marathon's work, with physically meaningful engineering calculations.
@@ -24,7 +26,7 @@ This guide does not replace the scientific acceptance requirements.
 
 **Explicit feedback (updated):** Retire ASD-STE100 as a house style. Use one unified brand (**Atom Planetarium**) and adopt the editorial clarity of `smes.html` across the suite.
 
-- Lead every machine and page with a sharp physical question or thesis before showing controls or caveats.
+- Give every machine and page a sharp physical question or thesis. In the immersive centrifuge workspace, place it in the fourth inspector tab, **Goal**, rather than over the scene.
 - Write clear, active, human scientific prose (reference bar: Bartosz Ciechanowski, Bret Victor, Distill.pub, Stripe Press). Avoid staccato `"Thus, ..."` boilerplate and defensive compliance-bot disclaimers.
 - Quarantine all epistemic boundaries into **one** structured `Scope & Trust` drawer/tab per machine (*What this solves / Numerical verification / What is omitted / What measurements would calibrate it*).
 - Do not repeat `"does not calculate..."`, `"remains unverified"`, `"not temperature"`, `"not particle size"`, or `(assumption)` tags on sliders, legends, playback bars, or plot headers.
