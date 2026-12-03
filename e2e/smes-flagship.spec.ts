@@ -16,7 +16,24 @@ test('SMES workbench, live design handoffs and responsive layout', async ({page}
   await expect(corner).toBeVisible();
   expect(Number(await corner.inputValue())).toBeCloseTo(Math.log(.01), 10);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  const telemetry = page.locator('.smes-telemetry');
+  const telemetry = page.locator('.smes-transport .smes-telemetry');
+  await expect(telemetry).toBeVisible();
+  const separator = page.getByRole('separator',{name:'Resize inspector',exact:true});
+  if ((page.viewportSize()?.width ?? 0) > 800) {
+    await expect(separator).toHaveAttribute('aria-valuenow','390');
+    await separator.press('ArrowLeft');
+    await expect(separator).toHaveAttribute('aria-valuenow','414');
+    await separator.press('End');
+    await expect(separator).toHaveAttribute('aria-valuenow','560');
+    await separator.press('ArrowLeft');
+    await expect(separator).toHaveAttribute('aria-valuenow','560');
+    await separator.press('Home');
+    await expect(separator).toHaveAttribute('aria-valuenow','300');
+    await separator.press('ArrowRight');
+    await expect(separator).toHaveAttribute('aria-valuenow','300');
+  } else {
+    await expect(separator).toBeHidden();
+  }
   const initial = await telemetry.innerText();
   await page.getByRole('combobox',{name:'Magnet architecture',exact:true}).selectOption('nbti-solenoid');
   await expect(telemetry).not.toHaveText(initial);
@@ -47,7 +64,12 @@ test('SMES workbench, live design handoffs and responsive layout', async ({page}
   await page.getByRole('tab',{name:'Controls',exact:true}).focus();
   await page.keyboard.press('ArrowRight');
   await expect(page.getByRole('tab',{name:'Plots',exact:true})).toBeFocused();
-  await page.getByRole('tab',{name:'Learn',exact:true}).click();
+  await page.getByRole('tab',{name:'Goal',exact:true}).click();
+  const goal = page.getByRole('tabpanel',{name:'Goal',exact:true});
+  await expect(goal.getByRole('heading',{name:'A magnetic flywheel for a 20 MW cluster',exact:true})).toBeVisible();
+  await expect(goal.getByRole('link',{name:'Magnet designs gallery',exact:false})).toHaveAttribute('href','#gallery');
+  await expect(goal.getByRole('link',{name:'Economic possibilities presentation',exact:false})).toHaveAttribute('href','#win-1');
+  await expect(goal.getByRole('link',{name:'SMES course',exact:false})).toHaveAttribute('href','#course');
   await page.getByRole('link',{name:'Magnet designs gallery',exact:false}).click();
   await expect(page).toHaveURL(/#gallery$/);
   await page.getByRole('button',{name:'Solenoid',exact:true}).click();
@@ -58,11 +80,11 @@ test('SMES workbench, live design handoffs and responsive layout', async ({page}
   await expect(canvas).toBeVisible();
   await expect(page.getByRole('slider',{name:'Peak field',exact:true})).toHaveValue('5.5');
   await expect(page.getByRole('button',{name:'Built-magnet median',exact:true})).toHaveAttribute('aria-pressed','true');
-  await page.getByRole('tab',{name:'Learn',exact:true}).click();
+  await page.getByRole('tab',{name:'Goal',exact:true}).click();
   await page.getByRole('link',{name:'Economic possibilities presentation',exact:false}).click();
   await expect(page.getByRole('navigation',{name:'Presentation progress'}).getByRole('button')).toHaveCount(7);
   await page.getByRole('navigation',{name:'SMES views'}).getByRole('link',{name:'← 3D Workbench',exact:true}).click();
-  await page.getByRole('tab',{name:'Learn',exact:true}).click();
+  await page.getByRole('tab',{name:'Goal',exact:true}).click();
   await page.getByRole('link',{name:'SMES course',exact:false}).click();
   await expect(page.getByRole('heading',{name:'Where does the missing power go?',exact:true})).toBeVisible();
   await expect(page.getByRole('navigation',{name:'Course lessons'}).getByRole('button')).toHaveCount(8);
