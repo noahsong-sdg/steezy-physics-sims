@@ -1,3 +1,4 @@
+import {revealAntaresTarget} from './antares-inspector.js';
 import {mountMaterialWorkshop} from './antares-material-workshop.js';
 /** Questions select existing records. They do not change declared analyses. */
 export const MATERIAL_QUESTIONS=[
@@ -72,7 +73,7 @@ export function mountMaterialPath(section:HTMLElement,select:HTMLSelectElement){
   const targetId=step===0&&select.value==='l12vacancy1920'?'transport-vacancy-atoms':steps[step].target;
   const target=guide.ownerDocument.getElementById(targetId)!;
   if(step===0)target.click();else{
-   target.setAttribute('tabindex','-1');target.focus({preventScroll:true});target.scrollIntoView({block:'center',behavior:'auto'});
+   target.setAttribute('tabindex','-1');revealAntaresTarget(target);
   }
  });
  const assess=()=>{

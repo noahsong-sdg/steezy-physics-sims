@@ -19,11 +19,13 @@ test('material snapshots retain record identity and engineering candidates updat
  await expect(page.locator('#material-process-inspect')).toBeDisabled();
  await expect(page.locator('#open-atoms')).toBeDisabled();
  for(const [index,target] of [[1,'transport-energy'],[2,'transport-profile'],[3,'transport-diagnostic'],[4,'transport-verdict']] as const){
+  await page.getByRole('tab',{name:'Learn',exact:true}).click();
   await page.locator(`[data-material-step="${index}"]`).click();
   await page.locator('#material-process-inspect').click();
   await expect(page.locator(`#${target}`)).toBeFocused();
   await expect(page.locator(`#${target}`)).toBeInViewport();
  }
+ await page.getByRole('tab',{name:'Learn',exact:true}).click();
  await expect(page.locator('#material-engineering-boundary')).toContainText('does not use the selected MD estimate');
  await openMaterialsChapter(page,'Choose which resistance to improve');
  await page.locator('[data-thermal-candidate="a"]').click();

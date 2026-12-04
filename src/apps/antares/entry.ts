@@ -1,5 +1,6 @@
 import './antares.css';
 import './antares-workspace.css';
+import '../marathon/workspace.css';
 import '../../ui/shell/tokens.css';
 import '../../ui/shell/shell.css';
 import '../../ui/controls/select-menu.css';

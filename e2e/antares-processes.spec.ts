@@ -4,6 +4,7 @@ import {test,expect} from '@playwright/test';
 test('plant stages connect selected hardware to heat, fluid and work boundaries',async({page})=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  await page.goto('/antares-reactor.html');
+ await page.getByRole('tab',{name:'Plots',exact:true}).click();
  await page.locator('[data-system-stage="pipes"]').click();
  await expect(page.locator('#reactor-component')).toHaveValue('pipes');
  await expect(page.locator('#lesson-title')).toHaveText('Sodium heat pipes');
@@ -25,6 +26,7 @@ test('plant stages connect selected hardware to heat, fluid and work boundaries'
  await expect(page.locator('[data-system-region="compressor"]')).toHaveClass(/is-active/);
  await expect(page.locator('[data-system-route="reject"]').first()).toHaveClass(/is-active/);
  await expect(page.locator('#system-choice')).toContainText('pressure loss');
+ await page.getByRole('tab',{name:'Plots',exact:true}).click();
  await page.locator('[data-system-stage="power"]').click();
  await expect(page.locator('#system-boundary')).toContainText('Net electricity');
  await expect(page.locator('#system-choice')).toContainText('Compressor work, generator losses, plant use, and heat rejection');

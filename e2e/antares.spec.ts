@@ -1,4 +1,4 @@
-import {openAntaresComponent,openMaterialsChapter} from './antares-course.js';
+import {openAntaresComponent} from './antares-course.js';
 import {selectTransportRecord} from './antares-record-ready.js';
 import {test,expect} from '@playwright/test';
 test('reactor components connect the selected hardware to physical roles and worked models',async({page})=>{
@@ -7,9 +7,11 @@ test('reactor components connect the selected hardware to physical roles and wor
   await openAntaresComponent(page,id);await expect(page.locator('#lesson-title')).toHaveText(name);
   await expect(page.locator('#purpose')).not.toBeEmpty();await expect(page.locator('#material')).not.toBeEmpty();
  }
+ await page.getByRole('tab',{name:'Learn',exact:true}).click();
  await page.locator('#worked-models>summary').click();
  await expect(page.locator('#worked-models')).toContainText('ṁ = Q/hfg');
  await expect(page.locator('#save-case,#lesson-input')).toHaveCount(0);
+ await page.getByRole('tab',{name:'View',exact:true}).click();
  await page.locator('#exploded').check();await page.locator('#cutaway').uncheck();await page.locator('#home').click();await page.locator('#antares-scene').focus();await page.keyboard.press('ArrowLeft');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);expect(errors).toEqual([]);
 });
@@ -25,7 +27,7 @@ test('atomic playback advances and pauses while render callbacks are stopped',as
  await page.goto('/antares-materials.html#material-heat-flow');
  await selectTransportRecord(page,'l12extended','antares-sic-transport-l12-480ps.json');
  await expect(page.locator('#open-atoms')).toBeEnabled();
- await openMaterialsChapter(page,'Understand the coatings');await page.locator('#open-atoms').click();
+ await page.getByRole('tab',{name:'Controls',exact:true}).click();await page.locator('#open-atoms').click();await page.getByRole('tab',{name:'Learn',exact:true}).click();
  await page.locator('#atomic-play').click();
  await expect.poll(async()=>Number(await page.locator('#atomic-position').inputValue())).toBeGreaterThan(1);
  await page.locator('#atomic-play').click();
@@ -39,6 +41,8 @@ test('static vacancy lesson shows actual configurations and keeps transport clai
  await page.goto('/antares-materials.html#material-heat-flow');
  await page.locator('#material-vacancy-appendix>summary').click();
  await expect(page.locator('#vacancy-status')).toContainText('1000 atoms');
+ const structure=(await page.getByLabel('Static SiC structure. Drag to orbit. Use arrow keys to turn and plus or minus to zoom.',{exact:true}).boundingBox())!,inspector=(await page.getByRole('complementary',{name:'Machine inspector'}).boundingBox())!;
+ expect(structure.x).toBeGreaterThanOrEqual(inspector.x);expect(structure.x+structure.width).toBeLessThanOrEqual(inspector.x+inspector.width);
  await expect(page.locator('#vacancy-checks')).toContainText('8 of 8');
  await page.locator('#vacancy-state').selectOption('initial');
  await expect(page.locator('#vacancy-status')).toContainText('999 atoms · initial vacancy');
@@ -74,6 +78,7 @@ test('missing static vacancy data leaves the result unavailable',async({page})=>
  await expect(page.locator('#vacancy-species')).toBeDisabled();
  await expect(page.locator('#vacancy-state')).toBeDisabled();
  await expect(page.locator('#vacancy-energy')).toBeEmpty();
+ await page.getByRole('tab',{name:'View',exact:true}).click();
  await expect(page.locator('#graphics-status')).toHaveText('Drag to orbit · select a component');
 });
 
@@ -100,7 +105,7 @@ test('completed carbon vacancy transport and atoms retain their own identity',as
  await expect(page.locator('#transport-material-scope')).toContainText('one carbon vacancy');
  await expect(page.locator('#transport-material-scope')).not.toContainText('no vacancies');
  await expect(page.locator('#transport-verdict')).toContainText('local screens passed');
- await openMaterialsChapter(page,'Understand the coatings');await page.locator('#open-atoms').click();
+ await page.getByRole('tab',{name:'Controls',exact:true}).click();await page.locator('#open-atoms').click();await page.getByRole('tab',{name:'Learn',exact:true}).click();
  await expect(page.locator('#atomic-status')).toContainText('863 atoms');
  await expect(page.locator('#atomic-status')).toContainText('1,920 ps');
  await expect(page.locator('#atomic-context')).toContainText('Complete 1920 ps carbon-vacancy record');
@@ -146,6 +151,7 @@ test('vacancy comparison links raw evidence and both complete calculations',asyn
 
 test('component inspection preserves the learner camera and reset remains explicit',async({page})=>{
  await page.goto('/antares-reactor.html');
+ await page.getByRole('tab',{name:'View',exact:true}).click();
  await expect(page.locator('#graphics-status')).toContainText('Drag to orbit');
  const leaders=page.locator('#label-leaders');
  await expect(leaders.locator('path').first()).toBeAttached();
@@ -169,6 +175,7 @@ test('component inspection preserves the learner camera and reset remains explic
  await openAntaresComponent(page,'core');
  await settle();
  expect(await leaders.innerHTML()).toBe(inspected);
+ await page.getByRole('tab',{name:'View',exact:true}).click();
  await page.getByRole('button',{name:'Reset view',exact:true}).click();
  await expect.poll(()=>leaders.innerHTML()).not.toBe(inspected);
 });

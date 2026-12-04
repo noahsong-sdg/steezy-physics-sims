@@ -28,17 +28,15 @@ export function mountMaterialChapters(workspace:HTMLElement,reading:HTMLElement,
  for(const bundle of [atomic,transport,thermal]){bundle.className='material-figures';bundle.setAttribute('role','region');bundle.setAttribute('aria-label','Chapter plots');}
  plots.append(atomic,transport,thermal);
  const bundles=[atomic,transport,transport,thermal];
- const mobile=matchMedia('(max-width:800px)');
  let active=0;
  const show=()=>{
   for(const bundle of [atomic,transport,thermal]){bundle.hidden=bundle!==bundles[active];plots.append(bundle);}
-  if(mobile.matches)sections[active].append(bundles[active]);
   for(const [index,link] of [...contents.children].entries())if(index===active)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');
  };
  const activate=(index:number)=>{active=index;for(const [i,section] of sections.entries())section.open=i===index;show();};
  sections.forEach((section,index)=>section.addEventListener('toggle',()=>{if(section.open)activate(index);}));
  contents.addEventListener('click',event=>{const link=(event.target as Element).closest('a');if(!link)return;const index=chapters.findIndex(([id])=>link.hash===`#${id}`);if(index>=0)activate(index);});
- const reveal=()=>{const target=document.getElementById(location.hash.slice(1));if(!target)return;let index=sections.findIndex(section=>section===target||section.contains(target));if(index<0){const bundle=bundles.find(item=>item===target||item.contains(target));if(bundle)index=bundle===bundles[active]?active:bundles.indexOf(bundle);}if(index>=0)activate(index);};
+ const reveal=(target:HTMLElement|null=document.getElementById(location.hash.slice(1)))=>{if(!target)return;let index=sections.findIndex(section=>section===target||section.contains(target));if(index<0){const bundle=bundles.find(item=>item===target||item.contains(target));if(bundle)index=bundle===bundles[active]?active:bundles.indexOf(bundle);}if(index>=0)activate(index);};
  for(const id of ['open-atoms','transport-reference-atoms','transport-vacancy-atoms'])document.getElementById(id)?.addEventListener('click',()=>{const button=document.getElementById(id) as HTMLButtonElement;if(!button.disabled)activate(0);});
- window.addEventListener('hashchange',reveal);mobile.addEventListener('change',show);show();reveal();workspace.classList.add('material-workspace');
+ window.addEventListener('hashchange',()=>reveal());workspace.addEventListener('antares-reveal',event=>reveal(event.target as HTMLElement));show();reveal();workspace.classList.add('material-workspace');
 }

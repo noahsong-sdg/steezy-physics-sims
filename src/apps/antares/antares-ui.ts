@@ -1,3 +1,4 @@
+import {revealAntaresTarget} from './antares-inspector.js';
 import '../../ui/navigation/machine-navigation.css';
 import {mountSystemMap} from './antares-system-map.js';
 import './antares-system-map.css';
@@ -23,7 +24,7 @@ const atomicRecords={vacancy:'/data/antares-sic-transport-l12-carbon-vacancy-192
 type AtomicRecord=keyof typeof atomicRecords;
 let atomicRevision=0,atomicLoad=Promise.resolve();
 const systemMap=page==='reactor'?mountSystemMap(element('system-map-host'),inspect,id=>{
- inspect(id);element('component-lesson').focus({preventScroll:true});element('component-lesson').scrollIntoView({block:'start'});
+ inspect(id);revealAntaresTarget(element('component-lesson'));
 }):null;
 function format(x:number){return x.toLocaleString('en-US',{maximumSignificantDigits:4});}
 function select(id:AntaresComponentId){
