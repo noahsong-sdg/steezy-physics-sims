@@ -101,7 +101,7 @@ fn cold_counterstreaming_beams_follow_linear_dispersion_growth() {
             species: 1,
         });
     }
-    let config = Config {
+    let config = Config { external_e: [0.0;3], external_b: [0.0;3],
         length: TAU,
         cells: 64,
         weight: TAU / (2 * count) as f64,

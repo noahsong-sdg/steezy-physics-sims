@@ -51,15 +51,25 @@ pub fn collide(
     particles: &mut [Particle], species: &[Species], length: f64, cells: usize,
     weight: f64, cross_sections: &[Vec<f64>], dt: f64, rng: &mut Rng,
 ) -> Result<CollisionStats, String> {
-    let max_sigma = validate(particles, species, length, cells, weight, cross_sections, dt)?;
+    validate(particles, species, length, cells, weight, cross_sections, dt)?;
     let volume = length / cells as f64;
     let mut bins = vec![Vec::new(); cells];
     for (i, p) in particles.iter().enumerate() {
         bins[((p.x / length * cells as f64) as usize).min(cells - 1)].push(i);
     }
+    collide_partition(particles,species,&bins,&vec![volume;cells],weight,cross_sections,dt,rng)
+}
+
+/// Geometry owners provide disjoint local cells with their actual volumes.
+pub(crate) fn collide_partition(particles:&mut[Particle],species:&[Species],bins:&[Vec<usize>],
+    volumes:&[f64],weight:f64,cross_sections:&[Vec<f64>],dt:f64,rng:&mut Rng)->Result<CollisionStats,String> {
+    if bins.len()!=volumes.len() || volumes.iter().any(|v|!v.is_finite() || *v<=0.0) {
+        return Err("Collision cell volumes must be positive and match bins".into());
+    }
+    let max_sigma=cross_sections.iter().flatten().copied().fold(0.0,f64::max);
     let mut stats = CollisionStats::default();
-    let mut plans = Vec::with_capacity(cells);
-    for bin in &bins {
+    let mut plans = Vec::with_capacity(bins.len());
+    for (bin,volume) in bins.iter().zip(volumes) {
         if bin.len() < 2 || max_sigma == 0.0 || dt == 0.0 {
             plans.push((0.0, 0.0));
             continue;

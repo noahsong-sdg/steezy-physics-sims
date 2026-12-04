@@ -51,7 +51,7 @@ fn failed_second_collision_half_step_is_terminal() {
         Particle { x: 0.05, v: [2.0, 0.0, 0.0], species: 0 },
         Particle { x: 0.45, v: [-2.0, 0.0, 0.0], species: 0 },
     ];
-    let config = Config { length: 1.0, cells: 4, dt: 0.1, weight: 1.0,
+    let config = Config { external_e: [0.0;3], external_b: [0.0;3], length: 1.0, cells: 4, dt: 0.1, weight: 1.0,
         species: vec![Species { mass: 1.0, charge: 0.0 }],
         cross_sections: vec![vec![0.3]], self_consistent_field: false };
     let mut sim = Simulation::new(particles, config, 1).unwrap();

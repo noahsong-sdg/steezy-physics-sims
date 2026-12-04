@@ -1,7 +1,10 @@
+pub mod magnetic;
 pub mod dsmc;
 pub mod pic;
 pub mod studies;
 pub mod analysis;
+pub mod cylinder;
+pub mod finite;
 
 #[derive(Clone, Debug)]
 pub struct Particle {
@@ -43,6 +46,8 @@ pub struct Config {
     pub species: Vec<Species>,
     pub cross_sections: Vec<Vec<f64>>,
     pub self_consistent_field: bool,
+    pub external_e: [f64; 3],
+    pub external_b: [f64; 3],
 }
 
 pub struct Simulation {
@@ -51,6 +56,9 @@ pub struct Simulation {
     time: f64,
     rng: Rng,
     failed: bool,
+    external_work: f64,
+    self_electric_work: f64,
+    external_impulse: [f64;3],
 }
 
 impl Simulation {
@@ -59,6 +67,7 @@ impl Simulation {
             || !config.dt.is_finite() || config.dt <= 0.0
             || !config.weight.is_finite() || config.weight <= 0.0 || config.species.is_empty()
             || config.species.iter().any(|s| !s.mass.is_finite() || s.mass <= 0.0 || !s.charge.is_finite())
+            || config.external_e.iter().chain(config.external_b.iter()).any(|v| !v.is_finite())
             || particles.iter().any(|p| p.species >= config.species.len() || !p.x.is_finite()
                 || p.x < 0.0 || p.x >= config.length || p.v.iter().any(|v| !v.is_finite())) {
             return Err("Invalid kinetic domain, species, timestep, weight or particle".into());
@@ -68,13 +77,17 @@ impl Simulation {
         if config.self_consistent_field {
             pic::field(&particles, &config.species, config.length, config.cells, config.weight)?;
         }
-        Ok(Self { particles, config, time: 0.0, rng: Rng::new(seed), failed: false })
+        Ok(Self { particles, config, time: 0.0, rng: Rng::new(seed), failed: false, external_work: 0.0, self_electric_work: 0.0, external_impulse: [0.0;3] })
     }
 
     pub fn particles(&self) -> &[Particle] { &self.particles }
     pub fn config(&self) -> &Config { &self.config }
     pub fn time(&self) -> f64 { self.time }
     pub fn is_accepted(&self) -> bool { !self.failed }
+
+    pub fn external_work(&self) -> f64 { self.external_work }
+    pub fn external_impulse(&self) -> [f64;3] { self.external_impulse }
+    pub fn self_electric_work(&self) -> f64 { self.self_electric_work }
 
     /// Symmetric collision/field splitting; fields are recomputed from transported charge.
     pub fn step(&mut self) -> Result<usize, String> {
@@ -86,20 +99,40 @@ impl Simulation {
 
     fn advance(&mut self) -> Result<usize, String> {
         let c = &self.config;
+        let end = self.time+c.dt;
+        if !end.is_finite() || end<=self.time {return Err("Unrepresentable kinetic time advance".into());}
         let first = dsmc::collide(&mut self.particles, &c.species, c.length, c.cells,
             c.weight, &c.cross_sections, 0.5*c.dt, &mut self.rng)?;
-        if c.self_consistent_field {
-            let f = pic::field(&self.particles, &c.species, c.length, c.cells, c.weight)?;
-            pic::kick(&mut self.particles, &c.species, &f, 0.5*c.dt);
-        }
-        pic::drift(&mut self.particles, c.length, c.dt);
-        if c.self_consistent_field {
-            let f = pic::field(&self.particles, &c.species, c.length, c.cells, c.weight)?;
-            pic::kick(&mut self.particles, &c.species, &f, 0.5*c.dt);
+        // C/2 - Boris(dt/2, old x) - drift(dt) - Boris(dt/2, new x) - C/2.
+        // Two Cayley half rotations give a symmetric second-order advance.
+        // With B=0 this reduces to the original two electric half kicks.
+        for stage in 0..2 {
+            let field = if c.self_consistent_field {
+                Some(pic::field(&self.particles, &c.species, c.length, c.cells, c.weight)?)
+            } else { None };
+            for p in &mut self.particles {
+                let self_ex = field.as_ref().map_or(0.0, |f| pic::gather(f,p.x));
+                let before = p.v;
+                let species = &c.species[p.species];
+                let (external, internal) = magnetic::boris(p, &c.species[p.species],
+                    c.external_e, c.external_b, self_ex, 0.5*c.dt, c.weight);
+                for d in 0..3 {
+                    self.external_impulse[d] += c.weight*species.mass*(p.v[d]-before[d]);
+                }
+                // Remove the exact self-E impulse, leaving prescribed Lorentz forcing.
+                self.external_impulse[0] -= 0.5*c.dt*c.weight*species.charge*self_ex;
+                self.external_work += external;
+                self.self_electric_work += internal;
+            }
+            if stage==0 {pic::drift(&mut self.particles, c.length, c.dt);}
         }
         let last = dsmc::collide(&mut self.particles, &c.species, c.length, c.cells,
             c.weight, &c.cross_sections, 0.5*c.dt, &mut self.rng)?;
-        self.time += c.dt;
+        if !self.external_work.is_finite() || !self.self_electric_work.is_finite()
+            || self.external_impulse.iter().any(|v|!v.is_finite()) {
+            return Err("Nonfinite electromagnetic work or impulse".into());
+        }
+        self.time = end;
         Ok(first.accepted + last.accepted)
     }
 
