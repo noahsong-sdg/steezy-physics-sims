@@ -197,6 +197,36 @@ Keep an interactive reduced model in the browser. Run expensive reference cases 
 
 ## Investigations and assessment
 
+### Run kinetic investigations in Rust
+
+The native `scientific/rust-kinetic` suite now has two complementary study paths. The periodic PIC–DSMC cases include prescribed uniform electric and magnetic fields, a Boris velocity update, self-consistent electrostatic fields, and separate external work and impulse ledgers. The finite neutral-gas cases follow three-dimensional trajectories through an open cylinder, with local collision cells, rotating diffuse walls, feed, backflow, and product/waste apertures.
+
+These answer different questions. The cylinder's mechanical wall supplies rotation; it is a rarefied transport experiment. The magnetized slab tests charged-particle dynamics and neutral momentum transfer. They are not yet a single electrode-driven, finite-geometry plasma separator.
+
+From the repository root, run:
+
+```sh
+cargo run --release --locked --manifest-path scientific/rust-kinetic/Cargo.toml -- study runs/kinetic-study
+cargo run --release --locked --manifest-path scientific/rust-kinetic/Cargo.toml -- summarize runs/kinetic-study
+cargo run --release --locked --manifest-path scientific/rust-kinetic/Cargo.toml -- vessel-study runs/vessel-study
+```
+
+Use a new output directory for each campaign. The periodic campaign varies timestep, grid and particle count at fixed duration across five cases and three seeds. The cylinder campaign varies rotation and the same three numerical directions. Particle refinement changes arrival count and particle weight together to preserve physical incoming number flux.
+
+**Predict before running:** can a nonrotating vessel appear to enrich the lighter species during startup because it arrives sooner? Compare cumulative product purity with the purity calculated from differences in outlet counts over a late time window. Close the inventory balance over that same window before interpreting recovery or claiming steady operation.
+
+For the rotating wall, distinguish mechanical work from heat transferred into the gas:
+
+```math-static
+\Delta W_{\rm wall}=\Omega\Delta L_z,\qquad \Delta Q_{\rm wall}=\Delta E_{\rm wall}-\Omega\Delta L_z.
+```
+
+Check these against the exported ledger. Finite collision cells can introduce axial angular-momentum error even when collisions conserve energy and linear momentum. The runner records that error separately from wall torque; refine the cells and examine both the delivered output and this defect. A perfectly closed bookkeeping ledger does not prove that the defect is small.
+
+The retained cylinder reference campaign still accumulates material at time 20. Its three-seed intervals do not establish a purity benefit from increased rotation, while product throughput falls. Treat that as a question about residence time, feed bypass and extraction, rather than evidence that rotation cannot separate isotopes. The remaining collision-cell error and sparse fine-grid populations also limit the conclusion. Reproduce the study and propose the next operating or geometry change that would distinguish these explanations.
+
+In prescribed fields, compare particle-plus-field energy after subtracting external electrical work, and momentum after subtracting external impulse. Changes caused by a power source or imposed magnetic field are physical transfers, not conservation failures. In both studies, identify a measured quantity that the present idealized boundaries or constant collision cross sections cannot yet predict reliably.
+
 Complete these as short technical reports. State a prediction first, derive it, perform a calculation, compare with evidence, and explain what would change your conclusion.
 
 1. **Derive the ideal bound.** Starting from radial pressure balance for each neutral isotope, derive the equilibrium ratio above. Predict the effect of doubling rotation at fixed temperature, then of doubling temperature at fixed rotation. Use [equilibrium composition](/equilibrium.html) to check the limiting case. Explain why this does not predict extraction throughput.

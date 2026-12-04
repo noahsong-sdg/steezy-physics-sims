@@ -35,6 +35,10 @@ pub fn read_run(path: &Path, fingerprint: &str) -> Result<[f64; 4]> {
         "species2_vy",
         "species0_temperature",
         "species1_temperature",
+        "external_work",
+        "external_px",
+        "external_py",
+        "external_pz",
     ];
     let indices: Vec<_> = names
         .iter()
@@ -77,7 +81,7 @@ pub fn read_run(path: &Path, fingerprint: &str) -> Result<[f64; 4]> {
             return Err("total energy must stay positive".into());
         }
         if first.is_none() {
-            if values[0].abs() > 1e-10 || values[1] <= 0.0 {
+            if values[0].abs() > 1e-10 || values[1] - values[9] <= 0.0 {
                 return Err("invalid initial time or energy".into());
             }
             first = Some(values.clone());
@@ -85,9 +89,19 @@ pub fn read_run(path: &Path, fingerprint: &str) -> Result<[f64; 4]> {
             return Err("history time must increase".into());
         }
         let initial = first.as_ref().unwrap();
-        energy_error = energy_error.max((values[1] / initial[1] - 1.0).abs());
+        let budget = values[1] - values[9];
+        let relative_error = budget / (initial[1] - initial[9]) - 1.0;
+        if !relative_error.is_finite() {
+            return Err("nonfinite work-corrected energy budget".into());
+        }
+        energy_error = energy_error.max(relative_error.abs());
         for i in 2..5 {
-            momentum_error = momentum_error.max((values[i] - initial[i]).abs());
+            let difference = (values[i] - values[i + 8])
+                - (initial[i] - initial[i + 8]);
+            if !difference.is_finite() {
+                return Err("nonfinite impulse-corrected momentum budget".into());
+            }
+            momentum_error = momentum_error.max(difference.abs());
         }
         final_values = values;
     }
@@ -142,7 +156,7 @@ fn validate_identity(path: &Path, case: &str, refinement: &str, seed: u64) -> Re
 
 pub fn summarize(root: &Path, expected_fingerprint: &str) -> Result<String> {
     let mut csv = String::from("case,refinement,mean_species1_vy,mean_species2_vy,species2_vy_ci95_halfwidth,max_relative_energy_drift,max_abs_momentum_error\n");
-    for case in ["relaxation", "oscillation", "two-stream", "coupled"] {
+    for case in ["relaxation", "oscillation", "two-stream", "coupled", "magnetized"] {
         for refinement in ["base", "dt", "grid", "particles"] {
             let runs: Vec<_> = [11, 29, 47]
                 .iter()
@@ -152,8 +166,8 @@ pub fn summarize(root: &Path, expected_fingerprint: &str) -> Result<String> {
                     read_run(&path, expected_fingerprint)
                 })
                 .collect::<Result<_>>()?;
-            if case == "coupled" && runs.iter().any(|r| !r[1].is_finite()) {
-                return Err("coupled run requires species2 velocity".into());
+            if matches!(case, "coupled" | "magnetized") && runs.iter().any(|r| !r[1].is_finite()) {
+                return Err(format!("{case} run requires species2 velocity").into());
             }
             let mean1 = runs.iter().map(|r| r[0]).sum::<f64>() / 3.0;
             let mean2 = runs.iter().map(|r| r[1]).sum::<f64>() / 3.0;

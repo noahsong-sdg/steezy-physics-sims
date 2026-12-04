@@ -1,8 +1,9 @@
 use plasma_kinetic::{pic,studies};
 use std::{env,fs::{self,File},io::{BufWriter,Write},path::Path,time::Instant};
+mod vessel_runner;
 
 fn source_fingerprint()->u64 {
-    [include_str!("lib.rs"),include_str!("pic.rs"),include_str!("dsmc.rs"),include_str!("studies.rs"),include_str!("analysis.rs"),include_str!("main.rs"),include_str!("../Cargo.toml")]
+    [include_str!("lib.rs"),include_str!("pic.rs"),include_str!("dsmc.rs"),include_str!("studies.rs"),include_str!("analysis.rs"),include_str!("magnetic.rs"),include_str!("cylinder.rs"),include_str!("finite.rs"),include_str!("vessel_runner.rs"),include_str!("main.rs"),include_str!("../Cargo.toml")]
         .iter().flat_map(|s|s.bytes()).fold(0xcbf29ce484222325,|hash,byte|(hash^byte as u64).wrapping_mul(0x100000001b3))
 }
 
@@ -16,7 +17,7 @@ fn run(case:&str,out:&Path,steps:usize,dt:f64,cells:usize,count:usize,seed:u64)-
     writeln!(manifest,"source_fnv1a64={:016x}",source_fingerprint())?;
     let start=Instant::now();
     let mut history=BufWriter::new(File::create(out.join("history.csv"))?);
-    writeln!(history,"step,time,kinetic,field,total,px,py,pz,collisions,species0_vy,species1_vy,species2_vy,mode1_e,mode2_e,mode3_e,mode4_e,species0_temperature,species1_temperature,species2_temperature")?;
+    writeln!(history,"step,time,kinetic,field,total,px,py,pz,collisions,species0_vy,species1_vy,species2_vy,mode1_e,mode2_e,mode3_e,mode4_e,species0_temperature,species1_temperature,species2_temperature,external_work,external_px,external_py,external_pz")?;
     let mut collisions=0;
     for step in 0..=steps {
         if step>0 { match sim.step() { Ok(n)=>collisions+=n,Err(e)=>{
@@ -32,6 +33,8 @@ fn run(case:&str,out:&Path,steps:usize,dt:f64,cells:usize,count:usize,seed:u64)-
             write!(history,",{:.17e}",2.0*re.hypot(im)/c.cells as f64)?;
         }
         for s in 0..3 {write!(history,",{:.17e}",if s<c.species.len(){studies::moments(&sim,s).1}else{f64::NAN})?;}
+        write!(history,",{:.17e}",sim.external_work())?;
+        for impulse in sim.external_impulse() {write!(history,",{impulse:.17e}")?;}
         writeln!(history)?;
     }
     history.flush()?;
@@ -52,7 +55,7 @@ fn main()->Result<(),Box<dyn std::error::Error>> {
             let root=Path::new(&args[1]);
             if let Some(parent)=root.parent().filter(|p|!p.as_os_str().is_empty()) {fs::create_dir_all(parent)?;}
             fs::create_dir(root)?;
-            for case in ["relaxation","oscillation","two-stream","coupled"] {
+            for case in ["relaxation","oscillation","two-stream","coupled","magnetized"] {
                 // Same physical horizon; refine one numerical direction at a time.
                 for (label,steps,dt,cells,count) in [("base",1000,0.02,32,2048),("dt",2000,0.01,32,2048),("grid",1000,0.02,64,2048),("particles",1000,0.02,32,4096)] {
                     for seed in [11,29,47] { run(case,&root.join(format!("{case}-{label}-{seed}")),steps,dt,cells,count,seed)?; }
@@ -63,6 +66,10 @@ fn main()->Result<(),Box<dyn std::error::Error>> {
         Some("summarize") if args.len()==2 => {
             print!("{}",plasma_kinetic::analysis::summarize(Path::new(&args[1]),&format!("{:016x}",source_fingerprint()))?);Ok(())
         },
-        _=>Err("Usage: plasma-kinetic run CASE OUT STEPS DT CELLS PARTICLES_PER_SPECIES SEED | study OUT | summarize OUT".into())
+        Some("vessel") if args.len()==11 => vessel_runner::run(Path::new(&args[1]),args[2].parse()?,args[3].parse()?,
+            [args[4].parse()?,args[5].parse()?,args[6].parse()?],args[7].parse()?,args[8].parse()?,args[9].parse()?,args[10].parse()?,&format!("{:016x}",source_fingerprint())),
+        Some("vessel-study") if args.len()==2 => vessel_runner::study(Path::new(&args[1]),&format!("{:016x}",source_fingerprint())),
+        Some("vessel-summary") if args.len()==2 => {print!("{}",vessel_runner::summarize(Path::new(&args[1]),&format!("{:016x}",source_fingerprint()))?);Ok(())},
+        _=>Err("Usage: plasma-kinetic run CASE OUT STEPS DT CELLS PARTICLES_PER_SPECIES SEED | study OUT | summarize OUT | vessel OUT STEPS DT NR NTH NZ RATE OMEGA SIGMA SEED | vessel-study OUT | vessel-summary OUT".into())
     }
 }

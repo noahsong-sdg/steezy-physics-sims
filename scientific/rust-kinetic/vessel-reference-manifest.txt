@@ -1,0 +1,15 @@
+status=running
+case=vessel-study
+source_fnv1a64=b0957e98ed772eea
+expected_runs=54
+status=complete
+units=normalized; kB=1; radius1,length2,product_radius0.4,wall_temperature1,feed_temperature1
+masses=6,7; incoming number flux fractions=0.5,0.5; accommodation=1; cross_sections=0.2
+arrival_rate=simulation particles/time; weight=1/arrival_rate; represented mean incoming number flux=1
+cell_geometry=uniform radius,azimuth,z; exact annular wedge volumes
+seeds=11,29,47
+end_time=20; base dt0.01; dt-refinement0.005; gridfine and joint dt0.001
+raw_local_path=runs/resolved-cylinder-study
+reproduce=cargo run --release --locked --manifest-path scientific/rust-kinetic/Cargo.toml -- vessel-study NEW_OUTPUT_DIRECTORY
+summarize=cargo run --release --locked --manifest-path scientific/rust-kinetic/Cargo.toml -- vessel-summary NEW_OUTPUT_DIRECTORY
+scope=transient neutral transport reference; not a finite plasma separator or experimental validation
