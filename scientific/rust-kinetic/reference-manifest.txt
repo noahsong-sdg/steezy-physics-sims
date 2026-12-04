@@ -1,0 +1,13 @@
+source_fnv1a64=d4d639526fa81b87
+rustc=rustc 1.100.1 (20ddd0171 2026-11-25)
+units=normalized; epsilon0=kB=1; unit transverse area
+cases=relaxation,oscillation,two-stream,coupled
+seeds=11,29,47
+base=steps:1000,dt:0.02,cells:32,particles_per_species:2048
+dt=steps:2000,dt:0.01,cells:32,particles_per_species:2048
+grid=steps:1000,dt:0.02,cells:64,particles_per_species:2048
+particles=steps:1000,dt:0.02,cells:32,particles_per_species:4096
+status=48 complete runs; numerical study, not experimental validation
+raw_local_path=runs/kinetic-verification
+reproduce=cargo run --release --locked --manifest-path scientific/rust-kinetic/Cargo.toml -- study NEW_OUTPUT_DIRECTORY
+summarize=cargo run --release --locked --manifest-path scientific/rust-kinetic/Cargo.toml -- summarize NEW_OUTPUT_DIRECTORY
