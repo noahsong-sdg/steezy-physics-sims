@@ -1,8 +1,9 @@
+import {revealAntaresTarget} from './antares-inspector.js';
 import {mountMaterialWorkshop} from './antares-material-workshop.js';
 /** Questions select existing records. They do not change declared analyses. */
 export const MATERIAL_QUESTIONS=[
- {id:'steady',name:'1 / Steady flow',title:'Does a longer measurement resolve the failed screen?',predict:'Predict which features should become stable before you use a conductivity estimate.',control:'Compare 480 and 1,920 ps from the same trajectory. Keep the cell, potential, and bath settings fixed.',limit:'The longer record contains the shorter record. These measurements are not independent repeats.',records:[['l12extended','Examine 480 ps'],['l12final','Examine 1,920 ps']]},
- {id:'defects',name:'5 / Defect claim',title:'Does the vacancy comparison establish a material effect?',predict:'Predict whether the larger vacancy mean proves that carbon vacancies increase bulk conductivity.',control:'Compare the two complete 1920 ps cells. Examine both heat paths, both measurement halves, and the declared checks.',limit:'Atom removal also changes equilibrium volume and velocity assignment. These single trajectories lack an independent effect uncertainty estimate.',records:[['l12final','Examine perfect reference'],['l12vacancy1920','Examine carbon vacancy']]},
+ {id:'steady',name:'Measurement duration',title:'How much does extending the measurement change the estimate?',predict:'Predict which features should become stable before you use a conductivity estimate.',control:'Compare 480 and 1,920 ps from the same trajectory. Keep the cell, potential, and bath settings fixed.',limit:'The longer record contains the shorter record. These measurements are not independent repeats.',records:[['l12extended','Examine 480 ps'],['l12final','Examine 1,920 ps']]},
+ {id:'defects',name:'Defect comparison',title:'Does the vacancy comparison establish a material effect?',predict:'Predict whether the larger vacancy mean proves that carbon vacancies increase bulk conductivity.',control:'Compare the two complete 1920 ps cells. Examine both heat paths, both measurement halves, and the declared checks.',limit:'Atom removal also changes equilibrium volume and velocity assignment. These single trajectories lack an independent effect uncertainty estimate.',records:[['l12final','Examine perfect reference'],['l12vacancy1920','Examine carbon vacancy']]},
 ] as const;
 
 export function materialEvidencePassed(claim:string,followup:string){
@@ -56,7 +57,7 @@ export function mountMaterialPath(section:HTMLElement,select:HTMLSelectElement){
   {text:'The reservoir temperature targets are inputs. Reservoir power is a measured response, not a fixed input. The slopes of reservoir energy against time give power. Compare energy added and removed before you use either slope.',target:'transport-energy'},
   {text:'A spatial temperature profile gives two interior gradients. Compare time windows, both heat paths, and the full average.',target:'transport-profile'},
   {text:'Periodic boundaries connect the box ends. Heat has two paths between reservoirs. The estimate uses half the reservoir power for each path: κ = power / (2A|∇T|). A is the cross-sectional area. ∇T is the interior temperature gradient.',target:'transport-diagnostic'},
-  {text:'Examine failed screens and sampling limits. A passed local screen does not qualify bulk conductivity or a defect effect.',target:'transport-verdict'},
+  {text:'Compare the declared screens and sampling limits. A passed local screen does not qualify bulk conductivity or a defect effect.',target:'transport-verdict'},
  ];
  const showStep=(index:number)=>{
   step=index;
@@ -72,7 +73,7 @@ export function mountMaterialPath(section:HTMLElement,select:HTMLSelectElement){
   const targetId=step===0&&select.value==='l12vacancy1920'?'transport-vacancy-atoms':steps[step].target;
   const target=guide.ownerDocument.getElementById(targetId)!;
   if(step===0)target.click();else{
-   target.setAttribute('tabindex','-1');target.focus({preventScroll:true});target.scrollIntoView({block:'center',behavior:'auto'});
+   target.setAttribute('tabindex','-1');revealAntaresTarget(target);
   }
  });
  const assess=()=>{

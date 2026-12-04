@@ -15,6 +15,7 @@ import {fusionComponents} from './view/component-catalog.js';
 import {sourceMotionState,targetMotionState} from './view/reactor-motion.js';
 import {setupInspectorLearning} from './course/inspector-learning.js';
 import {surfaceState} from './view/surface-state.js';
+import {mountInspectorTabs,mountInspectorResizer} from '../../ui/workspace/inspector.js';
 
 const shellHost=document.getElementById('atom-shell')!;
 const stage=document.getElementById('marathon-stage')!;
@@ -25,21 +26,11 @@ let beam:ReturnType<typeof setupMarathonModels>|undefined;
 let apparatus:ReturnType<typeof setupApparatus>|undefined;
 let beamView:HTMLElement[]=[];
 const beamTemplate=document.getElementById('beam-template') as HTMLTemplateElement;
-const hosts=new Map<string,HTMLElement>();
-const tabs=document.getElementById('marathon-tabs')!;
 let selected='controls';
 let learning:ReturnType<typeof setupInspectorLearning>;
-function selectTab(key:string){
- selected=key;if(key==='learn')learning.show();
- for(const button of tabs.querySelectorAll<HTMLButtonElement>('button')){button.setAttribute('aria-selected',String(button.dataset.panel===key));button.tabIndex=button.dataset.panel===key?0:-1;}
- for(const [name,host]of hosts)host.hidden=name!==key;
- rail.dispatchEvent(new Event('mass-spinner:panel-visibility',{bubbles:true}));
-}
-for(const [key,label]of [['controls','Controls'],['plots','Plots'],['view','View'],['learn','Learn']]){
- const button=document.createElement('button');button.type='button';button.textContent=label;button.dataset.panel=key;button.setAttribute('role','tab');
- button.addEventListener('click',()=>selectTab(key));button.addEventListener('keydown',event=>{const choices=[...tabs.querySelectorAll<HTMLButtonElement>('button')],index=choices.indexOf(button);const next=event.key==='ArrowRight'?choices[(index+1)%choices.length]:event.key==='ArrowLeft'?choices[(index+choices.length-1)%choices.length]:null;if(next){event.preventDefault();selectTab(next.dataset.panel!);next.focus();}});tabs.append(button);
- const host=document.createElement('section');host.setAttribute('role','tabpanel');host.setAttribute('aria-label',label);hosts.set(key,host);rail.append(host);
-}
+const {panels:hosts,select:selectTab}=mountInspectorTabs(rail,document.getElementById('marathon-tabs')!,{
+ onSelect(key){selected=key;if(key==='learn')learning.show();},
+});
 function dockBeamDisplay(){
  beamView=beamView.filter(node=>node.isConnected);
  const heat=document.querySelector<HTMLElement>('#fusion-apparatus .reactor-heat');
@@ -86,25 +77,4 @@ window.addEventListener('popstate',()=>{learning.cancel();machine=new URL(locati
 learning=setupInspectorLearning(hosts.get('learn')!,{showTab:selectTab,showMachine(value){if(machine===value)return;machine=value;history.pushState(null,'',STUDIES[value].href);mountMachine();shell.setActive(value);}});
 mountMachine();learning.restoreLink();
 
-// Keep enough room for the apparatus while allowing wider plots and long labels.
-const workbench=document.querySelector<HTMLElement>('.marathon-workbench')!;
-const separator=document.createElement('div');separator.className='marathon-resizer';
-separator.setAttribute('role','separator');separator.setAttribute('aria-label','Inspector width');separator.setAttribute('aria-orientation','vertical');separator.setAttribute('aria-controls',rail.id);separator.tabIndex=0;
-rail.before(separator);
-let inspectorWidth=380;
-function resizeInspector(width:number){
- const maximum=Math.max(280,Math.min(720,workbench.clientWidth-360));
- inspectorWidth=Math.max(280,Math.min(maximum,width));
- workbench.style.setProperty('--inspector-width',`${inspectorWidth}px`);
- separator.setAttribute('aria-valuemin','280');separator.setAttribute('aria-valuemax',String(maximum));separator.setAttribute('aria-valuenow',String(Math.round(inspectorWidth)));
- separator.setAttribute('aria-valuetext',`${Math.round(inspectorWidth)} pixels`);
-}
-separator.addEventListener('keydown',event=>{
- const width=event.key==='ArrowLeft'?inspectorWidth+20:event.key==='ArrowRight'?inspectorWidth-20:event.key==='Home'?280:event.key==='End'?720:null;
- if(width!==null){event.preventDefault();resizeInspector(width);}
-});
-separator.addEventListener('pointerdown',event=>{if(event.button!==0)return;separator.setPointerCapture(event.pointerId);event.preventDefault();});
-separator.addEventListener('pointermove',event=>{if(separator.hasPointerCapture(event.pointerId))resizeInspector(workbench.getBoundingClientRect().right-event.clientX);});
-separator.addEventListener('pointerup',event=>{if(separator.hasPointerCapture(event.pointerId))separator.releasePointerCapture(event.pointerId);});
-const inspectorObserver=new ResizeObserver(()=>resizeInspector(inspectorWidth));inspectorObserver.observe(workbench);
-resizeInspector(inspectorWidth);
+mountInspectorResizer(document.querySelector<HTMLElement>('.marathon-workbench')!,rail);
