@@ -3,7 +3,7 @@ import {mkdirSync,readFileSync,writeFileSync,rmSync,copyFileSync} from 'node:fs'
 import {spawnSync} from 'node:child_process';
 import {qualificationPage} from './qualification-page.mjs';
 import {startPage} from './start-page.mjs';
-import {documentationPage,studiesPage} from './documentation-page.mjs';
+import {documentationPage,studiesPage,plasmaModelingPage} from './documentation-page.mjs';
 import {understandingPage} from './understanding-page.mjs';
 import {tsImport} from 'tsx/esm/api';
 const {numberedTutorials}=/** @type {typeof import('../src/apps/marathon/course/guide-topics.js')} */(await tsImport('../src/apps/marathon/course/guide-topics.ts',import.meta.url));
@@ -25,6 +25,7 @@ for(const subject of ['reactor','materials','accelerator'])pages.set(`antares-${
 pages.set('equilibrium',equilibriumPage(readFileSync('docs/EQUILIBRIUM-COMPOSITION.md','utf8')));
 pages.set('start',startPage());
 pages.set('learn',documentationPage());
+pages.set('plasma-modeling',plasmaModelingPage(readFileSync('docs/PLASMA-MODELING.md','utf8')));
 pages.set('studies',studiesPage());
 pages.set('guide',understandingPage(readFileSync('docs/UNDERSTANDING-MASS-SPINNER-02.md','utf8'),revision));
 for(const tutorial of numberedTutorials)pages.set(`tutorial-${tutorial.number}`,understandingPage(readFileSync(`docs/UNDERSTANDING-MASS-SPINNER-${tutorial.number}.md`,'utf8'),revision,tutorial));
