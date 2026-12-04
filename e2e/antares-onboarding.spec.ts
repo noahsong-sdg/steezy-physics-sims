@@ -1,7 +1,8 @@
+import {openMaterialsChapter} from './antares-course.js';
 import {test,expect} from '@playwright/test';
 
 test('material snapshots retain record identity and engineering candidates update the real controls',async({page})=>{
- await page.goto('/antares-materials.html');
+ await page.goto('/antares-materials.html#material-heat-flow');
  await expect(page.locator('#transport-select')).toBeEnabled();
  await page.locator('[data-material-question="defects"]').click();
  await page.locator('[data-material-record="l12vacancy1920"]').click();
@@ -10,7 +11,7 @@ test('material snapshots retain record identity and engineering candidates updat
  await page.locator('#material-process-inspect').click();
  await expect(page.locator('[data-atomic-record="vacancy"]')).toHaveAttribute('aria-pressed','true');
  await expect(page.locator('#atomic-context')).toContainText('431 carbon atoms');
- await page.locator('#transport-lesson').scrollIntoViewIfNeeded();
+ await openMaterialsChapter(page,'Derive and measure heat flow');
  await page.locator('[data-material-record="l12final"]').click();
  await expect(page.locator('#transport-select')).toBeEnabled();
  await expect(page.locator('#material-process-reading')).toContainText('No atom trajectory is shipped for this record');
@@ -18,12 +19,15 @@ test('material snapshots retain record identity and engineering candidates updat
  await expect(page.locator('#material-process-inspect')).toBeDisabled();
  await expect(page.locator('#open-atoms')).toBeDisabled();
  for(const [index,target] of [[1,'transport-energy'],[2,'transport-profile'],[3,'transport-diagnostic'],[4,'transport-verdict']] as const){
+  await page.getByRole('tab',{name:'Learn',exact:true}).click();
   await page.locator(`[data-material-step="${index}"]`).click();
   await page.locator('#material-process-inspect').click();
   await expect(page.locator(`#${target}`)).toBeFocused();
   await expect(page.locator(`#${target}`)).toBeInViewport();
  }
+ await page.getByRole('tab',{name:'Learn',exact:true}).click();
  await expect(page.locator('#material-engineering-boundary')).toContainText('does not use the selected MD estimate');
+ await openMaterialsChapter(page,'Choose which resistance to improve');
  await page.locator('[data-thermal-candidate="a"]').click();
  await expect(page.locator('#thermal-hot')).toHaveValue('850');
  await expect(page.locator('#thermal-k')).toHaveValue('40');
@@ -38,7 +42,7 @@ test('material snapshots retain record identity and engineering candidates updat
 
 
 test('material qualification and altered engineering cases require the stated evidence and mandatory constraints',async({page})=>{
- await page.goto('/antares-materials.html');
+ await page.goto('/antares-materials.html#material-heat-flow');
  await expect(page.locator('#transport-select')).toBeEnabled();
  await page.locator('#material-workshop > summary').click();
  await page.locator('#material-qualified-record').selectOption('coupon');
@@ -58,6 +62,7 @@ test('material qualification and altered engineering cases require the stated ev
  await page.locator('#material-check-numerics').click();
  await expect(page.locator('#material-numerical-feedback')).toContainText('Numerical reasoning is consistent');
  const recipe=await page.request.get('/data/antares-sic-run-recipe.txt');expect(recipe.ok()).toBe(true);expect(await recipe.text()).toContain('400000-step measurement lasts 30 ps');
+ await openMaterialsChapter(page,'Choose which resistance to improve');
  await page.locator('#thermal-transfer-task > summary').click();
  await page.locator('#thermal-practice-case').selectOption('1');
  await page.locator('#thermal-practice-margin').fill('133.3');

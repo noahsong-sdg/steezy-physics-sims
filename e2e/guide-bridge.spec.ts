@@ -11,6 +11,12 @@ test('machine navigation preserves the accepted centrifuge state and inspector k
  await page.keyboard.press('ArrowRight');
  await expect(page.getByRole('tab',{name:'Plots',exact:true})).toBeFocused();
  await expect(page.getByRole('tabpanel',{name:'Plots',exact:true})).toBeVisible();
+ const divider=page.getByRole('separator',{name:'Inspector width'});
+ await expect(divider).toHaveAttribute('aria-valuenow','380');
+ await divider.focus();await divider.press('ArrowLeft');await expect(divider).toHaveAttribute('aria-valuenow','400');
+ await divider.press('Home');await expect(divider).toHaveAttribute('aria-valuenow','280');
+ const handle=(await divider.boundingBox())!;await page.mouse.move(handle.x+handle.width/2,handle.y+handle.height/2);await page.mouse.down();await page.mouse.move(page.viewportSize()!.width-380,handle.y+handle.height/2);await page.mouse.up();
+ await expect(divider).toHaveAttribute('aria-valuenow','380');
  await page.getByRole('link',{name:'Beam Target',exact:true}).click();
  await expect(page).toHaveURL(/marathon\.html\?machine=source$/);
  await expect(page.locator('#fusion-apparatus canvas')).toBeVisible();

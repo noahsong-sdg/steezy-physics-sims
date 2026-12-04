@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 
 test('selected transport calculation exposes both paths and updates with the record',async({page})=>{
- await page.goto('/antares-materials.html');
+ await page.goto('/antares-materials.html#material-heat-flow');
  const select=page.locator('#transport-select');
  await expect(select).toBeEnabled({timeout:30000});
  await page.locator('#transport-worked-calculation > summary').click();

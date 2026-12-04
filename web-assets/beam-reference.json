@@ -7,7 +7,7 @@
     "numpy": "2.4.6"
   },
   "source": "scripts/antares/beam-reference.py",
-  "scriptSHA256": "62c82b3e5ff53bf5e4f82d34b5a7ff2f4a7fdde96279d04b19ac599fe6c418f0",
+  "scriptSHA256": "2dd7f686a990ba0f2184fbc7b162fb1cb79ffd9646722e31918961505f1acc8e",
   "method": "Xtrack CPU; expanded drifts; mat-kick-mat quadrupoles; px=px/p0 equals slope at delta=0 in the paraxial comparison.",
   "scope": "Five lossless, monoenergetic, zero-offset probes. No apertures, errors, self-fields or measurements.",
   "units": [
@@ -122,5 +122,91 @@
     "slopeRad": 1e-09
   },
   "maxPositionError": 1.0842021724855044e-19,
-  "maxSlopeError": 2.168404344971009e-19
+  "maxSlopeError": 2.168404344971009e-19,
+  "expanded": {
+    "offsetM": 0.0005,
+    "apertureM": 0.0015,
+    "samplesPerElement": 32,
+    "method": "Xtrack shifted mat-kick-mat quadrupoles; expanded drifts; LimitEllipse after each slice; canonical px,py converted to slopes by 1+delta.",
+    "scope": "Four deterministic nonzero-momentum-error probes; displaced magnetic centers; circular sampled-aperture survival. Not a distribution-level validation or exact wall-crossing reference.",
+    "probes": [
+      {
+        "initial": [
+          0.0001,
+          0,
+          0.0001,
+          0
+        ],
+        "delta": -0.03,
+        "survived": true,
+        "lossBracketM": null,
+        "final": [
+          0.001319337056357103,
+          0.0017469801163600095,
+          0.00014456849850597882,
+          -0.00043674502909000123
+        ]
+      },
+      {
+        "initial": [
+          0.0002,
+          0.001,
+          0.0003,
+          -0.001
+        ],
+        "delta": 0.03,
+        "survived": false,
+        "lossBracketM": [
+          1.049999999999999,
+          1.057812499999999
+        ],
+        "final": [
+          0.00134875462169406,
+          0.002654030439303823,
+          -0.0006584230656390785,
+          0.0006381910708364623
+        ]
+      },
+      {
+        "initial": [
+          0.001,
+          0.002,
+          0.0002,
+          0.001
+        ],
+        "delta": -0.03,
+        "survived": false,
+        "lossBracketM": [
+          0.21875,
+          0.2265625
+        ],
+        "final": [
+          0.0014531250000000004,
+          0.002,
+          0.0004265625000000002,
+          0.001
+        ]
+      },
+      {
+        "initial": [
+          0.0001,
+          0.004,
+          0.0001,
+          0.004
+        ],
+        "delta": 0.03,
+        "survived": false,
+        "lossBracketM": [
+          0.234375,
+          0.2421875
+        ],
+        "final": [
+          0.0010687500000000007,
+          0.004,
+          0.0010687500000000007,
+          0.004
+        ]
+      }
+    ]
+  }
 }
