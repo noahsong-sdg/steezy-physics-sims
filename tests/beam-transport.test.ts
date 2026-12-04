@@ -23,6 +23,19 @@ test('zero gradient recovers a 1.3 m drift for every particle',()=>{
  const r=trackBeam({...DEFAULT_BEAM,gradient:0,aperture:.01});close(LATTICE.reduce((s,e)=>s+e.length,0),1.3);
  for(const [i,p] of r.particles.entries()){close(p.x,r.initial[i].x+1.3*r.initial[i].xp);close(p.y,r.initial[i].y+1.3*r.initial[i].yp);}
 });
+test('checked step endpoints recover whole-element maps with momentum spread and displaced magnets',()=>{
+ const result=trackBeam({...DEFAULT_BEAM,spread:.05,offset:.0005,aperture:.01,count:32,steps:64});
+ assert.equal(result.fraction,1);
+ for(const [index,initial] of result.initial.entries()){
+  let q={...initial};
+  for(const element of LATTICE){
+   const k=element.sign*DEFAULT_BEAM.gradient/rigidity(DEFAULT_BEAM.energy)/(1+q.delta),offset=element.sign?.0005:0;
+   const [x,xp]=apply(lens(k,element.length),q.x-offset,q.xp),[y,yp]=apply(lens(-k,element.length),q.y,q.yp);
+   q={x:x+offset,xp,y,yp,delta:q.delta};
+  }
+  for(const key of ['x','xp','y','yp','delta'] as const)close(result.particles[index][key],q[key]);
+ }
+});
 test('input seeds reproduce raw states; losses never re-enter or create transmission',()=>{
  const p={...DEFAULT_BEAM,aperture:.0002};const a=trackBeam(p),b=trackBeam(p);assert.deepEqual(a,b);
  assert.equal(a.survivors.length+a.losses.length,p.count);assert.ok(a.fraction<1);

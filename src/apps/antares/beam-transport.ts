@@ -32,7 +32,10 @@ function advance(q:Particle,k:number,offset:number,length:number):Particle{
 export const APERTURE_TOLERANCE=1e-8;
 /** Exact maps, conservative continuous-aperture enclosure; unresolved 10 nm bands count as lost. */
 export function apertureCrossing(q:Particle,k:number,offset:number,length:number,aperture:number):{distance:number;particle:Particle}|null{
- const end=advance(q,k,offset,length),r0=Math.hypot(q.x,q.y),r1=Math.hypot(end.x,end.y);
+ return crossingBeforeEndpoint(q,k,offset,length,aperture,advance(q,k,offset,length));
+}
+function crossingBeforeEndpoint(q:Particle,k:number,offset:number,length:number,aperture:number,end:Particle):{distance:number;particle:Particle}|null{
+ const r0=Math.hypot(q.x,q.y),r1=Math.hypot(end.x,end.y);
  if(r0>=aperture)return {distance:0,particle:q};
  // |x''| and |y''| bounds follow from the absolute hyperbolic majorant of the map.
  const w=Math.sqrt(Math.abs(k)),u=w*length,c=Math.cosh(u),t=w?Math.sinh(u)/w:length;
@@ -74,12 +77,13 @@ export function trackBeam(parameters:BeamInput,method:'exact'|'split'='exact'){
   beam.forEach((q,i)=>{
    if(!alive[i])return;
    const k=element.sign*p.gradient/rigidity(p.energy)/(1+q.delta),dx=element.sign?p.offset:0;
-   const crossing=method==='exact'?apertureCrossing(q,k,dx,h,p.aperture):null;
+   const end=method==='exact'?advance(q,k,dx,h):null;
+   const crossing=end?crossingBeforeEndpoint(q,k,dx,h,p.aperture,end):null;
    if(crossing){Object.assign(q,crossing.particle);alive[i]=false;losses.push({s:s+crossing.distance,x:q.x,y:q.y});if(i<paths.length)paths[i].push({s:s+crossing.distance,x:q.x,y:q.y});return;}
-   for(const [axis,slope,sign,center] of [['x','xp',1,dx],['y','yp',-1,0]] as const){
+   if(end)Object.assign(q,end);
+   else for(const [axis,slope,sign,center] of [['x','xp',1,dx],['y','yp',-1,0]] as const){
     let x=q[axis]-center,v=q[slope];
-    if(method==='exact')[x,v]=apply(lens(sign*k,h),x,v);
-    else{v-=sign*k*x*h/2;x+=v*h;v-=sign*k*x*h/2;}
+    v-=sign*k*x*h/2;x+=v*h;v-=sign*k*x*h/2;
     q[axis]=x+center;q[slope]=v;
    }
    if(i<paths.length)paths[i].push({s:s+h,x:q.x,y:q.y});

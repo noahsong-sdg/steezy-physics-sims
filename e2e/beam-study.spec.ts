@@ -22,7 +22,18 @@ test('graduate beam study links dimensional controls, calculated figures, deriva
  expect(record.result.initial).toHaveLength(512);expect(record.result.losses.length).toBeGreaterThan(0);expect(record.model).toBe('linear-hard-edge-v1');expect(record.reference.status).toBe('numerically verified');expect(record.source).toMatch(/^[a-f0-9]{40}$/);
  expect(record.result.parameters.beta).toBe(.5);expect(record.result.parameters.offset).toBe(.0005);expect(record.pairedComparison).toHaveLength(4);expect(record.comparison[0].setting.gradient).toBe(8);expect(record.comparison[1].setting.gradient).toBe(12);
  await page.getByRole('tab',{name:'Controls',exact:true}).click();
- await page.locator('#beam-gradient').fill('');await expect(page.locator('#beam-error')).toContainText('Calculation paused');
+ await page.locator('#beam-gradient').fill('');await expect(page.getByRole('alert')).toBeVisible();await expect(page.getByRole('alert')).toContainText('Calculation paused');
  await page.locator('#beam-gradient').fill('8');await expect(page.locator('#beam-error')).toBeEmpty();
+ // Saving A replaces its cached runs; subsequent B edits must retain that saved population.
+ await page.getByRole('tab',{name:'Learn',exact:true}).click();
+ await page.getByRole('button',{name:'Keep current inputs as setting A'}).click();
+ await page.getByRole('tab',{name:'Controls',exact:true}).click();
+ await page.locator('#beam-gradient').fill('10');
+ await page.getByRole('tab',{name:'Learn',exact:true}).click();
+ const savedDownload=page.waitForEvent('download');await page.locator('#beam-export').click();
+ const saved=JSON.parse(await fs.readFile((await (await savedDownload).path())!,'utf8'));
+ expect(saved.comparison[0].setting.gradient).toBe(8);expect(saved.comparison[1].setting.gradient).toBe(10);
+ expect(saved.comparison[0].runs).not.toEqual(record.comparison[0].runs);
+ expect(saved.result.parameters.gradient).toBe(10);expect(saved.pairedComparison).toHaveLength(4);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);expect(errors).toEqual([]);
 });
