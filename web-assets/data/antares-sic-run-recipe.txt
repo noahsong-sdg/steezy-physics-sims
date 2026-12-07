@@ -7,7 +7,16 @@ The short measurement can fail local screens. Keep those failures.
 No new simulation was performed to write this recipe.
 
 Source baseline
-c7a2e421de292689d2fb5dc75ab045c64836011a
+cffd918afca6f8e6aebd5d1abaacea3f788f43bb
+The current site no longer contains the research runner. Use this public archived
+revision, which tracks the runner, its sic_pilot.py dependency, analyzer, exporter,
+block study, lockfile, and protocol. Do not run these commands in current main.
+
+git clone https://github.com/noahsong-sdg/steezy-physics-sims.git atom-planetarium-reproduction
+cd atom-planetarium-reproduction
+git checkout --detach cffd918afca6f8e6aebd5d1abaacea3f788f43bb
+
+All subsequent commands run from this historical checkout.
 Runner: scripts/antares/sic_transport.py
 Analysis: scripts/antares/analyze_transport.py
 Export: scripts/antares/export_transport.py
@@ -69,7 +78,7 @@ scientific/antares/.venv-reproduce/bin/python scripts/antares/export_transport.p
 
 Interpretation
 Reservoir-energy slopes give power; target temperatures do not prescribe power.
-The periodic box provides two heat paths, each with half the reservoir power.
+The estimator assumes symmetric periodic heat paths, each with half the power.
 Each conductivity estimate uses its fitted interior gradient and the transverse area.
 Examine both branches, energy balance, blocks, and measurement halves.
 Compare source hashes and declared settings before comparing exported observables.
@@ -82,17 +91,17 @@ https://docs.lammps.org/compute_temp.html
 https://docs.lammps.org/fix_langevin.html
 
 Graduate extension: timestep and matched block analysis
-The historical baseline above keeps its original commands and source identity.
-The current runner also accepts --timestep-fs, with the same 0.075 fs default.
+The pinned historical runner accepts --timestep-fs, with the same 0.075 fs default.
 For a 0.0375 fs comparison, double every stage count to match physical duration.
 Do not compare equal step counts as equal elapsed times.
 The profile and energy output intervals remain step-based.
 Report their physical intervals when comparing timesteps.
 
 Recompute conductivity within matched time blocks:
-scientific/antares/.venv-reproduce/bin/python scripts/antares/study_transport_blocks.py scientific/antares/runs/reproduce-30ps --frames-per-block 10 --output blocks-10.json
-Repeat with 20 and 40 frames per block for this 400000-step measurement.
-Each setting retains at least four complete blocks and discards no frames.
+scientific/antares/.venv-reproduce/bin/python scripts/antares/study_transport_blocks.py scientific/antares/runs/reproduce-30ps --frames-per-block 2 --output blocks-2.json
+Repeat with 5 and 10 frames per block for this 400000-step measurement.
+The 40 profile frames give 20, 8, and 4 complete blocks, respectively.
+No frames are discarded. A 40-frame block would leave only one block and is invalid.
 Compare the error estimate against physical block duration.
 Each block fits reservoir power and both profile gradients from the same interval.
 The output retains source hashes and every block estimator input.

@@ -62,19 +62,6 @@ test('accepted physics refresh preserves an explicitly owned camera through relo
  assert.ok(new THREE.Vector3(...after.target).distanceTo(new THREE.Vector3(...before.target))<1e-12);
 });
 
-test('reference drive glyphs use the final scheduled current after leaving a cut-power transient',async t=>{
- const f=await fixture(t);f.change('fuel-motion-time',.4);(f.doc.getElementById('fuel-power') as HTMLButtonElement).click();await f.ui.run();await flush();
- assert.equal(f.built.at(-1).tools.drive.state.currentA,0);
- for(const mode of ['equilibrium','flow']){
-  f.change('fuel-motion-mode',mode,'change');
-  assert.equal(f.ui.latest.result.samples.at(-1).currentA,0);
-  assert.equal(f.built.at(-1).tools.drive.state.currentA,0,`${mode} reference current must agree with the final scheduled reference state.`);
-  assert.equal(f.built.at(-1).tools.drive.group.getObjectByName('J').visible,false);
-  f.change('fuel-motion-mode','transport','change');f.change('fuel-motion-time',.8);
-  assert.equal(f.built.at(-1).tools.drive.state.currentA,0);
- }
-});
-
 test('pinned comparisons retain a shared SI camera after portrait resize with different geometry',async t=>{
  const f=await fixture(t);(f.doc.querySelector('[aria-label="Pin accepted experiment as comparison A"]') as HTMLButtonElement).click();await flush();
  assert.equal(f.viewers.length,2);

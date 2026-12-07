@@ -17,8 +17,7 @@ test('assumed failure limits stop the model, show the cause and restore the hard
  await expect(page.locator('#fuel-failure')).toBeVisible();await expect(page.locator('#fuel-render .apparatus-frame').first()).toHaveAttribute('data-failure-state','failed');
  await expect(page.locator('#fuel-failure').getByRole('button',{name:'Rewind',exact:true})).toBeDisabled();
  await info.attach('failure-illustration',{body:await page.screenshot(),contentType:'image/png'});
- await page.locator('#fuel-motion-mode').selectOption('equilibrium');await expect(page.locator('#fuel-failure')).toBeHidden();
- await page.locator('#fuel-motion-mode').selectOption('transport');await expect(page.locator('#fuel-failure')).toBeVisible();
+ await expect(page.getByRole('combobox',{name:'Gas view',exact:true})).toHaveCount(0);
  await page.locator('#fuel-failure').getByRole('button',{name:'Change limits',exact:true}).click();
  await expect(pressure).toBeFocused();
  await pressure.fill('1000');await expect(page.locator('#fuel-export')).toBeEnabled({timeout:30_000});
@@ -32,7 +31,7 @@ test('assumed failure limits stop the model, show the cause and restore the hard
  await expect(liner).toBeFocused();
  await liner.fill('1800');await expect(page.locator('#fuel-export')).toBeEnabled({timeout:30_000});
  await expect(page.locator('#fuel-failure')).toBeHidden();
- await pressure.fill('');await expect(page.locator('#fuel-failure')).toContainText('Check failure limits');await expect(page.locator('#fuel-export')).toBeDisabled();
+ await pressure.fill('');await expect(page.getByRole('status').filter({hasText:'Check failure limits'})).toBeVisible();await expect(page.locator('#fuel-export')).toBeDisabled();
  await pressure.fill('1000');await expect(page.locator('#fuel-export')).toBeEnabled({timeout:30_000});
  await page.getByRole('tab',{name:'View',exact:true}).click();await expect(page.locator('#fuel-failure')).toBeHidden();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);

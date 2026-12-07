@@ -45,6 +45,7 @@ export function understandingPage(markdown,revision,tutorial){
    if(href.startsWith('/?')){
     const target=new URL(href,'https://mass-spinner.invalid'),params=target.searchParams,action=params.get('try');
     if(params.get('level')!=='2'||!action||!guideActions.has(action))throw new Error(`Unknown guide action: ${href}`);
+    target.pathname='/marathon.html';
     params.set('lesson',ownPath+(section?`#${section}`:''));
     return `<a data-guide-action="${action}" target="_top" href="${escape(target.pathname+target.search)}">${label}</a>`;
    }

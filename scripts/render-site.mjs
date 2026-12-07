@@ -20,7 +20,7 @@ releaseSourceBase(revision);
 rmSync(directory,{recursive:true,force:true});
 mkdirSync(directory);
 const pages=new Map();
-for(const name of ['index','marathon','marathon-course','smes','antares'])pages.set(name,readFileSync(`${name}.html`,'utf8'));
+for(const name of ['index','why','marathon','marathon-course','smes','antares'])pages.set(name,readFileSync(`${name}.html`,'utf8'));
 for(const subject of ['reactor','materials','accelerator'])pages.set(`antares-${subject}`,readFileSync('antares.html','utf8'));
 pages.set('equilibrium',equilibriumPage(readFileSync('docs/EQUILIBRIUM-COMPOSITION.md','utf8')));
 pages.set('start',startPage());

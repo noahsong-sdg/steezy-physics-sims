@@ -28,6 +28,7 @@ These rules govern every AI and human contribution to **Atom Planetarium**. Foll
    - Internal AI audit reports, stage reviews, diagnostics, and raw multi-MB debugging dumps must **never** be placed in `web-assets/`, `public/`, or linked from user-facing HTML. Keep deployed `release/` lean and intentional.
 5. **One shared design-token & shell contract.**
    - No agent may introduce a standalone CSS palette, duplicate KaTeX copy, base64-inlined font blob, or regex-patched external HTML monolith. Every lab consumes the shared design tokens, shared typography, shared header shell, and Vite pipeline.
+   - Typography is Michroma for the wordmark and headings (`var(--ap-display)`) and Space Grotesk for all other text (`var(--ap-sans)`). Do not add another font family or a CDN font link. `tests/typography.test.ts` enforces this.
    - Never mount inactive machines' DOM eagerly on another route, and create auxiliary popovers/editors on demand rather than pre-mounting hundreds of hidden elements at boot.
 6. **1 worktree = 1 active PR (auto-delete on merge).**
    - Never spawn dated directory copies (`*-attempt1`, `*-delivery`, `*-final`) for experiments. Use git branches, delete worktrees immediately on merge/abandon, and write solver outputs to gitignored `runs/` directories—never top-level folders in `~/Developer/`.
