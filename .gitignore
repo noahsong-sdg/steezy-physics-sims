@@ -50,3 +50,5 @@ test-results/
 .site/
 
 output/
+cad/.venv/
+cad/out/
