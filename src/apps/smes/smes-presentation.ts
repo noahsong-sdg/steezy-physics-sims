@@ -527,7 +527,7 @@ function buildLimits(c: Ctx): void {
   const glow = q<SVGCircleElement>(c.stage, '[data-glow]');
   const dotsG = q<SVGGElement>(c.stage, '[data-dots]');
   const N_DOTS = 10;
-  dotsG.innerHTML = Array.from({ length: N_DOTS }, () => '<circle r="3" fill="#d98d4a"></circle>').join('');
+  dotsG.innerHTML = Array.from({ length: N_DOTS }, () => '<circle r="3" fill="var(--ap-accent)"></circle>').join('');
   const dots = Array.from(dotsG.querySelectorAll('circle'));
   const rows = Array.from(c.stage.querySelectorAll<HTMLElement>('[data-r]'));
   const state = { heat: 0, ang: 0, last: 0 };
@@ -544,7 +544,8 @@ function buildLimits(c: Ctx): void {
       d.setAttribute('r', (2.4 + 1.6 * state.heat * pulse + (i % 3 === 0 ? 0.8 : 0)).toFixed(2));
       d.setAttribute('fill', `rgb(${Math.round(217 + 38 * state.heat)},${Math.round(141 + 73 * state.heat)},${Math.round(74 + 86 * state.heat)})`);
     });
-    glow.setAttribute('stroke', `rgba(217,141,74,${(0.25 + 0.5 * state.heat * pulse).toFixed(2)})`);
+    glow.setAttribute('stroke', 'var(--ap-accent)');
+    glow.setAttribute('stroke-opacity', (0.25 + 0.5 * state.heat * pulse).toFixed(2));
     glow.setAttribute('stroke-width', (2 + 5 * state.heat * pulse).toFixed(1));
   };
 
@@ -946,7 +947,7 @@ export function mountSmesPresentation(host: HTMLElement, onApplyScenario: (scena
     notesBtn.textContent = `Notes (${def.notes.length})`;
     notes.innerHTML = `<div class="sp-notes__in"><div class="sp-notes__grid">
       <section><h3>Equations and method</h3><ul>${def.notes.map((n) => `<li>${n}</li>`).join('')}</ul></section>
-      <section><h3>Provenance</h3><p>${def.prov}</p><a href="#scope">Scope &amp; Trust</a></section></div></div>`;
+      <section><h3>Provenance</h3><p>${def.prov}</p><a href="#deep">Uncertainties</a></section></div></div>`;
   };
 
   const setNotes = (open: boolean): void => {
