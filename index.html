@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <script>if (['level', 'machine', 'system', 'guide'].some(key => new URLSearchParams(location.search).has(key))) location.replace('/marathon.html' + location.search + location.hash);</script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Atom Planetarium — A collection of working physics</title>
+  <title>atom planetarium</title>
   <meta name="description" content="Explore four engineering studies: rotating plasma, fusion beam targets, superconducting energy storage, and microreactor materials." />
   <link rel="canonical" href="https://atom-planetarium.pages.dev/" />
   <meta property="og:type" content="website" />
@@ -22,35 +22,43 @@
   <a class="gallery-skip" href="#collection">Skip to collection</a>
   <div id="atom-shell"></div>
   <main id="collection">
-    <header class="gallery-intro">
-      <h1>A collection of<br />working physics.</h1>
-      <p>Machines become more interesting at their limits. Follow the heat, the particles, and the energy through four engineering studies.</p>
-    </header>
-    <article class="gallery-lead">
-      <a class="gallery-image gallery-lead-image" href="/marathon.html" aria-label="Explore Marathon Plasma Centrifuge"><img src="/renders/centrifuge.png" alt="Cutaway rendering of the plasma centrifuge assembly" fetchpriority="high" /></a>
-      <div class="gallery-lead-copy">
-        <p class="gallery-caption">Rotation, transport, and a tungsten wall</p>
-        <h2><a href="/marathon.html">Marathon Plasma Centrifuge</a></h2>
-        <p class="gallery-question">How much isotope separation develops before the liner reaches its temperature limit?</p>
-        <p class="gallery-method">Electrical drive spins the gas; collisions, diffusion, and wall cooling determine the separation.</p>
-        <a class="gallery-enter" href="/marathon.html">Enter the study <span aria-hidden="true">↗</span></a>
-      </div>
-    </article>
-    <section class="gallery-studies" aria-label="Further studies">
-      <article class="gallery-study">
-        <a class="gallery-image" href="/marathon.html?machine=source" aria-label="Explore Marathon D-T Beam Target"><img src="/renders/beam-target.png" alt="Rendering of the beam-target assembly" loading="lazy" /></a>
-        <div class="gallery-study-copy"><p class="gallery-caption">A beam meets a material</p><h2><a href="/marathon.html?machine=source">Marathon D-T Beam Target</a></h2><p>Depth-resolved deuteron stopping (Geant4 ICRU49), Bosch-Hale fusion yield, isotope depletion, and pulsed backing conduction.</p><a class="gallery-enter" href="/marathon.html?machine=source">Follow the beam <span aria-hidden="true">↗</span></a></div>
-      </article>
-      <article class="gallery-study">
-        <a class="gallery-image" href="/smes.html" aria-label="Explore SMES Energy Storage"><img src="/smes/hero_top.jpg" alt="Overhead rendering of a superconducting toroidal magnet" loading="lazy" /></a>
-        <div class="gallery-study-copy"><p class="gallery-caption">The cost of cycling a magnetic field</p><h2><a href="/smes.html">SMES Energy Storage</a></h2><p>Can magnetic storage smooth a 20 MW load more cheaply than supercapacitors? Compare the magnet, converter, cooling, and replacement costs.</p><a class="gallery-enter" href="/smes.html">Open the workbench <span aria-hidden="true">↗</span></a></div>
-      </article>
-      <article class="gallery-study">
-        <a class="gallery-image" href="/antares.html" aria-label="Explore Antares Microreactor"><img src="/renders/antares.png" alt="Cutaway rendering of a heat-pipe microreactor" loading="lazy" /></a>
-        <div class="gallery-study-copy"><p class="gallery-caption">From reactor anatomy to atomic motion</p><h2><a href="/antares.html">Antares Microreactor</a></h2><p>Exploratory cutaway of heat-pipe microreactor subsystems, TRISO fuel coatings, and recorded SiC molecular dynamics.</p><a class="gallery-enter" href="/antares.html">Look inside <span aria-hidden="true">↗</span></a></div>
-      </article>
-    </section>
-    <footer class="gallery-footer"><span>Atom Planetarium</span><p>Four machines. Many ways to ask what holds.</p><a href="/learn.html">Docs & tutorials ↗</a></footer>
+    <h1 class="gallery-title">atom planetarium · collection</h1>
+    <ul class="gallery-grid" aria-label="Studies">
+      <li class="gallery-panel" data-study="centrifuge">
+        <a href="/marathon.html">
+          <img src="/renders/centrifuge.png" alt="" fetchpriority="high" />
+          <span class="gallery-copy">
+            <span class="gallery-name">Marathon Plasma Centrifuge</span>
+          </span>
+        </a>
+      </li>
+      <li class="gallery-panel" data-study="source">
+        <a href="/marathon.html?machine=source">
+          <img src="/renders/beam-target.png" alt="" />
+          <span class="gallery-copy">
+            <span class="gallery-name">Marathon D–T Beam Target</span>
+            <span class="gallery-wip">(wip)</span>
+          </span>
+        </a>
+      </li>
+      <li class="gallery-panel" data-study="smes">
+        <a href="/smes.html">
+          <img src="/smes/hero_top.jpg" alt="" />
+          <span class="gallery-copy">
+            <span class="gallery-name">SMES</span>
+          </span>
+        </a>
+      </li>
+      <li class="gallery-panel" data-study="antares">
+        <a href="/antares.html">
+          <img src="/renders/antares.png" alt="" />
+          <span class="gallery-copy">
+            <span class="gallery-name">Antares Microreactor</span>
+            <span class="gallery-wip">(wip)</span>
+          </span>
+        </a>
+      </li>
+    </ul>
   </main>
   <script type="module" src="/src/apps/gallery/gallery.ts"></script>
 </body>

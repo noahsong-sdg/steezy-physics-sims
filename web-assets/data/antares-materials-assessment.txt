@@ -1,0 +1,96 @@
+Materials assessment: qualify the reference before estimating a vacancy effect
+
+Deliverable
+Write a short technical paper with executable analysis, raw-input hashes, plots,
+and an explicit decision. Ask someone who did not write the analysis to reproduce
+one estimate and examine its assumptions. Record that review separately from
+software tests. Neither an online visit nor successful arithmetic certifies skill.
+
+Reference and observation
+Begin with the pristine SiC record selected on the materials page. Derive the
+reservoir-power / (2 area gradient) estimator, units, and branch averaging.
+Recompute a complete-record estimate and matched 16-, 8-, and 4-block estimates.
+Explain why mean(block ratios), ratio of block means, and full-record regression
+need not agree. Report signed gradients and power imbalance as well as kappa.
+Retain failed screens. Do not infer stationarity from a small standard error.
+A plateau with only four blocks is weak evidence; identify the next observation
+that would discriminate slow correlation from drift. One long prefix and its
+shorter prefixes are one preparation, not independent repeats.
+
+Archived evidence and remaining gates
+The shipped 480 ps and 1920 ps pristine records and the 1920 ps carbon-vacancy
+record all report true for their 15 local checks. The pristine records share seed
+829173 and a trajectory prefix. These observations support inspection of this
+calculation; they do not supply independent pristine preparations, a timestep
+study, a geometry extrapolation, or matched physical validation. The vacancy run
+uses the same seed number but removing an atom does not preserve paired initial
+velocities. A vacancy effect is therefore not established. The public records
+are retained as evidence, rather than relabeled as a completed qualification.
+
+Bounded next calculation (not performed by this assignment)
+Use the public pinned checkout and environment in antares-sic-run-recipe.txt.
+Before running, archive a prediction, acceptable change in slopes/temperature/
+energy drift, numerical tolerance, and the effect size relevant to the intended
+thermal decision. Justify those choices in physical units. Do not tune them to
+new results. Retain the pinned reference input and all preparation histories.
+
+A first timestep check matches the recipe's 30 ps measurement and all preparation
+and drive durations; it is a feasibility check, not a converged transport result.
+Baseline: 0.075 fs, equilibration 160000, relaxation 80000, drive 200000,
+measurement 400000. Comparison command (after recipe environment setup):
+
+scientific/antares/.venv-reproduce/bin/python scripts/antares/sic_transport.py --potential scientific/antares/sources/SiC_Erhart-Albe.tersoff --output scientific/antares/runs/timestep-half --transverse 3 --length 12 --seed 829173 --timestep-fs 0.0375 --equilibration 320000 --relaxation 160000 --drive 400000 --measurement 800000
+
+Analyze with analyze_transport.py; archive a failed result without weakening its
+screens. At half timestep, 80 profile frames cover the same 30 ps. Use block
+widths 4, 10, 20 to match the baseline's 2, 5, 10 frames in physical duration.
+Differences include chaotic trajectory divergence; compare estimators and
+histories, not atom-by-atom trajectory identity.
+
+If this pilot is feasible, propose (do not silently launch) a fixed-budget pristine
+qualification: match physical durations at both timesteps; use independent
+preparations with disjoint velocity/hot/cold seed sets; inspect discarded-window
+sensitivity and longer records; vary drive, bath coupling, length, and transverse
+area one at a time. Identify a matched primary experiment or independent transport
+method with specimen conditions and extraction uncertainty. Static lattice
+agreement alone cannot qualify anharmonic transport. Stop at the budget boundary
+and report which gates remain open. No admissible bulk range follows merely from
+passing the local screens. Only then design a paired vacancy comparison with
+matched geometry, state, uncertainty, and vacancy concentration.
+
+Worked transfer practice (the numerical check below is intentionally supplied)
+A reviewer proposes a homogeneous slab with thickness 0.8 mm, area 2 cm^2,
+heat rate 8 W, hot boundary 1100 K, and temperature limit 1250 K. A separate,
+hypothetical qualified property dossier supplies kappa = 12 to 20 W/(m K)
+over this temperature interval. These are exercise inputs, not Antares data.
+1. Derive the worst-case temperature rise and remaining margin. State units and
+   show which endpoint controls the result before calculating.
+2. Re-evaluate if an unknown contact resistance is added. State exactly what is
+   identifiable and what measurement would resolve the remaining decision.
+3. Replace the supplied dossier with the selected finite-cell MD estimate.
+   Explain whether the same numerical answer remains an admissible decision.
+4. A colleague gives the two path estimates independent bootstrap samples.
+   Explain the lost dependence and design a matched resampling procedure.
+
+Reviewer rubric (record evidence, not points or badges)
+Correctness: independently recompute the slab result (rise 2.667 K at kappa=12,
+margin 147.333 K) and the raw-record slopes/units. Discuss arithmetic tolerance.
+Inference: require a conditional answer for unknown contact resistance and reject
+unqualified substitution of finite-cell conductivity for the dossier.
+Reproducibility: execute one archived analysis in a clean environment, verify
+inputs and source revision, and explain any difference from the declared estimate.
+Experimental design: require matched physical time, independent preparations,
+preserved branch/reservoir covariance, a finite budget, and predeclared criteria.
+Engineering: connect property requirements to a decision and a discriminating next
+measurement. A justified refusal to claim a vacancy effect is a successful result.
+Independent transfer assessment
+Before the learner submits the reference analysis, the reviewer privately selects
+a different thickness, area, heat rate, property interval, and temperature limit.
+Include one case with unknown contact resistance and one inadmissible property
+substitution. Keep the parameters and independently calculated answer key out of
+the learning page and this public download until the learner is ready. Archive the
+learner prediction before revealing the answer. Assess the reasoning using the
+rubric above, not recollection of the worked numbers.
+
+Outstanding review: real learner transfer and independent scientific review must
+be observed; neither is established by this downloadable exercise.

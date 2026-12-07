@@ -6,39 +6,31 @@ import './centrifuge/fuel-playground.css';
 import './beam/coupled-target.css';
 import '../../ui/controls/precise-controls.css';
 import './workspace.css';
-import {mountAtomShell,DEFAULT_SCOPES} from '../../ui/shell/shell.js';
+import {mountAtomShell,STUDIES} from '../../ui/shell/shell.js';
 import {setupPreciseControls} from '../../ui/controls/precise-controls.js';
 import {setupFuelCentrifuge} from './centrifuge/fuel-centrifuge-ui.js';
 import {setupMarathonModels} from './beam/marathon-ui.js';
 import {setupApparatus} from './view/apparatus-ui.js';
 import {fusionComponents} from './view/component-catalog.js';
 import {sourceMotionState,targetMotionState} from './view/reactor-motion.js';
+import {setupInspectorLearning} from './course/inspector-learning.js';
 import {surfaceState} from './view/surface-state.js';
+import {mountInspectorTabs,mountInspectorResizer} from '../../ui/workspace/inspector.js';
 
 const shellHost=document.getElementById('atom-shell')!;
 const stage=document.getElementById('marathon-stage')!;
 const rail=document.getElementById('marathon-inspector')!;
-const thesis=document.getElementById('marathon-thesis')!;
 let machine:'source'|'centrifuge'=new URL(location.href).searchParams.get('machine')==='source'?'source':'centrifuge';
 let fuel:ReturnType<typeof setupFuelCentrifuge>|undefined;
 let beam:ReturnType<typeof setupMarathonModels>|undefined;
 let apparatus:ReturnType<typeof setupApparatus>|undefined;
 let beamView:HTMLElement[]=[];
 const beamTemplate=document.getElementById('beam-template') as HTMLTemplateElement;
-const hosts=new Map<string,HTMLElement>();
-const tabs=document.getElementById('marathon-tabs')!;
 let selected='controls';
-function selectTab(key:string){
- selected=key;
- for(const button of tabs.querySelectorAll<HTMLButtonElement>('button')){button.setAttribute('aria-selected',String(button.dataset.panel===key));button.tabIndex=button.dataset.panel===key?0:-1;}
- for(const [name,host]of hosts)host.hidden=name!==key;
- rail.dispatchEvent(new Event('mass-spinner:panel-visibility',{bubbles:true}));
-}
-for(const [key,label]of [['controls','Controls'],['plots','Plots'],['view','View']]){
- const button=document.createElement('button');button.type='button';button.textContent=label;button.dataset.panel=key;button.setAttribute('role','tab');
- button.addEventListener('click',()=>selectTab(key));button.addEventListener('keydown',event=>{const choices=[...tabs.querySelectorAll<HTMLButtonElement>('button')],index=choices.indexOf(button);const next=event.key==='ArrowRight'?choices[(index+1)%choices.length]:event.key==='ArrowLeft'?choices[(index+choices.length-1)%choices.length]:null;if(next){event.preventDefault();selectTab(next.dataset.panel!);next.focus();}});tabs.append(button);
- const host=document.createElement('section');host.setAttribute('role','tabpanel');host.setAttribute('aria-label',label);hosts.set(key,host);rail.append(host);
-}
+let learning:ReturnType<typeof setupInspectorLearning>;
+const {panels:hosts,select:selectTab}=mountInspectorTabs(rail,document.getElementById('marathon-tabs')!,{
+ onSelect(key){selected=key;if(key==='learn')learning.show();},
+});
 function dockBeamDisplay(){
  beamView=beamView.filter(node=>node.isConnected);
  const heat=document.querySelector<HTMLElement>('#fusion-apparatus .reactor-heat');
@@ -51,12 +43,11 @@ function dockBeamDisplay(){
 function mountMachine(){
  fuel?.setActive(machine==='centrifuge');beam?.setActive(machine==='source');
  const parked=document.getElementById('beam-host')!;
- parked.append(...stage.children);for(const host of hosts.values())parked.append(...host.children);
+ parked.append(...stage.children);for(const [key,host]of hosts)if(key!=='learn')parked.append(...host.children);
  if(machine==='centrifuge'){
   fuel??=setupFuelCentrifuge({onControls:selector=>{selectTab('controls');const input=rail.querySelector<HTMLElement>(selector);for(let parent=input?.parentElement;parent;parent=parent.parentElement)if(parent instanceof HTMLDetailsElement)parent.open=true;input?.scrollIntoView({block:'center'});input?.focus();},onResults:()=>selectTab('plots'),onInspect:()=>selectTab('view')});
   stage.append(fuel.nodes.render);hosts.get('controls')!.append(fuel.nodes.controls);hosts.get('plots')!.append(fuel.nodes.plots);hosts.get('view')!.append(fuel.nodes.view,fuel.nodes.inspect);
   document.getElementById('fuel-centrifuge')?.remove();fuel.setActive(true);
-  thesis.innerHTML='<h1>A rotating path to isotope separation</h1><p>Separate ⁶Li from ⁷Li through J × B rotation while keeping the tungsten liner below 1,900 K.</p>';
  }else{
   if(!beam){
    document.getElementById('beam-host')!.append(beamTemplate.content.cloneNode(true));
@@ -73,14 +64,17 @@ function mountMachine(){
   hosts.get('plots')!.append(document.getElementById('coupled-target')!,document.getElementById('neutron-transport')!);
   hosts.get('view')!.append(...beamView);
   beam.setActive(true);
-  thesis.innerHTML='<h1>A beam meets an evolving target</h1><p>Follow deuterons into a tritium film as stopping, isotope transport and heat flow reshape neutron production.</p>';
  }
  setupPreciseControls(rail);selectTab(selected);
  document.title=`Atom Planetarium — Marathon ${machine==='source'?'beam target':'plasma centrifuge'}`;
 }
-const shell=mountAtomShell(shellHost,{active:machine==='source'?'source':'centrifuge',scope:DEFAULT_SCOPES[machine],onSelectRoute(id){
+const shell=mountAtomShell(shellHost,{active:machine,siblings:['centrifuge','source'],onSelectStudy(id){
  if(id!=='source'&&id!=='centrifuge')return false;
- machine=id;history.pushState(null,'',id==='source'?'/marathon.html?machine=source':'/marathon.html');mountMachine();shell.setActive(id);shell.setScope(DEFAULT_SCOPES[id]);return true;
+ if(id!==machine){learning.cancel();machine=id;history.pushState(null,'',STUDIES[id].href);mountMachine();shell.setActive(id);}
+ return true;
 }});
-window.addEventListener('popstate',()=>{machine=new URL(location.href).searchParams.get('machine')==='source'?'source':'centrifuge';mountMachine();shell.setActive(machine);shell.setScope(DEFAULT_SCOPES[machine]);});
-mountMachine();
+window.addEventListener('popstate',()=>{learning.cancel();machine=new URL(location.href).searchParams.get('machine')==='source'?'source':'centrifuge';mountMachine();shell.setActive(machine);});
+learning=setupInspectorLearning(hosts.get('learn')!,{showTab:selectTab,showMachine(value){if(machine===value)return;machine=value;history.pushState(null,'',STUDIES[value].href);mountMachine();shell.setActive(value);}});
+mountMachine();learning.restoreLink();
+
+mountInspectorResizer(document.querySelector<HTMLElement>('.marathon-workbench')!,rail);

@@ -1,0 +1,49 @@
+/* One short note in the site's own voice, set under the header with the four study colours beneath it. */
+.why-page { margin: 0; min-height: 100dvh; background: var(--ap-bg); color: var(--ap-ink); font-family: var(--ap-sans); -webkit-font-smoothing: antialiased; }
+.why-page *, .why-page *::before, .why-page *::after { box-sizing: border-box; }
+.why {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding-block: clamp(56px, 14vh, 140px) 80px;
+  padding-inline: max(20px, env(safe-area-inset-left, 0px)) max(20px, env(safe-area-inset-right, 0px));
+}
+.why h1 {
+  margin: 0 0 32px;
+  font-family: var(--ap-display);
+  font-weight: 400;
+  font-size: clamp(26px, 4vw, 40px);
+  line-height: 1.25;
+  letter-spacing: .01em;
+}
+.why p {
+  margin: 0;
+  max-width: 62ch;
+  font-size: clamp(17px, 1.6vw, 19px);
+  line-height: 1.75;
+  color: var(--ap-ink);
+}
+.why-studies {
+  list-style: none;
+  margin: 56px 0 0;
+  padding: 24px 0 0;
+  border-top: 1px solid var(--ap-line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+}
+.why-studies [data-study="centrifuge"] { --c: var(--ap-centrifuge); }
+.why-studies [data-study="source"] { --c: var(--ap-source); }
+.why-studies [data-study="smes"] { --c: var(--ap-smes); }
+.why-studies [data-study="antares"] { --c: var(--ap-antares); }
+.why-studies a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  font-size: 14px;
+  color: var(--ap-muted);
+  text-decoration: none;
+}
+.why-studies a::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); }
+.why-studies a:hover, .why-studies a:focus-visible { color: var(--c); }
+.why-studies a:focus-visible { outline: 2px solid var(--c); outline-offset: 4px; }

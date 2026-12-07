@@ -94,8 +94,7 @@ test('accepted UI momentum and inertia plots expose coupled budgets, and playbac
   assert.ok(ui.nodes.plots.querySelector('svg'));assert.doesNotMatch(ui.nodes.plots.textContent!,/NaN|Infinity|Omitted inertia feedback/);
   for(const path of ui.nodes.plots.querySelectorAll('path'))assert.doesNotMatch(path.getAttribute('d')??'',/NaN|Infinity/);
  }
- const mode=window.document.getElementById('fuel-motion-mode') as HTMLSelectElement;mode.value='transport';mode.dispatchEvent(new window.Event('change',{bubbles:true}));
- const seek=window.document.getElementById('fuel-motion-time') as HTMLInputElement;seek.value='.137';seek.dispatchEvent(new window.Event('input',{bubbles:true}));
+  const seek=window.document.getElementById('fuel-motion-time') as HTMLInputElement;seek.value='.137';seek.dispatchEvent(new window.Event('input',{bubbles:true}));
  assert.equal(requests.length,1,'time inspection must consume accepted coupled output');
  assert.doesNotMatch(ui.nodes.render.textContent!,/imposed rotation|prescribed rotation|no mixture momentum feedback/);
  const component=window.document.getElementById('fuel-component') as HTMLSelectElement;
