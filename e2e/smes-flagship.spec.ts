@@ -1,30 +1,101 @@
 import {test, expect} from '@playwright/test';
-test('SMES four lazy views, live design handoffs and phone layout', async ({page}) => {
+test('SMES workbench, live design handoffs and responsive layout', async ({page}) => {
   const errors: string[] = []; page.on('pageerror', error => errors.push(error.message));
-  await page.goto('/smes.html#explorer');
-  const views = page.getByRole('navigation', {name:'SMES views'});
-  const waveform = page.getByRole('img', {name:'Synchronized cluster load, grid demand, signed storage power and stored energy'});
-  await expect(waveform).toBeVisible();
-  const before = await waveform.innerHTML();
-  await page.getByRole('slider', {name:'Smoothing corner', exact:true}).press('Home');
-  await expect.poll(() => waveform.innerHTML()).not.toBe(before);
-  const costs = page.getByLabel('Twenty year cost comparison');
-  const originalCost = await costs.innerHTML();
-  await page.getByRole('slider', {name:'REBCO tape price',exact:true}).press('Home');
-  await expect.poll(() => costs.innerHTML()).not.toBe(originalCost);
-  for (const name of ['Explorer','Magnet designs','Economic possibilities','Course']) {
-    await views.getByRole('link',{name,exact:true}).click();
-    await expect(page.getByRole('heading',{level:2}).first()).toBeVisible();
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  // A saved document route must never hijack a fresh machine navigation.
+  await page.goto('/smes.html#course');
+  await expect(page.getByRole('heading',{name:'Where does the missing power go?',exact:true})).toBeVisible();
+  await page.goto('/smes.html');
+  const canvas = page.locator('.smes-stage canvas');
+  await expect(canvas).toBeVisible();
+  await expect(page.getByRole('navigation', {name:'SMES views'})).toBeHidden();
+  const corner = page.getByRole('slider', {name:'Smoothing corner',exact:true});
+  await expect(corner).toBeVisible();
+  await corner.press('Home');
+  await page.goto('/smes.html#gallery');
+  await page.goto('/smes.html');
+  await expect(corner).toBeVisible();
+  expect(Number(await corner.inputValue())).toBeCloseTo(Math.log(.01), 10);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  const telemetry = page.locator('.smes-transport .smes-telemetry');
+  await expect(telemetry).toBeVisible();
+  const separator = page.getByRole('separator',{name:'Resize inspector',exact:true});
+  if ((page.viewportSize()?.width ?? 0) > 800) {
+    await expect(separator).toHaveAttribute('aria-valuenow','410');
+    await separator.press('ArrowLeft');
+    await expect(separator).toHaveAttribute('aria-valuenow','434');
+    await separator.press('End');
+    await expect(separator).toHaveAttribute('aria-valuenow','640');
+    await separator.press('ArrowLeft');
+    await expect(separator).toHaveAttribute('aria-valuenow','640');
+    await separator.press('Home');
+    await expect(separator).toHaveAttribute('aria-valuenow','300');
+    await separator.press('ArrowRight');
+    await expect(separator).toHaveAttribute('aria-valuenow','300');
+  } else {
+    await expect(separator).toBeHidden();
   }
-  await views.getByRole('link',{name:'Magnet designs',exact:true}).click();
+  const initial = await telemetry.innerText();
+  await page.getByRole('combobox',{name:'Magnet architecture',exact:true}).selectOption('nbti-solenoid');
+  await expect(telemetry).not.toHaveText(initial);
+  await page.getByRole('combobox',{name:'Magnet architecture',exact:true}).selectOption('rebco-toroid');
+  await expect(page.getByRole('button',{name:'Cutaway',exact:true})).toHaveCount(0);
+  await expect(page.getByRole('tab',{name:'Plots',exact:true})).toHaveCount(0);
+  for (const name of ['Central','ERCOT study duty','NbTi median','800 V bus','Bottom-up','Built-magnet median']) {
+    await expect(page.getByRole('button',{name,exact:true})).toHaveCount(0);
+  }
+  await expect(page.locator('.smes-stage')).toHaveText('');
+  expect(await page.getByRole('slider',{name:'Inspect time',exact:true}).evaluate(el=>el.getBoundingClientRect().width)).toBeLessThanOrEqual(150);
+  // Playback can be explicitly toggled even when the browser prefers reduced motion.
+  const play = page.locator('[data-play]');
+  const label = await play.innerText(); await play.click();
+  await expect(play).not.toHaveText(label);
+  await page.getByRole('slider',{name:'Inspect time',exact:true}).fill('500');
+  await expect(page.getByRole('button',{name:'Play',exact:true})).toBeVisible();
+  await page.getByRole('tab',{name:'Controls',exact:true}).focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByRole('tab',{name:'Designs',exact:true})).toBeFocused();
+  await page.keyboard.press('Enter');
+  await page.getByText('Hardware & cryogenics',{exact:true}).click();
+  const designTelemetry = await telemetry.innerText();
+  await page.getByRole('button',{name:'NbTi solenoid, 4.2 K',exact:true}).click();
+  await expect(telemetry).not.toHaveText(designTelemetry);
+  await expect(page.locator('[data-hardware-design]')).toContainText('NbTi solenoid');
+  await expect(canvas).toBeVisible();
+  await page.getByRole('tab',{name:'Goal',exact:true}).click();
+  const goal = page.getByRole('tabpanel',{name:'Goal',exact:true});
+  await expect(goal.getByRole('heading',{name:'SMES energy storage',exact:true})).toBeVisible();
+  await expect(goal.getByRole('link',{name:'Magnet designs gallery',exact:false})).toHaveAttribute('href','#gallery');
+  await expect(goal.getByRole('link',{name:'Economic possibilities presentation',exact:false})).toHaveAttribute('href','#win-1');
+  await expect(goal.getByRole('link',{name:'SMES course',exact:false})).toHaveAttribute('href','#course');
+  await canvas.evaluate(el=>{el.setAttribute('data-retained','true');});
+  await goal.getByRole('link',{name:'SMES course',exact:false}).click();
+  await expect(page.getByRole('tabpanel',{name:'Course',exact:true})).toBeVisible();
+  await expect(page.getByRole('navigation',{name:'Course lessons'}).getByRole('button')).toHaveCount(8);
+  await expect(canvas).toHaveAttribute('data-retained','true');
+  await page.evaluate(()=>{location.hash='explorer';});
+  await expect(page.getByRole('tab',{name:'Controls',exact:true})).toHaveAttribute('aria-selected','true');
+  await expect(canvas).toHaveAttribute('data-retained','true');
+  await page.getByRole('tab',{name:'Goal',exact:true}).click();
+  await goal.getByRole('link',{name:'Magnet designs gallery',exact:false}).click();
+  await expect(page).toHaveURL(/#gallery$/);
   await page.getByRole('button',{name:'Solenoid',exact:true}).click();
   await page.getByRole('button',{name:'MgB₂ solenoid, 10 K',exact:true}).click();
   await page.getByRole('button',{name:'NbTi solenoid, 4.2 K',exact:true}).click();
   await page.getByRole('combobox',{name:'Gallery magnet cost basis'}).selectOption('built-median');
   await page.getByRole('button',{name:'Explore this design',exact:true}).click();
+  await expect(canvas).toBeVisible();
   await expect(page.getByRole('slider',{name:'Peak field',exact:true})).toHaveValue('5.5');
-  await expect(page.getByRole('button',{name:'Built-magnet median',exact:true})).toHaveAttribute('aria-pressed','true');
+  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('atom-planetarium.smes.v1')!).scenario.costBasis)).toBe('built-median');
+  await page.getByRole('tab',{name:'Goal',exact:true}).click();
+  await page.getByRole('link',{name:'Economic possibilities presentation',exact:false}).click();
+  await expect(page).toHaveURL(/#win-1$/);
+  await expect(page.getByRole('navigation',{name:'Presentation progress'}).getByRole('button')).toHaveCount(7);
+  await page.getByRole('navigation',{name:'SMES views'}).getByRole('link',{name:'← 3D Workbench',exact:true}).click();
+  await page.getByRole('tab',{name:'Goal',exact:true}).click();
+  await page.getByRole('link',{name:'SMES course',exact:false}).click();
+  await expect(page.getByRole('heading',{name:'Where does the missing power go?',exact:true})).toBeVisible();
+  await expect(page.getByRole('navigation',{name:'Course lessons'}).getByRole('button')).toHaveCount(8);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   expect(errors).toEqual([]);
 });
 
@@ -59,16 +130,18 @@ test('SMES presentation rail, keyboard, NI limit and frontier', async ({page}) =
   await page.getByRole('slider',{name:'Corner frequency',exact:true}).press('Home');
   await page.getByRole('button',{name:'Explore this case →',exact:true}).click();
   expect(Number(await page.getByRole('slider',{name:'Smoothing corner',exact:true}).inputValue())).toBeCloseTo(Math.log(.01),10);
+  await expect(page.locator('.smes-stage canvas')).toBeVisible();
   expect(errors).toEqual([]);
 });
 
 test('SMES course predicts before formula and restores answers and notes', async ({page}) => {
   await page.goto('/smes.html#course');
   await expect(page.getByRole('heading',{name:'Where does the missing power go?',exact:true})).toBeVisible();
+  await expect(page.locator('.smes-stage canvas')).toBeVisible();
   await page.getByRole('textbox',{name:'Your prediction',exact:true}).fill('Twice as long needs twice the energy.');
   await page.getByRole('button',{name:'Reveal the relation',exact:true}).click();
   await page.getByRole('spinbutton',{name:'Numerical answer',exact:true}).fill('24');
-  await page.getByRole('combobox').selectOption('second');
+  await page.getByRole('tabpanel',{name:'Course',exact:true}).getByRole('combobox').selectOption('second');
   await page.getByRole('button',{name:'Check changed case',exact:true}).click();
   await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('atom-planetarium.smes.v1')!).lessons[0].passed)).toBe(true);
   await page.getByRole('textbox',{name:'Reflection notes',exact:true}).fill('Energy is the area under power.');
