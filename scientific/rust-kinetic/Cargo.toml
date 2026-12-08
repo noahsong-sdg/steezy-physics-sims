@@ -8,3 +8,6 @@ description = "Native, normalized PIC and DSMC reference studies"
 [profile.release]
 lto = true
 codegen-units = 1
+
+[features]
+ion-neutral-mass-split = []

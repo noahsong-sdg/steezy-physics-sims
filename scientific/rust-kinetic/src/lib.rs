@@ -1,5 +1,8 @@
 pub mod magnetic;
 pub mod dsmc;
+pub mod hydrogen;
+pub mod potential;
+pub mod quantum;
 pub mod pic;
 pub mod studies;
 pub mod analysis;
@@ -148,3 +151,53 @@ impl Simulation {
         total
     }
 }
+
+pub mod discharge;
+pub mod discharge_material;
+pub mod discharge_rates;
+
+pub mod discharge_electrons;
+pub mod discharge_exchange;
+pub mod discharge_coefficients;
+
+pub mod discharge_state;
+
+pub mod discharge_transport;
+
+pub mod discharge_sources;
+
+pub mod discharge_neutral;
+
+pub mod discharge_plasma;
+
+pub mod discharge_lookup;
+pub mod discharge_transient;
+
+pub mod discharge_deposition;
+
+pub mod discharge_neutral_diffusion;
+
+pub mod discharge_ion_heat;
+pub mod discharge_ion_viscosity;
+
+pub mod discharge_dynamic;
+
+pub mod discharge_dynamic_grid;
+
+pub mod discharge_adaptive;
+
+pub mod discharge_evolving;
+
+pub mod discharge_coupled_thermal;
+
+pub mod discharge_coupled_momentum;
+
+pub mod discharge_population_transport;
+
+pub mod discharge_coupled;
+
+pub mod discharge_collection;
+
+pub mod discharge_spatial;
+
+pub mod discharge_extrapolated;

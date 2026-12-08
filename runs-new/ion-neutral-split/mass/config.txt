@@ -1,0 +1,10 @@
+grid=72x34; frozen rates, populations, current
+start_s=1.66703124999978544e-3
+current_A=8.31880052120910250e2
+rtol=.0000625
+abs_K=.003125
+abs_m_s=.000625
+duration_s=1e-5
+initial_dt_s=2.5e-7
+field_tol=1e-10
+max_trials=10000

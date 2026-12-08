@@ -3,7 +3,7 @@ use std::{env,fs::{self,File},io::{BufWriter,Write},path::Path,time::Instant};
 mod vessel_runner;
 
 fn source_fingerprint()->u64 {
-    [include_str!("lib.rs"),include_str!("pic.rs"),include_str!("dsmc.rs"),include_str!("studies.rs"),include_str!("analysis.rs"),include_str!("magnetic.rs"),include_str!("cylinder.rs"),include_str!("finite.rs"),include_str!("vessel_runner.rs"),include_str!("main.rs"),include_str!("../Cargo.toml")]
+    [include_str!("lib.rs"),include_str!("hydrogen.rs"),include_str!("pic.rs"),include_str!("dsmc.rs"),include_str!("studies.rs"),include_str!("analysis.rs"),include_str!("magnetic.rs"),include_str!("cylinder.rs"),include_str!("finite.rs"),include_str!("vessel_runner.rs"),include_str!("main.rs"),include_str!("../Cargo.toml")]
         .iter().flat_map(|s|s.bytes()).fold(0xcbf29ce484222325,|hash,byte|(hash^byte as u64).wrapping_mul(0x100000001b3))
 }
 

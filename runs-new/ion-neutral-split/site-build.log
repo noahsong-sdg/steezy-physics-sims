@@ -1,0 +1,133 @@
+
+> build
+> node scripts/build.mjs
+
+Rendered 22 Vite HTML inputs.
+vite v8.3.8 building client environment for production...
+transforming...
+✓ 203 modules transformed.
+rendering chunks...
+computing gzip size...
+release/marathon-course.html                               0.71 kB │ gzip:   0.42 kB
+release/asset-qualification.json                           1.14 kB │ gzip:   0.70 kB
+release/smes.html                                          1.27 kB │ gzip:   0.61 kB
+release/why.html                                           1.70 kB │ gzip:   0.78 kB
+release/marathon.html                                      1.71 kB │ gzip:   0.73 kB
+release/learn.html                                         2.60 kB │ gzip:   1.05 kB
+release/index.html                                         3.46 kB │ gzip:   1.07 kB
+release/assets/KaTeX_Size3-Regular-CTq5MqoE.woff           4.42 kB
+release/assets/KaTeX_Size4-Regular-Dl5lxZxV.woff2          4.92 kB
+release/assets/KaTeX_Size2-Regular-Dy4dx90m.woff2          5.20 kB
+release/assets/KaTeX_Size1-Regular-mCD8mA8B.woff2          5.46 kB
+release/studies.html                                       5.97 kB │ gzip:   2.01 kB
+release/assets/KaTeX_Size4-Regular-BF-4gkZK.woff           5.98 kB
+release/assets/KaTeX_Size2-Regular-oD1tc_U0.woff           6.18 kB
+release/assets/KaTeX_Size1-Regular-C195tn64.woff           6.49 kB
+release/assets/KaTeX_Caligraphic-Regular-Di6jR-x-.woff2    6.90 kB
+release/assets/KaTeX_Caligraphic-Bold-Dq_IR9rO.woff2       6.91 kB
+release/assets/KaTeX_Size3-Regular-DgpXs0kz.ttf            7.58 kB
+release/assets/KaTeX_Caligraphic-Regular-CTRA-rTL.woff     7.65 kB
+release/assets/KaTeX_Caligraphic-Bold-BEiXGLvX.woff        7.71 kB
+release/assets/KaTeX_Script-Regular-D3wIWfF6.woff2         9.64 kB
+release/assets/KaTeX_SansSerif-Regular-DDBCnlJ7.woff2     10.34 kB
+release/assets/KaTeX_Size4-Regular-DWFBv043.ttf           10.36 kB
+release/assets/KaTeX_Script-Regular-D5yQViql.woff         10.58 kB
+release/assets/KaTeX_Fraktur-Regular-CTYiF6lA.woff2       11.31 kB
+release/assets/KaTeX_Fraktur-Bold-CL6g_b3V.woff2          11.34 kB
+release/assets/KaTeX_Size2-Regular-B7gKUWhC.ttf           11.50 kB
+release/assets/KaTeX_SansSerif-Italic-C3H0VqGB.woff2      12.02 kB
+release/assets/KaTeX_SansSerif-Bold-D1sUS0GD.woff2        12.21 kB
+release/assets/KaTeX_Size1-Regular-Dbsnue_I.ttf           12.22 kB
+release/assets/KaTeX_SansSerif-Regular-CS6fqUqJ.woff      12.31 kB
+release/assets/KaTeX_Caligraphic-Regular-wX97UBjC.ttf     12.34 kB
+release/assets/KaTeX_Caligraphic-Bold-ATXxdsX0.ttf        12.36 kB
+release/antares-accelerator.html                          12.41 kB │ gzip:   4.54 kB
+release/antares-materials.html                            12.41 kB │ gzip:   4.54 kB
+release/antares-reactor.html                              12.41 kB │ gzip:   4.54 kB
+release/antares.html                                      12.41 kB │ gzip:   4.54 kB
+release/qualification.html                                12.43 kB │ gzip:   5.32 kB
+release/assets/KaTeX_Fraktur-Regular-Dxdc4cR9.woff        13.20 kB
+release/assets/KaTeX_Fraktur-Bold-BsDP51OF.woff           13.29 kB
+release/assets/KaTeX_Typewriter-Regular-CO6r4hn1.woff2    13.56 kB
+release/assets/KaTeX_SansSerif-Italic-DN2j7dab.woff       14.11 kB
+release/assets/KaTeX_SansSerif-Bold-DbIhKOiC.woff         14.40 kB
+release/assets/KaTeX_Typewriter-Regular-C0xS9mPB.woff     16.02 kB
+release/assets/KaTeX_Math-BoldItalic-CZnvNsCZ.woff2       16.40 kB
+release/assets/KaTeX_Math-Italic-t53AETM-.woff2           16.44 kB
+release/assets/KaTeX_Script-Regular-C5JkGWo-.ttf          16.64 kB
+release/assets/KaTeX_Main-BoldItalic-DxDJ3AOS.woff2       16.78 kB
+release/assets/KaTeX_Main-Italic-NWA7e6Wa.woff2           16.98 kB
+release/assets/KaTeX_Math-BoldItalic-iY-2wyZ7.woff        18.66 kB
+release/assets/KaTeX_Math-Italic-DA0__PXp.woff            18.74 kB
+release/assets/KaTeX_Main-BoldItalic-SpSLRI95.woff        19.41 kB
+release/assets/KaTeX_SansSerif-Regular-BNo7hRIc.ttf       19.43 kB
+release/assets/KaTeX_Fraktur-Regular-CB_wures.ttf         19.57 kB
+release/assets/KaTeX_Fraktur-Bold-BdnERNNW.ttf            19.58 kB
+release/assets/KaTeX_Main-Italic-BMLOBm91.woff            19.67 kB
+release/tutorial-06.html                                  21.92 kB │ gzip:   7.46 kB
+release/assets/KaTeX_SansSerif-Italic-YYjJ1zSn.ttf        22.36 kB
+release/assets/KaTeX_SansSerif-Bold-CFMepnvq.ttf          24.50 kB
+release/assets/KaTeX_Main-Bold-Cx986IdX.woff2             25.32 kB
+release/assets/KaTeX_Main-Regular-B22Nviop.woff2          26.27 kB
+release/assets/KaTeX_Typewriter-Regular-D3Ib7_Hf.ttf      27.55 kB
+release/assets/KaTeX_AMS-Regular-BQhdFMY1.woff2           28.07 kB
+release/assets/KaTeX_Main-Bold-Jm3AIy58.woff              29.91 kB
+release/assets/KaTeX_Main-Regular-Dr94JaBh.woff           30.77 kB
+release/assets/KaTeX_Math-BoldItalic-B3XSjfu4.ttf         31.19 kB
+release/assets/KaTeX_Math-Italic-flOr_0UB.ttf             31.30 kB
+release/assets/KaTeX_Main-BoldItalic-DzxPMmG6.ttf         32.96 kB
+release/assets/KaTeX_AMS-Regular-DMm9YOAa.woff            33.51 kB
+release/assets/KaTeX_Main-Italic-3WenGoN9.ttf             33.58 kB
+release/assets/KaTeX_Main-Bold-waoOVXN0.ttf               51.33 kB
+release/assets/KaTeX_Main-Regular-ypZvNtVU.ttf            53.58 kB
+release/assets/KaTeX_AMS-Regular-DRggAlZN.ttf             63.63 kB
+release/how-it-works.html                                 83.88 kB │ gzip:   8.15 kB
+release/tutorial-05.html                                  88.52 kB │ gzip:  12.96 kB
+release/start.html                                       151.36 kB │ gzip:  44.87 kB
+release/tutorial-03.html                                 160.21 kB │ gzip:  24.48 kB
+release/equilibrium.html                                 208.02 kB │ gzip:  14.00 kB
+release/assets/worker-CoIYAZ5g.js                        279.97 kB
+release/assets/browser-particles-DPIciOi1.js             305.34 kB
+release/tutorial-07.html                                 387.22 kB │ gzip:  51.75 kB
+release/tutorial-04.html                                 396.49 kB │ gzip:  51.90 kB
+release/assets/mass_particles-qvIjwHU8.wasm              543.89 kB │ gzip: 155.50 kB
+release/guide.html                                       648.39 kB │ gzip: 128.50 kB
+release/plasma-modeling.html                             780.66 kB │ gzip: 122.06 kB
+release/assets/antares-accelerator-page-BF7hoFp7.css       1.22 kB │ gzip:   0.50 kB
+release/assets/why-DxehFj4x.css                            1.38 kB │ gzip:   0.62 kB
+release/assets/marathon-course-entry-CpSJuVOk.css          1.95 kB │ gzip:   0.65 kB
+release/assets/index-D-AMQvLD.css                          2.66 kB │ gzip:   1.07 kB
+release/assets/smes-Btl5tabu.css                           5.09 kB │ gzip:   1.51 kB
+release/assets/shell-TBS0YacV.css                          5.67 kB │ gzip:   1.59 kB
+release/assets/antares-ui-CB70yGhv.css                     7.45 kB │ gzip:   2.10 kB
+release/assets/entry-BvEjmXJC.css                         22.15 kB │ gzip:   5.12 kB
+release/assets/katex-Bv5fr4tV.css                         29.80 kB │ gzip:   7.97 kB
+release/assets/marathon-BffmeuO0.css                      55.67 kB │ gzip:  11.24 kB
+release/assets/why-D06TrZ1A.js                             0.18 kB │ gzip:   0.16 kB
+release/assets/index-4bwgdme1.js                           0.18 kB │ gzip:   0.17 kB
+release/assets/metal-studio-environment-CuMdK8oL.js        0.59 kB │ gzip:   0.41 kB
+release/assets/modulepreload-polyfill-P2Xu9kJm.js          0.67 kB │ gzip:   0.38 kB
+release/assets/preload-helper-7y9sWmk5.js                  1.61 kB │ gzip:   0.82 kB
+release/assets/shell-CiEE1ZFm.js                           2.34 kB │ gzip:   0.94 kB
+release/assets/smes-gallery-Cev87357.js                    6.52 kB │ gzip:   2.81 kB
+release/assets/BufferGeometryUtils-CuOyiuVP.js             6.86 kB │ gzip:   2.19 kB
+release/assets/smes-explorer-CJjHW3ZB.js                   8.28 kB │ gzip:   3.53 kB
+release/assets/antares-vacancies-ui-Dqk6jJ6F.js            9.07 kB │ gzip:   4.03 kB
+release/assets/fuel-centrifuge-DGPiP9yJ.js                11.25 kB │ gzip:   4.91 kB
+release/assets/smes-course-D66Tk4FZ.js                    14.76 kB │ gzip:   6.05 kB
+release/assets/smes-presentation-DFKNGqBf.js              19.52 kB │ gzip:   8.06 kB
+release/assets/antares-accelerator-page-CcMfU5iX.js       29.27 kB │ gzip:  12.36 kB
+release/assets/marathon-course-entry-DDlbToIe.js          31.02 kB │ gzip:  12.02 kB
+release/assets/apparatus-viewer-D82LAPS6.js               35.80 kB │ gzip:  14.13 kB
+release/assets/GLTFLoader-Sdj2wbVl.js                     57.37 kB │ gzip:  18.34 kB
+release/assets/fuel-centrifuge-geometry-Cilh9gfF.js       63.28 kB │ gzip:  22.98 kB
+release/assets/smes-M35Wqe2h.js                           69.95 kB │ gzip:  31.79 kB
+release/assets/guide-reader-CCmNxOZE.js                   72.78 kB │ gzip:  25.47 kB
+release/assets/antares-ui-DIN-vCsR.js                    112.60 kB │ gzip:  36.90 kB
+release/assets/smes-reference-BnWfuEW1.js                130.63 kB │ gzip:  27.73 kB
+release/assets/marathon-scGKfA9k.js                      233.96 kB │ gzip:  82.85 kB
+release/assets/three.core-DAVKyLfC.js                    260.98 kB │ gzip:  70.34 kB
+release/assets/entry-DAf2uW25.js                         317.84 kB │ gzip: 100.06 kB
+release/assets/OrbitControls-DaN_S9d7.js                 372.68 kB │ gzip:  88.59 kB
+
+✓ built in 1.66s

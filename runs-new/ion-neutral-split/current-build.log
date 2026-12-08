@@ -1,0 +1,22 @@
+   Compiling plasma-kinetic v0.1.0 (/Users/noahs/Developer/ms-assume-heatsplit/scientific/rust-kinetic)
+warning: variants `LocalNeutralFraction` and `Uniform` are never constructed
+  --> examples/support/discharge_profile.rs:11:5
+   |
+10 | pub enum LegacyIonComposition {
+   |          -------------------- variants in this enum
+11 |     LocalNeutralFraction,
+   |     ^^^^^^^^^^^^^^^^^^^^
+12 |     Uniform(f64),
+   |     ^^^^^^^
+   |
+   = note: `LegacyIonComposition` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `read_legacy_profile` is never used
+  --> examples/support/discharge_profile.rs:18:8
+   |
+18 | pub fn read_legacy_profile(
+   |        ^^^^^^^^^^^^^^^^^^^
+
+warning: `plasma-kinetic` (example "hd_adaptive") generated 2 warnings
+    Finished `release` profile [optimized] target(s) in 8.02s

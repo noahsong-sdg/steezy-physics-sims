@@ -1,0 +1,17 @@
+Low-energy quantum candidate; not admitted physical scattering data.
+Raw campaign: runs/quantum-isotope-study (198 cases, 33 pair-energy points).
+Original approximate-mass campaigns preserved: runs/quantum-cold-start and runs/quantum-overlap-pilot.
+Reference CSV contains baseline moments; overlap CSV contains signed relative source residuals.
+Numerical sweep maximum absolute relative change 8.032707516614e-5.
+Linear-potential model sensitivity maximum absolute relative change 0.09131335394136.
+No statistical confidence interval or experimental qualification is inferred.
+Sources: https://arxiv.org/abs/1007.0322 ; https://arxiv.org/abs/1311.6468 ; https://www-pub.iaea.org/MTCD/Publications/PDF/Pub23vol8_web.pdf ; https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ascii=ascii&ele=H
+SHA256 of executed artifacts:
+42674b6f8a8011933dae340de6a5f9a49d7a1c82f4793a34a55133ed48d8c5bb  runs/quantum-isotope-study/hd_quantum.rs
+c16df84e112355fc5a668a3b2017ddd507bdadd1bb58fb0e2c09c0cf9139d9b5  runs/quantum-isotope-study/quantum.rs
+80c6c4ea528ab9d7074ce4bba120efaed678682d8cdfdd7bd9cca02c90af0300  runs/quantum-isotope-study/potential.rs
+58b07d18783a29db9cf6e0d0a0af028a6d82759da06a26b2f74efaf3290adaa0  runs/quantum-isotope-study/singlet-potential.csv
+a2044191c99d1867da6726804e6bec6d8253884ae614a7a19497c38040eb64e4  runs/quantum-isotope-study/moments.csv
+2e03f3a90855c75f8bff2d4e1792091d51ccd821f8a7911a08a7e749d79c7063  runs/quantum-isotope-study/phases.csv
+f783affbfa314369212dc2941a42cc491e844e2e553297ed8c82cf5264e89f39  runs/quantum-isotope-study/refinement.csv
+6e2c994f07e799ae51dd4c1c333e8c305cc64158b391eff09d398b9e12df9bd4  runs/quantum-isotope-study/overlap.csv
