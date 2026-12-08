@@ -10,6 +10,9 @@ scientific/*
 !scientific/rust-engineering/
 !scientific/rust-particles/
 !scientific/rust-kinetic/
+!scientific/piclas/
+!scientific/sparta/
+!scientific/target-backend/
 !scientific/reactor-engineering/
 scientific/reactor-engineering/*
 !scientific/reactor-engineering/*.py
@@ -52,3 +55,6 @@ test-results/
 output/
 cad/.venv/
 cad/out/
+
+# Finished studies (24 GB), kept on disk only
+/runs-ref/

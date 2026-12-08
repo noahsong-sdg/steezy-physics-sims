@@ -3,10 +3,13 @@
 Run from the repository root:  python3 runs-new/heatsplit-probes/probes.py
 Reads only existing outputs; writes probes.json and changed-cells.csv here.
 """
+import argparse
 import csv
 import json
 import math
 from pathlib import Path
+
+argparse.ArgumentParser(description=__doc__).parse_args()
 
 out = Path(__file__).resolve().parent
 split = Path("runs-new/ion-neutral-split")

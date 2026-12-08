@@ -8,7 +8,7 @@ No new runs were needed. Every quantity comes from saved per-cell endpoint profi
 
 ## Geometry note
 
-The paper (`ms-paper-fit/paper/paper.txt`, lines 289 and 324) simulates half the device. The end plate is at z = 0 and the **midplane is the symmetry plane at z = 42.5 cm**, not z = 0. The cathode occupies r ≤ 2.75 cm, z ≤ 15 cm (`scientific/rust-kinetic/src/discharge.rs`, `Geometry::PUBLISHED`). The probe row used here is the last cell row, z = 41.875 cm, 6.25 mm from the midplane. Values at r = 8 and 17 cm are linear interpolations between the two neighbouring cell centres (7.875/8.125 cm and 16.875/17.125 cm).
+The paper (`~/Developer/marathon/experiments/paper-fit/paper/paper.txt`, lines 289 and 324) simulates half the device. The end plate is at z = 0 and the **midplane is the symmetry plane at z = 42.5 cm**, not z = 0. The cathode occupies r ≤ 2.75 cm, z ≤ 15 cm (`scientific/rust-kinetic/src/discharge.rs`, `Geometry::PUBLISHED`). The probe row used here is the last cell row, z = 41.875 cm, 6.25 mm from the midplane. Values at r = 8 and 17 cm are linear interpolations between the two neighbouring cell centres (7.875/8.125 cm and 16.875/17.125 cm).
 
 The replay window is **10 µs** at a constant 831.88 A from the 1.66703 ms checkpoint (`../ion-neutral-split/equal/config.txt`), not tens of ns. The peak-change cell gets 90% of its heat within the first 16.8 ns (`runs-ref/discharge-adaptive/README.md`).
 
@@ -21,9 +21,9 @@ The replay window is **10 µs** at a constant 831.88 A from the 1.66703 ms check
 | Mass-rule endpoint | `runs-new/ion-neutral-split/mass/profile.csv` |
 | Adaptive middle tolerance | `runs-ref/discharge-adaptive/middle/profile.csv` |
 | Uniform dt = 15.625 ns / 7.8125 ns (finest) | `runs-ref/discharge-shared/accepted/time-4-profile.csv`, `time-5-profile.csv` |
-| Eq. 48 | `/Users/noahs/Developer/ms-paper-fit/paper/paper.txt`, lines 1337–1352 |
+| Eq. 48 | `~/Developer/marathon/experiments/paper-fit/paper/paper.txt`, lines 1337–1352 |
 
-`runs-ref` is a symlink to `/Users/noahs/Developer/mass-spinner-plasma-modeling/runs`.
+`runs-ref` is a symlink whose original target moved to `~/Developer/marathon/archive/plasma-modeling-original/runs`. Update the symlink before running these commands.
 
 ## Commands
 
