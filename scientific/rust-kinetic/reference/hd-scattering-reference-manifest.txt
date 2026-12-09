@@ -1,0 +1,69 @@
+Historical neutral D+H fixed-energy differential-scattering source audit; no DSMC admission.
+Source: https://www-pub.iaea.org/MTCD/Publications/PDF/Pub23vol8_web.pdf
+Printed pages450,452-454; formula and signs visually checked against PDFpages462,464-466.
+Run: cargo run --release --locked --manifest-path scientific/rust-kinetic/Cargo.toml --example hd_scattering -- runs/hd-scattering-audit
+Retained CSV selects cutoff1e-12,32768log-angle intervals. Full sweep and angular samples in ignored run directory.
+runs/collision-sources/APID-VOL8.pdf sha256=19834be805f2d8f9db05b770e8818320fa507a90684a17233f085edb7b918cbb
+runs/hd-scattering-audit/hd_scattering.rs sha256=445dfc14826e9a4512dc3653fcd7e3cd6bf93795cbe1cdec0a078081a00a08e2
+runs/hd-scattering-audit/report.csv sha256=5d441285327b3d7e8811a3e7f7891a51855b6eb5d2fd9cd226379d3176a03ffb
+runs/hd-scattering-audit/angular.csv sha256=bdd565ebc3da4dd231885940476ac57038f35d41f28052b3faabf9316bf17584
+
+Continuous-energy extension: all three neutral pairs.
+Run: cargo run --release --locked --manifest-path scientific/rust-kinetic/Cargo.toml --example hd_scattering -- runs/neutral-scattering-transport
+Integral table: printed414,426,450, 30 rows covering0.1–100eV; differential selected fits printed416–418,428–430,452–454. Visually checked source transcription including OCR-lost signs.
+Transport interpolation is a declared common-weight convex function of log energy; not published interpolation or an admitted collision operator.
+Angular mixture uses only0.1,1,10eV and exports rejected tails. 96 rejected quadratures, 414 successful; source errors are not clipped or rescaled.
+Discharge run: cargo run --release --locked --manifest-path scientific/rust-kinetic/Cargo.toml --example hd_discharge -- runs/hd-discharge-energy-audit
+Discharge candidate current is paper Eq1; pair-energy audit is equal-temperature drift-free Maxwellian, not collision-weighted.
+scientific/rust-kinetic/data/neutral-scattering.csv sha256=1d299bbfc53018b6f8918c2badf81927fd974ff8ff76b36e046362554017e0cb
+scientific/rust-kinetic/data/neutral-differential.csv sha256=2cb5dd4e12129fd2013e9cafe2400dcddc46393a8da3250caee7e39ebd409fa7
+runs/neutral-scattering-transport/hd_scattering.rs sha256=7044f1166f132aa93d5778108a45c6e88bed96a4e746ca465ae951a710420344
+runs/neutral-scattering-transport/continuous.rs sha256=84420341a05120947fab43d0923ffa35956d4839c94f11be98d0bdcfebb0d8bf
+runs/neutral-scattering-transport/continuous.csv sha256=bde8fbd139b7188e3edcc93bceec727902acf596fcc0c7f8a4448fe9a595f604
+runs/neutral-scattering-transport/angular-failures.csv sha256=0639b296dfea441e92cf74ab42a18db460965f8ebf05c18988ede99ed22907b2
+runs/neutral-scattering-transport/transport.csv sha256=5562b2c359dce818961fd68309517c6afd9eb086f62698cea1c54859add76da9
+runs/neutral-scattering-transport/interpolation-errors.csv sha256=a2858a2f8d77fd48b03eab09bc14ffe7ff5b407d0af462418760a6e41f1459a3
+runs/neutral-scattering-transport/energy-grid-sensitivity.csv sha256=f3678fda7a25d55a2906e578db9e0c294dad2aac0f5586a02f50d97c05d33c4a
+runs/neutral-scattering-transport/partial-thermal-rates.csv sha256=64e2c421ce175e9ca7bbd4906d93b052a5830c5eb0020886ba473fc31bc3bf8b
+runs/neutral-scattering-transport/CONTINUOUS-SCOPE.md sha256=15e253592e6062358c39438e14d1f06e4cf8162e526ca8ac2847a5396af272e2
+runs/hd-discharge-energy-audit/hd_discharge.rs sha256=19688a8b68e46f9ca53e8c3eac02474ce8b9ff8e1c61751376e2b158c153590f
+runs/hd-discharge-energy-audit/candidate-current.csv sha256=666f36cf3954c43a1a5c8ff0f8442bd6ae493214b0f05251d5c9a4cab61591f6
+runs/hd-discharge-energy-audit/neutral-pair-energy.csv sha256=d4442499cf9e579deee8fe64631422f7fbc373a70f20b6df2f3e12c9642e4a7a
+runs/hd-discharge-energy-audit/gradient-lengths.csv sha256=d7c83ca9f5b1d5a9862aa8bb7d3d8791a662596c0c81322acd296f9c3d0eac19
+
+Dense isotope-resolved angular grid and same-domain thermal comparison.
+Run: cargo run --release --locked --manifest-path scientific/rust-kinetic/Cargo.toml --example hd_scattering -- runs/hd-thermal-grid-sensitivity
+93 differential nodes,31 per pair,0.1–100eV, preserving a6 and b6. Primary printed416–419,428–431,452–455 visually checked.
+Dense/coarse angular comparisons preserve rejected cases. Q11/Q22 source and surrogate integrations both cover0.1–100eV; identical-particle Q11 is a convention comparison, not a drag error. Thermal leave-one-out sensitivity is not a confidence interval or physical error bound.
+No sub0.1eV data acquired; no fitted-tail repair or automatic DSMC/app admission.
+scientific/rust-kinetic/data/neutral-differential.csv sha256=4a73b592b4be74dcc074fb6b59de96c1ad50d5a4c79e16a17fcab2740c8531db
+runs/hd-thermal-grid-sensitivity/hd_scattering.rs sha256=f6e559263481fce7b25324eb67fda44ec3bc9821a18efcc841125bff950fc12b
+runs/hd-thermal-grid-sensitivity/continuous.rs sha256=562fa631f968c9c1456b8f2613b0e774765012862ddc263a693e208d05af8ec5
+runs/hd-thermal-grid-sensitivity/neutral-scattering.csv sha256=1d299bbfc53018b6f8918c2badf81927fd974ff8ff76b36e046362554017e0cb
+runs/hd-thermal-grid-sensitivity/continuous.csv sha256=498944f67d08407726f6f81c353ce9594c29b8214d2b34a8025664e049533a69
+runs/hd-thermal-grid-sensitivity/angular-failures.csv sha256=30035db0ba1721f5a6fdfb24c7656f3daa9f24d9d1745485c22d2a77ba2d3d1a
+runs/hd-thermal-grid-sensitivity/angular-energy-refinement.csv sha256=1fde626096ec1efb165dc20d1323c8eac2a541fe76df36dd5b81ec01a56d67b3
+runs/hd-thermal-grid-sensitivity/interpolation-errors.csv sha256=aeb937d08d2dabd740e5cf751a2a33fc310bd68160db040bf074408bcadb68dd
+runs/hd-thermal-grid-sensitivity/transport-closure-comparison.csv sha256=2946247407e0239e2ba294d81ae648bf0fe26f79399d2b8eae3f4d4a53034655
+runs/hd-thermal-grid-sensitivity/thermal-energy-grid-sensitivity.csv sha256=e3aa5abd2194eec4b3767167d21851261098cb34fbb74df81996d2a4efca1cc9
+runs/hd-thermal-grid-sensitivity/CONTINUOUS-SCOPE.md sha256=5ba558d38998635aa2c4a58b2df1d27d34458befd6c1418736369b81f95f137a
+
+Cold-start candidate and endpoint moment-budget audit.
+Run: cargo run --release --locked --manifest-path scientific/rust-kinetic/Cargo.toml --example hd_scattering -- runs/cold-start-tail-study
+KN1D pinned source4e1117e33ce75d86c63ab9ba726dd3c0b55c19eb; documented laboratory range0.03–10000eV, stationary equal-mass target. Area comment typo resolved against MIT manual, no boundary clamping or isotope transfer.
+No source stitch: atCM0.1eV KN1D/IAEA viscosity=2.791038179587. No qualified cold differential law supplied.
+Endpoint constraints are necessary only, with source rounding and observed grid-change margins, not rigorous quadrature bounds. Atdelta1e-4 all30raw targets fail endpoint-only positive addition consistency.
+runs/collision-sources/kn1d_sigma_el_h_h.pro sha256=a472131e8bd2cbcd4512559a221fc41fa692f0defb8b8e69fb5e38befac77d35
+runs/collision-sources/kn1d_manual.pdf sha256=4fee8cdea177436813561ef468c51f06c450b392c14a2420b4d440ffbd7e10da
+runs/collision-sources/pachucki-singlet-potential.pdf sha256=55bc19137751110a2162f1aaa2268ff8577d2282dad77e9e89f7872743d3dd6e
+runs/collision-sources/cline-hydrogen-potentials.pdf sha256=31c01ff60883823558ed758627e76277df9ede2b5e784d9219d69aa19f42f8ba
+runs/cold-start-tail-study/hd_scattering.rs sha256=f6e559263481fce7b25324eb67fda44ec3bc9821a18efcc841125bff950fc12b
+runs/cold-start-tail-study/continuous.rs sha256=a11b1e88ee0aa050eca86a0b021d721253d8a467e6b586a814ab9567eda286d3
+runs/cold-start-tail-study/tails.rs sha256=f04917d26dc13a4606bd8c99fe062d595fee9300a94d9a6e2cb9082c6933cbb7
+runs/cold-start-tail-study/cold.rs sha256=d2b7ad00d97eaac911486ce6ec82233a63645b8bb664ea5d9d28d98cfe26b8b4
+runs/cold-start-tail-study/angular-tail-budget.csv sha256=34346dd4d5f1fda27c8594b969721294ea5efb9d14f87a1f315ec4559c67747c
+runs/cold-start-tail-study/cold-hh.csv sha256=c8c444c3c7e5a44902847f8d0feb41b7a759659651630e0617edb5307e95b2ca
+runs/cold-start-tail-study/cold-hh-overlap.csv sha256=f10d72fb74c54a26702f2fc2e4df6a17f82937c24ce23a5d221eafb42934b36f
+runs/cold-start-tail-study/cold-energy-coverage.csv sha256=1f181ae3552cad7e853daa8c5cdc836342760ccc5236925501e25551bb4d8764
+runs/cold-start-tail-study/TAIL-SCOPE.md sha256=b6e63c5bd13f1dd59482a396d19bc51ed6abbc5c1c05866e5a903f649fadc953
+runs/cold-start-tail-study/COLD-SCOPE.md sha256=7a02bf70adadce622f2aca52713692ef0e33ca6f9cff6012c0b38427901b872a

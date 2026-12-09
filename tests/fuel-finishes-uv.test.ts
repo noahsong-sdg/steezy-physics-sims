@@ -18,7 +18,8 @@ function collapsedPlateFaces(geometry:THREE.BufferGeometry){
   const a=index.getX(i),b=index.getX(i+1),c=index.getX(i+2);
   const triangle=new THREE.Triangle(new THREE.Vector3().fromBufferAttribute(position,a),new THREE.Vector3().fromBufferAttribute(position,b),new THREE.Vector3().fromBufferAttribute(position,c));
   if(triangle.getArea()===0)continue;
-  const area=(uv.getX(b)-uv.getX(a))*(uv.getY(c)-uv.getY(a))-(uv.getY(b)-uv.getY(a))*(uv.getX(c)-uv.getX(a));
+  // CAD imports have no UV stream; every nondegenerate face then needs a mapping.
+  const area=uv?(uv.getX(b)-uv.getX(a))*(uv.getY(c)-uv.getY(a))-(uv.getY(b)-uv.getY(a))*(uv.getX(c)-uv.getX(a)):0;
   if(area===0)count++;
  }
  return count;
@@ -51,6 +52,19 @@ test('generated finish preserves valid shared UVs and accepts nonindexed geometr
  scene.add(new THREE.Mesh(geometry,material),new THREE.Mesh(geometry,material));
  try{finishFuelHardware(scene);assert.equal(geometry.getAttribute('uv'),uv);}
  finally{release(scene);}
+});
+
+test('generated finish repairs an existing collapsed UV stream without changing geometry',()=>{
+ const scene=new THREE.Group(),geometry=new THREE.PlaneGeometry(2,1);
+ const position=geometry.getAttribute('position'),normal=geometry.getAttribute('normal'),index=geometry.getIndex();
+ geometry.setAttribute('uv',new THREE.Float32BufferAttribute(new Float32Array(position.count*2),2));
+ const material=new THREE.MeshStandardMaterial();material.name='Stainless steel';scene.add(new THREE.Mesh(geometry,material));
+ try{
+  assert.equal(collapsedPlateFaces(geometry),2);
+  finishFuelHardware(scene);
+  assert.equal(collapsedPlateFaces(geometry),0);
+  assert.equal(geometry.getAttribute('position'),position);assert.equal(geometry.getAttribute('normal'),normal);assert.equal(geometry.getIndex(),index);
+ }finally{release(scene);}
 });
 
 test('zero-area spatial triangles do not require a texture tangent frame',()=>{

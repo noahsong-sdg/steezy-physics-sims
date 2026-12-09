@@ -12,7 +12,7 @@ test('all rendered routes bundle through Vite with complete module, stylesheet a
  const site=join(root,'site'),out=join(root,'release');
  await mkdir(site);await writeFile(join(site,'stale.html'),'retired pre-rendered output');
  const pages=await renderSite(site);
- assert.deepEqual(pages.slice().sort(),['index','why','marathon','marathon-course','smes','antares','antares-reactor','antares-materials','antares-accelerator','equilibrium','start','learn','studies','guide','tutorial-03','tutorial-04','tutorial-05','tutorial-06','tutorial-07','how-it-works','qualification'].map(name=>`${name}.html`).sort());
+ assert.deepEqual(pages.slice().sort(),['index','why','marathon','marathon-course','smes','antares','antares-reactor','antares-materials','antares-accelerator','equilibrium','start','learn','plasma-modeling','studies','guide','tutorial-03','tutorial-04','tutorial-05','tutorial-06','tutorial-07','how-it-works','qualification'].map(name=>`${name}.html`).sort());
  assert.equal((await readdir(site)).includes('stale.html'),false);
  // Loading preview configuration must work without reading a generated input directory.
  const config=await loadConfigFromFile({command:'serve',mode:'production',isPreview:true});
@@ -46,7 +46,7 @@ test('normal assembly admission rejects stale producing sources and altered reta
  for(const file of ['docs/assembly-qualification.json',...Object.keys(receipt.sourceFiles)]){
   await mkdir(dirname(join(root,file)),{recursive:true});await cp(file,join(root,file));
  }
- assert.equal((await checkAssembly(root)).bytes,954812);
+ assert.equal((await checkAssembly(root)).bytes,(await readFile('web-assets/models/centrifuge-assembly.glb')).byteLength);
  const receiptPath=join(root,'docs/assembly-qualification.json');
  await writeFile(receiptPath,JSON.stringify({kind:'lossless-accessor-mesh-dedup'}));
  await assert.rejects(checkAssembly(root),/Unsupported assembly receipt/);

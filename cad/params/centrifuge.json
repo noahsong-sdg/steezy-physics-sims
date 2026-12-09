@@ -1,0 +1,16 @@
+{
+  "basis": "Marathon patent topology. Vessel radius and length match DEFAULT_FUEL_CENTRIFUGE (src/apps/marathon/centrifuge/fuel-centrifuge.ts). Every other dimension is illustrative: Marathon publishes no hardware drawings.",
+  "accepted": {
+    "radiusM": 0.12,
+    "lengthM": 0.8
+  },
+  "illustrative": {
+    "wallThicknessFraction": 0.045,
+    "flange": {"outerFraction": 1.22, "thicknessM": 0.012, "studCircleFraction": 1.12, "studs": 16, "studRadiusM": 0.0018},
+    "endPlate": {"innerRadiusM": 0.012, "outerFraction": 1.18, "thicknessM": 0.006, "offsetM": 0.010},
+    "feedthroughs": {"xFraction": 0.62, "yFraction": -0.64, "boreRadiusM": 0.0062},
+    "coils": {"anchors": [0.18, 0.4, 0.6, 0.82], "turns": 7, "pitchM": 0.0048, "turnAxialM": 0.0035,
+              "innerFraction": 1.13, "outerFraction": 1.23, "formerInnerFraction": 1.06, "formerLengthM": 0.036},
+    "saddles": {"anchors": [0.18, 0.82], "footXFraction": 0.8}
+  }
+}

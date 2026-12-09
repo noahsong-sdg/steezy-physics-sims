@@ -53,7 +53,8 @@ export function understandingPage(markdown,revision,tutorial){
    if(part)return `<a href="${part[1]==='02'?'/guide.html':`/tutorial-${part[1]}.html`}${part[2]??''}">${label}</a>`;
    if(href.startsWith('#'))return `<a href="${escape(href)}">${label}</a>`;
    if(href.endsWith('/start.html'))return `<a href="/start.html">${label}</a>`;
-   if(href.startsWith('/learn'))return `<a href="${escape(href)}">${label}</a>`;
+   if(href==='PLASMA-MODELING.md')return `<a href="/plasma-modeling.html">${label}</a>`;
+   if(href.startsWith('/plasma-modeling.html')||href.startsWith('/learn'))return `<a href="${escape(href)}">${label}</a>`;
    if(href.startsWith('/tutorial-')||href==='/guide.html')return `<a href="${escape(href)}">${label}</a>`;
    return `<a href="${escape(new URL(href,sourceBase).href)}" target="_blank" rel="noopener">${label}</a>`;
   },

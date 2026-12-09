@@ -16,7 +16,7 @@ const marathonHtml=readFileSync('release/marathon.html','utf8');
 const marathonIds=new Set([...marathonHtml.matchAll(/id="([^"]+)"/g)].map(match=>match[1]));
 for(const match of readFileSync('src/apps/marathon/entry.ts','utf8').matchAll(/\$\('([a-z][a-z0-9-]*)'\)/g))
  assert.ok(marathonIds.has(match[1]),`Missing Marathon control in marathon.html: ${match[1]}`);
-for(const name of ['index.html','why.html','marathon.html','marathon-course.html','antares.html','antares-reactor.html','antares-materials.html','antares-accelerator.html','smes.html','how-it-works.html','guide.html','tutorial-03.html','tutorial-04.html','tutorial-05.html','tutorial-06.html','tutorial-07.html','start.html','equilibrium.html','learn.html','studies.html','qualification.html']){
+for(const name of ['index.html','why.html','marathon.html','marathon-course.html','antares.html','antares-reactor.html','antares-materials.html','antares-accelerator.html','smes.html','how-it-works.html','guide.html','tutorial-03.html','tutorial-04.html','tutorial-05.html','tutorial-06.html','tutorial-07.html','start.html','equilibrium.html','learn.html','plasma-modeling.html','studies.html','qualification.html']){
  const page=readFileSync(`release/${name}`,'utf8');
  for(const match of page.matchAll(/(?:src|href)="(\/[^"#]+)"/g)){
   const path=new URL(match[1],'https://example.org').pathname;

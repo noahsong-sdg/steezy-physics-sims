@@ -1,0 +1,45 @@
+H/D local atomic-transport calibration; periodic neutral slab, not a discharge reproduction.
+Command: cargo run --release --locked --manifest-path scientific/rust-kinetic/Cargo.toml --example hd_core -- runs/hd-core-atomic-ensemble --precision --atomic --quiet --seeds 20
+Summary: cargo run --release --locked --manifest-path scientific/rust-kinetic/Cargo.toml --example hd_summary -- --precision runs/hd-core-atomic-ensemble
+100 completed runs; twenty seeds; nominal Kn0.1; fixed density; 21 observations/run; horizon3Lg/vthH.
+Reference65536 particles/512cells; independent256/1024cell, half-dt and131072particle comparisons.
+Retained CSV contains means and paired Student-t95% intervals (df19) of raw log-mode slopes, not validated transport coefficients.
+primary=X_late_m2_s
+reference=cell512
+reference_mean=11.20595155773152
+relative_tolerance=0.1
+absolute_tolerance=1.1205951557731522
+paired_student_t_df=19
+cell512-cell256_ci95=[-0.6373490465465267,0.8106083058338359]
+cell1024-cell512_ci95=[-0.44959238807193336,0.5891329927223351]
+dt-cell512_ci95=[-0.6246693200058046,0.5924452534162569]
+particle-cell512_ci95=[-0.45672212556105685,0.4384587722157284]
+result=resolved_at_declared_tolerance
+scope=numerical precision only; not physical validation or validated transport coefficients
+Criterion only bounds tested resolution contrasts for late X mode; no physical-model error or observation-bin bias bound.
+Old five-seed unresolved campaign remains intact under ignored runs/hd-core-atomic-precision.
+Cargo.lock sha256=dc94bb4fa66342431dc42fc5fcc5d4a92b7e40e01e835b9492cabfafb3bee096
+Cargo.toml sha256=a7e40c6df5caa091029c5c277f1bd2e45c90d4e04cb8fc44e766455b85eb8bfe
+analysis.rs sha256=a296973503fed25754751c3d0d2cab4262f0f439a77d166390cabc3b5711ac57
+campaign.txt sha256=8376f0386824f7b5bf9cefe23362a69d4eb456742bc022b48ea04ef760532a17
+closure.csv sha256=162e903930c810c5509156b6be9f34c9ee157b7f197e10be91d26aab584a3c88
+collision-model.txt sha256=21d5c0a75ee7bb0ad03b6a4f1306e7e485d2bc6d9d041426a8cb2ec8b3095e28
+cylinder.rs sha256=937da23a2b9811141deeee703a0e7be13421d29c8f46be9ff9de35ed7e106fba
+dsmc.rs sha256=c64fcfde44a025b38c1af0c676e1c1787963a6f1fc0478aa7b75943087711ad0
+ensemble.csv sha256=2e9fa669c6e83572f06a45e7b24cad248a6b9e526538c63322577ad0c4c21392
+example-source.rs sha256=0ae40e88a5259b422dbda1827c743f69cccdcbe0427b5a6cd830941c68a83282
+finite.rs sha256=ed3335c7957678f70ae811265c1ce40a27caa5ba048d8511fedbab5c23fcf3c5
+history.csv sha256=228d8df5c5262957997198f8efa1a302847cd8ac165564020ebac25223ed9de4
+hydrogen.rs sha256=3be51d2c968be30ccf79af1425842a2506c1ceaad1eb68a61c0db74d1cc75c1a
+initialization.txt sha256=b7691c7d09df51e2212f2437d338060e38a50ccdb0dd518b3dfc3c51c507e46a
+lib.rs sha256=61d4506a7028ef74cf7ede0ebc8bd48a107ad7b285fa2a1e7f35839627cf6046
+magnetic.rs sha256=e0fed2529cb50f9eb621a226cd0294a92bc4048986444207adc99f95b6260ecb
+main.rs sha256=ba384eb82f201c1f5b5c9d95f1e28b68a04a14ae696243470ec3288160b3c1eb
+metadata.txt sha256=83553d07892e95bdec8a5db5f268b13a662b67e941759cac38b6fe7481d5272d
+mode-slopes.csv sha256=cbb1348ad3797db7e0fb5005646e9d5c70e603b06f6888a25f5f2db3bf765536
+pic.rs sha256=54a7cc7cd46e4834b2efb242e16fb955cb54e5066c593bdade8055c0af191055
+precision-gate.txt sha256=df0e679aa1684f91b179696472ac5b391b3ee392a4e518931be9b917baf872b0
+status.txt sha256=37a40f08d8548dba289b9b0bb35bcf63b359f6d37ee86044ebc6b6da080b9ec1
+studies.rs sha256=6d57f0ab18a7e30f67abffa772f89076d0eb453cf02004eb0d663a94e625edeb
+summary-source.rs sha256=5c5176bc8a1ae509ec6500f17c01995e8f29827ac150faa61d8c2620b2345a25
+vessel_runner.rs sha256=be040bcf3a43a7880dcca82c797904f63060f25bd9bf1ebc23847ae09c689e4d

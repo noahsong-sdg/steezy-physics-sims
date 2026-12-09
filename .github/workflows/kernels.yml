@@ -3,9 +3,9 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [scientific/rust-particles/**, src/core/wasm/**, src/apps/marathon/worker/**, src/apps/marathon/centrifuge/**, src/apps/marathon/beam/**, src/apps/marathon/reference/**, scripts/*rust-*.ts, scripts/*rust-*.mjs, tests/native/**, tests/rust-particle-build.test.ts, .github/workflows/kernels.yml]
+    paths: [scientific/rust-particles/**, scientific/rust-kinetic/**, src/core/wasm/**, src/apps/marathon/worker/**, src/apps/marathon/centrifuge/**, src/apps/marathon/beam/**, src/apps/marathon/reference/**, scripts/*rust-*.ts, scripts/*rust-*.mjs, tests/native/**, tests/rust-particle-build.test.ts, .github/workflows/kernels.yml]
   pull_request:
-    paths: [scientific/rust-particles/**, src/core/wasm/**, src/apps/marathon/worker/**, src/apps/marathon/centrifuge/**, src/apps/marathon/beam/**, src/apps/marathon/reference/**, scripts/*rust-*.ts, scripts/*rust-*.mjs, tests/native/**, tests/rust-particle-build.test.ts, .github/workflows/kernels.yml]
+    paths: [scientific/rust-particles/**, scientific/rust-kinetic/**, src/core/wasm/**, src/apps/marathon/worker/**, src/apps/marathon/centrifuge/**, src/apps/marathon/beam/**, src/apps/marathon/reference/**, scripts/*rust-*.ts, scripts/*rust-*.mjs, tests/native/**, tests/rust-particle-build.test.ts, .github/workflows/kernels.yml]
 permissions:
   contents: read
 jobs:
@@ -23,6 +23,7 @@ jobs:
         run: |
           rustup toolchain install 1.100.1 --profile minimal --target wasm32-unknown-unknown
           cargo +1.100.1 test --locked --manifest-path scientific/rust-particles/Cargo.toml
+          cargo +1.100.1 test --locked --manifest-path scientific/rust-kinetic/Cargo.toml
           cargo +1.100.1 build --release --locked --target wasm32-unknown-unknown --manifest-path scientific/rust-particles/Cargo.toml
       - name: Compare with TypeScript
         run: |

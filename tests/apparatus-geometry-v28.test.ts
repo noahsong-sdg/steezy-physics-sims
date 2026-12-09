@@ -30,7 +30,7 @@ function dispose(scene:THREE.Object3D){
 const tolerance=1e-5;
 test('LiT layer contacts its cooled backing and fits on the exposed backing face',async t=>{
  const scene=await apparatus('beam-target');t.after(()=>dispose(scene));
- const target=meshBounds(scene,/^LiT_layer/),backing=meshBounds(scene,/^Cooled_substrate$/);
+ const target=meshBounds(scene,/^LiT_layer/),backing=meshBounds(scene,/^Copper_target_backing$/);
  assert.ok(Math.abs(target.max.x-backing.min.x)<tolerance,'target rear face must contact backing front face');
  assert.ok(target.min.x<backing.min.x,'target must face the incident beam');
  for(const axis of ['y','z'] as const){
@@ -39,46 +39,36 @@ test('LiT layer contacts its cooled backing and fits on the exposed backing face
  }
 });
 
-test('beam-target cooling connections contact the backing and both pipe ends meet their connectors',async t=>{
+test('beam-target cooling lines join the cover, elbow runs and risers',async t=>{
  const scene=await apparatus('beam-target');t.after(()=>dispose(scene));
- const backing=meshBounds(scene,/^Cooled_substrate$/),connections=meshNodes(scene,/^Cooling_connection/);
- assert.equal(connections.length,4);
- const connectionBounds=connections.map(node=>new THREE.Box3().setFromObject(node));
- for(const bounds of connectionBounds)assert.ok(bounds.intersectsBox(backing),'cooling connector must contact backing');
- for(const [name,targetY] of [[/^Cooling_supply$/,-.39],[/^Cooling_return$/,.39]] as const){
-  const connection=connectionBounds.find(bounds=>Math.abs(bounds.getCenter(new THREE.Vector3()).y-targetY)<tolerance);
-  assert.ok(connection);const center=connection.getCenter(new THREE.Vector3());
-  const pipe=meshNodes(scene,name)[0],position=pipe.geometry.getAttribute('position'),end=new THREE.Box3();
-  for(let i=0;i<position.count;i++){
-   const point=new THREE.Vector3().fromBufferAttribute(position,i).applyMatrix4(pipe.matrixWorld);
-   if(Math.abs(point.z-connection.max.z)<tolerance)end.expandByPoint(point);
-  }
-  assert.ok(!end.isEmpty(),'pipe must have an end ring on the connector outlet plane');
-  const pipeCenter=end.getCenter(new THREE.Vector3());
-  assert.ok(Math.abs(pipeCenter.x-center.x)<tolerance);
-  assert.ok(Math.abs(pipeCenter.y-center.y)<tolerance);
+ const backing=meshBounds(scene,/^Copper_target_backing$/),cover=meshBounds(scene,/^Coolant_channel_cover$/);
+ assert.ok(Math.abs(backing.max.x-cover.min.x)<tolerance,'coolant cover must seat on backing');
+ const lines=meshNodes(scene,/^Coolant_line(?:\d+)?$/),elbows=meshNodes(scene,/^Coolant_elbow_run(?:\d+)?$/),risers=meshNodes(scene,/^Coolant_riser(?:\d+)?$/);
+ assert.equal(lines.length,2);assert.equal(elbows.length,2);assert.equal(risers.length,2);
+ for(const line of lines){
+  const bounds=new THREE.Box3().setFromObject(line),center=bounds.getCenter(new THREE.Vector3());
+  assert.ok(Math.abs(bounds.min.x-cover.max.x)<tolerance,'coolant line must contact cover');
+  const elbow=elbows.map(n=>new THREE.Box3().setFromObject(n)).find(b=>Math.abs(b.getCenter(new THREE.Vector3()).y-center.y)<tolerance);
+  assert.ok(elbow);assert.ok(Math.abs(bounds.max.x-elbow.min.x)<tolerance,'line and elbow must share an end plane');
+  assert.ok(risers.some(n=>new THREE.Box3().setFromObject(n).intersectsBox(elbow)),'elbow must join a riser');
  }
 });
 
-test('beam-target flange, mounting supports, standoffs and fasteners meet their mating surfaces',async t=>{
+test('beam-target source flange and stand parts meet their mating surfaces',async t=>{
  const scene=await apparatus('beam-target');t.after(()=>dispose(scene));
- const base=meshBounds(scene,/^Vacuum_beamline_base$/),chamber=meshBounds(scene,/^Cutaway_source_chamber$/);
- const flange=meshBounds(scene,/^Source_flange$/),backing=meshBounds(scene,/^Cooled_substrate$/);
- assert.ok(Math.abs(flange.min.x-chamber.max.x)<tolerance,'source flange must seat on chamber end');
- for(const [name,supported] of [[/^Mounting_support_-_source$/,chamber],[/^Mounting_support_-_substrate$/,backing]] as const){
-  const pad=meshBounds(scene,name);
-  assert.ok(Math.abs(pad.min.y-base.max.y)<tolerance,'support must seat on base');
-  assert.ok(Math.abs(pad.max.y-supported.min.y)<tolerance,'support must reach supported component');
+ const chamber=meshBounds(scene,/^Source_chamber$/),flange=meshBounds(scene,/^Source_flange$/);
+ assert.ok(flange.min.x<=chamber.max.x+tolerance&&flange.max.x>=chamber.max.x-tolerance,'source flange must contact chamber end');
+ const cradles=meshNodes(scene,/^Beamline_stand_cradle(?:\d+)?$/),posts=meshNodes(scene,/^Beamline_stand_post(?:\d+)?$/),feet=meshNodes(scene,/^Beamline_stand_foot(?:\d+)?$/);
+ assert.equal(cradles.length,4);assert.equal(posts.length,8);assert.equal(feet.length,4);
+ const supports=meshNodes(scene,/^(?:Source_chamber|Grading_ring(?:\d+)?|Focusing_solenoid_former(?:\d+)?|Target_chamber|Drift_tube)$/).map(n=>new THREE.Box3().setFromObject(n));
+ for(const cradle of cradles){
+  const pad=new THREE.Box3().setFromObject(cradle),x=pad.getCenter(new THREE.Vector3()).x;
+  const foot=feet.map(n=>new THREE.Box3().setFromObject(n)).find(b=>Math.abs(b.getCenter(new THREE.Vector3()).x-x)<tolerance);assert.ok(foot);
+  const pair=posts.map(n=>new THREE.Box3().setFromObject(n)).filter(b=>Math.abs(b.getCenter(new THREE.Vector3()).x-x)<tolerance);assert.equal(pair.length,2);
+  for(const post of pair){assert.ok(Math.abs(post.min.y-foot.max.y)<tolerance,'post must seat on foot');assert.ok(Math.abs(post.max.y-pad.min.y)<tolerance,'post must reach cradle');}
+  assert.ok(supports.some(b=>b.min.x<=pad.max.x&&b.max.x>=pad.min.x&&Math.abs(pad.max.y-b.min.y)<tolerance),'cradle must reach supported hardware');
  }
- for(const name of [/^Ceramic_high_voltage_standoff/,/^Base_fastener/]){
-  for(const mesh of meshNodes(scene,name)){
-   const bounds=new THREE.Box3().setFromObject(mesh);
-   assert.ok(Math.abs(bounds.min.y-base.max.y)<tolerance,'mounting part must seat on base');
-  }
- }
- // The upper wall is intentionally removed in the cutaway; the gas feed must
- // still occupy its chamber's axial span and cross the uncut wall radius.
  const feed=meshBounds(scene,/^Deuterium_gas_feed$/);
  assert.ok(feed.min.x>=chamber.min.x&&feed.max.x<=chamber.max.x);
- assert.ok(feed.min.y<Math.abs(chamber.min.y)&&feed.max.y>Math.abs(chamber.min.y));
+ assert.ok(feed.max.y>=chamber.min.y-tolerance&&feed.min.y<chamber.min.y,'gas feed must reach source wall');
 });

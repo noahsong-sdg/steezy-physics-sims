@@ -1,0 +1,40 @@
+{
+  "equal": {
+    "heat_J": 2.355455011644077,
+    "D_J": 0.5435447169637407,
+    "cell_D_trace_J": 3.6887917036863244e-09,
+    "cell_D_storage_J": 3.688791703686358e-09,
+    "cell_TH_eV": 3.276384588884865,
+    "cell_TD_eV": 4.9629898412353635,
+    "cell_iD_neutral_fraction": 0.5,
+    "accepted": 3076.0,
+    "rejected": 37.0
+  },
+  "mass": {
+    "heat_J": 2.3554550116440756,
+    "D_J": 0.46445658331363215,
+    "cell_D_trace_J": 2.4781941678355383e-09,
+    "cell_D_storage_J": 2.478194167835533e-09,
+    "cell_TH_eV": 3.285315761062255,
+    "cell_TD_eV": 3.8686145884697813,
+    "cell_iD_neutral_fraction": 0.33590685684811417,
+    "accepted": 3076.0,
+    "rejected": 37.0
+  },
+  "TH_eV": {
+    "cell": 1236,
+    "delta_eV": 0.017954141613350405,
+    "baseline_peak_eV": 3.29894792024915,
+    "shift_percent": 0.5442384071341883
+  },
+  "TD_eV": {
+    "cell": 1020,
+    "delta_eV": -1.0943752527655821,
+    "baseline_peak_eV": 4.9629898412353635,
+    "shift_percent": 22.05072522359174
+  },
+  "all_heat_shift_percent": -5.551115123125783e-14,
+  "D_heat_shift_percent": -14.550437375584767,
+  "default_profile_byte_identical": true,
+  "archived_heat_J": 2.355455011644077
+}

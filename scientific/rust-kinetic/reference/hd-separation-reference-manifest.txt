@@ -1,0 +1,23 @@
+# Discharge separation figure digitization
+
+Source: S. Cao and M. D. Acciarri, A multifluid model of hydrogen isotope separation in a partially ionized plasma centrifuge, arXiv:2611.37058v1, https://arxiv.org/pdf/2611.37058v1, PDF page 15, Figure 6. Retrieved 2026-12-03. PDF SHA256: 70f31662afac539c1296e7fedb9c9f42a81231d31194bc4018a8d0f5b2a771dd.
+
+The caption explicitly identifies the experiment as the square root of the molecular H2–D2 separation factor. The CSV atomic values already contain this conversion; do not take another square root. The plotted observable compares 8 and 17 cm at the midplane. The model line is the mean of saved states over 2.5–3.5 ms; the band is the min-to-max range, not uncertainty.
+
+Extraction: PyMuPDF get_drawings() on zero-based PDF page 14. Verified the page visually in discharge-separation-figure.png (2x rendering). Blue circular marker bounding-box centers are drawing indices 48–52; blue errorbars are 27–31; orange diamond centers are 43–47; orange filled band polygon is 26. Legend markers were excluded. Linear ordinate calibration uses y=262.8001708984375 points for alpha=0 and y=69.33657836914062 for alpha=6 (32.24393208821615 PDF points/unit). X calibration uses x=212.24185180664062 for 0.8 kA and x=465.24151611328125 for 1.6 kA. Grid and tick labels were checked against the render.
+
+Nominal currents 760, 960, 1250, 1370, 1550 A are explicitly listed in Section II. The plotted experimental marker x coordinates yield 762, 959, 1253, 1371, 1544 A; the CSV preserves these separately rather than silently equating them. No experimental current uncertainty was inferred. The small differences may reflect figure input coordinates or plotting details; their cause is not established.
+
+Uncertainty: conservative absolute digitization uncertainty ±0.01 in alpha, distinct from the paper's stated ±15% experimental accuracy. The vector coordinate numerical precision is much finer, but extra decimal digits in CSV are reconstruction precision, not experimental precision. The errorbar endpoints independently agree with 0.85/1.15 times each center to <1e-6. We retain ±15% of the already plotted atomic factor as depicted by Figure 6. This is not a new propagation of molecular measurement errors, and the original Ref. [10] uncertainty basis was not independently checked here.
+
+These are digitized published targets, not original author data. The paper states data are available upon reasonable request. Optional model means and bands are also figure reconstructions, not fresh solver output. Appropriate reporting precision for experimental centers is 1.72, 2.33, 4.12, 4.23, 5.03.
+
+Verification details: the intermediate x ticks 1.0, 1.2, 1.4 kA deviate from the endpoint linear calibration by at most 0.000049 A; this is negligible relative to nominal-versus-marker differences (up to 6 A). A conservative coordinate-reading uncertainty of ±1 A applies to the digitized currents, independently of that nominal mapping discrepancy; this is not an experimental current accuracy claim. Nominal labels describe the paper runs rounded to 0.01 kA and are not used to overwrite digitized experimental x positions. Visual crosscheck at 2x confirmed approximate centers 1.7, 2.3, 4.1, 4.2, 5.0 and errorbar spans 1.46–1.98, 1.98–2.68, 3.50–4.74, 3.60–4.87, 4.28–5.78. The band and model markers are fully vector-resolved and match the render.
+
+Native reference export: cargo run --release --locked --manifest-path scientific/rust-kinetic/Cargo.toml --example hd_discharge -- runs/hd-discharge-separation-reference
+scientific/rust-kinetic/hd-separation-reference.csv sha256=ef3c0f5a09f034626ed83af7e37c708a2b4e163aad30f076c9455563bc0ba709
+runs/hd-discharge-separation-reference/hd_discharge.rs sha256=8b42d500ee09c2df3f4dadcab692d76d3a1da04f6670fdc44738a5ecd4075678
+runs/hd-discharge-separation-reference/case-inputs.csv sha256=34e182f2cb2c69c3d4879fcdbe0e43dc885844d29ddc8d1e8ced57aa72303047
+runs/hd-discharge-separation-reference/sampling-contract.csv sha256=78b3e250455d8c3530b1787795344c02ae67ce389a73d602e6fa7805ce7847b4
+runs/hd-discharge-separation-reference/published-model-comparison.csv sha256=7380def683cba00fd54e9f16cd584b738525ef14f6babe50425093f9642a6ece
+runs/hd-discharge-separation-reference/SEPARATION-SCOPE.md sha256=ce8213127e724e8a7dfb554bc5db1d157377a68fc49993d1ee0383fcaf86c692

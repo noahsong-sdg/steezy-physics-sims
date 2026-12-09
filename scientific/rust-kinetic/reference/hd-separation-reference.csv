@@ -1,0 +1,6 @@
+nominal_peak_current_A,digitized_experiment_current_A,atomic_separation_factor,digitization_absolute_uncertainty,paper_relative_experimental_uncertainty,paper_absolute_experimental_uncertainty,plotted_errorbar_lower,plotted_errorbar_upper,published_model_mean,published_model_window_min,published_model_window_max
+760,762.0,1.717557,0.01,0.15,0.257634,1.459923,1.97519,2.16677,1.895147,2.37001
+960,959.0,2.332381,0.01,0.15,0.349857,1.982524,2.682238,2.247076,1.980115,2.408315
+1250,1253.0,4.123106,0.01,0.15,0.618466,3.50464,4.741572,3.164099,2.70137,3.471439
+1370,1371.0,4.230839,0.01,0.15,0.634626,3.596214,4.865465,3.511449,3.204902,4.088353
+1550,1544.0,5.029911,0.01,0.15,0.754487,4.275424,5.784397,3.780927,3.527631,4.188958
