@@ -36,8 +36,8 @@ def bolted_flange(name, z, r_in, r_out, t, circle, count, bolt_r, component, len
             add('Flange nut', Pos(x, y, z + side * (t / 2 + bolt_r * .5)) * hex_prism(bolt_r * 1.7, bolt_r, bore=bolt_r), 'Stainless steel', component, cut=False)
 
 
-def tube_y(name, x, y, z, r_out, r_in, length, material, component):
-    add(name, Pos(x, y, z) * along_y * ring(r_in, r_out, length), material, component)
+def tube_y(name, x, y, z, r_out, r_in, length, material, component, **kwargs):
+    add(name, Pos(x, y, z) * along_y * ring(r_in, r_out, length), material, component, **kwargs)
 
 
 # 1  RF ion source
@@ -78,17 +78,22 @@ bolted_flange('Drift flange', d1 - 30, 160, 340, 60, 290, 12, 18, 'beamline')
 
 # 4  Target chamber with LiT on water-cooled copper
 tz, face = CH['z'], CH['face']
+backing_rear = face + CH['backing'][1]
+cover_thickness = 10
+coolant_start = backing_rear + cover_thickness
+coolant_length = 350
+coolant_end = coolant_start + coolant_length
 ri, ro, ln = CH['shell']
 add('Target chamber', Pos(0, 0, tz) * ring(ri, ro, ln), 'Stainless steel', 'beamline')
 add('Chamber entrance plate', Pos(0, 0, d1 + 30) * soften(ring(160, 660, 60), 5), 'Stainless steel', 'beamline')
 bolted_flange('Chamber back flange', tz + 580, 0, 740, 70, 690, 20, 22, 'beamline')
-add('Copper target backing', Pos(0, 0, face + 90) * soften(ring(0, CH['backing'][0], CH['backing'][1]), 6), 'Copper', 'substrate')
-add('Coolant channel cover', Pos(0, 0, face + 175) * ring(0, 300, 10), 'Copper', 'substrate')
-add('LiT layer - exaggerated thickness', Pos(0, 0, face - 8) * ring(0, CH['lit'][0], CH['lit'][1]), 'LiT', 'target')
+add('Copper target backing', Pos(0, 0, face + CH['backing'][1] / 2) * soften(ring(0, CH['backing'][0], CH['backing'][1]), 6), 'Copper', 'substrate')
+add('Coolant channel cover', Pos(0, 0, backing_rear + cover_thickness / 2) * ring(0, 300, 10), 'Copper', 'substrate')
+add('LiT layer - exaggerated thickness', Pos(0, 0, face - CH['lit'][1] / 2) * ring(0, CH['lit'][0], CH['lit'][1]), 'LiT', 'target')
 for y in (-200, 200):
-    add('Coolant line', Pos(0, y, tz + 750) * Cylinder(40, 350), 'Coolant hardware', 'substrate')
-    add('Coolant elbow run', Pos(0, y, tz + 960) * Cylinder(40, 80), 'Coolant hardware', 'substrate')
-    tube_y('Coolant riser', 0, (y - 1020) / 2, tz + 1000, 40, 0, abs(y + 1020), 'Coolant hardware', 'substrate')
+    add('Coolant line', Pos(0, y, coolant_start + coolant_length / 2) * Cylinder(40, 350), 'Coolant hardware', 'substrate', cut=False)
+    add('Coolant elbow run', Pos(0, y, coolant_end + 40) * Cylinder(40, 80), 'Coolant hardware', 'substrate', cut=False)
+    tube_y('Coolant riser', 0, (y - 1020) / 2, coolant_end + 80, 40, 0, abs(y + 1020), 'Coolant hardware', 'substrate', cut=False)
 add('Viewport neck', Pos(-660, -150, tz - 150) * along_x * ring(100, 130, 220), 'Stainless steel', 'beamline')
 add('Viewport window', Pos(-780, -150, tz - 150) * along_x * Cylinder(100, 20), 'Glass', 'beamline')
 tube_y('Pump port', 0, -850, tz - 100, 160, 140, 500, 'Stainless steel', 'beamline')
@@ -100,7 +105,7 @@ for z, top in I['stands']:
     h = top - 100 + 1020
     for x in (-198, 198):
         add('Beamline stand post', Pos(x, (top - 100 - 1020) / 2, z) * Box(120, h, 120), 'Structural steel', 'support')
-    add('Beamline stand foot', Pos(0, -1060, z) * Box(750, 60, 420), 'Structural steel', 'support')
+    add('Beamline stand foot', Pos(0, -1050, z) * Box(750, 60, 420), 'Structural steel', 'support')
 
 # Render-only plant detail on the -x (camera) side, left out of the browser GLB.
 det = lambda name, solid, material, component: add(name, solid, material, component, web=False, cut=False)

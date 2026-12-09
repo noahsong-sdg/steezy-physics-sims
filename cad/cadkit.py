@@ -93,11 +93,11 @@ class Model:
         self.modules.append({'index': len(self.modules), 'name': name, 'anchorMM': anchor_mm, **extras})
         return len(self.modules) - 1
 
-    def add(self, module, name, solid, material, component, illustrative=True, cut=True, web=True, render=True):
+    def add(self, module, name, solid, material, component, illustrative=True, cut=True, web=True, render=True, web_tessellation=None):
         """cut=False keeps the part whole in the cutaway; web=False leaves it out of the browser GLB
         (render-only detail such as pumps and cabling); render=False leaves it out of hero renders."""
         self.parts.append({'module': module, 'name': name, 'solid': solid, 'material': material,
-                           'component': component, 'illustrative': illustrative, 'cut': cut, 'web': web, 'render': render})
+                           'component': component, 'illustrative': illustrative, 'cut': cut, 'web': web, 'render': render, 'webTessellation': web_tessellation})
 
     def export(self, cut=None, tolerance=0.05, angular=0.2, web=(0.3, 0.45), cut_planes=()):
         """cut: optional solid in model-frame mm to remove for the cutaway meshes.
@@ -110,13 +110,14 @@ class Model:
         children, records = [], []
         for i, part in enumerate(self.parts):
             anchor = self.modules[part['module']]['anchorMM']
+            mesh_web = part['webTessellation'] or web
             local = part['solid']
             ident = f"{i:03d}"
             placed = Pos(0, 0, anchor) * local
             placed.label = f"{self.modules[part['module']]['name']} / {part['name']}"
             children.append(placed)
             export_stl(local, str(out / 'parts' / f'{ident}.stl'), tolerance=tolerance, angular_tolerance=angular)
-            export_stl(local, str(out / 'web' / f'{ident}.stl'), tolerance=web[0], angular_tolerance=web[1])
+            export_stl(local, str(out / 'web' / f'{ident}.stl'), tolerance=mesh_web[0], angular_tolerance=mesh_web[1])
             bounds = lambda s: [[round(v, 3) for v in (s.bounding_box().min.X, s.bounding_box().min.Y, s.bounding_box().min.Z)],
                                 [round(v, 3) for v in (s.bounding_box().max.X, s.bounding_box().max.Y, s.bounding_box().max.Z)]]
             record = {'id': ident, 'module': part['module'], 'name': part['name'], 'material': part['material'],
@@ -137,7 +138,7 @@ class Model:
                                   cutawayVolumeMM3=record['volumeMM3'], cutawayBoundsMM=record['boundsMM'])
                 elif trimmed.volume > 1e-3:
                     export_stl(trimmed, str(out / 'cutaway' / f'{ident}.stl'), tolerance=tolerance, angular_tolerance=angular)
-                    export_stl(trimmed, str(out / 'cutaway' / f'{ident}.web.stl'), tolerance=web[0], angular_tolerance=web[1])
+                    export_stl(trimmed, str(out / 'cutaway' / f'{ident}.web.stl'), tolerance=mesh_web[0], angular_tolerance=mesh_web[1])
                     record.update(cutawayFile=f'cutaway/{ident}.stl', cutawayWebFile=f'cutaway/{ident}.web.stl',
                                   cutawayVolumeMM3=round(trimmed.volume, 3), cutawayBoundsMM=bounds(trimmed))
             records.append(record)

@@ -1,7 +1,7 @@
 {
   "kind": "retained-assembly-source-binding",
   "sourceFiles": {
-    "web-assets/models/centrifuge-assembly.glb": "439e996e30537628e801162a89871b80df7a521e097a37cda3cbc3cfdcacf1e3",
+    "web-assets/models/centrifuge-assembly.glb": "05a5b5468b9e27367fde2d5f800136d2833833c3cb317294cd541d7e05109ee4",
     "blender/build_fuel_assembly.py": "5f14773f1ee362d1c6ed5c13d0b31e97f2cddf1f9492e9d7f37b6da71724730b",
     "blender/render.py": "6ff5cb2db6a78dede70ba12135592089b5b20f069129f284afff503c413943a6",
     "scripts/qualify-gltf.ts": "7b41fc8fea6b6851ed5e48824f0978f0a1b3eeff458281a660366c99f34a9e34"

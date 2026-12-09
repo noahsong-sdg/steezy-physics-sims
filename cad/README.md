@@ -36,11 +36,14 @@ blender -b -P render/hero.py -- --model beam-target --shot detail
 python render/publish.py centrifuge beam-target         # needs numpy + Pillow
 
 # Browser assets
-python blender/render.py assembly output/blender-5.2.4  # pinned Blender; then copy the GLB to web-assets/models/
+/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --python blender/build_fuel_assembly.py -- output/assembly
+cp output/assembly/centrifuge-assembly.glb web-assets/models/centrifuge-assembly.glb
 npm run qualify:gltf                                    # rewrites docs/assembly-qualification.json
-blender --background --factory-startup --python blender/build_beam_target_glb.py
+/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --python blender/build_beam_target_glb.py
 npm run check:gltf
 ```
+
+The contact and pressure-wall rebuild used local Blender 5.3.0. The output assembly manifest records the actual Blender version. Use a fresh output directory.
 
 ## The two looks
 

@@ -12,38 +12,38 @@
         {
           "id": "rf-source",
           "label": "RF ion source",
-          "xPct": 23.97,
-          "yPct": 30.7
+          "xPct": 20.09,
+          "yPct": 32.06
         },
         {
           "id": "accelerator",
           "label": "Acceleration gap",
-          "xPct": 35.3,
-          "yPct": 35.93
+          "xPct": 31.77,
+          "yPct": 36.46
         },
         {
           "id": "beam",
           "label": "Beam path - vacuum space",
-          "xPct": 54.77,
-          "yPct": 41.84
+          "xPct": 52.22,
+          "yPct": 40.71
         },
         {
           "id": "target",
           "label": "LiT target",
-          "xPct": 80.37,
-          "yPct": 61.94
+          "xPct": 79.81,
+          "yPct": 59.68
         },
         {
           "id": "substrate",
           "label": "Cooled substrate",
-          "xPct": 86.75,
-          "yPct": 59.63
+          "xPct": 87.18,
+          "yPct": 58.12
         },
         {
           "id": "neutrons",
           "label": "Reaction region",
-          "xPct": 82.26,
-          "yPct": 53.83
+          "xPct": 81.95,
+          "yPct": 51.02
         }
       ],
       "model": "/models/beam-target.glb",
@@ -54,17 +54,17 @@
           -0.74
         ],
         "max": [
-          2.659981,
+          2.439981,
           0.739649,
           0.79
         ],
         "center": [
-          -0.3175094999999999,
+          -0.4275095,
           -0.18017550000000004,
           0.025000000000000022
         ],
         "size": [
-          5.954981,
+          5.734980999999999,
           1.839649,
           1.53
         ]
@@ -108,7 +108,7 @@
         "beam",
         "neutrons"
       ],
-      "modelSHA256": "ed160cdb6c39791771e661fd86d65e6d36d26e408a77a7da18231cb725285763",
+      "modelSHA256": "a71d8ac317eebfee1d5b07d73757f46736ed37e8c423648a586bb78ad12ffda6",
       "scaleLabel": "Assumed dimensions \u00b7 not published",
       "geometryLabel": "Assumed dimensions",
       "dimensionSource": "https://www.marathonfusion.com/beam-driven-fusion/",

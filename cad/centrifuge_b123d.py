@@ -26,7 +26,7 @@ common = {'referenceRadiusM': R / 1000, 'referenceLengthM': L / 1000}
 
 # Pressure boundary: the one module the viewer stretches with length.
 wall = m.module('Pressure boundary', L / 2, anchorFraction=.5, scaleMode='length', coilPack=0, **common)
-m.add(wall, 'Vessel pressure wall', ring(R, R * (1 + I['wallThicknessFraction']), L), 'Stainless steel', 'vessel', illustrative=False)
+m.add(wall, 'Vessel pressure wall', ring(R, R * (1 + I['wallThicknessFraction']), L), 'Stainless steel', 'vessel', illustrative=False, web_tessellation=(0.03, 0.05))
 
 # Vacuum ends. d points out of the vessel.
 for anchor in (0, 1):

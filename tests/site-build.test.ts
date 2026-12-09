@@ -46,7 +46,7 @@ test('normal assembly admission rejects stale producing sources and altered reta
  for(const file of ['docs/assembly-qualification.json',...Object.keys(receipt.sourceFiles)]){
   await mkdir(dirname(join(root,file)),{recursive:true});await cp(file,join(root,file));
  }
- assert.equal((await checkAssembly(root)).bytes,954812);
+ assert.equal((await checkAssembly(root)).bytes,(await readFile('web-assets/models/centrifuge-assembly.glb')).byteLength);
  const receiptPath=join(root,'docs/assembly-qualification.json');
  await writeFile(receiptPath,JSON.stringify({kind:'lossless-accessor-mesh-dedup'}));
  await assert.rejects(checkAssembly(root),/Unsupported assembly receipt/);

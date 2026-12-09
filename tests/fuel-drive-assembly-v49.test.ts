@@ -13,6 +13,7 @@ import {createFuelViewTools} from '../src/apps/marathon/centrifuge/fuel-view-ui.
 const close=(a:number,b:number,tol=2e-7)=>assert.ok(Math.abs(a-b)<=tol*Math.max(1e-20,Math.abs(b)),`${a} != ${b}`);
 const source=readFileSync('web-assets/models/centrifuge-assembly.glb');
 const template=await new GLTFLoader().parseAsync(source.buffer.slice(source.byteOffset,source.byteOffset+source.byteLength),'');
+const coilSpec=JSON.parse(readFileSync('cad/params/centrifuge.json','utf8')).illustrative.coils;
 function release(scene:THREE.Object3D){const resources=new Set<any>();scene.traverse((o:any)=>{if(o.geometry)resources.add(o.geometry);for(const m of o.material?Array.isArray(o.material)?o.material:[o.material]:[])resources.add(m);});for(const r of resources)r.dispose();}
 
 test('prescribed electromagnetic vectors obey the actual cross product and integrate to the accepted rotor torque',()=>{
@@ -78,8 +79,20 @@ test('real Blender GLB has nine SI modules and independently editable engineerin
  template.scene.traverse(node=>assert.equal(node.userData.viewContext,undefined));
  template.scene.traverse((o:any)=>{if(o.isMesh){assert.ok(FUEL_COMPONENTS.some(c=>c.id===o.userData.componentId),o.name);assert.match(o.userData.materialBasis,/Assumed/);assert.match(o.userData.geometryBasis,/illustrative/i);for(const a of Object.values(o.geometry.attributes) as THREE.BufferAttribute[])for(const v of a.array)assert.ok(Number.isFinite(v));}});
  for(const name of ['Hex flange nut','Recessed metallic seal','HV alumina feedthrough','Copper solenoid turn','Coil bus tab','Ceramic isolation pad'])assert.ok(modules.some(o=>o.getObjectByName(name.replaceAll(' ','_'))||o.getObjectByName(name)),name);
- const turns:any[]=[];template.scene.traverse(o=>{if(o.userData.renderName==='Copper solenoid turn')turns.push(o);});assert.equal(turns.length,28);
- for(const turn of turns){turn.geometry.computeBoundingBox();assert.ok(turn.geometry.boundingBox.max.z-turn.geometry.boundingBox.min.z>.008,'a turn must rise along z and join the next turn, rather than be a disconnected shorted ring');}
+ const turns:any[]=[];template.scene.traverse(o=>{if(o.userData.renderName==='Copper solenoid turn')turns.push(o);});assert.equal(turns.length,coilSpec.anchors.length);
+ template.scene.updateMatrixWorld(true);
+ for(const turn of turns){
+  turn.geometry.computeBoundingBox();
+  const rise=turn.geometry.boundingBox.max.z-turn.geometry.boundingBox.min.z;
+  assert.ok(Math.abs(rise-(coilSpec.pitchM*coilSpec.turns+coilSpec.turnAxialM))<1e-5,'each continuous winding retains its full helical rise');
+  // An axial line through the conductor must cross both faces of all seven turns.
+  const radius=.12*(coilSpec.innerFraction+coilSpec.outerFraction)/2,angle=.37;
+  const ray=new THREE.Raycaster(new THREE.Vector3(radius*Math.cos(angle),radius*Math.sin(angle),-.1),new THREE.Vector3(0,0,1));
+  const material=turn.material,probe=new THREE.MeshBasicMaterial({side:THREE.DoubleSide});
+  turn.material=probe;
+  try{assert.equal(ray.intersectObject(turn).length,2*coilSpec.turns,'retain every modeled turn');}
+  finally{turn.material=material;probe.dispose();}
+ }
  for(const turn of turns)assert.deepEqual(turn.geometry.getAttribute('position').array,turns[0].geometry.getAttribute('position').array,'identical turns use object transforms so lossless mesh sharing preserves their detail');
 });
 
@@ -89,7 +102,7 @@ test('small authored parts retain engineering detail within the measured triangl
   if(!(node instanceof THREE.Mesh))return;
   const count=(node.geometry.index?.count??node.geometry.getAttribute('position').count)/3;triangles+=count;
   if(node.userData.renderName==='Captive washer'){washers++;assert.ok(count<=600,'tiny washers do not need thousands of triangles');}
-  if(node.userData.renderName==='Copper solenoid turn'){turns++;assert.ok(count<=2400,'retain the helical turn without the old excess tessellation');}
+  if(node.userData.renderName==='Copper solenoid turn'){turns+=coilSpec.turns;assert.ok(count<=2400*coilSpec.turns,'retain the per-turn triangle budget for the continuous winding');}
  });
  assert.equal(washers,64);assert.equal(turns,28);assert.ok(triangles<450_000,`${triangles} instantiated triangles exceed the assembly budget`);
 });
@@ -162,7 +175,7 @@ test('authored repeated shapes share owned geometry without sharing the template
  const result=simulateFuelCentrifuge(defaults),a=buildFuelCentrifugeGeometry({config:defaults,result,assembly:template.scene,diagnostics:true}),b=buildFuelCentrifugeGeometry({config:defaults,result,assembly:template.scene,diagnostics:true});
  const turns=(root:THREE.Object3D)=>{const values:THREE.Mesh[]=[];root.traverse(node=>{if(node instanceof THREE.Mesh&&node.userData.renderName==='Copper solenoid turn')values.push(node);});return values;};
  const source=turns(template.scene),first=turns(a.scene),second=turns(b.scene);
- assert.equal(first.length,28);assert.equal(second.length,28);
+ assert.equal(first.length,coilSpec.anchors.length);assert.equal(second.length,coilSpec.anchors.length);
  for(const part of first)assert.equal(part.geometry,first[0].geometry);
  assert.notEqual(first[0].geometry,source[0].geometry);assert.notEqual(first[0].geometry,second[0].geometry);
  assert.notEqual(first[0].material,source[0].material);assert.notEqual(first[0].material,second[0].material,'each apparatus owns its finish and clipping materials');
