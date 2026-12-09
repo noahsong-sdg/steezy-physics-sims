@@ -14,20 +14,20 @@ from mathutils import Matrix, Vector
 
 # name -> base colour, metallic, roughness, noise scale (1/m), bump strength, band scale (0 = none), anisotropy
 FINISHES = {
-    'Stainless steel':    ((.46, .47, .48), 1.0, .30, 140, .06, 0, .6),
+    'Stainless steel':    ((.46, .47, .48), 1.0, .30, 140, .06, 0, 0),
     'Copper':             ((.72, .36, .21), 1.0, .30, 220, .08, 900, .3),
     'Alumina':            ((.60, .58, .53), 0.0, .55, 300, .12, 0, 0),
     'Seal alloy':         ((.22, .23, .24), 0.9, .38, 260, .06, 0, 0),
-    'Structural steel':   ((.06, .065, .07), 0.8, .42, 120, .12, 0, .2),
+    'Structural steel':   ((.06, .065, .07), 0.8, .42, 120, .12, 0, 0),
     'Winding insulation': ((.20, .11, .05), 0.0, .50, 300, .10, 0, 0),
     'Ceramic':            ((.60, .58, .53), 0.0, .55, 300, .12, 0, 0),
     'Glass':              ((.80, .92, 1.0), 0.0, .04, 0, 0, 0, 0),
     'LiT':                ((.40, .36, .28), 0.3, .60, 400, .08, 0, 0),
     'Coolant hardware':   ((.05, .08, .075), 0.7, .40, 120, .05, 0, 0),
     'Tungsten':           ((.36, .36, .38), 1.0, .38, 260, .08, 0, .2),
-    'Pump housing':       ((.16, .17, .18), 0.7, .34, 180, .08, 0, .4),
+    'Pump housing':       ((.16, .17, .18), 0.7, .34, 180, .08, 0, 0),
     'Cable jacket':       ((.025, .025, .028), 0.0, .55, 400, .10, 0, 0),
-    'Bench':              ((.035, .037, .04), 0.8, .45, 90, .10, 0, .3),
+    'Bench':              ((.035, .037, .04), 0.8, .45, 90, .10, 0, 0),
     # Cut faces, painted as in a technical cutaway so the section reads at a glance.
     'Section':            ((.11, .006, .004), 0.0, .50, 500, .05, 0, 0),
 }
@@ -62,7 +62,11 @@ def reset(width=1600, height=900, samples=256, preview=False):
 def material(name):
     if name in bpy.data.materials:
         return bpy.data.materials[name]
-    base, metal, rough, scale, bump_str, bands, aniso = FINISHES.get(name, FINISHES['Stainless steel'])
+    section = name.startswith('Section ')
+    base, metal, rough, scale, bump_str, bands, aniso = FINISHES.get(name[8:] if section else name, FINISHES['Stainless steel'])
+    if section:   # cut face: the part's own colour, darkened and warmed, matte, no texture
+        base = (base[0] * .5 + .02, base[1] * .42, base[2] * .4)
+        metal, rough, scale, bump_str, bands, aniso = metal * .3, .55, 500, .03, 0, 0
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     N, Lk = m.node_tree.nodes, m.node_tree.links
@@ -75,7 +79,7 @@ def material(name):
     if name == 'Glass':
         b.inputs['Transmission Weight'].default_value = 1
         return m
-    if name == 'Section':
+    if section or name == 'Section':
         b.inputs['Specular IOR Level'].default_value = .05   # matte paint: no white sheen washing the red to pink
     tc = N.new('ShaderNodeTexCoord')
     nz = N.new('ShaderNodeTexNoise')
@@ -160,7 +164,7 @@ def load_cad(model, cutaway=True, frame=Matrix.Identity(4)):
         ob.data.shade_smooth()
         ob.data.set_sharp_from_angle(angle=0.6)
         ob.data.materials.append(material(part['material']))
-        ob.data.materials.append(material('Section'))
+        ob.data.materials.append(material('Section ' + part['material']))
         ob.location.z = anchor / 1000
         ob.parent = parent
         ob['componentId'] = part['component']

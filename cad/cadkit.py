@@ -11,7 +11,7 @@ import json
 import math
 from pathlib import Path
 
-from build123d import (Box, Compound, Cylinder, GeomType, Helix, Location, Plane, Pos, Rectangle,
+from build123d import (Box, Compound, Cylinder, GeomType, Helix, Location, Plane, Pos, Rectangle, RectangleRounded,
                        RegularPolygon, Rot, chamfer, export_step, export_stl, extrude, sweep)
 
 ROOT = Path(__file__).resolve().parent
@@ -42,11 +42,13 @@ def soften(solid, size):
         return solid
 
 
-def helical_winding(r_in, r_out, axial, pitch, turns):
-    """Rectangular conductor swept along a true helix, centred on z=0."""
+def helical_winding(r_in, r_out, axial, pitch, turns, corner=0):
+    """Rectangular conductor (corner-rounded if corner > 0) swept along a true helix, centred on z=0."""
     height = pitch * turns
     path = Helix(pitch, height, (r_in + r_out) / 2)
-    profile = Plane(origin=path @ 0, x_dir=(1, 0, 0), z_dir=path % 0) * Rectangle(r_out - r_in, axial)
+    w = r_out - r_in
+    shape = RectangleRounded(w, axial, min(corner, .45 * w, .45 * axial)) if corner else Rectangle(w, axial)
+    profile = Plane(origin=path @ 0, x_dir=(1, 0, 0), z_dir=path % 0) * shape
     return Pos(0, 0, -height / 2) * sweep(profile, path=path, is_frenet=True)
 
 

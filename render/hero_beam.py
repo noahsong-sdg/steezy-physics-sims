@@ -31,15 +31,18 @@ def build(shot, frame):
         bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=r, depth=x1 - x0, location=((x0 + x1) / 2, 0, 0), rotation=(0, math.pi / 2, 0))
         bpy.context.object.data.materials.append(look.emissive(name, colour, strength, volume=r > .02)[0])
     # Reaction region: a soft blue-white glow on the LiT face, with a few fine neutron tracks leaving it.
-    look.glow_ball('Reaction glow', (face - .02, 0, 0), .16, (.55, .80, 1.0), 25)
-    look.glow_ball('Reaction core', (face - .02, 0, 0), .035, (.85, .95, 1.0), 60)
-    neutron, _ = look.emissive('Neutron', (.80, .92, 1.0), 2.2)
-    for k in range(16):
+    # Reaction region: a wide soft halo and a small core; a few short neutron tracks that fade as they leave.
+    look.glow_ball('Reaction glow', (face - .02, 0, 0), .28, (.55, .80, 1.0), 14)
+    look.glow_ball('Reaction core', (face - .02, 0, 0), .045, (.85, .95, 1.0), 45)
+    fades = [look.emissive(f'Neutron {i}', (.80, .92, 1.0), 1.8 * (1 - i / 5))[0] for i in range(5)]
+    for k in range(7):
         d = Vector((random.gauss(0, 1), random.gauss(0, 1), random.gauss(0, 1))).normalized()
-        if d.x > 0:
-            d.x = -d.x
-        start = Vector((face - .02, 0, 0)) + d * random.uniform(.05, .2)
-        look.tube_curve(f'Neutron {k}', [tuple(start), tuple(start + d * random.uniform(.25, .6))], .0007, neutron)
+        d.x = -abs(d.x)
+        start = Vector((face - .02, 0, 0)) + d * .12
+        seg = random.uniform(.03, .05)
+        for i, mat in enumerate(fades):
+            a, b = start + d * seg * i, start + d * seg * (i + 1)
+            look.tube_curve(f'Neutron {k}.{i}', [tuple(a), tuple(b)], .0006, mat)
     centre = Vector((-.4, 0, -.1))
     if shot == 'detail':
         look.rig(centre, 3.4, rim=(-.3, .85, .75), rim_energy=1100, side=-1, length=5.2)

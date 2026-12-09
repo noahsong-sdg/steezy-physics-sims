@@ -4,11 +4,13 @@
 
 Reads the solids back from cad/out/<model>/<model>.step (what a CAD user would open) and writes
 cad/out/<model>/drawings/: a side elevation of the full part, a side section (cutting plane through the
-axis) and an end view. Visible edges are solid, hidden edges dashed. Dimensions in the title note are the
-accepted ones only; everything else is illustrative, as parts.json records.
+axis) and an end view. Visible edges are solid, hidden edges dashed. Each sheet carries overall dimensions
+and a title block (scale 1:1 in mm); geometry other than the accepted parameters is illustrative.
 """
 import json
+import re
 import sys
+from datetime import date
 from pathlib import Path
 
 from build123d import Box, Compound, ExportSVG, LineType, Pos, Unit, import_step
@@ -33,7 +35,46 @@ def project(shape, direction, up, path, note):
     svg.add_shape(hidden, layer='hidden')
     svg.add_shape(visible, layer='visible')
     svg.write(str(path))
-    text = path.read_text().replace('</svg>', f'<!-- {note} --></svg>')
+    annotate(path, note)
+
+
+def annotate(path, note, margin=10):
+    """Overall dimensions (drawn 1:1, so the extent is the size) plus a title block below the view."""
+    text = path.read_text()
+    x, y, w, h = map(float, re.search(r'viewBox="([^"]+)"', text).group(1).split())
+    x0, x1, y0, y1 = x + margin, x + w - margin, y + margin, y + h - margin
+    dw, dh = x1 - x0, y1 - y0
+    extra_b, extra_r, fs = 62, 30, 4.2
+    W, H = w + extra_r, h + extra_b
+    model, view = path.parent.parent.name, path.stem.replace('-', ' ')
+    g = ['<g font-family="Helvetica, Arial, sans-serif" fill="none" stroke="black" stroke-width="0.18">',
+         '<defs><marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">'
+         '<path d="M0,2 L10,5 L0,8 z" fill="black" stroke="none"/></marker></defs>']
+    yd = y1 + 12   # horizontal overall dimension
+    g += [f'<line x1="{x0}" y1="{y1 + 2}" x2="{x0}" y2="{yd + 2}"/>', f'<line x1="{x1}" y1="{y1 + 2}" x2="{x1}" y2="{yd + 2}"/>',
+          f'<line x1="{x0}" y1="{yd}" x2="{x1}" y2="{yd}" marker-start="url(#a)" marker-end="url(#a)"/>',
+          f'<text x="{(x0 + x1) / 2}" y="{yd - 1.5}" font-size="{fs}" text-anchor="middle" fill="black" stroke="none">{dw:.0f}</text>']
+    xd = x1 + 14   # vertical overall dimension
+    g += [f'<line x1="{x1 + 2}" y1="{y0}" x2="{xd + 2}" y2="{y0}"/>', f'<line x1="{x1 + 2}" y1="{y1}" x2="{xd + 2}" y2="{y1}"/>',
+          f'<line x1="{xd}" y1="{y0}" x2="{xd}" y2="{y1}" marker-start="url(#a)" marker-end="url(#a)"/>',
+          f'<text x="{xd + 1.5}" y="{(y0 + y1) / 2}" font-size="{fs}" fill="black" stroke="none" '
+          f'transform="rotate(-90 {xd + 1.5} {(y0 + y1) / 2})" text-anchor="middle" dy="3.5">{dh:.0f}</text>']
+    bw, bh = min(180, W - 20), 30   # title block, bottom right
+    bx, by = x + W - 10 - bw, y + H - 10 - bh
+    rows = [(f'{model.upper()} - {view.upper()}', 6), ('Scale 1:1 (drawn in mm) | Units: mm | Third-angle projection', 3.4),
+            ('Overall sizes only. Geometry is illustrative except the accepted parameters.', 3.0),
+            (f'Source: {model}.step | {date.today().isoformat()}', 3.0)]
+    g.append(f'<rect x="{bx}" y="{by}" width="{bw}" height="{bh}" stroke-width="0.35"/>')
+    g.append(f'<line x1="{bx}" y1="{by + 10}" x2="{bx + bw}" y2="{by + 10}"/>')
+    ty = by + 7.5
+    for i, (t, size) in enumerate(rows):
+        g.append(f'<text x="{bx + 3}" y="{ty}" font-size="{size}" fill="black" stroke="none">{t}</text>')
+        ty += 9 if i == 0 else 6
+    g.append('</g>')
+    text = re.sub(r'width="[^"]+" height="[^"]+" viewBox="[^"]+"', f'width="{W}mm" height="{H}mm" viewBox="{x} {y} {W} {H}"', text, 1)
+    note = note.replace('--', '-')
+    text = text.replace('</svg>', f'<rect x="{x}" y="{y}" width="{W}" height="{H}" fill="white" stroke="none" style="display:none"/>'
+                        + '\n'.join(g) + f'<!-- {note} --></svg>')
     path.write_text(text)
 
 

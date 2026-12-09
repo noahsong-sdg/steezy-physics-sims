@@ -79,7 +79,9 @@ for anchor in C['anchors']:
     layer, gap = (r_out - r_in - 2 * .8) / 3, .8
     for k in range(3):
         a = r_in + k * (layer + gap)
-        m.add(coil, 'Copper solenoid layer', helical_winding(a, a + layer, mm(C['turnAxialM']), pitch, turns), 'Copper', 'coils', web=False)
+        m.add(coil, 'Copper solenoid layer', helical_winding(a, a + layer, mm(C['turnAxialM']), pitch, turns, corner=.6), 'Copper', 'coils', web=False)
+        if k < 2:   # interlayer insulation sheet filling the gap to the next layer
+            m.add(coil, 'Interlayer insulation', ring(a + layer + .05, a + layer + gap - .05, pitch * turns + 2), 'Winding insulation', 'coils', web=False)
     for z in (-20, 20):
         m.add(coil, 'Solenoid retaining cheek', Pos(0, 0, z) * soften(ring(R * 1.065, R * 1.25, 2), .4), 'Structural steel', 'coils')
     lead_z = pitch * turns / 2

@@ -35,16 +35,16 @@ def centrifuge():
     R = spec['modules'][0]['referenceRadiusM']
     L = spec['modules'][0]['referenceLengthM']
     # Plasma column: lithium I 670.8 nm red, brightest on the axis, falling to the liner. Drawn whole inside the cut.
-    look.plasma_column('Lithium plasma', L / 2, L * .93, R * .9, (1.0, .03, .015), (1.0, .30, .10), 9, lights=6, light_w=1.6)
+    look.plasma_column('Lithium plasma', L / 2, L * .93, R * .9, (1.0, .03, .015), (1.0, .30, .10), 4.5, lights=6, light_w=.8)
     # E x B rotation: short, faint azimuthal streaks, like a long exposure of ions going round.
-    trail, _ = look.emissive('Ion streak', (1.0, .62, .40), 1.4)
+    trail, _ = look.emissive('Ion streak', (1.0, .70, .50), 5)
     for k in range(48):
         r0, th0, x0 = R * random.uniform(.25, .85), random.uniform(0, math.tau), random.uniform(.06, .94) * L
         sweep = random.uniform(.15, .45)
         pts = [(x0 + .0004 * i, r0 * math.cos(th0 + sweep * i / 15), r0 * math.sin(th0 + sweep * i / 15)) for i in range(16)]
-        look.tube_curve(f'Ion streak {k}', pts, .00012, trail)
+        look.tube_curve(f'Ion streak {k}', pts, .0002, trail)
     # Solenoid field: drawn only where it leaves the machine, flaring past each end.
-    field, _ = look.emissive('Field line', (.55, .80, 1.0), .55)
+    field, _ = look.emissive('Field line', (.55, .80, 1.0), 2.2)
     for k in range(10):
         r0, th = R * (.35 + .5 * (k % 4) / 3), math.tau * k / 10 + .2
         for lo, hi in ((-.4 * L, -.07 * L), (1.07 * L, 1.4 * L)):
@@ -54,7 +54,7 @@ def centrifuge():
                 outside = max(0, abs(x - L / 2) - L / 2) / (.35 * L)
                 r = r0 * (1 + 2.2 * outside ** 2)
                 pts.append((x, r * math.cos(th), r * math.sin(th)))
-            look.tube_curve(f'Field line {k}', pts, .00014, field)
+            look.tube_curve(f'Field line {k}', pts, .00028, field)
     centre = Vector((L / 2, 0, 0))
     look.rig(centre, .9, rim=(-.25, -.85, .75), side=1, length=L)
     if SHOT == 'detail':
