@@ -75,6 +75,8 @@ function assembly(state: SmesStageState) {
   const lead = new T.MeshStandardMaterial({ color: 0xd47a43, metalness: 0.9, roughness: 0.22, emissive: 0xff863a });
   const glass = new T.MeshPhysicalMaterial({ color: 0xb8c6d4, metalness: 0.15, roughness: 0.12,
     transparent: true, opacity: 0.22, depthWrite: false, side: T.DoubleSide });
+  const caseSteel = new T.MeshStandardMaterial({ color: 0x8c8274, metalness: 0.95, roughness: 0.38, side: T.DoubleSide });
+  const boreGlow = new T.MeshBasicMaterial({ color: 0xfff6ea });
   const flux = new T.MeshBasicMaterial({ color: 0x77dfff, transparent: true, opacity: 0.4, depthWrite: false, blending: T.AdditiveBlending });
   const shunt = new T.MeshBasicMaterial({ color: 0xffa449, transparent: true, opacity: 0.3, depthWrite: false, blending: T.AdditiveBlending });
   function mesh(geometry: T.BufferGeometry, material: T.Material, position: Point, parent: T.Group = group) {
@@ -215,26 +217,31 @@ function assembly(state: SmesStageState) {
           const curve = new T.CatmullRomCurve3(Array.from({ length: 97 }, (_, j) => new T.Vector3(...helix(j / 96, 0))));
           mesh(new T.TubeGeometry(curve, 96, 0.075, 8, true), winding, [0, 0, 0]);
         } else {
-          const position: Point = [1.75 * Math.cos(a), 0, 1.75 * Math.sin(a)];
-          const bobbin = ring(0.58, 0.105, position, winding);
-          bobbin.rotation.set(0, -a, 0);
-          for (const offset of [-0.11, 0.11]) {
-            const flange = ring(0.58, 0.035, [position[0] - offset * Math.sin(a), 0, position[2] + offset * Math.cos(a)]);
-            flange.rotation.copy(bobbin.rotation);
-          }
-          for (let j = 0; j < 6; j++) {
-            const b = j * TAU / 6;
-            const pin = cylinder(0.035, 0.27, [(1.75 + 0.58 * Math.cos(b)) * Math.cos(a), 0.58 * Math.sin(b), (1.75 + 0.58 * Math.cos(b)) * Math.sin(a)], dark);
-            pin.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), new T.Vector3(-Math.sin(a), 0, Math.cos(a)));
+          // Banner look: each coil sits in a welded steel case, a flat annulus with a bolted rim.
+          const shape = new T.Shape(); shape.absarc(0, 0, 0.74, 0, TAU, false);
+          const bore = new T.Path(); bore.absarc(0, 0, 0.42, 0, TAU, true); shape.holes.push(bore);
+          const caseGeometry = new T.ExtrudeGeometry(shape, { depth: 0.3, bevelEnabled: true, bevelThickness: 0.025, bevelSize: 0.025, bevelSegments: 3, curveSegments: 72 });
+          caseGeometry.translate(0, 0, -0.15);
+          const coilCase = mesh(caseGeometry, caseSteel, [1.75 * Math.cos(a), 0, 1.75 * Math.sin(a)]);
+          coilCase.rotation.set(0, -a, 0);
+          for (let j = 0; j < 14; j++) {
+            const b = j * TAU / 14;
+            for (const side of [-0.16, 0.16]) {
+              const r = 1.75 + 0.66 * Math.cos(b);
+              const p: Point = [r * Math.cos(a) - side * Math.sin(a), 0.66 * Math.sin(b), r * Math.sin(a) + side * Math.cos(a)];
+              const bolt = cylinder(0.022, 0.03, p, dark);
+              bolt.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), new T.Vector3(-Math.sin(a), 0, Math.cos(a)));
+            }
           }
         }
       }
-      if (!balanced) cylinder(0.85, 1.15, [0, 0, 0], dark);
-      for (const y of [-0.58, 0.58]) {
-        ring(0.85, balanced ? 0.055 : 0.09, [0, y, 0]);
-        bolts(0.85, y, 24);
+      if (!balanced) {
+        mesh(new T.CylinderGeometry(0.95, 0.95, 1.2, 96, 1, true), caseSteel, [0, 0, 0]);
+        ring(0.95, 0.024, [0, 0.6, 0], boreGlow);   // the bright bore lip that anchors the banner
+      } else {
+        for (const y of [-0.58, 0.58]) { ring(0.85, 0.055, [0, y, 0]); bolts(0.85, y, 24); }
+        vessel(0, 1.75, 1.5, true); heads(0, 1.75, 0.68); supports(0, 1.9, 6);
       }
-      vessel(0, 1.75, 1.5, true); heads(0, 1.75, 0.68); supports(0, 1.9, 6);
       paths.push(balanced ? (p, l) => {
         const a = p * TAU, b = a * 5 + l * TAU;
         return [(1.75 + 0.22 * Math.cos(b)) * Math.cos(a), 0.22 * Math.sin(b), (1.75 + 0.22 * Math.cos(b)) * Math.sin(a)];
@@ -293,8 +300,8 @@ function assembly(state: SmesStageState) {
   const particleMaterial = new T.ShaderMaterial({
     uniforms: { brightness: { value: 1 }, pixelRatio: { value: 1 } },
     transparent: true, depthWrite: false, blending: T.AdditiveBlending,
-    vertexShader: 'uniform float pixelRatio; void main(){vec4 p=modelViewMatrix*vec4(position,1.); gl_Position=projectionMatrix*p; gl_PointSize=clamp(24.*pixelRatio/-p.z,1.,12.);}',
-    fragmentShader: 'uniform float brightness; void main(){float r=length(gl_PointCoord-.5)*2.; if(r>1.)discard; gl_FragColor=vec4(.55,.88,1.,pow(1.-r,2.)*brightness);}',
+    vertexShader: 'uniform float pixelRatio; void main(){vec4 p=modelViewMatrix*vec4(position,1.); gl_Position=projectionMatrix*p; gl_PointSize=clamp(14.*pixelRatio/-p.z,1.,6.);}',
+    fragmentShader: 'uniform float brightness; void main(){float r=length(gl_PointCoord-.5)*2.; if(r>1.)discard; gl_FragColor=vec4(.92,.96,1.,pow(1.-r,2.)*brightness);}',
   });
   group.add(new T.Points(particleGeometry, particleMaterial));
   function animate(time: number, current: SmesStageState, pixelRatio: number) {
@@ -316,7 +323,7 @@ function assembly(state: SmesStageState) {
     particleGeometry.attributes.position.needsUpdate = true;
   }
   // Some families do not use every shared material; release those too on teardown.
-  const materials = [winding, steel, dark, brass, lead, glass, flux, shunt];
+  const materials = [winding, steel, dark, brass, lead, glass, flux, shunt, caseSteel, boreGlow];
   return { group, animate, dispose() { release(group, materials); } };
 }
 
@@ -334,7 +341,7 @@ export function mountSmesStage(host: HTMLElement): SmesStageHandle {
   }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.toneMapping = T.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.18;
+  renderer.toneMappingExposure = 0.9;
   const canvas = renderer.domElement;
   canvas.style.display = 'block';
   canvas.style.width = '100%'; canvas.style.height = '100%';
@@ -342,7 +349,7 @@ export function mountSmesStage(host: HTMLElement): SmesStageHandle {
   canvas.setAttribute('aria-label', 'Interactive superconducting magnet apparatus');
   host.append(canvas);
   const scene = new T.Scene();
-  scene.background = new T.Color(0x060708);
+  scene.background = new T.Color(0x030304);
   const environment = studio(renderer);
   scene.environment = environment.texture;
   const camera = new T.PerspectiveCamera(42, 1, 0.05, 60);
@@ -352,8 +359,10 @@ export function mountSmesStage(host: HTMLElement): SmesStageHandle {
   controls.minDistance = 2.4; controls.maxDistance = 14;
   controls.maxPolarAngle = Math.PI * 0.88;
   controls.update();
-  const rim = new T.DirectionalLight(0xb6d5ff, 2.4); rim.position.set(-4, 4, -3); scene.add(rim);
-  const key = new T.DirectionalLight(0xffe3c3, 3); key.position.set(4, 5, 2); scene.add(key);
+  // Banner lighting: one hard warm light from above, a cool rim behind, a dim environment.
+  const key = new T.DirectionalLight(0xffe2bd, 3.4); key.position.set(0.6, 6, 1.2); scene.add(key);
+  const rim = new T.DirectionalLight(0xb6d5ff, 1.6); rim.position.set(-4, 2.5, -5); scene.add(rim);
+  scene.environmentIntensity = 0.35;
   let state: SmesStageState = { svgFamily: 'toroid', conductor: 'REBCO', fieldT: 8, energyNorm: 0.5, storePowerNorm: 0, cutaway: true, paused: false };
   let apparatus = assembly(state); scene.add(apparatus.group);
   let disposed = false, resetting = false, elapsed = 0, previous = performance.now(), frame = 0;
