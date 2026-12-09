@@ -118,6 +118,31 @@ for x in (-430, -480):
     det('Cooling water line', Pos(x, -1060, (sz + tz) / 2 + 300) * Cylinder(14, tz - sz + 1300), 'Coolant hardware', 'substrate')
 det('Bench rail', Pos(0, -1105, (sz + tz) / 2 + 200) * soften(Box(950, 30, tz - sz + 1800), 3), 'Bench', 'support')
 
+# Render-only: stand hardware (gussets, cross brace, levelling feet), RF box finish, chamber ribs and ports.
+for z, top in I['stands']:
+    for x in (-198, 198):
+        for dz in (-1, 1):
+            g = Pos(x, -1020 + 60, z + dz * 95) * Rot(0, 0, 0) * Box(14, 120, 70)
+            det('Stand gusset', g, 'Structural steel', 'support')
+    det('Stand cross brace', Pos(0, (top - 1020) / 2 - 60, z) * soften(Box(276, 60, 40), 3), 'Structural steel', 'support')
+    for x in (-310, 310):
+        for dz in (-160, 160):
+            det('Levelling foot', Pos(x, -1092, z + dz) * along_y * soften(Cylinder(32, 24), 3), 'Stainless steel', 'support')
+            det('Levelling screw', Pos(x, -1060, z + dz) * along_y * hex_prism(16, 40), 'Stainless steel', 'support')
+mx, my, mz = -920, -250, sz + 150
+for k in range(9):   # vent louvres on the camera face
+    det('RF box louvre', Pos(mx - 132, my - 100 + 25 * k, mz) * soften(Box(6, 8, 260), 1.5), 'Pump housing', 'rf-source')
+for dy in (-120, 120):
+    det('RF box handle', Pos(mx - 150, my + dy, mz) * soften(Box(20, 18, 200), 4), 'Stainless steel', 'rf-source')
+det('RF N-type connector', Pos(mx, my + 170, mz + 120) * along_y * hex_prism(22, 40), 'Stainless steel', 'rf-source')
+det('RF coax', cable([(mx, my + 190, mz + 120), (mx + 60, my + 320, mz + 60), (-640, -250, sz + 150)], 12), 'Cable jacket', 'rf-source')
+for dz in (-380, 0, 380):   # stiffening ribs on the target chamber, lower half only (upper half is cut)
+    rib = Pos(0, 0, tz + dz) * ring(CH['shell'][1], CH['shell'][1] + 22, 30)
+    det('Chamber stiffening rib', rib - Pos(0, 1500, 0) * Box(3000, 3000, 8000), 'Stainless steel', 'beamline')
+for z in (tz - 380, tz + 380):
+    det('Chamber utility port', Pos(-CH['shell'][1] - 50, -300, z) * to_minus_x * ring(35, 45, 100), 'Stainless steel', 'beamline')
+    det('Chamber utility blank', Pos(-CH['shell'][1] - 108, -300, z) * to_minus_x * bolted_ring(0, 70, 16, 58, 6, 5), 'Stainless steel', 'beamline')
+
 # Cutaway: upper half (y > 0) of the vessels removed; flanges and plant detail stay whole.
 cut = Pos(0, 1500, 0) * Box(3000, 3000, 8000)
 out = m.export(cut=cut, tolerance=.3, angular=.25, web=(1.5, .5), cut_planes=[('y', 0)])

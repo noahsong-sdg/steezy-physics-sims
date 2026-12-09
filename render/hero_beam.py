@@ -49,10 +49,10 @@ def build(shot, frame):
     else:
         # Overview: the beamline is long and mostly bright steel, so even fill flattens it. Keep one strong rim
         # and a trace of fill; the glowing source, beam and target carry the picture.
-        look.rig(centre, 3.4, rim=(-.2, .8, .9), rim_energy=1100, side=-1, length=5.2, fill=.25)
+        look.rig(centre, 3.4, rim=(-.2, .8, .9), rim_energy=1100, side=-1, length=5.2, fill=.45)
         bpy.context.scene.view_settings.exposure = -.3
     if shot == 'detail':
         look.camera((1.3, -1.9, 1.25), (1.8, 0, -.08), 50, 2.8, focus=(1.8, 0, 0))
         bpy.context.scene.view_settings.exposure = -1.6
     else:
-        look.camera((3.3, -3.9, 1.5), (-.15, 0, -.35), 34, 3.2, focus=(1.0, 0, 0))
+        look.camera((3.4, -3.7, 1.1), (.05, 0, -.3), 36, 3.2, focus=(.9, 0, 0))
