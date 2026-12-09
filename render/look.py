@@ -65,8 +65,8 @@ def material(name):
     section = name.startswith('Section ')
     base, metal, rough, scale, bump_str, bands, aniso = FINISHES.get(name[8:] if section else name, FINISHES['Stainless steel'])
     if section:   # cut face: the part's own colour, darkened and warmed, matte, no texture
-        base = (base[0] * .28 + .015, base[1] * .22, base[2] * .2)
-        metal, rough, scale, bump_str, bands, aniso = metal * .3, .55, 500, .03, 0, 0
+        base = (base[0] * .10 + .025, base[1] * .085, base[2] * .08)
+        metal, rough, scale, bump_str, bands, aniso = metal * .5, .42, 500, .03, 0, 0
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     N, Lk = m.node_tree.nodes, m.node_tree.links
@@ -192,7 +192,7 @@ def rig(target, scale, rim=(-.6, .9, .55), rim_energy=900, side=1, length=None, 
     length = length or scale * 2
     area(t + Vector(rim) * scale * 2.2, t, rim_energy * scale ** 2, scale * .35, (.88, .93, 1.0), scale * 1.6)
     area(t + Vector((.9, .2, .5)) * scale * 2.5, t, 18 * fill * scale ** 2, scale * 1.5, (.70, .80, 1.0))
-    area(t + Vector((.4, -.8 * side, -.25)) * scale * 2.0, t, 45 * fill * scale ** 2, scale * .25, (1.0, .62, .32), scale * 1.2)
+    area(t + Vector((.4, -.8 * side, -.25)) * scale * 2.0, t, 45 * fill * scale ** 2, scale * .25, (1.0, .84, .70), scale * 1.2)
     for offset, energy in [((0, .35 * side, 1.0), 45), ((0, 1.0 * side, .05), 18)]:
         loc = t + Vector(offset) * scale * 1.6
         L = area(loc, t, energy * fill * scale ** 2, length * 1.3, (.95, .97, 1.0), scale * .035)

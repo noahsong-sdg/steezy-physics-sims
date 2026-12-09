@@ -35,7 +35,7 @@ def centrifuge():
     R = spec['modules'][0]['referenceRadiusM']
     L = spec['modules'][0]['referenceLengthM']
     # Plasma column: lithium I 670.8 nm red, brightest on the axis, falling to the liner. Drawn whole inside the cut.
-    look.plasma_column('Lithium plasma', L / 2, L * .93, R * .9, (1.0, .03, .015), (1.0, .30, .10), 4.5, lights=6, light_w=.8)
+    look.plasma_column('Lithium plasma', L / 2, L * .93, R * .9, (1.0, .03, .015), (1.0, .30, .10), 3.2, lights=6, light_w=.8)
     # E x B rotation: short, faint azimuthal streaks, like a long exposure of ions going round.
     trail, _ = look.emissive('Ion streak', (1.0, .70, .50), 5)
     for k in range(48):
@@ -58,7 +58,7 @@ def centrifuge():
     centre = Vector((L / 2, 0, 0))
     look.rig(centre, .9, rim=(-.25, -.85, .75), side=1, length=L)
     if SHOT == 'detail':
-        bpy.context.scene.view_settings.exposure = -.7
+        bpy.context.scene.view_settings.exposure = -1.3
         look.camera((L * .67, R * 2.1, R * 1.25), (L * .60, R * 1.18, 0), 85, 3.2)
     else:
         look.camera((L * 1.05, R * 5.0, R * 1.3), (L * .45, 0, -R * .35), 42, 2.8, focus=(L * .55, R * .6, R * .5))
