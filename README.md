@@ -13,51 +13,42 @@ Project preferences: [style and working guidelines](PROJECT-STYLE-GUIDELINES.md)
 | What radiation follows? | Prompt transport and activation studies | Benchmark closure, deep sampling and activation completeness |
 | Does the separator match experiments? | Selected public-data comparisons | Independent device validation |
 
-See [acceptance criteria](docs/PROJECT-ACCEPTANCE.md), [experimental accuracy](docs/LIVE-MODEL-QUALIFICATION.md), and the [scope registry](web-assets/marathon-reference/model-scope.json).
+See [experimental accuracy](docs/LIVE-MODEL-QUALIFICATION.md), [public-data qualification](docs/PUBLIC-DATA-QUALIFICATION.md), and the [scope registry](web-assets/marathon-reference/model-scope.json).
 
 A **live scenario** follows controls. A **recorded reference** is a saved case. An **animation** contains illustrative geometry and particle flight. A **numerical check** is not experimental validation. Legacy `qualified` flags apply only to each recorded check.
 
 The [Antares learning laboratory](antares.html) connects an illustrative reactor overview to recorded SiC material calculations.
 Its numerical checks do not establish reactor performance or a physical vacancy effect.
 
-See the [graduate-level project requirements](docs/requirements/GRADUATE-PROJECT.md) for the depth standard, bounded studies, evidence gates, and work order.
+Public development guides:
 
-See the [restart memo](docs/memos/RESTART-20261129.md) before resuming development or scientific runs.
+- [Architecture](docs/architecture.md)
+- [Interface style](docs/INTERFACE-STYLE-GUIDELINES.md)
+- [Beam transport](docs/ANTARES-BEAM-TRANSPORT.md)
 
-Project guides:
-
-- [3D Rendering Style Guidelines](docs/design/3D-RENDERING-STYLE-GUIDELINES.md)
-- [Learning and Engineering Audit](docs/reviews/LEARNING-ENGINEERING-AUDIT-20261129.md)
-- [Learning and Engineering Implementation](docs/reviews/LEARNING-ENGINEERING-IMPLEMENTATION-20261129.md)
+Private research notebooks, campaign receipts, and internal reviews are maintained
+outside this public checkout. They are not prerequisites for building the app.
 
 ## Development and evidence
 
+Use the Node and npm versions declared in `package.json`. From the repository root:
+
 ```sh
-npm ci
-npm test
+npm ci --ignore-scripts --no-audit --no-fund
+node --import tsx --test tests/documentation-page.test.ts
+python3 -m unittest discover -s tests -p test_deploy_credentials.py -v
 npm run typecheck
 npm run build
-python3 -m unittest discover -s tests -p 'test_project_evidence.py'
-python3 scripts/check-project-evidence.py output/fresh-acceptance-report.json
 ```
 
-Use the native scientific Python environment with NumPy and SciPy for target campaigns. Docker is not required. Run scientific cases serially to limit memory.
+The focused checks above cover public documentation and the deployment credential
+guard. The [Verify workflow](.github/workflows/verify.yml) defines the complete
+unit, browser, asset, and release gates; `npm test` runs the complete TypeScript
+unit suite locally. A successful build or numerical check does not establish
+experimental accuracy.
 
-The plastic structural and thermal models use [Rust numerical kernels](scientific/rust-engineering/README.md). Build this library before engineering tests or target campaigns:
-
-```sh
-~/.cargo/bin/cargo +1.100.1 build --release --locked --manifest-path scientific/rust-engineering/Cargo.toml
-```
-
-The [Rust particle kernel](scientific/rust-particles/README.md) is the default for supported Cartesian-cell browser runs with Takizuka–Abe scattering.
-TypeScript remains the reference and handles unsupported modes. Loading errors do not silently change solvers.
-The [latest comparison](docs/reviews/rust-fixed-scan-20261128/README.md) records correctness, speed, and memory results.
-
-```sh
-python scripts/run-target-foundation.py output/fresh-target-campaign --refine-delivered
-python scripts/archive-target-evidence.py output/fresh-target-campaign output/fresh-target-evidence.zip
-```
-
-Each campaign retains source snapshots, hashes, inputs, logs, versions and checks. Completed execution does not imply converged physics. `--sweeps` runs a separate coarser sensitivity campaign; failed numerical screens cannot support rankings. The archive verifies local integrity. Copy it to a separate machine or storage service for backup. Preserve unique raw results.
+The [Rust particle kernel](scientific/rust-particles/README.md) documents its build,
+parity tests, and research runner. TypeScript remains the reference for unsupported
+modes. Loading errors do not silently change solvers.
 
 The project began with Marathon Fusion papers and [this plasma mass-filter tutorial](https://w3.pppl.gov/~fisch/fischpapers/2018/Zweben_PMF_POP18.pdf).
