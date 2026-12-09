@@ -65,7 +65,7 @@ def material(name):
     section = name.startswith('Section ')
     base, metal, rough, scale, bump_str, bands, aniso = FINISHES.get(name[8:] if section else name, FINISHES['Stainless steel'])
     if section:   # cut face: the part's own colour, darkened and warmed, matte, no texture
-        base = (base[0] * .5 + .02, base[1] * .42, base[2] * .4)
+        base = (base[0] * .28 + .015, base[1] * .22, base[2] * .2)
         metal, rough, scale, bump_str, bands, aniso = metal * .3, .55, 500, .03, 0, 0
     m = bpy.data.materials.new(name)
     m.use_nodes = True

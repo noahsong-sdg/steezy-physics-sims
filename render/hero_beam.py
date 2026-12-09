@@ -34,7 +34,7 @@ def build(shot, frame):
     # Reaction region: a wide soft halo and a small core; a few short neutron tracks that fade as they leave.
     look.glow_ball('Reaction glow', (face - .02, 0, 0), .28, (.55, .80, 1.0), 14)
     look.glow_ball('Reaction core', (face - .02, 0, 0), .045, (.85, .95, 1.0), 45)
-    fades = [look.emissive(f'Neutron {i}', (.80, .92, 1.0), 1.8 * (1 - i / 5))[0] for i in range(5)]
+    fades = [look.emissive(f'Neutron {i}', (.80, .92, 1.0), 8 * (1 - i / 5))[0] for i in range(5)]
     for k in range(7):
         d = Vector((random.gauss(0, 1), random.gauss(0, 1), random.gauss(0, 1))).normalized()
         d.x = -abs(d.x)
@@ -49,7 +49,7 @@ def build(shot, frame):
     else:
         # Overview: the beamline is long and mostly bright steel, so even fill flattens it. Keep one strong rim
         # and a trace of fill; the glowing source, beam and target carry the picture.
-        look.rig(centre, 3.4, rim=(-.2, .8, .9), rim_energy=1700, side=-1, length=5.2, fill=.25)
+        look.rig(centre, 3.4, rim=(-.2, .8, .9), rim_energy=1100, side=-1, length=5.2, fill=.25)
         bpy.context.scene.view_settings.exposure = -.3
     if shot == 'detail':
         look.camera((1.3, -1.9, 1.25), (1.8, 0, -.08), 50, 2.8, focus=(1.8, 0, 0))
