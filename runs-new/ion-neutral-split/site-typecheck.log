@@ -1,8 +1,0 @@
-
-> typecheck
-> tsc --noEmit && tsc --noEmit -p tsconfig.tooling.json && npm run typecheck:boundaries
-
-
-> typecheck:boundaries
-> tsc --ignoreConfig --noEmit --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --target ES2022 --module NodeNext --allowImportingTsExtensions --types node scripts/types/*.ts
-

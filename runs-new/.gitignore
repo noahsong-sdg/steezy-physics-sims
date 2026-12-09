@@ -4,3 +4,10 @@ current-target/
 npm-cache/
 ion-neutral-split/hd_equal
 ion-neutral-split/hd_mass
+# Kept local only: raw run output, logs and the copied replay source
+*.log
+ion-neutral-split/replay-source/
+ion-neutral-split/*/trace.csv
+ion-neutral-split/*/profile.csv
+ion-neutral-split/profiles.csv
+heatsplit-probes/*.csv
