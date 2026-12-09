@@ -222,14 +222,26 @@ def plasma_column(name, centre_x, length, radius, edge, core, strength, lights=5
     prof.inputs[1].default_value, prof.inputs[2].default_value = 0, radius
     prof.inputs[3].default_value, prof.inputs[4].default_value = 1, 0
     Lk.new(rr.outputs['Value'], prof.inputs[0])
-    shape = N.new('ShaderNodeMath'); shape.operation = 'POWER'; shape.inputs[1].default_value = 1.8
+    shape = N.new('ShaderNodeMath'); shape.operation = 'POWER'; shape.inputs[1].default_value = 5.0
     Lk.new(prof.outputs[0], shape.inputs[0])
     ramp = N.new('ShaderNodeValToRGB')
     ramp.color_ramp.elements[0].color = (*edge, 1)
     ramp.color_ramp.elements[1].color = (*core, 1)
     Lk.new(shape.outputs[0], ramp.inputs[0])
+    # Filaments: noise stretched along the axis (object z), so the glow breaks into field-aligned strands.
+    mp = N.new('ShaderNodeMapping')
+    mp.inputs['Scale'].default_value = (5 / radius, 5 / radius, .35 / radius)
+    Lk.new(tc.outputs['Object'], mp.inputs['Vector'])
+    fil = N.new('ShaderNodeTexNoise'); fil.inputs['Scale'].default_value = 1; fil.inputs['Detail'].default_value = 6
+    Lk.new(mp.outputs[0], fil.inputs['Vector'])
+    fr = N.new('ShaderNodeMapRange')
+    fr.inputs[1].default_value, fr.inputs[2].default_value = .3, .7
+    fr.inputs[3].default_value, fr.inputs[4].default_value = .1, 2.4
+    Lk.new(fil.outputs['Fac'], fr.inputs[0])
+    mod = N.new('ShaderNodeMath'); mod.operation = 'MULTIPLY'
+    Lk.new(shape.outputs[0], mod.inputs[0]); Lk.new(fr.outputs[0], mod.inputs[1])
     gain = N.new('ShaderNodeMath'); gain.operation = 'MULTIPLY'; gain.inputs[1].default_value = strength
-    Lk.new(shape.outputs[0], gain.inputs[0])
+    Lk.new(mod.outputs[0], gain.inputs[0])
     v = N.new('ShaderNodeVolumePrincipled')
     v.inputs['Density'].default_value = .04
     v.inputs['Color'].default_value = (*edge, 1)
