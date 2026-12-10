@@ -21,13 +21,6 @@ scientific/reactor-engineering/*
 scientific/reactor-engineering/geant4-electrons/*
 !scientific/reactor-engineering/geant4-electrons/main.cc
 !scientific/reactor-engineering/geant4-electrons/CMakeLists.txt
-assets/*
-!assets/separator.blend
-!assets/separator.glb
-!assets/separator-cutaway.png
-!assets/convergence-default-200us-v1.summary.json
-!assets/convergence-axisymmetric-refinement-plan-v10.json
-!assets/convergence-axisymmetric-fine-dt-plan-v10.json
 __pycache__/
 *.pyc
 .DS_Store
@@ -52,7 +45,6 @@ test-results/
 
 .site/
 
-output/
 cad/.venv/
 cad/out/
 

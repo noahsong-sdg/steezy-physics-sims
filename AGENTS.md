@@ -31,7 +31,7 @@ These rules govern every AI and human contribution to **Atom Planetarium**. Foll
    - Typography is Michroma for the wordmark and headings (`var(--ap-display)`) and Space Grotesk for all other text (`var(--ap-sans)`). Do not add another font family or a CDN font link. `tests/typography.test.ts` enforces this.
    - Never mount inactive machines' DOM eagerly on another route, and create auxiliary popovers/editors on demand rather than pre-mounting hundreds of hidden elements at boot.
 6. **1 worktree = 1 active PR (auto-delete on merge).**
-   - Never spawn dated directory copies (`*-attempt1`, `*-delivery`, `*-final`) for experiments. Use git branches, delete worktrees immediately on merge/abandon, and write solver outputs to gitignored `runs/` directories—never top-level folders in `~/Developer/`.
+   - Never spawn dated directory copies (`*-attempt1`, `*-delivery`, `*-final`) for experiments. Use git branches, delete worktrees immediately on merge/abandon, and write solver outputs to gitignored `runs/` directories—never loose sibling directories outside the repo.
 
 ---
 
@@ -41,7 +41,7 @@ These rules govern every AI and human contribution to **Atom Planetarium**. Foll
 - **Separate numerical verification from experimental validation** honestly inside the machine's `Scope & Trust` sheet—without letting epistemic anxiety bury the physics story.
 - **Rust/WASM where profiled hotspots warrant it:** keep the zero-dependency `scientific/rust-particles` crate clean, parity-tested to `<1e-11`, and source-hash-verified by the build plugin.
 
-See [PROJECT-STYLE-GUIDELINES.md](PROJECT-STYLE-GUIDELINES.md) for the full product, scientific, and workflow principles.
+See [docs/STYLE-GUIDE.md](docs/STYLE-GUIDE.md) for the full editorial, interface, scientific, and workflow guide.
 
 ---
 

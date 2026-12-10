@@ -1,7 +1,7 @@
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {validateBytes} from 'gltf-validator';
 
-const files=['assets/separator.glb','web-assets/models/centrifuge-assembly.glb','release/models/centrifuge-assembly.glb','web-assets/models/beam-target.glb','release/models/beam-target.glb'];
+const files=['web-assets/models/centrifuge-assembly.glb','release/models/centrifuge-assembly.glb','web-assets/models/beam-target.glb','release/models/beam-target.glb'];
 const reports=[];
 for(const path of files){
  const bytes=await readFile(path),report=await validateBytes(bytes,{uri:path,maxIssues:1000});

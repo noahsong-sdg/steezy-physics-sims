@@ -15,11 +15,11 @@ const plan={id:'cli-regression',description:'Small controlled runner test',seeds
  normalizedAngularMomentum:.001,maxRawMomentumResidual:.001,maxUnresolvedExposure:.01,minimumSeeds:2}};
 
 test('version-10 prospective plans preserve released physical case, seeds and error budgets',()=>{
- const prior=JSON.parse(readFileSync('assets/convergence-default-200us-v1.summary.json','utf8')).plan;
+ const prior=JSON.parse(readFileSync('tests/fixtures/convergence-default-200us-v1.summary.json','utf8')).plan;
  const numerical=new Set(['particlesPerSpecies','cellsAcross','dt','seed','collisions','collisionMethod','collisionSourceAligned','randomSource']);
  const physical=(c:object)=>Object.fromEntries(Object.entries(c).filter(([k])=>!numerical.has(k)).sort(([a],[b])=>a.localeCompare(b)));
  assert.deepEqual(physical(DEFAULT_DOUBLEWELL),physical(prior.levels[0].config));
- for(const file of ['assets/convergence-axisymmetric-refinement-plan-v10.json','assets/convergence-axisymmetric-fine-dt-plan-v10.json']){
+ for(const file of ['tests/fixtures/convergence-axisymmetric-refinement-plan-v10.json','tests/fixtures/convergence-axisymmetric-fine-dt-plan-v10.json']){
   const declared=JSON.parse(readFileSync(file,'utf8'));validateConvergencePlan(declared);
   assert.deepEqual(declared.seeds,prior.seeds);assert.deepEqual(declared.tolerances,prior.tolerances);
   for(const level of declared.levels){

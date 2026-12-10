@@ -30,7 +30,7 @@ const plan:ConvergencePlan={id:`default-pulse-200us-${methodLabel}-v10`,descript
  tolerances:{fraction:.01,radiusFraction:.01,temperatureEV:.1,timeFraction:.02,normalizedAngularMomentum:.001,
   maxRawMomentumResidual:.001,maxUnresolvedExposure:.01,minimumSeeds:6}};
 const selected=customIndex<0?plan:JSON.parse(readFileSync(resolve(process.argv[customIndex+1]),'utf8')) as ConvergencePlan;
-const output=resolve(outIndex<0?`assets/convergence-default-200us-${methodLabel}-v10.json`:process.argv[outIndex+1]);
+const output=resolve(outIndex<0?`output/convergence-default-200us-${methodLabel}-v10.json`:process.argv[outIndex+1]);
 if(!output.endsWith('.json'))throw new Error('Use a .json output filename.');
 if([output,output.replace(/\.json$/,'.summary.json'),output.replace(/\.json$/,'.md')].some(existsSync))
  throw new Error('Refusing to overwrite existing convergence evidence; choose a new output path.');

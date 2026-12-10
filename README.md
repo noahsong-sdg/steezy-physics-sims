@@ -2,7 +2,7 @@
 
 Explore plasma separation and conditional beam-target designs. This is an educational and research workbench. It does not establish company hardware performance or a complete nuclear power plant.
 
-Project preferences: [style and working guidelines](PROJECT-STYLE-GUIDELINES.md).
+Project preferences: [style and interface guide](docs/STYLE-GUIDE.md).
 
 [Open the simulator](https://atom-planetarium.pages.dev)
 
@@ -23,7 +23,7 @@ Its numerical checks do not establish reactor performance or a physical vacancy 
 Public development guides:
 
 - [Architecture](docs/architecture.md)
-- [Interface style](docs/INTERFACE-STYLE-GUIDELINES.md)
+- [Style & interface guide](docs/STYLE-GUIDE.md)
 - [Beam transport](docs/ANTARES-BEAM-TRANSPORT.md)
 
 Private research notebooks, campaign receipts, and internal reviews are maintained
