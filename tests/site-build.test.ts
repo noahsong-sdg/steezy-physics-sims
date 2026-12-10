@@ -12,7 +12,7 @@ test('all rendered routes bundle through Vite with complete module, stylesheet a
  const site=join(root,'site'),out=join(root,'release');
  await mkdir(site);await writeFile(join(site,'stale.html'),'retired pre-rendered output');
  const pages=await renderSite(site);
- assert.deepEqual(pages.slice().sort(),['index','why','marathon','marathon-course','smes','antares','antares-reactor','antares-materials','antares-accelerator','equilibrium','start','learn','plasma-modeling','studies','guide','tutorial-03','tutorial-04','tutorial-05','tutorial-06','tutorial-07','how-it-works','qualification'].map(name=>`${name}.html`).sort());
+ assert.deepEqual(pages.slice().sort(),['index','why','marathon','marathon-course','smes','xlight','antares','antares-reactor','antares-materials','antares-accelerator','equilibrium','start','learn','plasma-modeling','studies','guide','tutorial-03','tutorial-04','tutorial-05','tutorial-06','tutorial-07','how-it-works','qualification'].map(name=>`${name}.html`).sort());
  assert.equal((await readdir(site)).includes('stale.html'),false);
  // Loading preview configuration must work without reading a generated input directory.
  const config=await loadConfigFromFile({command:'serve',mode:'production',isPreview:true});
@@ -65,5 +65,5 @@ test('source files belong to the core, ui or apps ownership roots',async()=>{
  const roots=await readdir('src',{withFileTypes:true});
  assert.deepEqual(roots.map(entry=>entry.name).sort(),['apps','core','ui']);
  assert.ok(roots.every(entry=>entry.isDirectory()));
- for(const path of ['core/math/array-shape.ts','core/provenance/producing-code.ts','core/wasm/browser-particles.ts','ui/shell/shell.ts','ui/controls/precise-controls.ts','ui/navigation/machine-navigation.ts','ui/plots/laboratory.ts','apps/gallery/gallery.ts','apps/smes/entry.ts','apps/antares/entry.ts','apps/marathon/entry.ts','apps/marathon/worker/worker.ts'])await readFile(join('src',path));
+ for(const path of ['core/math/array-shape.ts','core/provenance/producing-code.ts','core/wasm/browser-particles.ts','ui/shell/shell.ts','ui/controls/precise-controls.ts','ui/navigation/machine-navigation.ts','ui/plots/laboratory.ts','apps/gallery/gallery.ts','apps/smes/entry.ts','apps/xlight/entry.ts','apps/antares/entry.ts','apps/marathon/entry.ts','apps/marathon/worker/worker.ts'])await readFile(join('src',path));
 });

@@ -16,7 +16,7 @@ const marathonHtml=readFileSync('release/marathon.html','utf8');
 const marathonIds=new Set([...marathonHtml.matchAll(/id="([^"]+)"/g)].map(match=>match[1]));
 for(const match of readFileSync('src/apps/marathon/entry.ts','utf8').matchAll(/\$\('([a-z][a-z0-9-]*)'\)/g))
  assert.ok(marathonIds.has(match[1]),`Missing Marathon control in marathon.html: ${match[1]}`);
-for(const name of ['index.html','why.html','marathon.html','marathon-course.html','antares.html','antares-reactor.html','antares-materials.html','antares-accelerator.html','smes.html','how-it-works.html','guide.html','tutorial-03.html','tutorial-04.html','tutorial-05.html','tutorial-06.html','tutorial-07.html','start.html','equilibrium.html','learn.html','plasma-modeling.html','studies.html','qualification.html']){
+for(const name of ['index.html','why.html','marathon.html','marathon-course.html','antares.html','antares-reactor.html','antares-materials.html','antares-accelerator.html','smes.html','xlight.html','how-it-works.html','guide.html','tutorial-03.html','tutorial-04.html','tutorial-05.html','tutorial-06.html','tutorial-07.html','start.html','equilibrium.html','learn.html','plasma-modeling.html','studies.html','qualification.html']){
  const page=readFileSync(`release/${name}`,'utf8');
  for(const match of page.matchAll(/(?:src|href)="(\/[^"#]+)"/g)){
   const path=new URL(match[1],'https://example.org').pathname;
@@ -54,7 +54,8 @@ for(const name of readdirSync('release/assets').filter(name=>name.endsWith('.js'
   assert.equal(parsed.status,0,parsed.stderr);
 }
 for(const name of ['how-it-works.html','guide.html','guide.css','qualification.html','asset-qualification.json',
- 'marathon-reference/neutrons-v35.json','marathon-reference/h1-endfb81-v35.json','marathon-reference/implantation-v35.json'])
+ 'marathon-reference/neutrons-v35.json','marathon-reference/h1-endfb81-v35.json','marathon-reference/implantation-v35.json',
+ 'xlight/explorer_results.json','xlight/xlight_results.json','xlight/optics_results.json','renders/xlight.svg'])
   assert.ok(existsSync(`release/${name}`),`Missing deployment asset: ${name}`);
 const apparatus=JSON.parse(readFileSync('release/renders/manifest.json','utf8'));
 for(const mode of ['beam-target']){

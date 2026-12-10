@@ -2,6 +2,7 @@ export const STUDY_MACHINES = [
   { id: 'centrifuge', name: 'Marathon Plasma Centrifuge', href: '/marathon.html' },
   { id: 'source', name: 'Marathon D-T Beam Target', href: '/marathon.html?machine=source' },
   { id: 'smes', name: 'SMES Energy Storage', href: '/smes.html' },
+  { id: 'xlight', name: 'xLight EUV FEL', href: '/xlight.html' },
   { id: 'antares', name: 'Antares Microreactor', href: '/antares.html' },
 ] as const;
 // Retain legacy caller IDs while the public collection exposes only active works.

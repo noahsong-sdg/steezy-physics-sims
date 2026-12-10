@@ -1,4 +1,4 @@
-export type AtomRouteId = 'gallery' | 'centrifuge' | 'source' | 'smes' | 'antares' | 'docs' | 'why';
+export type AtomRouteId = 'gallery' | 'centrifuge' | 'source' | 'smes' | 'xlight' | 'antares' | 'docs' | 'why';
 export type StudyId = Exclude<AtomRouteId, 'gallery' | 'docs' | 'why'>;
 
 export interface AtomShellOptions {
@@ -23,6 +23,7 @@ export const STUDIES: Record<StudyId, { label: string; href: string; short?: str
   centrifuge: { label: 'Plasma Centrifuge', href: '/marathon.html', short: 'Centrifuge' },
   source: { label: 'Beam Target', href: '/marathon.html?machine=source' },
   smes: { label: 'SMES', href: '/smes.html' },
+  xlight: { label: 'xLight EUV FEL', href: '/xlight.html', short: 'xLight' },
   antares: { label: 'Antares', href: '/antares.html' },
 };
 

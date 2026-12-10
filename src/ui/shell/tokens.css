@@ -27,13 +27,15 @@
   --font-serif: var(--ap-serif);
   --font-sans: var(--ap-sans);
   --ap-display: 'Michroma', 'Space Grotesk', sans-serif;
-  /* Each study owns one colour. The gallery uses all four; a study page takes its own as --ap-accent. */
+  /* Each study owns one colour. The gallery uses all five; a study page takes its own as --ap-accent. */
   --ap-centrifuge: #e8924a;
   --ap-source: #45c8ec;
   --ap-smes: #a690ff;
+  --ap-xlight: #f074aa;
   --ap-antares: #5fd6a0;
 }
 :root[data-study="centrifuge"] { --ap-accent: var(--ap-centrifuge); --ap-accent-soft: rgba(232, 146, 74, 0.16); }
 :root[data-study="source"] { --ap-accent: var(--ap-source); --ap-accent-soft: rgba(69, 200, 236, 0.16); }
 :root[data-study="smes"] { --ap-accent: var(--ap-smes); --ap-accent-soft: rgba(166, 144, 255, 0.16); }
+:root[data-study="xlight"] { --ap-accent: var(--ap-xlight); --ap-accent-soft: rgba(240, 116, 170, 0.16); }
 :root[data-study="antares"] { --ap-accent: var(--ap-antares); --ap-accent-soft: rgba(95, 214, 160, 0.16); }
