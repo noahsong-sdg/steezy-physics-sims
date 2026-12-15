@@ -10,6 +10,7 @@ glTF Y-up export: +X along main beamline, +Y vertical up, +Z toward ECRIS/front.
 """
 import hashlib
 import json
+import math
 from pathlib import Path
 
 import bmesh
@@ -130,6 +131,9 @@ for (comp, mat_name, anim_role), bm in sorted(grouped_bms.items()):
     if len(bm.verts) == 0:
         bm.free()
         continue
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=2e-4)
+    bmesh.ops.dissolve_limit(bm, angle_limit=math.radians(4.0), verts=bm.verts, edges=bm.edges, delimit={'NORMAL'})
+    bmesh.ops.triangulate(bm, faces=bm.faces)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     if anim_role in ANIM_PIVOTS_BLENDER:
         centre = ANIM_PIVOTS_BLENDER[anim_role].copy()
@@ -141,11 +145,19 @@ for (comp, mat_name, anim_role), bm in sorted(grouped_bms.items()):
     me = bpy.data.meshes.new(mesh_name)
     bm.to_mesh(me)
     bm.free()
-    me.shade_smooth()
-    me.set_sharp_from_angle(angle=0.62)
     me.materials.append(materials.get(mat_name, materials['Stainless steel']))
     obj = bpy.data.objects.new(mesh_name, me)
     bpy.context.collection.objects.link(obj)
+    # Collapse excess curved tessellation on heavy sub-meshes while preserving sharp engineering edges
+    if len(me.polygons) > 2200:
+        mod = obj.modifiers.new('Decimate', 'DECIMATE')
+        mod.decimate_type = 'COLLAPSE'
+        mod.ratio = max(0.28, min(0.55, 2200.0 / len(me.polygons)))
+        mod.use_collapse_triangulate = True
+        bpy.context.view_layer.objects.active = obj
+        bpy.ops.object.modifier_apply(modifier=mod.name)
+    obj.data.shade_smooth()
+    obj.data.set_sharp_from_angle(angle=0.62)
     obj.location = centre
     obj['componentId'] = comp
     obj['materialName'] = mat_name

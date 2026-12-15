@@ -63,22 +63,22 @@
         "min": [
           -4.263,
           0.0,
-          -2.104
+          -2.104039
         ],
         "max": [
           7.170001,
-          3.8282,
-          2.3908
+          3.830178,
+          2.390511
         ],
         "center": [
           1.4535005,
-          1.9141,
-          0.14339999999999997
+          1.915089,
+          0.14323599999999992
         ],
         "size": [
           11.433001,
-          3.8282,
-          4.4948
+          3.830178,
+          4.49455
         ]
       },
       "modelCamera": {
@@ -144,7 +144,7 @@
         "beam",
         "neutrons"
       ],
-      "modelSHA256": "3fa60fe728adaeee11e6520204695453870eb84b01087a6a05e8566519cacf47",
+      "modelSHA256": "7f3c23b83859c485e57621774f6f98dd8708e9e965b5e6fa735a1bc69ba23ef9",
       "scaleLabel": "Published IPR dimensions (Vala et al. 2025)",
       "geometryLabel": "Published hall & deck dimensions (Vala et al. 2025)",
       "dimensionSource": "https://doi.org/10.1016/j.fusengdes.2025.115158",

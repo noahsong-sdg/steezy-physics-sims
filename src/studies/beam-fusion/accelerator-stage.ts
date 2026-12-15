@@ -18,10 +18,6 @@ import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
-import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
-import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
-import {GTAOPass} from 'three/addons/postprocessing/GTAOPass.js';
-import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 import {SOTA_BY_ID, type SotaId} from './sota-alternatives.js';
 import {createSotaFxRig, type SotaFxRig} from './sota-stage-fx.js';
 
@@ -213,6 +209,7 @@ interface MeshRecord {
   readonly basePosition: THREE.Vector3;
   readonly explodeOffset: THREE.Vector3;
   readonly baseMaterial: THREE.MeshStandardMaterial;
+  readonly worldBox: THREE.Box3;
 }
 
 export function createAcceleratorStage(
@@ -235,47 +232,48 @@ export function createAcceleratorStage(
   statusEl.textContent = 'Loading 3D CAD assembly…';
   host.replaceChildren(canvas, pinLayer, statusEl);
 
-  const renderer = new THREE.WebGLRenderer({canvas, antialias: true, powerPreference: 'high-performance'});
-  renderer.setPixelRatio(Math.min(globalThis.devicePixelRatio || 1, 2));
+  const renderer = new THREE.WebGLRenderer({canvas, antialias: true, powerPreference: 'default'});
+  renderer.setPixelRatio(Math.min(globalThis.devicePixelRatio || 1, 1.5));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 0.84;
+  renderer.toneMappingExposure = 0.86;
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.shadowMap.autoUpdate = false; // Re-bake shadows only when geometry/model/clip/explode changes!
   renderer.localClippingEnabled = true;
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color('#070a10');
   scene.fog = new THREE.FogExp2('#070a10', 0.015);
 
-  // Calm, controlled studio IBL — zero harsh glare on horizontal deck or shield bricks
+  // Calm, controlled studio IBL — direct hardware MSAA, zero SSAO/post-processing overhead
   const pmrem = new THREE.PMREMGenerator(renderer);
   const roomEnv = new RoomEnvironment();
   const envRT = pmrem.fromScene(roomEnv, 0.05);
   scene.environment = envRT.texture;
-  scene.environmentIntensity = 0.42;
+  scene.environmentIntensity = 0.44;
   roomEnv.dispose();
   pmrem.dispose();
 
-  scene.add(new THREE.HemisphereLight(0xdbeafe, 0x0f172a, 0.24));
-  const keyLight = new THREE.DirectionalLight(0xfff4e6, 1.05);
+  scene.add(new THREE.HemisphereLight(0xdbeafe, 0x0b1120, 0.28));
+  const keyLight = new THREE.DirectionalLight(0xfff4e6, 1.08);
   keyLight.position.set(8.5, 13.5, -5.5);
   keyLight.castShadow = true;
-  keyLight.shadow.mapSize.set(2048, 2048);
+  keyLight.shadow.mapSize.set(1024, 1024);
   keyLight.shadow.camera.left = -9.5;
   keyLight.shadow.camera.right = 9.5;
   keyLight.shadow.camera.top = 7.5;
   keyLight.shadow.camera.bottom = -7.5;
   keyLight.shadow.camera.near = 1;
   keyLight.shadow.camera.far = 34;
-  keyLight.shadow.bias = -0.00025;
+  keyLight.shadow.bias = -0.0004;
   scene.add(keyLight);
 
-  const rimLight = new THREE.DirectionalLight(0x7dd3fc, 0.88);
+  const rimLight = new THREE.DirectionalLight(0x7dd3fc, 0.90);
   rimLight.position.set(-7.5, 6.2, 8.5);
   scene.add(rimLight);
 
-  const warmKicker = new THREE.DirectionalLight(0xfdba74, 0.34);
+  const warmKicker = new THREE.DirectionalLight(0xfdba74, 0.36);
   warmKicker.position.set(-6.0, 2.5, -5.0);
   scene.add(warmKicker);
 
@@ -284,7 +282,7 @@ export function createAcceleratorStage(
 
   const controls = new OrbitControls(camera, canvas);
   controls.enableDamping = true;
-  controls.dampingFactor = 0.075;
+  controls.dampingFactor = 0.085;
   controls.screenSpacePanning = true;
   controls.panSpeed = 1.25;
   controls.minDistance = 0.9;
@@ -292,24 +290,6 @@ export function createAcceleratorStage(
   controls.maxPolarAngle = Math.PI * 0.495;
   controls.target.set(...OVERVIEW_CAMERA.target);
   controls.update();
-
-  // Crisp contact ambient occlusion (GTAO) without washed-out bloom glare
-  let composer: EffectComposer | null = null;
-  let gtaoPass: GTAOPass | null = null;
-  let useComposer = false;
-  try {
-    composer = new EffectComposer(renderer);
-    composer.addPass(new RenderPass(scene, camera));
-    gtaoPass = new GTAOPass(scene, camera, 800, 600);
-    gtaoPass.output = GTAOPass.OUTPUT.Default;
-    gtaoPass.updateGtaoMaterial({radius: 0.42, distanceExponent: 1.85, thickness: 0.9, scale: 1.05, samples: 12});
-    composer.addPass(gtaoPass);
-    composer.addPass(new OutputPass());
-    useComposer = true;
-  } catch {
-    composer = null;
-    useComposer = false;
-  }
 
   // Painted hall floor
   const floorTex = makeHallFloorTexture(doc);
@@ -646,6 +626,21 @@ export function createAcceleratorStage(
   let hoveredId: string | null = null;
   let panMode = false;
   let disposed = false;
+  let renderDirty = true;
+  let pinsDirty = true;
+  let lastExplode = -1;
+
+  const markDirty = (shadows = false) => {
+    renderDirty = true;
+    if (shadows) renderer.shadowMap.needsUpdate = true;
+  };
+
+  const refreshWorldBoxes = (bundle: ModelBundle) => {
+    bundle.root.updateMatrixWorld(true);
+    for (const rec of bundle.records) {
+      rec.worldBox.setFromObject(rec.mesh);
+    }
+  };
 
   const updateClipPlane = () => {
     if (!activeBundle) return;
@@ -663,19 +658,26 @@ export function createAcceleratorStage(
     }
     for (const rec of activeBundle.records) {
       const mat = rec.mesh.material as THREE.MeshStandardMaterial;
+      const hadClip = (mat.clippingPlanes?.length ?? 0) > 0;
+      const nextSide = active ? THREE.DoubleSide : THREE.FrontSide;
       mat.clippingPlanes = active ? [clipPlane] : [];
       mat.clipShadows = active;
-      mat.side = active ? THREE.DoubleSide : THREE.FrontSide;
-      mat.needsUpdate = true;
+      if (hadClip !== active || mat.side !== nextSide) {
+        mat.side = nextSide;
+        mat.needsUpdate = true;
+      }
     }
+    markDirty(true);
   };
 
-  const applyVisualState = () => {
+  const applyVisualState = (layoutChanged = false) => {
     const selected = state.selectedId;
     const isIpr = activeModelId === 'ipr';
     const isPotential = isIpr && state.lens === 'potential';
     const isVacuum = isIpr && state.lens === 'vacuum';
     const isBeam = isIpr && state.lens === 'beam';
+    const explodeChanged = state.explodeAmount !== lastExplode;
+    lastExplode = state.explodeAmount;
 
     alignGroup.visible = isIpr && state.lens === 'hardware';
     beamGroup.visible = isIpr && (isBeam || state.lens === 'hardware');
@@ -692,15 +694,20 @@ export function createAcceleratorStage(
       const ghosted = state.isolateSelected && selected !== null && !isSelected;
 
       // Preserve actuator live offset while still honoring explode slider
-      if (rec.animRole !== 'actuator_lebt_slit' && rec.animRole !== 'actuator_tuner') {
+      if (explodeChanged && rec.animRole !== 'actuator_lebt_slit' && rec.animRole !== 'actuator_tuner') {
         rec.mesh.position.copy(rec.basePosition).addScaledVector(rec.explodeOffset, state.explodeAmount);
       }
 
+      let nextTransparent: boolean;
+      let nextOpacity: number;
       if (isPotential) {
         const p = POTENTIAL_COLORS[rec.componentId] ?? {color: 0x475569, emissive: 0x1e293b, intensity: 0.1};
         mat.color.setHex(p.color);
         mat.emissive.setHex(isSelected ? 0xfbbf24 : p.emissive);
         mat.emissiveIntensity = isSelected ? 0.30 : isHovered ? p.intensity + 0.12 : p.intensity;
+        const baseGlass = rec.baseMaterial.transparent && rec.baseMaterial.opacity < 0.9;
+        nextTransparent = ghosted || baseGlass;
+        nextOpacity = ghosted ? 0.10 : baseGlass ? rec.baseMaterial.opacity : 1.0;
       } else if (isVacuum) {
         const focusVac = rec.componentId === 'vacuum-system' || rec.componentId === 'control-system' || rec.componentId === 'mebt-bds' || rec.componentId === 'lebt-bds';
         mat.color.copy(rec.baseMaterial.color);
@@ -714,11 +721,8 @@ export function createAcceleratorStage(
           mat.emissive.setHex(isSelected ? 0x0ea5e9 : 0x000000);
           mat.emissiveIntensity = isSelected ? 0.16 : 0;
         }
-        mat.transparent = !focusVac || ghosted;
-        mat.opacity = ghosted ? 0.10 : focusVac ? 1.0 : 0.24;
-        mat.depthWrite = !mat.transparent;
-        mat.needsUpdate = true;
-        continue;
+        nextTransparent = !focusVac || ghosted;
+        nextOpacity = ghosted ? 0.10 : focusVac ? 1.0 : 0.24;
       } else {
         mat.color.copy(rec.baseMaterial.color);
         if (isSelected) {
@@ -731,19 +735,27 @@ export function createAcceleratorStage(
           mat.emissive.setHex(0x000000);
           mat.emissiveIntensity = 0;
         }
+        const baseGlass = rec.baseMaterial.transparent && rec.baseMaterial.opacity < 0.9;
+        const beamXray = isBeam && (rec.componentId === 'ecris' || rec.componentId === 'bending-magnet' || rec.componentId === 'accel-column' || rec.componentId === 'tritium-target') && !isSelected;
+        nextTransparent = ghosted || baseGlass || beamXray;
+        nextOpacity = ghosted ? 0.10 : baseGlass ? rec.baseMaterial.opacity : beamXray ? 0.38 : 1.0;
       }
 
-      const baseGlass = rec.baseMaterial.transparent && rec.baseMaterial.opacity < 0.9;
-      const beamXray = isBeam && (rec.componentId === 'ecris' || rec.componentId === 'bending-magnet' || rec.componentId === 'accel-column' || rec.componentId === 'tritium-target') && !isSelected;
-      mat.transparent = ghosted || baseGlass || beamXray;
-      mat.opacity = ghosted ? 0.10 : baseGlass ? rec.baseMaterial.opacity : beamXray ? 0.38 : 1.0;
-      mat.depthWrite = !mat.transparent;
-      mat.needsUpdate = true;
+      // Only trigger material shader re-validation if transparency state actually flipped!
+      if (mat.transparent !== nextTransparent) {
+        mat.transparent = nextTransparent;
+        mat.depthWrite = !nextTransparent;
+        mat.needsUpdate = true;
+      }
+      mat.opacity = nextOpacity;
     }
 
+    if (explodeChanged && activeBundle) refreshWorldBoxes(activeBundle);
     for (const p of pinButtons) {
       p.el.classList.toggle('is-active', p.id === selected);
     }
+    pinsDirty = true;
+    markDirty(layoutChanged || explodeChanged);
   };
 
   const activateBundle = (modelId: StageModelId, bundle: ModelBundle, moveCamera: boolean) => {
@@ -755,14 +767,17 @@ export function createAcceleratorStage(
     activeModelId = modelId;
     activeBundle = bundle;
     hoveredId = null;
+    lastExplode = -1;
     rebuildPins(modelId);
     statusEl.hidden = true;
     updateClipPlane();
-    applyVisualState();
+    applyVisualState(true);
+    refreshWorldBoxes(bundle);
     if (moveCamera) {
       const pose = modelId === 'ipr' ? OVERVIEW_CAMERA : (SOTA_BY_ID.get(modelId)?.overviewCamera ?? OVERVIEW_CAMERA);
       flyTo(pose, 680);
     }
+    markDirty(true);
   };
 
   const loadModel = (modelId: StageModelId, moveCamera: boolean) => {
@@ -818,6 +833,7 @@ export function createAcceleratorStage(
             basePosition,
             explodeOffset,
             baseMaterial: origMat as THREE.MeshStandardMaterial,
+            worldBox: new THREE.Box3(),
           });
 
           if (animRole === 'rotor_target') targetRotors.push(mesh);
@@ -883,10 +899,17 @@ export function createAcceleratorStage(
       startTime: performance.now(),
       durationMs,
     };
+    renderDirty = true;
+    pinsDirty = true;
   };
 
   controls.addEventListener('start', () => {
     flight = null;
+    renderDirty = true;
+  });
+  controls.addEventListener('change', () => {
+    renderDirty = true;
+    pinsDirty = true;
   });
 
   const setPanMode = (enabled: boolean) => {
@@ -898,7 +921,9 @@ export function createAcceleratorStage(
 
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
+  const candidateMeshes: THREE.Mesh[] = [];
   let downPos: {x: number; y: number} | null = null;
+  let lastHoverCheckMs = 0;
 
   const pickAt = (clientX: number, clientY: number): string | null => {
     if (!activeBundle) return null;
@@ -907,7 +932,15 @@ export function createAcceleratorStage(
     pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
     pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
     raycaster.setFromCamera(pointer, camera);
-    const hits = raycaster.intersectObject(activeBundle.root, true);
+
+    // Pre-filter against per-mesh world bounding boxes so only 1–4 meshes ever run triangle intersection!
+    candidateMeshes.length = 0;
+    for (const rec of activeBundle.records) {
+      if (raycaster.ray.intersectsBox(rec.worldBox)) candidateMeshes.push(rec.mesh);
+    }
+    if (candidateMeshes.length === 0) return null;
+
+    const hits = raycaster.intersectObjects(candidateMeshes, false);
     for (const hit of hits) {
       let cur: THREE.Object3D | null = hit.object;
       while (cur) {
@@ -929,12 +962,15 @@ export function createAcceleratorStage(
     callbacks.onSelect?.(pickAt(e.clientX, e.clientY));
   };
   const onPointerMove = (e: PointerEvent) => {
-    if (e.buttons !== 0 || panMode) return;
+    if (e.buttons !== 0 || panMode || flight) return;
+    const now = performance.now();
+    if (now - lastHoverCheckMs < 40) return; // Cap hover raycasting to 25 Hz
+    lastHoverCheckMs = now;
     const hitId = pickAt(e.clientX, e.clientY);
     if (hitId !== hoveredId) {
       hoveredId = hitId;
       canvas.style.cursor = panMode ? 'move' : hitId ? 'pointer' : 'grab';
-      applyVisualState();
+      applyVisualState(false);
       callbacks.onHover?.(hitId);
     }
   };
@@ -948,17 +984,26 @@ export function createAcceleratorStage(
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h, false);
-    if (composer) composer.setSize(w, h);
-    if (gtaoPass) gtaoPass.setSize(w, h);
+    pinsDirty = true;
+    renderDirty = true;
   };
   const ro = new ResizeObserver(resize);
   ro.observe(host);
   resize();
 
+  const onVisibilityChange = () => {
+    if (!doc.hidden) {
+      prevNow = performance.now();
+      renderDirty = true;
+    }
+  };
+  doc.addEventListener('visibilitychange', onVisibilityChange);
+
   const dummy = new THREE.Object3D();
   const proj = new THREE.Vector3();
   const tangent = new THREE.Vector3();
   const upAxis = new THREE.Vector3(0, 0, 1);
+  const prevCamMatrix = new THREE.Matrix4();
   let rafId = 0;
   let simTime = 0;
   let prevNow = performance.now();
@@ -966,9 +1011,10 @@ export function createAcceleratorStage(
   const tick = (now: number) => {
     if (disposed) return;
     rafId = requestAnimationFrame(tick);
+    if (doc.hidden) return; // Zero CPU/GPU work when tab is backgrounded!
+
     const dt = Math.min(0.05, Math.max(0, (now - prevNow) * 0.001));
     prevNow = now;
-    if (!state.paused) simTime += dt;
 
     if (flight) {
       const t = Math.min(1, (now - flight.startTime) / flight.durationMs);
@@ -976,8 +1022,23 @@ export function createAcceleratorStage(
       camera.position.lerpVectors(flight.startPos, flight.endPos, ease);
       controls.target.lerpVectors(flight.startTarget, flight.endTarget, ease);
       if (t >= 1) flight = null;
+      renderDirty = true;
+      pinsDirty = true;
     }
-    controls.update();
+
+    const controlsMoved = controls.update();
+    if (controlsMoved) {
+      renderDirty = true;
+      pinsDirty = true;
+    }
+
+    if (state.paused && !renderDirty && !flight) return;
+
+    if (!state.paused) {
+      simTime += dt;
+      renderDirty = true;
+    }
+
     camera.updateMatrixWorld();
 
     // 1) Real CAD mechanical animations for active model (IPR or SOTA)!
@@ -999,8 +1060,8 @@ export function createAcceleratorStage(
       }
     }
 
-    // 2) IPR Baseline Physics Animations (skipped when viewing a SOTA model)
-    if (activeModelId === 'ipr') {
+    // 2) IPR Baseline Physics Animations (only upload InstancedMesh buffers when running!)
+    if (!state.paused && activeModelId === 'ipr') {
       for (let i = 0; i < 10; i++) {
         const u = (simTime * 0.34 + i / 10) % 1;
         hvPowerCurve.getPointAt(u, dummy.position);
@@ -1112,7 +1173,10 @@ export function createAcceleratorStage(
       }
     }
 
-    if (state.showCallouts) {
+    // Only touch DOM pin transforms when camera actually moved or pin list changed!
+    if (state.showCallouts && (pinsDirty || !prevCamMatrix.equals(camera.matrixWorldInverse))) {
+      prevCamMatrix.copy(camera.matrixWorldInverse);
+      pinsDirty = false;
       const w = host.clientWidth;
       const h = host.clientHeight;
       for (const p of pinButtons) {
@@ -1127,20 +1191,18 @@ export function createAcceleratorStage(
       }
     }
 
-    if (useComposer && composer) {
-      composer.render();
-    } else {
-      renderer.render(scene, camera);
-    }
+    renderer.render(scene, camera);
+    renderDirty = false;
   };
   rafId = requestAnimationFrame(tick);
 
   return {
     setState(patch) {
       const clipChanged = patch.clipAxis !== undefined || patch.clipValue !== undefined;
+      const layoutChanged = patch.explodeAmount !== undefined || patch.isolateSelected !== undefined;
       Object.assign(state, patch);
       if (clipChanged) updateClipPlane();
-      applyVisualState();
+      applyVisualState(layoutChanged);
     },
     setModel(modelId) {
       if (modelId === activeModelId && activeBundle) return;
@@ -1167,6 +1229,7 @@ export function createAcceleratorStage(
       disposed = true;
       cancelAnimationFrame(rafId);
       ro.disconnect();
+      doc.removeEventListener('visibilitychange', onVisibilityChange);
       canvas.removeEventListener('pointerdown', onPointerDown);
       canvas.removeEventListener('pointerup', onPointerUp);
       canvas.removeEventListener('pointermove', onPointerMove);
@@ -1174,7 +1237,6 @@ export function createAcceleratorStage(
         bundle.fxRig?.dispose();
       }
       controls.dispose();
-      composer?.dispose();
       floorTex?.dispose();
       brushedTex?.dispose();
       envRT.dispose();
