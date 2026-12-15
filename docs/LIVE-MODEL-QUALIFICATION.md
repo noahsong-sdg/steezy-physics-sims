@@ -5,7 +5,7 @@ under Advanced, with their shared links intact. This model is a learning tool
 with stated assumptions. It is not an experimentally qualified Marathon-device
 model.
 
-The [16 November benchmark admission review](IDENTIFIABLE-BENCHMARK.md) examines
+The [historical benchmark admission account](https://github.com/noahsong-sdg/steezy-physics-sims/blob/39b2f257eef3e1232470ed7e859b3fd41d108bf7/docs/LIVE-MODEL-QUALIFICATION.md) examines
 possible cases for independently supplied rotation/temperature/electrical data. The review selected no case. Its separate non-rigid reference replay keeps 4,320 failed optical
 alternatives and prescribed temperature. That replay does not qualify this
 live model.
@@ -14,8 +14,8 @@ live model.
 
 The [1979 Wijnakker neutral-argon profile](https://doi.org/10.1051/jphyscol:19797236)
 gives a test of the live model's rigid-rotation assumption. The comparison keeps
-all five independently extracted sightlines. The [protocol](reviews/live-benchmark-protocol.md)
-gives source hashes, apparatus conditions, exclusions and the fixed 20% limit.
+all five independently extracted sightlines. The [historical benchmark account](https://github.com/noahsong-sdg/steezy-physics-sims/blob/39b2f257eef3e1232470ed7e859b3fd41d108bf7/docs/LIVE-MODEL-QUALIFICATION.md#measured-benchmark)
+records the declared comparison and fixed 20% limit.
 
 Rigid rotation means one neutral angular speed at a given time. The diagnostic
 operator assumes optically thin emission and a centroid of the full spectral
@@ -49,7 +49,7 @@ comparison limit: the error was 1.2436% at 1024→2048 intervals. The reference
 sequence then used 1024/2048/4096 intervals. The failed coarse comparison stays
 in this record; it is not experimental disagreement.
 
-The [numerical protocol](reviews/live-numerical-protocol.md) separates exact
+The [numerical protocol](https://github.com/noahsong-sdg/steezy-physics-sims/blob/39b2f257eef3e1232470ed7e859b3fd41d108bf7/docs/reviews/live-numerical-protocol.md) separates exact
 startup controls from 27 crossed space/time runs at three default lithium
 currents. It includes checks of interactive resolution, inventory conservation,
 momentum, energy, positivity, phases and common-clock quantities. Numerical qualification
@@ -98,15 +98,13 @@ and UI presentation after corrections. They examined source and exported
 execution evidence. The coordinator did the deployed browser actions.
 No reviewer accepted experimental performance accuracy.
 
-Inside safe-dev, use these commands:
+## Retrieving the historical edition
 
-```sh
-npm test
-npm run typecheck
-npm run build
-node --import tsx scripts/qualify-live-centrifuge.mjs NEW_RESULTS.json
-python3 tests/audit-live-qualification.py NEW_RESULTS.json
-```
+These counts and deployment observations describe the historical V97 campaign, not checks of the current application. The [original qualification account](https://github.com/noahsong-sdg/steezy-physics-sims/blob/39b2f257eef3e1232470ed7e859b3fd41d108bf7/docs/LIVE-MODEL-QUALIFICATION.md) and [retained evidence archive](https://github.com/noahsong-sdg/steezy-physics-sims/releases/download/v97-live-model-qualification/mass-spinner-v97-evidence.tar.gz) remain retrievable. The archive contains `live-qualification-final01.json`, candidate results, independent replay logs, `receipt.json` and `deployment-receipt.json`.
+
+The old benchmark-admission and benchmark-protocol filenames are not present in the retained Git edition. Their links above therefore lead to the historical account, rather than inventing a replacement protocol. The numerical protocol is retained at its exact Git edition. The old `qualify-live-centrifuge.mjs` and `audit-live-qualification.py` commands are also absent from that edition; this checkout cannot replay them. Inspect the retained states and logs as historical evidence. A fresh numerical campaign requires the research owner's separately reviewed producer and authorization.
+
+Current software checks are `npm test`, `npm run typecheck` and `npm run build`; they do not rerun or upgrade the V97 campaign.
 
 ## Before an experimental accuracy claim
 
@@ -121,20 +119,20 @@ condition must have outputs withheld before model selection.
 Closed-vessel inventory cuts do not show accuracy for extraction throughput,
 target physics or the complete fusion fuel cycle.
 
-The [non-rigid argon reference](../NONRIGID-FLOW-V98.md) independently compares
+The [non-rigid argon reference](https://github.com/noahsong-sdg/steezy-physics-sims/blob/39b2f257eef3e1232470ed7e859b3fd41d108bf7/NONRIGID-FLOW-V98.md) independently compares
 steady spatial charge/torsional-flow calculations. Its conditional angular
 solution does not change live-model or experimental qualification.
 
-The [coupled finite-contact release](../COUPLED-FLOW-V99.md) keeps meridional
+The [coupled finite-contact release](https://github.com/noahsong-sdg/steezy-physics-sims/blob/39b2f257eef3e1232470ed7e859b3fd41d108bf7/COUPLED-FLOW-V99.md) keeps meridional
 momentum and thermal transport. Its results are outside the spatial or experimental
 limits. It is research evidence and has not replaced the live equations.
 
-The [V100 spatial repairs](../SPATIAL-FLOW-V100.md) correct contact/shear flux
+The [V100 spatial repairs](https://github.com/noahsong-sdg/steezy-physics-sims/blob/39b2f257eef3e1232470ed7e859b3fd41d108bf7/SPATIAL-FLOW-V100.md) correct contact/shear flux
 diffusion and misplaced local viscous heating. Ten spatial comparisons and the
 experimental comparison have errors above their limits. These repairs do not qualify
 use of the model in the live simulator.
 
-The [V101 source-aligned refinement](../SPATIAL-FLOW-V101.md) reduces the failed
+The [V101 source-aligned refinement](https://github.com/noahsong-sdg/steezy-physics-sims/blob/39b2f257eef3e1232470ed7e859b3fd41d108bf7/SPATIAL-FLOW-V101.md) reduces the failed
 spatial comparisons to six. It keeps the original limits and comparison without
 fitting. Density increments, radial flow and experimental accuracy stay
 unqualified. The live model is unchanged.

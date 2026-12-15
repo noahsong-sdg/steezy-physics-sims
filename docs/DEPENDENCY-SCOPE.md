@@ -1,0 +1,9 @@
+# Dependency and artifact scope
+
+Atom's npm manifest describes both browser libraries and development tools. The static release is assembled from Vite's browser entry graph and `web-assets/`; it is not a copy of `node_modules`. Three.js supplies browser rendering, KaTeX supplies equation styles/fonts, and the release includes the retained particle WASM, models, images, fonts and public study data. Consult the exact release inventory (`release-manifest.json` after sealing) for delivered paths and bytes. Scientific data and asset provenance have their own retained receipts.
+
+Wrangler and Miniflare support local tooling and deployment. Their sharp/libvips platform packages are optional native development dependencies, not browser entry points. A development lockfile entry alone does not show that its native binary is distributed with the static application. The final implementation report records inspection of the actual built artifact; a development container or redistributed tool environment has a different inventory and must be reviewed separately.
+
+On 10 December 2026, public upstream metadata and the reviewed lock show Wrangler 4.173.1 → Miniflare 5.20261208.1 → ws 8.23.1. [GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr) identifies 8.23.0 as the patched ws 8.x boundary. The obsolete temporary waiver was removed after checking all locked `ws` package instances. This is a scoped repair of that advisory, not a vulnerability-free assessment. No dependency inventory was uploaded for this review.
+
+The project declares MIT for original software; dependency, font, model and scientific-data notices describe their respective materials. Package metadata and this inventory description are factual scope information, not a legal conclusion about redistribution or compliance.

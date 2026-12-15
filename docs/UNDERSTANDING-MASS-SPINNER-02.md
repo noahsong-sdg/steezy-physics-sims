@@ -613,8 +613,8 @@ The [documentation index](/learn.html) links all tutorials and the technical ref
 
 ## Equations and more reading
 
-- Implementation: [mechanics/equilibrium](../src/apps/marathon/centrifuge/fuel-centrifuge.ts),
-  [composition/inertia](../src/apps/marathon/centrifuge/fuel-transport.ts), [thermal evolution](../src/apps/marathon/centrifuge/fuel-operation.ts).
+- Implementation: [mechanics/equilibrium](../src/studies/marathon/centrifuge/fuel-centrifuge.ts),
+  [composition/inertia](../src/studies/marathon/centrifuge/fuel-transport.ts), [thermal evolution](../src/studies/marathon/centrifuge/fuel-operation.ts).
 - [Plasma mass separation tutorial](https://w3.pppl.gov/~fisch/fischpapers/2018/Zweben_PMF_POP18.pdf):
   charged-species filters use physics that this neutral equilibrium does not include.
 - [How it works](https://fieldwork-plasma-lab.fieldwork-plasma-lab.workers.dev/how-it-works.html):

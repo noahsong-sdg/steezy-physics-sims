@@ -4,9 +4,9 @@ import {createHash} from 'node:crypto';
 export const particleSourceFiles=['src/lib.rs','src/axisymmetric_nanbu.rs','src/coupled_target.rs','src/fuel_transport.rs','src/resident.rs','src/cell.rs','src/partition.rs','src/moments.rs','src/random.rs','src/regime.rs','src/contact.rs','src/contact_poly.rs','Cargo.toml','rust-toolchain.toml'].map(p=>'scientific/rust-particles/'+p);
 export const particleBinaryFile='scientific/rust-particles/browser/mass_particles.wasm';
 /** Check the retained artifact before an offline browser build. @param {string} root */
-export async function checkParticleBinary(root){
+export async function checkParticleBinary(root,binaryFile=particleBinaryFile){
  const source=particleSourceFiles.map(p=>readFileSync(resolve(root,p),'utf8')).join('');
- const bytes=readFileSync(resolve(root,particleBinaryFile)),{instance}=await WebAssembly.instantiate(bytes,{});
+ const bytes=readFileSync(resolve(root,binaryFile)),{instance}=await WebAssembly.instantiate(bytes,{});
  const e=/** @type {{memory:WebAssembly.Memory;mass_particles_sources_ptr:()=>number;mass_particles_sources_len:()=>number}} */(instance.exports);
  const embedded=new TextDecoder().decode(new Uint8Array(e.memory.buffer,e.mass_particles_sources_ptr(),e.mass_particles_sources_len()));
  if(embedded!==source)throw new Error('The browser particle module is stale. Run npm run build:particles.');

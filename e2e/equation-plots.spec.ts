@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import {equationDerivations} from '../src/apps/marathon/course/equation-derivations.js';
-import type {EquationGroupId} from '../src/apps/marathon/course/equation-plots.js';
+import {equationDerivations} from '../src/studies/marathon/course/equation-derivations.js';
+import type {EquationGroupId} from '../src/studies/marathon/course/equation-plots.js';
 
 test('every displayed equation opens its working plot and derivation on the same page',async({page},info)=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));

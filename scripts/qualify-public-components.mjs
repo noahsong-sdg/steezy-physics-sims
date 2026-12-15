@@ -2,11 +2,11 @@
 import {readFileSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
-import {rotorResponse} from '../src/apps/marathon/centrifuge/fuel-centrifuge.ts';
-import {advanceFuelRadialMass} from '../src/apps/marathon/centrifuge/fuel-transport.ts';
-import {solveFuelCurrent} from '../src/apps/marathon/centrifuge/fuel-current.ts';
-import {createFuelLiner,initialFuelLinerEnergy} from '../src/apps/marathon/centrifuge/fuel-thermal.ts';
-import {advanceFuelMixtureThermal} from '../src/apps/marathon/centrifuge/fuel-gas-thermal.ts';
+import {rotorResponse} from '../src/studies/marathon/centrifuge/fuel-centrifuge.ts';
+import {advanceFuelRadialMass} from '../src/studies/marathon/centrifuge/fuel-transport.ts';
+import {solveFuelCurrent} from '../src/studies/marathon/centrifuge/fuel-current.ts';
+import {createFuelLiner,initialFuelLinerEnergy} from '../src/studies/marathon/centrifuge/fuel-thermal.ts';
+import {advanceFuelMixtureThermal} from '../src/studies/marathon/centrifuge/fuel-gas-thermal.ts';
 
 /** @typedef {{id:string,gate:string,actual:number,expected:number,error:number,limit:number,pass:boolean}} Metric */
 /** @typedef {{schemaVersion:number,kind:string,experimentallyQualified:boolean,numericallyVerified:boolean,rows:Metric[],sourceFiles:Record<string,string>,sourceHash:string}} ComponentReceipt */
@@ -14,9 +14,9 @@ import {advanceFuelMixtureThermal} from '../src/apps/marathon/centrifuge/fuel-ga
 const sum=a=>a.reduce((s,v)=>s+v,0);
 /** @param {string|Uint8Array} b */
 const hash=b=>createHash('sha256').update(b).digest('hex');
-const sources=['scripts/qualify-public-components.mjs','src/apps/marathon/centrifuge/fuel-centrifuge.ts','src/apps/marathon/centrifuge/fuel-transport.ts',
- 'src/apps/marathon/centrifuge/fuel-current.ts','src/apps/marathon/centrifuge/fuel-thermal.ts','src/apps/marathon/centrifuge/fuel-gas-thermal.ts','src/apps/marathon/centrifuge/fuel-gas.ts',
- 'src/apps/marathon/centrifuge/fuel-momentum.ts','package-lock.json'];
+const sources=['scripts/qualify-public-components.mjs','src/studies/marathon/centrifuge/fuel-centrifuge.ts','src/studies/marathon/centrifuge/fuel-transport.ts',
+ 'src/studies/marathon/centrifuge/fuel-current.ts','src/studies/marathon/centrifuge/fuel-thermal.ts','src/studies/marathon/centrifuge/fuel-gas-thermal.ts','src/studies/marathon/centrifuge/fuel-gas.ts',
+ 'src/studies/marathon/centrifuge/fuel-momentum.ts','package-lock.json'];
 /** @type {Record<string,readonly [number,number]>} */
 const gates={rotor:[1e-12,1e-9],inventory:[3e-11,0],distribution:[3e-11,0],current:[0,1e-9],charge:[1e-8,0],
  power:[1e-7,0],heat:[2e-12,2e-10],temperature:[2e-8,2e-10]};
@@ -108,8 +108,8 @@ export function qualifyPublicComponents(){
    heat:{cells:2,number:N,radiusM:R,lengthM:L,stepS:dt,conductivityWMK:k,gasWallWK:0,coolingWK:0,cellCapacityJK:C}},
   numericallyVerified:rows.every(r=>r.pass),experimentallyQualified:false,rows,
   interpretation:'Analytical limiting cases for production kernels, not full live-model qualification, experimental measurements, or device validation. Thermal comparison verifies a discrete BE system; it does not qualify continuum heat-flow accuracy.',
-  existingContinuumCoverage:['tests/fuel-transport-independent-v47.test.ts','tests/fuel-operation-independent-v51.test.ts',
-   'tests/fuel-mixture-audit-v58.test.ts','docs/LIVE-MODEL-QUALIFICATION.md']};
+  existingContinuumCoverage:['tests/marathon/fuel-transport-independent.test.ts','tests/marathon/fuel-operation-independent.test.ts',
+   'tests/marathon/fuel-mixture-audit.test.ts','docs/LIVE-MODEL-QUALIFICATION.md']};
  auditPublicComponents(report);return report;
 }
 

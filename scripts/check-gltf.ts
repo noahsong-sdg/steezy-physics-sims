@@ -1,7 +1,12 @@
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {validateBytes} from 'gltf-validator';
 
-const files=['web-assets/models/centrifuge-assembly.glb','release/models/centrifuge-assembly.glb','web-assets/models/beam-target.glb','release/models/beam-target.glb'];
+const sotaIds=['gas-target','liquid-lit','rfq-linac','sic-hvps','halbach-pm','spin-polarized'];
+const files=[
+ 'web-assets/models/centrifuge-assembly.glb','release/models/centrifuge-assembly.glb',
+ 'web-assets/models/beam-target.glb','release/models/beam-target.glb',
+ ...sotaIds.flatMap(id=>[`web-assets/models/sota-${id}.glb`,`release/models/sota-${id}.glb`]),
+];
 const reports=[];
 for(const path of files){
  const bytes=await readFile(path),report=await validateBytes(bytes,{uri:path,maxIssues:1000});

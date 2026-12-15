@@ -17,7 +17,7 @@ See [experimental accuracy](docs/LIVE-MODEL-QUALIFICATION.md), [public-data qual
 
 A **live scenario** follows controls. A **recorded reference** is a saved case. An **animation** contains illustrative geometry and particle flight. A **numerical check** is not experimental validation. Legacy `qualified` flags apply only to each recorded check.
 
-The [Antares learning laboratory](antares.html) connects an illustrative reactor overview to recorded SiC material calculations.
+The [Antares learning laboratory](src/studies/antares/page.html) connects an illustrative reactor overview to recorded SiC material calculations.
 Its numerical checks do not establish reactor performance or a physical vacancy effect.
 
 Public development guides:
@@ -35,7 +35,7 @@ Use the Node and npm versions declared in `package.json`. From the repository ro
 
 ```sh
 npm ci --ignore-scripts --no-audit --no-fund
-node --import tsx --test tests/documentation-page.test.ts
+node --import tsx --test tests/marathon/documentation-page.test.ts
 python3 -m unittest discover -s tests -p test_deploy_credentials.py -v
 npm run typecheck
 npm run build
@@ -46,6 +46,12 @@ guard. The [Verify workflow](.github/workflows/verify.yml) defines the complete
 unit, browser, asset, and release gates; `npm test` runs the complete TypeScript
 unit suite locally. A successful build or numerical check does not establish
 experimental accuracy.
+
+`npm run clean` removes legacy `playwright-report/` and `test-results/` outputs. Build, dev and local browser sessions own unique directories under ignored `.site/`; clean preserves them so active sessions cannot lose their files. Inspect abandoned session directories before removing them.
+
+Normal builds check the retained scenario validator without changing it. After a schema or generator edit, update explicitly with `npm run update:scenario-validator`. Official release sealing requires a clean source tree matching the build receipt; development builds remain available in dirty checkouts. Build, release commands and browser snapshotting share `.release-lock`; a competing owner fails clearly. Inspect an abandoned lock before removing it.
+Save any browser diagnostics you need before cleaning. Release generations,
+scientific evidence, local simulation output, and dependencies are retained.
 
 The [Rust particle kernel](scientific/rust-particles/README.md) documents its build,
 parity tests, and research runner. TypeScript remains the reference for unsupported

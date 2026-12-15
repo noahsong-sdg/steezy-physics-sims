@@ -83,8 +83,8 @@ test('the assembly fits the frame after a resize and the view controls change it
  test.skip(info.project.name!=='desktop');test.setTimeout(180_000);
  await page.goto('/antares-reactor.html');await page.getByRole('tab',{name:'View',exact:true}).click();await expect(page.locator('#graphics-status')).toContainText('Drag to orbit');
  const read=()=>page.locator('#label-leaders circle').evaluateAll(items=>items.flatMap(item=>[Number(item.getAttribute('cx')),Number(item.getAttribute('cy'))]));
- // Slow software frames and damping delay the projection. Read it only after it stays constant for three seconds.
- const anchors=async()=>{let current:number[]=[],steady=0;await expect.poll(async()=>{const next=await read();steady=next.length>0&&next.length===current.length&&next.every((value,index)=>Math.abs(value-current[index])<.5)?steady+1:0;current=next;return steady;},{intervals:[500],timeout:60_000}).toBeGreaterThanOrEqual(6);return current;};
+ // Wait for resize observation and a projected frame before checking that damping has settled.
+ const anchors=async()=>{await page.evaluate(()=>new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));let current:number[]=[],steady=0;await expect.poll(async()=>{const next=await read();steady=next.length>0&&next.length===current.length&&next.every((value,index)=>Math.abs(value-current[index])<.5)?steady+1:0;current=next;return steady;},{intervals:[500],timeout:60_000}).toBeGreaterThanOrEqual(6);return current;};
  const difference=(a:number[],b:number[])=>a.length===b.length?Math.max(...a.map((value,index)=>Math.abs(value-b[index]))):Infinity;
  for(const width of [1440,900]){
   await page.setViewportSize({width,height:900});
@@ -169,6 +169,8 @@ test('coupled cycle updates all states and clears invalid results',async({page})
 test('Antares subjects share Marathon tabs, a full render stage, and keyboard inspector resizing',async({page})=>{
  for(const subject of ['reactor','materials','accelerator']){
   await page.goto(`/antares-${subject}.html`);
+  // The workspace mounts after the renderer initializes; test controls once it exists.
+  await page.getByRole('tab',{name:'Controls',exact:true}).waitFor();
   const inspector=page.getByRole('complementary',{name:'Machine inspector'}),apparatus=page.getByLabel('Apparatus view',{exact:true});
   const tabs=inspector.getByRole('tablist',{name:'Inspector'});
   await expect(tabs.getByRole('tab')).toHaveText(['Controls','Plots','View','Learn']);
@@ -213,6 +215,7 @@ test('deep links reveal the owning inspector tab and tab changes retain live con
   ['accelerator','beam-gradient','Controls'],['accelerator','beam-segment','View'],
  ] as const){
   await page.goto(`/antares-${route}.html#${target}`);
+  await page.getByRole('tab',{name:tab,exact:true}).waitFor();
   await expect(page.getByRole('tab',{name:tab,exact:true})).toHaveAttribute('aria-selected','true');
   await expect(page.locator(`#${target}`)).toBeVisible();
  }

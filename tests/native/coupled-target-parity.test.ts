@@ -1,3 +1,4 @@
+import {checkParticleBinary} from '../../scripts/rust-particle-plugin.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync,readFileSync,rmSync} from 'node:fs';
@@ -6,9 +7,9 @@ import {homedir,tmpdir} from 'node:os';
 import {spawnSync} from 'node:child_process';
 import {performance} from 'node:perf_hooks';
 import {fileURLToPath} from 'node:url';
-import {DEFAULT_FUSION_BEAM,type FusionBeamConfig} from '../../src/apps/marathon/beam/fusion-reactor.js';
-import {DEFAULT_COUPLED_TARGET,simulateCoupledTarget,type CoupledTargetConfig} from '../../src/apps/marathon/beam/coupled-target.js';
-import {simulateCoupledTargetWasm,type CoupledTargetResult} from '../../src/apps/marathon/worker/rust-coupled-target.js';
+import {DEFAULT_FUSION_BEAM,type FusionBeamConfig} from '../../src/studies/marathon/beam/fusion-reactor.js';
+import {DEFAULT_COUPLED_TARGET,simulateCoupledTarget,type CoupledTargetConfig} from '../../src/studies/marathon/beam/coupled-target.js';
+import {simulateCoupledTargetWasm,type CoupledTargetResult} from '../../src/studies/marathon/worker/rust-coupled-target.js';
 import salamander from '../../web-assets/marathon-reference/salamander-beam-target.json' with {type:'json'};
 
 const REPO_ROOT=fileURLToPath(new URL('../..',import.meta.url));
@@ -17,6 +18,7 @@ const RUST_SOURCE=join(REPO_ROOT,'scientific/rust-particles/src/coupled_target.r
 
 async function loadCoupledTargetWasm():Promise<{instance:WebAssembly.Instance;source:'browser-bundle'|'standalone-rustc'}>{
  if(existsSync(BROWSER_WASM)){
+  await checkParticleBinary(REPO_ROOT);
   const bytes=readFileSync(BROWSER_WASM);
   const {instance}=await WebAssembly.instantiate(bytes,{});
   if(typeof instance.exports.coupled_target_solve==='function'){

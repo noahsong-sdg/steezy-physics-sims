@@ -4,11 +4,11 @@ import {mkdirSync,writeFileSync,openSync,closeSync,createReadStream,readFileSync
 import {createHash} from 'node:crypto';
 import {gzipSync,createGunzip} from 'node:zlib';
 import {createInterface} from 'node:readline';
-import {createFuelSpatialStepper,type FuelSpatialSetup,type FuelSpatialState} from '../src/apps/marathon/centrifuge/fuel-spatial-operation.js';
-import {createFuelLiner,initialFuelLinerEnergy,fuelLinerState} from '../src/apps/marathon/centrifuge/fuel-thermal.js';
-import {fuelGasState} from '../src/apps/marathon/centrifuge/fuel-gas.js';
-import {DEFAULT_SPATIAL_EXPERIMENT,type FuelSpatialExperimentConfig,type FuelSpatialExperimentSnapshot} from '../src/apps/marathon/centrifuge/fuel-spatial-experiment.js';
-import {assessSpatialRefinement} from '../src/apps/marathon/centrifuge/fuel-spatial-convergence.js';
+import {createFuelSpatialStepper,type FuelSpatialSetup,type FuelSpatialState} from '../src/studies/marathon/centrifuge/fuel-spatial-operation.js';
+import {createFuelLiner,initialFuelLinerEnergy,fuelLinerState} from '../src/studies/marathon/centrifuge/fuel-thermal.js';
+import {fuelGasState} from '../src/studies/marathon/centrifuge/fuel-gas.js';
+import {DEFAULT_SPATIAL_EXPERIMENT,type FuelSpatialExperimentConfig,type FuelSpatialExperimentSnapshot} from '../src/studies/marathon/centrifuge/fuel-spatial-experiment.js';
+import {assessSpatialRefinement} from '../src/studies/marathon/centrifuge/fuel-spatial-convergence.js';
 const output=process.argv[2],assessmentOnly=process.argv[3]==='--assess-only';
 const captureGrid=process.argv[3]==='--capture-grid'?Number(process.argv[4]):undefined;
 if(process.argv[3]!==undefined&&!assessmentOnly&&![1024,2048,4096].includes(captureGrid!))

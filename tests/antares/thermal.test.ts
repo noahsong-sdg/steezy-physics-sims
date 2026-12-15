@@ -1,0 +1,56 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {thermalCase,thermalRange,THERMAL_TARGETS} from '../../src/studies/antares/antares-thermal.js';
+const close=(a:number,b:number)=>assert.ok(Math.abs(a-b)<1e-8,`${a} differs from ${b}`);
+test('slab calculation recovers independent numeric values and temperature limit',()=>{
+ const r=thermalCase(50,800);
+ close(r.dropK,100);close(r.fuelK,900);close(r.marginK,200);
+ close(r.workBoundW,31_250);close(r.rejectedMinimumW,18_750);
+ close(thermalCase(50,1000).marginK,0);assert.ok(thermalCase(50,1100).marginK<0);
+});
+test('temperature trades work against margin; conductivity affects only the slab',()=>{
+ const low=thermalCase(20,700),hot=thermalCase(20,900),conductive=thermalCase(40,700);
+ assert.ok(hot.workBoundW>low.workBoundW);close(hot.marginK-low.marginK,-200);
+ close(conductive.dropK,low.dropK/2);close(conductive.workBoundW,low.workBoundW);
+ close(conductive.rejectedMinimumW,low.rejectedMinimumW);
+});
+test('every domain corner conserves energy and respects heat-engine bounds',()=>{
+ for(const k of [10,100])for(const hot of [500,1100]){
+  const r=thermalCase(k,hot);close(r.workBoundW+r.rejectedMinimumW,50_000);
+  assert.ok(r.workBoundW>0&&r.workBoundW<50_000);assert.ok(r.rejectedMinimumW>0);
+ }
+ for(const k of [NaN,Infinity,9,101])assert.throws(()=>thermalCase(k,800),RangeError);
+ for(const hot of [NaN,Infinity,499,1101])assert.throws(()=>thermalCase(50,hot),RangeError);
+});
+
+test('assumed range evaluates independent endpoints without changing the engine bound',()=>{
+ const r=thermalRange(50,800,20);
+ close(r.lowK,40);close(r.highK,60);close(r.worst.marginK,175);close(r.best.marginK,216+2/3);
+ close(r.worst.workBoundW,31_250);close(r.best.workBoundW,31_250);
+ assert.ok(r.marginPass&&r.boundPass);
+ const point=thermalRange(50,800,0);assert.deepEqual(point.worst,point.nominal);assert.deepEqual(point.best,point.nominal);
+});
+test('range screen rejects a nominally passing margin and separates the work-bound target',()=>{
+ const a=thermalRange(40,850,25),b=thermalRange(40,800,25);
+ close(a.nominal.marginK,125);close(a.worst.marginK,250/3);close(b.worst.marginK,400/3);
+ assert.ok(a.nominal.marginK>=THERMAL_TARGETS.marginK);assert.equal(a.marginPass,false);
+ assert.ok(b.marginPass&&b.boundPass);assert.equal(thermalRange(50,500,20).boundPass,false);
+ close(a.nominal.workBoundW,50_000*(1-300/850));close(b.nominal.workBoundW,31_250);
+});
+test('range endpoints can exceed the center control domain without clamping',()=>{
+ const low=thermalRange(10,1100,30),high=thermalRange(100,500,30);
+ close(low.lowK,7);close(low.worst.dropK,5000/7);close(high.highK,130);close(high.best.dropK,500/13);
+ for(const spread of [NaN,Infinity,-1,31])assert.throws(()=>thermalRange(50,800,spread),RangeError);
+ assert.throws(()=>thermalRange(9,800,20),RangeError);assert.throws(()=>thermalRange(50,1101,20),RangeError);
+});
+
+test('all assumed range corners conserve energy and order margins',()=>{
+ for(const k of [10,100])for(const hot of [500,1100])for(const spread of [0,30]){
+  const r=thermalRange(k,hot,spread);
+  assert.ok(r.worst.marginK<=r.nominal.marginK&&r.nominal.marginK<=r.best.marginK);
+  for(const endpoint of [r.worst,r.best]){
+   close(endpoint.workBoundW+endpoint.rejectedMinimumW,50_000);
+   assert.ok(endpoint.marginK>=-750&&endpoint.marginK<=600);
+  }
+ }
+});

@@ -1,3 +1,4 @@
+import {checkParticleBinary} from '../../scripts/rust-particle-plugin.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
@@ -5,11 +6,11 @@ import {existsSync,mkdtempSync,readFileSync,rmSync} from 'node:fs';
 import {homedir,tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {AMU,E_CHARGE,gaussian,type Particle,type Vec} from '../../src/apps/marathon/reference/physics.js';
-import {collideCoulombCell,sampleNanbuCosine} from '../../src/apps/marathon/reference/coulomb.js';
-import {axisymmetricCollisionCells,collideAxisymmetricCell} from '../../src/apps/marathon/reference/axisymmetric-collisions.js';
-import {canonicalMomentum,doublewellEnergy,quarticPotential} from '../../src/apps/marathon/reference/doublewell-orbits.js';
-import {DEFAULT_DOUBLEWELL,simulateDoublewell,type DoublewellConfig} from '../../src/apps/marathon/reference/doublewell-dynamics.js';
+import {AMU,E_CHARGE,gaussian,type Particle,type Vec} from '../../src/studies/marathon/reference/physics.js';
+import {collideCoulombCell,sampleNanbuCosine} from '../../src/studies/marathon/reference/coulomb.js';
+import {axisymmetricCollisionCells,collideAxisymmetricCell} from '../../src/studies/marathon/reference/axisymmetric-collisions.js';
+import {canonicalMomentum,doublewellEnergy,quarticPotential} from '../../src/studies/marathon/reference/doublewell-orbits.js';
+import {DEFAULT_DOUBLEWELL,simulateDoublewell,type DoublewellConfig} from '../../src/studies/marathon/reference/doublewell-dynamics.js';
 
 interface AxisymNanbuExports extends WebAssembly.Exports {
  memory:WebAssembly.Memory;
@@ -48,6 +49,7 @@ async function loadAxisymNanbuBytes():Promise<Uint8Array>{
  if(cachedAxisymBytes)return cachedAxisymBytes;
  const browserWasm=fileURLToPath(new URL('../../scientific/rust-particles/browser/mass_particles.wasm',import.meta.url));
  if(existsSync(browserWasm)){
+  await checkParticleBinary(fileURLToPath(new URL('../..',import.meta.url)));
   const bytes=new Uint8Array(readFileSync(browserWasm));
   const {instance}=await WebAssembly.instantiate(bytes as Uint8Array<ArrayBuffer>,{});
   if(typeof instance.exports.mass_axisymmetric_partition==='function'){

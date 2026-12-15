@@ -9,7 +9,6 @@ public/
 scientific/*
 !scientific/rust-engineering/
 !scientific/rust-particles/
-!scientific/rust-kinetic/
 !scientific/piclas/
 !scientific/sparta/
 !scientific/target-backend/
@@ -40,7 +39,6 @@ test-results/
 # Rebuild the native numerical library from its retained sources.
 /scientific/rust-engineering/target/
 /scientific/rust-particles/target/
-/scientific/rust-kinetic/target/
 /runs/
 
 .site/
@@ -50,3 +48,11 @@ cad/out/
 
 # Finished studies (24 GB), kept on disk only
 /runs-ref/
+
+# Numerical references exercised by product qualification tests, not browser code.
+!scientific/reference-models/
+
+.release-lock/
+
+# CI advisory result is generated, never source or release input.
+/npm-audit.json

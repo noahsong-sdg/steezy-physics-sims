@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script>if (['level', 'machine', 'system', 'guide'].some(key => new URLSearchParams(location.search).has(key))) location.replace('/marathon.html' + location.search + location.hash);</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>atom planetarium</title>
+  <meta name="description" content="Explore five engineering studies: rotating plasma, fusion beam targets, superconducting energy storage, EUV free-electron lasers, and microreactor materials." />
+  <link rel="canonical" href="https://atom-planetarium.pages.dev/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Atom Planetarium — A collection of working physics" />
+  <meta property="og:description" content="Five studies of machines, materials, and the physical limits that shape them." />
+  <meta property="og:url" content="https://atom-planetarium.pages.dev/" />
+  <meta property="og:image" content="https://atom-planetarium.pages.dev/renders/centrifuge.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Atom Planetarium — A collection of working physics" />
+  <meta name="twitter:description" content="Five studies of machines, materials, and the physical limits that shape them." />
+  <meta name="twitter:image" content="https://atom-planetarium.pages.dev/renders/centrifuge.png" />
+  <link rel="stylesheet" href="/fonts.css" />
+</head>
+<body class="gallery-page">
+  <a class="gallery-skip" href="#collection">Skip to collection</a>
+  <div id="atom-shell"></div>
+  <main id="collection">
+    <h1 class="gallery-title">atom planetarium · collection</h1>
+    <ul class="gallery-grid" aria-label="Studies">
+      <!-- study-cards -->
+    </ul>
+  </main>
+  <script type="module" src="/src/studies/gallery/gallery.ts"></script>
+</body>
+</html>

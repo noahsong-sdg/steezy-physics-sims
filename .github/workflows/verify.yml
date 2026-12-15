@@ -8,9 +8,6 @@ on:
       candidate_run_id:
         description: Successful Verify candidate for optional camera diagnostics
         required: false
-      baseline_revision:
-        description: Full verified source SHA for optional playback diagnostics
-        required: false
 concurrency:
   group: verify-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -39,7 +36,7 @@ jobs:
             npm run lint
             python3 -m unittest discover -s tests -p test_deploy_credentials.py -v
             # This numerical screen produces the receipt included in the candidate.
-            node --import tsx --test tests/fuel-equilibrium.test.ts
+            node scripts/test.mjs tests/marathon/fuel-equilibrium.test.ts
             npm run build
             cp output/equilibrium-qualification.json release/equilibrium-qualification.json
             npm run check:site
@@ -77,7 +74,7 @@ jobs:
       - name: Run complete unit partition offline
         run: |
           docker run --rm --network none --memory 2g --cpus 2 --cap-drop ALL --security-opt no-new-privileges --user "$(id -u):$(id -g)" --volume "$PWD:/work" --workdir /work --env HOME=/tmp --env OPENBLAS_NUM_THREADS=1 --env OMP_NUM_THREADS=1 --env MKL_NUM_THREADS=1 --env UNIT_SHARD mass-spinner-check sh -eu -c '
-            node --import tsx --test --test-concurrency=2 --test-shard="$UNIT_SHARD/2" tests/*.test.ts
+            node scripts/test.mjs --test-concurrency=2 --test-shard="$UNIT_SHARD/2"
           '
   browser:
     needs: verify
@@ -110,7 +107,7 @@ jobs:
       - name: Verify exact candidate browser partition ${{ matrix.shard }}
         run: |
           # SwiftShader and the physics worker share the runner's four CPUs.
-          docker run --rm --network none --memory 2g --cpus 4 --cap-drop ALL --security-opt no-new-privileges --user "$(id -u):$(id -g)" -v "$PWD:/work" -w /work -e HOME=/tmp -e PLAYWRIGHT_SHARD mass-spinner-browser sh -eu -c '
+          docker run --rm --network none --memory 2g --cpus 4 --cap-drop ALL --security-opt no-new-privileges --user "$(id -u):$(id -g)" -v "$PWD:/work" -w /work -e CI=true -e HOME=/tmp -e PLAYWRIGHT_SHARD mass-spinner-browser sh -eu -c '
             ln -s /opt/browser-deps/node_modules node_modules
             npm run release:verify
             node scripts/browser-partitions.mjs 12 "$PLAYWRIGHT_SHARD"
@@ -184,14 +181,14 @@ jobs:
       - name: Prepare isolated pinned browser tooling
         run: |
           docker build -t camera-browser -f ci/Dockerfile.browser .
-          docker run --rm --memory 1g --cpus 1 --cap-drop ALL --security-opt no-new-privileges --user "$(id -u):$(id -g)" -v "$PWD:/work" -w /work -e HOME=/tmp camera-browser ln -s /opt/browser-deps/node_modules node_modules
+          docker run --rm --memory 1g --cpus 1 --cap-drop ALL --security-opt no-new-privileges --user "$(id -u):$(id -g)" -v "$PWD:/work" -w /work -e CI=true -e HOME=/tmp camera-browser ln -s /opt/browser-deps/node_modules node_modules
       - name: Exercise camera only against the admitted artifact offline
         env:
           SOURCE_SHA: ${{ steps.candidate.outputs.sha }}
           LOCK_HASH: ${{ steps.candidate.outputs.lock }}
         run: |
           jq -e --arg sha "$SOURCE_SHA" --arg lock "$LOCK_HASH" '.sourceRevision == $sha and .lockSHA256 == $lock' release/release-manifest.json
-          docker run --rm --network none --memory 2g --cpus 4 --cap-drop ALL --security-opt no-new-privileges --user "$(id -u):$(id -g)" -v "$PWD:/work" -w /work -e HOME=/tmp camera-browser sh -eu -c 'npm run release:verify; npm run test:browser -- e2e/reactor-camera.spec.ts; npm run release:verify'
+          docker run --rm --network none --memory 2g --cpus 4 --cap-drop ALL --security-opt no-new-privileges --user "$(id -u):$(id -g)" -v "$PWD:/work" -w /work -e CI=true -e HOME=/tmp camera-browser sh -eu -c 'npm run release:verify; npm run test:browser -- e2e/reactor-camera.spec.ts; npm run release:verify'
       # Diagnostic evidence cannot qualify a release: only Verify emits verified-site.
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
@@ -202,47 +199,4 @@ jobs:
             camera-probe-revision.txt
             playwright-report/
             test-results/
-          retention-days: 7
-  profile:
-    if: github.event_name == 'workflow_dispatch' && inputs.baseline_revision != ''
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - name: Admit and fetch immutable baseline sources
-        env:
-          GH_TOKEN: ${{ github.token }}
-          BASELINE: ${{ inputs.baseline_revision || '45588450bf35cb9abc4e3472ff6f30bf9b00d459' }}
-        run: |
-          [[ "$BASELINE" =~ ^[a-f0-9]{40}$ ]]
-          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/verify.yml/runs?head_sha=$BASELINE&status=success&per_page=100" > baseline-runs.json
-          jq -e --arg sha "$BASELINE" --arg repo "$GITHUB_REPOSITORY" '.workflow_runs | any(.head_sha == $sha and .name == "Verify" and .path == ".github/workflows/verify.yml" and .conclusion == "success" and .head_repository.full_name == $repo)' baseline-runs.json
-          mkdir playback-baseline playback-study-results
-          echo "$BASELINE" > playback-baseline/REVISION
-          echo "$GITHUB_SHA" > playback-study-results/CURRENT_REVISION
-          for file in fuel-motion.ts laboratory.ts fuel-centrifuge-geometry.ts fuel-centrifuge-ui.ts; do
-            gh api "repos/$GITHUB_REPOSITORY/contents/src/$file?ref=$BASELINE" -H 'Accept: application/vnd.github.raw+json' > "playback-baseline/$file"
-          done
-      - name: Install pinned tools without study credentials
-        run: |
-          docker build -t playback-study -f ci/Dockerfile .
-          docker run --rm --memory 1g --cpus 1 --cap-drop ALL --security-opt no-new-privileges --user "$(id -u):$(id -g)" -v "$PWD:/work" -w /work -e HOME=/tmp playback-study npm ci --ignore-scripts --no-audit --no-fund
-      - name: Profile both history sizes offline within one GiB and one CPU
-        run: |
-          docker run --rm --network none --memory 1g --cpus 1 --cap-drop ALL --security-opt no-new-privileges --user "$(id -u):$(id -g)" -v "$PWD:/work" -w /work -e HOME=/tmp playback-study sh -eu -c '
-            status=0
-            for history in 129 10000; do
-              node --import tsx scripts/study-playback-performance.ts --baseline-dir playback-baseline --history "$history" > "playback-study-results/history-$history.json" 2> "playback-study-results/history-$history.log" || status=$?
-            done
-            awk '\''{print FILENAME ": " $0}'\'' /sys/fs/cgroup/memory.peak /sys/fs/cgroup/memory.events /sys/fs/cgroup/cpu.max /sys/fs/cgroup/cpu.stat > playback-study-results/container-resources.txt
-            exit "$status"
-          ' 2>&1 | tee playback-study-results/container.log
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        if: always()
-        with:
-          name: playback-performance
-          path: playback-study-results/
-          if-no-files-found: warn
           retention-days: 7

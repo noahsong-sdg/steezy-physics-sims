@@ -1,5 +1,6 @@
 import {test,expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import {mountBrowserFixture} from './browser-modules.js';
 
 test('heat and collection illustrations explain direction and inventory with accessible working controls',async({page},info)=>{
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
@@ -34,6 +35,13 @@ test('all seven tutorials render independently with readable diagrams, math and 
   await page.goto(route);await expect(page.locator('h1')).toContainText(`Tutorial ${number}`);
   await expect(page.locator('figure svg')).not.toHaveCount(0);
   await expect(page.locator('.katex-error')).toHaveCount(0);
+  if(route==='/tutorial-07.html'){
+   const core=page.getByRole('heading',{name:'Why does the source use a beam?',exact:true});
+   const deep=page.getByRole('heading',{name:'Which target uncertainty controls the operating conclusion?',exact:true,includeHidden:true});
+   await page.getByRole('button',{name:'Core tutorial only',exact:true}).click();
+   await expect(core).toBeVisible();await expect(deep).toBeHidden();
+   await page.getByRole('button',{name:'Show graduate deep dives',exact:true}).click();await expect(deep).toBeVisible();
+  }
   const link=page.locator('.guide-contents').first().getByRole('link').last(),target=await link.getAttribute('href');
   await link.click();await expect(page.locator(target!)).toBeInViewport();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);
@@ -133,4 +141,108 @@ test('local tutorial diagrams explain their cases and remain usable with reduced
  await expect(magnetic.locator('[data-concept-reading]')).toContainText('0.25');
  await info.attach('fixed-torque-reference',{body:await magnetic.screenshot(),contentType:'image/png'});
  expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);expect(errors).toEqual([]);
+});
+
+test('tutorial examples preserve selected state, conserved sampling and manual playback',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.goto('/guide.html');
+ const sample=page.locator('[data-sample-example]');
+ const sampleCount=page.getByRole('slider',{name:'Atoms collected in example sample',exact:true});
+ await sampleCount.fill('100');
+ await expect(sample.locator('[data-sample-purity]')).toContainText('10 / 100');
+ await expect(sample.locator('[data-sample-recovery]')).toContainText('10 / 76');
+ await sample.getByRole('button',{name:'Replay',exact:true}).click();
+ await expect(sampleCount).toHaveValue('0');
+ await sample.getByRole('button',{name:'Pause collection',exact:true}).click();
+ await sampleCount.fill('100');
+ await page.locator('h1').scrollIntoViewIfNeeded();
+ await sampleCount.scrollIntoViewIfNeeded();
+ await expect(sampleCount).toHaveValue('100');
+ await expect(sample.getByRole('button',{name:'Replay collection',exact:true})).toBeVisible();
+ const force=page.locator('[data-turning-example]');
+ const progress=force.getByRole('slider',{name:'Force explanation progress',exact:true});
+ for(const choice of await force.getByRole('group',{name:'From motion to density'}).getByRole('button').all()){
+  await choice.click();await expect(progress).toHaveValue('0');
+  await progress.fill('100');await expect(force.getByRole('button',{name:'Replay motion',exact:true})).toBeVisible();
+ }
+ // Equal-weight plotted markers must represent cylindrical inventory, not linear-radius samples.
+ const markers=await page.locator('[data-density-example] .density-dot').evaluateAll(items=>items.map(item=>({
+  heavy:item.classList.contains('density-heavy'),
+  positions:['rest','spin','warm'].map(id=>{const style=(item as SVGElement).style;return [parseFloat(style.getPropertyValue(`--${id}-x`)),parseFloat(style.getPropertyValue(`--${id}-y`))];}),
+ })));
+ expect(markers).toHaveLength(96);
+ for(const heavy of [false,true]){
+  const points=markers.filter(point=>point.heavy===heavy);expect(points).toHaveLength(48);
+  points.forEach((point,j)=>point.positions.forEach(([x,y],k)=>{
+   const radiusSquared=(x*x+y*y)/90**2;
+   const beta=(heavy?7.0160034366:6.0151228874)*1.66053906892e-27*[0,1500,1500][k]**2/(2*1.380649e-23*[500,500,1000][k]);
+   expect(Math.abs((beta===0?radiusSquared:Math.expm1(beta*radiusSquared)/Math.expm1(beta))-(j+.5)/48)).toBeLessThan(2e-9);
+  }));
+ }
+ await force.getByRole('button',{name:'2 Pressure',exact:true}).click();
+ const pressureForces=await force.getByRole('img',{name:'Inner pressure pushes outward; higher outer pressure pushes inward',exact:true}).evaluate(image=>{
+  const length=(name:string)=>{const line=image.querySelector(`[data-pressure-${name}]`)!;return Number(line.getAttribute('x2'))-Number(line.getAttribute('x1'));};
+  return [length('inner'),length('outer'),length('net')];
+ });
+ expect(pressureForces).toEqual([36,-66,-30]);
+ const temperature=page.getByRole('slider',{name:'Equilibrium temperature (K)',exact:true});
+ const radius=page.getByRole('slider',{name:'Equilibrium radius (cm)',exact:true});
+ await temperature.fill('1000');
+ await expect(page.locator('[data-density-selected]')).toContainText('⁶Li 2.26× · ⁷Li 2.58×');
+ await radius.fill('0');await expect(page.locator('[data-density-selected]')).toContainText('⁶Li 1.00× · ⁷Li 1.00×');
+ await temperature.fill('250');await radius.fill('12');
+ await expect(page.locator('[data-density-radius]')).toContainText('wall');
+ await page.getByText('Controls & plot reference',{exact:true}).click();
+ const views=page.locator('[data-view-example]'),time=views.getByRole('slider',{name:'Gas view example time (s)',exact:true});
+ await time.fill('0.5');
+ const markerErrors=await views.evaluate(figure=>{
+  const frame=JSON.parse((figure as HTMLElement).dataset.viewValues!).frames.find((frame:{time:number})=>frame.time===.5) as {cdf:number[][]};
+  return ['light','heavy'].flatMap((species,index)=>{
+   const dots=Array.from(figure.querySelectorAll(`[data-view-gas] .view-${species}`)),cdf=frame.cdf[index];
+   return dots.map((dot,i)=>{
+    const r2=((Number(dot.getAttribute('cx'))-160)**2+(Number(dot.getAttribute('cy'))-140)**2)/105**2;
+    const position=r2*(cdf.length-1),cell=Math.floor(position);
+    return Math.abs(cdf[cell]+(position-cell)*(cdf[cell+1]-cdf[cell])-(i+.5)/dots.length);
+   });
+  });
+ });
+ expect(markerErrors).toHaveLength(80);expect(Math.max(...markerErrors)).toBeLessThan(1e-12);
+ const speeds=await views.locator('[data-view-speeds]').innerText();
+ await views.getByRole('button',{name:'Coupled spin-up',exact:true}).click();
+ await expect(time).toHaveValue('0.5');await expect(views.locator('[data-view-speeds]')).toHaveText(speeds);
+ await views.getByRole('button',{name:'Equilibrium reference',exact:true}).click();await expect(time).toBeDisabled();
+ await views.getByRole('button',{name:'Coupled separation',exact:true}).click();await expect(time).toHaveValue('0.5');await expect(time).toBeEnabled();
+ await time.fill('1');await expect(views.getByRole('button',{name:'Replay example',exact:true})).toBeVisible();
+ await views.getByRole('button',{name:'Flow · reference',exact:true}).click();await expect(views.getByRole('button',{name:'Play example',exact:true})).toBeVisible();
+ await page.goto('/tutorial-05.html');
+ const plant=page.locator('[data-plant-cycle]'),previous=plant.getByRole('button',{name:'Previous',exact:true});
+ await expect(previous).toBeDisabled();
+ for(let i=0;i<6;i++)await plant.getByRole('button',{name:/^Next:/}).click();
+ await expect(plant.locator('[data-plant-position]')).toContainText('7 of 7');
+ await expect(plant.getByRole('button',{name:'End of sequence',exact:true})).toBeDisabled();
+ for(let i=0;i<6;i++)await previous.click();await expect(previous).toBeDisabled();
+ const extraction=page.locator('[data-tritium-extraction]');
+ await extraction.getByRole('button',{name:'Liquid lead–lithium',exact:true}).click();
+ await expect(extraction.locator('[data-extraction-retained]')).toHaveText('Liquid goes back');
+ await extraction.getByRole('button',{name:'Ceramic breeder',exact:true}).click();
+ await expect(extraction.locator('[data-extraction-retained]')).toHaveText('Stays in blanket');
+});
+
+
+test('reader messages accept only the current parent request and preserve native navigation',async({page})=>{
+ await mountBrowserFixture(page,'e2e/browser-fixtures/reader-protocol.ts');
+ await page.evaluate(()=>AtomBrowserFixture.modules.fixture.checkInactiveDefaults());
+ const embedded=await page.evaluate(()=>AtomBrowserFixture.modules.fixture.checkReaderProtocol());
+ expect(embedded.emailTarget).toBe('');
+ expect(await page.evaluate(()=>AtomBrowserFixture.modules.fixture.standaloneCitation())).toEqual({target:'',rel:'noreferrer'});
+ const openerURL=page.url(),popupPromise=page.waitForEvent('popup');
+ await page.evaluate(()=>window.open('/guide.html','mass-spinner-start'));
+ const reader=await popupPromise;await reader.waitForLoadState();
+ await reader.evaluate(()=>{sessionStorage.setItem('mass-spinner:reader-simulator','old-global-window');sessionStorage.setItem('mass-spinner:reader-capability','previous-token');});
+ await reader.keyboard.press('Escape');await expect(reader).toHaveURL(/guide\.html$/);
+ const action=reader.locator('[data-guide-action="spin"]').first();
+ const destination=new URL((await action.getAttribute('href'))!,reader.url());
+ await reader.route('**/marathon.html?*',route=>route.fulfill({contentType:'text/html',body:'<!doctype html><title>Simulator destination</title>'}));
+ await action.click();await expect(reader).toHaveURL(destination.href);
+ await expect(page).toHaveURL(openerURL);expect(page.context().pages()).toHaveLength(2);await reader.close();
 });

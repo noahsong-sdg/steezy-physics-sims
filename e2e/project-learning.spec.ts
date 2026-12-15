@@ -7,6 +7,12 @@ test('project route exposes all objects and checks a model boundary without a co
  await expect(page.locator('#project-route a[href="/antares-reactor.html"]').first()).toBeVisible();
  await expect(page.locator('#project-route a[href="/smes.html"]').first()).toBeVisible();
  const form=page.locator('#project-practice');
+ await form.locator('[name=model]').selectOption('gyro');await form.locator('[name=claim]').selectOption('orbit');
+ await form.getByRole('button',{name:'Check the model choice'}).click();
+ await expect(form.locator('[data-model-feedback]')).toContainText('agree with the declared conditions');
+ await form.locator('[name=claim]').selectOption('missing');await expect(form.locator('[data-model-feedback]')).toBeEmpty();
+ await form.locator('[data-model-case]').selectOption('unsupported');
+ await expect(form.locator('[name=model]')).toHaveValue('');await expect(form.locator('[data-model-feedback]')).toBeEmpty();
  await form.locator('[data-model-case]').selectOption('unsupported');
  await form.locator('[name=model]').selectOption('gyro');await form.locator('[name=claim]').selectOption('orbit');
  await form.getByRole('button',{name:'Check the model choice'}).click();

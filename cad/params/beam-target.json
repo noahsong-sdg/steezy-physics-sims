@@ -1,11 +1,64 @@
 {
-  "basis": "Conceptual compact beam-target neutron source: RF ion source, graded acceleration column, focusing drift tube, LiT on a cooled copper backing. Marathon publishes no beamline or target hardware dimensions (https://www.marathonfusion.com/beam-driven-fusion/). Layout and scale match the existing viewer asset so numerical overlays stay aligned; every dimension here is illustrative and the LiT thickness is exaggerated.",
-  "units": "mm, model z along the beam",
-  "illustrative": {
-    "source": {"z": -2750, "chamber": [450, 500, 1000], "rfTube": [270, 310, 860], "antenna": {"turns": 9, "pitch": 100, "r": [350, 400], "axial": 45}},
-    "column": {"z0": -2160, "z1": -740, "gaps": 7, "gradingRing": [360, 500, 50], "electrodeAperture": 70},
-    "drift": {"z0": -660, "z1": 1050, "tube": [165, 190], "solenoids": [-180, 550], "solenoid": {"turns": 6, "pitch": 50, "r": [310, 390], "axial": 35}},
-    "chamber": {"z": 1620, "shell": [610, 660, 1100], "face": 1800, "lit": [400, 18], "backing": [440, 160]},
-    "stands": [[-2750, -500], [-1450, -500], [200, -190], [1620, -660]]
+  "basis": "IPR 14-MeV D-T Accelerator-Based Neutron Generator (S. Vala et al., Fusion Engineering and Design 217, 2025, 115158). Overall hall (15 x 15 x 9 m), HV deck envelope (3584 x 3784 x 3857 mm), floor-to-deck height (1205 mm), beamline axis height (2818 mm), 7 twin porcelain insulator columns with 150 kV mid-flanges, 6-in OD AISI 304 SS corona rings, 4-in equipotential transformer conduit, 4 x 75 kV NEC acceleration tubes, 4 x 700 L/s TMP + 15 m3/h scroll vacuum stations, and 200 cm / 150 deg Associated Alpha Diagnostic arm follow published paper values; sub-component housing details are reconstructed to match Figs. 1, 3, 4, 14, 17, and 18.",
+  "source": "https://doi.org/10.1016/j.fusengdes.2025.115158",
+  "units": "mm; CAD z along main MEBT/target beamline, y vertical up from hall floor (y = 0), x lateral (ECRIS leg at -x pointing +x into 90-degree bending magnet)",
+  "hall": {
+    "width": 15000,
+    "length": 15000,
+    "height": 9000
+  },
+  "beamline": {
+    "axisY": 2818,
+    "bendRadius": 450,
+    "ecrisZ": -1400,
+    "bendExitZ": -950,
+    "bendCenterX": -450,
+    "bendCenterZ": -950
+  },
+  "hvDeck": {
+    "centerX": -200,
+    "centerZ": -650,
+    "widthX": 3584,
+    "lengthZ": 3784,
+    "totalHeight": 3857,
+    "floorToDeckY": 1205,
+    "midFlangeY": 605,
+    "coronaTubeOD": 152.4,
+    "coronaTubeWall": 2.0,
+    "insulatorPositions": [
+      [-1720, -2280],
+      [0, -2280],
+      [1320, -2280],
+      [-1720, -650],
+      [1320, -650],
+      [-1720, 980],
+      [1320, 980]
+    ]
+  },
+  "power": {
+    "isolationTransformers": [
+      {"name": "Isolation transformer 7.5 kVA A", "x": -1050, "z": -3750, "radius": 290, "height": 1150, "ratingKVA": 7.5},
+      {"name": "Isolation transformer 7.5 kVA B", "x": -250, "z": -3750, "radius": 290, "height": 1150, "ratingKVA": 7.5},
+      {"name": "Isolation transformer 15 kVA", "x": 650, "z": -3750, "radius": 360, "height": 1280, "ratingKVA": 15.0}
+    ],
+    "conduitOD": 101.6,
+    "hvps": {"x": 1850, "z": -3550, "radius": 340, "height": 2950},
+    "bleeder": {"x": -1920, "z": 1220, "radius": 78, "height": 1220}
+  },
+  "stationsZ": {
+    "lebtBds": -420,
+    "lebtQuads": [210, 520, 830],
+    "accelStart": 1280,
+    "accelEnd": 2580,
+    "gateValve1": 2700,
+    "mebtBds": 3120,
+    "mebtQuads": [3820, 4130, 4440],
+    "switchingMagnet": 5120,
+    "gateValve2": 5660,
+    "targetFace": 6220
+  },
+  "aad": {
+    "distanceMM": 2000,
+    "angleDeg": 150
   }
 }

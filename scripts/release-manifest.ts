@@ -1,3 +1,5 @@
+import {acquireRelease} from './output-ownership.mjs';
+import {assertReleaseSource} from './release-source.mjs';
 import {createHash} from 'node:crypto';
 import {readdir,readFile,writeFile,lstat,mkdir,copyFile} from 'node:fs/promises';
 import {resolve,relative,sep,dirname} from 'node:path';
@@ -70,7 +72,11 @@ export async function retainAssets(directory:string,previous:string){
 
 if(process.argv[1]&&resolve(process.argv[1])===resolve(import.meta.filename)){
  const [action,directory='release',previous]=process.argv.slice(2);
+ const unlock=acquireRelease();
+ try{
+ if(action==='seal'){const receipt=JSON.parse(await readFile(resolve(directory,'source-state.json'),'utf8'));assertReleaseSource(receipt,execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim());}
  const result=action==='seal'?await sealRelease(directory,execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim()):action==='verify'?await verifyRelease(directory):action==='retain'&&previous?await retainAssets(directory,previous):null;
  if(!result)throw new Error('Usage: release-manifest.ts seal|verify [directory] | retain directory previous');
  console.log(`${result.sourceRevision}: ${Object.keys(result.files).length} verified files`);
+ }finally{unlock();}
 }

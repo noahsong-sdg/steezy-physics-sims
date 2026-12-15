@@ -80,24 +80,33 @@ test('saved tutorial links restore the lesson and select the requested live plot
 });
 
 test('Learn navigation folds down, returns up and resets on a new page',async({page})=>{
+ let release!:()=>void;const graphics=new Promise<void>(resolve=>{release=resolve;});
+ await page.route('**/assets/fuel-centrifuge-geometry-*.js',async route=>{await graphics;await route.continue();});
+ try{
  await page.goto('/marathon.html');
  await page.getByRole('tab',{name:'Learn',exact:true}).click();
  const reader=page.frameLocator('iframe[title="Docs and tutorials"]');
+ const scroll=async(position:number|'bottom')=>reader.locator('body').evaluate(async(_,value)=>{
+  window.scrollTo(0,value==='bottom'?document.documentElement.scrollHeight:value);
+  // Scroll events and the toolbar's resulting iframe resize settle during rendering.
+  for(let i=0;i<3;i++)await new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()));
+ },position);
  const navigation=page.getByRole('navigation',{name:'Reading navigation'});
  await expect(reader.getByRole('heading',{name:'Tutorial 2 · Rotation and separation',exact:true})).toBeVisible();
  await expect(navigation).toBeVisible();
- await reader.locator('body').evaluate(()=>window.scrollTo(0,600));
+ await scroll(600);
  await expect(navigation).toBeHidden();
  await expect(page.getByRole('tab',{name:'Learn',exact:true})).toBeVisible();
- await reader.locator('body').evaluate(()=>window.scrollTo(0,400));
+ await scroll(400);
  await expect(navigation).toBeVisible();
- await reader.locator('body').evaluate(async()=>{window.scrollTo(0,document.documentElement.scrollHeight);for(let i=0;i<3;i++)await new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()));});
+ await scroll('bottom');
  await expect(navigation).toBeHidden();
- await reader.locator('body').evaluate(()=>window.scrollTo(0,0));
+ await scroll(0);
  await expect(navigation).toBeVisible();
  await page.getByRole('button',{name:'Contents',exact:true}).click();
  await expect(reader.getByRole('heading',{name:'Docs & tutorials',exact:true})).toBeVisible();
  await expect(navigation).toBeVisible();
+ }finally{release();}
 });
 
 test('Learn evidence actions open the existing qualification page with the current shell',async({page})=>{
@@ -148,3 +157,19 @@ test('ordinary lesson navigation cancels a pending plot without cancelling refer
  await expect(reader.getByRole('heading',{name:'Why use more than one stage?',exact:true})).toBeVisible();
  await expect(reader.locator('#reader-status')).toBeEmpty();
 });
+
+for(const [lesson,label,hash] of [['/learn.html','Fab TCO & SPOF explorer','#explorer'],['/studies.html','xLight EUV FEL','']] as const){
+ test(`embedded ${lesson} opens xLight${hash} outside the reader`,async({page,context})=>{
+  await page.goto(`/marathon.html?lesson=${encodeURIComponent(lesson)}`);
+  const reader=page.frameLocator('iframe[title="Docs and tutorials"]');
+  const link=reader.getByRole('link',{name:label,exact:true});
+  await expect(link).toHaveAttribute('target','_blank');
+  const opened=context.waitForEvent('page');await link.click();const study=await opened;
+  await study.waitForLoadState('domcontentloaded');
+  await expect(study).toHaveURL(new URL(`/xlight.html${hash}`,page.url()).href);
+  expect(await study.evaluate(()=>window.opener)).toBeNull();
+  await expect(page).toHaveURL(/\/marathon\.html\?/);
+  await expect(page.locator('iframe')).toHaveAttribute('src',lesson);
+  await study.close();
+ });
+}

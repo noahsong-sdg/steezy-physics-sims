@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "study": "smes",
+  "edition": "legacy-atom-v1",
+  "kind": "historical-public-edition",
+  "qualification": "software-consistency-only",
+  "studyDate": null,
+  "producer": {
+    "revision": "db035f1ca72e82654d12be246851d56357064707",
+    "revisionKind": "archival-base-with-hashed-working-tree-sources",
+    "sources": {
+      "public-editions/legacy-atom-v1/manifest.json": "60b9e3344e13e2d3fe0adbd3f36af261e5803da22c84c7c9a3f8835c8c3d43e7",
+      "public-editions/legacy-atom-v1/inputs/integrated/economics/ai_smoothing.json": "332a63d2dfc30775920cebfc6efd433ae903e72067ef50a931031b5856ec6b66",
+      "public-editions/legacy-atom-v1/inputs/integrated/economics/ac_scaling.json": "465be49654f1738619746b3544884acbfd817433074186d4b0342d27cc606cdb",
+      "public-editions/legacy-atom-v1/inputs/integrated/economics/sensitivity.json": "72c41c947609e8f53ecb650b8975ef8eeff8816389d195c1f7e4fd2a722813f5",
+      "public-editions/legacy-atom-v1/inputs/integrated/economics/wide_band.json": "7b182e8a24363692d5f13f10453c763db83e2c0354a59ee9fc13c44383b03cd9",
+      "public-editions/legacy-atom-v1/inputs/integrated/economics/global_sensitivity.json": "18370049bbcf0b178eb1c3882be1fb2fe62caadea1ee014c96d2b6d00b510951",
+      "public-editions/legacy-atom-v1/inputs/integrated/economics/wide_band.jsonl": "758a4c0c2723f29c322670111b0e0e682c9aa5a24cac5de276bc7dae23df74d0",
+      "public-editions/legacy-atom-v1/inputs/integrated/economics/page_template.html": "88ca7c44aa0e67d8c8556e30ff9a2eecc9589c7eeaaca8becf486ec80266f89e",
+      "public-editions/legacy-atom-v1/inputs/integrated/magnet_cost/apply.json": "03690622cb44908a789ff4394ec042033495d40b11c59645a9a66c289618df9a",
+      "public-editions/legacy-atom-v1/inputs/integrated/magnet_cost/fit.json": "e0f1a7de305e4d0e4c1ee9bedc723687ecc9c2e1502071e6473ab9a9a4ac4f6a",
+      "public-editions/legacy-atom-v1/compete.json": "73de9eb9e36bde189e773bbb2e1d868f8fba45f9a76b514ad888c0c6c2eb7b61",
+      "public-editions/legacy-atom-v1/public-study.json": "d21dda62a93f3daffb56524b8a97fccdc9e96526fd55e8ecb7897ecc41a7c584",
+      "export_public_study.py": "4daebec3092eafd7afee6396ae9f7a54aa1690d828abf51b6ff6d6ec1d051f3c"
+    }
+  },
+  "files": {
+    "public-study.json": {
+      "sha256": "d21dda62a93f3daffb56524b8a97fccdc9e96526fd55e8ecb7897ecc41a7c584",
+      "bytes": 109249
+    }
+  },
+  "units": {
+    "cost": "million 2026 USD over 20 years",
+    "energy": "MJ",
+    "power": "MW unless an explicit kW/W suffix",
+    "temperature": "K",
+    "field": "T",
+    "time": "s unless an explicit Hz suffix"
+  },
+  "assumptions": {
+    "scope": "Recorded historical public scenarios; optimized rows are not a continuous sizing surrogate. Browser fixed-shape sensitivities remain derived teaching approximations.",
+    "publicPrices": "Preserve the recorded public edition. No discovery of private or newer prices.",
+    "qualification": "No project experiment validates these numerical models. Software consistency does not establish physical qualification.",
+    "sourceDate": "Unknown publication date; no new study date inferred from capture or Git timestamps."
+  },
+  "history": {
+    "payloadOrigin": "Exact JSON serialization of the 13 exported constants in the recorded Atom Git revision. This captures a historical transcription, not a new model execution.",
+    "atomRevision": "441e08897609b2f63e481949ba95f49d0f95e946",
+    "atomSources": {
+      "src/apps/smes/smes-data.ts": "8b8ad4911b2e74db1536c1bdf6da8999bb852fb81a536c10887b4f91e47b1c5c",
+      "src/apps/smes/smes-reference.html": "c6bb2d5db6e58c0f01ee37f50e9935e597abf3f6b5b567806aea72c6dffa0a4f"
+    },
+    "architectureOrigin": {
+      "revision": "db035f1ca72e82654d12be246851d56357064707",
+      "path": "integrated/architectures/compete.json",
+      "blob": "60666541f2f7f421f31dacbc85c9f2ff298fe6b1",
+      "sha256": "73de9eb9e36bde189e773bbb2e1d868f8fba45f9a76b514ad888c0c6c2eb7b61"
+    },
+    "reproduction": "Export preserves recorded JSON values and provenance. It does not assert that the current mutable model regenerates the historical public results.",
+    "rendererOrigin": {
+      "revision": "db035f1ca72e82654d12be246851d56357064707",
+      "method": "Exact Git blob bytes for the nine explicitly listed public renderer inputs, frozen separately from current working outputs. The architecture snapshot uses the same revision."
+    }
+  }
+}

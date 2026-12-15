@@ -51,7 +51,7 @@ python3 -m venv /work/beam-python
 ```
 
 Compare all raw coordinates, tolerances, and script hashes. Package versions alone do not establish identical compiler output.
-Run `node --import tsx --test tests/beam-transport.test.ts` for maps, invariants, loss accounting, convergence, and the reference.
+Run `node --import tsx --test tests/antares/beam-transport.test.ts` for maps, invariants, loss accounting, convergence, and the reference.
 The UI also compares a second-order split integrator with exact maps and repeats four fixed seeds for two settings.
 The browser caps the workload at 2,048 particles and 64 samples per segment after measured large-ensemble latency.
 

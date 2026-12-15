@@ -4,9 +4,24 @@ Atom Planetarium is a static, browser-computed physics workbench. Cloudflare Pag
 
 ## Website ownership
 
-`scripts/render-site.mjs` renders all 20 delivered HTML pages into ignored `.site/` before development or production builds. Root HTML templates remain at the repository root; guide templates remain in `scripts/`. Vite owns every delivered HTML entry, its module graph, shared styles, KaTeX fonts, worker bundles, and the output directory. `/src` resolves to the existing source directory. There is no post-build compiler, HTML bundle-tag extraction, Antares route-copy step, or development route rewrite.
+`scripts/render-site.mjs` renders the declared public HTML pages into a session-owned subdirectory of ignored `.site/` before development or production builds. Build and dev never replace each other’s input directory. Browser tests preview a private release snapshot; the shared release destination is serialized across build, snapshot and official seal/retain/verify commands. Local browser reports/results also use per-run directories, while isolated CI runners retain their documented artifact paths. HTML templates live beside their study, and Marathon readers live in `src/studies/marathon/course/readers/`. Vite owns every delivered HTML entry, its module graph, shared styles, KaTeX fonts, worker bundles, and the output directory. `/src` resolves to the existing source directory. There is no post-build compiler, HTML bundle-tag extraction, Antares route-copy step, or development route rewrite.
 
-The root, Marathon, course, SMES, four Antares URLs, Docs, studies, start, guide, five numbered tutorials, equilibrium, qualification, and methods routes remain public. Antares subject selection and legacy hashes remain owned by `src/antares-workspace.ts`; the renderer preserves the same template and URLs. `web-assets/_redirects` preserves retired reader links. KaTeX still renders mathematics at build time; Vite processes its stylesheet and fonts.
+The root, Marathon, course, SMES, four Antares URLs, Docs, studies, start, guide, five numbered tutorials, equilibrium, qualification, and methods routes remain public. Antares subject selection and legacy hashes remain owned by `src/studies/antares/antares-workspace.ts`; the renderer preserves the same template and URLs. `web-assets/_redirects` preserves retired reader links. KaTeX still renders mathematics at build time; Vite processes its stylesheet and fonts.
+
+## Source ownership
+
+- `src/platform/` owns shared shell, controls, workspace layout, math utilities, and producing-code identity. It does not import study models.
+- `src/studies/` owns each study's UI, model, state, content metadata, and workers. Marathon's laboratory plots and WASM adapters live inside Marathon because they depend on its physical types.
+- `src/platform/shell/catalog.ts` owns study destinations and template routes. The collection and shell consume it; the release checker consumes the renderer's actual output inventory.
+- `src/studies/marathon/course/lesson-catalog.ts` owns reader URLs, source documents, topic anchors, and practice IDs. Reading pages, embedded learning, and saved-course routing use those descriptors.
+- `scripts/` owns build and release tools. Its path stays stable because the retained assembly receipt binds `scripts/qualify-gltf.ts` byte-for-byte. Both development and production validate reviewed public study editions before replacing generated pages.
+- `web-assets/` contains intentional delivered assets. Large recorded Antares datasets are selected on demand and remain required public inputs.
+
+Native PIC/DSMC research now lives in the separate [plasma-kinetic project](../../research/plasma-kinetic/README.md). Its original scientific sources and evidence retain their exact bytes, recorded in that project's relocation receipt. Atom keeps the browser `scientific/rust-particles/` kernel and requires no sibling checkout to build or run.
+
+Tests are grouped under `tests/{marathon,antares,smes,xlight,platform,tooling}/` by current behavior, without milestone versions in filenames. `scripts/test.mjs` discovers these product suites recursively. Native parity and network integration retain their separate workflows. Test discovery is recursive and excludes fixture/helper/type directories explicitly; a new study needs no central group registration.
+
+`scientific/reference-models/` contains 13 numerical references, diagnostic helpers and recorded-scope models with no current browser consumer. Their numerical tests remain in the full product qualification suite. This is a location distinction, not a claim that every implementation is independent of the production equations. Retired native experiments and historical exporters are retained in Research’s Marathon solver salvage; they are not runnable app tools. Historical fixtures and numerical reference data remain unchanged; retired UI assertions were removed only when their public implementation had no remaining entry.
 
 ## Calculation and rendering
 
@@ -28,4 +43,4 @@ The learning loop remains predict, change one control, run reproducibly, inspect
 
 Preserve particle balance per species, first-hit collection, charge/sign conventions, field-free and zero-collision limits, timestep and particle refinement, and independent analytic/reference comparisons. Purity, recovery, throughput, and source-to-product energy are separate observables. Undefined endpoint quantities stay explicit. Numerical conservation and benchmark agreement do not establish experimental calibration, plant performance, or manufacturing authority.
 
-The current scientific acceptance requirements live in `docs/PROJECT-ACCEPTANCE.md`, `docs/LIVE-MODEL-QUALIFICATION.md`, the model-scope registry, and individual study reports. Historical pass counts and deployment statements from the deleted root reports do not replace those gates. Present scope in each machine's single Scope & Trust sheet, following the shared shell, tokens, brand, and editorial rules in `AGENTS.md`.
+The current scientific acceptance requirements live in `docs/requirements/studies/`, `docs/LIVE-MODEL-QUALIFICATION.md`, the model-scope registry, and individual study reports. Historical pass counts and deployment statements from the deleted root reports do not replace those gates. Present scope in each machine's single Scope & Trust sheet, following the shared shell, tokens, brand, and editorial rules in `AGENTS.md`.

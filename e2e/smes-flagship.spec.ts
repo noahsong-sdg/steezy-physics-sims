@@ -1,8 +1,14 @@
-import {test, expect} from '@playwright/test';
-test('SMES workbench, live design handoffs and responsive layout', async ({page}) => {
+import {test, expect, type Page} from '@playwright/test';
+
+async function waitForCourseReady(page:Page) {
+  // Lazy course mounting follows initial trace/graphics setup on a fresh page.
+  await expect(page.getByRole('textbox',{name:'Your prediction',exact:true})).toBeVisible({timeout:30_000});
+}
+test('SMES fresh navigation ignores saved document routes and preserves the design', async ({page}) => {
   const errors: string[] = []; page.on('pageerror', error => errors.push(error.message));
   // A saved document route must never hijack a fresh machine navigation.
   await page.goto('/smes.html#course');
+  await waitForCourseReady(page);
   await expect(page.getByRole('heading',{name:'Where does the missing power go?',exact:true})).toBeVisible();
   await page.goto('/smes.html');
   const canvas = page.locator('.smes-stage canvas');
@@ -16,6 +22,24 @@ test('SMES workbench, live design handoffs and responsive layout', async ({page}
   await expect(corner).toBeVisible();
   expect(Number(await corner.inputValue())).toBeCloseTo(Math.log(.01), 10);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  expect(errors).toEqual([]);
+});
+
+test('SMES workbench, live design handoffs and responsive layout', async ({page}) => {
+  const errors: string[] = []; page.on('pageerror', error => errors.push(error.message));
+  await page.goto('/smes.html');
+  const corner = page.getByRole('slider', {name:'Smoothing corner',exact:true});
+  await expect(corner).toBeVisible({timeout:30_000});
+  const savedBeforeFrame=await corner.evaluate(el=>{
+    for(const value of [.137,.183,.271]){(el as HTMLInputElement).value=String(Math.log(value));el.dispatchEvent(new Event('input',{bubbles:true}));}
+    return JSON.parse(localStorage.getItem('atom-planetarium.smes.v1')!).scenario.fcHz as number;
+  });
+  const acceptedCorner=Math.exp(Number(await corner.inputValue()));
+  expect(savedBeforeFrame).toBeCloseTo(acceptedCorner,10);
+  await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('atom-planetarium.smes.v1')!).scenario.fcHz)).toBeCloseTo(acceptedCorner,10);
+  await corner.press('Home');
+  const canvas = page.locator('.smes-stage canvas');
+  await expect(canvas).toBeVisible();
   const telemetry = page.locator('.smes-transport .smes-telemetry');
   await expect(telemetry).toBeVisible();
   const separator = page.getByRole('separator',{name:'Resize inspector',exact:true});
@@ -64,6 +88,8 @@ test('SMES workbench, live design handoffs and responsive layout', async ({page}
   await page.getByRole('tab',{name:'Goal',exact:true}).click();
   const goal = page.getByRole('tabpanel',{name:'Goal',exact:true});
   await expect(goal.getByRole('heading',{name:'SMES energy storage',exact:true})).toBeVisible();
+  await goal.getByText('Scope & Trust',{exact:true}).click();
+  for(const name of ['What this solves','Numerical verification','What is omitted','What measurements would calibrate it'])await expect(goal.getByRole('heading',{name,exact:true})).toBeVisible();
   await expect(goal.getByRole('link',{name:'Magnet designs gallery',exact:false})).toHaveAttribute('href','#gallery');
   await expect(goal.getByRole('link',{name:'Economic possibilities presentation',exact:false})).toHaveAttribute('href','#win-1');
   await expect(goal.getByRole('link',{name:'SMES course',exact:false})).toHaveAttribute('href','#course');
@@ -136,6 +162,7 @@ test('SMES presentation rail, keyboard, NI limit and frontier', async ({page}) =
 
 test('SMES course predicts before formula and restores answers and notes', async ({page}) => {
   await page.goto('/smes.html#course');
+  await waitForCourseReady(page);
   await expect(page.getByRole('heading',{name:'Where does the missing power go?',exact:true})).toBeVisible();
   await expect(page.locator('.smes-stage canvas')).toBeVisible();
   await page.getByRole('textbox',{name:'Your prediction',exact:true}).fill('Twice as long needs twice the energy.');
@@ -145,7 +172,16 @@ test('SMES course predicts before formula and restores answers and notes', async
   await page.getByRole('button',{name:'Check changed case',exact:true}).click();
   await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('atom-planetarium.smes.v1')!).lessons[0].passed)).toBe(true);
   await page.getByRole('textbox',{name:'Reflection notes',exact:true}).fill('Energy is the area under power.');
+  await page.evaluate(()=>{Storage.prototype.setItem=function(){throw new DOMException('quota','QuotaExceededError');};});
+  await page.getByRole('textbox',{name:'Reflection notes',exact:true}).fill('Unsaved session measurement');
+  await page.evaluate(()=>{location.hash='gallery';});
+  await expect(page.getByRole('combobox',{name:'Gallery magnet cost basis'})).toBeVisible();
+  await page.evaluate(()=>{location.hash='course';});
+  await waitForCourseReady(page);
+  await expect(page.getByRole('textbox',{name:'Reflection notes',exact:true})).toHaveValue('Unsaved session measurement');
+
   await page.reload();
+  await waitForCourseReady(page);
   await expect(page.getByRole('textbox',{name:'Your prediction',exact:true})).toHaveValue('Twice as long needs twice the energy.');
   await expect(page.getByRole('textbox',{name:'Reflection notes',exact:true})).toHaveValue('Energy is the area under power.');
 });

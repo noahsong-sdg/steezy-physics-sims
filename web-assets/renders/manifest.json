@@ -6,79 +6,91 @@
     "beam-target": {
       "image": "/renders/beam-target.webp",
       "png": "/renders/beam-target.png",
-      "title": "Compact beam\u2013target source",
-      "caption": "This example shows an RF source, acceleration electrodes, and lithium tritide (LiT) on a cooled substrate. The target layer has exaggerated thickness. The checked Marathon source does not publish beamline or target hardware dimensions. Unspecified alloys and dimensions are assumptions. Numerical target surfaces use the selected area and column inputs, not measured Marathon dimensions.",
+      "title": "IPR 14-MeV D\u2013T Accelerator Neutron Generator",
+      "caption": "300 kV electrostatic D\u2013T neutron generator (S. Vala et al., Fusion Eng. Des. 217, 2025): 350 kV isolation transformers, 300 kV Cockcroft\u2013Walton HVPS, 7-insulator HV deck with 150/300 kV corona rings, 2.45 GHz SILHI ECRIS, 90\u00b0 mass-separating bending magnet, LEBT/MEBT quadrupole triplets, 4 \u00d7 75 kV NEC acceleration tubes, switching magnet, rotating 270 Ci TiT target, 4 \u00d7 700 L/s TMP vacuum stations, fiber-isolated controls, and associated-alpha / He-3 / diamond diagnostics.",
       "hotspots": [
         {
-          "id": "rf-source",
-          "label": "RF ion source",
-          "xPct": 20.09,
-          "yPct": 32.06
+          "id": "isolation-transformer",
+          "label": "350 kV Isolation Transformers",
+          "xPct": 84.5,
+          "yPct": 62.0
         },
         {
-          "id": "accelerator",
-          "label": "Acceleration gap",
-          "xPct": 31.77,
-          "yPct": 36.46
+          "id": "hvps",
+          "label": "300 kV Cockcroft-Walton HVPS",
+          "xPct": 78.5,
+          "yPct": 44.0
         },
         {
-          "id": "beam",
-          "label": "Beam path - vacuum space",
-          "xPct": 52.22,
-          "yPct": 40.71
+          "id": "ecris",
+          "label": "2.45 GHz ECRIS & Solenoid",
+          "xPct": 71.5,
+          "yPct": 41.5
         },
         {
-          "id": "target",
-          "label": "LiT target",
-          "xPct": 79.81,
-          "yPct": 59.68
+          "id": "bending-magnet",
+          "label": "90-deg Bending Magnet",
+          "xPct": 67.5,
+          "yPct": 40.5
         },
         {
-          "id": "substrate",
-          "label": "Cooled substrate",
-          "xPct": 87.18,
-          "yPct": 58.12
+          "id": "hv-deck",
+          "label": "300 kV HV Deck & Corona Rings",
+          "xPct": 63.0,
+          "yPct": 26.5
         },
         {
-          "id": "neutrons",
-          "label": "Reaction region",
-          "xPct": 81.95,
-          "yPct": 51.02
+          "id": "accel-column",
+          "label": "4 x 75 kV NEC Acceleration Column",
+          "xPct": 46.5,
+          "yPct": 40.0
+        },
+        {
+          "id": "tritium-target",
+          "label": "Rotating 270 Ci TiT Target",
+          "xPct": 16.5,
+          "yPct": 41.0
+        },
+        {
+          "id": "neutron-diagnostics",
+          "label": "Associated Alpha & Neutron Diagnostics",
+          "xPct": 24.5,
+          "yPct": 42.5
         }
       ],
       "model": "/models/beam-target.glb",
       "modelBounds": {
         "min": [
-          -3.295,
-          -1.1,
-          -0.74
+          -4.263,
+          0.0,
+          -2.104
         ],
         "max": [
-          2.439981,
-          0.739649,
-          0.79
+          7.170001,
+          3.8282,
+          2.3908
         ],
         "center": [
-          -0.4275095,
-          -0.18017550000000004,
-          0.025000000000000022
+          1.4535005,
+          1.9141,
+          0.14339999999999997
         ],
         "size": [
-          5.734980999999999,
-          1.839649,
-          1.53
+          11.433001,
+          3.8282,
+          4.4948
         ]
       },
       "modelCamera": {
         "position": [
-          -5.5,
           4.8,
-          9.0
+          5.2,
+          -9.8
         ],
         "target": [
-          -1.790789,
-          1.437448,
-          2.760209
+          1.0,
+          2.1,
+          0.0
         ],
         "up": [
           0,
@@ -87,31 +99,55 @@
         ]
       },
       "componentIds": [
-        "accelerator",
+        "accel-column",
         "beam",
-        "beamline",
+        "beamline-hardware",
+        "bending-magnet",
+        "bleeder-resistor",
+        "control-system",
+        "ecris",
+        "hv-deck",
+        "hv-support",
+        "hvps",
+        "isolation-transformer",
+        "lebt-bds",
+        "lebt-quads",
+        "mebt-bds",
+        "mebt-quads",
+        "neutron-diagnostics",
         "neutrons",
-        "rf-source",
-        "substrate",
-        "support",
-        "target"
+        "switching-magnet",
+        "tritium-target",
+        "vacuum-system"
       ],
       "modelMeshComponentIds": [
-        "accelerator",
-        "beamline",
-        "rf-source",
-        "substrate",
-        "support",
-        "target"
+        "accel-column",
+        "beamline-hardware",
+        "bending-magnet",
+        "bleeder-resistor",
+        "control-system",
+        "ecris",
+        "hv-deck",
+        "hv-support",
+        "hvps",
+        "isolation-transformer",
+        "lebt-bds",
+        "lebt-quads",
+        "mebt-bds",
+        "mebt-quads",
+        "neutron-diagnostics",
+        "switching-magnet",
+        "tritium-target",
+        "vacuum-system"
       ],
       "modelRegionComponentIds": [
         "beam",
         "neutrons"
       ],
-      "modelSHA256": "a71d8ac317eebfee1d5b07d73757f46736ed37e8c423648a586bb78ad12ffda6",
-      "scaleLabel": "Assumed dimensions \u00b7 not published",
-      "geometryLabel": "Assumed dimensions",
-      "dimensionSource": "https://www.marathonfusion.com/beam-driven-fusion/",
+      "modelSHA256": "3fa60fe728adaeee11e6520204695453870eb84b01087a6a05e8566519cacf47",
+      "scaleLabel": "Published IPR dimensions (Vala et al. 2025)",
+      "geometryLabel": "Published hall & deck dimensions (Vala et al. 2025)",
+      "dimensionSource": "https://doi.org/10.1016/j.fusengdes.2025.115158",
       "modelSource": "cad/beam_target_b123d.py",
       "renderSource": "cad/ + render/hero.py (Cycles, AgX High Contrast) + render/post.py"
     }

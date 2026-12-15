@@ -1,9 +1,9 @@
 import {writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
-import {DEFAULT_FUSION_BEAM,simulateFusionBeam} from '../../src/apps/marathon/beam/fusion-reactor.js';
-import {DEFAULT_COUPLED_TARGET} from '../../src/apps/marathon/beam/coupled-target.js';
-import {E_CHARGE} from '../../src/apps/marathon/reference/physics.js';
+import {DEFAULT_FUSION_BEAM,simulateFusionBeam} from '../../src/studies/marathon/beam/fusion-reactor.js';
+import {DEFAULT_COUPLED_TARGET} from '../../src/studies/marathon/beam/coupled-target.js';
+import {E_CHARGE} from '../../src/studies/marathon/reference/physics.js';
 
 const intervals=Number(process.argv[3]??400);
 const frozen=process.argv[4]?JSON.parse(readFileSync(process.argv[4],'utf8')):null;
@@ -26,11 +26,11 @@ if(Math.abs(neutronPower/result.neutronPowerW-1)>1e-10)throw Error('Source energ
 if(Math.abs(bins.reduce((s,b)=>s+b.chargedHeatW,0)/result.targetLayerHeatW-1)>1e-10)
  throw Error('Charged-particle heat does not close.');
 const sources:Record<string,string>={
- 'fusion-reactor.ts':'../../src/apps/marathon/beam/fusion-reactor.ts',
- 'coupled-target.ts':'../../src/apps/marathon/beam/coupled-target.ts',
- 'deuteron-stopping.ts':'../../src/apps/marathon/beam/deuteron-stopping.ts',
- 'target-material.ts':'../../src/apps/marathon/beam/target-material.ts',
- 'physics.ts':'../../src/apps/marathon/reference/physics.ts',
+ 'fusion-reactor.ts':'../../src/studies/marathon/beam/fusion-reactor.ts',
+ 'coupled-target.ts':'../../src/studies/marathon/beam/coupled-target.ts',
+ 'deuteron-stopping.ts':'../../src/studies/marathon/beam/deuteron-stopping.ts',
+ 'target-material.ts':'../../src/studies/marathon/beam/target-material.ts',
+ 'physics.ts':'../../src/studies/marathon/reference/physics.ts',
 };
 writeFileSync(process.argv[2],JSON.stringify({beam,target,result,bins,sourceEVJ:E_CHARGE,
  radiusM:Math.sqrt(beam.beamAreaM2/Math.PI),

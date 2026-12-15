@@ -2,7 +2,7 @@
 import {
  captureScenario, readScenario, validateScenario,
  type Scenario, type ScenarioDraft, type FuelRunState,
-} from '../../src/apps/marathon/state/scenario-state.js';
+} from '../../src/studies/marathon/state/scenario-state.js';
 
 declare const document: Document;
 declare const externalValue: unknown;

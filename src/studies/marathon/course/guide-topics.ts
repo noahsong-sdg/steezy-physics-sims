@@ -1,0 +1,24 @@
+import {guideTopics} from './lesson-catalog.js';
+// Existing consumers use these names; their definitions live only in the lesson catalog.
+export {guideTopics,numberedTutorials} from './lesson-catalog.js';
+export type {GuideTopic,GuideTopicId} from './lesson-catalog.js';
+/** Additional actions for the numbered tutorials. */
+export const tutorialActions=['spinPlot','compositionPlot','separationPlot','thermalProfile','gasEnergy','gasPressure','gasTemperature','magneticLeverage','cascade','pumping','fuelInventory','lithiumSurfaces','stageControls','pumpControls','inventoryControls','newRun','cutPower','controls','inspect','view','modelInfo','beamLedger','beamDynamics'] as const;
+/** Open the existing inputs and results. Do not change physical inputs. */
+export type GuideExperiment={title:string;control:string;result:string;label:string;hint:string;apparatus?:'source';panel?:'target'};
+export const guideExperiments={
+ heatExperiment:{title:'Heat storage',control:'#fuel-thermal-enabled',result:'thermalPlot',label:'Show temperature',hint:'Use an atomic feed. With thermal evolution off, select a time and pin A. Enable Evolve gas & liner temperature. Compare temperature, speed and composition at the same physical time. The default liner starts hotter than the gas.'},
+ spatialHeatExperiment:{title:'Radial heat flow',control:'#fuel-thermal-enabled',result:'thermalProfile',label:'Show temperature profile',hint:'Use an atomic feed. Select thermal evolution. Select Radial tungsten liner. Select Spatial mixture · experimental. Wait for the run before you read the profile.'},
+ collectionExperiment:{title:'Purity and recovery',control:'#fuel-cutFraction',result:'collection',label:'Show end-of-run cuts',hint:'Use Isotope separation with a mixed feed. Probe two radii on the plot. Read the plot readout for each radius. Summary values describe the configured cut. The model does not extract gas.'},
+ stageExperiment:{title:'Countercurrent stages',control:'#fuel-stages',result:'cascade',label:'Show stages',hint:'Use Isotope separation. Change Stages or Feed stage, one at a time. Compare purity, recovery and circulation. This is an ideal routing reference.'},
+ pumpingExperiment:{title:'Pump and inlet limits',control:'#fuel-application',result:'pumping',label:'Show pumping reference',hint:'Select Differential pumping. Change Outer pump speed. Compare the result. Then change Inlet conductance. This reference does not drive rotor flow.'},
+ inventoryExperiment:{title:'Fuel held in processing',control:'#fuel-burnFraction',result:'fuelInventory',label:'Show fuel inventory',hint:'Keep fusion power constant. Decrease the burn fraction by half. Compare the result. Restore the burn fraction. Increase the processing time by a factor of two. These fuel-loop inputs do not describe lithium transport.'},
+ diffusionExperiment:{title:'Time to separate',control:'#fuel-radialDiffusivityM2S',result:'separationPlot',label:'Show separation over time',hint:'Use a mixed feed with power in Coupled separation. Select Pin A. Change only diffusivity. Select New run. Compare at the same physical time.'},
+ dragExperiment:{title:'Rotation losses',control:'#fuel-dragHz',result:'spinPlot',label:'Show speed history',hint:'Select Pin A. Change only wall drag. Select New run. Compare speeds at the same physical time before you compare composition.'},
+ fieldExperiment:{title:'Magnetic leverage',control:'#fuel-magneticT',result:'magneticLeverage',label:'Show magnetic leverage',hint:'This reference curve changes current to hold torque constant. A change to B alone in Controls is a different experiment. Compare the selected marker with the reference curve.'},
+ surfaceExperiment:{title:'Lithium surfaces',control:'#fuel-linerK',result:'lithiumSurfaces',label:'Show surface reference',hint:'Select an atomic lithium feed. Compare saturation at two liner temperatures. This reference does not calculate evaporation or condensation over time.'},
+ beamSource:{title:'Beam energy and current',apparatus:'source',control:'#fusion-beamCurrentA',result:'beamLedger',label:'Show source energy ledger',hint:'Keep the beam energy and target state constant. Change beam current. Compare incident power, reaction probability per ion and neutron output in Initial source.'},
+ beamTarget:{title:'The evolving target',apparatus:'source',panel:'target',control:'#coupled-pulseDuty',result:'beamDynamics',label:'Show target dynamics',hint:'If the option appears, select Use material model. Change duty or cooldown, one at a time. Compare Dynamics at the same physical time.'},
+} as const satisfies Readonly<Record<string,GuideExperiment>>;
+export type GuideAction = typeof guideTopics[number]['actions'][number][0]|typeof tutorialActions[number]|keyof typeof guideExperiments;
+export const guideActions:ReadonlySet<string>=new Set<string>([...guideTopics.flatMap(topic=>topic.actions.map(([key])=>key)),...tutorialActions,...Object.keys(guideExperiments)]);

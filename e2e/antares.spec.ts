@@ -42,6 +42,7 @@ test('static vacancy lesson shows actual configurations and keeps transport clai
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto('/antares-materials.html#material-heat-flow');
  await page.locator('#material-vacancy-appendix>summary').click();
+ await page.locator('#vacancy-state:enabled').waitFor();
  await expect(page.locator('#vacancy-status')).toContainText('1000 atoms');
  const structure=(await page.getByLabel('Static SiC structure. Drag to orbit. Use arrow keys to turn and plus or minus to zoom.',{exact:true}).boundingBox())!,inspector=(await page.getByRole('complementary',{name:'Machine inspector'}).boundingBox())!;
  expect(structure.x).toBeGreaterThanOrEqual(inspector.x);expect(structure.x+structure.width).toBeLessThanOrEqual(inspector.x+inspector.width);

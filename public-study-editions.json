@@ -1,0 +1,10 @@
+{
+  "xlight": {
+    "edition": "xlight-2026-12-10",
+    "manifestSha256": "4e93987153eb4ecef72be1195a7f4db66582d1edb8f8beae6afcbd6a60ef916a"
+  },
+  "smes": {
+    "edition": "legacy-atom-v1",
+    "manifestSha256": "3ade61150811c43ae27091dca73c6a3bdd4dd6f01a55f59e9abb92fc72793b43"
+  }
+}

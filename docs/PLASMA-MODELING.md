@@ -199,16 +199,16 @@ Keep an interactive reduced model in the browser. Run expensive reference cases 
 
 ### Run kinetic investigations in Rust
 
-The native `scientific/rust-kinetic` suite now has two complementary study paths. The periodic PIC–DSMC cases include prescribed uniform electric and magnetic fields, a Boris velocity update, self-consistent electrostatic fields, and separate external work and impulse ledgers. The finite neutral-gas cases follow three-dimensional trajectories through an open cylinder, with local collision cells, rotating diffuse walls, feed, backflow, and product/waste apertures.
+The native `plasma-kinetic` suite belongs to the separate Omega Research checkout (`research/plasma-kinetic/`), rather than this browser application. It has two complementary study paths. The periodic PIC–DSMC cases include prescribed uniform electric and magnetic fields, a Boris velocity update, self-consistent electrostatic fields, and separate external work and impulse ledgers. The finite neutral-gas cases follow three-dimensional trajectories through an open cylinder, with local collision cells, rotating diffuse walls, feed, backflow, and product/waste apertures.
 
 These answer different questions. The cylinder's mechanical wall supplies rotation; it is a rarefied transport experiment. The magnetized slab tests charged-particle dynamics and neutral momentum transfer. They are not yet a single electrode-driven, finite-geometry plasma separator.
 
-From the repository root, run:
+From the `plasma-kinetic/` directory in Omega Research, run:
 
 ```sh
-cargo run --release --locked --manifest-path scientific/rust-kinetic/Cargo.toml -- study runs/kinetic-study
-cargo run --release --locked --manifest-path scientific/rust-kinetic/Cargo.toml -- summarize runs/kinetic-study
-cargo run --release --locked --manifest-path scientific/rust-kinetic/Cargo.toml -- vessel-study runs/vessel-study
+cargo run --release --locked -- study runs/kinetic-study
+cargo run --release --locked -- summarize runs/kinetic-study
+cargo run --release --locked -- vessel-study runs/vessel-study
 ```
 
 Use a new output directory for each campaign. The periodic campaign varies timestep, grid and particle count at fixed duration across five cases and three seeds. The cylinder campaign varies rotation and the same three numerical directions. Particle refinement changes arrival count and particle weight together to preserve physical incoming number flux.

@@ -23,7 +23,7 @@ cad/params/<model>.json  ->  cad/<model>_b123d.py  ->  cad/out/<model>/
 ## Rebuild
 
 ```sh
-uv venv --python 3.11 cad/.venv && uv pip install -p cad/.venv -r cad/requirements.txt   # once
+uv venv --python 3.11 cad/.venv && uv pip sync -p cad/.venv --require-hashes cad/requirements.lock   # once
 cad/.venv/bin/python cad/centrifuge_b123d.py
 cad/.venv/bin/python cad/beam_target_b123d.py
 cad/.venv/bin/python cad/drawings.py                     # slow: hidden-line removal over every solid
@@ -54,3 +54,5 @@ The engineering view and the beauty view come from the same solids and differ on
   light on a black void, micro-varied roughness and bump, emissive physics overlays (plasma, ion orbits,
   field lines, beam, neutrons), AgX High Contrast, then bloom, vignette and grain in `render/post.py`.
   The overlays show where things are, not computed values.
+
+The artifact lock targets Python 3.11 and retains build123d 0.13.0. Update explicitly with `uv pip compile cad/requirements.txt --python-version 3.11 --generate-hashes -o cad/requirements.lock`. This is the CAD environment, separate from the browser release.

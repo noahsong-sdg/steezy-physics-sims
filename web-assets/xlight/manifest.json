@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "study": "xlight",
+  "edition": "xlight-2026-12-10",
+  "kind": "model-export",
+  "qualification": "software-consistency-only",
+  "producer": {
+    "revision": "94d07ba1941f086e9bed4265f8a01f7aaaa312b1",
+    "revisionBasis": "base-commit-with-content-hashed-inputs",
+    "sources": {
+      "fab_economics.py": "f490aea027eef468d82b9267d791a0c85b4e8a4bdc059813af38b361168d2531",
+      "fel_physics.py": "75109ad939853ce363094b5a05bb581c9a05962dd0849234c98a85d731aef716",
+      "optics_fe.py": "cf14361721053416d58b157db19bb265c28e72614a0379220217fb74ba04c1e4",
+      "export_explorer.py": "7efc613fc54f165a49e3d908c01da9ebf1c73b4770a00eccfb3a08250b4d6429",
+      "export_public_study.py": "c62ca80e97208fe77f5e1ce50c8edb9ee9cbd9f1ce9d961799dabcbab8bfe4e6"
+    }
+  },
+  "files": {
+    "explorer_results.json": {
+      "sha256": "8212b6ce3eeb1ad557663b41c9425d619492a03b84379a2886d774a708031ed5",
+      "bytes": 376894
+    },
+    "optics_results.json": {
+      "sha256": "afbdaf5b2d32c650ff3a4e84e8469cbd11473e982b5ed345ca324704dbee53da",
+      "bytes": 10395
+    },
+    "xlight_results.json": {
+      "sha256": "425ae7e377284c04b3d7d7278eb63174c6744342c7b23f9ac97733d4440399fb",
+      "bytes": 80077
+    },
+    "presentation_results.json": {
+      "sha256": "9eeb1a2c38af4052901080c45fbd0491479bb8b3e3ee33aad50036e4cc098095",
+      "bytes": 7060
+    }
+  },
+  "units": {
+    "erl_MW": "MW",
+    "lpp_MW": "MW",
+    "source_kW": "kW",
+    "cryo_MW": "MW",
+    "absorbed_W": "W",
+    "erl_hw": "million USD",
+    "lpp_hw": "million USD",
+    "scanner_year_hours": "scanner-hours/year",
+    "wavelength": "nm",
+    "availability": "fraction",
+    "duration": "years",
+    "geometry": "dimensionless reflectivity and transmission"
+  },
+  "provenance": {
+    "savedResults": [
+      "explorer_results.json",
+      "optics_results.json",
+      "xlight_results.json"
+    ],
+    "derivedPresentation": "presentation_results.json",
+    "checks": "Recorded saved-result metrics, not hardware validation"
+  }
+}

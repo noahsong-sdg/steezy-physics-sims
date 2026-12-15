@@ -1,58 +1,116 @@
-"""Beam-target hero scene for render/hero.py. Overlays are illustrative: they mark where the deuterium plasma,
-the beam, the reaction region and the outgoing neutrons are, not computed intensities."""
+"""IPR 14-MeV D-T Accelerator hero scene for render/hero.py (Blender Cycles, AgX).
+High-contrast industrial lighting with subtle dark reflective lab floor, dual-tone rim light,
+glowing Balmer-alpha ECRIS plasma, D+/D2+/D3+ 90-degree beam separation, optical-fiber glow,
+and rotating TiT 14.1-MeV neutron burst."""
 import math
 import random
 
-import bmesh
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 import look
 
+IPR_FRAME = Matrix((
+    (0, 0, 1, 0),
+    (-1, 0, 0, 0),
+    (0, 1, 0, 0),
+    (0, 0, 0, 1),
+))
 
-def build(shot, frame):
-    look.load_cad('beam-target', frame=frame)
+
+def add_reflective_floor():
+    """Subtle dark satin epoxy accelerator-hall floor catching soft hardware & beam reflections."""
+    bpy.ops.mesh.primitive_plane_add(size=42.0, location=(1.4, 0.0, -0.002))
+    floor = bpy.context.object
+    floor.name = 'Hall floor'
+    mat = bpy.data.materials.new('Hall epoxy floor')
+    mat.use_nodes = True
+    N, Lk = mat.node_tree.nodes, mat.node_tree.links
+    bsdf = N['Principled BSDF']
+    bsdf.inputs['Base Color'].default_value = (0.012, 0.016, 0.024, 1.0)
+    bsdf.inputs['Metallic'].default_value = 0.25
+    bsdf.inputs['Roughness'].default_value = 0.24
+    if 'Coat Weight' in bsdf.inputs:
+        bsdf.inputs['Coat Weight'].default_value = 0.35
+        bsdf.inputs['Coat Roughness'].default_value = 0.14
+    tc = N.new('ShaderNodeTexCoord')
+    nz = N.new('ShaderNodeTexNoise')
+    nz.inputs['Scale'].default_value = 18.0
+    nz.inputs['Detail'].default_value = 6.0
+    Lk.new(tc.outputs['Object'], nz.inputs['Vector'])
+    mr = N.new('ShaderNodeMapRange')
+    mr.inputs[3].default_value, mr.inputs[4].default_value = 0.18, 0.34
+    Lk.new(nz.outputs['Fac'], mr.inputs[0])
+    Lk.new(mr.outputs[0], bsdf.inputs['Roughness'])
+    floor.data.materials.append(mat)
+
+
+def add_area_light(name, loc, target, energy, color, size_x, size_y):
+    data = bpy.data.lights.new(name, type='AREA')
+    data.energy = energy
+    data.color = color
+    data.shape = 'RECTANGLE'
+    data.size = size_x
+    data.size_y = size_y
+    obj = bpy.data.objects.new(name, data)
+    bpy.context.collection.objects.link(obj)
+    obj.location = Vector(loc)
+    direction = Vector(target) - obj.location
+    obj.rotation_euler = direction.to_track_quat('-Z', 'Y').to_euler()
+    return obj
+
+
+def build(shot, _frame):
+    look.load_cad('beam-target', frame=IPR_FRAME)
+    add_reflective_floor()
     random.seed(11)
-    sz, face = -2.75, 1.80  # source centre and LiT face along Blender X (m)
-    # Deuterium RF plasma: magenta-pink Balmer glow inside the discharge tube.
-    # Lower half only: the upper half of the vessel is cut away, so the glow stops at the cut plane.
-    plasma = look.plasma_column('D plasma', sz, .82, .26, (1.0, .10, .45), (1.0, .50, .80), 6, lights=3, light_w=6)
-    bm = bmesh.new()
-    bm.from_mesh(plasma.data)
-    bmesh.ops.transform(bm, matrix=plasma.matrix_world, verts=bm.verts)
-    cut = bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, 0), plane_no=(0, 0, 1), clear_outer=True)
-    bmesh.ops.edgeloop_fill(bm, edges=[e for e in cut['geom_cut'] if isinstance(e, bmesh.types.BMEdge)])
-    bmesh.ops.transform(bm, matrix=plasma.matrix_world.inverted(), verts=bm.verts)
-    bm.to_mesh(plasma.data)
-    bm.free()
-    # Beam: thin bright core and a soft halo from the extraction electrode to the target face.
-    x0, x1 = sz + .35, face - .02
-    for r, colour, strength, name in [(.007, (.30, .75, 1.0), 10, 'Beam core'), (.04, (.10, .55, .95), 1.6, 'Beam halo')]:
-        bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=r, depth=x1 - x0, location=((x0 + x1) / 2, 0, 0), rotation=(0, math.pi / 2, 0))
-        bpy.context.object.data.materials.append(look.emissive(name, colour, strength, volume=r > .02)[0])
-    # Reaction region: a soft blue-white glow on the LiT face, with a few fine neutron tracks leaving it.
-    # Reaction region: a wide soft halo and a small core; a few short neutron tracks that fade as they leave.
-    look.glow_ball('Reaction glow', (face - .02, 0, 0), .28, (.55, .80, 1.0), 14)
-    look.glow_ball('Reaction core', (face - .02, 0, 0), .045, (.85, .95, 1.0), 45)
-    fades = [look.emissive(f'Neutron {i}', (.80, .92, 1.0), 8 * (1 - i / 5))[0] for i in range(5)]
-    for k in range(7):
+
+    axis_z = 2.818
+    # 1. ECRIS Balmer-alpha plasma glow
+    look.glow_ball('ECRIS plasma core', (-1.40, 1.32, axis_z), 0.095, (1.0, 0.18, 0.56), 28)
+
+    # 2. Pure D+ beam core + volumetric-like soft halo along L-shaped path
+    beam_core, _ = look.emissive('Beam core', (0.32, 0.86, 1.0), 18)
+    beam_halo, _ = look.emissive('Beam halo', (0.08, 0.54, 1.0), 3.6)
+    pts_in = [(-1.40, 1.32 - 0.87 * i / 10, axis_z) for i in range(11)]
+    pts_arc = [
+        (-0.95 + 0.45 * math.sin(th), 0.45 - 0.45 * math.cos(th), axis_z)
+        for th in [-math.pi / 2 + (math.pi / 2) * i / 16 for i in range(17)]
+    ]
+    pts_main = [(-0.95 + (6.21 + 0.95) * i / 20, 0.0, axis_z) for i in range(21)]
+    all_pts = pts_in + pts_arc[1:] + pts_main[1:]
+    look.tube_curve('D+ beam core', all_pts, 0.012, beam_core)
+    look.tube_curve('D+ beam halo', all_pts, 0.030, beam_halo)
+
+    # 3. Molecular D2+/D3+ ions peeling off inside 90 deg dipole
+    mol_mat, _ = look.emissive('Molecular beam', (1.0, 0.48, 0.12), 11)
+    mol_pts = [
+        (-1.40 + 0.35 * (i / 10) ** 1.3, 0.45 - 0.38 * (i / 10), axis_z)
+        for i in range(11)
+    ]
+    look.tube_curve('D2+ dump ray', mol_pts, 0.009, mol_mat)
+
+    # 4. Rotating TiT 14.1 MeV neutron burst + 150 deg backward associated alpha ray
+    look.glow_ball('TiT reaction core', (6.21, 0.0, axis_z), 0.085, (0.78, 0.96, 1.0), 55)
+    look.glow_ball('TiT reaction halo', (6.21, 0.0, axis_z), 0.28, (0.28, 0.72, 1.0), 11)
+    n_mat, _ = look.emissive('Neutron ray', (0.75, 0.93, 1.0), 9.0)
+    for k in range(14):
         d = Vector((random.gauss(0, 1), random.gauss(0, 1), random.gauss(0, 1))).normalized()
-        d.x = -abs(d.x)
-        start = Vector((face - .02, 0, 0)) + d * .12
-        seg = random.uniform(.03, .05)
-        for i, mat in enumerate(fades):
-            a, b = start + d * seg * i, start + d * seg * (i + 1)
-            look.tube_curve(f'Neutron {k}.{i}', [tuple(a), tuple(b)], .0006, mat)
-    centre = Vector((-.4, 0, -.1))
+        a = Vector((6.21, 0.0, axis_z)) + d * 0.11
+        b = a + d * random.uniform(0.35, 0.72)
+        look.tube_curve(f'Neutron {k}', [tuple(a), tuple(b)], 0.0035, n_mat)
+    a_mat, _ = look.emissive('Alpha ray', (1.0, 0.80, 0.22), 13.0)
+    look.tube_curve('AAD alpha ray', [(6.21, 0.0, axis_z), (6.21 - 1.732, 1.0, axis_z)], 0.007, a_mat)
+
+    # 5. Cinematic 3-point industrial studio lighting (warm key + cool cyan rim + low deck kicker)
+    target = (1.35, 0.0, 1.85)
+    add_area_light('Overhead Key', (4.5, 7.5, 9.2), target, 6200, (1.0, 0.94, 0.86), 11.0, 4.5)
+    add_area_light('Cool Cyan Rim', (-3.5, -8.5, 6.2), target, 4600, (0.58, 0.84, 1.0), 12.0, 3.8)
+    add_area_light('Warm Transformer Kicker', (-6.8, 5.0, 2.2), (-2.2, 0.0, 1.6), 1400, (1.0, 0.72, 0.45), 4.5, 3.2)
+    add_area_light('Target Rim Accent', (8.8, -3.5, 4.2), (6.2, 0.0, 2.6), 1600, (0.62, 0.88, 1.0), 3.2, 2.8)
+
+    bpy.context.scene.view_settings.exposure = -0.15
     if shot == 'detail':
-        look.rig(centre, 3.4, rim=(-.3, .85, .75), rim_energy=1100, side=-1, length=5.2)
+        look.camera((3.9, 2.8, 3.6), (6.1, 0.0, 2.6), 45, 3.2, focus=(6.1, 0.0, 2.8))
     else:
-        # Overview: the beamline is long and mostly bright steel, so even fill flattens it. Keep one strong rim
-        # and a trace of fill; the glowing source, beam and target carry the picture.
-        look.rig(centre, 3.4, rim=(-.2, .8, .9), rim_energy=1100, side=-1, length=5.2, fill=.45)
-        bpy.context.scene.view_settings.exposure = -.3
-    if shot == 'detail':
-        look.camera((1.3, -1.9, 1.25), (1.8, 0, -.08), 50, 2.8, focus=(1.8, 0, 0))
-        bpy.context.scene.view_settings.exposure = -1.6
-    else:
-        look.camera((3.4, -3.7, 1.1), (.05, 0, -.3), 36, 3.2, focus=(.9, 0, 0))
+        look.camera((2.6, 12.2, 4.85), (1.42, 0.0, 1.88), 33, 4.5, focus=(1.0, 0.0, 2.2))
