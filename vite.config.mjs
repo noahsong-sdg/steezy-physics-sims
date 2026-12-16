@@ -6,12 +6,13 @@ import {createRequire} from 'node:module';
 import {dirname,resolve} from 'node:path';
 import {workerIdentityPlugin,beamIdentity,beamIdentityRefresh} from './scripts/worker-identity-plugin.mjs';
 import {rustParticlePlugin,particleSourceFiles,particleBinaryFile} from './scripts/rust-particle-plugin.mjs';
+import {assetTrimPlugin} from './scripts/vite-asset-trim-plugin.mjs';
 const siteRoot=process.env.ATOM_SITE_ROOT??resolve('.site');
 const require=createRequire(import.meta.url);
 const three=resolve(dirname(require.resolve('three')),'..');
 export default defineConfig(({command,isPreview})=>({
   define:isPreview?{}:{__BEAM_PRODUCING_CODE__:JSON.stringify(beamIdentity(process.cwd())),__BEAM_SOURCE_REVISION__:JSON.stringify(execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim())},
-  plugins:[beamIdentityRefresh(process.cwd()),{...rustParticlePlugin(process.cwd()),apply:'serve'},{
+  plugins:[...assetTrimPlugin(process.cwd()),beamIdentityRefresh(process.cwd()),{...rustParticlePlugin(process.cwd()),apply:'serve'},{
     name:'qualified-assembly',
     async generateBundle(){
       this.emitFile({type:'asset',fileName:'asset-qualification.json',source:JSON.stringify(await checkAssembly(process.cwd()))});

@@ -3,10 +3,13 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 
 async function apparatus(mode:string){
  const bytes=readFileSync(new URL(`../../web-assets/models/${mode}.glb`,import.meta.url));
- const {scene}=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
+ await MeshoptDecoder.ready;
+ const loader=new GLTFLoader();loader.setMeshoptDecoder(MeshoptDecoder);
+ const {scene}=await loader.parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
  scene.updateWorldMatrix(true,true);
  return scene;
 }

@@ -72,12 +72,12 @@ function mountMachine(){
  document.title=`Atom Planetarium — Marathon ${machine==='source'?'beam target':'plasma centrifuge'}`;
 }
 const shell=mountAtomShell(shellHost,{active:machine,siblings:['centrifuge','source'],onSelectStudy(id){
- if(id!=='source'&&id!=='centrifuge')return false;
+ if(id!=='centrifuge')return false;
  if(id!==machine){learning.cancel();machine=id;history.pushState(null,'',STUDIES[id].href);mountMachine();shell.setActive(id);}
  return true;
 }});
 window.addEventListener('popstate',()=>{learning.cancel();machine=new URL(location.href).searchParams.get('machine')==='source'?'source':'centrifuge';mountMachine();shell.setActive(machine);});
-learning=setupInspectorLearning(hosts.get('learn')!,{showTab:selectTab,showMachine(value){if(machine===value)return;machine=value;history.pushState(null,'',STUDIES[value].href);mountMachine();shell.setActive(value);}});
+learning=setupInspectorLearning(hosts.get('learn')!,{showTab:selectTab,showMachine(value){if(machine===value)return;machine=value;history.pushState(null,'',value==='source'?'/marathon.html?machine=source':STUDIES[value].href);mountMachine();shell.setActive(value);}});
 mountMachine();learning.restoreLink();
 
 mountInspectorResizer(document.querySelector<HTMLElement>('.marathon-workbench')!,rail);

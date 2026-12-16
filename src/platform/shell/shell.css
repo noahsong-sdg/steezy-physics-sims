@@ -14,8 +14,7 @@
   column-gap: clamp(18px, 2.4vw, 32px);
   margin: 0;
   padding: 0 clamp(16px, 3vw, 40px);
-  background: rgba(10, 11, 13, 0.94);
-  backdrop-filter: blur(10px);
+  background: rgba(10, 11, 13, 0.97);
   border-bottom: 1px solid var(--ap-line, #23262c);
   box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--ap-accent, #d99352) 22%, transparent);
   font-family: var(--ap-sans, 'Space Grotesk', sans-serif);

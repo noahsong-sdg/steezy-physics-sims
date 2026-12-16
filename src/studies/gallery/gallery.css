@@ -1,17 +1,34 @@
-/* Collection: every study visible at once, a balanced 2+3 field that fills the window under the header.
- * Each panel keeps its study colour on the border and top bar only; the renders sit on plain black. */
+/* Collection: every study visible at once, a balanced 2+3 Planetarium Atlas under a calm header.
+ * Each panel keeps its study colour on the border, top bar, and modality tag; the renders sit on plain black. */
 .gallery-page { margin: 0; background: var(--ap-bg); color: var(--ap-ink); font-family: var(--ap-sans); -webkit-font-smoothing: antialiased; }
 .gallery-page *, .gallery-page *::before, .gallery-page *::after { box-sizing: border-box; }
 .gallery-skip { position: fixed; top: -100px; left: 20px; z-index: 300; padding: 12px; background: var(--ap-surface); color: var(--ap-ink); }
 .gallery-skip:focus { top: 12px; }
 .gallery-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-.gallery-page main { padding: clamp(10px, 1.2vw, 16px); }
+.gallery-page main { padding: clamp(12px, 1.4vw, 20px) clamp(10px, 1.2vw, 16px) clamp(10px, 1.2vw, 16px); }
+.gallery-header {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: 6px 24px;
+  padding: 2px 4px clamp(12px, 1.4vw, 18px);
+}
+.gallery-heading {
+  margin: 0;
+  font: 400 clamp(16px, 1.4vw, 20px)/1.2 var(--ap-display);
+  letter-spacing: .04em;
+  color: var(--ap-ink);
+}
+.gallery-subtitle {
+  margin: 0;
+  font: 400 clamp(13px, 1.05vw, 15px)/1.45 var(--ap-sans);
+  color: var(--ap-muted);
+  max-width: 68ch;
+}
 .gallery-grid {
   list-style: none; margin: 0; padding: 0;
-  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: minmax(300px, 1fr);
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: minmax(310px, 1fr);
   gap: clamp(10px, 1.2vw, 16px);
-  min-height: calc(100dvh - var(--ap-shell-height) - 2 * clamp(10px, 1.2vw, 16px));
+  min-height: calc(100dvh - var(--ap-shell-height) - 72px);
 }
 .gallery-panel:nth-child(-n+2) { grid-column: span 3; }
 .gallery-panel:nth-child(n+3) { grid-column: span 2; }
@@ -35,18 +52,34 @@
   background: var(--c); transform: scaleX(.18); transform-origin: left; transition: transform .35s ease;
 }
 .gallery-panel img {
-  position: absolute; inset: 6% 8% 26%; width: 84%; height: 68%; object-fit: contain;
+  position: absolute; inset: 4% 8% 30%; width: 84%; height: 64%; object-fit: contain;
   mix-blend-mode: screen;
   -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent); mask-image: radial-gradient(closest-side, #000 72%, transparent);
   transition: transform .5s cubic-bezier(.2,.7,.2,1); z-index: 0;
 }
 .gallery-copy {
-  position: absolute; inset: auto 0 0; z-index: 1; display: grid; gap: 6px;
-  padding: clamp(16px, 2vw, 28px);
-  background: linear-gradient(0deg, rgba(5, 6, 7, .92) 30%, transparent);
+  position: absolute; inset: auto 0 0; z-index: 1; display: grid; gap: 7px;
+  padding: clamp(22px, 2.4vw, 34px) clamp(16px, 2vw, 26px) clamp(16px, 1.8vw, 24px);
+  background: linear-gradient(0deg, rgba(5, 6, 7, .96) 52%, rgba(5, 6, 7, .74) 80%, transparent);
 }
-.gallery-name { font: 400 clamp(22px, 2.3vw, 34px)/1.15 var(--ap-display); letter-spacing: -.015em; text-wrap: balance; }
-.gallery-wip { color: var(--ap-muted); font-size: 14px; letter-spacing: .02em; }
+.gallery-modality {
+  justify-self: start;
+  font: 500 11px/1.2 var(--ap-sans);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--c);
+  padding: 3px 8px;
+  background: color-mix(in srgb, var(--c) 12%, var(--ap-surface));
+  border: 1px solid color-mix(in srgb, var(--c) 30%, transparent);
+  border-radius: var(--ap-radius);
+}
+.gallery-name { font: 400 clamp(20px, 2.1vw, 30px)/1.18 var(--ap-display); letter-spacing: -.015em; text-wrap: balance; }
+.gallery-question {
+  font: 400 clamp(13px, 1.05vw, 15px)/1.45 var(--ap-sans);
+  color: var(--ap-muted);
+  max-width: 54ch;
+  text-wrap: pretty;
+}
 
 .gallery-panel a:hover, .gallery-panel a:focus-visible { border-color: color-mix(in srgb, var(--c) 60%, transparent); }
 .gallery-panel a:hover::before, .gallery-panel a:focus-visible::before { transform: scaleX(1); }

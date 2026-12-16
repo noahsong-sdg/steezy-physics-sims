@@ -21,7 +21,7 @@ export function transportComparisonScale(records:readonly TransportComparisonRec
 }
 export function mountTransportComparison(host:HTMLElement){
  const doc=host.ownerDocument,root=doc.createElement('details');root.id='transport-comparison';
- root.innerHTML='<summary>Compare full profiles on common axes</summary><p>Keep one record. Select another record above. Compare their full averages on the same physical axes.</p><p><button id="transport-keep-profile" disabled>Keep the current full profile</button> <button id="transport-clear-profile" disabled>Clear the kept profile</button></p><p id="transport-comparison-status" role="status">Loading the current record. No comparison is shown.</p><div id="transport-comparison-result" hidden><p>Gold solid: kept record. Blue dashed: current record. Thin lines show the declared interior fits.</p><svg id="transport-comparison-profile" viewBox="0 0 520 250" role="img" aria-label="Full mean temperature profiles on common angstrom and kelvin axes"></svg><div id="transport-comparison-parameters" role="region" aria-label="Record conditions and source hashes. Scroll horizontally on narrow screens" tabindex="0"></div><p class="note">Positions use angstrom, not a fraction of each box. Different cell lengths remain different on screen.</p><p class="note">Similar curves do not establish independent samples, bulk conductivity, or a defect effect. Examine the declared checks for both records.</p></div>';
+ root.innerHTML='<summary>Compare full profiles on common axes</summary><p>Keep one record, then select another record above to compare their full averages on shared physical axes.</p><p><button id="transport-keep-profile" disabled>Keep the current full profile</button> <button id="transport-clear-profile" disabled>Clear the kept profile</button></p><p id="transport-comparison-status" role="status">Loading the current record. No comparison is shown.</p><div id="transport-comparison-result" hidden><p>Gold solid: kept record. Blue dashed: current record. Thin lines show the interior fits.</p><svg id="transport-comparison-profile" viewBox="0 0 520 250" role="img" aria-label="Full mean temperature profiles on common angstrom and kelvin axes"></svg><div id="transport-comparison-parameters" role="region" aria-label="Record conditions. Scroll horizontally on narrow screens" tabindex="0"></div><p class="note">Positions use angstrom rather than normalized box fraction, so different cell lengths remain directly comparable.</p></div>';
  host.append(root);
  const get=<T extends HTMLElement>(id:string)=>root.querySelector<T>(`#${id}`)!;
  let current:TransportComparisonRecord|null=null,kept:TransportComparisonRecord|null=null;
@@ -57,12 +57,14 @@ export function mountTransportComparison(host:HTMLElement){
   ];
   for(const [label,value] of rows)addRow(label,records.map(value));
   const parameters=get('transport-comparison-parameters');parameters.replaceChildren(table);
-  for(const [i,record] of records.entries()){
-   const details=doc.createElement('details'),summary=doc.createElement('summary');summary.textContent=`${i?'Current':'Kept'} source record and hashes`;details.append(summary);
-   const link=doc.createElement('a');link.href=record.url;link.download='';link.textContent=`Download ${record.label}`;details.append(link);
-   const list=doc.createElement('dl');
-   for(const [name,hash] of Object.entries(record.sourceSha256)){const key=doc.createElement('dt'),value=doc.createElement('dd'),code=doc.createElement('code');key.textContent=name;code.textContent=hash;value.append(code);list.append(key,value);}details.append(list);parameters.append(details);
-  }
+  const downloads=doc.createElement('p');downloads.className='note';
+  records.forEach((record,i)=>{
+   if(i)downloads.append(' · ');
+   const link=doc.createElement('a');link.href=record.url;link.download='';
+   link.textContent=`Download ${i?'current':'kept'} JSON (${record.label})`;
+   downloads.append(link);
+  });
+  parameters.append(downloads);
  }
  keep.addEventListener('click',()=>{if(current){kept=current;draw();}});
  clear.addEventListener('click',()=>{kept=null;draw();});

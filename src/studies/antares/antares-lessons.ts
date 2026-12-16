@@ -1,3 +1,6 @@
+import {DEFAULT_TRISO,trisoTemperatures} from './triso-thermal.js';
+import {DEFAULT_CYCLE,recuperatedCycle} from './reactor-cycle.js';
+
 /** Company architecture and generic teaching models have separate provenance. */
 export const ANTARES_SOURCES={
  reactor:'https://antaresindustries.com/',
@@ -80,3 +83,217 @@ export const REACTOR_HEAT_PATH:Record<AntaresComponentId,string>={
  drums:'Absorber orientation changes neutron losses and controls the fission heat source. The drums regulate heat generation rather than carrying it downstream.',
  shield:'Shielding absorbs escaping radiation, while the cradle supports the assembly. Heat deposited in surrounding structures also needs a path to cooling.',
 };
+
+export interface AntaresThermalChainInput {
+  /** Total reactor thermal power (W). */
+  thermalPowerW: number;
+  /** Number of parallel sodium heat pipes cooling the core. */
+  nHeatPipes: number;
+  /** TRISO fuel particles served per sodium heat pipe. */
+  particlesPerPipe: number;
+  /** Nitrogen Brayton turbine inlet temperature (K). */
+  turbineInletK: number;
+  /** Brayton cold sink / compressor inlet temperature (K). */
+  sinkTempK: number;
+  /** Brayton compressor pressure ratio (> 1). */
+  pressureRatio: number;
+  /** Recuperator thermal effectiveness in [0, 1]. */
+  recuperatorEffectiveness: number;
+  /** Plant-level primary heat exchanger thermal resistance (K/W). */
+  exchangerResistanceKW: number;
+  /** Prismatic graphite web conductivity (W/(m·K)). */
+  graphiteConductivityWmK: number;
+  /** Effective graphite conduction path from compact to pipe wall (m). */
+  graphiteWebM: number;
+  /** Sodium heat-pipe outer diameter (m). */
+  heatPipeOuterDiameterM: number;
+  /** Sodium heat-pipe active evaporator length (m). */
+  heatPipeActiveLengthM: number;
+  /** Generator & power-electronics efficiency in (0, 1]. */
+  generatorEfficiency: number;
+}
+
+export const DEFAULT_ANTARES_CHAIN: AntaresThermalChainInput = {
+  thermalPowerW: 500_000,
+  nHeatPipes: 100,
+  particlesPerPipe: 100_000,
+  turbineInletK: 1000,
+  sinkTempK: 300,
+  pressureRatio: 3,
+  recuperatorEffectiveness: 0.75,
+  exchangerResistanceKW: 0.0001,
+  graphiteConductivityWmK: 50,
+  graphiteWebM: 0.015,
+  heatPipeOuterDiameterM: 0.025,
+  heatPipeActiveLengthM: 1.0,
+  generatorEfficiency: 0.92,
+};
+
+function positiveChainValue(value: number, name: string): void {
+  if (!Number.isFinite(value) || value <= 0) {
+    throw new RangeError(`${name} must be positive and finite.`);
+  }
+}
+
+/**
+ * Coupled steady-state Core -> Sodium Heat-Pipe -> Recuperated N2 Brayton chain solver.
+ * Couples trisoTemperatures() (TRISO radial conduction), sodium heat-pipe sonic & capillary
+ * limits (Busse/Levy + Darcy sintered wick), and recuperatedCycle() (ideal-gas N2 Brayton).
+ */
+export function evaluateAntaresThermalChain(overrides: Partial<AntaresThermalChainInput> = {}) {
+  const inp: AntaresThermalChainInput = { ...DEFAULT_ANTARES_CHAIN, ...overrides };
+  positiveChainValue(inp.thermalPowerW, 'thermalPowerW');
+  positiveChainValue(inp.nHeatPipes, 'nHeatPipes');
+  positiveChainValue(inp.particlesPerPipe, 'particlesPerPipe');
+  positiveChainValue(inp.turbineInletK, 'turbineInletK');
+  positiveChainValue(inp.sinkTempK, 'sinkTempK');
+  positiveChainValue(inp.graphiteConductivityWmK, 'graphiteConductivityWmK');
+  positiveChainValue(inp.graphiteWebM, 'graphiteWebM');
+  positiveChainValue(inp.heatPipeOuterDiameterM, 'heatPipeOuterDiameterM');
+  positiveChainValue(inp.heatPipeActiveLengthM, 'heatPipeActiveLengthM');
+  if (!Number.isFinite(inp.exchangerResistanceKW) || inp.exchangerResistanceKW < 0) {
+    throw new RangeError('exchangerResistanceKW must be nonnegative.');
+  }
+  if (!Number.isFinite(inp.generatorEfficiency) || inp.generatorEfficiency <= 0 || inp.generatorEfficiency > 1) {
+    throw new RangeError('generatorEfficiency must be in (0, 1].');
+  }
+
+  // 1. Recuperated N2 Brayton cycle sized to absorb exact reactor thermalPowerW
+  const unitCycle = recuperatedCycle({
+    ...DEFAULT_CYCLE,
+    coldK: inp.sinkTempK,
+    hotK: inp.turbineInletK,
+    ratio: inp.pressureRatio,
+    massKgS: 1,
+    effectiveness: inp.recuperatorEffectiveness,
+    sourceResistance: 0,
+  });
+  const massFlowKgS = inp.thermalPowerW / unitCycle.heatW;
+  const cycle = recuperatedCycle({
+    ...DEFAULT_CYCLE,
+    coldK: inp.sinkTempK,
+    hotK: inp.turbineInletK,
+    ratio: inp.pressureRatio,
+    massKgS: massFlowKgS,
+    effectiveness: inp.recuperatorEffectiveness,
+    sourceResistance: inp.exchangerResistanceKW,
+  });
+
+  // 2. Primary heat exchanger & sodium heat-pipe sonic / capillary operating limits
+  const heatPerPipeW = inp.thermalPowerW / inp.nHeatPipes;
+  const heatPipeVaporK = cycle.resistanceTemperatureK;
+  const latentHeatJKg = Math.max(2.5e6, (4.58 - 8.2e-4 * heatPipeVaporK) * 1e6);
+  const vaporPressurePa = 1.01325e5 * Math.exp(10.506 - 12120 / heatPipeVaporK);
+  const gammaVapor = 5 / 3;
+  const rSodiumVapor = 8.314462618 / 0.022989769; // J/(kg·K) monatomic Na vapor
+  const vaporDensityKgM3 = vaporPressurePa / (rSodiumVapor * heatPipeVaporK);
+  const vaporDiameterM = 0.72 * inp.heatPipeOuterDiameterM;
+  const vaporAreaM2 = Math.PI * (vaporDiameterM / 2) ** 2;
+  // Busse (1973) choked sonic heat-transfer limit
+  const sonicLimitW =
+    vaporAreaM2 * vaporDensityKgM3 * latentHeatJKg * Math.sqrt((gammaVapor * rSodiumVapor * heatPipeVaporK) / (2 * (gammaVapor + 1)));
+  // Composite annular/screen sodium heat-pipe wick capillary limit (Darcy liquid return)
+  const surfaceTensionNm = Math.max(0.04, 0.24 - 1e-4 * heatPipeVaporK);
+  const poreRadiusM = 35e-6;
+  const wickPermeabilityM2 = 1.5e-9;
+  const wickAreaM2 = 0.18 * Math.PI * (inp.heatPipeOuterDiameterM / 2) ** 2;
+  const liquidDensityKgM3 = 750;
+  const liquidViscosityPaS = 1.8e-4;
+  const effectiveLengthM = 1.2 * inp.heatPipeActiveLengthM;
+  const capillaryLimitW =
+    ((2 * surfaceTensionNm) / poreRadiusM) *
+    ((liquidDensityKgM3 * wickPermeabilityM2 * wickAreaM2 * latentHeatJKg) / (liquidViscosityPaS * effectiveLengthM));
+  const vaporFlowKgS = heatPerPipeW / latentHeatJKg;
+  const sonicMargin = sonicLimitW / heatPerPipeW;
+  const capillaryMargin = capillaryLimitW / heatPerPipeW;
+  const limitingHeatPipeMargin = Math.min(sonicMargin, capillaryMargin);
+
+  // 3. Graphite core web conduction + radial TRISO fuel particle profile
+  const evaporatorAreaM2 = Math.PI * inp.heatPipeOuterDiameterM * inp.heatPipeActiveLengthM;
+  const wallHeatFluxWm2 = heatPerPipeW / evaporatorAreaM2;
+  const graphiteDropK = (wallHeatFluxWm2 * inp.graphiteWebM) / inp.graphiteConductivityWmK;
+  const compactBoundaryK = heatPipeVaporK + graphiteDropK;
+  const particleHeatW = heatPerPipeW / inp.particlesPerPipe;
+  const triso = trisoTemperatures({
+    ...DEFAULT_TRISO,
+    heatW: particleHeatW,
+    coolantK: compactBoundaryK,
+  });
+
+  // 4. Plant electrical output & DOE TRISO 1600 °C (1873 K) limit margin
+  const netShaftPowerW = cycle.netW;
+  const netElectricPowerW = Math.max(0, netShaftPowerW * inp.generatorEfficiency);
+  const netElectricEfficiency = netElectricPowerW / inp.thermalPowerW;
+  const trisoLimitMarginK = 1873 - triso.centerK;
+
+  return {
+    thermalPowerW: inp.thermalPowerW,
+    massFlowKgS,
+    netShaftPowerW,
+    netElectricPowerW,
+    rejectedHeatW: cycle.rejectedW,
+    cycleEfficiency: cycle.efficiency,
+    carnotBound: cycle.carnotBound,
+    netElectricEfficiency,
+    temperatures: {
+      sinkK: inp.sinkTempK,
+      turbineInletK: inp.turbineInletK,
+      heatPipeVaporK,
+      compactBoundaryK,
+      trisoOuterK: triso.outerK,
+      trisoKernelSurfaceK: triso.kernelSurfaceK,
+      trisoCenterK: triso.centerK,
+    },
+    heatPipe: {
+      heatPerPipeW,
+      vaporFlowMgS: vaporFlowKgS * 1e6,
+      vaporPressurePa,
+      latentHeatMJkg: latentHeatJKg / 1e6,
+      sonicLimitW,
+      capillaryLimitW,
+    },
+    margins: {
+      sonicMargin,
+      capillaryMargin,
+      limitingHeatPipeMargin,
+      trisoLimitMarginK,
+      materialLimitMarginK: cycle.materialMarginK,
+    },
+    triso,
+    cycle,
+  };
+}
+
+/** Evaluates both the scalar lesson output and the coupled Core -> Heat-Pipe -> Brayton chain for a lesson slider. */
+export function coupledLessonReadout(id: AntaresComponentId, input: number) {
+  const scalarValue = lessonValue(id, input);
+  const overrides: Partial<AntaresThermalChainInput> = {};
+  switch (id) {
+    case 'core':
+      overrides.graphiteConductivityWmK = input;
+      break;
+    case 'pipes':
+      overrides.thermalPowerW = Math.max(10_000, input * 1000);
+      break;
+    case 'exchanger':
+      overrides.exchangerResistanceKW = input / 50;
+      break;
+    case 'cycle':
+      overrides.turbineInletK = Math.max(550, input);
+      break;
+    case 'power':
+      overrides.generatorEfficiency = input / 100;
+      break;
+    case 'drums':
+      overrides.thermalPowerW = DEFAULT_ANTARES_CHAIN.thermalPowerW * Math.max(0.2, Math.min(2.5, input ** 10));
+      break;
+    case 'shield':
+      break;
+  }
+  return {
+    id,
+    input,
+    scalarValue,
+    chain: evaluateAntaresThermalChain(overrides),
+  };
+}

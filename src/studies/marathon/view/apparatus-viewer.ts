@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {createApparatusStudio} from './apparatus-studio.js';
 import {createSurfaceLayer, type SurfaceSettings} from './surface-layer.js';
 import type {SurfaceState} from './surface-state.js';
@@ -69,13 +70,80 @@ export function screenSpacePointHit(hit:ViewerHit,camera:THREE.Camera,point:THRE
 }
 
 function displayFactory(canvas:HTMLCanvasElement):DisplayAdapter{
- const renderer=new THREE.WebGLRenderer({canvas,antialias:true,logarithmicDepthBuffer:true});
+ const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
  renderer.setPixelRatio(Math.min(globalThis.devicePixelRatio||1,2));
  renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.88;
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;renderer.shadowMap.autoUpdate=false;
  const studio=createApparatusStudio(),pmrem=new THREE.PMREMGenerator(renderer),environment=pmrem.fromScene(studio.scene,.025);
  studio.dispose();pmrem.dispose();
  return {renderer,environment:environment.texture,dispose(){environment.dispose();renderer.dispose();}};
+}
+
+function materialSignature(material:THREE.Material):string{
+ if(material.clippingPlanes&&material.clippingPlanes.length>0)return material.uuid;
+ if(material instanceof THREE.MeshStandardMaterial){
+  const physical=material instanceof THREE.MeshPhysicalMaterial?`:${material.anisotropy}:${material.clearcoat}:${material.clearcoatRoughness}`:'';
+  return `${material.type}:${material.name}:${material.color.getHex()}:${material.emissive.getHex()}:${material.emissiveIntensity}:${material.roughness}:${material.metalness}:${material.opacity}:${material.transparent?1:0}:${material.depthTest?1:0}:${material.depthWrite?1:0}:${material.side}:${material.map?.uuid??''}:${material.normalMap?.uuid??''}:${material.roughnessMap?.uuid??''}:${material.metalnessMap?.uuid??''}:${material.bumpMap?.uuid??''}:${material.clipShadows?1:0}:${String(material.userData?.opticalFinish??'')}${physical}`;
+ }
+ if(material instanceof THREE.MeshBasicMaterial){
+  return `${material.type}:${material.name}:${material.color.getHex()}:${material.opacity}:${material.transparent?1:0}:${material.depthTest?1:0}:${material.depthWrite?1:0}:${material.side}:${material.map?.uuid??''}`;
+ }
+ return material.uuid;
+}
+
+/** Collapse identical static sibling meshes into THREE.InstancedMesh draw calls without mutating source assets. */
+function instanceRepeatedMeshes(root:THREE.Object3D){
+ const parents:THREE.Object3D[]=[];
+ function walk(node:THREE.Object3D){
+  if(node.userData.viewContext||node.userData.quantitativeOnly||node.userData.nonPickable)return;
+  if(node.children.length>=2)parents.push(node);
+  for(const child of node.children)walk(child);
+ }
+ walk(root);
+ const discardedMaterials=new Set<THREE.Material>();
+ for(const parent of parents){
+  const groups=new Map<string,THREE.Mesh[]>();
+  for(const child of parent.children){
+   if(!isMesh(child)||child instanceof THREE.InstancedMesh||child.children.length>0||!child.visible)continue;
+   if(child.userData.viewContext||child.userData.quantitativeOnly||child.userData.nonPickable||child.userData.displayCutFace||child.userData.controlKey)continue;
+   if(Array.isArray(child.material)||!child.geometry)continue;
+   const key=`${child.geometry.uuid}|${materialSignature(child.material)}|${componentId(child)??''}|${child.castShadow?1:0}|${child.receiveShadow?1:0}|${child.renderOrder}|${child.layers.mask}`;
+   let list=groups.get(key);
+   if(!list){list=[];groups.set(key,list);}
+   list.push(child);
+  }
+  for(const meshes of groups.values()){
+   if(meshes.length<2)continue;
+   const first=meshes[0];
+   const sharedMaterial=first.material as THREE.Material;
+   const instanced=new THREE.InstancedMesh(first.geometry,sharedMaterial,meshes.length);
+   instanced.name=first.name;
+   instanced.userData={...first.userData};
+   instanced.castShadow=first.castShadow;
+   instanced.receiveShadow=first.receiveShadow;
+   instanced.renderOrder=first.renderOrder;
+   instanced.layers.mask=first.layers.mask;
+   for(let i=0;i<meshes.length;i++){
+    const mesh=meshes[i];
+    mesh.updateMatrix();
+    instanced.setMatrixAt(i,mesh.matrix);
+    if(mesh.material!==sharedMaterial&&componentId(mesh)!=='coils')discardedMaterials.add(mesh.material as THREE.Material);
+    parent.remove(mesh);
+   }
+   instanced.instanceMatrix.needsUpdate=true;
+   instanced.computeBoundingBox();
+   instanced.computeBoundingSphere();
+   parent.add(instanced);
+  }
+ }
+ if(discardedMaterials.size){
+  const retained=new Set<THREE.Material>();
+  root.traverse(node=>{
+   if(!isDrawable(node)||!node.material)return;
+   for(const mat of Array.isArray(node.material)?node.material:[node.material])retained.add(mat);
+  });
+  for(const mat of discardedMaterials)if(!retained.has(mat))mat.dispose();
+ }
 }
 
 function release(root:THREE.Object3D){
@@ -91,7 +159,7 @@ function release(root:THREE.Object3D){
 export function createApparatusViewer(frame:HTMLElement,options?:ApparatusViewerOptions<string>):ApparatusViewer<string>;
 export function createApparatusViewer<Model>(frame:HTMLElement,options:ApparatusViewerOptions<Model>&{loader:ViewerLoader<Model>}):ApparatusViewer<Model>;
 export function createApparatusViewer(frame:HTMLElement,{onSelect=()=>{},onError=()=>{},onRepresentation=()=>{},onCamera=()=>{},onResize=()=>{},onHover,pickFilter=()=>true,onDrag,displayFactory:makeDisplay=displayFactory,
- controlsFactory=(camera,canvas)=>new OrbitControls(camera,canvas),loader=new GLTFLoader()}:ApparatusViewerOptions<unknown>={}):ApparatusViewer<unknown>{
+ controlsFactory=(camera,canvas)=>new OrbitControls(camera,canvas),loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)}:ApparatusViewerOptions<unknown>={}):ApparatusViewer<unknown>{
  const doc=frame.ownerDocument,canvas=doc.createElement('canvas'),status=doc.createElement('p');
  canvas.tabIndex=0;canvas.setAttribute('aria-label','3D apparatus. Drag to turn the view. Scroll to zoom. Use the arrow keys to turn, or plus and minus to zoom.');
  status.setAttribute('role','status');status.className='apparatus-status';frame.replaceChildren(canvas,status);
@@ -100,14 +168,17 @@ export function createApparatusViewer(frame:HTMLElement,{onSelect=()=>{},onError
  renderer.localClippingEnabled=true;
  scene.background=new THREE.Color('#000000');scene.environment=display.environment??null;scene.environmentIntensity=.8;
  scene.add(new THREE.HemisphereLight(0xdde6e5,0x17201e,.08));
- const key=new THREE.DirectionalLight(0xffebd5,1.8);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.bias=-.00015;scene.add(key,key.target);
+ const key=new THREE.DirectionalLight(0xffebd5,1.8);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.bias=-.00015;scene.add(key,key.target);
  const fill=new THREE.DirectionalLight(0xb5cadb,.2);fill.position.set(-3,2,-4);scene.add(fill);
  const rim=new THREE.DirectionalLight(0xe1eef3,2.5);rim.position.set(-2,1,-3);scene.add(rim);
- const camera=new THREE.PerspectiveCamera(35,1,.001,1000);let controls=controlsFactory(camera,canvas);
+ const camera=new THREE.PerspectiveCamera(35,1,.05,100);let controls=controlsFactory(camera,canvas);
  controls.enableDamping=false;
  let root:THREE.Object3D|null=null,referenceRoot:THREE.Object3D|null=null,generation=0,disposed=false,asset:ViewerAsset|null=null,pointer:{id:number;x:number;y:number}|null=null,highlights:[THREE.Mesh,THREE.Material|THREE.Material[],THREE.Material[]][]=[],accepted:{packet:SurfaceState;settings:SurfaceSettings}|null=null;
  let animation:((dt:number)=>void)|null=null,animationFrame:number|null=null,lastFrame:number|null=null,flight:number|null=null,shadowRevision:unknown;
  let preparingGeneration:number|null=null,preparationChanged=false,drawFrame:number|null=null;
+ type PickEntry={object:THREE.Object3D;box:THREE.Box3;isPoints:boolean};
+ let pickEntries:PickEntry[]=[],pickCacheDirty=true;
+ const pickUnionBox=new THREE.Box3(),pickTempBox=new THREE.Box3();
  const win=doc.defaultView!;
  let hoverFrame:number|null=null,hoverEvent:PointerEvent|null=null;
  function cancelHover(){if(hoverFrame!==null)win.cancelAnimationFrame(hoverFrame);hoverFrame=null;hoverEvent=null;}
@@ -118,11 +189,11 @@ export function createApparatusViewer(frame:HTMLElement,{onSelect=()=>{},onError
  const reducedAssemblyMotion=win?.matchMedia?.('(prefers-reduced-motion: reduce)');
  function stopAssembly(){if(assemblyFrame!==null)win.cancelAnimationFrame(assemblyFrame);assemblyFrame=null;}
  function clearAssembly(){
-  stopAssembly();assembly?.apply(0);assembly=null;assemblyAmount=assemblyTarget=0;assemblyBar.hidden=true;
+  stopAssembly();assembly?.apply(0);assembly=null;assemblyAmount=assemblyTarget=0;assemblyBar.hidden=true;pickCacheDirty=true;
   canvas.setAttribute('data-assembly-state','assembled');canvas.removeAttribute?.('data-assembly-component');
  }
  function finishAssembly(){
-  assembly?.apply(assemblyAmount=assemblyTarget);
+  assembly?.apply(assemblyAmount=assemblyTarget);pickCacheDirty=true;
   if(renderer.shadowMap)renderer.shadowMap.needsUpdate=true;
   canvas.setAttribute('data-assembly-state',assemblyTarget?'exploded':'assembled');
   if(!assemblyTarget){assembly=null;assemblyBar.hidden=true;select(selectedComponent);fit();reset();refreshReactor();}
@@ -140,13 +211,16 @@ export function createApparatusViewer(frame:HTMLElement,{onSelect=()=>{},onError
   }else{if(!assembly)return;assemblyTarget=0;canvas.removeAttribute?.('data-assembly-component');}
   stopAssembly();canvas.setAttribute('data-assembly-state',assemblyTarget?'separating':'assembling');
   if(reducedAssemblyMotion?.matches){finishAssembly();return;}
-  const from=assemblyAmount;let started:number|undefined;
+  const from=assemblyAmount;let started:number|undefined,lastShadowUpdate=0;
   function step(now:number){
    assemblyFrame=null;if(disposed||!assembly)return;started??=now;
    const t=Math.min(1,(now-started)/(assemblyTarget?450:320)),ease=1-(1-t)**4;
-   assembly.apply(assemblyAmount=from+(assemblyTarget-from)*ease);
-   if(renderer.shadowMap)renderer.shadowMap.needsUpdate=true;
-   if(t===1)finishAssembly();else{render();assemblyFrame=win.requestAnimationFrame(step);}
+   assembly.apply(assemblyAmount=from+(assemblyTarget-from)*ease);pickCacheDirty=true;
+   if(t===1)finishAssembly();
+   else{
+    if(renderer.shadowMap&&now-lastShadowUpdate>=150){renderer.shadowMap.needsUpdate=true;lastShadowUpdate=now;}
+    render();assemblyFrame=win.requestAnimationFrame(step);
+   }
    if(animationFrame===null)flushRender();
   }
   cancelRender();assemblyFrame=win.requestAnimationFrame(step);
@@ -192,6 +266,7 @@ export function createApparatusViewer(frame:HTMLElement,{onSelect=()=>{},onError
  }
  // Several controls can change one scene before the next screen frame.
  function render(){
+  pickCacheDirty=true;
   if(preparingGeneration!==null){preparationChanged=true;return;}
   if(disposed||!root)return;
   reportRepresentation();
@@ -298,7 +373,8 @@ export function createApparatusViewer(frame:HTMLElement,{onSelect=()=>{},onError
   cameraUp(modelUp());
   const distance=fitDistance();
   controls.target.copy(center);camera.position.copy(center).addScaledVector(direction,distance);
-  camera.near=Math.max(radius/1e7,1e-9);camera.far=distance+radius*20;camera.updateProjectionMatrix();
+  const macro=radius>=.05;
+  camera.near=macro?.05:Math.max(radius/50,1e-6);camera.far=macro?Math.max(100,distance+radius*20):Math.max(distance+radius*20,camera.near*1000);camera.updateProjectionMatrix();
   controls.minDistance=radius/100000;controls.maxDistance=Math.max(radius*20,distance);controls.update();render();
   settingCamera=previousSetting;if(!settingCamera)onCamera(cameraPose());
  }
@@ -341,13 +417,13 @@ export function createApparatusViewer(frame:HTMLElement,{onSelect=()=>{},onError
   reactorLayer?.dispose();reactorLayer=null;
   if(next.reactor){reactorLayer=createReactorMotionLayer(frame,refreshReactor);scene.add(reactorLayer.group);}
   stopFlight();clearAssembly();
-  stateLayer.clear();clearSelection();if(referenceRoot)release(referenceRoot);root=referenceRoot=null;loadStatus='loading';reportRepresentation();renderer.clear();status.textContent='Loading 3D…';
+  stateLayer.clear();clearSelection();pickEntries=[];pickCacheDirty=true;if(referenceRoot)release(referenceRoot);root=referenceRoot=null;loadStatus='loading';reportRepresentation();renderer.clear();status.textContent='Loading 3D…';
   try{
    const gltf=await loader.loadAsync(next.model);
    if(disposed||token!==generation){release(gltf.scene);return false;}
    preparingGeneration=token;
    try{
-    root=referenceRoot=gltf.scene;loadStatus='reference';fit();scene.add(root);describeScale();settingCamera=true;
+    root=referenceRoot=gltf.scene;instanceRepeatedMeshes(root);pickCacheDirty=true;loadStatus='reference';fit();scene.add(root);describeScale();settingCamera=true;
     try{resize();reset();}finally{settingCamera=false;}
     if(accepted)updateSurfaceState(accepted.packet,accepted.settings);
     refreshReactor();
@@ -361,25 +437,57 @@ export function createApparatusViewer(frame:HTMLElement,{onSelect=()=>{},onError
   }catch(error){
    if(disposed||token!==generation)return false;
    setAnimation(null);scaleNote.hidden=true;
-   if(referenceRoot){clearSelection();release(referenceRoot);root=referenceRoot=null;}loadStatus='error';reportRepresentation();status.textContent='3D unavailable';onError(error);return false;
+   if(referenceRoot){clearSelection();release(referenceRoot);root=referenceRoot=null;}pickEntries=[];pickCacheDirty=true;loadStatus='error';reportRepresentation();status.textContent='3D unavailable';onError(error);return false;
   }
  }
- const ray=new THREE.Raycaster(),point=new THREE.Vector2();
- function intersections(event:PointerEvent){
-  if(!root)return [];const bounds=canvas.getBoundingClientRect();if(bounds.width<=0||bounds.height<=0)return [];
-  point.set(2*(event.clientX-bounds.left)/bounds.width-1,1-2*(event.clientY-bounds.top)/bounds.height);
-  camera.updateMatrixWorld();root.updateWorldMatrix(true,true);ray.setFromCamera(point,camera);
-  ray.params.Points.threshold=2*(camera.position.distanceTo(controls.target)+radius)*Math.tan(THREE.MathUtils.degToRad(camera.fov)/2)*4/bounds.height;
-  const candidates:THREE.Object3D[]=[];
+ function rebuildPickCache(){
+  pickEntries=[];pickUnionBox.makeEmpty();
+  if(!root)return;
+  root.updateWorldMatrix(true,true);
+  if(root!==stateLayer.group)stateLayer.group.updateWorldMatrix(true,true);
   function collect(node:THREE.Object3D){
    if(!node.visible||node.userData.nonPickable)return;
-   if(!isLine(node)||componentId(node))candidates.push(node);
+   if(isMesh(node)||isPoints(node)||(isLine(node)&&Boolean(componentId(node)))){
+    const box=new THREE.Box3();
+    if(node instanceof THREE.InstancedMesh){
+     if(!node.boundingBox)node.computeBoundingBox();
+     if(node.boundingBox)box.copy(node.boundingBox).applyMatrix4(node.matrixWorld);
+    }else if(isPoints(node)){
+     node.geometry.computeBoundingBox();
+     if(node.geometry.boundingBox)box.copy(node.geometry.boundingBox).applyMatrix4(node.matrixWorld);
+    }else{
+     if(!node.geometry.boundingBox)node.geometry.computeBoundingBox();
+     if(node.geometry.boundingBox)box.copy(node.geometry.boundingBox).applyMatrix4(node.matrixWorld);
+    }
+    if(!box.isEmpty()){
+     pickEntries.push({object:node,box,isPoints:isPoints(node)});
+     pickUnionBox.union(box);
+    }
+   }
    for(const child of node.children)collect(child);
   }
   for(const tree of root===stateLayer.group?[root]:[root,stateLayer.group]){
    let allowed=true;for(let parent=tree.parent;parent;parent=parent.parent)if(!parent.visible||parent.userData.nonPickable){allowed=false;break;}
    if(allowed)collect(tree);
   }
+  pickCacheDirty=false;
+ }
+ const ray=new THREE.Raycaster(),point=new THREE.Vector2();
+ function intersections(event:PointerEvent){
+  if(!root)return [];const bounds=canvas.getBoundingClientRect();if(bounds.width<=0||bounds.height<=0)return [];
+  point.set(2*(event.clientX-bounds.left)/bounds.width-1,1-2*(event.clientY-bounds.top)/bounds.height);
+  camera.updateMatrixWorld();ray.setFromCamera(point,camera);
+  ray.params.Points.threshold=2*(camera.position.distanceTo(controls.target)+radius)*Math.tan(THREE.MathUtils.degToRad(camera.fov)/2)*4/bounds.height;
+  if(pickCacheDirty||animationFrame!==null||assemblyFrame!==null||dragging!==null)rebuildPickCache();
+  if(!pickEntries.length)return [];
+  const pointsPad=ray.params.Points.threshold;
+  if(!ray.ray.intersectsBox(pickTempBox.copy(pickUnionBox).expandByScalar(pointsPad)))return [];
+  const candidates:THREE.Object3D[]=[];
+  for(const entry of pickEntries){
+   const box=entry.isPoints?pickTempBox.copy(entry.box).expandByScalar(pointsPad):entry.box;
+   if(ray.ray.intersectsBox(box))candidates.push(entry.object);
+  }
+  if(!candidates.length)return [];
   return ray.intersectObjects(candidates,false).filter(hit=>pickFilter(hit)&&screenSpacePointHit(hit,camera,point,bounds));
  }
  const handlers: { [K in keyof ViewerEvents]: (event:ViewerEvents[K])=>void }={
@@ -434,6 +542,6 @@ export function createApparatusViewer(frame:HTMLElement,{onSelect=()=>{},onError
  setPending:value=>{reactorPending=value;if(value)updateSurfaceState({status:'pending',reason:'Current inputs are calculating. Quantitative surfaces are withheld.'});refreshReactor();},dispose(){
   if(disposed)return;disposed=true;cancelHover();stopFlight();clearAssembly();reducedAssemblyMotion?.removeEventListener?.('change',settleAssembly);setAnimation(null);cancelRender();reactorLayer?.dispose();doc.removeEventListener('visibilitychange',visibility);generation++;observer.disconnect();controls.removeEventListener('change',cameraChanged);controls.dispose();canvas.removeEventListener('pointerdown',dragStart,true);
   for(const [name,handler]of Object.entries(handlers))canvas.removeEventListener(name,handler as EventListener);
-  clearSelection();stateLayer.dispose();if(referenceRoot)release(referenceRoot);root=referenceRoot=null;key.shadow.dispose();display.dispose();frame.replaceChildren();
+  clearSelection();pickEntries=[];pickCacheDirty=true;stateLayer.dispose();if(referenceRoot)release(referenceRoot);root=referenceRoot=null;key.shadow.dispose();display.dispose();frame.replaceChildren();
  }};
 }

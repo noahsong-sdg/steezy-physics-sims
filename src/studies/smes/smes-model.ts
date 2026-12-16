@@ -201,7 +201,166 @@ export function evaluateExplorerScenario(s: ExplorerScenario) {
   if (ni) smesCosts = unknownCosts(null);
   // Site LFP is the existing 40 MWh battery: only incremental wear and electricity are charged (§4).
   const supercapCosts = { totalM: scConverter + scStorage + scOperations, converterM: scConverter, storageM: scStorage, operationsM: scOperations };
-  return { trace, costs: { smes: smesCosts, supercap: supercapCosts, lfp: { totalM: 9.4 * powerRatio, converterM: 0, storageM: 0, operationsM: 9.4 * powerRatio } }, magneticPressureMPa: knownGeometry ? magneticPressureMPa(s.fieldT) : null, coldLossW: toroid ? coldLossW : null, wallPowerKW: toroid ? coldLossW * carnotWallPowerFactor(20, 315, .2) / 1000 : null, storageSideRatingMVA, requiredStoredEnergyMJ: requiredStoredEnergyMJ(duty.energyRangeMJ, s.sMin, 1.5), usableFraction: fraction, limitations: limits, modelMetadata: { controller: 'source', economics: 'fixed-shape sensitivity', derived: true } };
+  const requiredEnergyMJ = requiredStoredEnergyMJ(duty.energyRangeMJ, s.sMin, 1.5);
+  const effectiveStoredEnergyMJ = architecture.energyMJ !== null ? architecture.energyMJ * energyRatio : requiredEnergyMJ;
+  const virialSteelMassT = virialSteelMassTonnes(effectiveStoredEnergyMJ);
+  const cryo = resolveArchitectureCryo(architecture);
+  const effectiveFieldT = referenceField ?? (architecture.conductor === 'NbTi' ? 5.5 : s.fieldT);
+  const estimatedColdHeatW =
+    architecture.conductor === 'Copper'
+      ? 0
+      : 45 * cryo.moduleCount * energyRatio ** (2 / 3) + (ni ? 14616 * energyRatio ** (2 / 3) : coldLossW);
+  const carnotCryoWallKW = carnotCryoWallPowerKW(estimatedColdHeatW, cryo.operatingTempK);
+  const quenchMargin = adiabaticQuenchMargin({
+    storedEnergyMJ: effectiveStoredEnergyMJ,
+    conductor: architecture.conductor,
+    operatingTempK: cryo.operatingTempK,
+    fieldT: effectiveFieldT,
+    selfProtectingNi: ni,
+  });
+  return {
+    trace,
+    costs: { smes: smesCosts, supercap: supercapCosts, lfp: { totalM: 9.4 * powerRatio, converterM: 0, storageM: 0, operationsM: 9.4 * powerRatio } },
+    magneticPressureMPa: knownGeometry ? magneticPressureMPa(s.fieldT) : null,
+    coldLossW: toroid ? coldLossW : null,
+    wallPowerKW: toroid ? coldLossW * carnotWallPowerFactor(20, 315, .2) / 1000 : null,
+    storageSideRatingMVA,
+    requiredStoredEnergyMJ: requiredEnergyMJ,
+    effectiveStoredEnergyMJ,
+    usableFraction: fraction,
+    virialSteelMassT,
+    quenchMargin,
+    carnotCryoWallKW,
+    estimatedColdHeatW,
+    estimatedCryoClass: cryo.estimatedCryoClass,
+    limitations: limits,
+    modelMetadata: { controller: 'source', economics: 'fixed-shape sensitivity', derived: true },
+  };
+}
+
+export const VIRIAL_STEEL_DENSITY_KG_M3 = 7850;
+export const VIRIAL_STEEL_STRESS_MPA = 400;
+export const PRACTICAL_CARNOT_EFFICIENCY = 0.18;
+
+/** Virial theorem structural steel lower bound: M_struct >= (rho / sigma_allow) * E_stored (metric tonnes). */
+export function virialSteelMassTonnes(
+  storedEnergyMJ: number,
+  densityKgM3 = VIRIAL_STEEL_DENSITY_KG_M3,
+  allowableStressMPa = VIRIAL_STEEL_STRESS_MPA,
+): number {
+  if (!Number.isFinite(storedEnergyMJ) || storedEnergyMJ < 0) throw new RangeError('Stored energy must be nonnegative');
+  positive(densityKgM3, 'Steel density');
+  positive(allowableStressMPa, 'Allowable stress');
+  return (densityKgM3 / allowableStressMPa) * storedEnergyMJ / 1000;
+}
+
+/** Practical Carnot cryogenic wall-power bound in kW using COP_Carnot = T_op / (T_hot - T_op). */
+export function carnotCryoWallPowerKW(
+  coldHeatW: number,
+  operatingTempK: number,
+  ambientTempK = 300,
+  carnotEfficiency = PRACTICAL_CARNOT_EFFICIENCY,
+): number {
+  if (!Number.isFinite(coldHeatW) || coldHeatW < 0) throw new RangeError('Cold heat load must be nonnegative');
+  positive(operatingTempK, 'Operating temperature');
+  positive(ambientTempK, 'Ambient temperature');
+  positive(carnotEfficiency, 'Carnot efficiency');
+  if (carnotEfficiency > 1) throw new RangeError('Carnot efficiency must be at most 1');
+  if (operatingTempK >= ambientTempK) return 0;
+  const copCarnot = operatingTempK / (ambientTempK - operatingTempK);
+  return (coldHeatW / (copCarnot * carnotEfficiency)) / 1000;
+}
+
+export interface QuenchMargin {
+  operatingTempK: number;
+  currentSharingTempK: number | null;
+  tempMarginK: number | null;
+  dumpTimeConstantS: number;
+  hotSpotTempK: number;
+  hotSpotSafetyFactor: number;
+  regime: string;
+}
+
+/** Adiabatic quench hot-spot margin via the Wilson Cu-stabilizer quench integral (Z_max at 300 K) and T_cs(B). */
+export function adiabaticQuenchMargin(params: {
+  storedEnergyMJ: number;
+  conductor: string;
+  operatingTempK: number;
+  fieldT: number;
+  selfProtectingNi?: boolean;
+}): QuenchMargin {
+  const { storedEnergyMJ, conductor, operatingTempK, fieldT, selfProtectingNi = false } = params;
+  positive(storedEnergyMJ, 'Stored energy');
+  positive(operatingTempK, 'Operating temperature');
+  positive(fieldT, 'Field');
+  if (conductor === 'Copper' || operatingTempK >= 290) {
+    return {
+      operatingTempK,
+      currentSharingTempK: null,
+      tempMarginK: null,
+      dumpTimeConstantS: 0,
+      hotSpotTempK: 315,
+      hotSpotSafetyFactor: 10,
+      regime: 'Resistive warm copper (non-quench)',
+    };
+  }
+  // Representative 5 kV / 5 kA dump bus: tau_dump = 2 E / (V_dump * I_op)
+  const dumpTimeConstantS = (2 * storedEnergyMJ * 1e6) / (5000 * 5000);
+  let tcB = 9.2;
+  let csFrac = 0.45;
+  let jStabAm2 = 1.1e8;
+  if (conductor === 'NbTi') {
+    tcB = 9.2 * Math.max(0.05, 1 - fieldT / 14.5) ** 0.59;
+    csFrac = 0.45;
+    jStabAm2 = 1.1e8;
+  } else if (conductor === 'MgB₂') {
+    tcB = 39 * Math.max(0.05, 1 - fieldT / 16) ** 0.6;
+    csFrac = 0.5;
+    jStabAm2 = 1.0e8;
+  } else {
+    // REBCO HTS tape; NI pancake radial turn-to-turn bypass reduces local adiabatic hot-spot J_eff
+    tcB = 92 * Math.max(0.1, 1 - fieldT / 120) ** 0.5;
+    csFrac = 0.55;
+    jStabAm2 = selfProtectingNi ? 0.55e8 : 1.3e8;
+  }
+  const currentSharingTempK = operatingTempK + csFrac * Math.max(0, tcB - operatingTempK);
+  const tempMarginK = Math.max(0, currentSharingTempK - operatingTempK);
+  const zCapacity = 1.5e17 * Math.max(0.1, 1 - (operatingTempK / 300) ** 1.5);
+  const zDemand = 0.5 * jStabAm2 ** 2 * dumpTimeConstantS;
+  const hotSpotSafetyFactor = zCapacity / zDemand;
+  const ratio = zDemand / zCapacity;
+  const hotSpotTempK = operatingTempK + (300 - operatingTempK) * ratio ** 0.75;
+  const regime = selfProtectingNi
+    ? 'NI radial-bypass self-protecting'
+    : hotSpotSafetyFactor >= 2
+      ? 'Safe active dump (<300 K)'
+      : hotSpotSafetyFactor >= 1
+        ? 'Tight dump margin'
+        : 'Hot-spot >300 K risk';
+  return { operatingTempK, currentSharingTempK, tempMarginK, dumpTimeConstantS, hotSpotTempK, hotSpotSafetyFactor, regime };
+}
+
+function resolveArchitectureCryo(architecture: (typeof MAGNET_ARCHITECTURES)[number]): {
+  operatingTempK: number;
+  estimatedCryoClass: string;
+  moduleCount: number;
+} {
+  const moduleCount = architecture.id === 'shielded-modules' ? 2 : 1;
+  if (architecture.conductor === 'Copper') {
+    return { operatingTempK: 300, estimatedCryoClass: 'Ambient water/air (300 K, non-cryo)', moduleCount };
+  }
+  const operatingTempK =
+    architecture.tempK ??
+    (architecture.conductor === 'NbTi' ? 4.2 : architecture.conductor === 'MgB₂' ? 15 : 20);
+  const estimatedCryoClass =
+    operatingTempK <= 5
+      ? `LHe bath (${operatingTempK} K NbTi)`
+      : operatingTempK <= 15
+        ? `Cryocooler (${operatingTempK} K MgB₂)`
+        : operatingTempK <= 30
+          ? `GHe cryocooler (${operatingTempK} K ${architecture.conductor})`
+          : `Subcooled LN₂ (${operatingTempK} K HTS)`;
+  return { operatingTempK, estimatedCryoClass, moduleCount };
 }
 
 /** Pulse work in MJ for power in MW and duration in seconds. */

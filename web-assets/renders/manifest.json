@@ -6,20 +6,20 @@
     "beam-target": {
       "image": "/renders/beam-target.webp",
       "png": "/renders/beam-target.png",
-      "title": "IPR 14-MeV D\u2013T Accelerator Neutron Generator",
-      "caption": "300 kV electrostatic D\u2013T neutron generator (S. Vala et al., Fusion Eng. Des. 217, 2025): 350 kV isolation transformers, 300 kV Cockcroft\u2013Walton HVPS, 7-insulator HV deck with 150/300 kV corona rings, 2.45 GHz SILHI ECRIS, 90\u00b0 mass-separating bending magnet, LEBT/MEBT quadrupole triplets, 4 \u00d7 75 kV NEC acceleration tubes, switching magnet, rotating 270 Ci TiT target, 4 \u00d7 700 L/s TMP vacuum stations, fiber-isolated controls, and associated-alpha / He-3 / diamond diagnostics.",
+      "title": "IPR 14-MeV D–T Accelerator Neutron Generator",
+      "caption": "300 kV electrostatic D–T neutron generator (S. Vala et al., Fusion Eng. Des. 217, 2025): 350 kV isolation transformers, 300 kV Cockcroft–Walton HVPS, 7-insulator HV deck with 150/300 kV corona rings, 2.45 GHz SILHI ECRIS, 90° mass-separating bending magnet, LEBT/MEBT quadrupole triplets, 4 × 75 kV NEC acceleration tubes, switching magnet, rotating 270 Ci TiT target, 4 × 700 L/s TMP vacuum stations, fiber-isolated controls, and associated-alpha / He-3 / diamond diagnostics.",
       "hotspots": [
         {
           "id": "isolation-transformer",
           "label": "350 kV Isolation Transformers",
           "xPct": 84.5,
-          "yPct": 62.0
+          "yPct": 62
         },
         {
           "id": "hvps",
           "label": "300 kV Cockcroft-Walton HVPS",
           "xPct": 78.5,
-          "yPct": 44.0
+          "yPct": 44
         },
         {
           "id": "ecris",
@@ -36,20 +36,20 @@
         {
           "id": "hv-deck",
           "label": "300 kV HV Deck & Corona Rings",
-          "xPct": 63.0,
+          "xPct": 63,
           "yPct": 26.5
         },
         {
           "id": "accel-column",
           "label": "4 x 75 kV NEC Acceleration Column",
           "xPct": 46.5,
-          "yPct": 40.0
+          "yPct": 40
         },
         {
           "id": "tritium-target",
           "label": "Rotating 270 Ci TiT Target",
           "xPct": 16.5,
-          "yPct": 41.0
+          "yPct": 41
         },
         {
           "id": "neutron-diagnostics",
@@ -62,7 +62,7 @@
       "modelBounds": {
         "min": [
           -4.263,
-          0.0,
+          0,
           -2.104039
         ],
         "max": [
@@ -88,9 +88,9 @@
           -9.8
         ],
         "target": [
-          1.0,
+          1,
           2.1,
-          0.0
+          0
         ],
         "up": [
           0,
@@ -144,7 +144,7 @@
         "beam",
         "neutrons"
       ],
-      "modelSHA256": "7f3c23b83859c485e57621774f6f98dd8708e9e965b5e6fa735a1bc69ba23ef9",
+      "modelSHA256": "6f3836eb449d74d9abd81244d453d4eac48548dc82b5b882cfda5581ddd67c8d",
       "scaleLabel": "Published IPR dimensions (Vala et al. 2025)",
       "geometryLabel": "Published hall & deck dimensions (Vala et al. 2025)",
       "dimensionSource": "https://doi.org/10.1016/j.fusengdes.2025.115158",

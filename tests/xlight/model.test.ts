@@ -4,25 +4,42 @@ import { existsSync, readFileSync } from 'node:fs';
 import {
   CAVITIES,
   DEFAULT_XLIGHT_STATE,
-  EXPLORER_DATA,
-  OPTICS_DATA,
   POWER_STEPS_W,
   SCANNER_COUNTS,
   STREHL_LIMIT,
-  STUDY_DATA,
-  VERIFICATION_CHECKS,
   WAVELENGTHS_NM,
   beamlineGeometry,
   buildXLightExportPayload,
   evaluateMirrorSubstrates,
   evaluateScannerSweep,
   evaluateXLightState,
+  getExplorerData,
+  getOpticsData,
+  getStudyData,
+  getVerificationChecks,
   isRedundantInjector,
   lookupExplorerRow,
   projectTotalTcoMusd,
+  setXLightDataset,
+  type ExplorerDataset,
+  type OpticsDataset,
+  type PresentationDataset,
+  type StudyDataset,
 } from '../../src/studies/xlight/xlight-model.js';
 import { STUDY_CATALOG } from '../../src/platform/shell/catalog.js';
 import { STUDIES } from '../../src/platform/shell/shell.js';
+
+const loadJson = <T>(path: string): T => JSON.parse(readFileSync(path, 'utf8')) as T;
+setXLightDataset({
+  explorer: loadJson<ExplorerDataset>('web-assets/xlight/explorer_results.json'),
+  optics: loadJson<OpticsDataset>('web-assets/xlight/optics_results.json'),
+  study: loadJson<StudyDataset>('web-assets/xlight/xlight_results.json'),
+  presentation: loadJson<PresentationDataset>('web-assets/xlight/presentation_results.json'),
+});
+const EXPLORER_DATA = getExplorerData();
+const OPTICS_DATA = getOpticsData();
+const STUDY_DATA = getStudyData();
+const VERIFICATION_CHECKS = getVerificationChecks();
 
 const close = (actual: number, expected: number, relTol = 1e-10, label = '') => {
   const tol = relTol * Math.max(1, Math.abs(expected));

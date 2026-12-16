@@ -18,13 +18,20 @@ import {pinReleaseLinks,releaseSourceBase} from './release-links.mjs';
 export function collectionCards(){
  return STUDY_CATALOG.map((study,index)=>`      <li class="gallery-panel" data-study="${study.id}">
         <a href="${escape(study.href)}">
-          <img src="${escape(study.image)}" alt=""${index===0?' fetchpriority="high"':''} />
+          <img src="${escape(study.image)}" alt="" width="${study.imageWidth}" height="${study.imageHeight}" decoding="async"${index===0?' fetchpriority="high"':''} />
           <span class="gallery-copy">
-            <span class="gallery-name">${escape(study.collectionLabel)}</span>${study.workInProgress?'\n            <span class="gallery-wip">(wip)</span>':''}
+            <span class="gallery-modality">${escape(study.modality)}</span>
+            <span class="gallery-name">${escape(study.collectionLabel)}</span>
+            <span class="gallery-question">${escape(study.question)}</span>
           </span>
         </a>
       </li>`).join('\n');
 }
+
+const COLLECTION_HEADER=`    <header class="gallery-header">
+      <h1 class="gallery-heading">Atlas of Working Physics</h1>
+      <p class="gallery-subtitle">Five interactive engineering studies tracing how electromagnetic fields, materials, and thermal limits govern real machines.</p>
+    </header>`;
 
 /** @param {string} revision */
 function pageRenderers(revision){
@@ -33,7 +40,9 @@ function pageRenderers(revision){
  pages.set('index',()=>{
   const template=readFileSync('src/studies/gallery/page.html','utf8');
   if(template.split('<!-- study-cards -->').length!==2)throw new Error('Collection template must contain exactly one study-cards slot.');
-  return template.replace('<!-- study-cards -->',collectionCards().trimStart());
+  return template
+   .replace('    <h1 class="gallery-title">atom planetarium · collection</h1>',COLLECTION_HEADER)
+   .replace('<!-- study-cards -->',collectionCards().trimStart());
  });
  pages.set('equilibrium',()=>equilibriumPage(readFileSync('docs/EQUILIBRIUM-COMPOSITION.md','utf8')));
  pages.set('start',()=>startPage());

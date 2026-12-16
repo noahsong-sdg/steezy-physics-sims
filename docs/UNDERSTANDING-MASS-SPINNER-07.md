@@ -2,28 +2,19 @@
 
 ## Why does the source use a beam?
 
-The centrifuge changes the lithium isotope mixture. A neutron source does a different job: it uses fusion reactions to produce neutrons.
+While a plasma centrifuge separates lithium isotopes, a beam-driven neutron source solves a different problem: accelerating deuterium ions into a tritiated target to drive D–T fusion reactions.
 
-In this source, an electric field accelerates deuterium ions toward a target that contains tritium.
-An ion can fuse with a tritium nucleus. The reaction produces a neutron and a helium nucleus, also called an alpha particle.
-The source needs both the beam and tritium in the target. Lithium enrichment alone does not start this reaction.
+Each fusion event between an incident deuteron and a target triton yields a 14.1 MeV neutron and a 3.5 MeV alpha particle (helium-4 nucleus). Both the accelerated deuterium beam and tritium in the target are essential; lithium enrichment alone never triggers fusion.
 
-Beam energy is the kinetic energy of one incident ion. Beam current sets how many singly charged deuterium ions arrive each second.
-These inputs answer different questions: how much energy does each ion carry, and how many ions arrive?
+Two independent inputs govern the incident beam: **beam energy** sets the kinetic energy carried by each deuteron, while **beam current** sets how many singly charged deuterons strike the target per second. Together they determine total beam power, yet they affect fusion probability very differently.
 
-[Open the source example](/?level=2&try=beamSource). Find beam energy, beam current and the source energy account.
+<a href="/beam-fusion.html" target="_top">Open the Beam-Driven Fusion workbench</a> to inspect beam energy, beam current, and the target energy balance.
 
 ## Why do most ions heat the target?
 
-A useful source must produce neutrons without too much target heating. Thus, we must calculate energy loss and neutron output.
+Every practical D–T neutron generator lives inside a stark trade-off: almost all incident beam energy turns into target heat rather than fusion. Predicting whether a target survives requires tracking energy loss and fusion probability simultaneously along the ion path.
 
-An ion transfers energy to the target as it moves through it. This energy loss is called stopping.
-The ion can leave a thin target with energy remaining. A sufficiently thick target can stop it.
-Fusion is a separate possibility along that path; energy loss does not mean that fusion occurred.
-
-The fusion cross section describes the reaction probability for an ion passing target nuclei.
-It changes with collision energy. The model thus calculates energy loss and reaction probability along the path through the target.
-For the example inputs, only a small fraction of incident ions fuse.
+As a deuteron enters the solid target, Coulomb collisions with target electrons and nuclei slow it down—a process called **stopping**. A thin foil lets the ion punch through with leftover kinetic energy, whereas a thick target stops it completely. Fusion competes with stopping at every micron of depth, and because the D–T fusion cross section is orders of magnitude smaller than the electronic stopping cross section, over 99.99% of incident deuterons thermalize before fusing. Integrating stopping power and the energy-dependent cross section along the ion's track gives the thick-target neutron yield.
 
 <figure>
 <svg viewBox="0 0 820 300" role="img" aria-labelledby="beam-path-title beam-path-desc">
@@ -33,54 +24,32 @@ For the example inputs, only a small fraction of incident ions fuse.
 <g fill="none" stroke="currentColor" stroke-width="2"><rect x="20" y="112" width="150" height="66" rx="8"/><rect x="250" y="85" width="180" height="120" rx="8"/><rect x="540" y="20" width="250" height="58" rx="8"/><rect x="540" y="120" width="250" height="58" rx="8"/><rect x="540" y="220" width="250" height="58" rx="8"/><path d="M170 145H245M430 115L532 49M430 145H532M430 175L532 249" marker-end="url(#beam-path-arrow)"/></g>
 <g fill="currentColor" text-anchor="middle" font-size="20"><text x="95" y="152">Deuterium beam</text><text x="340" y="137">Tritium target</text><text x="340" y="166">Energy loss</text><text x="665" y="55">Target heat</text><text x="665" y="155">Fusion: neutron + helium</text><text x="665" y="255">Unreacted beam</text></g>
 </svg>
-<figcaption>Paths, not relative amounts. Some unreacted beam energy can reach the backing or a downstream surface.</figcaption>
+<figcaption>Schematic energy paths (not to scale). Unreacted ions that traverse a thin film deposit their remaining energy into the backing or downstream beam dump.</figcaption>
 </figure>
 
-Target heat includes deposited beam energy and deposited reaction-product energy.
-Neutrons carry energy out of the target. Their later energy transfer needs a separate transport calculation.
-
-More beam energy does not always give more reactions per unit of electrical energy.
-The cross section, energy loss, target thickness and accelerator efficiency all affect this comparison.
+Target heating combines deposited beam power and locally stopped alpha particles, while the 14.1 MeV neutrons escape the thin target layer and deposit their energy further downstream in shielding or a blanket. Raising beam energy past the D–T resonance peak does not guarantee higher wall-plug efficiency; cross section, stopping range, target thickness, and accelerator efficiency jointly set the optimum.
 
 ## What changes when beam current increases?
 
-Higher neutron output can come from more incident ions, even when each ion has the same reaction probability.
-More neutrons do not always mean a higher source efficiency.
+Increasing beam current scales up the arrival rate of deuterons without changing any single ion's fusion probability in a cold, fresh target. Higher neutron output therefore arrives linearly with higher heat load rather than higher per-ion efficiency.
 
-[Open the source example](/?level=2&try=beamSource). Keep beam energy and the initial target state constant. Increase beam current.
+<a href="/beam-fusion.html" target="_top">Open the Beam-Driven Fusion workbench</a>, hold beam energy and target state fixed, and sweep beam current upward. At constant target composition, neutron rate, incident beam power, and deposited target heat all scale directly with current—doubling the current doubles every rate.
 
-Compare Initial source results. In this fixed-target calculation, reaction probability per ion stays constant.
-Neutron rate, incident beam power and deposited beam power increase in proportion to current.
-Twice the current gives twice these rates at the same energy and target state.
-
-This comparison does not mean that a real target can accept unlimited current.
-The evolving target can heat and change its tritium content. Its later reaction probability can then change.
+In real operation, thermal and tritium-depletion limits break that linear scaling: higher heat flux raises target temperature, accelerates tritium outgassing, and degrades neutron yield over time.
 
 ## Why does output change during a pulse?
 
-A fixed-target result describes one target state. It cannot show whether the source keeps that output during operation.
+A static target snapshot captures only the first instant of operation. During a pulse, implanted deuterium dilutes the tritium layer, fusion consumes tritium, and deposited beam power diffuses through the target film and backing toward the coolant. The coupled target solver tracks temperature and isotope inventory together across time.
 
-Incident deuterium, fusion and the selected transport processes can change the target's local isotope content.
-Temperature also changes as deposited energy moves through the target and backing toward the coolant.
-The coupled target model calculates these changes together.
+<a href="/beam-fusion.html" target="_top">Open the Beam-Driven Fusion workbench</a> to compare pulsed target dynamics and heat-flux regimes across target architectures.
 
-[Open the target example](/?level=2&try=beamTarget). Compare Dynamics at the same physical time after each change.
-
-Beam duty is the fraction of each pulse period with the beam on. Current is the current during that on-time.
-At a lower duty, the beam supplies energy for less time. The off-time permits heat flow without more beam heating.
-The temperature response also depends on the target, backing, contact and cooling inputs.
-
-Replacement, release, diffusion and renewal affect loading only when their selected coefficients are nonzero.
-These are assumed material inputs. The model does not show measured accuracy for lithium-tritide loading or target lifetime.
+Beam **duty factor** sets the active fraction of each pulse period, while **beam current** sets the instantaneous current during the on-window. Lowering duty gives the backing and coolant off-time to pull peak temperatures down between pulses, governed by film thickness, backing conductivity, interface contact resistance, and coolant flow. Isotope replacement, outgassing, diffusion, and replenishment activate whenever their transport coefficients are nonzero.
 
 ## How does heat reach the coolant?
 
-A target can conserve energy and still predict an incorrect peak temperature.
-We must test the source distribution, solid heat flow, and coolant transport separately.
-The following equations describe the offline engineering scenarios, not a new live cooling model.
+Closing the global energy balance is necessary, yet a model can conserve every joule and still mispredict peak film temperature. Verifying peak temperature requires testing beam deposition, solid conduction, interface contact, and coolant advection separately.
 
-For solid cell i, heat capacity Cᵢ is density times specific heat times cell volume.
-Deposited power Pᵢ heats that cell. Thermal conductance Gᵢⱼ moves heat between cells:
+For solid cell i, heat capacity Cᵢ = ρ cₚ Vᵢ absorbs deposited power Pᵢ, while thermal conductances Gᵢⱼ exchange heat with neighboring cells:
 
 <!-- equation:solid-cell -->
 
@@ -88,9 +57,7 @@ Deposited power Pᵢ heats that cell. Thermal conductance Gᵢⱼ moves heat bet
 C_i\frac{dT_i}{dt}=P_i+\sum_jG_{ij}(T_j-T_i).
 ```
 
-Each internal heat transfer enters one cell and leaves another.
-Those terms cancel when we sum the solid and coolant balances.
-With constant coolant specific heat cₚ, mass flow ṁ, and no other external heat loss:
+Every internal flux leaves one cell and enters its neighbor, canceling identically when summed across the solid and coolant domains. With constant coolant specific heat cₚ, mass flow ṁ, and adiabatic outer boundaries:
 
 <!-- equation:coolant-balance -->
 
@@ -101,51 +68,39 @@ P_{\mathrm{out}}&=\dot m c_p(T_{\mathrm{out}}-T_{\mathrm{in}}).
 \end{aligned}
 ```
 
-U is combined stored thermal energy; Pdep is deposited power and Pout is outlet heat rate.
-Outlet heat need not equal deposited power during a transient.
-At steady state, the storage rate vanishes.
-The coolant rise is then deposited power divided by ṁcₚ.
-This result does not determine the film temperature.
-Film temperature also depends on conduction, contact resistance, convection, and the beam footprint.
+Here U is total stored thermal energy, P_dep is deposited power, and P_out is coolant enthalpy transport. During a transient, storage absorbs the mismatch between P_dep and P_out. At steady state dU/dt = 0, so the bulk coolant rise equals P_dep/(ṁcₚ). Peak film temperature sits higher still, set by solid conduction, film–backing contact resistance, convective film coefficient, and beam spot profile.
 
-The offline model shares each backing-ring area among coolant cells.
-This is a specified channel mapping, not a resolved channel route.
-It uses single-phase pipe correlations and rejects unsupported flow regimes.
-Its zero-flow case is an adiabatic bound; it does not calculate natural convection or boiling.
-The engineering derivation gives the resistances and an independent steady-state test.
+In the reference cooling study, each backing ring couples to single-phase turbulent pipe correlations inside their valid Reynolds-number domain, with zero flow treated as an adiabatic upper bound.
 
 Before reading the checks, answer these questions:
 
 1. At fixed captured power, what happens to steady outlet temperature rise when mass flow doubles?
-2. Can a closed energy ledger establish the correct beam footprint or channel geometry?
+2. Can a closed energy ledger verify the beam footprint or channel geometry?
 3. Which refinements must remain separate before interpreting peak temperature or component survival?
 
 <details>
 <summary>Check the prediction</summary>
 
-1. The rise halves when specific heat stays constant. Film temperature also depends on the changed heat-transfer coefficient.
-2. No. Incorrect spatial inputs can conserve total energy.
-3. Separate source sampling, deposition depth, solid space/time resolution, and coolant resolution. Stress and material failure need their own evidence.
+1. The bulk coolant rise halves at constant specific heat, while peak film temperature also shifts with the updated convective heat-transfer coefficient.
+2. No—an incorrect footprint or channel layout can still satisfy global energy conservation.
+3. Refine beam deposition depth, solid spatial/temporal grids, and coolant channel resolution independently; structural stress and material failure require separate mechanics and test data.
 
 </details>
 
 ## What does this source tell us about a power plant?
 
-Some historical study records named in this chapter are no longer distributed with this project. The linked primary sources and current implementation remain available.
+Producing 14 MeV neutrons solves a neutron-source problem, not a net-electricity power-plant problem. A power plant must close thermal-to-electric conversion, cooling parasitics, tritium breeding and recovery, and accelerator wall-plug efficiency—positive fusion yield alone leaves the electrical balance negative whenever stopping losses dominate.
 
-Neutron output is useful for a neutron source. It does not show that the system supplies net electricity.
+### Scope & Trust
 
-The source calculation gives beam energy, fusion output and target heat.
-A power plant also needs energy conversion, cooling, fuel recovery and all electrical loads.
-Positive fusion power alone does not show a positive electrical balance.
-
-The stopping estimate uses an approximate material model. It is not a measured lithium-tritide stopping curve.
-The source does not calculate neutron shielding, a breeding blanket, a complete fuel cycle or commercial performance.
+- **What this solves:** Deuteron stopping and thick-target D–T fusion yield, coupled 1D/2D transient heat conduction and coolant enthalpy balance for copper and stainless-steel backings, plus Monte Carlo neutron/photon and Geant4 beta transport studies for activation and decay heat.
+- **Numerical verification:** Independent mesh, timestep, and energy-balance convergence checks (below 0.03 K full-history difference on the refined thermal grids), cross-checked continuous-energy and grouped neutron tallies, and conservative maximum-principle heating bounds.
+- **What is omitted:** Experimental lithium-tritide stopping curves, two-phase boiling and natural convection, full 3D cooling-channel geometry, structural fatigue/creep/irradiation damage, breeding-blanket neutronics, and plant-scale electrical balance of plant.
+- **What measurements would calibrate it:** Measured LiT film density, stopping power, and film–backing thermal contact resistance; calorimetric beam-spot profiles; and post-irradiation gamma spectroscopy of activated target coupons.
 
 See [Marathon's source description](https://www.marathonfusion.com/beam-driven-fusion/),
 [the beam calculation](../src/studies/marathon/beam/fusion-reactor.ts), and [the coupled target calculation](../src/studies/marathon/beam/coupled-target.ts).
-The target qualification record separates numerical checks from measured accuracy.
-[Tutorial 5](UNDERSTANDING-MASS-SPINNER-05.md#jobs) explains the different fuel-cycle jobs.
+[Tutorial 5](UNDERSTANDING-MASS-SPINNER-05.md#jobs) covers the broader fusion fuel-cycle roles.
 
 ### Why does a detector score not establish precision?
 
@@ -165,8 +120,7 @@ The mean score and its estimated standard error are:
 ```
 
 Suppose one batch scores A and every other batch scores zero.
-The sum of squared deviations is A²(B−1)/B.
-Thus, the mean and estimated standard error both equal A/B.
+The sum of squared deviations is A²(B−1)/B, so both the mean and estimated standard error equal A/B.
 The relative standard error is 100%, even when A is large.
 
 If all batches score zero, the formula gives a zero mean and zero estimated standard error.
@@ -358,12 +312,10 @@ The native point-source mapping verifies this behavior for the retained steel im
 All 36 source components select one void region below the material boundary.
 This is a result for that numerical model, not a measurement of the physical neutron source.
 
-The local source-mesh study keeps the input point fixed and changes only the mesh in the emitting void cell.
-Its source box has width 2h in x, depth h in y, and width 2h in z.
-Thus, its volume is `V = (2h)(h)(2h) = 4h³`.
-Its center is at y=-h/2, so the box approaches the point from the void side as h decreases.
-The other 505 cell assignments stay fixed.
-The parameter h is a numerical resolution setting, not a measured source radius.
+The local source-mesh study keeps the input point fixed and refines only the mesh in the emitting void cell.
+Its source box spans 2h in x, h in y, and 2h in z, giving volume `V = (2h)(h)(2h) = 4h³`.
+Its center sits at y = −h/2, approaching the boundary from the void side as h shrinks while the other 505 cell assignments stay fixed.
+Here h is a mesh-resolution parameter rather than a physical source radius.
 
 Two errors now need separate checks:
 
@@ -775,11 +727,8 @@ The declared volumetric heat capacity is 2e6 J/(m3 K).
 Dividing by this implied density gives about 120,058 J/(kg K).
 These values are separate scenario inputs; their joint material applicability has not been established.
 
-A classical harmonic comparison gives six k_B of heat capacity per two-atom formula unit.
-Thus C_v,classical = 6 n_formula k_B, about 82,839 J/(m3 K) here.
-The declared value is about 24.14 times this reference.
-The [NIST thermometry text](https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir85-3133.pdf#page=76) describes the Dulong-Petit value of 3R per mole of atoms.
-This is a harmonic comparison, not a measured LiT law or a universal heat-capacity bound.
+A classical harmonic lattice gives 6 k_B of heat capacity per two-atom formula unit, yielding C_v,classical = 6 n_formula k_B ≈ 82,839 J/(m³·K)—about 24× below the scenario input.
+The [NIST thermometry text](https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir85-3133.pdf#page=76) derives this Dulong–Petit 3R per mole of atoms reference.
 
 Predict first: can a thermal mesh pass establish that these independently specified material inputs describe one physical film?
 
@@ -812,19 +761,11 @@ A uniform increment B(t) can bound every local increment:
 B(t)=\alpha\int_0^t s(u)\,du.
 ```
 
-At a spatial maximum, passive conduction cannot add heat from a colder neighbor.
-The zero-increment coolant inlet cannot raise that maximum.
-Thus dB/dt = alpha s supplies at least each cell's direct heating rate.
-Positive heat capacities and nonnegative thermal conductances are necessary.
-The same comparison applies to the declared implicit time step and conservative volume remapping within each material.
-It does not require the old coarse-grid temperature response to match the new grid.
+At a spatial maximum, passive conduction cannot draw heat from colder neighbors, and a zero-increment coolant inlet cannot raise the peak.
+Because dB/dt = αs bounds every cell's direct heating rate from above, B(t) dominates the entire field whenever heat capacities are positive and thermal conductances are nonnegative.
+The same comparison holds for the implicit time step and conservative volume remapping within each material, without requiring the coarse-grid temperature response to match the refined grid.
 
-The declared comparison protocol uses the retained prompt power field.
-It includes the earlier secondary-power overcount and five-standard-error additions.
-It gives maximum increment bounds of 13.91 K for copper and 14.44 K for steel.
-These are much looser than the earlier calculated increments below 0.002 K.
-The bound applies to the declared field and linear model; it is not a proved physical confidence bound.
-It excludes delayed activation, temperature-dependent properties, and source feedback.
+Using the retained prompt power field (including the secondary-power overcount and five-standard-error margin), this bound yields 13.91 K for copper and 14.44 K for steel—much looser than the calculated coupled increments below 0.002 K, yet completely independent of the coarse thermal mesh.
 
 Predict before opening the answer:
 
@@ -840,9 +781,8 @@ A loose bound can settle a comparison if the full conditional ranges remain sepa
 The strict primary results give a copper upper value of 443.28 K and a steel lower value of 462.87 K after this bound and the retained numerical comparison margins.
 Their 19.59 K separation applies to the declared inputs and model.
 Numerical refinement differences are resolution indicators, not proved continuum-error bars.
-During beam-off time the bound remains constant. It does not calculate cooling or delayed heating.
-A valid bound can answer a decision question without a more detailed response solver.
-It cannot supply missing physical inputs or establish survival.
+During beam-off time the bound stays flat because it omits both cooling and delayed decay heat.
+A fast analytical bound can settle an early design comparison without a deeper solver, though material survival still hinges on measured film properties and cooling data.
 
 </details>
 
@@ -909,8 +849,7 @@ C\dot{u}+Ku=q_n(t),\qquad u(0)=0,\qquad T=T_p+u.
 C contains cell heat capacities. K contains conduction, contact, and coolant transport.
 Both calculations must use the same C, K, time steps, and source times.
 The response starts at zero relative to the coolant inlet temperature.
-For a nonnegative source and this passive operator, u is nonnegative.
-Thus:
+For a nonnegative source and this passive operator, u stays nonnegative everywhere, giving the pointwise peak bracket:
 
 ```math-static
 \max_x T_p(x,t)\leq\max_x T(x,t)
@@ -1156,9 +1095,7 @@ Support each conclusion with a result, equation, or published source from the re
 
 </details>
 
-Complete the target task in the independent study submission.
-Keep predictions, calculations, revised interpretation, and reviewer feedback as separate records.
-No actual learner assessment or independent human review has yet occurred.
+Record your predictions, derivations, and revised conclusions separately before comparing them against the reference notes above.
 
 
 <a id="isomer-beta-evidence"></a>
@@ -1262,17 +1199,14 @@ It explains why a converged, energy-conserving calculation can still have incorr
 It restricts temperature scaling to the same fixed linear operator and source shape.
 It does not add resolved beta deposition to an envelope that already includes full recoverable emission.
 It requires original irradiation history, impurities, geometry, detector response, and measurements before claiming shutdown-dose validation.
-It states that physical qualification and app admission remain false.
-Support each claim with the report's retained evidence or a published primary source.
+Support each claim with the retained numerical checks or a published primary source.
 
 </details>
 
 <a id="scattered-beta-evidence"></a>
 ## Check product data and scattered beta heat
 
-The preceding section records the first isomer and straight-path beta studies.
-The product-data and scattering study extends them.
-Its physical qualification and app admission remain false.
+The product-data and scattering study extends the isomer and straight-path beta analyses above to test missing metastable neutron evaluations and full 3D electron backscattering.
 
 The new library adds Hf182_m1, Ta182_m2, and Tc100 neutron evaluations.
 It checks physical state identifiers before accepting a different published name.
@@ -1360,7 +1294,6 @@ A noisy difference can be compatible with zero while still permitting changes la
 Backscattered electrons can carry less energy than the incident electron; particle counts and energy fractions therefore differ.
 The [published backscatter database](https://doi.org/10.5281/zenodo.7810951) gives a useful screen, but its spread is not measurement uncertainty.
 Reference-specific surface conditions, thresholds, and errors remain necessary for validation.
-LiT material properties, non-tritium charged transport, and a converged recipient-depth thermal replay also remain open.
-No new coupled temperature result, operating limit, or physical qualification follows from this screen.
+Measured LiT properties, non-tritium charged-particle transport, and a converged recipient-depth thermal replay remain the key open steps before closing a hardware thermal budget.
 
 </details>

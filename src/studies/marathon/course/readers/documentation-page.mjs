@@ -9,19 +9,19 @@ const {PROJECT_ROUTES}=/** @type {typeof import('../project-learning.ts')} */(aw
 function page(title,body,chapters,library=false,math=false){
  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(title)} · Atom Planetarium</title><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/src/platform/shell/tokens.css"><link rel="stylesheet" href="/src/platform/shell/shell.css"><link rel="stylesheet" href="/guide.css">${library?'<link rel="stylesheet" href="/documentation.css">':''}${math?'<link rel="stylesheet" href="/katex/katex.min.css"><link rel="stylesheet" href="/equation-plots.css">':''}<script type="module" src="/src/studies/marathon/course/guide-reader.ts"></script></head><body class="walkthrough${library?' documentation-library':''}"><header><a class="brand" href="/" target="_top">atom planetarium</a><a href="/marathon.html" target="_top" data-guide-simulator>Simulator ↗</a><a href="/learn.html">Docs & tutorials</a></header><main><h1>${escape(title)}</h1><p id="reader-status" role="status" aria-live="polite"></p>${library?'':guideContents(chapters)}${body}</main><footer><a href="/learn.html">Docs & tutorials</a>${library?' · <a href="/studies.html">Supporting studies and research</a>':''}</footer></body></html>`;
 }
-const generalDocs=[
- ['/plasma-modeling.html','Plasma modeling','Choose a model from the forces, collisions, and scales that matter.'],
- ['/how-it-works.html','Methods and assumptions','What the simulations calculate, and where their assumptions apply.'],
- ['/guide.html#views','Controls and plots','How to use the workspace and read its outputs.'],
- ['/qualification.html','Evidence and accuracy','Compare numerical checks with experimental evidence.'],
+const marathonGuides=[
+ ['/plasma-modeling.html','Plasma modeling','Choose a plasma model from the forces, collisions, and length scales that govern the device.'],
+ ['/how-it-works.html','Methods and equations','What the centrifuge solver computes, how the balances close, and where the model applies.'],
+ ['/guide.html#views','Controls and plots','How to navigate the 3D centrifuge workspace, playback bar, and diagnostic plots.'],
+ ['/qualification.html','Verification and accuracy','Compare numerical convergence checks against experimental references.'],
 ];
 const {STUDY_CATALOG}=/** @type {typeof import('../../../../platform/shell/catalog.js')} */(await tsImport('../../../../platform/shell/catalog.ts',import.meta.url));
-const models=STUDY_CATALOG.map(study=>({...study.documentation,href:study.href}));
+const models=STUDY_CATALOG.map(study=>({...study.documentation,href:study.href,image:study.image,imageWidth:study.imageWidth,imageHeight:study.imageHeight,modality:study.modality,question:study.question}));
 /** Build the documentation library without loading a simulation. @returns {string} */
 export function documentationPage(){
- const docs=`<section aria-labelledby="documentation"><h2 id="documentation">General documentation</h2><div class="documentation-links">${generalDocs.map(([href,title,text])=>`<a href="${href}"><h3>${title}</h3><p>${text}</p></a>`).join('')}</div></section>`;
- const gallery=`<section aria-labelledby="models"><h2 id="models">Choose a task</h2><ul>${models.map(model=>`<li><strong>${model.title}</strong>: ${model.reading.map(([href,label])=>`<a href="${href}">${label}</a>`).join(' · ')}</li>`).join('')}</ul></section>`;
- return page('Docs & tutorials',docs+gallery,[],true);
+ const studies=`<section aria-labelledby="models"><h2 id="models">Atom Planetarium Studies</h2><div class="model-library">${models.map(model=>`<article><a class="model-preview" href="${escape(model.href)}" target="_top"><img src="${escape(model.image)}" alt="" width="${model.imageWidth}" height="${model.imageHeight}" decoding="async"></a><h3><a href="${escape(model.href)}" target="_top">${escape(model.title)}</a></h3><p>${escape(model.question)}</p><nav aria-label="${escape(model.title)} reading">${model.reading.map(([href,label])=>`<a href="${escape(href)}">${escape(label)}</a>`).join('')}</nav></article>`).join('')}</div></section>`;
+ const docs=`<section aria-labelledby="documentation"><h2 id="documentation">Marathon Plasma Centrifuge Guides</h2><div class="documentation-links">${marathonGuides.map(([href,title,text])=>`<a href="${href}"><h3>${title}</h3><p>${text}</p></a>`).join('')}</div></section>`;
+ return page('Docs & tutorials',studies+docs,[],true);
 }
 /** Preserve specialist routes and exercises outside the main library. @returns {string} */
 export function studiesPage(){

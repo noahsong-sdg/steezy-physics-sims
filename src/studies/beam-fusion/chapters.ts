@@ -1,13 +1,17 @@
 /**
- * Complete technical curriculum for the IPR 14-MeV D-T Accelerator Neutron Generator
+ * Technical curriculum for the IPR 14-MeV D-T Accelerator Neutron Generator
  * (S. Vala et al., Fusion Engineering and Design 217, 2025, 115158):
- *  - 18 inspectable 3D CAD subsystems (all 14 numbered Fig. 1 items + 4 cross-cutting architectures)
- *  - 10 guided walkthrough chapters ("Follow a Deuteron") with engineering choices, failure modes,
- *    KaTeX equations, empirical paper charts, and 1-question Socratic Defense checks.
+ *  - 18 inspectable 3D CAD subsystems across all three electrical potentials
+ *  - 6 causal "Bottleneck -> Experiment -> Fix" guided walkthrough chapters
+ *    with embedded live experiment hooks, KaTeX equations, empirical overlays,
+ *    and Socratic Defense checks.
  */
 import type {StageLens} from './accelerator-stage.js';
 
 export type ChartId =
+  | 'sigma-stopping'
+  | 'fig2-schematic'
+  | 'emittance'
   | 'solenoid-sweep'
   | 'mw-power-sweep'
   | 'gas-flow-sweep'
@@ -16,6 +20,14 @@ export type ChartId =
   | 'stationary-yield'
   | 'rotating-energy'
   | 'rotating-current';
+
+export type EmbeddedControlId =
+  | 'accel-kv'
+  | 'mass-sep'
+  | 'solenoid'
+  | 'hv-voltage'
+  | 'target-mode'
+  | 'sota-jump';
 
 export interface SubsystemSpec {
   readonly id: string;
@@ -49,6 +61,8 @@ export interface WalkthroughChapter {
   readonly equationLatex: string;
   readonly equationCaption: string;
   readonly chartId?: ChartId;
+  readonly embeddedControl?: EmbeddedControlId;
+  readonly predictPrompt?: string;
   readonly defense: DefenseQuestion;
 }
 
@@ -58,9 +72,9 @@ export const SUBSYSTEMS: readonly SubsystemSpec[] = [
     figNumber: '#1',
     name: '350 kV Isolation Transformer Bank',
     potentialLabel: '300 kV',
-    summary: 'Three oil-filled high-voltage isolation transformers (two 7.5 kVA + one 15 kVA = 30 kVA total) delivering standard AC domestic power up to the 300 kV floating HV deck.',
-    designChoice: 'Floating all ECRIS, LEBT magnet supplies, CompactRIO electronics, and water chiller at 300 kV avoids running a 300 kV motor-generator shaft. Cables exit the common HV secondary terminal inside a 4-inch metallic conduit held at exact deck equipotential.',
-    failureMode: 'Any potential difference between the conduit, common terminal, and HV deck sparks across the AC insulation; inadequate standoff oil/porcelain margin flashes over during 300 kV conditioning.',
+    summary: 'Three oil-filled high-voltage isolation transformers (two 7.5 kVA plus one 15 kVA, 30 kVA total) carry ordinary AC utility power across the 300 kV gap up to the floating HV deck.',
+    designChoice: 'Floating the ion source, LEBT magnet supplies, CompactRIO crate, and water chiller at +300 kV avoids mechanical insulating shafts. All AC feeders leave the common secondary terminal inside a 4-inch metallic conduit held at deck equipotential.',
+    failureMode: 'Any voltage difference between the conduit, common terminal, and HV deck punches straight through standard 600 V cable insulation; low oil or porcelain standoff margin flashes over during 300 kV conditioning.',
     specs: [
       {label: 'Isolation Rating', value: '350 kV, 30 kVA'},
       {label: 'Units', value: '2 × 7.5 kVA + 1 × 15 kVA'},
@@ -73,9 +87,9 @@ export const SUBSYSTEMS: readonly SubsystemSpec[] = [
     figNumber: '#2',
     name: '300 kV, 50 mA Cockcroft–Walton HVPS',
     potentialLabel: '300 kV',
-    summary: 'FUG cascade voltage-multiplying DC high-voltage power supply that lifts the entire HV deck and ion source up to +300 kV relative to earth ground.',
-    designChoice: 'A Cockcroft–Walton diode–capacitor multiplier delivers low voltage ripple, tight regulation, and high reliability at 50 mA continuous load (15 kW DC), remotely controlled via RS-232 with hardware interlocks.',
-    failureMode: 'High voltage ripple modulates ion energy across the D–T cross-section resonance and causes chromatic defocusing inside the MEBT quadrupole triplet.',
+    summary: 'A FUG cascade voltage-multiplying DC supply that lifts the entire high-voltage deck and ion source up to +300 kV above earth ground.',
+    designChoice: 'The Cockcroft–Walton diode–capacitor stack delivers tight voltage regulation and low ripple at 50 mA continuous load (15 kW DC), driven remotely over RS-232 behind hardware safety interlocks.',
+    failureMode: 'Excessive voltage ripple shifts deuteron energy across the D–T cross-section slope and introduces chromatic defocusing in the grounded MEBT quadrupole triplet.',
     specs: [
       {label: 'Make / Topology', value: 'FUG Cockcroft–Walton cascade'},
       {label: 'Rating', value: '300 kV, 50 mA (15 kW)'},
@@ -88,9 +102,9 @@ export const SUBSYSTEMS: readonly SubsystemSpec[] = [
     figNumber: '#3',
     name: '2.45 GHz SILHI ECRIS & Extraction Solenoid',
     potentialLabel: '300 kV',
-    summary: 'Pantechnik SILHI 2.45 GHz Electron Cyclotron Resonance Ion Source paired with a 15–38 kV extraction gap and 180–240 A focusing solenoid.',
-    designChoice: 'At 2.45 GHz, electron cyclotron resonance occurs at B = 87.5 mT, generating a dense, filament-free, long-life deuterium plasma yielding up to 20 mA (14 mA mixed in commissioning) with high monatomic D⁺ fraction.',
-    failureMode: 'Mistuning solenoid current against extraction voltage shifts the plasma meniscus and over-focuses or clips the beam before the 90° magnet; excess gas flow spikes molecular D₂⁺/D₃⁺ and charge-exchange losses.',
+    summary: 'A Pantechnik SILHI 2.45 GHz Electron Cyclotron Resonance Ion Source paired with a 15–38 kV extraction gap and a 180–240 A focusing solenoid.',
+    designChoice: 'Resonant microwave heating at 2.45 GHz (B = 87.5 mT) sustains a dense, filament-free deuterium plasma capable of 20 mA (14 mA mixed during commissioning) with a high monatomic D⁺ fraction and multi-hour stability.',
+    failureMode: 'Mismatching solenoid current to extraction voltage shifts the plasma meniscus and over-focuses or clips the beam ahead of the 90° dipole; excessive D₂ gas flow swells molecular ion fractions and charge-exchange losses.',
     specs: [
       {label: 'Source Model', value: 'Pantechnik SILHI, 2.45 GHz'},
       {label: 'Design / Tested Current', value: '20 mA max / 14 mA mixed extracted'},
@@ -103,9 +117,9 @@ export const SUBSYSTEMS: readonly SubsystemSpec[] = [
     figNumber: '#4',
     name: '90° Bending Magnet (Mass Analyzer)',
     potentialLabel: '300 kV',
-    summary: 'C-yoke dipole magnet on the HV deck that bends pure D⁺ by 90° into the main beamline while rejecting molecular D₂⁺ and D₃⁺ ions. Its 4 top fiducials define the 2818 mm hall reference plane.',
-    designChoice: 'Only monatomic D⁺ gets the full 250–300 keV per deuteron. Molecular D₂⁺ splits its energy in half upon hitting the TiT lattice (E/2 per D), contributing almost no D–T fusion while dumping heat and outgassing tritium.',
-    failureMode: 'Accelerating unseparated D₂⁺/D₃⁺ wastes HVPS current, heats the TiT surface unnecessarily, accelerates tritium depletion, and degrades target lifetime.',
+    summary: 'A C-yoke dipole magnet on the HV deck that steers pure D⁺ by 90° into the main beamline while rejecting molecular D₂⁺ and D₃⁺ ions. Four top fiducials define the 2818 mm hall reference plane.',
+    designChoice: 'Only monatomic D⁺ carries the full 250–300 keV per deuteron. Molecular D₂⁺ splits into two E/2 deuterons on impact, delivering full beam heat to the TiT film for a fraction of the neutron yield.',
+    failureMode: 'Letting unseparated D₂⁺ and D₃⁺ enter the column wastes HVPS current, heats the TiT surface unnecessarily, drives tritium desorption, and cuts target lifetime.',
     specs: [
       {label: 'Species Separation', value: '14 mA mixed → 11 mA pure D⁺'},
       {label: 'Larmor Rigidity Ratio', value: 'R(D⁺) : R(D₂⁺) : R(D₃⁺) = 1 : √2 : √3'},
@@ -118,14 +132,14 @@ export const SUBSYSTEMS: readonly SubsystemSpec[] = [
     figNumber: '#5',
     name: 'HV Deck Support Structure (7× Twin Insulators)',
     potentialLabel: '150 kV Graded',
-    summary: 'Seven twin ribbed porcelain insulator columns plus a PTFE stand holding the multi-ton HV deck 1205 mm above the hall floor.',
-    designChoice: 'Splitting each column into two stacked porcelain insulators joined by a zinc-steel middle flange divides the 300 kV standoff cleanly into two 150 kV stages, cutting electric-field crowding near the floor and deck corners.',
-    failureMode: 'Uneven floor shimming stresses brittle porcelain in tension; skipping the 150 kV mid-plane divider concentrates electric field at the top flange and triggers surface flashover.',
+    summary: 'Seven twin ribbed porcelain insulator columns and a PTFE stand lift the multi-ton HV deck 1205 mm above the concrete hall floor.',
+    designChoice: 'Stacking two porcelain insulators per column around a zinc-steel mid-flange splits the 300 kV standoff into two graded 150 kV tiers, preventing electric-field crowding at the upper flange.',
+    failureMode: 'Poor floor shimming loads brittle porcelain in tension; omitting the 150 kV mid-plane divider concentrates electric stress across the top insulator and triggers surface flashover.',
     specs: [
       {label: 'Columns', value: '7 twin porcelain insulators + PTFE stand'},
-      {label: 'Floor-to-Deck Height', value: '1205 mm (floor shims tapped)'},
+      {label: 'Floor-to-Deck Height', value: '1205 mm (floor-shimmed bases)'},
       {label: 'Voltage Grading', value: '0 V floor · 150 kV mid-flange · 300 kV top'},
-      {label: 'Hall Anchors', value: '29 drilled coordinate points (Fig. 3)'},
+      {label: 'Hall Anchors', value: '29 laser-surveyed floor anchor points'},
     ],
   },
   {
@@ -133,9 +147,9 @@ export const SUBSYSTEMS: readonly SubsystemSpec[] = [
     figNumber: '#6',
     name: 'HV Bleeder Resistor Column',
     potentialLabel: '150 kV Graded',
-    summary: 'High-resistance graded discharge column bridging the 300 kV deck, 150 kV mid-plane, and earth ground.',
-    designChoice: 'Provides a deterministic resistive path that pins the 150 kV mid-flange potential against stray leakage currents and safely drains stored electrostatic capacitance on the HV deck during shutdown.',
-    failureMode: 'Without bleeder grading, surface humidity variations make the two porcelain halves share voltage unevenly; stored charge after HVPS trip remains lethal to personnel.',
+    summary: 'A high-resistance graded discharge column bridging the 300 kV deck, the 150 kV mid-plane ring, and earth ground.',
+    designChoice: 'Sets a deterministic resistive divider that locks the mid-flange at 150 kV regardless of humidity-driven surface leakage, and drains stored electrostatic capacitance safely after shutdown.',
+    failureMode: 'Without resistive grading, surface moisture unbalances the two porcelain halves; without a bleeder path, trapped deck capacitance stays lethal after the HVPS trips off.',
     specs: [
       {label: 'Function', value: '150 kV voltage division & safe discharge'},
       {label: 'Mounting', value: 'Vertical air-insulated column beside deck'},
@@ -146,9 +160,9 @@ export const SUBSYSTEMS: readonly SubsystemSpec[] = [
     figNumber: '#7',
     name: '300 kV HV Deck & 6-in Corona Rings',
     potentialLabel: '300 kV',
-    summary: 'Elevated 3584 × 3784 × 3857 mm metallic platform enclosed in 6-inch OD (2 mm wall) AISI 304 stainless-steel corona tubing at both 300 kV and 150 kV levels.',
-    designChoice: 'Large-radius (r = 76.2 mm) polished stainless tubes cap the surface electric field well below air breakdown (~30 kV/cm), enclosing every sharp cabinet corner, bolt, and chiller edge inside a smooth Faraday-like 300 kV envelope.',
-    failureMode: 'Any exposed sharp edge at 300 kV initiates audible corona discharge, ozone/NOₓ production, HVPS current drain, and sudden air arcs to the hall walls.',
+    summary: 'An elevated 3584 × 3784 × 3857 mm metallic platform framed by 6-inch OD (2 mm wall) AISI 304 stainless-steel corona tubing at both 300 kV and 150 kV tiers.',
+    designChoice: 'Large-radius (r = 76.2 mm) polished stainless tubes hold peak surface electric fields well below air breakdown (~30 kV/cm), shielding every cabinet edge, bolt head, and chiller corner inside a smooth equipotential envelope.',
+    failureMode: 'Any exposed sharp corner at 300 kV initiates hissing corona discharge, ozone/NOₓ generation, parasitic HVPS current drain, and sudden air arcs to the hall walls.',
     specs: [
       {label: 'Envelope (W × L × H)', value: '3584 × 3784 × 3857 mm'},
       {label: 'Corona Tubing', value: 'AISI 304 SS, 6-in OD, 2 mm wall'},
@@ -161,13 +175,13 @@ export const SUBSYSTEMS: readonly SubsystemSpec[] = [
     figNumber: '#8',
     name: 'LEBT Beam Diagnostic System',
     potentialLabel: '300 kV',
-    summary: 'UHV diagnostic tank immediately downstream of the 90° bending magnet housing X–Y emittance slits, a wire beam profile monitor (BPM), and a retractable Faraday cup.',
-    designChoice: 'Characterizing pure D⁺ current, elliptical profile (10.8 × 7.4 mm), and normalized RMS emittance (0.27 / 0.32 π mm·mrad) before the 300 kV acceleration column lets operators match beam Twiss parameters before high-energy losses can activate hardware.',
-    failureMode: 'Injecting a mismatched or diverging low-energy beam into the NEC column scrapes the internal accelerating electrodes, triggering secondary electron emission and HV breakdown.',
+    summary: 'An ultra-high-vacuum diagnostic chamber right after the 90° analyzer containing X–Y emittance slits, a wire beam profile monitor (BPM), and a retractable Faraday cup.',
+    designChoice: 'Measuring pure D⁺ current, elliptical spot size (10.8 × 7.4 mm), and normalized RMS emittance (0.27 / 0.32 π·mm·mrad) at 37 keV lets operators verify beam optics before energizing the 300 kV column.',
+    failureMode: 'Sending a mismatched, diverging beam into the NEC column scrapes internal electrodes, liberating secondary electrons that trigger X-ray bursts and high-voltage breakdown.',
     specs: [
       {label: 'Instruments', value: 'X–Y slit-wire scanner, BPM, Faraday cup'},
       {label: 'Optimized Beam Width', value: '10.8 mm (X) × 7.4 mm (Y) @ 9.6 mA'},
-      {label: 'Normalized Emittance', value: '0.27 (X) / 0.32 (Y) π mm·mrad @ 9 mA'},
+      {label: 'Normalized Emittance', value: '0.27 (X) / 0.32 (Y) π·mm·mrad @ 9 mA'},
       {label: 'Twiss (X / Y)', value: 'α = −1.63/−2.12 · β = 0.53/0.62'},
     ],
   },
@@ -176,9 +190,9 @@ export const SUBSYSTEMS: readonly SubsystemSpec[] = [
     figNumber: '#9',
     name: 'LEBT Quadrupole Triplet Magnet',
     potentialLabel: '300 kV',
-    summary: 'Three alternating-gradient quadrupole magnets on the HV deck matching the analyzed 35–38 keV D⁺ beam into the electrostatic acceleration column.',
-    designChoice: 'Because a single quadrupole focuses in one transverse plane while defocusing in the other, a triplet provides independent X and Y waist control to match the asymmetric beam exiting the 90° sector dipole into the circular column aperture.',
-    failureMode: 'Poor quadrupole matching produces an oversized or astigmatic waist inside the 4-stage column, dropping transmission from LEBT (11 mA) to MEBT (8 mA) sharply.',
+    summary: 'Three alternating-gradient quadrupole magnets on the floating deck that match the analyzed 35–38 keV D⁺ beam into the electrostatic acceleration column.',
+    designChoice: 'Each quadrupole focuses in one transverse plane while defocusing in the orthogonal plane; combining three gives independent horizontal and vertical waist control to match the asymmetric dipole exit beam into a round column aperture.',
+    failureMode: 'Poor matching creates an oversized or astigmatic envelope inside the 4-stage column, collapsing LEBT-to-MEBT transmission from 11 mA down to a fraction of design current.',
     specs: [
       {label: 'Configuration', value: 'Alternating-gradient triplet on HV deck'},
       {label: 'Role', value: 'Transverse phase-space matching to NEC column'},
@@ -190,9 +204,9 @@ export const SUBSYSTEMS: readonly SubsystemSpec[] = [
     figNumber: '#10',
     name: '300 kV NEC Electrostatic Acceleration Column',
     potentialLabel: '300 → 0 kV',
-    summary: 'Four National Electrostatics Corp. (NEC) UHV acceleration tubes bolted in series, each rated 75 kV in air, dropping the beam from +300 kV down to earth ground.',
-    designChoice: 'Multiple external air-side resistor strings enforce a uniform potential gradient across all four 75 kV tubes, while shaped internal electrodes provide simultaneous electrostatic acceleration and weak radial focusing under 10⁻⁷ mbar UHV.',
-    failureMode: 'Uneven resistor grading over-volts one tube above 75 kV in air; poor vacuum or beam scraping spawns back-streaming electrons that generate intense bremsstrahlung X-rays and trip the HVPS.',
+    summary: 'Four National Electrostatics Corp. (NEC) UHV acceleration tubes bolted in series, each rated 75 kV in ambient air, accelerating pure D⁺ from +300 kV down to 0 V ground.',
+    designChoice: 'External air-side resistor ladders enforce a uniform potential step across all four 75 kV tubes, while contoured internal electrodes provide weak radial electrostatic focusing alongside axial acceleration at 10⁻⁷ mbar.',
+    failureMode: 'An open grading resistor pushes an adjacent tube above 75 kV in air and triggers flashover; poor vacuum or beam scraping spawns back-streaming electrons that generate intense bremsstrahlung X-rays.',
     specs: [
       {label: 'Tubes', value: '4 × NEC electrostatic tubes (75 kV/tube in air)'},
       {label: 'Holding Voltage', value: '300 kV total in ambient air'},
@@ -205,9 +219,9 @@ export const SUBSYSTEMS: readonly SubsystemSpec[] = [
     figNumber: '#11',
     name: 'MEBT Diagnostics, NPCT & Gate Valves',
     potentialLabel: '0 V Ground',
-    summary: 'Grounded post-acceleration diagnostic tank with BPM, Faraday cup, non-interceptive DC current transformer (NPCT), and two vacuum gate valves.',
-    designChoice: 'Gate Valve #1 isolates the UHV acceleration column from MEBT maintenance, while Gate Valve #2 isolates the radioactive tritium target chamber so TiT targets can be swapped without venting the entire accelerator.',
-    failureMode: 'Venting the column during target replacement ruins weeks of UHV/HV conditioning; tritium back-migration without Gate Valve #2 contaminates the MEBT pumps.',
+    summary: 'A grounded post-acceleration diagnostic tank housing a wire BPM, Faraday cup, non-interceptive DC current transformer (NPCT), and two pneumatic vacuum gate valves.',
+    designChoice: 'Gate Valve #1 isolates the UHV acceleration column during MEBT work, while Gate Valve #2 seals off the radioactive tritium target chamber so depleted TiT targets can be swapped without venting the accelerator.',
+    failureMode: 'Venting the NEC column during routine target swaps wipes out weeks of UHV/HV conditioning; omitting Gate Valve #2 allows tritium to migrate back into the MEBT pumps.',
     specs: [
       {label: 'Diagnostics', value: 'BPM, Faraday cup, NPCT current monitor'},
       {label: 'Vacuum Isolation', value: '2 pneumatic gate valves (column & target)'},
@@ -219,9 +233,9 @@ export const SUBSYSTEMS: readonly SubsystemSpec[] = [
     figNumber: '#12',
     name: 'MEBT Quadrupole Triplet Magnet',
     potentialLabel: '0 V Ground',
-    summary: 'Three grounded quadrupole magnets commissioned across 100, 200, and 300 keV phases to focus the accelerated D⁺ beam onto the tritium target.',
-    designChoice: 'Magnetic rigidity scales as √E, so the MEBT triplet is re-tuned in three energy phases (100 → 200 → 300 keV) to keep a controlled spot diameter on the TiT target without peaking the local heat flux.',
-    failureMode: 'Over-focusing to a pinpoint spot melts or thermally outgasses tritium from the TiT layer in seconds; under-focusing scrapes the target aperture flange.',
+    summary: 'Three grounded quadrupole magnets commissioned across 100, 200, and 300 keV energy phases to control the beam spot on the tritium target.',
+    designChoice: 'Because magnetic rigidity scales as √E, re-tuning the grounded triplet at each energy phase keeps a controlled elliptical footprint on the TiT track without peaking local heat flux.',
+    failureMode: 'Over-focusing to a pinpoint cooks tritium out of the TiT layer in seconds; under-focusing clips the target aperture flange and activates copper hardware.',
     specs: [
       {label: 'Commissioning Phases', value: '100 keV → 200 keV → 300 keV'},
       {label: 'Power Supplies', value: 'Grounded Sigmaphi supplies via CompactRIO'},
@@ -232,9 +246,9 @@ export const SUBSYSTEMS: readonly SubsystemSpec[] = [
     figNumber: '#13',
     name: 'Switching Magnet',
     potentialLabel: '0 V Ground',
-    summary: 'Grounded H-frame dipole magnet downstream of the MEBT triplet that steers the accelerated beam cleanly onto the rotating tritium target or auxiliary beam ports.',
-    designChoice: 'Allows fine horizontal steering and future multi-port experimental lines (e.g., cross-section foils, TBM mock-ups, or isotope irradiation stations) from a single accelerator.',
-    failureMode: 'Stray magnetic ripple shifts the beam off the active rotating TiT track onto the copper clamping ring, collapsing neutron yield.',
+    summary: 'A grounded H-frame dipole magnet between the MEBT triplet and target gate valve that steers the accelerated beam onto the rotating TiT track or auxiliary ports.',
+    designChoice: 'Provides fine horizontal steering onto the annular target track and opens expansion to secondary experimental beamlines (activation foils, test-blanket mock-ups, or detector calibrations).',
+    failureMode: 'Power-supply ripple walks the beam off the active tritiated annulus onto the copper clamp ring, collapsing neutron yield and risking local overheating.',
     specs: [
       {label: 'Position', value: 'Between MEBT triplet and target gate valve'},
       {label: 'Alignment', value: 'Laser-tracked to 0.1 mm from 90° magnet datum'},
@@ -245,14 +259,14 @@ export const SUBSYSTEMS: readonly SubsystemSpec[] = [
     figNumber: '#14',
     name: 'Rotating Water-Cooled Tritium Target (TiT)',
     potentialLabel: '0 V Ground',
-    summary: 'Solid titanium-tritide (TiT, T/Ti ≥ 1.5) target on a water-cooled copper backing—commissioned first as a 48.6 Ci stationary 40 mm disc and then upgraded to a 270 Ci rotating target.',
-    designChoice: 'At 250 keV and 8 mA, the beam deposits 2.0 kW into a ~0.63 cm² spot (~32 MW/m² stationary!). Rotating the 270 Ci target spreads heat over a continuous ring (~14× larger area), keeping TiT below its ~200 °C thermal outgassing cliff and unlocking 1.4 × 10¹² n/s.',
-    failureMode: 'Exceeding ~200 °C thermally desorbs tritium from TiT into the vacuum pumps, permanently killing target yield and creating a tritium exhaust burden for the THRS.',
+    summary: 'A solid titanium-tritide (TiT, T/Ti ≥ 1.5) film on a chilled copper backing—commissioned first as a 48.6 Ci stationary 40 mm disc and then upgraded to a 270 Ci rotating target.',
+    designChoice: 'At 250 keV and 8 mA, 2.0 kW into a 0.63 cm² spot generates ~32 MW/m² stationary. Spinning the 270 Ci target spreads that heat over a ~14.5× wider annular ring (~2.2 MW/m²), holding TiT below its ~200 °C thermal desorption cliff to sustain 1.44 × 10¹² n/s.',
+    failureMode: 'Crossing ~200 °C drives tritium out of the titanium lattice into the vacuum pumps, permanently degrading yield and burdening the Tritium Handling & Recovery System (THRS).',
     specs: [
       {label: 'Stationary Test Target', value: '48.6 ± 2 Ci, 40 mm dia → 1.56 × 10¹¹ n/s'},
-      {label: 'Rotating Target', value: '270 Ci TiT (T/Ti ≥ 1.5) → 1.4 × 10¹² n/s'},
+      {label: 'Rotating Target', value: '270 Ci TiT (T/Ti ≥ 1.5) → 1.44 × 10¹² n/s'},
       {label: 'Continuous / Design', value: '1.2 × 10¹² n/s avg · 5 × 10¹² n/s design'},
-      {label: 'Cooling', value: 'High-velocity chilled water through Cu backing'},
+      {label: 'Cooling & Exhaust', value: 'High-velocity chilled water + THRS recovery'},
     ],
   },
   {
@@ -260,13 +274,13 @@ export const SUBSYSTEMS: readonly SubsystemSpec[] = [
     figNumber: 'V1–4',
     name: '4-Station UHV Vacuum System',
     potentialLabel: '3-Potential',
-    summary: 'Four identical pumping stations (2 on the 300 kV LEBT deck, 2 on the grounded MEBT/target line), each pairing a 700 L/s turbomolecular pump with a 15 m³/h oil-free scroll pump.',
-    designChoice: 'Oil-free scroll roughing prevents hydrocarbon back-streaming that would carbon-foul the TiT surface and degrade HV insulators; differential pumping across LEBT removes neutral D₂ gas from the ECRIS before the 300 kV column reaches 10⁻⁷ mbar.',
-    failureMode: 'High residual gas pressure in the column causes D⁺ charge exchange (creating neutral atoms that miss downstream magnets) and high-voltage vacuum arcs.',
+    summary: 'Four identical pumping stations—two on the 300 kV LEBT deck and two on the grounded MEBT/target line—each pairing a 700 L/s turbomolecular pump with a 15 m³/h oil-free scroll pump.',
+    designChoice: 'Oil-free scroll backing prevents hydrocarbon vapors from carbon-fouling the TiT film or tracking across HV ceramics, while differential pumping clears neutral D₂ gas from the ECRIS before the column reaches 10⁻⁷ mbar.',
+    failureMode: 'Elevated residual gas pressure inside the 300 kV column causes D⁺ charge exchange (neutral atoms fly straight past downstream magnets) and vacuum arcs.',
     specs: [
       {label: 'Pumping Stations', value: '4 × (700 L/s TMP + 15 m³/h oil-free scroll)'},
       {label: 'Base Pressure', value: '10⁻⁷ mbar prior to beam extraction'},
-      {label: 'Gauges & Valves', value: 'Full-range + Pirani gauges, roughing isolation valves'},
+      {label: 'Gauges & Valves', value: 'Full-range + Pirani gauges, roughing valves'},
     ],
   },
   {
@@ -274,9 +288,9 @@ export const SUBSYSTEMS: readonly SubsystemSpec[] = [
     figNumber: 'C1–3',
     name: '3-Potential Control & Optical-Fiber Architecture',
     potentialLabel: '3-Potential',
-    summary: 'Cosy Lab / NI CompactRIO control network split across three reference potentials—300 kV HV Deck, 0 V Hall Ground, and Control Room PC—bridged solely by dielectric optical fiber (Fig. 2).',
-    designChoice: 'Standard copper Ethernet cannot cross a 300 kV potential jump. Running TCP/IP over optical fiber between the HV Deck Ethernet switch and Ground Ethernet switch gives full real-time control of ECRIS, Sigmaphi supplies, Faraday cups, and interlocks with zero galvanic path.',
-    failureMode: 'Any metallic sensor cable or ground loop crossing the HV gap destroys control electronics during a single 300 kV spark.',
+    summary: 'A Cosy Lab and NI CompactRIO control network spanning three isolated potentials—the +300 kV HV deck, 0 V hall ground, and control room—linked exclusively across the high-voltage gap by dielectric optical fiber.',
+    designChoice: 'Copper Ethernet cannot survive a 300 kV potential jump. Bridging the HV-deck and ground Ethernet switches with optical fiber preserves full real-time telemetry and interlock control with zero galvanic path.',
+    failureMode: 'Any metallic sensor wire or accidental ground loop crossing the 300 kV gap destroys control crates during a single high-voltage spark.',
     specs: [
       {label: 'Hardware Platform', value: 'NI CompactRIO + Sigmaphi PS + JXC918'},
       {label: 'Software / Integrator', value: 'Cosy Lab Beamline GUI + ECR GUI + Archive'},
@@ -288,9 +302,9 @@ export const SUBSYSTEMS: readonly SubsystemSpec[] = [
     figNumber: 'D1–3',
     name: 'Associated Alpha, Diamond & He-3 Diagnostics',
     potentialLabel: '0 V Ground',
-    summary: 'Three cross-calibrated neutron yield diagnostics: an Associated Alpha Diagnostic (AAD) at 200 ± 1 cm and 150° backward, a close-in diamond detector, and a ³He proportional counter.',
-    designChoice: 'Every D(T,n)⁴He reaction creates one 14.1 MeV neutron and one ~3.5 MeV alpha particle nearly back-to-back. Counting alphas in a known tiny solid angle at 150° gives an absolute, scatter-free neutron yield calibration independent of room return!',
-    failureMode: 'Relying solely on moderated ³He counters without AAD calibration introduces large systematic errors from neutrons back-scattering off the 15 × 15 m concrete hall walls.',
+    summary: 'Three cross-calibrated neutron monitors: an Associated Alpha Diagnostic (AAD) at 200 ± 1 cm and 150° backward, a close-in CVD diamond detector, and a moderated ³He proportional counter.',
+    designChoice: 'Each D(T,n)⁴He fusion produces one forward fast neutron and one backward 2.69 MeV alpha particle in coincidence. Counting alphas inside the evacuated 150° drift tube yields an absolute neutron rate unaffected by hall room-scatter.',
+    failureMode: 'Trusting uncalibrated moderated ³He counters alone introduces large systematic over-counting from neutrons reflecting off the 15 × 15 m concrete walls.',
     specs: [
       {label: 'AAD Geometry', value: '200 ± 1 cm from TiT, 150° backward'},
       {label: 'Fast Monitor', value: 'Cross-calibrated CVD diamond detector'},
@@ -302,9 +316,9 @@ export const SUBSYSTEMS: readonly SubsystemSpec[] = [
     figNumber: 'G1–3',
     name: 'Laser-Aligned Pedestals & 3-Ground Bus',
     potentialLabel: '0 V Ground',
-    summary: 'Anchored beamline pedestals aligned to 0.1 mm via laser tracker across 29 floor coordinates, plus three separate < 1 Ω grounding systems (System, Signal, Redundant).',
-    designChoice: 'Separating heavy HV fault return currents (System Ground) from sensitive low-voltage CompactRIO/diagnostic references (Signal Ground), each below 1 Ω, prevents 300 kV arc transients from corrupting measurements or crashing PLCs.',
-    failureMode: 'Sharing one high-impedance ground lets a single HVPS spark lift the signal-ground reference by kilovolts, frying ADC cards.',
+    summary: 'Floor-anchored pedestals laser-tracked to 0.1 mm across 29 hall coordinates, backed by three independent < 1 Ω grounding networks (System, Signal, and Redundant).',
+    designChoice: 'Routing heavy 300 kV fault currents through System Ground while isolating low-voltage CompactRIO and diagnostic references on Signal Ground keeps arc transients from corrupting data or crashing PLCs.',
+    failureMode: 'Sharing a single high-impedance ground allows one HVPS spark to bounce the signal reference by kilovolts, wiping out ADC front-ends.',
     specs: [
       {label: 'Hall Footprint', value: '15 m × 15 m × 9 m (29 floor anchors)'},
       {label: 'Laser Alignment', value: '0.1 mm tolerance relative to 90° magnet'},
@@ -317,249 +331,223 @@ export const SUBSYSTEM_BY_ID = new Map(SUBSYSTEMS.map(s => [s.id, s]));
 
 export const CHAPTERS: readonly WalkthroughChapter[] = [
   {
-    id: 'overview',
+    id: 'bottleneck-1-stopping',
     step: 1,
-    title: 'Architecture of a 14-MeV Beam-Driven Source',
-    subtitle: 'Why accelerate a 300 keV deuteron beam into a solid tritium target?',
-    focusId: 'hv-deck',
-    lens: 'hardware',
-    highlightIds: ['hv-deck', 'ecris', 'accel-column', 'tritium-target'],
-    summary: 'Unlike a tokamak that heats bulk plasma to ~15 keV, an accelerator neutron generator invests all its energy in a directed 100–300 keV D⁺ beam aimed straight into a cold solid titanium-tritide (TiT) target. The D–T fusion cross section peaks near 110 keV lab energy, letting a lab-scale 11-meter machine in a 15 × 15 m hall reach 1.4 × 10¹² n/s continuously (5 × 10¹² n/s design).',
-    engineeringChoice: 'IPR floats the entire ion source and Low Energy Beam Transport (LEBT) at +300 kV so the massive rotating tritium target, cooling water, shielding, and experimental test-blanket mock-ups stay safely at 0 V earth ground.',
-    failureMode: 'Flipping the polarity (putting the target at −300 kV) would force high-pressure cooling water, tritium recovery lines, rotary shaft motors, and nearby neutron detectors to survive 300 kV insulation.',
-    equationLatex: '\\mathrm{D}^+ + \\mathrm{T} \\longrightarrow \\,^4\\mathrm{He}\\;(3.5\\,\\mathrm{MeV}) + n\\;(14.1\\,\\mathrm{MeV}) \\qquad Q = 17.59\\,\\mathrm{MeV}',
-    equationCaption: 'D–T fusion kinematics: 80% of the 17.6 MeV reaction energy exits in the 14.1 MeV fast neutron.',
-    defense: {
-      prompt: 'Why does IPR float the ion source and LEBT at +300 kV instead of floating the tritium target at −300 kV?',
-      options: [
-        'Keeping the target at 0 V lets water cooling, tritium handling (THRS), rotary drives, and close-in neutron diagnostics operate at earth ground.',
-        'Negatively charged targets repel positive D⁺ ions.',
-        'Porcelain insulators only hold positive DC polarity.',
-      ],
-      correctIndex: 0,
-      explanation: 'At 0 V ground, the target can be water-cooled, rotated, shielded, and surrounded by detectors and Test Blanket Modules without 300 kV high-voltage clearances.',
-    },
-  },
-  {
-    id: 'hv-power',
-    step: 2,
-    title: '300 kV HVPS & 350 kV Isolation Transformers',
-    subtitle: 'Getting 30 kVA of ordinary AC wall power up onto a +300 kV island',
-    focusId: 'isolation-transformer',
-    lens: 'potential',
-    highlightIds: ['isolation-transformer', 'hvps'],
-    summary: 'The FUG 300 kV / 50 mA Cockcroft–Walton cascade HVPS lifts the entire HV deck to +300 kV DC. Simultaneously, equipment sitting on that deck (microwave magnetron, magnet supplies, water chiller, CompactRIO) needs ~30 kVA of regular AC power. Three oil-filled 350 kV isolation transformers (two 7.5 kVA + one 15 kVA) pass AC across the 300 kV magnetic gap.',
-    engineeringChoice: 'The HVPS 300 kV output connects directly to the common secondary terminal of the three transformers, and their AC cables travel into the HV deck inside a 4-inch metallic conduit held at identical 300 kV equipotential—eliminating any voltage stress between pipe and wires.',
-    failureMode: 'If the 4-inch conduit were grounded instead of tied to the common 300 kV terminal, the AC cables inside would instantly punch through their 600 V jacket insulation.',
-    equationLatex: 'P_{\\text{HVPS,max}} = V_{\\text{deck}} \\cdot I_{\\max} = 300\\,\\mathrm{kV} \\times 50\\,\\mathrm{mA} = 15\\,\\mathrm{kW}',
-    equationCaption: 'Maximum HVPS DC power (15 kW) alongside 30 kVA AC isolation transformer capacity for on-deck subsystems.',
-    defense: {
-      prompt: 'Why are the HVPS output, the transformer common terminal, the 4-inch metallic pipe, and the HV deck all bonded together at equipotential?',
-      options: [
-        'To increase the step-up voltage ratio of the isolation transformers.',
-        'To eliminate potential differences along the AC power run so internal cables cannot spark to the conduit.',
-        'To act as a magnetic shield for the 90° bending magnet.',
-      ],
-      correctIndex: 1,
-      explanation: 'Inside an equipotential 300 kV conduit, the AC cables only see their normal 230/400 V line-to-line voltage rather than 300 kV to the pipe wall.',
-    },
-  },
-  {
-    id: 'hv-deck',
-    step: 3,
-    title: 'HV Deck, 7 Twin Insulators & Corona Rings',
-    subtitle: 'Holding 300 kV in open air without audible corona or flashover',
-    focusId: 'hv-support',
-    lens: 'potential',
-    highlightIds: ['hv-support', 'hv-deck', 'bleeder-resistor'],
-    summary: 'The 3584 × 3784 × 3857 mm HV deck floats 1205 mm above the hall floor on seven twin ribbed porcelain insulator columns plus a PTFE stand. Every sharp rack edge is surrounded by 6-inch OD (2 mm wall) AISI 304 stainless-steel corona tubing.',
-    engineeringChoice: 'Each support column uses two porcelain insulators separated by a zinc-steel mid-flange tied to a second 150 kV corona ring and a bleeder resistor divider. Splitting 300 kV into two graded 150 kV tiers prevents field pile-up near the top corners.',
-    failureMode: 'A sharp 1 mm cabinet edge at 300 kV creates local electric fields exceeding the ~30 kV/cm breakdown threshold of air—producing hissing corona, ozone, HVPS trips, and destructive arcs during the 10 kV commissioning steps.',
-    equationLatex: 'E_{\\text{surface}} \\approx \\frac{V}{r\\,\\ln(R/r)} < E_{\\text{air}} \\approx 30\\,\\mathrm{kV/cm} \\qquad (r = 76.2\\,\\mathrm{mm})',
-    equationCaption: 'Increasing conductor radius r with 6-inch OD stainless tubing slashes peak surface electric field below air ionization.',
-    defense: {
-      prompt: 'What is the purpose of the zinc-steel middle flanges and mid-level stainless tubing halfway up the 7 support insulators?',
-      options: [
-        'They act as a 150 kV voltage divider tier so both insulator halves share the 300 kV standoff evenly.',
-        'They carry chilled cooling water up to the ECRIS magnetron.',
-        'They serve as the return path for the 14-MeV neutron shielding.',
-      ],
-      correctIndex: 0,
-      explanation: 'Grading the support stack with a 150 kV mid-plane and bleeder resistor prevents electric-field crowding across the upper ceramic insulator.',
-    },
-  },
-  {
-    id: 'ecris',
-    step: 4,
-    title: '2.45 GHz ECRIS & Extraction Optics',
-    subtitle: 'Creating a dense, filament-free deuterium plasma and matching the extraction lens',
-    focusId: 'ecris',
-    lens: 'beam',
-    highlightIds: ['ecris'],
-    summary: 'The Pantechnik SILHI 2.45 GHz ECRIS injects 100–400 W of microwave power into 9–15 sccm of deuterium gas inside a resonant magnetic trap (B_ECR = 87.5 mT). A 15–38 kV extraction gap pulls up to 20 mA of mixed deuterium ions directly into a 180–240 A focusing solenoid.',
-    engineeringChoice: 'Because ECR ionization has no hot filament to sputter away in plasma, it supports multi-hour continuous operation (±1% over 8 hours). Notice in Fig. 5 how higher extraction voltage shifts the optimal solenoid current upward (from 205 A at 25 kV to ≥ 235 A at 38 kV) because faster ions have higher magnetic rigidity!',
-    failureMode: 'At 25 kV, pushing the solenoid past 210 A over-focuses the beam ahead of the bending magnet entrance, causing beam current to plunge from 8.2 mA down to 3.1 mA (Fig. 5).',
-    equationLatex: 'B_{\\text{ECR}} = \\frac{2\\pi f_{\\text{MW}}\\,m_e}{e} = \\frac{2\\pi (2.45\\,\\mathrm{GHz})\\,m_e}{e} \\approx 87.5\\,\\mathrm{mT}',
-    equationCaption: 'Electron cyclotron resonance condition at 2.45 GHz; solenoid focal length scales as f ∝ V_ext / I_sol².',
-    chartId: 'solenoid-sweep',
-    defense: {
-      prompt: 'In Fig. 5, why does the peak beam current shift to higher solenoid current (205 A → 235 A) as extraction voltage rises from 25 kV to 38 kV?',
-      options: [
-        'Higher extraction voltage makes the deuterons faster and magnetically stiffer, requiring stronger solenoid B-field for the same focal length.',
-        'Higher extraction voltage cools the solenoid copper windings.',
-        'Higher extraction voltage converts D⁺ into D₃⁺, which needs less focusing.',
-      ],
-      correctIndex: 0,
-      explanation: 'Magnetic solenoid focusing power scales as B² / V_ext, so raising extraction voltage V_ext requires proportionally higher solenoid current I_sol ∝ √V_ext to keep the waist at the 90° magnet.',
-    },
-  },
-  {
-    id: 'mass-analyzer',
-    step: 5,
-    title: '90° Bending Magnet: Separating D⁺ from D₂⁺ & D₃⁺',
-    subtitle: 'Why throwing away 3 mA of beam current actually makes the neutron generator better',
-    focusId: 'bending-magnet',
-    lens: 'beam',
-    highlightIds: ['bending-magnet'],
-    summary: 'The raw 14 mA beam leaving the ECRIS contains three ion species: D⁺, D₂⁺, and D₃⁺. Passing through the 90° dipole magnet bends monatomic D⁺ onto the main axis (11 mA pure D⁺), while heavier D₂⁺ and D₃⁺ have √2× and √3× larger Larmor radii and dump harmlessly into the outer chamber wall.',
-    engineeringChoice: 'A D₂⁺ ion accelerated across 250 kV arrives with 250 keV total—which splits to only 125 keV per deuteron inside the TiT solid. Because thick-target D–T yield drops steeply with energy, D₂⁺ and D₃⁺ dump 100% of their heat into the target for a tiny fraction of the neutron yield while driving tritium outgassing.',
-    failureMode: 'Omitting mass separation heats the TiT surface with low-yield molecular ions, cuts neutron yield per watt of target heat, and forces premature target failure. The magnet also carries 4 precision fiducials that set the 2818 mm hall reference plane.',
-    equationLatex: 'R = \\frac{m v}{q B} = \\frac{\\sqrt{2 m E}}{q B} \\implies R_{\\mathrm{D}_2^+} = \\sqrt{2}\\,R_{\\mathrm{D}^+},\\quad R_{\\mathrm{D}_3^+} = \\sqrt{3}\\,R_{\\mathrm{D}^+}',
-    equationCaption: 'At fixed extraction voltage E and dipole field B, molecular ions under-bend cleanly onto wider orbits.',
-    chartId: 'gas-flow-sweep',
-    defense: {
-      prompt: 'Why does IPR intentionally dump D₂⁺ and D₃⁺ inside the 90° magnet on the HV deck instead of accelerating them onto the TiT target?',
-      options: [
-        'Each deuteron inside D₂⁺/D₃⁺ carries only E/2 or E/3 energy—yielding far fewer neutrons per watt while heating and outgassing the TiT target.',
-        'D₂⁺ and D₃⁺ cannot be accelerated by an electrostatic column.',
-        'Molecular deuterium absorbs 14.1 MeV neutrons before they exit the hall.',
-      ],
-      correctIndex: 0,
-      explanation: 'At 250 kV, a D₂⁺ ion splits into two 125 keV deuterons whose combined thick-target neutron yield is far lower per watt of heat deposited than pure 250 keV D⁺, AND dumping them at 35 keV on the HV deck saves 300 kV HVPS load.',
-    },
-  },
-  {
-    id: 'lebt-optics',
-    step: 6,
-    title: 'LEBT Diagnostics, Emittance & Quadrupole Matching',
-    subtitle: 'Measuring X–Y beam profile & phase space before the 300 kV jump',
-    focusId: 'lebt-bds',
-    lens: 'beam',
-    highlightIds: ['lebt-bds', 'lebt-quads'],
-    summary: 'Right after the 90° analyzer, the LEBT diagnostic tank measures pure D⁺ current (Faraday cup), transverse intensity profile (wire BPM: 10.8 mm X × 7.4 mm Y elliptical spot at 9.6 mA), and 2D phase-space emittance via slit-wire scanning (ε_n,x = 0.27, ε_n,y = 0.32 π mm·mrad at 9 mA). The LEBT quadrupole triplet then matches the beam into the NEC column.',
-    engineeringChoice: 'Measuring normalized emittance and Twiss parameters (α, β, γ) at 37 keV lets operators verify beam quality and tune the triplet before turning on 300 kV—preventing electrode scraping inside the expensive NEC column.',
-    failureMode: 'High emittance or a mismatched Twiss ellipse causes halo ions to strike the internal NEC electrodes, causing secondary-electron avalanches and conditioning trips.',
-    equationLatex: '\\varepsilon_{\\text{norm}} = \\beta_r \\gamma_r\\,\\varepsilon_{\\text{rms}} = \\beta_r \\gamma_r\\,\\sqrt{\\langle x^2\\rangle\\langle x^{\\prime 2}\\rangle - \\langle x x\'\\rangle^2}',
-    equationCaption: 'Normalized RMS emittance is conserved during ideal acceleration: IPR measures 0.27 (X) and 0.32 (Y) π mm·mrad.',
-    chartId: 'emittance-phase',
-    defense: {
-      prompt: 'In Figs. 12–13, IPR measures α_x = −1.63 and α_y = −2.12 (both negative) at the LEBT slit-wire scanner. What does negative Twiss α tell you physically about the beam?',
-      options: [
-        'The beam is diverging (expanding in radius as it travels downstream) and needs the LEBT quadrupole triplet to refocus it into the column.',
-        'The beam is traveling backward toward the ECRIS.',
-        'The beam has zero energy spread.',
-      ],
-      correctIndex: 0,
-      explanation: 'Since α = −½ dβ/ds, negative α means dβ/ds > 0—the beam envelope is expanding after leaving the 90° magnet, which is why the LEBT quadrupole triplet sits right downstream to refocus it.',
-    },
-  },
-  {
-    id: 'accel-column',
-    step: 7,
-    title: '300 kV NEC Acceleration Column',
-    subtitle: 'Four 75 kV UHV tubes in series with shaped electrodes & resistor ladders',
-    focusId: 'accel-column',
-    lens: 'potential',
-    highlightIds: ['accel-column'],
-    summary: 'Exiting the HV deck, the pure D⁺ beam traverses four National Electrostatics Corp. (NEC) electrostatic acceleration tubes in series. Each tube holds 75 kV in ambient air (300 kV total) under 10⁻⁷ mbar UHV, accelerating deuterons from +300 kV down to 0 V ground.',
-    engineeringChoice: 'Multiple external air-side resistor strings enforce a uniform potential drop across every ceramic ring, while the internal metal electrodes are contoured to provide radial electrostatic focusing alongside axial acceleration.',
-    failureMode: 'If one external resistor degrades or opens, its adjacent tube sees > 75 kV and flashes over in air; residual pressure above 10⁻⁶ mbar triggers dark currents and X-ray bursts.',
-    equationLatex: 'E_{\\text{final}} = q\\,V_{\\text{deck}} = 4 \\times (75\\,\\mathrm{keV}) = 300\\,\\mathrm{keV}, \\qquad \\bar{E}_z \\approx \\frac{300\\,\\mathrm{kV}}{110\\,\\mathrm{cm}} \\approx 2.7\\,\\mathrm{kV/cm}',
-    equationCaption: 'Four 75 kV NEC stages keep the average air-side gradient well within conservative continuous-duty holding margins.',
-    defense: {
-      prompt: 'Why does the acceleration column wrap multiple resistor strings in air around the 4 NEC tubes instead of just applying 300 kV at one end and 0 V at the other?',
-      options: [
-        'To force a uniform potential step across every ceramic insulator and electrode gap, preventing any single gap from exceeding its 75 kV breakdown limit.',
-        'To heat the ceramic tubes so deuterium gas will not condense on them.',
-        'To generate an azimuthal magnetic field that bends the beam.',
-      ],
-      correctIndex: 0,
-      explanation: 'Without resistive grading, stray capacitances to the hall floor and deck cause huge non-uniform voltage drops across the end stages, triggering surface flashover.',
-    },
-  },
-  {
-    id: 'mebt-vacuum',
-    step: 8,
-    title: 'MEBT Optics, 4× TMP Vacuum & 3-Potential Controls',
-    subtitle: 'Transporting 8 mA at 10⁻⁷ mbar across three isolated electrical worlds',
-    focusId: 'control-system',
-    lens: 'vacuum',
-    highlightIds: ['mebt-bds', 'mebt-quads', 'switching-magnet', 'vacuum-system', 'control-system'],
-    summary: 'At earth ground, the accelerated beam passes Gate Valve #1, the MEBT diagnostics & NPCT current monitor, the grounded MEBT quadrupole triplet (commissioned at 100, 200, and 300 keV), the switching magnet, and Gate Valve #2. Four 700 L/s TMP + 15 m³/h oil-free scroll pump stations hold 10⁻⁷ mbar, orchestrated by NI CompactRIO crates on both sides of an optical-fiber Ethernet bridge (Fig. 2).',
-    engineeringChoice: 'Two pneumatic gate valves partition the beamline into three vacuum zones (LEBT/column, MEBT, tritium target), while three separate < 1 Ω grounding networks (System, Signal, Redundant) prevent HV spark currents from entering signal electronics.',
-    failureMode: 'Venting the column during a tritium target change ruins HV conditioning; tying signal ground to HV fault ground destroys CompactRIO modules during an arc.',
-    equationLatex: 'P_{\\text{base}} = \\frac{Q_{\\text{outgas}}}{S_{\\text{eff}}} \\le 10^{-7}\\,\\mathrm{mbar} \\qquad (4 \\times 700\\,\\mathrm{L/s\\;TMP} + 15\\,\\mathrm{m}^3/\\mathrm{h\\;scroll})',
-    equationCaption: 'Oil-free differential pumping removes ECRIS neutral deuterium before it can enter the 300 kV acceleration gap.',
-    chartId: 'mw-power-sweep',
-    defense: {
-      prompt: 'Why are two separate gate valves placed in the MEBT (one after the acceleration column, one right before the tritium target)?',
-      options: [
-        'So the radioactive TiT target can be replaced without venting the MEBT or the HV-conditioned acceleration column, and the column stays isolated from MEBT work.',
-        'To pulse the 300 keV deuterium beam at 2.45 GHz.',
-        'To block 14.1 MeV neutrons from traveling backward into the HV deck.',
-      ],
-      correctIndex: 0,
-      explanation: 'Swapping a depleted 270 Ci TiT target is routine maintenance—isolating it behind Gate Valve #2 preserves both the 10⁻⁷ mbar column vacuum and tritium containment.',
-    },
-  },
-  {
-    id: 'rotating-target',
-    step: 9,
-    title: 'Stationary vs. Rotating Tritium Target (TiT)',
-    subtitle: 'Beating the ~200 °C thermal outgassing cliff to climb from 10¹¹ to 1.4 × 10¹² n/s',
+    title: 'Why 250 keV — and Why 99.99% Becomes Heat',
+    subtitle: 'The stopping-power race that governs every beam-target neutron source',
     focusId: 'tritium-target',
     lens: 'beam',
-    highlightIds: ['tritium-target'],
-    summary: 'Deuterons lose > 99.99% of their energy to electronic stopping (heat!) inside the first ~2–3 µm of the TiT layer before ever fusing. IPR first commissioned a stationary 48.6 Ci / 40 mm target (1.56 × 10¹¹ n/s at 200 keV, 3 mA), then upgraded to a water-cooled rotating 270 Ci TiT target—reaching 1.4 × 10¹² n/s at 250 keV and 8 mA!',
-    engineeringChoice: 'At 250 keV × 8 mA = 2.0 kW into an elliptical 10.8 × 7.4 mm spot (~0.63 cm²), stationary heat flux exceeds 31 MW/m²—instantly driving TiT past its ~200 °C tritium desorption threshold. Rotating the target sweeps the beam around an annulus (~14× larger cooling area), cutting effective heat flux to ~2.2 MW/m².',
-    failureMode: 'Pushing beam energy arbitrarily high does not help indefinitely: stopping range grows while σ_DT(E) falls past its ~110 keV resonance, so non-fusion heating dominates above ~250–300 keV.',
-    equationLatex: 'Y_n = \\frac{I_{\\mathrm{D}^+}}{e}\\int_{0}^{E_0} \\frac{n_{\\mathrm{T}}\\,\\sigma_{\\mathrm{DT}}(E_{\\mathrm{cm}})}{|dE/dx|_{\\mathrm{TiT}}(E)}\\,dE \\approx 1.4 \\times 10^{12}\\,\\mathrm{n/s}\\;\\text{at}\\;250\\,\\mathrm{keV},\\;8\\,\\mathrm{mA}',
-    equationCaption: 'Thick-target fusion yield integral: linear in D⁺ current I and rising with E₀ until the D–T cross-section rolloff.',
-    chartId: 'rotating-current',
+    highlightIds: ['ecris', 'accel-column', 'tritium-target'],
+    summary:
+      'When a fast deuteron enters solid titanium tritide (TiT), it plays a wildly lopsided game of odds. Thousands of soft Coulomb collisions with bound electrons (the amber stopping curve S(E)) brake the ion to a halt in roughly 2 µm—turning more than 99.99% of beam power into heat—while only about 1 in 20,000 deuterons strikes a tritium nucleus (the cyan cross-section curve σ_DT(E), peaking at 5.0 barns near 108 keV). Crucially, a 250 keV deuteron does not fuse only at 250 keV: it sweeps continuously from 250 keV down to rest, integrating the shaded cyan σ(E)/S(E) area straight across the resonance.',
+    engineeringChoice:
+      'IPR accelerates to 250–300 keV rather than stopping at the 108 keV peak. Entering well above resonance lets each deuteron punch cleanly through the ~0.28 µm tritium-depleted surface oxide layer and still traverse the full 108 keV peak on its way down, more than tripling thick-target yield compared with 100 keV.',
+    failureMode:
+      'Running too low in energy wastes most of the ion range inside the surface dead layer; pushing arbitrarily past ~300 keV dumps linearly growing beam heat (V·I) into the target while σ_DT(E) rolls off steeply, giving shrinking marginal neutrons per watt.',
+    equationLatex:
+      'Y_n = \\frac{I_{\\mathrm{D}^+}}{e}\\int_{0}^{E_0}\\frac{n_{\\mathrm{T}}\\,\\sigma_{\\mathrm{DT}}(E_{\\mathrm{cm}})}{|dE/dx|_{\\mathrm{TiT}}(E)}\\,dE',
+    equationCaption:
+      'Thick-target yield integrates σ_DT(E) / S(E) along the full slowing-down path from E₀ to rest—the shaded cyan area in the plot below.',
+    chartId: 'sigma-stopping',
+    embeddedControl: 'accel-kv',
+    predictPrompt:
+      'The D–T cross section peaks near 108 keV. Before sweeping accelerator voltage from 110 kV up to 250 kV, predict what happens to neutron yield: does it drop past the peak, plateau, or keep climbing?',
     defense: {
-      prompt: 'At 250 keV and 8 mA (2.0 kW), why is a rotating water-cooled TiT target mandatory instead of keeping the 40 mm stationary target?',
+      prompt:
+        'The D–T fusion cross section peaks near 108 keV and falls steadily above it. Why does raising beam energy from 110 keV to 250 keV still more than triple thick-target neutron yield?',
       options: [
-        'Spreading 2.0 kW over a rotating ring cuts surface heat flux by ~14×, keeping TiT below its ~200 °C tritium thermal-outgassing cliff.',
-        'Centrifugal force increases the D–T nuclear cross section by 10×.',
-        'Rotation converts 14.1 MeV neutrons into thermal neutrons.',
+        'Above 110 keV, electronic stopping S(E) drops nearly to zero, letting deuterons coast millimeters through titanium without heating it.',
+        'A 250 keV deuteron still slows all the way through the 108 keV resonance, accumulating extra σ(E)/S(E) fusion probability across a deeper path past the surface dead layer.',
+        'Higher-energy deuterons trigger (n,2n) cascade reactions in the titanium host that triple the outgoing neutron flux.',
       ],
-      correctIndex: 0,
-      explanation: 'Over 99.99% of beam energy becomes surface heat in the first few microns; without rotating the target, 31 MW/m² bakes tritium straight out of the titanium lattice.',
+      correctIndex: 1,
+      explanation:
+        'Thick-target fusion yield is a cumulative integral from E₀ down to rest. Starting at 250 keV clears the ~0.28 µm tritium-depleted surface layer and sweeps the deuteron through the entire 108 keV peak, adding the full shaded σ(E)/S(E) area.',
     },
   },
   {
-    id: 'diagnostics',
-    step: 10,
-    title: 'Associated Alpha, Diamond & He-3 Neutron Diagnostics',
-    subtitle: 'How to measure 10¹² n/s absolutely without room-scatter bias',
-    focusId: 'neutron-diagnostics',
+    id: 'bottleneck-2-species',
+    step: 2,
+    title: 'Why Throw Away 3 mA? Mass Separation at 90°',
+    subtitle: 'How magnetic rigidity filters heat-heavy molecular D₂⁺ and D₃⁺ before acceleration',
+    focusId: 'bending-magnet',
     lens: 'beam',
-    highlightIds: ['neutron-diagnostics', 'tritium-target'],
-    summary: 'Evaluating a neutron generator requires absolute, drift-free yield metrology. IPR combines three independent techniques: an Associated Alpha Diagnostic (AAD) 200 ± 1 cm from the TiT target at 150° backward, a close-in cross-calibrated diamond detector, and a ³He proportional counter plus foil activation.',
-    engineeringChoice: 'Because every D–T fusion emits one 14.1 MeV neutron and one ~3.5 MeV ⁴He alpha particle back-to-back, counting charged alphas inside the evacuated AAD drift tube gives an absolute neutron rate immune to room-scattered neutrons bouncing off concrete walls!',
-    failureMode: 'Uncalibrated thermal neutron detectors over-count room-return albedo neutrons; placing the AAD too close saturates the silicon detector with back-scattered deuterons.',
-    equationLatex: 'Y_n = \\frac{4\\pi\\,R_{\\alpha}}{\\Delta\\Omega_{\\mathrm{AAD}}\\,A_{\\text{aniso}}(\\theta=150^\\circ)}, \\qquad \\Delta\\Omega_{\\mathrm{AAD}} = \\frac{A_{\\text{det}}}{(200\\,\\mathrm{cm})^2}',
-    equationCaption: 'Associated Alpha calibration: absolute neutron yield directly from alpha count rate R_α and geometry alone.',
-    chartId: 'rotating-energy',
+    highlightIds: ['ecris', 'bending-magnet'],
+    summary:
+      'IPR’s 2.45 GHz Electron Cyclotron Resonance Ion Source (ECRIS) runs a dense, filament-free deuterium plasma at 87.5 mT and extracts 14 mA of mixed positive ions: roughly 78.6% monatomic D⁺, 16.4% molecular D₂⁺, and 5.0% D₃⁺. Inside the 90° C-yoke dipole magnet, every ion curves with a Larmor radius set by magnetic rigidity Bρ = √(2mE)/q. Tuned for D⁺, the magnet steers 11 mA of pure D⁺ onto the accelerator axis while heavier D₂⁺ (√2× wider radius) and D₃⁺ (√3× wider radius) under-bend into a water-cooled dump right on the deck.',
+    engineeringChoice:
+      'Because a D₂⁺ ion carries only +1e of charge, accelerating it across 250 kV gives 250 keV total—which splits immediately inside the target into two 125 keV deuterons (and D₃⁺ splits into three 83 keV deuterons). Those slower fragments sit far down the thick-target yield curve, dumping 100% of their electrical power as surface heat for a fraction of the neutrons per watt.',
+    failureMode:
+      'Bypassing the 90° analyzer pushes ~27% more beam power onto the TiT surface for only modest extra neutrons, wasting 300 kV HVPS current and accelerating thermal tritium outgassing.',
+    equationLatex:
+      'B\\rho = \\frac{\\sqrt{2 m E}}{q} \\;\\implies\\; \\rho_{\\mathrm{D}_2^+} = \\sqrt{2}\\,\\rho_{\\mathrm{D}^+},\\quad \\rho_{\\mathrm{D}_3^+} = \\sqrt{3}\\,\\rho_{\\mathrm{D}^+}',
+    equationCaption:
+      'At fixed extraction energy E and dipole field B, singly charged molecular ions have √2× and √3× larger Larmor radii and separate cleanly at 35 keV.',
+    chartId: 'fig2-schematic',
+    embeddedControl: 'mass-sep',
+    predictPrompt:
+      'Switch the 90° mass separator OFF so molecular D₂⁺ and D₃⁺ ride along with D⁺ into the target. Watch target heat power vs. beam fusion gain Q_beam—does efficiency rise or fall?',
     defense: {
-      prompt: 'Why is the Associated Alpha Diagnostic (AAD) placed inside a 200 cm vacuum tube at 150° backward rather than measuring neutrons directly in air?',
+      prompt:
+        'A molecular D₂⁺ ion carries two deuteron nuclei instead of one. Why does IPR throw away 3 mA of D₂⁺ and D₃⁺ inside the 90° magnet rather than accelerating them onto the target?',
       options: [
-        'Every D–T fusion creates one alpha per neutron; counting alphas in a known vacuum solid angle gives an absolute yield immune to room-scattered neutrons.',
-        'Alpha particles travel farther in air than 14.1 MeV neutrons.',
-        'The 150° backward angle is the only angle where D–T neutrons are emitted.',
+        'D₂⁺ carries twice the electric charge of D⁺, so it over-bends into the inner vacuum wall before leaving the dipole.',
+        'The molecular bond prevents deuterium nuclei inside D₂⁺ from approaching tritium nuclei in the titanium lattice.',
+        'Its 250 keV kinetic energy splits to 125 keV per deuteron on impact, dumping full beam heat into the TiT film for far fewer neutrons per watt.',
+      ],
+      correctIndex: 2,
+      explanation:
+        'D₂⁺ carries +1e just like D⁺, so it gains 250 keV total and breaks into two 125 keV deuterons at the target surface—delivering far lower thick-target yield per watt of heating while draining HVPS current.',
+    },
+  },
+  {
+    id: 'bottleneck-3-hv',
+    step: 3,
+    title: 'Floating at +300 kV: Isolation, Grading & Breakdown',
+    subtitle: 'Why the entire ion source sits on porcelain legs so the tritium target stays at earth ground',
+    focusId: 'hv-deck',
+    lens: 'potential',
+    highlightIds: [
+      'isolation-transformer',
+      'hvps',
+      'hv-support',
+      'bleeder-resistor',
+      'hv-deck',
+      'accel-column',
+      'control-system',
+    ],
+    summary:
+      'Accelerating positive D⁺ ions across 300 kV requires a 300 kV potential drop between ion source and target. IPR lifts the entire 3.6 × 3.8 m source deck to +300 kV on seven twin ribbed porcelain columns using a 300 kV / 50 mA Cockcroft–Walton supply. Three oil-filled 350 kV isolation transformers feed 30 kVA of AC power up to the deck inside an equipotential 4-inch conduit, while dielectric optical fiber bridges Ethernet between the floating and grounded CompactRIO control racks with zero metallic path.',
+    engineeringChoice:
+      'Keeping the target at 0 V earth ground lets chilled cooling water, the rotary motor, the Tritium Handling & Recovery System (THRS), concrete shielding, and close-in detectors run safely without 300 kV clearances. Smooth 6-inch OD stainless corona rings (r = 76.2 mm), a 150 kV mid-plane bleeder divider, and four 75 kV resistor-graded NEC acceleration tubes keep open-air electric fields comfortably below air breakdown (~30 kV/cm).',
+    failureMode:
+      'A single exposed sharp corner at 300 kV or an ungraded ceramic stage concentrates field past ~30 kV/cm, triggering audible corona hiss, ozone production, and sudden air arcs; any stray copper wire crossing the HV gap destroys control electronics in one spark.',
+    equationLatex:
+      'E_{\\text{surf}} \\approx \\frac{V}{r\\,\\ln(R/r)} < 30\\,\\mathrm{kV/cm}, \\qquad V_{\\text{stage}} = \\frac{300\\,\\mathrm{kV}}{4\\text{ NEC tubes}} = 75\\,\\mathrm{kV}',
+    equationCaption:
+      'Large-radius 6-inch corona tubing tames peak air fields, while resistive ladders divide 300 kV evenly across the 150 kV deck mid-plane and four 75 kV NEC stages.',
+    chartId: 'fig2-schematic',
+    embeddedControl: 'hv-voltage',
+    predictPrompt:
+      'Ramp the HV deck voltage toward 300 kV and inspect the 3-potential topology below. Notice which subsystems float at +300 kV and which stay at 0 V ground—what single link carries control telemetry between them?',
+    defense: {
+      prompt:
+        'Why does IPR float the ion source and LEBT at +300 kV on porcelain insulators instead of keeping the source grounded and biasing the tritium target to −300 kV?',
+      options: [
+        'Keeping the target at 0 V lets water cooling, rotary drives, the Tritium Handling & Recovery System (THRS), and nearby neutron diagnostics operate at earth ground.',
+        'A negatively biased target at −300 kV would repel positive D⁺ ions before they could strike the TiT film.',
+        'Dielectric optical fiber can only transmit telemetry downward from positive high voltage to earth ground.',
       ],
       correctIndex: 0,
-      explanation: 'Charged 3.5 MeV alphas stop in a few cm of air—hence the 200 cm vacuum tube—and cannot scatter around the room, providing a rock-solid absolute anchor to cross-calibrate diamond and ³He neutron counters.',
+      explanation:
+        'Either polarity accelerates D⁺ identically, but floating the target at −300 kV would force pressurized water cooling, tritium exhaust lines, rotary shafts, and nearby experimental assemblies to survive 300 kV standoff.',
+    },
+  },
+  {
+    id: 'bottleneck-4-optics',
+    step: 4,
+    title: 'Focusing a Space-Charge Beam: Solenoid, Emittance & Twiss α',
+    subtitle: 'Reading phase-space ellipses and matching a diverging D⁺ beam into the NEC column',
+    focusId: 'lebt-bds',
+    lens: 'beam',
+    highlightIds: ['ecris', 'lebt-bds', 'lebt-quads', 'mebt-quads', 'vacuum-system'],
+    summary:
+      'A 10 mA, 35 keV D⁺ beam constantly pushes itself outward by space-charge repulsion while carrying finite phase-space spread from the ECR plasma—its normalized RMS emittance (ε_n,x = 0.27, ε_n,y = 0.32 π·mm·mrad). Right after the 90° dipole, IPR scans both transverse phase spaces (x, x′) and (y, y′). Three Twiss parameters describe each ellipse: β sets the beam width (σ = √(εβ)), γ = (1 + α²)/β sets the angular spread, and α = −½ dβ/ds sets its tilt. When α < 0, outer particles angle outward (x and x′ share the same sign), meaning the beam is diverging.',
+    engineeringChoice:
+      'Because IPR measures negative Twiss α in both planes (α_x = −1.63, α_y = −2.12) and an elliptical 10.8 × 7.4 mm profile, an alternating-gradient LEBT quadrupole triplet sits right downstream to refocus X and Y independently into the circular NEC column. Past the column, a grounded MEBT quadrupole triplet (re-tuned across 100, 200, and 300 keV) shapes the target spot inside a 10⁻⁷ mbar oil-free vacuum.',
+    failureMode:
+      'Mistuning the extraction solenoid against extraction voltage clips beam before the dipole; injecting an expanding, unmatched Twiss ellipse into the NEC column scrapes internal electrodes, spawning back-streaming electrons, bremsstrahlung X-rays, and HV trips.',
+    equationLatex:
+      '\\alpha \\equiv -\\frac{1}{2}\\frac{d\\beta}{ds} < 0\\;\\text{(diverging)}, \\qquad \\varepsilon_{\\text{norm}} = \\beta_r\\gamma_r\\sqrt{\\langle x^2\\rangle\\langle x^{\\prime 2}\\rangle - \\langle x x\'\\rangle^2}',
+    equationCaption:
+      'Negative Twiss α tilts the phase-space ellipse upward to the right (positive x–x′ correlation), marking a diverging beam that needs quadrupole refocusing.',
+    chartId: 'emittance',
+    embeddedControl: 'solenoid',
+    predictPrompt:
+      'Adjust the LEBT solenoid current across 180–240 A and observe the ECRIS beam-current response. Compare the two real Twiss ellipses below: which plane diverges more steeply?',
+    defense: {
+      prompt:
+        'In the measured LEBT phase-space plots above, both planes have α < 0 (α_x = −1.63, α_y = −2.12) and tilt upward from bottom-left to top-right. What does that tilt tell you physically about the beam?',
+      options: [
+        'The beam is converging rapidly to a focus right inside the diagnostic tank, so the downstream LEBT quadrupoles should be turned off.',
+        'Ions at positive displacement x also have positive outward angle x′, so the beam is diverging and needs the LEBT quadrupole triplet to refocus it into the column.',
+        'The beam has split into two distinct charge states with opposite deflections inside the 90° analyzer.',
+      ],
+      correctIndex: 1,
+      explanation:
+        'Since α = −½ dβ/ds, negative α means dβ/ds > 0: particles farther from the axis point outward (positive x–x′ correlation), expanding the envelope until the LEBT quadrupole triplet turns it back inward.',
+    },
+  },
+  {
+    id: 'bottleneck-5-thermal',
+    step: 5,
+    title: 'The 200 °C Tritium Cliff: Stationary vs. Rotating Targets',
+    subtitle: 'Cutting 32 MW/m² down to 2.2 MW/m²—and calibrating neutrons without room-scatter bias',
+    focusId: 'tritium-target',
+    lens: 'beam',
+    highlightIds: ['tritium-target', 'neutron-diagnostics', 'mebt-bds'],
+    summary:
+      'At 250 keV and 8 mA, 2.0 kW of beam power lands on an elliptical 10.8 × 7.4 mm (0.63 cm²) spot—a fierce 32 MW/m² deposited inside just 2 µm of titanium tritide. Above ~200 °C, tritium thermally desorbs out of titanium while implanted deuterons dilute the stopping zone, capping IPR’s stationary 48.6 Ci target at 1.56 × 10¹¹ n/s. Spinning a water-cooled 270 Ci target at ~500 rpm sweeps the beam around an annular track 14.5× larger in area, slashing effective heat flux to 2.2 MW/m² and unlocking 1.44 × 10¹² n/s.',
+    engineeringChoice:
+      'To measure that 10¹² n/s output without concrete-wall room-scatter errors that skew moderated ³He counters, IPR places an Associated Alpha Diagnostic (AAD) inside a 200 cm vacuum drift tube at 150° backward. Every D(T,n)⁴He fusion sends one 2.69 MeV alpha backward in coincidence with a 15.15 MeV forward neutron; multiplying by the exact kinematic solid-angle anisotropy factor (A_aniso ≈ 1.21 at 250 keV) gives a drift-free absolute yield anchor.',
+    failureMode:
+      'Driving 8 mA into an unrotated TiT disc pushes the film past 200 °C within seconds, baking tritium straight into the vacuum pumps and Tritium Handling & Recovery System (THRS); neglecting the 150° kinematic anisotropy factor A_aniso underestimates true neutron yield by ~20%.',
+    equationLatex:
+      'q_{\\text{eff}} = \\frac{V I}{14.5\\,A_{\\text{spot}}} \\approx 2.2\\,\\mathrm{MW/m^2}, \\qquad Y_n = \\frac{4\\pi\\,R_\\alpha}{\\Delta\\Omega_{\\mathrm{AAD}}}\\,A_{\\text{aniso}}(150^\\circ)',
+    equationCaption:
+      'Rotation spreads 2.0 kW by 14.5× to stay under the 200 °C desorption cliff; 150° backward associated alphas (2.69 MeV, A_aniso ≈ 1.21) anchor absolute yield.',
+    chartId: 'rotating-energy',
+    embeddedControl: 'target-mode',
+    predictPrompt:
+      'Switch between Stationary 48.6 Ci TiT and Rotating 270 Ci TiT at 250 keV, 8 mA. Predict how much the effective surface heat flux drops—and watch the live operating dot jump on the energy-sweep validation chart.',
+    defense: {
+      prompt:
+        'Why does IPR anchor its neutron calibration with an Associated Alpha Diagnostic at 150° backward inside a 200 cm vacuum tube instead of relying solely on a moderated ³He counter in the hall?',
+      options: [
+        'Charged alpha particles pass through concrete shielding more cleanly than 14 MeV neutrons, giving higher count rates outside the vault.',
+        'At 150° backward, kinematic boost raises the alpha energy above 14 MeV so it stands cleanly above background gamma rays.',
+        'Each fusion creates one alpha per neutron; counting 2.69 MeV alphas in a known vacuum solid angle (corrected by A_aniso ≈ 1.21) eliminates hall room-scatter bias.',
+      ],
+      correctIndex: 2,
+      explanation:
+        'Moderated ³He counters pick up neutrons scattering back off the 15 × 15 m concrete walls. Charged 2.69 MeV alphas travel straight down the evacuated drift tube with zero room return, yielding an absolute calibration once corrected for the 150° lab-to-CM Jacobian.',
+    },
+  },
+  {
+    id: 'bottleneck-6-sota',
+    step: 6,
+    title: 'Breaking Every Ceiling: Modern SOTA Architectures',
+    subtitle: 'Six frontier replacements that shatter IPR’s thermal, voltage, power, and cross-section limits',
+    focusId: 'tritium-target',
+    lens: 'hardware',
+    highlightIds: ['tritium-target', 'accel-column', 'hvps', 'ecris', 'bending-magnet'],
+    summary:
+      'Every bottleneck we traced in IPR’s 300 kV machine points directly to a modern architectural replacement. Supersonic T₂ gas targets (Phoenix/SHINE) and flowing liquid-lithium jets (IFMIF/Marathon) break the 200 °C solid-TiT thermal cliff and titanium’s high-Z stopping drag; CW RFQ linacs break the 300 kV open-air electrostatic voltage ceiling to exceed 100 mA CW; SiC resonant inverters inside pressurized SF₆/eco-gas tanks shrink the 15 × 15 m hall by 5×; Halbach permanent magnets remove multi-kW copper supplies from the floating deck; and spin-polarized D–T aligns nuclear spins into the J = 3/2⁺ resonance for +50% yield at identical beam heat.',
+    engineeringChoice:
+      'Every upgrade trades one physical ceiling for a new engineering burden: IPR hits an economical sweet spot (1.44 × 10¹² n/s measured, 5 × 10¹² n/s design) in a compact university-scale hall, whereas gas targets add closed-loop tritium recirculation and CW RFQs demand megawatt RF amplifiers and ±20 µm copper vane tolerances.',
+    failureMode:
+      'Cranking beam current blindly past 15–20 mA on a solid TiT target only accelerates film burnout; climbing from 10¹² to 10¹⁴–10¹⁷ n/s requires replacing the limiting subsystem rather than turning up the same knob.',
+    equationLatex:
+      'Y_{\\text{SOTA}} \\propto \\underbrace{I_{\\mathrm{D}^+}}_{\\text{RFQ }100+\\,\\mathrm{mA}} \\cdot \\underbrace{\\frac{\\sigma_{\\mathrm{DT}}^{\\text{pol}}}{\\sigma_{\\mathrm{DT}}}}_{1.5\\times\\text{ spin}} \\cdot \\underbrace{\\frac{S_{\\mathrm{TiT}}}{S_{\\mathrm{LiT}}}}_{\\sim 2\\times\\text{ low-}Z}',
+    equationCaption:
+      'Next-generation neutron sources attack all three levers in the thick-target integral independently: beam current, nuclear cross section, and target stopping power.',
+    chartId: 'rotating-current',
+    embeddedControl: 'sota-jump',
+    predictPrompt:
+      'Look at the dashed 8–15 mA extrapolation beyond IPR’s measured 1–8 mA points below—then open any of the 6 SOTA 3D models to see how frontier machines replace the limiting subsystem.',
+    defense: {
+      prompt:
+        'Even with a 50 mA deuteron beam, why can a solid rotating TiT target not sustain the 10¹⁴+ n/s continuous output of a supersonic T₂ gas target or flowing liquid-lithium jet?',
+      options: [
+        'Solid TiT is capped by conductive heat removal below the ~200 °C tritium desorption cliff and rapid film depletion, whereas flowing gas or liquid-Li targets convect tens of kilowatts continuously without burning out.',
+        'Solid titanium captures 14.1 MeV neutrons before they can escape the 2.5 µm active layer.',
+        'A 50 mA deuteron beam cannot be bent by a 90° mass analyzer unless the downstream target is a fluid.',
+      ],
+      correctIndex: 0,
+      explanation:
+        'At tens of kilowatts of beam deposition, conductive cooling through a 2.5 µm TiT film exceeds the ~200 °C tritium desorption cliff and rapidly depletes the hydride; flowing gas or liquid-metal targets continuously renew the target medium and carry heat away convectively.',
     },
   },
 ];
+
+export const WALKTHROUGH_CHAPTERS = CHAPTERS;

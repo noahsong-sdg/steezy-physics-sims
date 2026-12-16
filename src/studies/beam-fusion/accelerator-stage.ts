@@ -2,7 +2,7 @@
  * Studio-Grade Three.js 3D Engineering Stage for the IPR 14-MeV D-T Accelerator.
  *
  * Visual & Ergonomic Polish (V3):
- *  - Glare-free museum/CAD lighting (GTAOPass contact shadows + soft PMREM IBL, zero specular blowout)
+ *  - Glare-free museum/CAD lighting (soft PMREM IBL + layout-baked PCF shadows, zero specular blowout)
  *  - Hold SPACE + drag to physically pan/move through 3D space (orbit when Space is released)
  *  - 8 live physical animations:
  *      1. Real CAD rotating copper/TiT target disc & clamps (stops in Stationary Target mode)
@@ -17,8 +17,12 @@
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {SOTA_BY_ID, type SotaId} from './sota-alternatives.js';
+import type {DesorptionRegime} from './ipr-physics.js';
+import type {SotaFxParams} from './sota-physics.js';
 import {createSotaFxRig, type SotaFxRig} from './sota-stage-fx.js';
 
 export type StageLens = 'hardware' | 'potential' | 'beam' | 'vacuum';
@@ -41,6 +45,11 @@ export interface StageState {
   accelKV: number;
   beamCurrentMA: number;
   rotatingTarget: boolean;
+  targetSurfaceTempC: number;
+  desorptionRegime: DesorptionRegime;
+  beamSpotRadiusMm: number;
+  columnTransmission: number;
+  neutronYieldNS: number;
   showCallouts: boolean;
   paused: boolean;
 }
@@ -55,6 +64,7 @@ export interface StageCallbacks {
 export interface AcceleratorStageHandle {
   setState(patch: Partial<StageState>): void;
   setModel(modelId: StageModelId): void;
+  setSotaFxParams(sotaId: SotaId, fx: SotaFxParams): void;
   setPanMode(enabled: boolean): void;
   flyTo(pose: CameraTarget, durationMs?: number): void;
   focusComponent(componentId: string): void;
@@ -131,30 +141,6 @@ const POTENTIAL_COLORS: Record<string, {color: number; emissive: number; intensi
   'beamline-hardware':     {color: 0x435166, emissive: 0x1e293b, intensity: 0.08},
 };
 
-function makeBrushedMetalTexture(doc: Document): THREE.CanvasTexture | null {
-  try {
-    const c = doc.createElement('canvas');
-    c.width = 256;
-    c.height = 256;
-    const ctx = c.getContext('2d');
-    if (!ctx) return null;
-    ctx.fillStyle = '#888888';
-    ctx.fillRect(0, 0, 256, 256);
-    for (let y = 0; y < 256; y++) {
-      const shade = 122 + Math.floor(((Math.sin(y * 1.7) * 43758.5453) % 1 + 1) * 14);
-      ctx.fillStyle = `rgb(${shade},${shade},${shade})`;
-      ctx.fillRect(0, y, 256, 1);
-    }
-    const tex = new THREE.CanvasTexture(c);
-    tex.wrapS = THREE.RepeatWrapping;
-    tex.wrapT = THREE.RepeatWrapping;
-    tex.repeat.set(6, 6);
-    return tex;
-  } catch {
-    return null;
-  }
-}
-
 function makeHallFloorTexture(doc: Document): THREE.CanvasTexture | null {
   try {
     const c = doc.createElement('canvas');
@@ -225,12 +211,28 @@ export function createAcceleratorStage(
   canvas.className = 'bf-stage-canvas';
   canvas.tabIndex = 0;
   canvas.setAttribute('aria-label', '3D IPR 14-MeV D-T Accelerator model. Drag to orbit, hold Space and drag to move through space, scroll to zoom.');
+  const poster = doc.createElement('img');
+  poster.className = 'bf-stage-poster';
+  poster.src = '/renders/beam-target.webp';
+  poster.alt = '';
+  poster.setAttribute('aria-hidden', 'true');
+  poster.decoding = 'async';
+  poster.setAttribute('fetchpriority', 'high');
   const pinLayer = doc.createElement('div');
   pinLayer.className = 'bf-pin-layer';
   const statusEl = doc.createElement('div');
   statusEl.className = 'bf-stage-status';
   statusEl.textContent = 'Loading 3D CAD assembly…';
-  host.replaceChildren(canvas, pinLayer, statusEl);
+  statusEl.hidden = true; // Studio .webp poster covers initial IPR load cleanly
+  host.replaceChildren(canvas, poster, pinLayer, statusEl);
+
+  // Kick off the initial IPR GLB fetch + MeshoptDecoder init BEFORE synchronous
+  // WebGL / PMREMGenerator / makeHallFloorTexture work so network transfer overlaps CPU init.
+  const gltfLoader = new GLTFLoader();
+  gltfLoader.setMeshoptDecoder(MeshoptDecoder);
+  let initialIprPromise: ReturnType<GLTFLoader['loadAsync']> | null = gltfLoader.loadAsync(modelUrl);
+  // Prevent unhandled rejection if WebGL init throws synchronously before loadModel attaches handlers
+  initialIprPromise.catch(() => {});
 
   const renderer = new THREE.WebGLRenderer({canvas, antialias: true, powerPreference: 'default'});
   renderer.setPixelRatio(Math.min(globalThis.devicePixelRatio || 1, 1.5));
@@ -243,8 +245,8 @@ export function createAcceleratorStage(
   renderer.localClippingEnabled = true;
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color('#070a10');
-  scene.fog = new THREE.FogExp2('#070a10', 0.015);
+  scene.background = new THREE.Color('#0a0b0d');
+  scene.fog = new THREE.FogExp2('#0a0b0d', 0.015);
 
   // Calm, controlled studio IBL — direct hardware MSAA, zero SSAO/post-processing overhead
   const pmrem = new THREE.PMREMGenerator(renderer);
@@ -293,7 +295,6 @@ export function createAcceleratorStage(
 
   // Painted hall floor
   const floorTex = makeHallFloorTexture(doc);
-  const brushedTex = makeBrushedMetalTexture(doc);
   const floorPlane = new THREE.Mesh(
     new THREE.PlaneGeometry(18, 18),
     new THREE.MeshStandardMaterial({
@@ -317,10 +318,11 @@ export function createAcceleratorStage(
   alignPlane.position.set(2.0, AXIS_Y, -0.2);
   alignGroup.add(alignPlane);
   const laserMat = new THREE.LineBasicMaterial({color: 0x22d3ee, transparent: true, opacity: 0.55});
-  alignGroup.add(
-    new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-1.4, AXIS_Y, -1.8), new THREE.Vector3(-1.4, AXIS_Y, 0.3)]), laserMat),
-    new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-1.6, AXIS_Y, 0), new THREE.Vector3(6.6, AXIS_Y, 0)]), laserMat),
-  );
+  const alignLinesGeom = new THREE.BufferGeometry().setFromPoints([
+    new THREE.Vector3(-1.4, AXIS_Y, -1.8), new THREE.Vector3(-1.4, AXIS_Y, 0.3),
+    new THREE.Vector3(-1.6, AXIS_Y, 0),    new THREE.Vector3(6.6, AXIS_Y, 0),
+  ]);
+  alignGroup.add(new THREE.LineSegments(alignLinesGeom, laserMat));
   scene.add(alignGroup);
 
   // =========================================================================
@@ -360,6 +362,32 @@ export function createAcceleratorStage(
   const {mesh: dPlusHalo} = makeGlowTube(dPlusPts, 0.040, 0x0ea5e9, 0.22);
   beamGroup.add(dPlusCore, dPlusHalo);
 
+  // Coupled KV beam envelope cylinder along straight NEC + MEBT beamline (radius scales with beamSpotRadiusMm)
+  const beamEnvelopeMat = new THREE.MeshBasicMaterial({
+    color: 0x45c8ec,
+    transparent: true,
+    opacity: 0.14,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+  });
+  const beamEnvelope = new THREE.Mesh(new THREE.CylinderGeometry(0.044, 0.044, 6.72, 16, 1, true), beamEnvelopeMat);
+  beamEnvelope.rotation.z = Math.PI / 2;
+  beamEnvelope.position.set(2.85, AXIS_Y, 0);
+  beamGroup.add(beamEnvelope);
+
+  // NEC column scraping warning halo (visible when columnTransmission < 0.95 due to optics detune)
+  const necScrapeMat = new THREE.MeshBasicMaterial({
+    color: 0xf59e0b,
+    transparent: true,
+    opacity: 0,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+  });
+  const necScrapeRing = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 1.15, 16, 1, true), necScrapeMat);
+  necScrapeRing.rotation.z = Math.PI / 2;
+  necScrapeRing.position.set(1.93, AXIS_Y, 0);
+  beamGroup.add(necScrapeRing);
+
   const molGroup = new THREE.Group();
   const buildSpeciesArc = (radius: number, maxAngle: number, color: number) => {
     const pts: THREE.Vector3[] = [new THREE.Vector3(-1.40, AXIS_Y, -1.30), new THREE.Vector3(-1.40, AXIS_Y, -0.45)];
@@ -386,17 +414,39 @@ export function createAcceleratorStage(
   molGroup.add(molPulsesD2, molPulsesD3);
   beamGroup.add(molGroup);
 
-  // Vertical dipole B-field lines inside 90-deg magnet
+  // Unseparated molecular leakage beam (amber D2+ & magenta D3+) running straight down the NEC column into the target!
+  const molLeakGroup = new THREE.Group();
+  const d2LeakPts = dPlusPts.map(p => new THREE.Vector3(p.x, p.y + 0.024, p.z + 0.016));
+  const d3LeakPts = dPlusPts.map(p => new THREE.Vector3(p.x, p.y - 0.024, p.z - 0.016));
+  const {mesh: d2LeakTube, curve: d2LeakCurve} = makeGlowTube(d2LeakPts, 0.015, 0xf59e0b, 0.86);
+  const {mesh: d3LeakTube, curve: d3LeakCurve} = makeGlowTube(d3LeakPts, 0.012, 0xe879f9, 0.78);
+  const molLeakPulsesD2 = new THREE.InstancedMesh(
+    new THREE.SphereGeometry(0.027, 8, 8),
+    new THREE.MeshBasicMaterial({color: 0xfbbf24, blending: THREE.AdditiveBlending, transparent: true, opacity: 0.92, depthWrite: false}),
+    14,
+  );
+  const molLeakPulsesD3 = new THREE.InstancedMesh(
+    new THREE.SphereGeometry(0.023, 8, 8),
+    new THREE.MeshBasicMaterial({color: 0xf0abfc, blending: THREE.AdditiveBlending, transparent: true, opacity: 0.88, depthWrite: false}),
+    10,
+  );
+  molLeakGroup.add(d2LeakTube, d3LeakTube, molLeakPulsesD2, molLeakPulsesD3);
+  molLeakGroup.visible = !state.massSeparationEnabled;
+  beamGroup.add(molLeakGroup);
+
+  // Vertical dipole B-field lines inside 90-deg magnet (batched into 1 LineSegments)
   const bFieldMat = new THREE.LineBasicMaterial({color: 0xa78bfa, transparent: true, opacity: 0.65});
+  const bFieldPts: THREE.Vector3[] = [];
   for (let i = 0; i < 6; i++) {
     const th = -Math.PI * 0.44 + (Math.PI * 0.38) * (i / 5);
     const bx = -0.95 + 0.45 * Math.sin(th);
     const bz = -0.45 + 0.45 * Math.cos(th);
-    beamGroup.add(new THREE.Line(
-      new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(bx, AXIS_Y - 0.09, bz), new THREE.Vector3(bx, AXIS_Y + 0.09, bz)]),
-      bFieldMat,
-    ));
+    bFieldPts.push(
+      new THREE.Vector3(bx, AXIS_Y - 0.09, bz),
+      new THREE.Vector3(bx, AXIS_Y + 0.09, bz),
+    );
   }
+  beamGroup.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(bFieldPts), bFieldMat));
 
   // Accelerating D+ ion bunches (slow in LEBT, stretching & accelerating 3x through the 300 kV NEC column!)
   const pulseCount = 28;
@@ -437,11 +487,12 @@ export function createAcceleratorStage(
 
   // 4) NEC 4-stage electrostatic acceleration ripple rings (300 -> 0 kV)
   const necRipples: THREE.Mesh[] = [];
+  const necRippleGeom = new THREE.TorusGeometry(0.26, 0.010, 10, 32);
   const stageColors = [0xf97316, 0xf59e0b, 0xfacc15, 0x38bdf8, 0x2563eb];
   for (let s = 0; s < 5; s++) {
     const sx = 1.28 + (1.30 * s) / 4;
     const halo = new THREE.Mesh(
-      new THREE.TorusGeometry(0.26, 0.010, 10, 32),
+      necRippleGeom,
       new THREE.MeshBasicMaterial({color: stageColors[s], transparent: true, opacity: 0.65, blending: THREE.AdditiveBlending, depthWrite: false}),
     );
     halo.rotation.y = Math.PI / 2;
@@ -480,74 +531,113 @@ export function createAcceleratorStage(
   );
   ambientMotionGroup.add(fiberPulses);
 
-  // 7) 4x 700 L/s TMP spinning rotor rings + vacuum evacuation pulses
+  // 7) 4x 700 L/s TMP spinning rotor rings (1 merged InstancedMesh) + vacuum evacuation pulses (1 InstancedMesh)
   const tmpPositions: readonly [number, number, number][] = [
     [-1.655, AXIS_Y - 0.12, -0.62],
     [-0.42, AXIS_Y - 0.22, 0.0],
     [3.12, AXIS_Y - 0.22, 0.0],
     [6.10, AXIS_Y - 0.18, 0.0],
   ];
-  const tmpRotors: THREE.Group[] = [];
-  const vacDots: THREE.Mesh[] = [];
-  for (const [vx, vy, vz] of tmpPositions) {
-    const rotor = new THREE.Group();
-    rotor.position.set(vx, vy - 0.36, vz);
-    const rRing = new THREE.Mesh(
-      new THREE.TorusGeometry(0.135, 0.011, 8, 24),
-      new THREE.MeshBasicMaterial({color: 0x2dd4bf, transparent: true, opacity: 0.72, blending: THREE.AdditiveBlending, depthWrite: false}),
-    );
-    rRing.rotation.x = Math.PI / 2;
-    rotor.add(rRing);
-    for (let b = 0; b < 3; b++) {
-      const a = (Math.PI * 2 * b) / 3;
-      const fin = new THREE.Mesh(
-        new THREE.BoxGeometry(0.02, 0.016, 0.07),
-        new THREE.MeshBasicMaterial({color: 0x5eead4, transparent: true, opacity: 0.85}),
-      );
-      fin.position.set(Math.sin(a) * 0.11, 0, Math.cos(a) * 0.11);
-      fin.rotation.y = a;
-      rotor.add(fin);
-    }
-    tmpRotors.push(rotor);
-    ambientMotionGroup.add(rotor);
-
-    const dot = new THREE.Mesh(
-      new THREE.SphereGeometry(0.034, 10, 10),
-      new THREE.MeshBasicMaterial({color: 0x5eead4, blending: THREE.AdditiveBlending, transparent: true, opacity: 0.9, depthWrite: false}),
-    );
-    dot.position.set(vx, vy, vz);
-    dot.userData.base = new THREE.Vector3(vx, vy, vz);
-    vacDots.push(dot);
-    vacuumGroup.add(dot);
+  const rotorParts: THREE.BufferGeometry[] = [];
+  const ringPart = new THREE.TorusGeometry(0.135, 0.011, 8, 24);
+  ringPart.rotateX(Math.PI / 2);
+  rotorParts.push(ringPart);
+  for (let b = 0; b < 3; b++) {
+    const a = (Math.PI * 2 * b) / 3;
+    const finPart = new THREE.BoxGeometry(0.02, 0.016, 0.07);
+    finPart.rotateY(a);
+    finPart.translate(Math.sin(a) * 0.11, 0, Math.cos(a) * 0.11);
+    rotorParts.push(finPart);
   }
+  const tmpRotorGeom = mergeGeometries(rotorParts, false);
+  for (const part of rotorParts) part.dispose();
+  const tmpRotors = new THREE.InstancedMesh(
+    tmpRotorGeom ?? new THREE.TorusGeometry(0.135, 0.011, 8, 24),
+    new THREE.MeshBasicMaterial({color: 0x2dd4bf, transparent: true, opacity: 0.78, blending: THREE.AdditiveBlending, depthWrite: false}),
+    tmpPositions.length,
+  );
+  const vacDots = new THREE.InstancedMesh(
+    new THREE.SphereGeometry(0.034, 10, 10),
+    new THREE.MeshBasicMaterial({color: 0x5eead4, blending: THREE.AdditiveBlending, transparent: true, opacity: 0.9, depthWrite: false}),
+    tmpPositions.length,
+  );
+  {
+    const initObj = new THREE.Object3D();
+    for (let i = 0; i < tmpPositions.length; i++) {
+      const [vx, vy, vz] = tmpPositions[i];
+      initObj.position.set(vx, vy - 0.36, vz);
+      initObj.rotation.set(0, 0, 0);
+      initObj.scale.setScalar(1);
+      initObj.updateMatrix();
+      tmpRotors.setMatrixAt(i, initObj.matrix);
+
+      initObj.position.set(vx, vy, vz);
+      initObj.updateMatrix();
+      vacDots.setMatrixAt(i, initObj.matrix);
+    }
+    tmpRotors.instanceMatrix.needsUpdate = true;
+    vacDots.instanceMatrix.needsUpdate = true;
+  }
+  ambientMotionGroup.add(tmpRotors);
+  vacuumGroup.add(vacDots);
   vacuumGroup.add(makeGlowTube(fiberCurve.getPoints(20), 0.024, 0xfbbf24, 0.82).mesh);
 
-  // 8) Target 14.1 MeV neutron burst + 150 deg Associated Alpha particles + visual ring accent
+  // 8) Target 14.1 MeV neutron burst (1 LineSegments) + 150 deg Associated Alpha particles + visual ring accent
+  const targetGlowMat = new THREE.MeshBasicMaterial({
+    color: 0x45c8ec,
+    transparent: true,
+    opacity: 0.65,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+  });
   const targetGlow = new THREE.Mesh(
     new THREE.SphereGeometry(0.145, 20, 20),
-    new THREE.MeshBasicMaterial({color: 0x7dd3fc, transparent: true, opacity: 0.65, blending: THREE.AdditiveBlending, depthWrite: false}),
+    targetGlowMat,
   );
   targetGlow.position.set(6.20, AXIS_Y, 0);
   beamGroup.add(targetGlow);
 
+  const thermalCoolColor = new THREE.Color(0x45c8ec);
+  const thermalAmberColor = new THREE.Color(0xf59e0b);
+  const thermalCliffColor = new THREE.Color(0xef4444);
+  const thermalTmpColor = new THREE.Color();
+
+  const computeTargetThermalColor = (tempC: number, regime: DesorptionRegime, out: THREE.Color): THREE.Color => {
+    if (regime === 'cliff' || tempC >= 200) {
+      const t = THREE.MathUtils.clamp((tempC - 195) / 15, 0, 1);
+      return out.copy(thermalAmberColor).lerp(thermalCliffColor, Math.max(0.7, t));
+    }
+    if (tempC <= 140) {
+      return out.copy(thermalCoolColor);
+    }
+    const t = THREE.MathUtils.clamp((tempC - 140) / 55, 0, 1);
+    return out.copy(thermalCoolColor).lerp(thermalAmberColor, t);
+  };
+
   const nMat = new THREE.LineBasicMaterial({color: 0x93c5fd, transparent: true, opacity: 0.75});
   const neutronDirs: THREE.Vector3[] = [];
+  const neutronRayPts: THREE.Vector3[] = [];
   for (let i = 0; i < 18; i++) {
     const phi = Math.acos(1 - 2 * ((i + 0.5) / 18));
     const theta = Math.PI * (1 + Math.sqrt(5)) * i;
     const d = new THREE.Vector3(Math.sin(phi) * Math.cos(theta), Math.cos(phi), Math.sin(phi) * Math.sin(theta));
     neutronDirs.push(d);
-    beamGroup.add(new THREE.Line(
-      new THREE.BufferGeometry().setFromPoints([
-        new THREE.Vector3(6.21, AXIS_Y, 0),
-        new THREE.Vector3(6.21 + d.x * 0.90, AXIS_Y + d.y * 0.90, d.z * 0.90),
-      ]),
-      nMat,
-    ));
+    neutronRayPts.push(
+      new THREE.Vector3(6.21, AXIS_Y, 0),
+      new THREE.Vector3(6.21 + d.x * 0.90, AXIS_Y + d.y * 0.90, d.z * 0.90),
+    );
   }
+  beamGroup.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(neutronRayPts), nMat));
+  const neutronPulseMat = new THREE.MeshBasicMaterial({
+    color: 0xbae6fd,
+    blending: THREE.AdditiveBlending,
+    transparent: true,
+    opacity: 0.9,
+    depthWrite: false,
+  });
   const neutronPulses = new THREE.InstancedMesh(
     new THREE.SphereGeometry(0.020, 6, 6),
-    new THREE.MeshBasicMaterial({color: 0xbae6fd, blending: THREE.AdditiveBlending, transparent: true, opacity: 0.9, depthWrite: false}),
+    neutronPulseMat,
     neutronDirs.length,
   );
   beamGroup.add(neutronPulses);
@@ -617,8 +707,8 @@ export function createAcceleratorStage(
     readonly fxRig: SotaFxRig | null;
   }
 
-  const gltfLoader = new GLTFLoader();
   const modelCache = new Map<StageModelId, ModelBundle>();
+  const sotaFxCache = new Map<SotaId, SotaFxParams>();
   const clipPlane = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 100);
   let activeModelId: StageModelId = 'ipr';
   let activeBundle: ModelBundle | null = null;
@@ -629,6 +719,23 @@ export function createAcceleratorStage(
   let renderDirty = true;
   let pinsDirty = true;
   let lastExplode = -1;
+  let posterDismissed = false;
+  let posterRemoveTimer: ReturnType<typeof setTimeout> | null = null;
+
+  const dismissPoster = () => {
+    if (posterDismissed) return;
+    posterDismissed = true;
+    poster.classList.add('is-hidden');
+    const removePoster = () => {
+      if (posterRemoveTimer !== null) {
+        clearTimeout(posterRemoveTimer);
+        posterRemoveTimer = null;
+      }
+      poster.remove();
+    };
+    poster.addEventListener('transitionend', removePoster, {once: true});
+    posterRemoveTimer = setTimeout(removePoster, 400);
+  };
 
   const markDirty = (shadows = false) => {
     renderDirty = true;
@@ -682,10 +789,15 @@ export function createAcceleratorStage(
     alignGroup.visible = isIpr && state.lens === 'hardware';
     beamGroup.visible = isIpr && (isBeam || state.lens === 'hardware');
     molGroup.visible = isIpr && state.massSeparationEnabled;
+    molLeakGroup.visible = isIpr && !state.massSeparationEnabled;
     potentialGroup.visible = isPotential;
     vacuumGroup.visible = isVacuum;
     ambientMotionGroup.visible = isIpr;
     pinLayer.hidden = !state.showCallouts;
+
+    const targetThermColor = computeTargetThermalColor(state.targetSurfaceTempC, state.desorptionRegime, thermalTmpColor);
+    const isTargetHot = state.targetSurfaceTempC >= 140 || state.desorptionRegime !== 'safe';
+    targetGlowMat.color.copy(targetThermColor);
 
     for (const rec of activeBundle?.records ?? []) {
       const mat = rec.mesh.material as THREE.MeshStandardMaterial;
@@ -725,7 +837,10 @@ export function createAcceleratorStage(
         nextOpacity = ghosted ? 0.10 : focusVac ? 1.0 : 0.24;
       } else {
         mat.color.copy(rec.baseMaterial.color);
-        if (isSelected) {
+        if (isIpr && rec.componentId === 'tritium-target' && isTargetHot) {
+          mat.emissive.copy(targetThermColor);
+          mat.emissiveIntensity = state.desorptionRegime === 'cliff' ? 0.42 : 0.24;
+        } else if (isSelected) {
           mat.emissive.setHex(0x0ea5e9);
           mat.emissiveIntensity = 0.14;
         } else if (isHovered) {
@@ -748,6 +863,7 @@ export function createAcceleratorStage(
         mat.needsUpdate = true;
       }
       mat.opacity = nextOpacity;
+      rec.mesh.castShadow = !(nextTransparent || nextOpacity < 0.99);
     }
 
     if (explodeChanged && activeBundle) refreshWorldBoxes(activeBundle);
@@ -791,10 +907,19 @@ export function createAcceleratorStage(
     statusEl.textContent = modelId === 'ipr'
       ? 'Loading 3D CAD assembly…'
       : `Loading ${SOTA_BY_ID.get(modelId)?.shortName ?? 'SOTA'} 3D CAD…`;
-    statusEl.hidden = false;
+    if (posterDismissed || modelId !== 'ipr') {
+      statusEl.hidden = false;
+    }
 
-    gltfLoader.load(
-      url,
+    const loadPromise = modelId === 'ipr' && initialIprPromise
+      ? (() => {
+          const p = initialIprPromise;
+          initialIprPromise = null;
+          return p;
+        })()
+      : gltfLoader.loadAsync(url);
+
+    void loadPromise.then(
       gltf => {
         if (disposed) return;
         const rootObj = gltf.scene;
@@ -810,18 +935,13 @@ export function createAcceleratorStage(
         rootObj.traverse(node => {
           if (!(node as THREE.Mesh).isMesh) return;
           const mesh = node as THREE.Mesh;
-          mesh.castShadow = true;
-          mesh.receiveShadow = true;
           const compId = String(mesh.userData?.componentId ?? 'beamline-hardware');
           const animRole = String(mesh.userData?.animRole ?? '');
           const origMat = Array.isArray(mesh.material) ? mesh.material[0] : mesh.material;
           const cloned = (origMat as THREE.MeshStandardMaterial).clone();
-          if (brushedTex && cloned.metalness >= 0.45) {
-            cloned.roughnessMap = brushedTex;
-            cloned.bumpMap = brushedTex;
-            cloned.bumpScale = 0.002;
-          }
           mesh.material = cloned;
+          mesh.castShadow = !(cloned.transparent || cloned.opacity < 0.99);
+          mesh.receiveShadow = true;
 
           const basePosition = mesh.position.clone();
           const dir = basePosition.clone().sub(center);
@@ -844,6 +964,10 @@ export function createAcceleratorStage(
         });
 
         const fxRig = modelId === 'ipr' ? null : createSotaFxRig(modelId);
+        if (fxRig && modelId !== 'ipr') {
+          const cachedFx = sotaFxCache.get(modelId);
+          if (cachedFx) fxRig.setParams?.(cachedFx);
+        }
         scene.add(rootObj);
         if (fxRig) scene.add(fxRig.group);
 
@@ -868,10 +992,11 @@ export function createAcceleratorStage(
           if (fxRig) fxRig.group.visible = false;
         }
       },
-      undefined,
       err => {
         if (disposed || token !== loadRequestToken) return;
+        dismissPoster();
         statusEl.textContent = '3D model failed to load.';
+        statusEl.hidden = false;
         callbacks.onError?.(err);
       },
     );
@@ -1054,7 +1179,16 @@ export function createAcceleratorStage(
         s.mesh.position.y = s.baseY + scanOffset + state.explodeAmount * 0.45;
       }
       if (activeModelId === 'ipr') {
-        for (const rotor of tmpRotors) rotor.rotation.y += dt * 11.0;
+        const rotorAngle = simTime * 11.0;
+        for (let i = 0; i < tmpPositions.length; i++) {
+          const [vx, vy, vz] = tmpPositions[i];
+          dummy.position.set(vx, vy - 0.36, vz);
+          dummy.rotation.set(0, rotorAngle, 0);
+          dummy.scale.setScalar(1);
+          dummy.updateMatrix();
+          tmpRotors.setMatrixAt(i, dummy.matrix);
+        }
+        tmpRotors.instanceMatrix.needsUpdate = true;
       } else if (activeBundle.fxRig) {
         activeBundle.fxRig.update(simTime, dt);
       }
@@ -1096,17 +1230,33 @@ export function createAcceleratorStage(
       mwPulses.instanceMatrix.needsUpdate = true;
 
       const beamSpeed = 0.20 + (state.accelKV / 300) * 0.32;
-      const pulseScale = 0.72 + Math.min(1.5, state.beamCurrentMA / 10) * 0.50;
+      const transClamped = THREE.MathUtils.clamp(state.columnTransmission, 0.08, 1.0);
+      const spotScale = THREE.MathUtils.clamp(state.beamSpotRadiusMm / 4.47, 0.72, 1.95);
+      const pulseScale = (0.72 + Math.min(1.5, state.beamCurrentMA / 10) * 0.50) * (0.65 + 0.35 * transClamped);
+      const yieldNorm = THREE.MathUtils.clamp(state.neutronYieldNS / 1.2e12, 0.06, 3.0);
+      const yieldSqrt = Math.sqrt(yieldNorm);
+
       if (beamGroup.visible) {
         ecrisSwirlGroup.rotation.z = simTime * 6.0;
         ecrisCore.scale.setScalar(0.92 + 0.10 * Math.sin(simTime * 11));
+
+        // Coupled KV beam envelope radius & NEC scraping warning halo
+        beamEnvelope.scale.set(spotScale, 1.0, spotScale);
+        beamEnvelopeMat.opacity = 0.08 + 0.12 * transClamped;
+        const scrapeFrac = THREE.MathUtils.clamp((0.96 - transClamped) / 0.55, 0, 1);
+        necScrapeMat.opacity = scrapeFrac > 0 ? scrapeFrac * (0.35 + 0.25 * Math.sin(simTime * 9)) : 0;
 
         for (let i = 0; i < pulseCount; i++) {
           const rawU = (simTime * beamSpeed + i / pulseCount) % 1;
           const u = rawU < 0.42 ? rawU : Math.min(1, 0.42 + Math.pow((rawU - 0.42) / 0.58, 0.72) * 0.58);
           dPlusCurve.getPointAt(u, dummy.position);
           dummy.rotation.set(0, 0, 0);
-          dummy.scale.set(u > 0.44 ? pulseScale * 1.65 : pulseScale * 0.9, pulseScale * 0.85, pulseScale * 0.85);
+          const envRadius = 0.75 + 0.25 * spotScale;
+          dummy.scale.set(
+            u > 0.44 ? pulseScale * 1.65 : pulseScale * 0.9,
+            pulseScale * 0.85 * envRadius,
+            pulseScale * 0.85 * envRadius,
+          );
           dummy.updateMatrix();
           ionPulses.setMatrixAt(i, dummy.matrix);
         }
@@ -1130,19 +1280,46 @@ export function createAcceleratorStage(
           molPulsesD3.instanceMatrix.needsUpdate = true;
         }
 
+        if (molLeakGroup.visible) {
+          const d2Speed = beamSpeed * 0.71; // 1/sqrt(2) slower for D2+
+          const d3Speed = beamSpeed * 0.58; // 1/sqrt(3) slower for D3+
+          for (let i = 0; i < 14; i++) {
+            const rawU = (simTime * d2Speed + i / 14) % 1;
+            const u = rawU < 0.42 ? rawU : Math.min(1, 0.42 + Math.pow((rawU - 0.42) / 0.58, 0.76) * 0.58);
+            d2LeakCurve.getPointAt(u, dummy.position);
+            dummy.rotation.set(0, 0, 0);
+            dummy.scale.set(u > 0.44 ? 1.35 : 0.95, 0.9, 0.9);
+            dummy.updateMatrix();
+            molLeakPulsesD2.setMatrixAt(i, dummy.matrix);
+          }
+          for (let i = 0; i < 10; i++) {
+            const rawU = (simTime * d3Speed + i / 10) % 1;
+            const u = rawU < 0.42 ? rawU : Math.min(1, 0.42 + Math.pow((rawU - 0.42) / 0.58, 0.78) * 0.58);
+            d3LeakCurve.getPointAt(u, dummy.position);
+            dummy.rotation.set(0, 0, 0);
+            dummy.scale.set(u > 0.44 ? 1.2 : 0.85, 0.82, 0.82);
+            dummy.updateMatrix();
+            molLeakPulsesD3.setMatrixAt(i, dummy.matrix);
+          }
+          molLeakPulsesD2.instanceMatrix.needsUpdate = true;
+          molLeakPulsesD3.instanceMatrix.needsUpdate = true;
+        }
+
+        const neutronSpeed = 0.72 + 0.68 * yieldSqrt;
+        const neutronSize = 0.76 + 0.24 * Math.min(1.8, yieldSqrt);
         for (let i = 0; i < neutronDirs.length; i++) {
           const d = neutronDirs[i];
-          const r = 0.08 + ((simTime * 1.4 + i * 0.19) % 1) * 0.88;
+          const r = 0.08 + ((simTime * neutronSpeed + i * 0.19) % 1) * 0.88;
           dummy.position.set(6.21 + d.x * r, AXIS_Y + d.y * r, d.z * r);
           dummy.rotation.set(0, 0, 0);
-          dummy.scale.setScalar(1.0 - r * 0.45);
+          dummy.scale.setScalar((1.0 - r * 0.45) * neutronSize);
           dummy.updateMatrix();
           neutronPulses.setMatrixAt(i, dummy.matrix);
         }
         neutronPulses.instanceMatrix.needsUpdate = true;
 
         for (let i = 0; i < 3; i++) {
-          aadCurve.getPointAt((simTime * 0.72 + i / 3) % 1, dummy.position);
+          aadCurve.getPointAt((simTime * (0.48 + 0.24 * yieldSqrt) + i / 3) % 1, dummy.position);
           dummy.rotation.set(0, 0, 0);
           dummy.scale.setScalar(1.0);
           dummy.updateMatrix();
@@ -1150,8 +1327,26 @@ export function createAcceleratorStage(
         }
         alphaDots.instanceMatrix.needsUpdate = true;
 
-        targetGlow.scale.setScalar((0.88 + 0.14 * Math.sin(simTime * 8)) * (0.72 + state.beamCurrentMA / 16));
-        nMat.opacity = 0.42 + 0.35 * (0.5 + 0.5 * Math.sin(simTime * 8));
+        // Target thermal glow color, pulse cadence, and scale
+        computeTargetThermalColor(state.targetSurfaceTempC, state.desorptionRegime, targetGlowMat.color);
+        const cliffBoost = state.desorptionRegime === 'cliff' ? 1.32 : state.desorptionRegime === 'elevated' ? 1.14 : 1.0;
+        const glowPulseFreq = state.desorptionRegime === 'cliff' ? 13 : 8;
+        targetGlowMat.opacity = THREE.MathUtils.clamp(
+          (state.desorptionRegime === 'cliff' ? 0.78 : state.desorptionRegime === 'elevated' ? 0.70 : 0.56) +
+            0.14 * Math.sin(simTime * glowPulseFreq),
+          0.35,
+          0.95,
+        );
+        targetGlow.scale.setScalar(
+          (0.88 + 0.14 * Math.sin(simTime * glowPulseFreq)) * (0.72 + state.beamCurrentMA / 16) * cliffBoost,
+        );
+
+        nMat.opacity = THREE.MathUtils.clamp(
+          (0.22 + 0.42 * Math.min(1.6, yieldSqrt)) * (0.74 + 0.26 * (0.5 + 0.5 * Math.sin(simTime * (5.5 + 2.5 * yieldSqrt)))),
+          0.12,
+          0.95,
+        );
+        neutronPulseMat.opacity = THREE.MathUtils.clamp(0.35 + 0.55 * Math.min(1.3, yieldSqrt), 0.22, 0.98);
       }
 
       if (potentialGroup.visible) {
@@ -1164,12 +1359,16 @@ export function createAcceleratorStage(
       }
 
       if (vacuumGroup.visible) {
-        for (let i = 0; i < vacDots.length; i++) {
-          const dot = vacDots[i];
-          const base = dot.userData.base as THREE.Vector3;
+        for (let i = 0; i < tmpPositions.length; i++) {
+          const [vx, vy, vz] = tmpPositions[i];
           const u = (simTime * 0.9 + i * 0.25) % 1;
-          dot.position.set(base.x, base.y - u * 0.65, base.z);
+          dummy.position.set(vx, vy - u * 0.65, vz);
+          dummy.rotation.set(0, 0, 0);
+          dummy.scale.setScalar(1);
+          dummy.updateMatrix();
+          vacDots.setMatrixAt(i, dummy.matrix);
         }
+        vacDots.instanceMatrix.needsUpdate = true;
       }
     }
 
@@ -1193,20 +1392,71 @@ export function createAcceleratorStage(
 
     renderer.render(scene, camera);
     renderDirty = false;
+    if (!posterDismissed && activeBundle) {
+      dismissPoster();
+    }
   };
   rafId = requestAnimationFrame(tick);
 
   return {
     setState(patch) {
-      const clipChanged = patch.clipAxis !== undefined || patch.clipValue !== undefined;
-      const layoutChanged = patch.explodeAmount !== undefined || patch.isolateSelected !== undefined;
+      const clipAxisChanged = patch.clipAxis !== undefined && patch.clipAxis !== state.clipAxis;
+      const nextClipAxis = patch.clipAxis ?? state.clipAxis;
+      const clipValueChanged = patch.clipValue !== undefined && patch.clipValue !== state.clipValue;
+      const clipChanged = clipAxisChanged || (clipValueChanged && nextClipAxis !== 'none');
+
+      const explodeChanged = patch.explodeAmount !== undefined && patch.explodeAmount !== state.explodeAmount;
+      const isolateChanged = patch.isolateSelected !== undefined && patch.isolateSelected !== state.isolateSelected;
+      const selectedChanged = patch.selectedId !== undefined && patch.selectedId !== state.selectedId;
+      const lensChanged = patch.lens !== undefined && patch.lens !== state.lens;
+      const massSepChanged = patch.massSeparationEnabled !== undefined && patch.massSeparationEnabled !== state.massSeparationEnabled;
+      const calloutsChanged = patch.showCallouts !== undefined && patch.showCallouts !== state.showCallouts;
+      const pausedChanged = patch.paused !== undefined && patch.paused !== state.paused;
+      const beamParamsChanged =
+        (patch.accelKV !== undefined && patch.accelKV !== state.accelKV) ||
+        (patch.beamCurrentMA !== undefined && patch.beamCurrentMA !== state.beamCurrentMA) ||
+        (patch.rotatingTarget !== undefined && patch.rotatingTarget !== state.rotatingTarget) ||
+        (patch.beamSpotRadiusMm !== undefined && patch.beamSpotRadiusMm !== state.beamSpotRadiusMm) ||
+        (patch.columnTransmission !== undefined && patch.columnTransmission !== state.columnTransmission) ||
+        (patch.neutronYieldNS !== undefined && patch.neutronYieldNS !== state.neutronYieldNS);
+      const thermalChanged =
+        (patch.targetSurfaceTempC !== undefined && patch.targetSurfaceTempC !== state.targetSurfaceTempC) ||
+        (patch.desorptionRegime !== undefined && patch.desorptionRegime !== state.desorptionRegime);
+
       Object.assign(state, patch);
+
       if (clipChanged) updateClipPlane();
-      applyVisualState(layoutChanged);
+
+      const shadowsChanged = explodeChanged || clipChanged || isolateChanged || (state.isolateSelected && selectedChanged);
+      if (explodeChanged || isolateChanged || selectedChanged || lensChanged || clipChanged || thermalChanged) {
+        applyVisualState(shadowsChanged);
+      } else {
+        if (massSepChanged) {
+          molGroup.visible = activeModelId === 'ipr' && state.massSeparationEnabled;
+          molLeakGroup.visible = activeModelId === 'ipr' && !state.massSeparationEnabled;
+          markDirty(false);
+        }
+        if (calloutsChanged) {
+          pinLayer.hidden = !state.showCallouts;
+          pinsDirty = true;
+          markDirty(false);
+        }
+        if (pausedChanged || beamParamsChanged) {
+          markDirty(false);
+        }
+      }
     },
     setModel(modelId) {
       if (modelId === activeModelId && activeBundle) return;
       loadModel(modelId, true);
+    },
+    setSotaFxParams(sotaId, fx) {
+      sotaFxCache.set(sotaId, fx);
+      const bundle = modelCache.get(sotaId);
+      bundle?.fxRig?.setParams?.(fx);
+      if (activeModelId === sotaId) {
+        markDirty(false);
+      }
     },
     setPanMode,
     flyTo,
@@ -1228,17 +1478,53 @@ export function createAcceleratorStage(
     dispose() {
       disposed = true;
       cancelAnimationFrame(rafId);
+      if (posterRemoveTimer !== null) {
+        clearTimeout(posterRemoveTimer);
+        posterRemoveTimer = null;
+      }
+      poster.remove();
       ro.disconnect();
       doc.removeEventListener('visibilitychange', onVisibilityChange);
       canvas.removeEventListener('pointerdown', onPointerDown);
       canvas.removeEventListener('pointerup', onPointerUp);
       canvas.removeEventListener('pointermove', onPointerMove);
+
+      const geometries = new Set<THREE.BufferGeometry>();
+      const materials = new Set<THREE.Material>();
+      const textures = new Set<THREE.Texture>();
+      const collectMaterial = (mat: THREE.Material | THREE.Material[] | null | undefined) => {
+        if (!mat) return;
+        const list = Array.isArray(mat) ? mat : [mat];
+        for (const m of list) {
+          materials.add(m);
+          const std = m as THREE.MeshStandardMaterial;
+          for (const tex of [std.map, std.roughnessMap, std.metalnessMap, std.normalMap, std.emissiveMap, std.aoMap, std.alphaMap, std.bumpMap]) {
+            if (tex && tex !== envRT.texture) textures.add(tex);
+          }
+        }
+      };
+      const collectTree = (root: THREE.Object3D) => {
+        root.traverse(obj => {
+          const renderable = obj as THREE.Mesh | THREE.LineSegments | THREE.Line | THREE.Points;
+          if (renderable.geometry) geometries.add(renderable.geometry);
+          collectMaterial(renderable.material);
+        });
+      };
+
       for (const bundle of modelCache.values()) {
         bundle.fxRig?.dispose();
+        collectTree(bundle.root);
+        for (const rec of bundle.records) collectMaterial(rec.baseMaterial);
       }
+      modelCache.clear();
+      collectTree(scene);
+
+      for (const g of geometries) g.dispose();
+      for (const m of materials) m.dispose();
+      for (const t of textures) t.dispose();
+
       controls.dispose();
       floorTex?.dispose();
-      brushedTex?.dispose();
       envRT.dispose();
       renderer.dispose();
     },

@@ -41,7 +41,8 @@ export function mountInspectorTabs(inspector:HTMLElement,tabs:HTMLElement,option
 export function mountInspectorResizer(workspace:HTMLElement,inspector:HTMLElement){
  const divider=document.createElement('div');divider.className='marathon-resizer';divider.tabIndex=0;
  divider.setAttribute('role','separator');divider.setAttribute('aria-label','Inspector width');divider.setAttribute('aria-orientation','vertical');divider.setAttribute('aria-controls',inspector.id);
- let width=380;
+ const initialWidth=Number.parseFloat(getComputedStyle(workspace).getPropertyValue('--inspector-width'));
+ let width=Number.isFinite(initialWidth)&&initialWidth>0?initialWidth:380;
  const resize=(value:number)=>{
   const maximum=Math.max(280,Math.min(720,workspace.clientWidth-360));
   width=Math.max(280,Math.min(maximum,value));workspace.style.setProperty('--inspector-width',`${width}px`);

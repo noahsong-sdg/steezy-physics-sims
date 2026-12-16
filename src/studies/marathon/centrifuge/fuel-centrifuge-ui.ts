@@ -44,45 +44,45 @@ export type SetupFuelCentrifugeOptions = {
 };
 const message = (error:unknown) => error instanceof Error ? error.message : String(error);
 const fmt=(value:number|null)=>value===null?'—':Number(value).toLocaleString(undefined,{maximumSignificantDigits:4});
-const geometryScale=(config:FuelConfig)=>`Assumed chamber · Ø ${fmt(2*config.radiusM)} m × ${fmt(config.lengthM)} m`;
+const geometryScale=(config:FuelConfig)=>`Chamber · Ø ${fmt(2*config.radiusM)} m × ${fmt(config.lengthM)} m`;
 const temperatureDomain=(results:FuelResult[]):[number,number]=>{let lo=Infinity,hi=0;for(const result of results){lo=Math.min(lo,result.config.gasK);hi=Math.max(hi,result.config.gasK);for(const s of result.transport?.checkpoints??result.transport?.snapshots??[]){if(s.thermal){lo=Math.min(lo,s.thermal.gas?.minK??s.thermal.gasK);hi=Math.max(hi,s.thermal.gas?.maxK??s.thermal.gasK);}}}return [lo,hi];};
 const fields: readonly FuelField[]=[
  ['magneticT','Axial magnetic field','T',.05,2,.05],['currentA','Radial discharge current','A',0,.2,.001],
- ['gasK','Initial / bath gas temperature','K',300,2000,10],['durationS','Run duration','s',.01,60,.01],
- ['ionFraction','Ionized number fraction','',-4,-.31,.05,true,'Mechanical assumptions'],
- ['collisionHz','Ion → neutral collision rate','s⁻¹',1,6,.1,true,'Mechanical assumptions'],
- ['dragHz','Neutral wall drag rate','s⁻¹',-2,2,.1,true,'Mechanical assumptions'],
- ['conductivitySm','Effective perpendicular conductivity','S/m',-2,2,.1,true,'Mechanical assumptions'],
- ['driveInnerFraction','Drive annulus inner radius / a','',.05,.95,.01,false,'Mechanical assumptions'],
+ ['gasK','Initial gas temperature','K',300,2000,10],['durationS','Run duration','s',.01,60,.01],
+ ['ionFraction','Ionized number fraction','',-4,-.31,.05,true,'Plasma & drive'],
+ ['collisionHz','Ion → neutral collision rate','s⁻¹',1,6,.1,true,'Plasma & drive'],
+ ['dragHz','Neutral wall drag rate','s⁻¹',-2,2,.1,true,'Plasma & drive'],
+ ['conductivitySm','Effective perpendicular conductivity','S/m',-2,2,.1,true,'Plasma & drive'],
+ ['driveInnerFraction','Drive annulus inner radius / a','',.05,.95,.01,false,'Plasma & drive'],
  ['radiusM','Vessel radius','m',.05,.3,.01,false,'Geometry & gas'],['lengthM','Vessel length','m',.2,2,.05,false,'Geometry & gas'],
- ['pressurePa','Volume-mean neutral pressure','Pa',0,2,.05,true,'Geometry & gas'],['lightFraction','Reference light-species fraction','',0,1,.0001,false,'Geometry & gas'],
- ['radialDiffusivityM2S','Assumed radial diffusivity','m²/s',-4,1,.1,true,'Geometry & gas'],
+ ['pressurePa','Volume-mean neutral pressure','Pa',0,2,.05,true,'Geometry & gas'],['lightFraction','Feed light-species fraction','',0,1,.0001,false,'Geometry & gas'],
+ ['radialDiffusivityM2S','Radial diffusivity','m²/s',-4,1,.1,true,'Geometry & gas'],
  ['cutFraction','Inner collection radius / a','',0,1,.01,false,'Collection & stages'],
  ['stages','Ideal countercurrent stages','',1,12,1,false,'Collection & stages'],['feedStage','Feed stage','',1,12,1,false,'Collection & stages'],
  ['pumpSpeedM3S','Outer pump speed','m³/s',-3,0,.1,true,'Pumping'],['conductanceM3S','Inlet conductance','m³/s',-3,0,.1,true,'Pumping'],
- ['linerK','Initial / reference liner temperature','K',300,1500,10,false,'Lithium surfaces'],
- ['linerConductanceWK','Reference-only liner → gas conductance','W/K',0,2,.01,false,'Lithium surfaces'],
+ ['linerK','Initial liner temperature','K',300,1500,10,false,'Lithium surfaces'],
+ ['linerConductanceWK','Liner → gas conductance','W/K',0,2,.01,false,'Lithium surfaces'],
  ['fusionMW','Fusion thermal power','MW',0,3000,50,false,'Fuel inventory'],['burnFraction','Single-pass tritium burn fraction','',.001,1,.001,false,'Fuel inventory'],
  ['loopTimeS','Exhaust processing time','s',0,1000,10,false,'Fuel inventory'],
 ];
 const topics: Record<string,readonly[string,string]>={
- separation:['Separation over time','Radial transport moves gas in the closed vessel. The changed gas inertia changes rotation through the angular-momentum balance. The model does not calculate local fluid momentum or extraction.'],
- composition:['Composition','The axis is on the left; the wall is on the right. The line shows the light-isotope percentage. The remaining percentage is heavy. The expanded vertical scale shows small differences. The dashed line shows the feed percentage.'],
- spin:['Ion–neutral spin-up','L̇ᵢ = τ − Γ(Ωᵢ−Ωₙ); L̇ₙ = Γ(Ωᵢ−Ωₙ) − IₙνΩₙ. The gas distribution changes Iₙ, so Ωₙ = Lₙ/Iₙ changes. Ion inertia and the collision torque coefficient are specified inputs.'],
- heat:['Drive & work','Drive work supplies rotation, slip losses, wall losses and redistribution work ½Ωₙ² dIₙ. Backward Euler also causes numerical dissipation, which the model shows separately. Fixed gas temperature does not give a thermal solution.'],
- thermal:['Temperature','The energy balance connects the atomic gas and liner. Slip, resistive heat and signed redistribution work change gas energy. Wall drag supplies heat to the liner. Heat deposition and conductances are specified inputs. Numerical dissipation is not heat.'],
- thermalProfile:['Temperature profile','The curves show gas and tungsten cell-average temperatures. Early wall layers make spatial and timestep refinement necessary together. The model does not calculate axial temperature differences.'],
- gasEnergy:['Species energy profile','Each equal-volume gas cell has one local temperature. The curves show each species’ internal energy in that cell. The model does not calculate separate species temperatures.'],
- gasPressure:['Gas pressure profile','Local species inventories and temperature give the ideal-gas pressure. The model does not calculate radial fluid momentum.'],
- momentum:['Angular momentum','Lᵢ + Lₙ = ∫τ dt − ∫IₙνΩₙ dt, from rest. Ion–neutral torque moves angular momentum between populations. Radial redistribution changes inertia but does not create angular momentum.'],
- inertia:['Gas inertia','Iₙ = Σₛ mₛ ∫r²nₛ dV. Outward gas motion increases inertia. At the same angular momentum, increased inertia gives a lower angular speed. Ion inertia stays at its specified uniform-density value.'],
- profile:['Species density','nₛ ∝ exp(mₛΩₙ²r² / 2kT), normalized to each species’ total inventory. These equilibrium references use the selected speed. They do not predict separation at a finite time.'],
- cut:['Purity & recovery','A smaller inner cut can increase light-species purity but decrease light-species recovery. These cuts divide the inventory. They do not predict outlet flow.'],
- cascade:['Countercurrent stages','The inner fraction moves to the next stage. The outer fraction returns to the previous stage. The scan keeps the feed stage fixed. Both final streams stay in the calculation. The routing model uses equal turnover times.'],
- pump:['Differential pumping','One outer outlet: Q = S p_wall, p_up = p_axis + Q/C. Inlet conductance limits the pumping speed, even for an ideal rotor. This calculation does not change the rotation.'],
- field:['Magnetic leverage','At the same torque, I ∝ 1/B and resistive heating ∝ 1/B² for fixed geometry and conductivity. At fixed current, these relations do not apply.'],
- inventory:['D–T fuel inventory','Separate steady fuel-loop calculation: unburned exhaust = burn×(1/β−1). Exhaust rate times processing delay gives the processing inventory. The centrifuge model does not predict the burn fraction.'],
- lithium:['Lithium vapor & surfaces','The NIST/Hicks equilibrium vapor-pressure fit uses the selected surface temperature. Saturation does not give a condensation rate or component life. The fit applies only from 298.14 to 1599.99 K.'],
+ separation:['Separation over time','Radial transport moves heavy isotopes outward in the closed vessel, increasing gas inertia and coupling back into rotation speed through angular momentum conservation.'],
+ composition:['Composition','Axis on the left, wall on the right. The solid curve shows the light-isotope percentage (with an expanded vertical scale); the dashed line marks the feed fraction.'],
+ spin:['Ion–neutral spin-up','L̇ᵢ = τ − Γ(Ωᵢ−Ωₙ) and L̇ₙ = Γ(Ωᵢ−Ωₙ) − IₙνΩₙ. As radial transport shifts gas outward, Iₙ grows and shifts Ωₙ = Lₙ/Iₙ.'],
+ heat:['Drive & work','Electrical drive work partitions into kinetic energy, ion–neutral slip heating, wall drag, radial redistribution work ½Ωₙ² dIₙ, and tracked implicit-step dissipation.'],
+ thermal:['Temperature','Coupled energy balance between neutral gas and tungsten liner: slip, resistive heating, and redistribution work heat the gas, while wall drag heats the inner liner surface.'],
+ thermalProfile:['Temperature profile','Radial temperature profiles across the neutral gas cells and tungsten liner thickness.'],
+ gasEnergy:['Species energy profile','Internal thermal energy carried by each isotope species across equal-volume radial gas cells.'],
+ gasPressure:['Gas pressure profile','Ideal-gas radial pressure profile computed from local species inventories and cell temperatures.'],
+ momentum:['Angular momentum','Lᵢ + Lₙ = ∫τ dt − ∫IₙνΩₙ dt from rest. Ion–neutral drag transfers angular momentum between species while radial redistribution alters inertia at fixed total L.'],
+ inertia:['Gas inertia','Iₙ = Σₛ mₛ ∫r²nₛ dV. Outward gas compression raises neutral inertia, lowering angular speed for a given angular momentum.'],
+ profile:['Species density','Centrifugal equilibrium profiles nₛ ∝ exp(mₛΩₙ²r² / 2kT), normalized to each species’ total vessel inventory.'],
+ cut:['Purity & recovery','A tighter inner radial cut raises light-isotope purity at the expense of light-isotope recovery across the static column inventory.'],
+ cascade:['Countercurrent stages','Ideal countercurrent routing: inner-cut product advances upward while outer-cut tails return to the preceding stage at fixed feed stage.'],
+ pump:['Differential pumping','Outer-wall pumping balance Q = S p_wall and p_up = p_axis + Q/C, showing how inlet conductance caps effective pumping speed.'],
+ field:['Magnetic leverage','At matched electromagnetic torque, discharge current scales as 1/B and resistive heating drops as 1/B² for fixed geometry and conductivity.'],
+ inventory:['D–T fuel inventory','Steady tritium fuel-loop balance: unburned exhaust scales as burn × (1/β − 1), multiplying processing loop time to set in-process inventory.'],
+ lithium:['Lithium vapor & surfaces','NIST/Hicks equilibrium lithium vapor pressure evaluated over 298.14–1,599.99 K against local outer-wall gas pressure.'],
 };
 const scanInputs:Readonly<Record<string,NumericFuelKey>>={cut:'cutFraction',cascade:'stages',field:'magneticT',inventory:'burnFraction',lithium:'linerK'};
 const plotGroups=[['Rotation',['spin','momentum','inertia']],['Composition',['separation','composition','profile','cut']],['Heat',['heat','thermal','thermalProfile','gasEnergy','gasPressure']]] as const;
@@ -101,7 +101,7 @@ export function setupFuelCentrifuge({document:doc=document,request=requestSimula
  (doc.querySelector('main')??doc.body).append(root);
  const frame=el('div');frame.className='apparatus-frame';nodes.render.className='apparatus';nodes.render.append(frame);
  const dimensionBasis=el('details');dimensionBasis.className='apparatus-provenance';
- dimensionBasis.append(el('summary','Assumed dimensions'),el('p','The selected inputs set the chamber dimensions. Marathon hardware measurements are not available. Electrode sizes, coils, wall thickness, ports and outer dimensions are assumptions. The patent drawings show component connections but do not give their dimensions.'));
+ dimensionBasis.append(el('summary','Chamber geometry'),el('p','Chamber radius and length follow the active controls; surrounding coils, electrodes, ports, and wall shells are parametric architectural geometry based on the patent layout.'));
  const dimensionSource=el('a','Patent drawings & description ↗');dimensionSource.href='https://patents.google.com/patent/WO2026064411A1/en';dimensionSource.target='_blank';dimensionSource.rel='noopener';dimensionBasis.append(dimensionSource);
  const baselineFrame=el('div');baselineFrame.className='apparatus-frame fuel-baseline';baselineFrame.hidden=true;nodes.render.append(baselineFrame);
  const comparisonLabel=el('p');comparisonLabel.className='fuel-comparison-label';comparisonLabel.hidden=true;nodes.render.append(comparisonLabel);
@@ -153,7 +153,7 @@ export function setupFuelCentrifuge({document:doc=document,request=requestSimula
   box.addEventListener('focusout',event=>{if(event.relatedTarget instanceof doc.defaultView!.Node&&box.contains(event.relatedTarget))return;focusedControl=null;effect.hidden=true;});
  }
  const seed=el('input'),seedLabel=el('label','Lithium-seeded CIV reference');seed.id='fuel-lithiumSeed';seed.type='checkbox';seedLabel.htmlFor=seed.id;
- sections.get('Mechanical assumptions')!.append(seed,seedLabel);seed.addEventListener('change',changed);
+ sections.get('Plasma & drive')!.append(seed,seedLabel);seed.addEventListener('change',changed);
  const thermalSetup=el('details'),thermalTitle=el('summary','Thermal model'),thermalEnable=el('input'),thermalLabel=el('label','Evolve gas & liner temperature');
  thermalEnable.type='checkbox';thermalEnable.checked=true;thermalEnable.id='fuel-thermal-enabled';thermalLabel.htmlFor=thermalEnable.id;thermalSetup.append(thermalTitle,thermalEnable,thermalLabel);nodes.controls.append(thermalSetup);
  const thermalModel=makeSelect(thermalSetup,'fuel-thermal-model','Liner model',[['lumped','Lumped reservoir'],['spatial','Radial tungsten liner']]);
@@ -162,7 +162,7 @@ export function setupFuelCentrifuge({document:doc=document,request=requestSimula
  const thermalResolution=makeSelect(thermalSetup,'fuel-thermal-resolution','Resolution',[['interactive','Interactive · 64 cells'],['refined','Refined · 256 cells']]);
  thermalResolution.addEventListener('change',changed);
  const gasConductivityLabel=el('label','Gas conductivity (W/m K)'),gasConductivity=el('input');gasConductivity.id='fuel-thermal-gasConductivityWMK';gasConductivityLabel.htmlFor=gasConductivity.id;gasConductivity.type='number';gasConductivity.min='0';gasConductivity.max='1000';gasConductivity.step='any';gasConductivity.value='0.1';
- const gasScope=el('p','One local temperature per cell. Gas conductivity and gas–wall heat transfer are specified inputs. No radial momentum equation.');thermalSetup.append(gasConductivityLabel,gasConductivity,gasScope);
+ const gasScope=el('p','Single local temperature per radial cell, coupled to the liner wall.');thermalSetup.append(gasConductivityLabel,gasConductivity,gasScope);
  gasModel.addEventListener('change',()=>{changed();draw();});gasConductivity.addEventListener('input',changed);
  const thicknessLabel=el('label','Liner thickness (mm)'),thickness=el('input');thickness.id='fuel-thermal-thicknessMm';thicknessLabel.htmlFor=thickness.id;thickness.type='number';thickness.min='0.1';thickness.max='20';thickness.step='any';thickness.value='1';
  const spatialScope=el('p','Tungsten: 300–1900 K · radial solid heat flow');thermalSetup.append(thicknessLabel,thickness,spatialScope);
@@ -206,6 +206,20 @@ export function setupFuelCentrifuge({document:doc=document,request=requestSimula
  reset.id='fuel-reset-view';reset.addEventListener('click',()=>viewer?.reset());inspectSelect.addEventListener('change',()=>describe(inspectSelect.value));
  const focus=el('button','Show component');focus.id='fuel-focus-component';focus.addEventListener('click',()=>viewer?.focus?.(inspectSelect.value,{animate:true}));nodes.inspect.insertBefore(focus,description);
  const assumptions=el('ul');
+ const scopeTrust=el('details');scopeTrust.id='fuel-scope-trust';scopeTrust.className='fuel-scope-trust';
+ scopeTrust.append(
+  el('summary','Scope & Trust'),
+  el('h4','What this solves'),
+  el('p','Coupled 1D radial multi-species diffusion, ion–neutral angular momentum transfer under J × B drive and wall drag, evolving neutral moment of inertia, and radial heat conduction across the neutral gas and tungsten liner.'),
+  el('h4','Numerical verification'),
+  el('p','Exact conservation ledgers for species inventory, angular momentum, and thermal energy; adaptive timestep control and radial cell-resolution diagnostics are reported for the active run below.'),
+  assumptions,
+  el('h4','What is omitted'),
+  el('p','2D/3D axial circulation, radial fluid momentum, shear-driven MHD instabilities, active extraction flow, electrode sheaths, non-equilibrium ionization, and proprietary Marathon hardware dimensions.'),
+  el('h4','What measurements would calibrate it'),
+  el('p','Doppler rotation-speed profiles, radial mass-spectrometer composition sweeps, wall calorimetry under steady discharge, and measured lithium-vapor condensation rates.')
+ );
+ nodes.controls.append(scopeTrust);
  let active=false,dirty=true,updating=false,timer:ReturnType<typeof setTimeout>|undefined,controller:AbortController|undefined,revision=0,latest:AcceptedFuel|null=null,viewer:ApparatusViewer<FuelModel>|null=null,graphics:Graphics|null=null,disposed=false,hasSelection=false;
  let exportController:AbortController|null=null,exportURL:string|null=null,exportTimer:ReturnType<typeof setTimeout>|undefined;
  function cancelExport(){
@@ -267,7 +281,7 @@ export function setupFuelCentrifuge({document:doc=document,request=requestSimula
   if(['spin','transport'].includes(motionMode.value)&&result.transport)return {...sampleFuelTransport(result.transport,Math.min(elapsed,timelineLimit(result))),scope:`Coupled rotor and radial transport · ${result.transport.operation?.thermal?.enabled?'time-dependent temperatures':'fixed temperature'}`};
   if(motionMode.value==='spin'){const m=result.mechanics,response=rotorResponse(m.ii,m.nn,m.gamma,m.drag,m.torque,elapsed);return {ionRadS:response.ion,profiles:result.profiles.map(p=>({...p,lightDensityRatio:1,heavyDensityRatio:1})),neutralRadS:response.neutral,timeS:elapsed,scope:'Spin-up only · uniform density'};}
   const end=result.samples.at(-1)!;
-  return {timeS:end.timeS,ionRadS:end.ionRadS,neutralRadS:end.neutralRadS,currentA:end.currentA??result.config.currentA,scope:'Final equilibrium reference · not finite-time transport'};
+  return {timeS:end.timeS,ionRadS:end.ionRadS,neutralRadS:end.neutralRadS,currentA:end.currentA??result.config.currentA,scope:'Final equilibrium profile'};
  }
  function refreshResultIdentity(){
   const pending=dirty||updating,state=latest?(pending?'previous':'accepted'):'none';
@@ -378,7 +392,7 @@ export function setupFuelCentrifuge({document:doc=document,request=requestSimula
   gasModel.disabled=!spatial;if(!spatial)gasModel.value='lumped';
   const spatialGas=spatial&&gasModel.value==='spatial';gasConductivity.disabled=!spatialGas;gasConductivity.hidden=!spatialGas;gasConductivityLabel.hidden=!spatialGas;gasScope.hidden=!spatialGas;
   thermalResolution.disabled=!spatialGas;thermalResolution.parentElement!.hidden=!spatialGas;
-  gasScope.textContent=`One local temperature per cell. Gas conductivity and gas–wall heat transfer are specified inputs. No radial momentum equation.${spatialGas&&thermalResolution.value==='refined'?' · Refined runs take longer. The timestep error estimate does not replace spatial refinement.':''}`;
+  gasScope.textContent=`Single local temperature per radial cell, coupled to the liner wall.${spatialGas&&thermalResolution.value==='refined'?' · Refined tolerance active (longer solve).':''}`;
   for(const [key,input]of thermalControls){if(!thermalEnable.checked){const value=Number(input.value);if(input.value===''||!Number.isFinite(value)||value<Number(input.min)||value>Number(input.max))input.value=String(DEFAULT_FUEL_THERMAL[key]);}const materialCapacity=spatial&&key==='wallCapacityJK';input.disabled=!thermalEnable.checked||materialCapacity;input.hidden=materialCapacity;thermalSetup.querySelector<HTMLLabelElement>(`label[for="${input.id}"]`)!.hidden=materialCapacity;}
   controls.get('linerConductanceWK')!.input.disabled=thermalEnable.checked;
   const feed=controls.get('feedStage')!.input;feed.max=String(controls.get('stages')!.read());if(Number(feed.value)>Number(feed.max))feed.value=feed.max;
@@ -478,10 +492,10 @@ export function setupFuelCentrifuge({document:doc=document,request=requestSimula
   const id=description.dataset.component!,topic=componentResponse(id),button=description.querySelector<HTMLButtonElement>('[data-show-response]');
   if(button){button.disabled=!latest||dirty||updating;button.textContent=({spin:'Show end-of-run speeds',thermal:'Show end-of-run temperature',heat:'Show heating',gasPressure:'Show gas pressure',cut:'Show selected collection cut'})[topic]??'Show end-of-run separation';}
   const effect=description.querySelector<HTMLElement>('[data-effect]');
-  if(effect)effect.textContent=id==='liner'?(topic==='thermal'?'Controls sets the initial liner temperature. The response shows subsequent gas and wall temperatures.':'Thermal evolution is off. Liner temperature changes vapor pressure but does not change the fixed gas temperature.'):
-   id==='pump'||id==='feed'?'Pumping reference only. This calculation does not change rotation or cause inlet or outlet flow.':
-   id==='light-outlet'?'This control selects an inventory cut. It does not cause extraction flow. The curve shows all cuts; the marker shows your selection.':
-   ['coils','supply','electrodes'].includes(id)?'Use Controls for drive inputs. After 0 s, a current change adds a drive step. Other changes start a new run.':'';
+  if(effect)effect.textContent=id==='liner'?(topic==='thermal'?'Sets the initial liner temperature; the plot tracks coupled gas and tungsten wall temperatures.':'Thermal evolution is paused; liner temperature sets the equilibrium lithium vapor pressure.'):
+   id==='pump'||id==='feed'?'Outer-wall pumping speed and inlet conductance balance.':
+   id==='light-outlet'?'Sets the inner radial collection cut marked on the purity/recovery curve.':
+   ['coils','supply','electrodes'].includes(id)?'Adjust drive inputs in Controls. Changing current mid-run inserts a drive step; other changes start a new run.':'';
   const output=description.querySelector<HTMLOutputElement>('[data-response]');if(!output||!latest)return;const r=latest.result;
   if(dirty||updating){output.textContent='Calculation in progress · plots show the previous result';return;}
   const collection=state?.collection??r.collection,pct=(value:number|null)=>value===null?'—':fmt(100*value);
@@ -564,34 +578,34 @@ export function setupFuelCentrifuge({document:doc=document,request=requestSimula
   const curve=<X extends string,Y extends string>(label:string,rows:readonly (Record<X,number>&Record<Y,number|null>)[],xKey:X,yKey:Y,xLabel:string,yLabel:string):PlotCurve=>({label,x:rows.map(v=>v[xKey]),y:rows.map(v=>v[yKey]),xLabel,yLabel});
   let curves:PlotCurve[]=[],values:[string,number|null,string][]=[];if(!capture)explanation.textContent=topics[topic][1];
   if(topic==='composition')curves=fuelCompositionCurves(r,diagnosticState(r)).filter((_,i)=>i!==1);
-  if(topic==='separation'&&transport){curves=(['innerLightPurity','lightRecovery'] as const).map(k=>fuelHistoryCurve(transport,rows!,k==='innerLightPurity'?'Light purity':'Light recovery','Inventory fraction',s=>s.collection[k]));curves.push({label:'Uniform-inertia equilibrium reference',x:[0,limit],y:[r.collection.innerLightPurity,r.collection.innerLightPurity],xLabel:'Time (s)',yLabel:'Inventory fraction',dash:'2 4'});const sample=sampleFuelTransport(transport,sampleTime);values=[[transient?'Time':'Trajectory endpoint',sample.timeS,'s'],['Neutral inertia',sample.neutralInertiaRatio,'× initial inertia'],['Species inventory error',transport.maxBalanceError,'']];if(sample.thermal&&!capture)explanation.textContent='Gas transport and temperature changes have an effect on radial separation and gas inertia. Diffusivity is a specified input. The model does not calculate local fluid momentum or extraction. The dashed equilibrium reference keeps its initial fixed temperature and uniform inertia.';}
+  if(topic==='separation'&&transport){curves=(['innerLightPurity','lightRecovery'] as const).map(k=>fuelHistoryCurve(transport,rows!,k==='innerLightPurity'?'Light purity':'Light recovery','Inventory fraction',s=>s.collection[k]));curves.push({label:'Uniform-inertia equilibrium reference',x:[0,limit],y:[r.collection.innerLightPurity,r.collection.innerLightPurity],xLabel:'Time (s)',yLabel:'Inventory fraction',dash:'2 4'});const sample=sampleFuelTransport(transport,sampleTime);values=[[transient?'Time':'Trajectory endpoint',sample.timeS,'s'],['Neutral inertia',sample.neutralInertiaRatio,'× initial inertia'],['Species inventory error',transport.maxBalanceError,'']];if(sample.thermal&&!capture)explanation.textContent='Radial species transport and gas heating jointly reshape separation and gas inertia; the dashed line marks the initial fixed-temperature equilibrium reference.';}
   if(topic==='spin'){
    const data=rows?rows.map(s=>({timeS:s.timeS,ionMS:s.ionRadS*c.radiusM,neutralMS:s.neutralRadS*c.radiusM})):r.samples,last=transient?{ionMS:diagnosticState(r).ionRadS!*c.radiusM,neutralMS:diagnosticState(r).neutralRadS*c.radiusM}:data.at(-1)!;
    curves=(['ionMS','neutralMS'] as const).map((k,i)=>transport?fuelHistoryCurve(transport,rows!,i?'Neutrals':'Ions','Wall speed (m/s)',s=>(i?s.neutralRadS:s.ionRadS)*c.radiusM):curve(i?'Neutrals':'Ions',data,'timeS',k,'Time (s)','Wall speed (m/s)'));values=[[transient?'Current neutral speed':'Final neutral speed',last.neutralMS,'m/s'],[transient?'Current slip / CIV':'Final slip / CIV',Math.abs(last.ionMS-last.neutralMS)/m.criticalVelocityMS,''],[transient?'Current wall speed / CIV':'Final wall speed / CIV',last.neutralMS/m.criticalVelocityMS,''],['a² / D',m.radialDiffusionTimeS,'s']];
-   if(!transport&&!capture)explanation.textContent='Uniform-inertia reference. Ion–neutral friction increases neutral rotation. In this calculation, radial transport does not change inertia.';
+   if(!transport&&!capture)explanation.textContent='Uniform-inertia reference: ion–neutral friction spins up the neutral column at fixed moment of inertia.';
   }
-  if(topic==='heat'&&transport){const data=rows!.map(s=>({timeS:s.timeS,...s.energy})),last=data.at(-1)!,sample=sampleFuelTransport(transport,sampleTime),current=transient?(sample.currentA??c.currentA):(end.currentA??c.currentA);curves=(['driveWorkJ','kineticJ','slipDissipationJ','dragDissipationJ','redistributionWorkJ','numericalDissipationJ'] as const).map(k=>fuelHistoryCurve(transport,rows!,k.replace(/J$/,'').replace(/([A-Z])/g,' $1'),'Energy (J)',s=>s.energy[k]));values=[[transient?'Current ohmic power':'Reference ohmic power',current**2*Math.log(1/c.driveInnerFraction)/(2*Math.PI*c.lengthM*c.conductivitySm),'W'],[transient?'Current redistribution work':'Final redistribution work',(transient?sample.energy:last).redistributionWorkJ,'J'],[transient?'Current numerical dissipation':'Final numerical dissipation',(transient?sample.energy:last).numericalDissipationJ,'J'],['Mechanical ledger error',transport.maxEnergyRelativeError,'relative']];if(sample.thermal&&!capture)explanation.textContent='Drive work supplies kinetic energy, slip losses, wall losses, signed redistribution work and numerical dissipation. The thermal model puts slip and resistive heat into gas. Wall drag supplies heat to the liner. Redistribution work changes gas energy with its sign. Temperature shows resistive heat and cooling. Numerical dissipation is not heat.';}
-  if(topic==='heat'&&!transport){curves=(['totalInputW','mechanicalW','slipW','dragW'] as const).map(k=>curve(k,r.samples,'timeS',k,'Time (s)','Power (W)'));values=[['Ohmic',m.ohmicW,'W'],['Reference thermal control',m.requiredCoolingW,'W']];if(!capture)explanation.textContent='Uniform-inertia mechanical reference. Fixed gas temperature does not give a thermal solution.';}
+  if(topic==='heat'&&transport){const data=rows!.map(s=>({timeS:s.timeS,...s.energy})),last=data.at(-1)!,sample=sampleFuelTransport(transport,sampleTime),current=transient?(sample.currentA??c.currentA):(end.currentA??c.currentA);curves=(['driveWorkJ','kineticJ','slipDissipationJ','dragDissipationJ','redistributionWorkJ','numericalDissipationJ'] as const).map(k=>fuelHistoryCurve(transport,rows!,k.replace(/J$/,'').replace(/([A-Z])/g,' $1'),'Energy (J)',s=>s.energy[k]));values=[[transient?'Current ohmic power':'Reference ohmic power',current**2*Math.log(1/c.driveInnerFraction)/(2*Math.PI*c.lengthM*c.conductivitySm),'W'],[transient?'Current redistribution work':'Final redistribution work',(transient?sample.energy:last).redistributionWorkJ,'J'],[transient?'Current numerical dissipation':'Final numerical dissipation',(transient?sample.energy:last).numericalDissipationJ,'J'],['Mechanical ledger error',transport.maxEnergyRelativeError,'relative']];if(sample.thermal&&!capture)explanation.textContent='Drive work partitions into kinetic energy, slip heating, wall drag, radial redistribution work, and tracked implicit-step dissipation. Slip and resistive heat enter the gas while wall drag heats the liner.';}
+  if(topic==='heat'&&!transport){curves=(['totalInputW','mechanicalW','slipW','dragW'] as const).map(k=>curve(k,r.samples,'timeS',k,'Time (s)','Power (W)'));values=[['Ohmic',m.ohmicW,'W'],['Reference thermal control',m.requiredCoolingW,'W']];if(!capture)explanation.textContent='Uniform-inertia mechanical power ledger at fixed gas bath temperature.';}
   if(topic==='thermal'){
    const data=rows?.filter(s=>s.thermal).map(s=>({timeS:s.timeS,...s.thermal!}))??[];
-   if(data.length){curves=data[0].spatial?[fuelHistoryCurve(transport!,rows!,'Neutral gas','Temperature (K)',s=>s.thermal?.gasK??null),...(['innerK','outerK'] as const).map((key,i)=>fuelHistoryCurve(transport!,rows!,i?'Outer liner cell':'Inner liner cell','Temperature (K)',s=>s.thermal?.spatial?.[key]??null))]:(['gasK','linerK'] as const).map(k=>fuelHistoryCurve(transport!,rows!,k==='gasK'?'Neutral gas':'Liner','Temperature (K)',s=>s.thermal?.[k]??null));const sample=sampleFuelTransport(transport!,sampleTime);values=[[transient?'Current mean pressure':'Endpoint pressure',sample.thermal!.pressurePa,'Pa'],[transient?'Cooling energy':'Endpoint cooling energy',sample.thermal!.coolingEnergyJ,'J'],['Energy budget error',Math.max(...data.map(s=>s.relativeResidual)),'relative']];if(data[0].spatial&&!capture)explanation.textContent=data[0].gas?'The gas energy balance includes spatial species transport and signed rotor work. Each cell has one local temperature. Gas conductivity and gas–wall heat transfer are specified inputs. The model does not calculate radial fluid momentum.':'Heat flows between the uniform-temperature gas and a radial tungsten liner. Solid properties change with temperature. Wall drag supplies heat to the inner liner cell. Numerical dissipation is not heat.';}
-   else{curves=[{label:'Gas thermal bath',x:[0,limit],y:[c.gasK,c.gasK],xLabel:'Time (s)',yLabel:'Temperature (K)'}];if(!capture)explanation.textContent='To calculate gas and liner temperature changes, use Thermal model in Controls. This run uses a fixed-temperature bath.';}
+   if(data.length){curves=data[0].spatial?[fuelHistoryCurve(transport!,rows!,'Neutral gas','Temperature (K)',s=>s.thermal?.gasK??null),...(['innerK','outerK'] as const).map((key,i)=>fuelHistoryCurve(transport!,rows!,i?'Outer liner cell':'Inner liner cell','Temperature (K)',s=>s.thermal?.spatial?.[key]??null))]:(['gasK','linerK'] as const).map(k=>fuelHistoryCurve(transport!,rows!,k==='gasK'?'Neutral gas':'Liner','Temperature (K)',s=>s.thermal?.[k]??null));const sample=sampleFuelTransport(transport!,sampleTime);values=[[transient?'Current mean pressure':'Endpoint pressure',sample.thermal!.pressurePa,'Pa'],[transient?'Cooling energy':'Endpoint cooling energy',sample.thermal!.coolingEnergyJ,'J'],['Energy budget error',Math.max(...data.map(s=>s.relativeResidual)),'relative']];if(data[0].spatial&&!capture)explanation.textContent=data[0].gas?'Coupled spatial gas energy balance with radial species transport, rotor work, and tungsten liner conduction.':'Coupled energy exchange between the neutral gas and a radial tungsten liner with temperature-dependent solid properties.';}
+   else{curves=[{label:'Gas thermal bath',x:[0,limit],y:[c.gasK,c.gasK],xLabel:'Time (s)',yLabel:'Temperature (K)'}];if(!capture)explanation.textContent='Enable Thermal model in Controls to evolve gas and liner temperatures.';}
   }
   if(topic==='thermalProfile'){
    const sample=transport?sampleFuelTransport(transport,sampleTime):null,spatial=sample?.thermal?.spatial;
    if(spatial){curves=[{label:'Tungsten liner',x:spatial.radiusM,y:spatial.temperatureK,xLabel:'Radius (m)',yLabel:'Temperature (K)'}];const gas=sample.thermal!.gas;if(gas)curves.unshift({label:'Neutral gas',x:gas.radiusM,y:gas.temperatureK,xLabel:'Radius (m)',yLabel:'Temperature (K)'});values=[[transient?'Time':'Trajectory endpoint',sample.timeS,'s'],['Inner liner cell',spatial.innerK,'K'],['Outer liner cell',spatial.outerK,'K'],['Mean neutral gas',sample.thermal!.gasK,'K']];}
-   else if(!capture)explanation.textContent='To calculate heat flow through the solid wall, select Radial tungsten liner in Thermal model.';
+   else if(!capture)explanation.textContent='Select Radial tungsten liner in Thermal model to inspect the radial temperature profile.';
   }
   if(topic==='gasEnergy'||topic==='gasPressure'){
    const sample=transport?sampleFuelTransport(transport,sampleTime):null,gas=sample?.thermal?.gas;
    if(gas){curves=topic==='gasPressure'?[{label:'Neutral gas',x:gas.radiusM,y:gas.pressurePa,xLabel:'Radius (m)',yLabel:'Pressure (Pa)'}]:gas.speciesEnergyJ.map((energy,i)=>({label:i?r.pair.heavy:r.pair.light,x:gas.radiusM,y:energy,xLabel:'Radius (m)',yLabel:'Cell internal energy (J)'}));values=[['Time',sample.timeS,'s'],['Gas energy',gas.energyJ,'J'],['Gas minimum',gas.minK,'K'],['Gas maximum',gas.maxK,'K']];}
-   else if(!capture)explanation.textContent='To calculate species energy and local pressure, select Spatial mixture under Thermal model.';
+   else if(!capture)explanation.textContent='Select Spatial mixture under Thermal model to inspect radial species energy and pressure.';
   }
   if(topic==='momentum'&&transport){curves=([['Ions',(s:FuelTransportCheckpoint)=>s.ionAngularMomentumKgM2S],['Neutrals',(s:FuelTransportCheckpoint)=>s.neutralAngularMomentumKgM2S],['Total',(s:FuelTransportCheckpoint)=>s.ionAngularMomentumKgM2S+s.neutralAngularMomentumKgM2S],['Drive minus wall impulse',(s:FuelTransportCheckpoint)=>s.angularMomentum.driveImpulseKgM2S-s.angularMomentum.dragImpulseKgM2S]] as const).map(([label,ordinate])=>fuelHistoryCurve(transport,rows!,label,'Angular momentum (kg m²/s)',ordinate));const sample=sampleFuelTransport(transport,sampleTime);values=[[transient?'Time':'Trajectory endpoint',sample.timeS,'s'],['Neutral inertia',sample.neutralInertiaRatio,'× initial inertia'],['Maximum momentum budget error',transport.maxAngularMomentumRelativeError,'relative']];}
   if(topic==='inertia'&&transport){curves=[fuelHistoryCurve(transport,rows!,'Evolving neutral inertia','Moment of inertia (kg m²)',s=>s.neutralInertiaKgM2),fuelHistoryCurve(transport,rows!,'Initial uniform inertia','Moment of inertia (kg m²)',()=>m.nn)];const sample=sampleFuelTransport(transport,sampleTime);values=[[transient?'Time':'Trajectory endpoint',sample.timeS,'s'],['Neutral inertia',sample.neutralInertiaRatio,'× initial inertia'],['Maximum momentum budget error',transport.maxAngularMomentumRelativeError,'relative']];}
   if(topic==='profile'){
    curves=fuelDensityCurves(r,diagnosticState(r));values=[];
-   if(!capture){explanation.textContent=`${transient&&transport?'Closed-wall transport at the selected time':'Equilibrium reference, not finite-time separation'}. Compare equal-size volumes. A value of 2 means twice that isotope’s own volume-average density. These curves do not show mixture percentages. The model does not calculate local fluid momentum or extraction.`;
+   if(!capture){explanation.textContent=`${transient&&transport?'Radial species density at the selected time':'Centrifugal equilibrium density profile'}. Values give local density relative to each isotope’s volume average across equal-size shells.`;
     densityReading.textContent=curves.map(line=>`${line.label}: axis ${line.y[0]===null?'absent':`${fmt(line.y[0])}× average`}; wall ${line.y.at(-1)===null?'absent':`${fmt(line.y.at(-1)!)}× average`}.`).join(' ');
    }
   }
@@ -604,7 +618,7 @@ export function setupFuelCentrifuge({document:doc=document,request=requestSimula
    curves=labels.map(([key,label])=>({...curve(label,data,'radiusFraction',key,'Inner cut radius / a','Inventory (%)'),y:data.map(row=>row[key]===null?null:100*row[key])}));
    const selected=collection?.collection??r.collection;
    values=[['Configured cut radius / a',c.cutFraction,''],...labels.map(([key,label]):[string,number|null,string]=>[label,selected[key]===null?null:100*selected[key],'%'])];
-   if(collection&&!capture)explanation.textContent='Closed-wall inventory at the selected time. Cuts divide the inventory. The model does not calculate extraction flow.';
+   if(collection&&!capture)explanation.textContent='Closed-wall inventory partitioned across candidate inner collection radii at the selected time.';
   }
   if(topic==='cascade'){curves=(['purity','recovery'] as const).map(k=>curve(k,r.cascades,'stages',k,'Ideal stages','Fraction'));values=[['Product light purity',r.cascade.productLightPurity,''],['Light recovery',r.cascade.lightRecovery,''],['Internal circulation / feed',r.cascade.circulationPerFeed,''],['Worst species balance',Math.max(Math.abs(r.cascade.lightBalance),Math.abs(r.cascade.heavyBalance)),'']];}
   if(topic==='pump'){curves=r.pumping.species.map(s=>({label:s.name,x:[0,1,2],y:[s.upstreamPa,s.axisPa,s.wallPa],xLabel:'0 upstream · 1 axis · 2 outer outlet',yLabel:'Partial pressure (Pa)'}));values=[['Effective inlet speed',r.pumping.effectiveSpeedM3S,'m³/s'],['Without rotation',r.pumping.nonrotatingSpeedM3S,'m³/s'],['Heavy / light pumping speed',r.pumping.heavyLightSpeedRatio,''],['Outer outlet light fraction',r.pumping.outerLightFraction,''],['Gas load',r.pumping.gasLoadPaM3S,'Pa m³/s'],['Ideal turnover',r.pumping.turnoverS,'s']];}

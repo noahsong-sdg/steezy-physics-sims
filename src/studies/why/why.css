@@ -1,4 +1,4 @@
-/* One short note in the site's own voice, set under the header with the four study colours beneath it. */
+/* One short note in the site's own voice, set under the header with the five study colours beneath it. */
 .why-page { margin: 0; min-height: 100dvh; background: var(--ap-bg); color: var(--ap-ink); font-family: var(--ap-sans); -webkit-font-smoothing: antialiased; }
 .why-page *, .why-page *::before, .why-page *::after { box-sizing: border-box; }
 .why {
@@ -34,6 +34,7 @@
 .why-studies [data-study="centrifuge"] { --c: var(--ap-centrifuge); }
 .why-studies [data-study="source"] { --c: var(--ap-source); }
 .why-studies [data-study="smes"] { --c: var(--ap-smes); }
+.why-studies [data-study="xlight"] { --c: var(--ap-xlight); }
 .why-studies [data-study="antares"] { --c: var(--ap-antares); }
 .why-studies a {
   display: inline-flex;

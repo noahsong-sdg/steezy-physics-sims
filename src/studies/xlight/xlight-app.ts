@@ -1,18 +1,23 @@
-import katex from 'katex';
+import { STATIC_KATEX } from 'virtual:xlight-katex';
 import {
   DEFAULT_XLIGHT_STATE,
-  EXPLORER_DATA,
-  OPTICS_DATA,
   REDUNDANT_INJECTOR_CAPEX_MUSD,
-  STUDY_DATA,
   SUBSTRATE_PROPERTIES,
-  VERIFICATION_CHECKS,
   XLIGHT_PRESETS,
   buildXLightExportPayload,
+  evaluateLiveFelPerturbation,
   evaluateMirrorSubstrates,
   evaluateScannerSweep,
   evaluateXLightState,
+  getExplorerData,
+  getOpticsData,
+  getStudyData,
+  getVerificationChecks,
+  hasXLightDataset,
+  liveFelInputForGridState,
+  loadXLightDataset,
   type CavityTech,
+  type LiveFelPerturbationInput,
   type StudySweepId,
   type SubstrateKey,
   type WavelengthNm,
@@ -79,7 +84,7 @@ function subsystemDetails(id: SchematicSubsystemId, ev: XLightEvaluation): { tit
       return {
         title: ev.redundantInjector ? 'Dual Photocathode Injector (Hot-Spare Active)' : 'Single Photocathode Injector',
         body: ev.redundantInjector
-          ? `Availability exceeds the ${(EXPLORER_DATA.redundancy_threshold * 100).toFixed(0)}% redundancy threshold, engaging a hot-spare injector (+$${REDUNDANT_INJECTOR_CAPEX_MUSD.toFixed(1)}M CapEx including balance-of-plant) to prevent single-point gun or laser failures from halting all ${ev.state.nScanners} scanners.`
+          ? `Availability exceeds the ${(getExplorerData().redundancy_threshold * 100).toFixed(0)}% redundancy threshold, engaging a hot-spare injector (+$${REDUNDANT_INJECTOR_CAPEX_MUSD.toFixed(1)}M CapEx including balance-of-plant) to prevent single-point gun or laser failures from halting all ${ev.state.nScanners} scanners.`
           : `Running a single 10 MeV injector saves $${REDUNDANT_INJECTOR_CAPEX_MUSD.toFixed(1)}M upfront, but any cathode or drive-laser trip stops every scanner simultaneously — costing ${fmtMusd(ev.erlDowntimeMusd)} over 15 years at $${ev.state.downtimePenaltyKUsdHr}k/scanner-hr.`,
         stats: [
           ['Availability', `${ev.state.erlAvailabilityPct.toFixed(1)}%`],
@@ -140,13 +145,21 @@ function subsystemDetails(id: SchematicSubsystemId, ev: XLightEvaluation): { tit
 }
 
 export function mountXLightApp(host: HTMLElement): () => void {
-  let state: XLightState = { ...DEFAULT_XLIGHT_STATE };
-  let selectedSubsystem: SchematicSubsystemId = 'splitter';
-  let opticsMode: OpticsViewMode = 'live';
-  let selectedSubstrate: SubstrateKey = 'CryoSi_123K';
-  let selectedSweepTab: StudySweepId = 'sweep_13p5_600W';
+  let disposed = false;
+  let exportUrl: string | undefined;
 
-  const cryoGain = Math.round(OPTICS_DATA.verification.cryo_si_bump_reduction_vs_sic);
+  const renderMountedApp = () => {
+    let state: XLightState = { ...DEFAULT_XLIGHT_STATE };
+    let perturbationState: LiveFelPerturbationInput = liveFelInputForGridState(state.wavelengthNm, state.cavity);
+    let selectedSubsystem: SchematicSubsystemId = 'splitter';
+    let opticsMode: OpticsViewMode = 'live';
+    let selectedSubstrate: SubstrateKey = 'CryoSi_123K';
+    let selectedSweepTab: StudySweepId = 'sweep_13p5_600W';
+
+    const opticsData = getOpticsData();
+    const studyData = getStudyData();
+    const verificationChecks = getVerificationChecks();
+    const cryoGain = Math.round(opticsData.verification.cryo_si_bump_reduction_vs_sic);
 
   host.innerHTML = `
     <div class="xl-page">
@@ -287,6 +300,57 @@ export function mountXLightApp(host: HTMLElement): () => void {
             </div>
           </div>
         </div>
+
+        <div class="xl-bars-card" id="xl-live-perturbation" style="margin-top:20px" aria-labelledby="xl-pert-heading">
+          <div class="xl-chart-head">
+            <div>
+              <p class="xl-eyebrow" style="margin-bottom:4px">Live Physics Perturbation · Analytical Ming Xie 3D + SRF</p>
+              <h3 id="xl-pert-heading">Continuously perturb FEL &amp; SRF parameters off the canonical grid</h3>
+            </div>
+            <button type="button" class="xl-export-btn" id="xl-pert-reset">Reset to grid point</button>
+          </div>
+          <p class="xl-chart-caption" id="xl-pert-context"></p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px 20px;margin-bottom:16px">
+            <div class="xl-ctl">
+              <label for="xl-sl-k"><span>Undulator parameter K</span><output id="xl-out-k" for="xl-sl-k"></output></label>
+              <input id="xl-sl-k" type="range" min="0.8" max="2.4" step="0.02" value="${perturbationState.undulatorK}" />
+            </div>
+            <div class="xl-ctl">
+              <label for="xl-sl-emit"><span>Normalized emittance εₙ</span><output id="xl-out-emit" for="xl-sl-emit"></output></label>
+              <input id="xl-sl-emit" type="range" min="0.15" max="1.5" step="0.05" value="${perturbationState.normEmittanceUm}" />
+            </div>
+            <div class="xl-ctl">
+              <label for="xl-sl-q0"><span>SRF cavity quality factor Q₀</span><output id="xl-out-q0" for="xl-sl-q0"></output></label>
+              <input id="xl-sl-q0" type="range" min="0.5" max="5.0" step="0.1" value="${perturbationState.srfQ0_1e10}" />
+            </div>
+            <div class="xl-ctl">
+              <label for="xl-sl-eacc"><span>SRF accelerating gradient E_acc</span><output id="xl-out-eacc" for="xl-sl-eacc"></output></label>
+              <input id="xl-sl-eacc" type="range" min="10" max="28" step="0.5" value="${perturbationState.srfGradientMVm}" />
+            </div>
+          </div>
+          <div class="xl-metrics-grid" aria-live="polite">
+            <div class="xl-metric">
+              <span>Resonance λᵣ (vs. 13.5 nm)</span>
+              <output id="xl-p-lambda"></output>
+            </div>
+            <div class="xl-metric">
+              <span>1D Pierce ρ / L_G0</span>
+              <output id="xl-p-1d"></output>
+            </div>
+            <div class="xl-metric">
+              <span>3D Ming Xie L_G3D / L_sat</span>
+              <output id="xl-p-3d"></output>
+            </div>
+            <div class="xl-metric">
+              <span>Saturation peak power</span>
+              <output id="xl-p-psat"></output>
+            </div>
+            <div class="xl-metric">
+              <span>SRF RF cryo wall (∝ 1/Q₀)</span>
+              <output id="xl-p-cryo"></output>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section class="xl-section" id="optics" aria-labelledby="xl-optics-heading">
@@ -413,7 +477,7 @@ export function mountXLightApp(host: HTMLElement): () => void {
           <article class="xl-scope-card">
             <h3>Numerical verification</h3>
             <p>
-              ${VERIFICATION_CHECKS.filter(check=>check.status==='Pass').length} of ${VERIFICATION_CHECKS.length} admitted numerical checks pass.
+              ${verificationChecks.filter(check=>check.status==='Pass').length} of ${verificationChecks.length} admitted numerical checks pass.
               The table reports the exported resonance, gain, BBU, conduction, thermo-elastic and
               equal-power mirror comparisons, alongside canonical fab-cost ordering checks.
             </p>
@@ -456,7 +520,7 @@ export function mountXLightApp(host: HTMLElement): () => void {
                 </tr>
               </thead>
               <tbody>
-                ${VERIFICATION_CHECKS.map(
+                ${verificationChecks.map(
                   (c) => `<tr>
                     <td><strong>${escapeHtml(c.id)}</strong></td>
                     <td>${escapeHtml(c.title)}</td>
@@ -479,22 +543,37 @@ export function mountXLightApp(host: HTMLElement): () => void {
     </div>
   `;
 
-  // Render governing equations via KaTeX
-  const eqGrid = host.querySelector<HTMLElement>('#xl-equations-grid')!;
-  eqGrid.innerHTML = GOVERNING_EQUATIONS.map((eq) => {
-    const mathHtml = katex.renderToString(eq.tex, { displayMode: true, throwOnError: true, trust: false });
-    return `<article class="xl-eq-card">
+    // Render governing equations via build-time pre-rendered KaTeX HTML
+    const eqGrid = host.querySelector<HTMLElement>('#xl-equations-grid')!;
+    eqGrid.innerHTML = GOVERNING_EQUATIONS.map((eq) => {
+      const mathHtml = STATIC_KATEX[eq.tex] ?? `<code>${escapeHtml(eq.tex)}</code>`;
+      return `<article class="xl-eq-card">
       <h4>${escapeHtml(eq.title)}</h4>
       <div class="xl-eq-math" tabindex="0" role="region" aria-label="${escapeHtml(eq.title)} equation">${mathHtml}</div>
       <p>${escapeHtml(eq.caption)}</p>
     </article>`;
-  }).join('');
+    }).join('');
 
   // Control references
   const slN = host.querySelector<HTMLInputElement>('#xl-sl-n')!;
   const slP = host.querySelector<HTMLInputElement>('#xl-sl-p')!;
   const slAv = host.querySelector<HTMLInputElement>('#xl-sl-av')!;
   const slDown = host.querySelector<HTMLInputElement>('#xl-sl-down')!;
+  const slK = host.querySelector<HTMLInputElement>('#xl-sl-k')!;
+  const slEmit = host.querySelector<HTMLInputElement>('#xl-sl-emit')!;
+  const slQ0 = host.querySelector<HTMLInputElement>('#xl-sl-q0')!;
+  const slEacc = host.querySelector<HTMLInputElement>('#xl-sl-eacc')!;
+  const outK = host.querySelector<HTMLElement>('#xl-out-k')!;
+  const outEmit = host.querySelector<HTMLElement>('#xl-out-emit')!;
+  const outQ0 = host.querySelector<HTMLElement>('#xl-out-q0')!;
+  const outEacc = host.querySelector<HTMLElement>('#xl-out-eacc')!;
+  const pertContext = host.querySelector<HTMLElement>('#xl-pert-context')!;
+  const pertLambda = host.querySelector<HTMLElement>('#xl-p-lambda')!;
+  const pert1d = host.querySelector<HTMLElement>('#xl-p-1d')!;
+  const pert3d = host.querySelector<HTMLElement>('#xl-p-3d')!;
+  const pertPsat = host.querySelector<HTMLElement>('#xl-p-psat')!;
+  const pertCryo = host.querySelector<HTMLElement>('#xl-p-cryo')!;
+  const pertResetBtn = host.querySelector<HTMLButtonElement>('#xl-pert-reset')!;
   const wlButtons = [...host.querySelectorAll<HTMLButtonElement>('[data-wl]')];
   const srfButtons = [...host.querySelectorAll<HTMLButtonElement>('[data-srf]')];
   const presetButtons = [...host.querySelectorAll<HTMLButtonElement>('[data-preset]')];
@@ -529,7 +608,7 @@ export function mountXLightApp(host: HTMLElement): () => void {
 
   const renderSweepTable = () => {
     const tbody = host.querySelector<HTMLElement>('#xl-sweep-tbody')!;
-    const rows = STUDY_DATA[selectedSweepTab];
+    const rows = studyData[selectedSweepTab];
     const sweepWl: WavelengthNm = selectedSweepTab === 'sweep_6p7_600W' ? 6.7 : 13.5;
     const sweepPowerW = selectedSweepTab === 'sweep_13p5_1200W' ? 1200 : 600;
 
@@ -557,13 +636,19 @@ export function mountXLightApp(host: HTMLElement): () => void {
     for (const tr of tbody.querySelectorAll<HTMLTableRowElement>('tr[data-sweep-n]')) {
       const activate = () => {
         const n = Number(tr.dataset.sweepN);
+        const nextCavity = selectedSweepTab === 'sweep_6p7_600W' ? 'Nb3Sn' : state.cavity;
+        const regimeChanged = sweepWl !== state.wavelengthNm || nextCavity !== state.cavity;
         state = {
           ...state,
           nScanners: n,
           powerW: sweepPowerW,
           wavelengthNm: sweepWl,
-          cavity: selectedSweepTab === 'sweep_6p7_600W' ? 'Nb3Sn' : state.cavity,
+          cavity: nextCavity,
         };
+        if (regimeChanged) {
+          perturbationState = liveFelInputForGridState(state.wavelengthNm, state.cavity);
+          updatePerturbation();
+        }
         update();
       };
       tr.addEventListener('click', activate);
@@ -778,6 +863,32 @@ export function mountXLightApp(host: HTMLElement): () => void {
     renderSweepTable();
   };
 
+  const updatePerturbation = () => {
+    const res = evaluateLiveFelPerturbation(perturbationState);
+    slK.value = String(perturbationState.undulatorK);
+    slEmit.value = String(perturbationState.normEmittanceUm);
+    slQ0.value = String(perturbationState.srfQ0_1e10);
+    slEacc.value = String(perturbationState.srfGradientMVm);
+    outK.textContent = perturbationState.undulatorK.toFixed(2);
+    outEmit.textContent = `${perturbationState.normEmittanceUm.toFixed(2)} μm·rad`;
+    outQ0.textContent = `${perturbationState.srfQ0_1e10.toFixed(1)} × 10¹⁰`;
+    outEacc.textContent = `${perturbationState.srfGradientMVm.toFixed(1)} MV/m`;
+
+    pertContext.textContent =
+      `Anchored to ${(perturbationState.beamEnergyGeV * 1000).toFixed(1)} MeV (γ = ${res.gamma.toFixed(0)}), ` +
+      `λ_u = ${perturbationState.undulatorPeriodMm} mm, I_peak = ${perturbationState.peakCurrentA} A, ` +
+      `T_op = ${perturbationState.cryoTempK.toFixed(1)} K (${Math.round(res.cryoCarnotWPerW)} W/W). ` +
+      `Ming Xie 3D parameters: η_d = ${res.etaD.toFixed(3)}, η_ε = ${res.etaE.toFixed(3)}, η_γ = ${res.etaG.toFixed(3)} (Λ = ${res.mingXieLambda.toFixed(2)}).`;
+
+    const detSign = res.detuningFrom13p5Nm >= 0 ? '+' : '';
+    pertLambda.textContent = `${res.resonanceWavelengthNm.toFixed(2)} nm (${detSign}${res.detuningFrom13p5Nm.toFixed(2)} nm)`;
+    pertLambda.className = Math.abs(res.detuningFrom13p5Nm) <= 0.25 ? 'xl-ok' : '';
+    pert1d.textContent = `${(res.pierceRho * 1e3).toFixed(2)}×10⁻³ / ${res.gainLength1dM.toFixed(2)} m`;
+    pert3d.textContent = `${res.gainLength3dM.toFixed(2)} m / ${res.saturationLengthM.toFixed(1)} m`;
+    pertPsat.textContent = `${res.saturationPeakPowerGW.toFixed(2)} GW`;
+    pertCryo.textContent = `${res.srfCryoWallMW.toFixed(3)} MW (${Math.round(res.srfDynamicDissW)} W RF · ${res.srfTotalCryoWallMW.toFixed(3)} MW total)`;
+  };
+
   // Wire listeners
   const onRangeInput = () => {
     state = {
@@ -791,16 +902,48 @@ export function mountXLightApp(host: HTMLElement): () => void {
   };
   for (const sl of [slN, slP, slAv, slDown]) sl.addEventListener('input', onRangeInput);
 
+  const onPerturbationInput = () => {
+    perturbationState = {
+      ...perturbationState,
+      undulatorK: Number(slK.value),
+      normEmittanceUm: Number(slEmit.value),
+      srfQ0_1e10: Number(slQ0.value),
+      srfGradientMVm: Number(slEacc.value),
+    };
+    updatePerturbation();
+  };
+  for (const sl of [slK, slEmit, slQ0, slEacc]) sl.addEventListener('input', onPerturbationInput);
+
+  pertResetBtn.addEventListener('click', () => {
+    perturbationState = liveFelInputForGridState(state.wavelengthNm, state.cavity);
+    updatePerturbation();
+  });
+
   for (const btn of wlButtons) {
     btn.addEventListener('click', () => {
       state = { ...state, wavelengthNm: Number(btn.dataset.wl) as WavelengthNm };
+      const synced = liveFelInputForGridState(state.wavelengthNm, state.cavity);
+      perturbationState = {
+        ...perturbationState,
+        beamEnergyGeV: synced.beamEnergyGeV,
+        energySpreadPct: synced.energySpreadPct,
+      };
       update();
+      updatePerturbation();
     });
   }
   for (const btn of srfButtons) {
     btn.addEventListener('click', () => {
       state = { ...state, cavity: btn.dataset.srf as CavityTech };
+      const synced = liveFelInputForGridState(state.wavelengthNm, state.cavity);
+      perturbationState = {
+        ...perturbationState,
+        cryoTempK: synced.cryoTempK,
+        srfQ0_1e10: synced.srfQ0_1e10,
+        srfGradientMVm: synced.srfGradientMVm,
+      };
       update();
+      updatePerturbation();
     });
   }
   for (const btn of presetButtons) {
@@ -808,7 +951,9 @@ export function mountXLightApp(host: HTMLElement): () => void {
       const found = XLIGHT_PRESETS.find((p) => p.id === btn.dataset.preset);
       if (found) {
         state = { ...found.state };
+        perturbationState = liveFelInputForGridState(state.wavelengthNm, state.cavity);
         update();
+        updatePerturbation();
       }
     });
   }
@@ -827,21 +972,54 @@ export function mountXLightApp(host: HTMLElement): () => void {
     });
   }
 
-  let exportUrl: string | undefined;
-  const onExport = () => {
-    if (exportUrl) URL.revokeObjectURL(exportUrl);
-    const payload = buildXLightExportPayload(state);
-    exportUrl = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
-    const a = document.createElement('a');
-    a.href = exportUrl;
-    a.download = `xlight-euv-fel-N${state.nScanners}-${state.wavelengthNm}nm-${state.cavity}.json`;
-    a.click();
-  };
-  exportBtn.addEventListener('click', onExport);
+    const onExport = () => {
+      if (exportUrl) URL.revokeObjectURL(exportUrl);
+      const payload = buildXLightExportPayload(state);
+      exportUrl = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
+      const a = document.createElement('a');
+      a.href = exportUrl;
+      a.download = `xlight-euv-fel-N${state.nScanners}-${state.wavelengthNm}nm-${state.cavity}.json`;
+      a.click();
+    };
+    exportBtn.addEventListener('click', onExport);
 
-  update();
+    update();
+    updatePerturbation();
+  };
+
+  if (hasXLightDataset()) {
+    renderMountedApp();
+  } else {
+    host.innerHTML = `
+      <div class="xl-page">
+        <header class="xl-hero" id="top">
+          <p class="xl-eyebrow">Coupled FEL Physics · SRF Cryogenics · Thermo-Elastic Optics · Fab Economics</p>
+          <h1>xLight SRF-ERL EUV Free-Electron Laser</h1>
+          <p class="xl-lead" role="status" aria-live="polite">Loading 1,280-point coupled solver grid…</p>
+        </header>
+      </div>
+    `;
+    void loadXLightDataset()
+      .then(() => {
+        if (!disposed) renderMountedApp();
+      })
+      .catch((error: unknown) => {
+        if (disposed) return;
+        const message = error instanceof Error ? error.message : String(error);
+        host.innerHTML = `
+          <div class="xl-page">
+            <header class="xl-hero" id="top">
+              <p class="xl-eyebrow">Coupled FEL Physics · SRF Cryogenics · Thermo-Elastic Optics · Fab Economics</p>
+              <h1>xLight SRF-ERL EUV Free-Electron Laser</h1>
+              <p class="xl-lead xl-bad" role="alert">Unable to load xLight solver data: ${escapeHtml(message)}</p>
+            </header>
+          </div>
+        `;
+      });
+  }
 
   return () => {
+    disposed = true;
     if (exportUrl) URL.revokeObjectURL(exportUrl);
   };
 }

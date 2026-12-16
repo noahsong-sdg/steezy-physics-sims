@@ -84,7 +84,7 @@ export const SOTA_ALTERNATIVES: readonly SotaAlternative[] = [
     exampleFacilities: 'SHINE Chrysalis (99Mo production), Phoenix Nuclear Labs, ETH/PSI gas targets',
     modelUrl: '/models/sota-gas-target.glb',
     renderWebp: '/renders/sota-gas-target.webp',
-    renderPng: '/renders/sota-gas-target.png',
+    renderPng: '/renders/sota-gas-target.webp',
     overviewCamera: {position: [-4.4, 3.95, -6.2], target: [0.15, 1.38, 0.05]},
     legendHtml: `
       <span><i class="bf-swatch" style="background:#38bdf8"></i>D⁺ beam (30–50 mA)</span>
@@ -145,7 +145,7 @@ export const SOTA_ALTERNATIVES: readonly SotaAlternative[] = [
     exampleFacilities: 'IFMIF/DONES liquid-Li jet (40 MeV, 125 mA D⁺), Marathon Fusion beam-target concepts',
     modelUrl: '/models/sota-liquid-lit.glb',
     renderWebp: '/renders/sota-liquid-lit.webp',
-    renderPng: '/renders/sota-liquid-lit.png',
+    renderPng: '/renders/sota-liquid-lit.webp',
     overviewCamera: {position: [-4.6, 3.85, -6.0], target: [0.0, 1.38, 0.05]},
     legendHtml: `
       <span><i class="bf-swatch" style="background:#38bdf8"></i>D⁺ beam (high power)</span>
@@ -206,7 +206,7 @@ export const SOTA_ALTERNATIVES: readonly SotaAlternative[] = [
     exampleFacilities: 'IFMIF/EVEDA LIPAc (9 MeV, 125 mA D⁺), SARAF Phase II, FRANZ',
     modelUrl: '/models/sota-rfq-linac.glb',
     renderWebp: '/renders/sota-rfq-linac.webp',
-    renderPng: '/renders/sota-rfq-linac.png',
+    renderPng: '/renders/sota-rfq-linac.webp',
     overviewCamera: {position: [0.45, 4.10, -9.2], target: [0.15, 1.48, 0.15]},
     legendHtml: `
       <span><i class="bf-swatch" style="background:#f43f8e"></i>Grounded 100 kV ECRIS</span>
@@ -267,7 +267,7 @@ export const SOTA_ALTERNATIVES: readonly SotaAlternative[] = [
     exampleFacilities: 'Modern Pelletron/Dynamitron upgrades, compact medical-isotope D–T accelerators',
     modelUrl: '/models/sota-sic-hvps.glb',
     renderWebp: '/renders/sota-sic-hvps.webp',
-    renderPng: '/renders/sota-sic-hvps.png',
+    renderPng: '/renders/sota-sic-hvps.webp',
     overviewCamera: {position: [0.35, 3.85, -8.6], target: [0.20, 1.55, 0.20]},
     legendHtml: `
       <span><i class="bf-swatch" style="background:#34d399"></i>100 kHz SiC inverter feed</span>
@@ -328,7 +328,7 @@ export const SOTA_ALTERNATIVES: readonly SotaAlternative[] = [
     exampleFacilities: 'CEA Saclay permanent-magnet SILHI (Ref. [33] in Vala et al.), PKU PMECR',
     modelUrl: '/models/sota-halbach-pm.glb',
     renderWebp: '/renders/sota-halbach-pm.webp',
-    renderPng: '/renders/sota-halbach-pm.png',
+    renderPng: '/renders/sota-halbach-pm.webp',
     overviewCamera: {position: [0.15, 3.85, -8.6], target: [-0.15, 1.42, -0.10]},
     legendHtml: `
       <span><i class="bf-swatch" style="background:#f43f8e"></i>87.5 mT PM ECR plasma</span>
@@ -389,7 +389,7 @@ export const SOTA_ALTERNATIVES: readonly SotaAlternative[] = [
     exampleFacilities: 'DIII-D / Marathon Fusion SPF theory (arXiv:2610.11080), JLab/FZJ polarized fuel R&D',
     modelUrl: '/models/sota-spin-polarized.glb',
     renderWebp: '/renders/sota-spin-polarized.webp',
-    renderPng: '/renders/sota-spin-polarized.png',
+    renderPng: '/renders/sota-spin-polarized.webp',
     overviewCamera: {position: [0.10, 4.15, -9.6], target: [-0.15, 1.55, 0.0]},
     legendHtml: `
       <span><i class="bf-swatch" style="background:#fbbf24"></i>Parallel D⁺ / T nuclear spins</span>

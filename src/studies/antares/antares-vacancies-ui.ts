@@ -14,23 +14,52 @@ export function mountVacancyLesson(host:HTMLElement){
  host.append(section);
  const get=<E extends HTMLElement>(id:string)=>section.querySelector<E>(`#${id}`)!;
  const selectors=[get<HTMLSelectElement>('vacancy-species'),get<HTMLSelectElement>('vacancy-state')];
- for(const control of [...selectors,get<HTMLButtonElement>('vacancy-home')])control.disabled=true;
+ const homeButton=get<HTMLButtonElement>('vacancy-home');
+ for(const control of [...selectors,homeButton])control.disabled=true;
+ let disposed=false,cleanup:(()=>void)|undefined;
+ const abort=new AbortController();
+ const onPageHide=(event:PageTransitionEvent)=>{if(!event.persisted)dispose();};
+ window.addEventListener('pagehide',onPageHide);
+ function dispose(){
+  if(disposed)return;
+  disposed=true;
+  abort.abort();
+  window.removeEventListener('pagehide',onPageHide);
+  cleanup?.();cleanup=undefined;
+ }
  void (async()=>{
   try{
-   const response=await fetch('/data/antares-sic-vacancies.json');if(!response.ok)throw new Error('Static record download failed.');
-   const data=readVacancies(await response.json());
+   const response=await fetch('/data/antares-sic-vacancies.json',{signal:abort.signal});if(!response.ok)throw new Error('Static record download failed.');
+   const raw:unknown=await response.json();
+   if(disposed)return;
+   const data=readVacancies(raw);
    const canvas=get<HTMLCanvasElement>('vacancy-canvas'),renderer=new T.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));
    const world=new T.Scene();world.background=new T.Color(0x10201f);
    world.add(new T.HemisphereLight(0xffffff,0x344b46,2.6));const light=new T.DirectionalLight(0xffffff,2);light.position.set(15,25,30);world.add(light);
    const camera=new T.PerspectiveCamera(38,1,.1,500),controls=new OrbitControls(camera,canvas);controls.enableDamping=false;
-   const render=()=>renderer.render(world,camera);controls.addEventListener('change',render);
+   let dirty=false,rafId:number|null=null;
+   function cancelRender(){if(rafId!==null){cancelAnimationFrame(rafId);rafId=null;}}
+   function flushRender(){
+    rafId=null;
+    if(disposed||document.hidden||!dirty)return;
+    dirty=false;renderer.render(world,camera);
+   }
+   function render(){
+    dirty=true;
+    if(disposed||document.hidden||rafId!==null)return;
+    rafId=requestAnimationFrame(flushRender);
+   }
+   const onVisibilityChange=()=>{if(document.hidden)cancelRender();else if(dirty)render();};
+   document.addEventListener('visibilitychange',onVisibilityChange);
+   controls.addEventListener('change',render);
    let model:ReturnType<typeof buildStaticStructure>|undefined;
    const cutaway=get<HTMLInputElement>('vacancy-cutaway');
    const plane=new T.Plane(new T.Vector3(0,0,-1),0);
    function clip(){renderer.clippingPlanes=cutaway.checked?[plane]:[];render();}
    cutaway.addEventListener('change',clip);
-   const marker=new T.Mesh(new T.SphereGeometry(.85,16,12),new T.MeshBasicMaterial({color:0xffbd67,wireframe:true}));world.add(marker);
-   function home(){const r=data.structures[Number(selectors[0].value)],s=r[selectors[1].value as 'perfect'|'initial'|'relaxed'];const length=Math.max(...s.boundsA.map(b=>b[1]-b[0]));camera.position.set(length*1.6,length*1.2,length*1.6);controls.target.set(0,0,0);controls.update();}
+   const markerGeometry=new T.SphereGeometry(.85,16,12),markerMaterial=new T.MeshBasicMaterial({color:0xffbd67,wireframe:true});
+   const marker=new T.Mesh(markerGeometry,markerMaterial);world.add(marker);
+   function home(){const r=data.structures[Number(selectors[0].value)],s=r[selectors[1].value as 'perfect'|'initial'|'relaxed'];const length=Math.max(...s.boundsA.map(b=>b[1]-b[0]));camera.position.set(length*1.6,length*1.2,length*1.6);controls.target.set(0,0,0);controls.update();render();}
    function draw(){
     const r=data.structures[Number(selectors[0].value)],state=selectors[1].value as 'perfect'|'initial'|'relaxed',s=r[state];
     if(model){world.remove(model.root);model.dispose();}model=buildStaticStructure(s);world.add(model.root);
@@ -43,15 +72,34 @@ export function mountVacancyLesson(host:HTMLElement){
     get('vacancy-terms').textContent=`${number(terms.defectEnergyEV)} − (${number(terms.perfectEnergyEV)}) + (${number(terms.chemicalPotentialEV)}) = ${r.formationEnergyEV.toFixed(6)} eV.`;
     const refs=data.elementalChemicalPotentialsEVPerAtom;
     get('vacancy-reference').textContent=`Bulk references: μ(Si, bulk) = ${number(refs.Si)} eV/atom; μ(C, bulk) = ${number(refs.C)} eV/atom. μ(SiC) = 2 × E(perfect) / ${r.perfect.species.length} = ${number(2*terms.perfectEnergyEV/r.perfect.species.length)} eV per SiC formula unit. At Δμ = 0, μ(removed ${r.removedType===1?'Si':'C'}) = [μ(SiC) ${r.removedType===1?'+':'−'} μ(Si, bulk) ${r.removedType===1?'−':'+'} μ(C, bulk)] / 2.`;
-    home();render();
+    home();
    }
    get('vacancy-checks').textContent=`Potential implementation check: ${Object.values(data.checks).filter(Boolean).length} of ${Object.keys(data.checks).length} checks passed. `;
    get('vacancy-source').textContent=data.source;
-   selectors.forEach(control=>control.addEventListener('change',draw));get('vacancy-home').addEventListener('click',home);
-   new ResizeObserver(()=>{const rect=canvas.getBoundingClientRect();renderer.setSize(rect.width,rect.height,false);camera.aspect=rect.width/rect.height;camera.updateProjectionMatrix();render();}).observe(canvas);
-   canvas.addEventListener('keydown',event=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','-'].includes(event.key))return;event.preventDefault();const offset=camera.position.clone().sub(controls.target);if(event.key==='+'||event.key==='-')offset.multiplyScalar(event.key==='+'?.9:1.1);else offset.applyAxisAngle(new T.Vector3(event.key==='ArrowUp'||event.key==='ArrowDown'?1:0,event.key==='ArrowLeft'||event.key==='ArrowRight'?1:0,0),event.key==='ArrowLeft'||event.key==='ArrowUp'?.1:-.1);camera.position.copy(controls.target).add(offset);controls.update();});
-   for(const control of [...selectors,get<HTMLButtonElement>('vacancy-home')])control.disabled=false;
+   selectors.forEach(control=>control.addEventListener('change',draw));
+   homeButton.addEventListener('click',home);
+   const observer=new ResizeObserver(()=>{const rect=canvas.getBoundingClientRect();if(!rect.width||!rect.height)return;renderer.setSize(rect.width,rect.height,false);camera.aspect=rect.width/rect.height;camera.updateProjectionMatrix();render();});
+   observer.observe(canvas);
+   const onKeyDown=(event:KeyboardEvent)=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','-'].includes(event.key))return;event.preventDefault();const offset=camera.position.clone().sub(controls.target);if(event.key==='+'||event.key==='-')offset.multiplyScalar(event.key==='+'?.9:1.1);else offset.applyAxisAngle(new T.Vector3(event.key==='ArrowUp'||event.key==='ArrowDown'?1:0,event.key==='ArrowLeft'||event.key==='ArrowRight'?1:0,0),event.key==='ArrowLeft'||event.key==='ArrowUp'?.1:-.1);camera.position.copy(controls.target).add(offset);controls.update();render();};
+   canvas.addEventListener('keydown',onKeyDown);
+   cleanup=()=>{
+    cancelRender();observer.disconnect();
+    document.removeEventListener('visibilitychange',onVisibilityChange);
+    controls.removeEventListener('change',render);controls.dispose();
+    cutaway.removeEventListener('change',clip);
+    selectors.forEach(control=>control.removeEventListener('change',draw));
+    homeButton.removeEventListener('click',home);
+    canvas.removeEventListener('keydown',onKeyDown);
+    if(model){world.remove(model.root);model.dispose();model=undefined;}
+    world.remove(marker);markerGeometry.dispose();markerMaterial.dispose();
+    renderer.dispose();
+   };
+   for(const control of [...selectors,homeButton])control.disabled=false;
    draw();
-  }catch{get('vacancy-status').textContent='The static structure view could not be loaded. No vacancy result is shown.';}
+  }catch(error){
+   if(disposed||(error instanceof DOMException&&error.name==='AbortError'))return;
+   get('vacancy-status').textContent='The static structure view could not be loaded. No vacancy result is shown.';
+  }
  })();
+ return {dispose};
 }
