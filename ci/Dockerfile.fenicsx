@@ -1,2 +1,2 @@
-FROM ghcr.io/fenics/dolfinx/dolfinx:v0.11.0@sha256:2ae4bfbc0d9077268880faf04c72750528bee986c94ab223a2c159969bd56fa8
+FROM ghcr.io/fenics/dolfinx/dolfinx:v0.12.0@sha256:2f63a6ffb72b59e402631b2957f13a7955501ec3728df139a887c8fdfc21b333
 RUN python3 -m pip install --no-cache-dir --no-deps scikit-fem==12.0.2
